@@ -51,7 +51,7 @@ public final class DevMountChecks {
             p.setSprinting(true);
             check(entity.getRiddenSpeed(p) > walk * 1.3f, "sprint speeds up mount");
             p.setSprinting(false);
-            check(p.startRiding(entity) && entity.getControllingPassenger() == p, "owner can ride and steer");
+            check(p.getVehicle() == entity && entity.getControllingPassenger() == p, "summon mounts owner who steers");
             p.stopRiding();
             check(!MountManager.summon(p, "sanglier"), "summon cooldown");
             MountManager.despawn(p);
