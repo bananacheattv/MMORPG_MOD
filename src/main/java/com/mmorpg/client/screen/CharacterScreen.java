@@ -228,8 +228,10 @@ public class CharacterScreen extends AbstractContainerScreen<InventoryMenu> {
         int rowH = Math.max(11, Math.min(18, (avail - 24) / n));
         int frameH = rowH - 2;
         List<Stat> mine = java.util.Arrays.asList(cls.mainAttributes());
+        List<Stat> ordered = new ArrayList<>(java.util.Arrays.asList(Stat.PRIMARIES_DISPLAY));
+        ordered.sort(java.util.Comparator.comparingInt(st -> mine.contains(st) ? 0 : 1));   // attributs conseillés d'abord (tri stable)
         for (int row = 0; row < n; row++) {
-            Stat s = Stat.PRIMARIES_DISPLAY[row];
+            Stat s = ordered.get(row);
             int i = s.primaryIndex();
             int ry = y0 + 24 + row * rowH;
             int tyRow = ry + (frameH - 8) / 2 + 1;
