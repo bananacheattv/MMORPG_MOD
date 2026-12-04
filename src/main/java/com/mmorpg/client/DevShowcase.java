@@ -131,6 +131,7 @@ public final class DevShowcase {
         if(MODE.equals("perf")){DevPerfBench.phase(mc);return;}
         if(MODE.equals("ui_frames")){DevUiFrames.tick(mc);return;}if(MODE.equals("debordements")){if(!pnjInit){pnjInit=true;DevUiFrames.overflowMode();}DevUiFrames.tick(mc);return;}if(MODE.equals("pnj_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.pnjMode();}DevUiFrames.tick(mc);return;}
         if(MODE.equals("outils_retires")){DevToolsRemoved.tick(mc);return;}
+        if(MODE.equals("cible")){DevTargetCheck.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}
         if(MODE.equals("chat_canaux")){DevChatVisual.tick(mc);return;}
@@ -353,10 +354,18 @@ public final class DevShowcase {
             if(frame==440){var data=new CompoundTag();data.putInt("tier",4);data.put("table",com.mmorpg.server.AdventureLoot.preview("lucky_neant"));mc.gui.setScreen(new com.mmorpg.client.screen.LuckyBlockScreen(data));}
             if(frame==465)shot(mc,"lucky_small");if(frame==480)stop(mc);return;
         }
+        if(MODE.equals("yggdrasil_ecran")){
+            if(mc.player==null||mc.level==null)return;tick++;if(tick<90)return;int frame=tick-90;
+            if(frame==0){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();}
+            if(frame==10){var guild=new com.mmorpg.guild.GuildStore.Guild();guild.name="Les Veilleurs d’Aeloria";guild.level=4;guild.xp=2500;guild.gold=25000;guild.bosses=7;var self=new java.util.UUID(0,1);guild.members.put(self,new com.mmorpg.guild.GuildStore.Member(self,"Aeloria","CHEF"));var data=new CompoundTag();data.putString("self",self.toString());data.putString("place","hall");data.putString("guild",new com.google.gson.Gson().toJson(guild));var screen=new com.mmorpg.client.screen.GuildScreen(data);screen.showTab(5);mc.gui.setScreen(screen);}
+            if(frame==40)shot(mc,"yggdrasil_ecran");
+            for(int i=0;i<2;i++){double[][] pts={{472,134},{472,269}};if(frame==50+i*30&&mc.gui.screen() instanceof com.mmorpg.client.screen.GuildScreen sc){sc.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(pts[i][0]/sc.uiScale(),pts[i][1]/sc.uiScale(),new net.minecraft.client.input.MouseButtonInfo(1,0)),false);}if(frame==70+i*30)shot(mc,"yggdrasil_clic_"+i);}
+            if(frame==120)stop(mc);return;
+        }
         if(MODE.equals("guilde_hall")){
             if(mc.player==null||mc.level==null)return;tick++;if(tick<90)return;int frame=tick-90;
             if(frame==0){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();}
-            String[] places={"menu","keeper","keeper","hall"};boolean[] has={true,false,true,true};String[] names={"menu_resume","keeper_creation","keeper_guilde","hall_conseil"};
+            String[] places={"menu","menu","keeper","hall"};boolean[] has={true,false,true,true};String[] names={"menu_resume","menu_creation","keeper_guilde","hall_conseil"};
             for(int i=0;i<4;i++){
                 if(frame==10+i*30){var guild=new com.mmorpg.guild.GuildStore.Guild();guild.name="Les Veilleurs d’Aeloria";guild.level=4;guild.gold=25000;var self=new java.util.UUID(0,1);guild.members.put(self,new com.mmorpg.guild.GuildStore.Member(self,"Aeloria","CHEF"));
                     var data=new CompoundTag();data.putString("self",self.toString());data.putString("place",places[i]);if(has[i])data.putString("guild",new com.google.gson.Gson().toJson(guild));mc.gui.setScreen(new com.mmorpg.client.screen.GuildScreen(data));}
@@ -613,6 +622,47 @@ public final class DevShowcase {
         }
         if (MODE.equals("revue")) {          // plantages corriges par la revue du code (bouton Personnage, fenetre 4:3)
             DevReviewChecks.tick(mc);
+            return;
+        }
+        if (MODE.equals("nucleus")) {        // nucleus de stats : bonus, non-cumul, persistance a la mort, auras
+            if(tick==0)mc.getSingleplayerServer().execute(()->{
+                var server=mc.getSingleplayerServer();var p=server.getPlayerList().getPlayerByName(me);var level=server.overworld();
+                com.mmorpg.hub.CinematicManager.finish(p);p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+
+                var d=com.mmorpg.server.RpgPlayers.get(p);d.playerClass=com.mmorpg.rpg.PlayerClass.GUERRIER;com.mmorpg.server.RpgPlayers.recomputeAndSync(p);
+                for(int x=-7;x<=7;x++)for(int z=-7;z<=7;z++){level.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,99,z),net.minecraft.world.level.block.Blocks.POLISHED_DEEPSLATE.defaultBlockState());for(int yy=100;yy<106;yy++)level.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,yy,z),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());}
+                p.teleportTo(level,0.5,100,0.5,java.util.Set.of(),180F,0F,true);
+                double for0=d.stats.get(com.mmorpg.rpg.Stat.FORCE),spd0=d.stats.get(com.mmorpg.rpg.Stat.SPEED),agi0=d.stats.get(com.mmorpg.rpg.Stat.AGILITE);
+                java.util.List<String> fails=new java.util.ArrayList<>();
+                java.util.function.Function<String,net.minecraft.world.InteractionResult> use=id->{p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get(id)));return p.getMainHandItem().getItem().use(level,p,net.minecraft.world.InteractionHand.MAIN_HAND);};
+                if(!(use.apply("nucleus_force_radieux") instanceof net.minecraft.world.InteractionResult.Success))fails.add("utilisation force");
+                if(p.getMainHandItem().isEmpty())fails.add("objet consomme");
+                double for1=d.stats.get(com.mmorpg.rpg.Stat.FORCE);if(Math.abs(for1-for0*1.12)>0.6)fails.add("force "+for0+" -> "+for1);
+                if(use.apply("nucleus_force")instanceof net.minecraft.world.InteractionResult.Success)fails.add("cumul force accepte");
+                if(Math.abs(d.stats.get(com.mmorpg.rpg.Stat.FORCE)-for1)>0.01)fails.add("cumul a change la force");
+                if(!(use.apply("nucleus_agilite_salem") instanceof net.minecraft.world.InteractionResult.Success))fails.add("utilisation agilite salem");
+                if(d.stats.get(com.mmorpg.rpg.Stat.AGILITE)<agi0*1.09)fails.add("agilite");
+                if(d.stats.get(com.mmorpg.rpg.Stat.SPEED)<spd0+9.9)fails.add("vitesse "+spd0+" -> "+d.stats.get(com.mmorpg.rpg.Stat.SPEED));
+                var salem=d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_AGILITE);if(salem==null||salem.totalTicks!=24*3600*20)fails.add("duree salem");
+                use.apply("nucleus_intelligence_colore");use.apply("nucleus_vitalite_eclatant");
+                com.mmorpg.server.RpgPlayers.onRespawn(p);
+                if(d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_FORCE)==null)fails.add("perdu a la mort");
+                com.mmorpg.server.RpgPlayers.recomputeAndSync(p);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("nucleus_force_salem")));
+                for(String st:new String[]{"force","agilite","vitalite","intelligence"})for(String t:new String[]{"","_eclatant","_colore","_radieux","_salem"})p.getInventory().add(new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("nucleus_"+st+t)));
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);MMORPG.LOGGER.info("[NUCLEUS] "+(fails.isEmpty()?"OK":"ECHEC "+fails));
+            });
+            if(tick==20){mc.gui.setScreen(null);mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();scmd(mc,"time set noon");mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);}
+            if(tick==430&&!mc.gui.hud.isHidden())mc.gui.hud.toggle();
+            if(tick==420)shot(mc,"nucleus_debug");
+            if(tick>=400&&tick<520&&mc.gui.screen()!=null)mc.gui.setScreen(null);
+            if(tick==460)shot(mc,"nucleus_aura");
+            if(tick==464)mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            if(tick==520)shot(mc,"nucleus_aura_dos");
+            if(tick==522&&mc.gui.hud.isHidden())mc.gui.hud.toggle();
+            if(tick==524)mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+            if(tick==560)shot(mc,"nucleus_inventaire");
+            if(tick==570)stop(mc);
             return;
         }
         if (MODE.equals("orientation_scene")) {
@@ -3796,8 +3846,10 @@ public final class DevShowcase {
         if (t == 130) shot(mc, "mascotte_page1");
         if (t == 136) { MascotDialogClient.turn(1); }
         if (t == 146) shot(mc, "mascotte_page2");
-        if (t == 150) { FreeCursorScreen.force = false; shot(mc, "mascotte"); }
-        if (t == 150) stop(mc);
+        if (t >= 138 && t < 149) MascotDialogClient.turn(1);   // jusqu'a OK sur la derniere page
+        if (t == 150) { FreeCursorScreen.force = false; }
+        if (t == 170) { System.out.println("DIALOG_VISIBLE_AFTER_OK=" + MascotDialogClient.visible()); shot(mc, "mascotte"); }
+        if (t == 175) stop(mc);
     }
 
     private static int npTick, npWait; private static net.minecraft.client.player.RemotePlayer npEntity;

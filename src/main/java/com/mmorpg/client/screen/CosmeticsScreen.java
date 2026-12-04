@@ -17,7 +17,7 @@ import java.util.List;
 /** Garde-robe des cosmetiques animes, avec apercu anime. */
 public class CosmeticsScreen extends MenuScreen {
     @Override protected String backdrop() { return "cosmetics_stage"; }
-    private static Cosmetic.Category category = Cosmetic.Category.AURA;
+    private static Cosmetic.Category category = Cosmetic.Category.COIFFE;
     private static Cosmetic selected;
     private static int listScroll;
     private static final int ROW = 30;
@@ -35,9 +35,9 @@ public class CosmeticsScreen extends MenuScreen {
         int y0 = contentTop;
         // categories
         Cosmetic.Category[] cats = Cosmetic.Category.values();
-        for (int i = 0; i < cats.length; i++) {
+        for (int i = 4; i < cats.length; i++) {
             Cosmetic.Category c = cats[i];
-            int cy = y0 + i * 16;
+            int cy = y0 + (i - 4) * 16;
             button(g, x0, cy, 80, 15, c.label, true, c == category ? 0xFFE2B85A : 0xFF3B3350, () -> {
                 category = c;
                 selected = null;
@@ -45,8 +45,9 @@ public class CosmeticsScreen extends MenuScreen {
             });
         }
         int owned = 0;
-        for (Cosmetic c : Cosmetic.values()) if (d.cosmetics.contains(c.id)) owned++;
-        g.text(font, owned + "/" + Cosmetic.values().length + " débloqués", x0 + 4, y0 + 132, Ui.MUTED, false);
+        int total = 0;
+        for (Cosmetic c : Cosmetic.values()) if (c.category.ordinal() >= 4) { total++; if (d.cosmetics.contains(c.id)) owned++; }
+        g.text(font, owned + "/" + total + " débloqués", x0 + 4, y0 + 132, Ui.MUTED, false);
         boolean showOwn = com.mmorpg.client.ClientConfig.SHOW_OWN_COSMETICS.get();
         button(g, x0, y0 + 145, 80, 18, "Vue 1re : " + (showOwn ? "oui" : "non"), true, Ui.GOLD, () -> {
             com.mmorpg.client.ClientConfig.SHOW_OWN_COSMETICS.set(!showOwn);

@@ -71,6 +71,23 @@ public final class ModItems {
             var item=ITEMS.registerItem(id,p->new com.mmorpg.item.ForgeScrollItem(p,recipe,tier));BY_ID.put(id,item);
         }
     }
+    /** Nucléus de stats : 4 attributs x 5 qualités, permanents (non consommés), un seul actif par attribut. */
+    static {
+        String[] ids = {"force", "agilite", "vitalite", "intelligence"};
+        String[] names = {"Force", "Agilité", "Vitalité", "Intelligence"};
+        com.mmorpg.rpg.BuffType[] types = {com.mmorpg.rpg.BuffType.NUCLEUS_FORCE, com.mmorpg.rpg.BuffType.NUCLEUS_AGILITE, com.mmorpg.rpg.BuffType.NUCLEUS_VITALITE, com.mmorpg.rpg.BuffType.NUCLEUS_INTELLIGENCE};
+        String[] suf = {"", "_eclatant", "_colore", "_radieux", "_salem"};
+        double[] pct = {4, 6, 8, 12, 10};
+        double[] spd = {0, 0, 0, 0, 10};
+        int[] min = {60, 60, 60, 60, 1440};
+        Rarity[] rar = {Rarity.PEU_COMMUN, Rarity.RARE, Rarity.EPIQUE, Rarity.LEGENDAIRE, Rarity.MYTHIQUE};
+        for (int s = 0; s < 4; s++) for (int t = 0; t < 5; t++) {
+            final int fs = s, ft = t;
+            String id = "nucleus_" + ids[s] + suf[t];
+            var item = ITEMS.registerItem(id, p -> new com.mmorpg.item.NucleusItem(p, rar[ft], types[fs], pct[ft], spd[ft], min[ft], names[fs]));
+            CONSUMABLES.add(item); BY_ID.put(id, item);
+        }
+    }
     public static final DeferredItem<RpgMaterialItem> FIOLE_RUNIQUE = material("fiole_runique", Rarity.COMMUN, "Récipient alchimique façonné à partir de Verdite et de poussière d'âme.");
     static {for(int i=0;i<com.mmorpg.mine.ToolRunes.IDS.length;i++)material(com.mmorpg.mine.ToolRunes.IDS[i],Rarity.RARE,com.mmorpg.mine.ToolRunes.EFFECTS[i]+". À sertir dans un outil à la forge, cinq rangs maximum.");}
     public static final Map<PetType, DeferredItem<PetEggItem>> PET_EGGS = new EnumMap<>(PetType.class);

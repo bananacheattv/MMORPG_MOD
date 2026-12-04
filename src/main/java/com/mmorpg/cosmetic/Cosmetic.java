@@ -69,7 +69,7 @@ public enum Cosmetic {
 
     public enum Category {
         AURA("Auras"), AILES("Ailes"), HALO("Halos"), TRAINEE("Traînées"),
-        COIFFE("Coiffes 3D"), DOS("Dos 3D"), VISAGE("Visage 3D"), EPAULES("Épaules 3D");
+        COIFFE("Coiffes"), DOS("Dos"), VISAGE("Visage"), EPAULES("Épaules");
 
         public final String label;
 
