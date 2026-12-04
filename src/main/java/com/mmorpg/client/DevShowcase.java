@@ -358,7 +358,8 @@ public final class DevShowcase {
             if(frame==0){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();}
             if(frame==10){var guild=new com.mmorpg.guild.GuildStore.Guild();guild.name="Les Veilleurs d’Aeloria";guild.level=4;guild.xp=2500;guild.gold=25000;guild.bosses=7;var self=new java.util.UUID(0,1);guild.members.put(self,new com.mmorpg.guild.GuildStore.Member(self,"Aeloria","CHEF"));var data=new CompoundTag();data.putString("self",self.toString());data.putString("place","hall");data.putString("guild",new com.google.gson.Gson().toJson(guild));var screen=new com.mmorpg.client.screen.GuildScreen(data);screen.showTab(5);mc.gui.setScreen(screen);}
             if(frame==40)shot(mc,"yggdrasil_ecran");
-            if(frame==50)stop(mc);return;
+            for(int i=0;i<2;i++){double[][] pts={{472,134},{472,269}};if(frame==50+i*30&&mc.gui.screen() instanceof com.mmorpg.client.screen.GuildScreen sc){sc.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(pts[i][0]/sc.uiScale(),pts[i][1]/sc.uiScale(),new net.minecraft.client.input.MouseButtonInfo(1,0)),false);}if(frame==70+i*30)shot(mc,"yggdrasil_clic_"+i);}
+            if(frame==120)stop(mc);return;
         }
         if(MODE.equals("guilde_hall")){
             if(mc.player==null||mc.level==null)return;tick++;if(tick<90)return;int frame=tick-90;

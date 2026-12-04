@@ -72,6 +72,8 @@ public final class GuildScreen extends MmoScreen {
     private void bank(GuiGraphicsExtractor g){text(g,"BANQUE DE GUILDE : "+guild.gold+" OR",left+12,top+55,Ui.GOLD);text(g,"Ton or : "+data.getLongOr("wallet",0),left+12,top+74,Ui.TEXT);visible(amount);long n;try{n=Long.parseLong(amount.getValue());}catch(Exception e){n=0;}final long number=n;button(g,left+12,top+121,(pw-28)/2,20,"Déposer",n>0,Ui.GREEN,()->send("deposit",t->t.putLong("amount",number)));button(g,left+pw/2+2,top+121,(pw-28)/2,20,"Retirer (chef)",n>0&&chief(),Ui.GOLD,()->send("withdraw",t->t.putLong("amount",number)));text(g,"Les mouvements sont conservés dans le journal.",left+12,top+154,Ui.MUTED);
         text(g,"COFFRE D’OBJETS (dans le hall) : "+data.getIntOr("vaultCount",0)+" / 27",left+12,top+176,Ui.GOLD);
         button(g,left+12,top+192,(pw-28)/2,20,"Ouvrir le coffre (officier)",officer(),Ui.GOLD,()->send("vault"));button(g,left+pw/2+2,top+192,(pw-28)/2,20,"Déposer l’objet en main",true,Ui.GREEN,()->send("vaultDeposit"));}
+    private final java.util.Map<Integer,net.minecraft.world.entity.LivingEntity> guardians=new java.util.HashMap<>();
+    private net.minecraft.world.entity.LivingEntity guardian(int tier){if(minecraft==null||minecraft.level==null)return null;return guardians.computeIfAbsent(tier,t->{var e=com.mmorpg.registry.ModEntities.GUILD_GUARDIANS.get(t).get().create(minecraft.level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);if(e==null)return null;e.setId(-600-t);return e;});}
     private void tree(GuiGraphicsExtractor g){
         int pad=12,lw=pw*38/100,top0=top+50,bottom=top+ph-66,h=bottom-top0,lx=left+pad,rx=lx+lw+8,rw=left+pw-pad-rx;
         var def=Yggdrasil.ALL[boss];int col=0xFF000000|def.color();boolean done=Yggdrasil.cleared(guild,boss);
@@ -79,8 +81,9 @@ public final class GuildScreen extends MmoScreen {
         g.fill(lx,top0,lx+lw,bottom,0xFF0E1A14);Ui.border(g,lx,top0,lw,h,Ui.GOLD);
         g.centeredText(font,Component.literal(font.plainSubstrByWidth(def.form(),lw-8)),lx+lw/2,top0+5,Ui.TEXT);
         int cx=lx+lw/2,cy=top0+h/2+4,r=Math.min(lw/2-8,(h-60)/2);
-        for(int i=r;i>2;i-=3){int k=r*2-i;int shade=0xFF000000|((((def.color()>>16&255)*k/(r*2))<<16)|(((def.color()>>8&255)*k/(r*2))<<8)|((def.color()&255)*k/(r*2)));Ui.rounded(g,cx-i,cy-i,i*2,i*2,i,shade);}
-        g.fill(cx-r/2,cy-r/4,cx-r/5,cy,0xFFFFFFFF);g.fill(cx+r/5,cy-r/4,cx+r/2,cy,0xFFFFFFFF);g.fill(cx-r/3,cy-r/6,cx-r/4,cy-r/12,0xFF000000);g.fill(cx+r/4,cy-r/6,cx+r/3,cy-r/12,0xFF000000);
+        var guardian=guardian(boss);
+        if(guardian!=null){guardian.tickCount=(int)(minecraft.level.getGameTime()%100000);float hh=Math.max(1f,guardian.getBbHeight()),ww=Math.max(1f,guardian.getBbWidth());int size=Math.max(6,(int)Math.min((h-70)/(hh*1.15f),(lw-12)/(ww*1.5f)));
+            Ui.entitySpin(g,lx+4,top0+18,lx+lw-4,bottom-30,size,.0625f,(float)Math.sin(System.currentTimeMillis()/1500.0)*.5f-.3f,0f,guardian);}
         g.centeredText(font,Component.literal(font.plainSubstrByWidth(def.name(),lw-8)),lx+lw/2,bottom-26,col);
         g.centeredText(font,Component.literal(done?"Défi terminé":"Gardien "+(boss+1)+" / 10"),lx+lw/2,bottom-14,done?Ui.GREEN:Ui.GOLD);
         // Panneau droit : carte des épreuves
