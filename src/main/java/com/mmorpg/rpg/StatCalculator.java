@@ -104,6 +104,10 @@ public final class StatCalculator {
                 case AGILITY -> flat.add(Stat.SPEED, b.magnitude * 100);
                 case TAUNT -> pct.add(Stat.DEF, b.magnitude);
                 case FORTRESS -> flat.add(Stat.SPEED, -30);
+                case NUCLEUS_FORCE -> {pct.add(Stat.FORCE, b.magnitude); flat.add(Stat.SPEED, b.magnitude2 * 100);}
+                case NUCLEUS_AGILITE -> {pct.add(Stat.AGILITE, b.magnitude); flat.add(Stat.SPEED, b.magnitude2 * 100);}
+                case NUCLEUS_VITALITE -> {pct.add(Stat.VITALITE, b.magnitude); flat.add(Stat.SPEED, b.magnitude2 * 100);}
+                case NUCLEUS_INTELLIGENCE -> {pct.add(Stat.INTELLIGENCE, b.magnitude); flat.add(Stat.SPEED, b.magnitude2 * 100);}
                 default -> {
                 }
             }
