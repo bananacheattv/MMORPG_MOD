@@ -85,10 +85,13 @@ public final class AeloriaImport {
                 .then(Commands.literal("verify").executes(c -> begin(c.getSource(), Mode.VERIFY)))
                 .then(Commands.literal("reset").executes(c -> reset(c.getSource())))
                 .then(Commands.literal("budget")
-                        .then(Commands.argument("ms", IntegerArgumentType.integer(1, 45)).executes(c -> {
+                        .then(Commands.argument("ms", IntegerArgumentType.integer(1, 400)).executes(c -> {
                             budgetMs = IntegerArgumentType.getInteger(c, "ms");
                             budgetSet = true;
                             c.getSource().sendSuccess(() -> Component.literal("Budget d'écriture : " + budgetMs + " ms par tick."), true);
+                            if (budgetMs > 50) {
+                                c.getSource().sendSuccess(() -> Component.literal("§6Attention : au-delà de 50 ms, le serveur est figé pendant l'import (joueurs déconnectés possibles). À réserver à un serveur sans joueurs."), true);
+                            }
                             return 1;
                         })));
         e.getDispatcher().register(root);
@@ -367,7 +370,16 @@ public final class AeloriaImport {
             }
             String what = mode == Mode.PASTE ? "Import" : "Vérification";
             say(server, "§a" + what + " d'Aéloria dans le monde « " + level.dimension().identifier() + " » ("
-                    + selected.size() + " secteur(s)). La position du joueur ne sert qu'à choisir le monde : vous pouvez vous déconnecter.");
+                    + selected.size() + " secteur(s)). "
+                    + (server.isDedicatedServer() ? "La position du joueur ne sert qu'à choisir le monde : vous pouvez vous déconnecter."
+                            : "Solo : restez dans le monde jusqu'à la fin (le quitter arrête l'import ; /aeloriaimport reprend au dernier secteur)."));
+            say(server, "Fichiers lus dans : " + dir(server).toAbsolutePath().normalize()
+                    + (Files.isRegularFile(dir(server).resolve("importation.csv")) ? "" : " §c(importation.csv absent : plan intégré utilisé, probablement pas la bonne carte)"));
+            if (!selected.isEmpty()) {
+                AeloriaSector f = selected.get(0);
+                say(server, "Le collage commence au coin X " + f.x() + " Z " + f.z() + ", loin de l'arrivée : pour le voir, /tp @s "
+                        + (f.x() + f.width() / 2) + " 200 " + (f.z() + f.length() / 2) + ". Progression : /aeloriaimport status.");
+            }
             if (level.getMinY() > -64 || level.getMaxY() < 320) {
                 fail(server, "la dimension va de y=" + level.getMinY() + " à " + (level.getMaxY() - 1) + " ; -64..319 est requis.", null);
                 return;
@@ -871,7 +883,7 @@ public final class AeloriaImport {
             done.add(cur.order());
             saveProgress();
             sectorsThisRun++;
-            say(server, "Secteur " + cur.order() + "/" + all.size() + " (" + cur.file() + ") enregistré.");
+            say(server, "Secteur " + cur.order() + "/" + all.size() + " (" + cur.file() + ", X " + cur.x() + " Z " + cur.z() + ") enregistré.");
             state = State.NEXT;
         }
 
