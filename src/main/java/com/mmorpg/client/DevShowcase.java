@@ -1044,6 +1044,19 @@ public final class DevShowcase {
             if (n >= sizes.length * tabs.length) { mc.gui.setScreen(null); stop(mc); }
             return;
         }
+        if (MODE.equals("barre_onglets")) {          // barre d'onglets a icones, 3 resolutions
+            int[][] sizes = {{854, 480}, {1280, 720}, {1920, 1080}};
+            if (tick == 20) { cmd(mc, "gamemode survival " + me); mc.options.guiScale().set(2); }
+            if (tick == 30 && !ClientData.DATA.playerClass.isPlayable()) ClientNet.send(new com.mmorpg.network.Payloads.SelectClass(com.mmorpg.rpg.PlayerClass.GUERRIER.ordinal()));
+            int n = (tick - 60) / 40;
+            if (tick >= 60 && n < sizes.length) {
+                int phase = (tick - 60) % 40;
+                if (phase == 0) { mc.gui.setScreen(null); mc.getWindow().setWindowed(sizes[n][0], sizes[n][1]); mc.resizeGui(); MenuScreen.open(MenuScreen.Tab.MONTURES); }
+                if (phase == 30) shot(mc, "barre_" + sizes[n][0] + "x" + sizes[n][1]);
+            }
+            if (n >= sizes.length) { mc.gui.setScreen(null); stop(mc); }
+            return;
+        }
         if (MODE.equals("onglets")) {          // un cliche par onglet du menu (Metiers, Succes, Bestiaire, Boutique...)
             if (tick == 5) mc.getWindow().setWindowed(1280, 720);
             if (tick == 20) { cmd(mc, "gamemode survival " + me); mc.options.guiScale().set(2); mc.resizeGui(); }
