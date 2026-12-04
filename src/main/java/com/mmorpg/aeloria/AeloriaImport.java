@@ -59,7 +59,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * <p>Module autonome (aucune dépendance à WorldEdit ni aux systèmes de jeu). Contrôle préalable de tous les fichiers
  * (présence, taille, SHA-256, en-tête, palettes) avant la première modification, puis un secteur à la fois : lecture
  * asynchrone, écriture chunk par chunk par tranches de temps sur le thread serveur, sauvegarde du monde, enregistrement
- * de la reprise. Sous-commandes : status, stop, verify, reset, budget.
+ * de la reprise. Sous-commandes : status, stop, verify, reset, force (efface la reprise et recolle tout), budget.
  */
 @EventBusSubscriber(modid = MMORPG.MODID)
 public final class AeloriaImport {
@@ -84,6 +84,7 @@ public final class AeloriaImport {
                 .then(Commands.literal("stop").executes(c -> stop(c.getSource())))
                 .then(Commands.literal("verify").executes(c -> begin(c.getSource(), Mode.VERIFY)))
                 .then(Commands.literal("reset").executes(c -> reset(c.getSource())))
+                .then(Commands.literal("force").executes(c -> reset(c.getSource()) == 1 ? begin(c.getSource(), Mode.PASTE) : 0))
                 .then(Commands.literal("budget")
                         .then(Commands.argument("ms", IntegerArgumentType.integer(1, 400)).executes(c -> {
                             budgetMs = IntegerArgumentType.getInteger(c, "ms");
@@ -188,7 +189,10 @@ public final class AeloriaImport {
 
     static Path progressFile(MinecraftServer server, ServerLevel level) {
         String key = level.dimension().identifier().toString().replace(':', '_').replace('/', '_');
-        return server.getServerDirectory().resolve("config").resolve("mmorpg").resolve("aeloria").resolve("progress_" + key + ".properties");
+        // Dans le dossier du monde : un nouveau monde repart toujours de zéro (l'ancienne reprise dans config/
+        // faisait croire à un monde neuf que la carte était déjà collée).
+        return server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                .resolve("aeloria_import").resolve("progress_" + key + ".properties");
     }
 
     static List<AeloriaSector> loadPlan(MinecraftServer server) throws IOException {
@@ -671,6 +675,9 @@ public final class AeloriaImport {
             if (n == null) {
                 if (mode == Mode.PASTE) {
                     say(server, "§aImport terminé : " + selected.size() + " secteur(s) enregistrés dans « " + level.dimension().identifier() + " ».");
+                    if (sectorsThisRun == 0) {
+                        say(server, "§eRien n'a été collé : la reprise de ce monde indique que tout est déjà fait. Pour tout recoller : /aeloriaimport force");
+                    }
                 } else {
                     say(server, "§aVérification terminée : " + totalMismatch + " différence(s) sur " + verified.size() + " secteur(s).");
                 }
