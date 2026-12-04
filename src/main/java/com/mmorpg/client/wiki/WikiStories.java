@@ -31,4 +31,28 @@ public final class WikiStories {
         Map.entry("catalogue-armes", s("forge", "Les armes de départ ont une silhouette simple et fonctionnelle.", "Le niveau et la rareté apportent des matériaux et des détails plus élaborés.", "Les armes de haut niveau deviennent des pièces d'exception. Vérifie toujours leur classe.", "mmorpg:epee_recrue", "mmorpg:baton_archimage", "mmorpg:excalibur_celeste")),
         Map.entry("commandes-aide", s("guide", "Le menu rassemble les activités et les informations utiles.", "Ouvre U pour déplacer, agrandir ou masquer les éléments de ton interface.", "Consulte la fiche écrite pour retrouver les commandes et raccourcis disponibles.", "minecraft:book", "minecraft:compass", "minecraft:map"))
     );
+    /** Titres courts des trois étapes de chaque page (affichés en grand, au-dessus de l'explication). */
+    public static final Map<String, String[]> TITLES = Map.ofEntries(
+        Map.entry("premiers-pas", new String[]{"Rencontre Flammèche","Accepte la mission","Rapporte et récupère"}),
+        Map.entry("forge", new String[]{"Réunis les matériaux","Ouvre la Forge","Fabrique et équipe"}),
+        Map.entry("classes", new String[]{"Trouve les maîtres","Teste leurs styles","Choisis ta classe"}),
+        Map.entry("competences", new String[]{"Choisis un sort","Place-le dans la barre","Lance et attends"}),
+        Map.entry("combat", new String[]{"Arme en main","Attaque et sorts","Récupère le butin"}),
+        Map.entry("inventaire", new String[]{"Ouvre ton personnage","Équipe tes sacs","Range tes objets"}),
+        Map.entry("quetes-hebdomadaires", new String[]{"Lis le panneau","Choisis une mission","Réclame la récompense"}),
+        Map.entry("donjons", new String[]{"Prépare le groupe","Franchis le portail","Bats le boss"}),
+        Map.entry("arenes", new String[]{"Inscris-toi","Accepte le match","Capture le cristal"}),
+        Map.entry("recompenses-pvp", new String[]{"Combats en arène","Va voir l'Intendant","Échange tes points"}),
+        Map.entry("metiers", new String[]{"Prends l'outil","Va récolter","Rapporte à la forge"}),
+        Map.entry("peche", new String[]{"Équipe la canne","Lance et attends","Ramène ta prise"}),
+        Map.entry("economie", new String[]{"Gagne de l'or","Compare les prix","Vends ou garde"}),
+        Map.entry("echanges", new String[]{"Propose l'échange","Place tes objets","Validez ensemble"}),
+        Map.entry("guildes-groupes", new String[]{"Rejoins une guilde","Contribuez ensemble","Débloquez les buffs"}),
+        Map.entry("coffres-boutique", new String[]{"Choisis un coffre","Utilise la clé","Prends ta récompense"}),
+        Map.entry("montures-cosmetiques", new String[]{"Débloque le sceau","Invoque ta monture","Voyage"}),
+        Map.entry("succes-titres", new String[]{"Explore","Remplis les conditions","Choisis un titre"}),
+        Map.entry("catalogue-competences", new String[]{"Choisis ta classe","Lis les sorts","Compose ta barre"}),
+        Map.entry("catalogue-armes", new String[]{"Armes de départ","Montée en rareté","Pièces d'exception"}),
+        Map.entry("commandes-aide", new String[]{"Ouvre le menu","Presse U","Consulte la fiche"})
+    );
 }

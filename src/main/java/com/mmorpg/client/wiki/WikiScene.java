@@ -72,10 +72,10 @@ public final class WikiScene {
         }
         if (theme.equals("mine")) for(int a=0;a<3;a++) pieces.add(new Piece(model("minecraft:deepslate",true),2,a+.5,1,1,0,0));
         if (theme.equals("guild")) { pieces.add(new Piece(model("minecraft:oak_log",true),.8,1.5,.3,1,0,0)); pieces.add(new Piece(model("minecraft:oak_leaves",true),.8,2.5,.3,1.7f,0,0)); }
-        // Le matériau avance vers l'atelier, puis le résultat se soulève sur son socle.
+        // L'objet de l'étape voyage de l'acteur vers l'atelier, puis le résultat se soulève.
         double px = step==0 ? -1.5 + progress * 1.2 : step==1 ? .5 : 1.6;
         double py = step==1 ? 1.5 + Math.abs(Math.sin(progress*Math.PI*4))*.35 : 1.25 + Math.sin(progress*Math.PI*2)*.12;
-        pieces.add(new Piece(model(story.items()[step], false), px, py, -.5, .9f, progress * 45, 0));
+        pieces.add(new Piece(model(story.items()[step], false), px, py, -.5, 1.3f, progress * 45, 0));
         for (int k=0;k<4;k++) {
             double t=progress*Math.PI*2+k*Math.PI/2;
             pieces.add(new Piece(model("minecraft:amethyst_shard",false),px+Math.cos(t)*.6,py+.4+Math.sin(t)*.15,-.5+Math.sin(t)*.6,.1f,(float)Math.toDegrees(t),0));
@@ -85,13 +85,13 @@ public final class WikiScene {
         actorState.shadowPieces.clear(); actorState.lightCoords=0xF000F0; actorState.nameTag=null;
         float ui=Ui.renderScale;
         g.submitPictureInPictureRenderState(new State(List.copyOf(pieces),actorState,-2f+(theme.equals("portal")?progress*(step+1)*.55f:0),-.8f,mascot?.5f:1f,
-                yaw+35,pitch+25,Math.round(x*ui),Math.round(y*ui),Math.round((x+w)*ui),Math.round((y+h)*ui),Math.min(w/10f,h/5.2f)*zoom*ui));
+                yaw+35,pitch+25,Math.round(x*ui),Math.round(y*ui),Math.round((x+w)*ui),Math.round((y+h)*ui),Math.min(w/8.5f,h/4.6f)*zoom*ui));
     }
     @SubscribeEvent public static void register(RegisterPictureInPictureRenderersEvent e) { e.register(State.class, Renderer::new); }
     public static final class Renderer extends PictureInPictureRenderer<State> {
         @Override public Class<State> getRenderStateClass() { return State.class; }
         @Override protected String getTextureLabel() { return "aeloria_wiki"; }
-        @Override protected float getTranslateY(int h,int scale) { return h*.65f; }
+        @Override protected float getTranslateY(int h,int scale) { return h*.42f; }
         @Override protected void renderToTexture(State s, PoseStack p, SubmitNodeCollector out) {
             var mc=Minecraft.getInstance(); mc.gameRenderer.lighting().setupFor(Lighting.Entry.ENTITY_IN_UI);
             p.rotateDegrees(Axis.ZP,180); p.rotateDegrees(Axis.XP,-s.pitch()); p.rotateDegrees(Axis.YP,s.yaw());
