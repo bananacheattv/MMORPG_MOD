@@ -23,6 +23,7 @@ public final class Keys {
     public static final KeyMapping STREAMER = new KeyMapping("key.mmorpg.streamer", InputConstants.UNKNOWN.getValue(), CATEGORY);
     public static final KeyMapping MOUNT = new KeyMapping("key.mmorpg.mount", InputConstants.KEY_N, CATEGORY);
     /** Saute la cinematique d'arrivee. */
+    public static final KeyMapping TARGET = new KeyMapping("key.mmorpg.target", InputConstants.KEY_Y, CATEGORY);
     public static final KeyMapping SKIP = new KeyMapping("key.mmorpg.skip", InputConstants.KEY_SPACE, CATEGORY);
     public static final KeyMapping HUD_EDIT = new KeyMapping("key.mmorpg.hud_edit", InputConstants.KEY_U, CATEGORY);
     public static final KeyMapping CAMERA_NEAR = new KeyMapping("key.mmorpg.camera_near", InputConstants.KEY_PAGEUP, CATEGORY);
@@ -55,6 +56,7 @@ public final class Keys {
         event.register(MOUNT);
         event.register(MAP);
         event.register(PING);
+        event.register(TARGET);
         event.register(STREAMER);
         event.register(CAMERA_NEAR);
         event.register(CAMERA_FAR);
@@ -70,6 +72,7 @@ public final class Keys {
         boolean free = mc.player != null && mc.level != null && mc.gui.screen() == null;
         while (FREE_CURSOR.consumeClick()) if (free && !(mc.gui.screen() instanceof FreeCursorScreen)) mc.gui.setScreen(new FreeCursorScreen());
         while (MAP.consumeClick()) if (free) mc.gui.setScreen(new com.mmorpg.client.screen.WorldMapScreen());
+        while (TARGET.consumeClick()) if (free) com.mmorpg.client.hud.MmoHud.toggleLock(mc);
         while (PING.consumeClick()) if (free) QolClient.sendPing();
         while (STREAMER.consumeClick()) {
             ClientConfig.STREAMER_MODE.set(!ClientConfig.STREAMER_MODE.get());

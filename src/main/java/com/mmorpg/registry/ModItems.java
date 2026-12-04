@@ -37,6 +37,7 @@ public final class ModItems {
     public static final DeferredItem<com.mmorpg.item.SpawnEditorItem> SPAWN_EDITOR = ITEMS.registerItem("outil_spawn", com.mmorpg.item.SpawnEditorItem::new);
     public static final DeferredItem<com.mmorpg.item.NpcEditorItem> NPC_EDITOR = ITEMS.registerItem("outil_pnj", com.mmorpg.item.NpcEditorItem::new);
 
+    static {for(int i=0;i<10;i++)ITEMS.registerSimpleItem("trophee_boss_"+i,p->p.stacksTo(1));}
     public static final DeferredItem<Item> MYSTERY_CUBE=ITEMS.registerSimpleItem("cube_mystere",p->p.stacksTo(1));
     public static final DeferredItem<com.mmorpg.item.ArmorStandEditorItem> ARMOR_STAND_EDITOR=ITEMS.registerItem("outil_armure",com.mmorpg.item.ArmorStandEditorItem::new);
     public static final List<DeferredItem<Item>> PALADIN_SHIELDS=new ArrayList<>();
@@ -69,6 +70,23 @@ public final class ModItems {
         for(String kind:new String[]{"hache","pelle"})for(int i=0;i<tiers.length;i++){
             String recipe=kind+"_"+tiers[i],id="parchemin_plan_"+recipe;int tier=com.mmorpg.crafting.ForgeProgression.tier(levels[i]);
             var item=ITEMS.registerItem(id,p->new com.mmorpg.item.ForgeScrollItem(p,recipe,tier));BY_ID.put(id,item);
+        }
+    }
+    /** Nucléus de stats : 4 attributs x 5 qualités, permanents (non consommés), un seul actif par attribut. */
+    static {
+        String[] ids = {"force", "agilite", "vitalite", "intelligence"};
+        String[] names = {"Force", "Agilité", "Vitalité", "Intelligence"};
+        com.mmorpg.rpg.BuffType[] types = {com.mmorpg.rpg.BuffType.NUCLEUS_FORCE, com.mmorpg.rpg.BuffType.NUCLEUS_AGILITE, com.mmorpg.rpg.BuffType.NUCLEUS_VITALITE, com.mmorpg.rpg.BuffType.NUCLEUS_INTELLIGENCE};
+        String[] suf = {"", "_eclatant", "_colore", "_radieux", "_salem"};
+        double[] pct = {4, 6, 8, 12, 10};
+        double[] spd = {0, 0, 0, 0, 10};
+        int[] min = {60, 60, 60, 60, 1440};
+        Rarity[] rar = {Rarity.PEU_COMMUN, Rarity.RARE, Rarity.EPIQUE, Rarity.LEGENDAIRE, Rarity.MYTHIQUE};
+        for (int s = 0; s < 4; s++) for (int t = 0; t < 5; t++) {
+            final int fs = s, ft = t;
+            String id = "nucleus_" + ids[s] + suf[t];
+            var item = ITEMS.registerItem(id, p -> new com.mmorpg.item.NucleusItem(p, rar[ft], types[fs], pct[ft], spd[ft], min[ft], names[fs]));
+            CONSUMABLES.add(item); BY_ID.put(id, item);
         }
     }
     public static final DeferredItem<RpgMaterialItem> FIOLE_RUNIQUE = material("fiole_runique", Rarity.COMMUN, "Récipient alchimique façonné à partir de Verdite et de poussière d'âme.");

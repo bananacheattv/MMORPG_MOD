@@ -50,6 +50,10 @@ public class PlayerData implements ValueIOSerializable {
     public int prestige;
     public int bonusTalentPoints;
     public final Map<String, Integer> talents = new LinkedHashMap<>();
+    /** Specialite : % d'XP deviee (0-50), XP de specialite et rangs des stats supplementaires. */
+    public int specPct;
+    public long specXp;
+    public final Map<String, Integer> spec = new LinkedHashMap<>();
     public final Set<String> bestiaryClaimed = new HashSet<>();
     public static final int SKILL_SLOTS = 6;
     private static final Codec<Map<String, Integer>> STR_INT_MAP = Codec.unboundedMap(Codec.STRING, Codec.INT);
@@ -224,7 +228,7 @@ public class PlayerData implements ValueIOSerializable {
         t.putLongArray("guild_buffs",guildBuffs);
         t.store("forgeRecipes",Codec.STRING.listOf(),new ArrayList<>(forgeRecipes));
         t.putInt("prestige",prestige);t.putInt("bonusTalentPoints",bonusTalentPoints);
-        t.store("talents",STR_INT_MAP,talents);t.store("bestiaryClaimed",Codec.STRING.listOf(),new ArrayList<>(bestiaryClaimed));
+        t.store("talents",STR_INT_MAP,talents);t.putInt("specPct",specPct);t.putLong("specXp",specXp);t.store("spec",STR_INT_MAP,spec);t.store("bestiaryClaimed",Codec.STRING.listOf(),new ArrayList<>(bestiaryClaimed));
         t.putString("class", playerClass.name());
         t.putInt("level", level);
         t.putLong("xp", xp);
@@ -288,7 +292,7 @@ public class PlayerData implements ValueIOSerializable {
         guildBuffs=t.getLongArray("guild_buffs").orElse(new long[4]);if(guildBuffs.length!=4)guildBuffs=new long[4];
         forgeRecipes.clear();forgeRecipes.addAll(t.read("forgeRecipes",Codec.STRING.listOf()).orElse(List.of()));
         prestige=Math.clamp(t.getIntOr("prestige",0),0,1);bonusTalentPoints=Math.max(0,t.getIntOr("bonusTalentPoints",0));
-        talents.clear();talents.putAll(t.read("talents",STR_INT_MAP).orElse(Map.of()));
+        talents.clear();talents.putAll(t.read("talents",STR_INT_MAP).orElse(Map.of()));specPct=Math.clamp(t.getIntOr("specPct",0),0,50);specXp=Math.max(0,t.getLongOr("specXp",0));spec.clear();spec.putAll(t.read("spec",STR_INT_MAP).orElse(Map.of()));
         bestiaryClaimed.clear();bestiaryClaimed.addAll(t.read("bestiaryClaimed",Codec.STRING.listOf()).orElse(List.of()));
         playerClass = PlayerClass.byName(t.getStringOr("class", "NONE"));
         level = Math.max(1, Math.min(LevelSystem.MAX_LEVEL, t.getIntOr("level", 1)));

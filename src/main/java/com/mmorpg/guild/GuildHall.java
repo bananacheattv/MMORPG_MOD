@@ -71,7 +71,7 @@ public final class GuildHall {
         var all=GuildExtras.catalog();
         for(int i=0;i<all.size();i++){var t=all.get(i);int x=-9+2*(i%10),z=r+(i<10?4:10);boolean earned=g.trophies.contains(t.id());
             j.add(c.getX()+x,100,c.getZ()+z,Blocks.CHISELED_DEEPSLATE);
-            if(earned){j.add(c.getX()+x,99,c.getZ()+z,Blocks.SEA_LANTERN);j.add(c.getX()+x,101,c.getZ()+z,t.boss()?(t.id().equals("BOSS9")?Blocks.DRAGON_HEAD:Blocks.SKELETON_SKULL):Blocks.GOLD_BLOCK);}}
+            if(earned){j.add(c.getX()+x,99,c.getZ()+z,Blocks.SEA_LANTERN);j.add(c.getX()+x,101,c.getZ()+z,t.boss()?Blocks.AIR:Blocks.GOLD_BLOCK);}}
     }
     public static void labels(ServerLevel level,GuildStore.Guild guild){
         var c=center(guild);String tag="aeloria_guild_"+guild.id;
@@ -84,7 +84,14 @@ public final class GuildHall {
         int hr=18+guild.hallLevel*3;text(level,c.offset(0,5,hr-1),"Salle des trophées",tag,.45f);
         var all=GuildExtras.catalog();for(int i=0;i<all.size();i++){var t=all.get(i);boolean earned=guild.trophies.contains(t.id());
             text(level,c.offset(-9+2*(i%10),3,hr+(i<10?4:10)),earned?t.label():"???\n"+t.hint(),tag,.2f);}
+        for(var entity:level.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,new net.minecraft.world.phys.AABB(c).inflate(70),e->e.entityTags().contains(tag)))entity.discard();
+        for(int i=0;i<all.size();i++){var t=all.get(i);if(t.boss()&&guild.trophies.contains(t.id()))trophy(level,c.offset(-9+2*(i%10),101,hr+4),Integer.parseInt(t.id().substring(4)),tag);}
         for(int i=0;i<10;i++)text(level,c.offset(-14+(i%5)*7,4,i<5?12:-14),Yggdrasil.cleared(guild,i)?Yggdrasil.ALL[i].name():"Gardien "+(i+1)+" · À conquérir",tag,.35f);
+    }
+    /** Trophée 3D (tête du gardien) posé sur son piédestal, tourné vers l'entrée de la salle. */
+    private static void trophy(ServerLevel level,BlockPos pos,int boss,String tag){
+        String data="{item:{id:\"mmorpg:trophee_boss_"+boss+"\",count:1},item_display:\"fixed\",Tags:[\""+tag+"\"],transformation:{translation:[0f,.75f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1.5f,1.5f,1.5f]}}";
+        level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput(),"summon minecraft:item_display "+(pos.getX()+.5)+" "+pos.getY()+" "+(pos.getZ()+.5)+" "+data);
     }
     private static void text(ServerLevel level,BlockPos pos,String label,String tag,float scale){
         String data="{text:{text:"+new com.google.gson.Gson().toJson(label)+",color:\"gold\"},billboard:\"center\",background:0,shadow:true,line_width:400,Tags:[\""+tag+"\"],transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:["+scale+"f,"+scale+"f,"+scale+"f]}}";
