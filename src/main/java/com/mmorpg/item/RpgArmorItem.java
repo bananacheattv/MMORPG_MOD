@@ -19,7 +19,7 @@ import net.minecraft.world.item.equipment.Equippable;
 import java.util.function.Consumer;
 
 /** Piece d'armure RPG. La protection est geree par la statistique Defense du systeme RPG. */
-public class RpgArmorItem extends Item implements RpgEquipment {
+public class RpgArmorItem extends Item implements RpgEquipment, ItemTooltips.HasCard {
     private final RpgItemDef def;
     private final String pieceLabel;
 
@@ -55,7 +55,12 @@ public class RpgArmorItem extends Item implements RpgEquipment {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        ItemTooltips.equipment(stack, def, pieceLabel, out);
+        tooltipCard(stack).lines(out);
+    }
+
+    @Override
+    public ItemTooltips.Card tooltipCard(ItemStack stack) {
+        return ItemTooltips.card(stack, def, pieceLabel);
     }
 
     @Override

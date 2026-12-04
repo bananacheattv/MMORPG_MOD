@@ -567,6 +567,19 @@ public final class DevShowcase {
             if (tick == 35) stop(mc);
             return;
         }
+        if (MODE.equals("infobulles")) {     // infobulles custom des objets du mod (une capture par objet)
+            String[] ids = {"masse_garde", "baton_archimage", "archimage_plastron", "arc_aube_divine", "acier_orc", "canne_pecheur", "bouteille_vide"};
+            if (tick == 5) mc.gui.setScreen(new TooltipShowcaseScreen());
+            if (mc.gui.screen() instanceof TooltipShowcaseScreen sc) {
+                int i = (tick - 20) / 25;
+                if (tick >= 20 && i < ids.length) {
+                    if ((tick - 20) % 25 == 0) sc.show(ids[i]);
+                    if ((tick - 20) % 25 == 12) shot(mc, "infobulle_" + ids[i]);
+                }
+                if (i >= ids.length) stop(mc);
+            }
+            return;
+        }
         if (MODE.equals("histoire")) {       // cinematique d'histoire principale
             if (tick == 5) mc.gui.setScreen(new com.mmorpg.client.screen.StorySceneScreen("hist_3"));
             if (tick == 45) shot(mc, "histoire_titre");
