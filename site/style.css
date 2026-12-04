@@ -2692,3 +2692,28 @@ body.is-menu-open {
     color: #000;
   }
 }
+
+/* Section « Le jeu » */
+.features__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.feature-card {
+  padding: 1.4rem 1.3rem;
+  background: var(--color-bg-raised);
+}
+.feature-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.1rem;
+  color: var(--color-gold-bright);
+}
+.feature-card__text {
+  margin: 0;
+  color: var(--color-text-muted, #b9b4a8);
+  line-height: 1.55;
+}
