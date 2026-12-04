@@ -60,7 +60,7 @@ public final class DevQuestEditorChecks {
             q.rewards.items.add(new QuestDef.ItemReward("minecraft:diamond",2));q.rewards.cosmetic="ailes_celestes";
             int rejected=0;
             for(var template:com.mmorpg.quest.DefaultQuests.create().entrySet()) if((template.getValue().npc.isEmpty()||directory.entry(template.getValue().npc)!=null)&&template.getValue().objectives.stream().noneMatch(o->o.type.equals("visit")&&o.navigation==null)) {try{QuestEditor.validate(template.getKey(),template.getValue(),directory);}catch(IllegalArgumentException ex){if(rejected++<5)com.mmorpg.MMORPG.LOGGER.warn("[QUEST EDITOR CHECKS] quete par defaut refusee par l'editeur : {} ({})",template.getKey(),ex.getMessage());}}
-            com.mmorpg.MMORPG.LOGGER.info("[QUEST EDITOR CHECKS] quetes par defaut refusees par le validateur : {}",rejected);
+            com.mmorpg.MMORPG.LOGGER.info("[QUEST EDITOR CHECKS] quetes par defaut refusees par le validateur : {}",rejected);check(rejected==0,"quêtes par défaut refusées par le validateur");
             var action=new CompoundTag();action.putString("action","save_quest");action.putString("id",questId);action.putString("json",QuestEditor.JSON.toJson(q));
             QuestEditor.action(fake,action);check(!ConfigManager.quests().containsKey(questId),"unauthorized save denied");
             QuestEditor.action(p,action);check(ConfigManager.quests().get(questId).description.equals(q.description),"save lore");

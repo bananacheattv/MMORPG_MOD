@@ -109,9 +109,9 @@ public final class QuestEditor {
             require(r!=null&&!r.equals(id)&&ConfigManager.quests().containsKey(r),"Quête préalable inconnue ou identique.");
             require(!dependsOn(r,id,new HashSet<>()),"Les prérequis créeraient une boucle entre les quêtes.");
         }
-        require(q.objectives!=null&&!q.objectives.isEmpty()&&q.objectives.size()<=16,"Ajoutez 1 à 16 objectifs.");
+        require(q.objectives!=null&&(!q.objectives.isEmpty()||q.lore!=null)&&q.objectives.size()<=16,"Ajoutez 1 à 16 objectifs.");   // les quêtes du lore peuvent n'avoir aucun objectif (scènes scriptées)
         for(var o:q.objectives) {
-            require(o!=null&&o.type!=null&&o.target!=null&&o.target.length()<=100&&o.count>=1&&o.count<=100000,"Objectif invalide.");
+            require(o!=null&&o.type!=null&&o.target!=null&&o.target.length()<=(o.type.equals("action")?200:100)&&o.count>=1&&o.count<=100000,"Objectif invalide.");
             if(o.navigation!=null){var n=o.navigation;require(n.backend!=null&&(n.backend.isEmpty()||Arrays.stream(NetworkConfig.Role.values()).anyMatch(role->role.name().equals(n.backend))),"Serveur du repère invalide.");require(n.dimension!=null&&Identifier.tryParse(n.dimension)!=null,"Dimension du repère invalide.");require(Double.isFinite(n.x)&&Double.isFinite(n.y)&&Double.isFinite(n.z)&&Math.abs(n.x)<=29999984&&Math.abs(n.z)<=29999984&&n.y>=-2048&&n.y<=2048,"Position du repère invalide.");}
             switch(o.type) {
                 case "talk" -> {
