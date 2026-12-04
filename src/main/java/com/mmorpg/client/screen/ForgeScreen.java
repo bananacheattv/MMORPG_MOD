@@ -133,7 +133,7 @@ public class ForgeScreen extends MmoScreen {
 
     @Override
     protected void renderOverlay(GuiGraphicsExtractor g, int mx, int my, float a) {
-        if (craft != null) craftButton = craft.render(g, font, left, top, pw, ph, a, mx, my);
+        if (craft != null) craftButton = craft.render(g, font, 0, 0, width, height, a, mx, my);
         if (intro != null) intro.render(g, font, width, height, a);
     }
 
@@ -149,6 +149,10 @@ public class ForgeScreen extends MmoScreen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        if (tab == ForgeRecipes.Category.ARMURES.ordinal()) {
+            if (x < left + SET_LIST_W + 12) scroll = Math.max(0, scroll - (int) Math.signum(sy));
+            return true;
+        }
         if (tab < ForgeRecipes.Category.values().length && x >= left + 232 && x < left + pw - 8
                 && y >= top + 46 && y < top + ph - 30) {
             detailScroll = Math.clamp(detailScroll - (int) Math.signum(sy) * 18, 0, detailMaxScroll);
@@ -205,7 +209,9 @@ public class ForgeScreen extends MmoScreen {
         g.item(new ItemStack(ModItems.PIECE_OR.get()), left + pw - 24 - font.width(goldTxt), top + 4);
         g.text(font, goldTxt, left + pw - 8 - font.width(goldTxt), top + 9, 0xFFFFD040, true);
         search.visible = tab < cats.length && !animating();
-        if (tab < cats.length) {
+        if (tab < cats.length && cats[tab] == ForgeRecipes.Category.ARMURES) {
+            renderSets(g, inv);
+        } else if (tab < cats.length) {
             renderRecipes(g, inv, cats[tab]);
         } else {
             renderUpgrade(g, inv);
@@ -218,6 +224,7 @@ public class ForgeScreen extends MmoScreen {
         int x0 = left + 8;
         int listTop = top + 70;
         int lw = 156;
+        search.setWidth(150);
         String filterLabel = classOnly ? "Ma classe" : "Toutes";
         button(g, left + 166, top + 51, 54, 16, filterLabel, true, classOnly ? 0xFF3A5A2A : 0xFF3B3350, () -> classOnly = !classOnly);
         List<ForgeRecipes.Recipe> list = new ArrayList<>();
@@ -334,6 +341,163 @@ public class ForgeScreen extends MmoScreen {
                 () -> startCraft(r, 1));
         button(g, dx + dw - 52, by, 46, 16, "x5", ok, 0xFF2A5A4A,
                 () -> startCraft(r, 5));
+    }
+
+    // ================================================================== panoplies (armures)
+
+    private static final int SET_LIST_W = 164;
+    private static String selectedSet;
+    private static int selectedPiece = 1;
+    private static final String[] PIECE_LABELS = {"Casque", "Plastron", "Jambières", "Bottes"};
+
+    /** Identifiant de panoplie d'une recette d'armure (resultat « set_piece »). */
+    private static String setOf(ForgeRecipes.Recipe r) {
+        for (String piece : com.mmorpg.item.ItemDefs.PIECES) {
+            if (r.result().endsWith("_" + piece)) return r.result().substring(0, r.result().length() - piece.length() - 1);
+        }
+        return r.result();
+    }
+
+    private static String setName(String setId) {
+        var set = com.mmorpg.item.ItemDefs.SETS.get(setId);
+        return set != null ? set.name() : setId;
+    }
+
+    /**
+     * Armures : panoplies a gauche ; au centre, les quatre pieces en arc (losanges) avec leurs prerequis juste dessous ;
+     * en bas, Forger la piece choisie (fleches pour changer de piece).
+     */
+    private void renderSets(GuiGraphicsExtractor g, Inventory inv) {
+        int x0 = left + 8, listTop = top + 70, lw = SET_LIST_W;
+        search.setWidth(lw - 58);
+        button(g, x0 + lw - 54, top + 51, 54, 16, classOnly ? "Ma classe" : "Toutes", true, classOnly ? 0xFF3A5A2A : 0xFF3B3350, () -> classOnly = !classOnly);
+        java.util.Map<String, ForgeRecipes.Recipe[]> sets = new java.util.LinkedHashMap<>();
+        String q = search.getValue().toLowerCase(Locale.ROOT).strip();
+        PlayerClass cls = ClientData.DATA.playerClass;
+        List<ForgeRecipes.Recipe> recipes = new ArrayList<>(ForgeRecipes.byCategory(ForgeRecipes.Category.ARMURES));
+        recipes.sort(java.util.Comparator.comparingInt(ForgeRecipes.Recipe::level).thenComparing(ForgeRecipes.Recipe::id));
+        for (ForgeRecipes.Recipe r : recipes) {
+            if (classOnly && r.playerClass() != PlayerClass.NONE && r.playerClass() != cls) continue;
+            String id = setOf(r);
+            if (!q.isEmpty() && !setName(id).toLowerCase(Locale.ROOT).contains(q)) continue;
+            ForgeRecipes.Recipe[] pieces = sets.computeIfAbsent(id, k -> new ForgeRecipes.Recipe[4]);
+            for (int i = 0; i < 4; i++) if (r.result().equals(id + "_" + com.mmorpg.item.ItemDefs.PIECES[i])) pieces[i] = r;
+        }
+        List<String> ids = new ArrayList<>(sets.keySet());
+        int rowH = 30, visible = (top + ph - 10 - listTop) / rowH;
+        scroll = Math.min(scroll, Math.max(0, ids.size() - visible));
+        if (selectedSet == null || !sets.containsKey(selectedSet)) selectedSet = ids.isEmpty() ? null : ids.get(0);
+        for (int i = 0; i < Math.min(visible, ids.size() - scroll); i++) {
+            String id = ids.get(i + scroll);
+            ForgeRecipes.Recipe[] pieces = sets.get(id);
+            ForgeRecipes.Recipe any = pieces[1] != null ? pieces[1] : java.util.Arrays.stream(pieces).filter(java.util.Objects::nonNull).findFirst().orElseThrow();
+            int ry = listTop + i * rowH;
+            Rarity rar = rarityOf(any.resultItem());
+            boolean sel = id.equals(selectedSet);
+            Ui.frame(g, x0, ry, lw, rowH - 2, rar.color, sel || hovered(x0, ry, lw, rowH - 2));
+            Ui.itemBox(g, font, new ItemStack(any.resultItem()), x0 + 2, ry + 2, rowH - 6);
+            g.text(font, font.plainSubstrByWidth(setName(id), lw - rowH - 24), x0 + rowH + 3, ry + 5, rar.color, false);
+            int ready = 0;
+            for (ForgeRecipes.Recipe p : pieces) if (p != null && canCraft(inv, p)) ready++;
+            Ui.scaledText(g, "Niv. " + any.level() + (ready > 0 ? "  ·  " + ready + " prête" + (ready > 1 ? "s" : "") : ""), x0 + rowH + 3, ry + 16, .75f,
+                    ClientData.DATA.level >= any.level() ? (ready > 0 ? Ui.GREEN : Ui.MUTED) : Ui.RED, false);
+            click(x0, ry, lw, rowH - 2, () -> selectedSet = id);
+        }
+        if (ids.isEmpty()) g.text(font, "Aucune panoplie.", x0 + 4, listTop + 4, Ui.MUTED, false);
+        if (ids.size() > visible) {
+            int track = visible * rowH - 2, thumb = Math.max(14, track * visible / ids.size());
+            int off = (track - thumb) * scroll / Math.max(1, ids.size() - visible);
+            g.fill(x0 + lw + 2, listTop + off, x0 + lw + 4, listTop + off + thumb, Ui.GOLD);
+        }
+
+        // ---- centre : les pieces en arc
+        int mx0 = x0 + lw + 10, mw = left + pw - 8 - mx0, my0 = top + 46, mh = top + ph - 8 - my0;
+        Ui.inset(g, mx0, my0, mw, mh);
+        if (selectedSet == null) return;
+        ForgeRecipes.Recipe[] pieces = sets.get(selectedSet);
+        var set = com.mmorpg.item.ItemDefs.SETS.get(selectedSet);
+        int setColor = set != null ? set.rarity().color : Ui.GOLD;
+        Ui.scaledText(g, setName(selectedSet).toUpperCase(Locale.ROOT), mx0 + mw / 2f, my0 + 6, 1.3f, setColor, true);
+        if (set != null) Ui.scaledText(g, font.plainSubstrByWidth(set.rarity().label + " · Niveau " + set.level() + (set.bonus4Text() != null && !set.bonus4Text().isBlank() ? " · 4 pièces : " + set.bonus4Text() : ""), Math.round((mw - 12) / .75f)),
+                mx0 + mw / 2f, my0 + 20, .75f, Ui.MUTED, true);
+        if (pieces[selectedPiece] == null) for (int i = 0; i < 4; i++) if (pieces[i] != null) { selectedPiece = i; break; }
+        float colW = mw / 4f;
+        int arcTop = my0 + 74, depth = 16;
+        // arc decoratif qui relie les pieces
+        for (int k = 0; k <= 60; k++) {
+            float u = k / 60f, px = mx0 + colW / 2 + u * colW * 3, d = (u - .5f) * 2;
+            g.fill(Math.round(px), Math.round(arcTop + depth * d * d), Math.round(px) + 1, Math.round(arcTop + depth * d * d) + 1, Ui.alpha(setColor, k % 3 == 0 ? .55f : .2f));
+        }
+        for (int i = 0; i < 4; i++) {
+            ForgeRecipes.Recipe r = pieces[i];
+            if (r == null) continue;
+            float d = (i - 1.5f) / 1.5f;
+            int cx = Math.round(mx0 + colW * (i + .5f)), cy = Math.round(arcTop + depth * d * d);
+            boolean sel = i == selectedPiece, over = Ui.in(mouseX, mouseY, cx - 28, cy - 28, 56, 56);
+            int half = sel ? 32 : 27;
+            Rarity rar = rarityOf(r.resultItem());
+            if (sel) for (int k = 4; k >= 1; k--) Ui.diamond(g, cx, cy, half + 2 + k * 2, Ui.withAlpha(rar.color & 0xFFFFFF, 22));
+            Ui.diamond(g, cx, cy, half + 2, sel ? rar.color : over ? 0xFFD8D0E8 : 0xFF8A8298);
+            Ui.diamond(g, cx, cy, half, 0xFF16121E);
+            Ui.diamond(g, cx, cy, half - 4, 0xFF221B2E);
+            ItemStack stack = new ItemStack(r.resultItem(), r.count());
+            float k = sel ? 2f : 1.65f;
+            g.pose().pushMatrix();
+            g.pose().translate(cx - 8 * k, cy - 8 * k);
+            g.pose().scale(k, k);
+            g.item(stack, 0, 0);
+            g.pose().popMatrix();
+            final int piece = i;
+            click(cx - 28, cy - 28, 56, 56, () -> selectedPiece = piece);
+            if (over) g.setTooltipForNextFrame(font, stack, mouseX, mouseY);
+            // prerequis juste dessous
+            int py = arcTop + depth + 48;
+            Ui.scaledText(g, PIECE_LABELS[i], cx, arcTop + depth + 34, .85f, sel ? rar.color : Ui.TEXT, true);
+            List<ItemStack> need = new ArrayList<>();
+            List<int[]> counts = new ArrayList<>();
+            for (ForgeRecipes.Ingredient ing : r.ingredients()) {
+                need.add(new ItemStack(ing.resolve()));
+                counts.add(new int[]{count(inv, ing.resolve()), ing.count()});
+            }
+            int perRow = Math.max(1, Math.min(4, (int) ((colW - 4) / 22)));
+            int rows = (need.size() + perRow - 1) / perRow;
+            for (int n = 0; n < need.size(); n++) {
+                int inRow = Math.min(perRow, need.size() - (n / perRow) * perRow);
+                int ix = Math.round(cx - inRow * 22 / 2f) + (n % perRow) * 22 + 3, iy = py + (n / perRow) * 27;
+                g.fill(ix - 2, iy - 2, ix + 18, iy + 18, 0x60000000);
+                g.item(need.get(n), ix, iy);
+                int[] c = counts.get(n);
+                Ui.scaledText(g, c[0] + "/" + c[1], ix + 8, iy + 19, .6f, c[0] >= c[1] ? Ui.GREEN : Ui.RED, true);
+                if (Ui.in(mouseX, mouseY, ix, iy, 16, 16)) g.setTooltipForNextFrame(font, need.get(n), mouseX, mouseY);
+            }
+            int gy = py + rows * 27 + 2;
+            if (r.gold() > 0) {
+                String gtxt = r.gold() + " or";
+                boolean okGold = ClientData.DATA.gold >= r.gold();
+                Ui.scaledText(g, gtxt, cx, gy, .75f, okGold ? 0xFFFFD040 : Ui.RED, true);
+                gy += 9;
+            }
+            if (ClientData.DATA.level < r.level()) Ui.scaledText(g, "Niveau " + r.level() + " requis", cx, gy, .7f, Ui.RED, true);
+            else if (!com.mmorpg.crafting.ForgeProgression.unlocked(ClientData.DATA, r)) Ui.scaledText(g, "Parchemin requis", cx, gy, .7f, Ui.RED, true);
+        }
+        // ---- bas : Forger la piece choisie
+        ForgeRecipes.Recipe cur = pieces[selectedPiece];
+        if (cur == null) return;
+        int bw = Math.min(200, mw - 80), bx = mx0 + (mw - bw) / 2, by = my0 + mh - 24;
+        boolean ok = canCraft(inv, cur);
+        button(g, bx - 26, by, 20, 18, "<", true, 0xFF3B3350, () -> stepPiece(pieces, -1));
+        button(g, bx + bw + 6, by, 20, 18, ">", true, 0xFF3B3350, () -> stepPiece(pieces, 1));
+        button(g, bx, by, bw, 18, "Forger : " + new ItemStack(cur.resultItem()).getHoverName().getString(), ok, 0xFFD0602A, () -> startCraft(cur, 1));
+    }
+
+    private static void stepPiece(ForgeRecipes.Recipe[] pieces, int d) {
+        for (int n = 1; n <= 4; n++) {
+            int i = Math.floorMod(selectedPiece + d * n, 4);
+            if (pieces[i] != null) {
+                selectedPiece = i;
+                return;
+            }
+        }
     }
 
     // ================================================================== amelioration

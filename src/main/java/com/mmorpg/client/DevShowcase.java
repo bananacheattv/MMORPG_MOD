@@ -439,7 +439,9 @@ public final class DevShowcase {
             if(tick==282)shot(mc,"lucky_rouleaux_attente");
             if(tick==290&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewResult();
             for(int k:new int[]{8,30,55,70,100})if(tick==290+k)shot(mc,"lucky_rouleaux_"+k);
-            if(tick==400)stop(mc);return;
+            if(tick==405){try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.ARMURES.ordinal());f=ForgeScreen.class.getDeclaredField("classOnly");f.setAccessible(true);f.set(null,false);}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
+            if(tick==460)shot(mc,"forge_armures");if(tick==470&&mc.gui.screen() instanceof ForgeScreen f)f.mouseScrolled(10,200,0,-3);if(tick==480)shot(mc,"forge_armures_defile");
+            if(tick==490)stop(mc);return;
         }
         if(MODE.equals("forge_outils")){
             if(mc.player==null||mc.level==null)return;tick++;
