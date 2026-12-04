@@ -92,7 +92,7 @@ public abstract class MmoScreen extends Screen {
 
     /** Barre de base du menu d'inventaire : toujours presente, sauf petites fenetres de dialogue. */
     protected boolean hasNav() {
-        return !compact();
+        return !compact() && navActive() != null;   // la barre d'icones n'apparait que sur les pages du menu
     }
 
     /** Illustration d'ambiance (pack d'art, textures/gui/illustrations/<nom>.png) peinte discretement dans le panneau. */

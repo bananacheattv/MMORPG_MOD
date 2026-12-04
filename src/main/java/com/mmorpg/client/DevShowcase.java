@@ -356,7 +356,7 @@ public final class DevShowcase {
         if(MODE.equals("guilde_hall")){
             if(mc.player==null||mc.level==null)return;tick++;if(tick<90)return;int frame=tick-90;
             if(frame==0){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();}
-            String[] places={"menu","keeper","keeper","hall"};boolean[] has={true,false,true,true};String[] names={"menu_resume","keeper_creation","keeper_guilde","hall_conseil"};
+            String[] places={"menu","menu","keeper","hall"};boolean[] has={true,false,true,true};String[] names={"menu_resume","menu_creation","keeper_guilde","hall_conseil"};
             for(int i=0;i<4;i++){
                 if(frame==10+i*30){var guild=new com.mmorpg.guild.GuildStore.Guild();guild.name="Les Veilleurs d’Aeloria";guild.level=4;guild.gold=25000;var self=new java.util.UUID(0,1);guild.members.put(self,new com.mmorpg.guild.GuildStore.Member(self,"Aeloria","CHEF"));
                     var data=new CompoundTag();data.putString("self",self.toString());data.putString("place",places[i]);if(has[i])data.putString("guild",new com.google.gson.Gson().toJson(guild));mc.gui.setScreen(new com.mmorpg.client.screen.GuildScreen(data));}

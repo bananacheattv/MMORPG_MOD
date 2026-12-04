@@ -50,11 +50,11 @@ public final class GuildScreen extends MmoScreen {
     private void visible(EditBox f){f.visible=true;f.active=true;}
     /** Résumé en lecture seule : les options de guilde se font dans le hall. */
     private void summary(GuiGraphicsExtractor g,boolean keeper){
-        if(guild==null){text(g,"Tu n’as pas de guilde.",left+12,top+50,Ui.TEXT);Ui.wrap(g,"Va voir Élyra, la gardienne des guildes, au hub : elle fonde les guildes et reçoit les invitations.",left+12,top+70,pw-24,Ui.MUTED);return;}
+        if(guild==null){noGuild(g);return;}
         var me=guild.members.get(self);text(g,"Rang : "+(me==null?"—":me.rank)+" · "+guild.members.size()+" / 50 membres",left+12,top+50,Ui.TEXT);
         text(g,"Banque : "+guild.gold+" or · XP "+guild.xp+" / "+Yggdrasil.xpRequired(guild.level),left+12,top+66,Ui.TEXT);
         Ui.wrap(g,keeper?"Toutes les options de guilde (membres, rangs, banque, quêtes, boss, améliorations) se font dans ton hall.":"Rendez-vous au hall de guilde : membres, rangs, banque, quêtes, boss et améliorations s’y gèrent. Élyra, au hub, t’y conduit.",left+12,top+92,pw-24,Ui.GOLD);
-        if(keeper)button(g,left+12,top+140,pw-24,20,"Rejoindre le hall de guilde",true,Ui.GREEN,()->{send("hall");onClose();});}
+        button(g,left+12,top+140,pw-24,20,"Aller au hall de guilde",true,Ui.GREEN,()->{send("hall");onClose();});}
     private void noGuild(GuiGraphicsExtractor g){text(g,"Crée une guilde ou accepte une invitation.",left+12,top+43,Ui.TEXT);visible(name);button(g,left+12,top+90,pw-24,18,"Fonder ma guilde",!name.getValue().isBlank(),Ui.GREEN,()->send("create",t->t.putString("name",name.getValue())));
         var invites=data.getListOrEmpty("invites");int rows=Math.max(1,(ph-162)/23);for(int i=0;i<rows&&i+page*rows<invites.size();i++){var invite=invites.getCompoundOrEmpty(i+page*rows);int y=top+118+i*23;String id=invite.getStringOr("id","");text(g,invite.getStringOr("name",""),left+12,y+4,Ui.TEXT);button(g,left+pw-148,y,65,18,"Accepter",true,Ui.GREEN,()->send("accept",t->t.putString("target",id)));button(g,left+pw-78,y,65,18,"Refuser",true,Ui.RED,()->send("decline",t->t.putString("target",id)));}}
     private void home(GuiGraphicsExtractor g){text(g,guild.members.size()+" / 50 membres · Banque : "+guild.gold+" or",left+12,top+53,Ui.TEXT);text(g,"XP de guilde : "+guild.xp+" / "+Yggdrasil.xpRequired(guild.level),left+12,top+70,Ui.TEXT);
