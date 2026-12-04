@@ -7,7 +7,7 @@ if(!fs.existsSync(path.join(out,'export-report.json'))||!fs.existsSync(path.join
 const properties=fs.readFileSync(path.join(runtime,'server.properties'),'utf8');
 if(!properties.includes('server-port=25686')||!properties.includes('server-ip=127.0.0.1'))throw Error('Refusing non-isolated runtime');
 const log=fs.createWriteStream(path.join(out,'native-import.log'),{flags:'a'});
-const child=spawn(java,['-Xms512M','-Xmx4G','-Dmmorpg.preloadRadius=0','-XX:ActiveProcessorCount=4','@libraries/net/neoforged/neoforge/26.3.0.39-beta/win_args.txt','nogui'],{cwd:runtime,windowsHide:true,stdio:['pipe','pipe','pipe']});
+const child=spawn(java,['-Xms512M','-Xmx4G','-Dmmorpg.preloadRadius=0','-XX:ActiveProcessorCount=4','@libraries/net/neoforged/neoforge/26.3.0.39-beta/'+(process.platform==='win32'?'win':'unix')+'_args.txt','nogui'],{cwd:runtime,windowsHide:true,stdio:['pipe','pipe','pipe']});
 fs.writeFileSync(path.join(runtime,'builder.pid'),String(child.pid));
 const send=s=>child.stdin.write(s+'\n');
 let ready=false,verification=false,finished=false,buffer='',report={started:new Date().toISOString(),runtime,imported:false,verified:false};
@@ -21,10 +21,10 @@ function onLine(line){
   }
   if(/Import termin/.test(line)&&!verification){report.imported=true;verification=true;send('aeloriaimport verify');}
   if(/V.rification termin.e/.test(line)){
-    report.verification=line;report.verified=/0 diff.rence\(s\) sur 100 secteur/.test(line);
+    report.verification=line;report.verified=/: 0 diff.rence\(s\) sur (100|400) secteur/.test(line);
     if(!report.verified){report.error='Nonzero native comparison';finish();return;}
     report.completed=new Date().toISOString();
-    ['worldborder center 0 0','worldborder set 800','worldborder warning distance 12','setworldspawn 0 84 0'].forEach(send);
+    ['worldborder center 0 0','worldborder set '+(2*JSON.parse(fs.readFileSync(path.join(out,'map.json'),'utf8')).dimensions[0]/2),'worldborder warning distance 12','setworldspawn 0 84 0'].forEach(send);
     const meta=JSON.parse(fs.readFileSync(path.join(out,'map.json'),'utf8'));
     // Block entities are intentionally not imported by AeloriaImport. Apply each sign after verification.
     let i=0;const signs=()=>{

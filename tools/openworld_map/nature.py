@@ -2,7 +2,7 @@
 import math, random, json
 from pathlib import Path
 import numpy as np
-from world import SEED, REGIONS
+from world import SEED, REGIONS, HALF, SIZE
 from architecture import crystal, farm, sign, lamp
 
 
@@ -58,12 +58,12 @@ def local_pad(w,x,z,r,y,top):
             xx,zz=x+dx,z+dz;old=w.ground(xx,zz)
             w.box(xx,min(old,y)-3,zz,xx,y,zz,'dirt')
             if old>y:w.box(xx,y+1,zz,xx,old+3,zz,'air')
-            w.put(xx,y,zz,top);w.height[zz+400,xx+400]=y
+            w.put(xx,y,zz,top);w.height[zz+HALF,xx+HALF]=y
     w.reserve(x,z,r+2)
 
 
 def farms(w):
-    for x,z,rid in [(-176,58,0),(-289,64,0),(118,252,1),(-148,-213,2),(166,-170,3),(309,135,4)]:
+    for x,z,rid in [(-352,116,0),(-578,128,0),(236,504,1),(-296,-426,2),(332,-340,3),(618,270,4)]:
         y=w.ground(x,z);local_pad(w,x,z,16,y,'dirt')
         farm(w,x,y,z,rid)
         w.poi('Jardins de '+REGIONS[rid].split(' ')[0],'jardin',x,z,y+1,REGIONS[rid])
@@ -98,14 +98,14 @@ def mine(w,x,z,rid,name,dx=0,dz=1):
 def wilderness(w):
     rng=random.Random(SEED+79)
     print('Forêts, marais, rochers, cristaux et sous-bois...',flush=True)
-    occupied=np.zeros((800,800),bool)
+    occupied=np.zeros((SIZE,SIZE),bool)
     count={}
     # Jittered grid and density fields retain open hunting grounds around woods.
-    for gz in range(-366,367,8):
-        for gx in range(-366,367,8):
-            x=gx+rng.randint(-3,3);z=gz+rng.randint(-3,3);ix=x+400;iz=z+400
+    for gz in range(-HALF+34,HALF-33,8):
+        for gx in range(-HALF+34,HALF-33,8):
+            x=gx+rng.randint(-3,3);z=gz+rng.randint(-3,3);ix=x+HALF;iz=z+HALF
             if w.reserved[iz-6:iz+7,ix-6:ix+7].any() or occupied[iz-4:iz+5,ix-4:ix+5].any():continue
-            y=w.ground(x,z);rid=w.region(x,z)
+            y=w.ground(x,z);rid=int(w.pick[iz,ix])
             if y<64 or w.water[iz,ix]>y or abs(w.ground(x+4,z)-y)>5:continue
             p=[.68,.33,.62,.19,.29][rid]
             if rng.random()>p:continue
@@ -119,8 +119,8 @@ def wilderness(w):
                 h=rng.randint(3,6);w.box(x,y+1,z,x,y+h,z,'cactus');kind='cactus'
             else:crystal(w,x,y+1,z,rng.randint(2,3),rng.randint(6,12));kind='cristal naturel'
             occupied[iz-5:iz+6,ix-5:ix+6]=True;count[kind]=count.get(kind,0)+1
-    for _ in range(1350):
-        x=rng.randint(-367,367);z=rng.randint(-367,367);ix=x+400;iz=z+400;y=w.ground(x,z);rid=w.region(x,z)
+    for _ in range(5400):
+        x=rng.randint(-HALF+33,HALF-33);z=rng.randint(-HALF+33,HALF-33);ix=x+HALF;iz=z+HALF;y=w.ground(x,z);rid=int(w.pick[iz,ix])
         if w.reserved[iz-4:iz+5,ix-4:ix+5].any() or occupied[iz,ix] or y<64:continue
         r=rng.randint(2,5);h=rng.randint(2,4)
         material=['mossy_cobblestone','cobbled_deepslate','packed_ice','red_sandstone','blackstone'][rid]
@@ -130,26 +130,26 @@ def wilderness(w):
         count['rocher']=count.get('rocher',0)+1
     plants=[['short_grass','fern','dandelion','poppy','azure_bluet','oxeye_daisy'],
             ['brown_mushroom','red_mushroom','dead_bush'],['fern','short_grass'],['dead_bush'],['end_rod[facing=up]','small_amethyst_bud[facing=up]']]
-    for _ in range(41000):
-        x=rng.randint(-375,375);z=rng.randint(-375,375);ix=x+400;iz=z+400
+    for _ in range(164000):
+        x=rng.randint(-HALF+25,HALF-25);z=rng.randint(-HALF+25,HALF-25);ix=x+HALF;iz=z+HALF
         if w.reserved[iz,ix]:continue
-        y=w.ground(x,z);rid=w.region(x,z)
+        y=w.ground(x,z);rid=int(w.pick[iz,ix])
         if y<64 or w.get(x,y+1,z)!='minecraft:air':continue
         surface=w.get(x,y,z)
         if rid in [0,1] and surface not in ['minecraft:grass_block','minecraft:podzol','minecraft:coarse_dirt','minecraft:mud']:continue
         if rid==2 and surface!='minecraft:grass_block':continue
         w.put(x,y+1,z,rng.choice(plants[rid]));count['plante']=count.get('plante',0)+1
     # Water plants stay on water, with reeds rooted in the adjacent mud bank.
-    for _ in range(1900):
-        x=rng.randint(-360,-130);z=rng.randint(130,330);ix=x+400;iz=z+400
+    for _ in range(7600):
+        x=rng.randint(-720,-260);z=rng.randint(260,660);ix=x+HALF;iz=z+HALF
         if w.reserved[iz,ix] or not w.swamp[iz,ix]:continue
         if w.get(x,62,z)=='minecraft:water[level=0]':w.put(x,63,z,'lily_pad')
         elif w.ground(x,z) in [62,63] and w.get(x,w.ground(x,z)+1,z)=='minecraft:air' and w.get(x,w.ground(x,z),z) in ('minecraft:mud','minecraft:dirt','minecraft:coarse_dirt','minecraft:sand','minecraft:podzol','minecraft:grass_block') \
                 and any(w.get(x+dx,w.ground(x,z),z+dz)=='minecraft:water[level=0]' for dx,dz in ((1,0),(-1,0),(0,1),(0,-1))):
             g=w.ground(x,z);w.box(x,g+1,z,x,g+rng.randint(2,4),z,'sugar_cane')
     # Fallen logs and fern clusters give clearings a less uniform surface.
-    for _ in range(70):
-        x=rng.randint(-355,-55);z=rng.randint(-60,320);ix=x+400;iz=z+400
+    for _ in range(280):
+        x=rng.randint(-710,-110);z=rng.randint(-120,640);ix=x+HALF;iz=z+HALF
         if w.reserved[iz-6:iz+7,ix-6:ix+7].any() or w.region(x,z)!=0:continue
         y=w.ground(x,z)
         if y>64:w.box(x,y+1,z,x+5,y+1,z,'oak_log[axis=x]');w.put(x+2,y+2,z,'brown_mushroom')
@@ -158,12 +158,12 @@ def wilderness(w):
 
 def polish(w):
     farms(w)
-    mine(w,-322,130,0,'Galerie des Racines',dx=1,dz=0)
-    mine(w,-105,-280,2,'Mine du Givre',dx=0,dz=-1)
-    mine(w,140,-315,3,'Fonderie des Cendres',dx=1,dz=0)
-    mine(w,342,210,4,'Géode des Échos',dx=-1,dz=0)
+    mine(w,-644,260,0,'Galerie des Racines',dx=1,dz=0)
+    mine(w,-210,-560,2,'Mine du Givre',dx=0,dz=-1)
+    mine(w,280,-630,3,'Fonderie des Cendres',dx=1,dz=0)
+    mine(w,684,420,4,'Géode des Échos',dx=-1,dz=0)
     # Reserve the caldera and its lava channels before vegetation.
-    w.reserve(265,-310,78)
+    w.reserve(530,-620,120)
     # Quest NPCs (world_npcs.json) stay in clear ground: no tree or boulder may grow on their spot.
     npcs=Path(__file__).resolve().parents[2]/'src/main/resources/data/mmorpg/lore/world_npcs.json'
     if npcs.exists():

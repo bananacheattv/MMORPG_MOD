@@ -1,0 +1,2306 @@
+{
+  "border": 1600,
+  "samples": [
+    {
+      "x": 0,
+      "y": 83,
+      "z": 0,
+      "state": "minecraft:gold_block",
+      "name": "Aéloria — Place des Horizons"
+    },
+    {
+      "x": -27,
+      "y": 83,
+      "z": -23,
+      "state": "minecraft:spruce_planks",
+      "name": "Taverne"
+    },
+    {
+      "x": -10,
+      "y": 83,
+      "z": -29,
+      "state": "minecraft:spruce_planks",
+      "name": "Atelier"
+    },
+    {
+      "x": 12,
+      "y": 83,
+      "z": -29,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": 29,
+      "y": 83,
+      "z": -16,
+      "state": "minecraft:spruce_planks",
+      "name": "Écuries"
+    },
+    {
+      "x": 29,
+      "y": 83,
+      "z": 6,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": 25,
+      "y": 83,
+      "z": 27,
+      "state": "minecraft:spruce_planks",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": 5,
+      "y": 83,
+      "z": 29,
+      "state": "minecraft:spruce_planks",
+      "name": "Forge"
+    },
+    {
+      "x": -16,
+      "y": 83,
+      "z": 27,
+      "state": "minecraft:spruce_planks",
+      "name": "Réserve"
+    },
+    {
+      "x": -29,
+      "y": 83,
+      "z": 10,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": -29,
+      "y": 83,
+      "z": -7,
+      "state": "minecraft:spruce_planks",
+      "name": "Vigie"
+    },
+    {
+      "x": -460,
+      "y": 83,
+      "z": 90,
+      "state": "minecraft:mossy_stone_bricks",
+      "name": "Clairbois"
+    },
+    {
+      "x": -487,
+      "y": 83,
+      "z": 67,
+      "state": "minecraft:spruce_planks",
+      "name": "Taverne"
+    },
+    {
+      "x": -470,
+      "y": 83,
+      "z": 61,
+      "state": "minecraft:spruce_planks",
+      "name": "Atelier"
+    },
+    {
+      "x": -448,
+      "y": 83,
+      "z": 61,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": -431,
+      "y": 83,
+      "z": 74,
+      "state": "minecraft:spruce_planks",
+      "name": "Écuries"
+    },
+    {
+      "x": -431,
+      "y": 83,
+      "z": 96,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": -435,
+      "y": 83,
+      "z": 117,
+      "state": "minecraft:spruce_planks",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": -455,
+      "y": 83,
+      "z": 119,
+      "state": "minecraft:spruce_planks",
+      "name": "Forge"
+    },
+    {
+      "x": -476,
+      "y": 83,
+      "z": 117,
+      "state": "minecraft:spruce_planks",
+      "name": "Réserve"
+    },
+    {
+      "x": -489,
+      "y": 83,
+      "z": 100,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": -489,
+      "y": 83,
+      "z": 83,
+      "state": "minecraft:spruce_planks",
+      "name": "Vigie"
+    },
+    {
+      "x": -490,
+      "y": 65,
+      "z": 440,
+      "state": "minecraft:mossy_stone_bricks",
+      "name": "Brumevert"
+    },
+    {
+      "x": -510,
+      "y": 65,
+      "z": 423,
+      "state": "minecraft:spruce_planks",
+      "name": "Taverne"
+    },
+    {
+      "x": -489,
+      "y": 65,
+      "z": 417,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Atelier"
+    },
+    {
+      "x": -470,
+      "y": 65,
+      "z": 424,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": -467,
+      "y": 65,
+      "z": 448,
+      "state": "minecraft:spruce_planks",
+      "name": "Écuries"
+    },
+    {
+      "x": -487,
+      "y": 65,
+      "z": 463,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": -509,
+      "y": 65,
+      "z": 457,
+      "state": "minecraft:spruce_planks",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": 140,
+      "y": 82,
+      "z": 490,
+      "state": "minecraft:cobbled_deepslate",
+      "name": "Veillepierre"
+    },
+    {
+      "x": 113,
+      "y": 82,
+      "z": 467,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Taverne"
+    },
+    {
+      "x": 130,
+      "y": 82,
+      "z": 461,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Atelier"
+    },
+    {
+      "x": 152,
+      "y": 82,
+      "z": 461,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": 169,
+      "y": 82,
+      "z": 474,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Écuries"
+    },
+    {
+      "x": 169,
+      "y": 82,
+      "z": 496,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Maison"
+    },
+    {
+      "x": 165,
+      "y": 82,
+      "z": 517,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": 145,
+      "y": 82,
+      "z": 519,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Forge"
+    },
+    {
+      "x": 124,
+      "y": 82,
+      "z": 517,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Réserve"
+    },
+    {
+      "x": 111,
+      "y": 82,
+      "z": 500,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Maison"
+    },
+    {
+      "x": 111,
+      "y": 82,
+      "z": 483,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Vigie"
+    },
+    {
+      "x": -400,
+      "y": 112,
+      "z": -370,
+      "state": "minecraft:stone_bricks",
+      "name": "Boréalis"
+    },
+    {
+      "x": -427,
+      "y": 112,
+      "z": -393,
+      "state": "minecraft:spruce_planks",
+      "name": "Taverne"
+    },
+    {
+      "x": -410,
+      "y": 112,
+      "z": -399,
+      "state": "minecraft:spruce_planks",
+      "name": "Atelier"
+    },
+    {
+      "x": -388,
+      "y": 112,
+      "z": -399,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": -371,
+      "y": 112,
+      "z": -386,
+      "state": "minecraft:spruce_planks",
+      "name": "Écuries"
+    },
+    {
+      "x": -371,
+      "y": 112,
+      "z": -364,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": -375,
+      "y": 112,
+      "z": -343,
+      "state": "minecraft:spruce_planks",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": -395,
+      "y": 112,
+      "z": -341,
+      "state": "minecraft:spruce_planks",
+      "name": "Forge"
+    },
+    {
+      "x": -416,
+      "y": 112,
+      "z": -343,
+      "state": "minecraft:spruce_planks",
+      "name": "Réserve"
+    },
+    {
+      "x": -429,
+      "y": 112,
+      "z": -360,
+      "state": "minecraft:spruce_planks",
+      "name": "Maison"
+    },
+    {
+      "x": -429,
+      "y": 112,
+      "z": -377,
+      "state": "minecraft:spruce_planks",
+      "name": "Vigie"
+    },
+    {
+      "x": 420,
+      "y": 92,
+      "z": -350,
+      "state": "minecraft:red_sandstone",
+      "name": "Sahr-Éclat"
+    },
+    {
+      "x": 393,
+      "y": 92,
+      "z": -373,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Taverne"
+    },
+    {
+      "x": 410,
+      "y": 92,
+      "z": -379,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Atelier"
+    },
+    {
+      "x": 432,
+      "y": 92,
+      "z": -379,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": 449,
+      "y": 92,
+      "z": -366,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Écuries"
+    },
+    {
+      "x": 449,
+      "y": 92,
+      "z": -344,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Maison"
+    },
+    {
+      "x": 445,
+      "y": 92,
+      "z": -323,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": 425,
+      "y": 92,
+      "z": -321,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Forge"
+    },
+    {
+      "x": 404,
+      "y": 92,
+      "z": -323,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Réserve"
+    },
+    {
+      "x": 391,
+      "y": 92,
+      "z": -340,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Maison"
+    },
+    {
+      "x": 391,
+      "y": 92,
+      "z": -357,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Vigie"
+    },
+    {
+      "x": 520,
+      "y": 108,
+      "z": 290,
+      "state": "minecraft:polished_deepslate",
+      "name": "Astréon"
+    },
+    {
+      "x": 493,
+      "y": 108,
+      "z": 267,
+      "state": "minecraft:polished_blackstone",
+      "name": "Taverne"
+    },
+    {
+      "x": 510,
+      "y": 108,
+      "z": 261,
+      "state": "minecraft:polished_blackstone",
+      "name": "Atelier"
+    },
+    {
+      "x": 532,
+      "y": 108,
+      "z": 261,
+      "state": "minecraft:polished_blackstone",
+      "name": "Maison des cartes"
+    },
+    {
+      "x": 549,
+      "y": 108,
+      "z": 274,
+      "state": "minecraft:polished_blackstone",
+      "name": "Écuries"
+    },
+    {
+      "x": 549,
+      "y": 108,
+      "z": 296,
+      "state": "minecraft:polished_blackstone",
+      "name": "Maison"
+    },
+    {
+      "x": 545,
+      "y": 108,
+      "z": 317,
+      "state": "minecraft:polished_blackstone",
+      "name": "Bibliothèque"
+    },
+    {
+      "x": 525,
+      "y": 108,
+      "z": 319,
+      "state": "minecraft:polished_blackstone",
+      "name": "Forge"
+    },
+    {
+      "x": 504,
+      "y": 108,
+      "z": 317,
+      "state": "minecraft:polished_blackstone",
+      "name": "Réserve"
+    },
+    {
+      "x": 491,
+      "y": 108,
+      "z": 300,
+      "state": "minecraft:polished_blackstone",
+      "name": "Maison"
+    },
+    {
+      "x": 491,
+      "y": 108,
+      "z": 283,
+      "state": "minecraft:polished_blackstone",
+      "name": "Vigie"
+    },
+    {
+      "x": -630,
+      "y": 86,
+      "z": -10,
+      "state": "minecraft:mossy_stone_bricks",
+      "name": "Arbre-sanctuaire de Sylveronce"
+    },
+    {
+      "x": 110,
+      "y": 91,
+      "z": 637,
+      "state": "minecraft:stone_bricks",
+      "name": "Abbaye des Veilleurs et crypte funéraire"
+    },
+    {
+      "x": -470,
+      "y": 148,
+      "z": -570,
+      "state": "minecraft:blue_ice",
+      "name": "Citadelle du Souffle boréal"
+    },
+    {
+      "x": 600,
+      "y": 105,
+      "z": -74,
+      "state": "minecraft:sandstone_stairs[facing=north]",
+      "name": "Temple du Soleil brisé"
+    },
+    {
+      "x": 560,
+      "y": 124,
+      "z": 608,
+      "state": "minecraft:polished_blackstone_brick_stairs[facing=north]",
+      "name": "Observatoire des Constellations"
+    },
+    {
+      "x": -260,
+      "y": 81,
+      "z": 260,
+      "state": "minecraft:mossy_stone_bricks",
+      "name": "Cercle des druides"
+    },
+    {
+      "x": -680,
+      "y": 68,
+      "z": 310,
+      "state": "minecraft:mossy_stone_bricks",
+      "name": "Tour des Roseaux"
+    },
+    {
+      "x": -330,
+      "y": 70,
+      "z": 650,
+      "state": "minecraft:spruce_planks",
+      "name": "Refuge"
+    },
+    {
+      "x": -330,
+      "y": 70,
+      "z": 650,
+      "state": "minecraft:spruce_planks",
+      "name": "Moulin des Brumes"
+    },
+    {
+      "x": -70,
+      "y": 79,
+      "z": 640,
+      "state": "minecraft:cobbled_deepslate",
+      "name": "Ossuaire des Errants"
+    },
+    {
+      "x": 310,
+      "y": 74,
+      "z": 660,
+      "state": "minecraft:cobbled_deepslate",
+      "name": "Chapelle effondrée"
+    },
+    {
+      "x": 220,
+      "y": 88,
+      "z": 310,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Refuge"
+    },
+    {
+      "x": 220,
+      "y": 88,
+      "z": 310,
+      "state": "minecraft:dark_oak_planks",
+      "name": "Camp des Veilleurs"
+    },
+    {
+      "x": -210,
+      "y": 112,
+      "z": -640,
+      "state": "minecraft:stone_bricks",
+      "name": "Phare du Glacier"
+    },
+    {
+      "x": -630,
+      "y": 113,
+      "z": -300,
+      "state": "minecraft:stone_bricks",
+      "name": "Entrée des mines boréales"
+    },
+    {
+      "x": -160,
+      "y": 98,
+      "z": -320,
+      "state": "minecraft:spruce_planks",
+      "name": "Refuge"
+    },
+    {
+      "x": -160,
+      "y": 98,
+      "z": -320,
+      "state": "minecraft:spruce_planks",
+      "name": "Refuge des cols"
+    },
+    {
+      "x": 230,
+      "y": 85,
+      "z": -620,
+      "state": "minecraft:red_sandstone",
+      "name": "Caravane de l’Oasis"
+    },
+    {
+      "x": 690,
+      "y": 88,
+      "z": -380,
+      "state": "minecraft:red_sandstone",
+      "name": "Tour du Vent de cuivre"
+    },
+    {
+      "x": 280,
+      "y": 84,
+      "z": -190,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Refuge"
+    },
+    {
+      "x": 280,
+      "y": 84,
+      "z": -190,
+      "state": "minecraft:smooth_sandstone",
+      "name": "Porte des Dunes"
+    },
+    {
+      "x": 660,
+      "y": 80,
+      "z": 130,
+      "state": "minecraft:polished_deepslate",
+      "name": "Éclat du Zénith"
+    },
+    {
+      "x": 320,
+      "y": 95,
+      "z": 400,
+      "state": "minecraft:polished_deepslate",
+      "name": "Ruines de la Veille astrale"
+    },
+    {
+      "x": 690,
+      "y": 100,
+      "z": 700,
+      "state": "minecraft:polished_blackstone",
+      "name": "Refuge"
+    },
+    {
+      "x": 690,
+      "y": 100,
+      "z": 700,
+      "state": "minecraft:polished_blackstone",
+      "name": "Dernier fanal"
+    },
+    {
+      "x": -259,
+      "y": 86,
+      "z": -50,
+      "state": "minecraft:stone_bricks",
+      "name": "Pont des pèlerins"
+    },
+    {
+      "x": -359,
+      "y": 75,
+      "z": 320,
+      "state": "minecraft:stone_bricks",
+      "name": "Pont des pèlerins"
+    },
+    {
+      "x": -644,
+      "y": 73,
+      "z": 260,
+      "state": "minecraft:cobblestone",
+      "name": "Galerie des Racines"
+    },
+    {
+      "x": -210,
+      "y": 117,
+      "z": -560,
+      "state": "minecraft:cobblestone",
+      "name": "Mine du Givre"
+    },
+    {
+      "x": 280,
+      "y": 82,
+      "z": -630,
+      "state": "minecraft:cobblestone",
+      "name": "Fonderie des Cendres"
+    },
+    {
+      "x": 684,
+      "y": 99,
+      "z": 420,
+      "state": "minecraft:cobblestone",
+      "name": "Géode des Échos"
+    }
+  ],
+  "biomes": [
+    {
+      "x": -600,
+      "y": 90,
+      "z": 160,
+      "biome": "minecraft:forest"
+    },
+    {
+      "x": -490,
+      "y": 90,
+      "z": 480,
+      "biome": "minecraft:swamp"
+    },
+    {
+      "x": 110,
+      "y": 90,
+      "z": 640,
+      "biome": "minecraft:dark_forest"
+    },
+    {
+      "x": -470,
+      "y": 90,
+      "z": -600,
+      "biome": "minecraft:frozen_peaks"
+    },
+    {
+      "x": 470,
+      "y": 90,
+      "z": -410,
+      "biome": "minecraft:desert"
+    },
+    {
+      "x": 560,
+      "y": 90,
+      "z": 570,
+      "biome": "minecraft:end_highlands"
+    },
+    {
+      "x": 0,
+      "y": 90,
+      "z": 0,
+      "biome": "minecraft:plains"
+    },
+    {
+      "x": -660,
+      "y": 90,
+      "z": 170,
+      "biome": "minecraft:forest"
+    },
+    {
+      "x": -640,
+      "y": 90,
+      "z": 500,
+      "biome": "minecraft:swamp"
+    },
+    {
+      "x": -400,
+      "y": 90,
+      "z": 200,
+      "biome": "minecraft:forest"
+    },
+    {
+      "x": 200,
+      "y": 90,
+      "z": 590,
+      "biome": "minecraft:dark_forest"
+    },
+    {
+      "x": -50,
+      "y": 90,
+      "z": 530,
+      "biome": "minecraft:dark_forest"
+    },
+    {
+      "x": -100,
+      "y": 90,
+      "z": -680,
+      "biome": "minecraft:snowy_plains"
+    },
+    {
+      "x": -640,
+      "y": 90,
+      "z": -500,
+      "biome": "minecraft:frozen_peaks"
+    },
+    {
+      "x": -120,
+      "y": 90,
+      "z": -210,
+      "biome": "minecraft:snowy_plains"
+    },
+    {
+      "x": 260,
+      "y": 90,
+      "z": -520,
+      "biome": "minecraft:desert"
+    },
+    {
+      "x": 240,
+      "y": 90,
+      "z": -310,
+      "biome": "minecraft:desert"
+    },
+    {
+      "x": 600,
+      "y": 90,
+      "z": -340,
+      "biome": "minecraft:desert"
+    },
+    {
+      "x": 470,
+      "y": 90,
+      "z": -150,
+      "biome": "minecraft:desert"
+    },
+    {
+      "x": 370,
+      "y": 90,
+      "z": 330,
+      "biome": "minecraft:end_highlands"
+    },
+    {
+      "x": 700,
+      "y": 90,
+      "z": 260,
+      "biome": "minecraft:end_highlands"
+    },
+    {
+      "x": 660,
+      "y": 90,
+      "z": 500,
+      "biome": "minecraft:end_highlands"
+    }
+  ],
+  "signs": [
+    {
+      "x": -24,
+      "y": 84,
+      "z": -15,
+      "lines": [
+        "Taverne",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -7,
+      "y": 84,
+      "z": -19,
+      "lines": [
+        "Atelier",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 15,
+      "y": 84,
+      "z": -21,
+      "lines": [
+        "Maison des cartes",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 19,
+      "y": 84,
+      "z": -13,
+      "lines": [
+        "Écuries",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 21,
+      "y": 84,
+      "z": 9,
+      "lines": [
+        "Maison",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 22,
+      "y": 84,
+      "z": 17,
+      "lines": [
+        "Bibliothèque",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 2,
+      "y": 84,
+      "z": 21,
+      "lines": [
+        "Forge",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -19,
+      "y": 84,
+      "z": 17,
+      "lines": [
+        "Réserve",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -21,
+      "y": 84,
+      "z": 7,
+      "lines": [
+        "Maison",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -19,
+      "y": 84,
+      "z": -10,
+      "lines": [
+        "Vigie",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 0,
+      "y": 84,
+      "z": -43,
+      "lines": [
+        "Aéloria — Place des Horizons",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 84,
+      "z": 43,
+      "lines": [
+        "Aéloria — Place des Horizons",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -484,
+      "y": 84,
+      "z": 75,
+      "lines": [
+        "Taverne",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -467,
+      "y": 84,
+      "z": 71,
+      "lines": [
+        "Atelier",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -445,
+      "y": 84,
+      "z": 69,
+      "lines": [
+        "Maison des cartes",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -441,
+      "y": 84,
+      "z": 77,
+      "lines": [
+        "Écuries",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -439,
+      "y": 84,
+      "z": 99,
+      "lines": [
+        "Maison",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -438,
+      "y": 84,
+      "z": 107,
+      "lines": [
+        "Bibliothèque",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -458,
+      "y": 84,
+      "z": 111,
+      "lines": [
+        "Forge",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -479,
+      "y": 84,
+      "z": 107,
+      "lines": [
+        "Réserve",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -481,
+      "y": 84,
+      "z": 97,
+      "lines": [
+        "Maison",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -479,
+      "y": 84,
+      "z": 80,
+      "lines": [
+        "Vigie",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -460,
+      "y": 84,
+      "z": 52,
+      "lines": [
+        "Clairbois",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -460,
+      "y": 84,
+      "z": 128,
+      "lines": [
+        "Clairbois",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -507,
+      "y": 66,
+      "z": 431,
+      "lines": [
+        "Taverne",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -486,
+      "y": 66,
+      "z": 427,
+      "lines": [
+        "Atelier",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -478,
+      "y": 66,
+      "z": 427,
+      "lines": [
+        "Maison des cartes",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -477,
+      "y": 66,
+      "z": 451,
+      "lines": [
+        "Écuries",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -490,
+      "y": 66,
+      "z": 455,
+      "lines": [
+        "Maison",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -512,
+      "y": 66,
+      "z": 447,
+      "lines": [
+        "Bibliothèque",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -490,
+      "y": 66,
+      "z": 410,
+      "lines": [
+        "Brumevert",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -490,
+      "y": 66,
+      "z": 470,
+      "lines": [
+        "Brumevert",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 116,
+      "y": 83,
+      "z": 475,
+      "lines": [
+        "Taverne",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 133,
+      "y": 83,
+      "z": 471,
+      "lines": [
+        "Atelier",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 155,
+      "y": 83,
+      "z": 469,
+      "lines": [
+        "Maison des cartes",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 159,
+      "y": 83,
+      "z": 477,
+      "lines": [
+        "Écuries",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 161,
+      "y": 83,
+      "z": 499,
+      "lines": [
+        "Maison",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 162,
+      "y": 83,
+      "z": 507,
+      "lines": [
+        "Bibliothèque",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 142,
+      "y": 83,
+      "z": 511,
+      "lines": [
+        "Forge",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 121,
+      "y": 83,
+      "z": 507,
+      "lines": [
+        "Réserve",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 119,
+      "y": 83,
+      "z": 497,
+      "lines": [
+        "Maison",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 121,
+      "y": 83,
+      "z": 480,
+      "lines": [
+        "Vigie",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 140,
+      "y": 83,
+      "z": 454,
+      "lines": [
+        "Veillepierre",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 140,
+      "y": 83,
+      "z": 526,
+      "lines": [
+        "Veillepierre",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -424,
+      "y": 113,
+      "z": -385,
+      "lines": [
+        "Taverne",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -407,
+      "y": 113,
+      "z": -389,
+      "lines": [
+        "Atelier",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -385,
+      "y": 113,
+      "z": -391,
+      "lines": [
+        "Maison des cartes",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -381,
+      "y": 113,
+      "z": -383,
+      "lines": [
+        "Écuries",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -379,
+      "y": 113,
+      "z": -361,
+      "lines": [
+        "Maison",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -378,
+      "y": 113,
+      "z": -353,
+      "lines": [
+        "Bibliothèque",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -398,
+      "y": 113,
+      "z": -349,
+      "lines": [
+        "Forge",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -419,
+      "y": 113,
+      "z": -353,
+      "lines": [
+        "Réserve",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -421,
+      "y": 113,
+      "z": -363,
+      "lines": [
+        "Maison",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -419,
+      "y": 113,
+      "z": -380,
+      "lines": [
+        "Vigie",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -400,
+      "y": 113,
+      "z": -407,
+      "lines": [
+        "Boréalis",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -400,
+      "y": 113,
+      "z": -333,
+      "lines": [
+        "Boréalis",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 396,
+      "y": 93,
+      "z": -365,
+      "lines": [
+        "Taverne",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 413,
+      "y": 93,
+      "z": -369,
+      "lines": [
+        "Atelier",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 435,
+      "y": 93,
+      "z": -371,
+      "lines": [
+        "Maison des cartes",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 439,
+      "y": 93,
+      "z": -363,
+      "lines": [
+        "Écuries",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 441,
+      "y": 93,
+      "z": -341,
+      "lines": [
+        "Maison",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 442,
+      "y": 93,
+      "z": -333,
+      "lines": [
+        "Bibliothèque",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 422,
+      "y": 93,
+      "z": -329,
+      "lines": [
+        "Forge",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 401,
+      "y": 93,
+      "z": -333,
+      "lines": [
+        "Réserve",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 399,
+      "y": 93,
+      "z": -343,
+      "lines": [
+        "Maison",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 401,
+      "y": 93,
+      "z": -360,
+      "lines": [
+        "Vigie",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 420,
+      "y": 93,
+      "z": -390,
+      "lines": [
+        "Sahr-Éclat",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 420,
+      "y": 93,
+      "z": -310,
+      "lines": [
+        "Sahr-Éclat",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 496,
+      "y": 109,
+      "z": 275,
+      "lines": [
+        "Taverne",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 513,
+      "y": 109,
+      "z": 271,
+      "lines": [
+        "Atelier",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 535,
+      "y": 109,
+      "z": 269,
+      "lines": [
+        "Maison des cartes",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 539,
+      "y": 109,
+      "z": 277,
+      "lines": [
+        "Écuries",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 541,
+      "y": 109,
+      "z": 299,
+      "lines": [
+        "Maison",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 542,
+      "y": 109,
+      "z": 307,
+      "lines": [
+        "Bibliothèque",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 522,
+      "y": 109,
+      "z": 311,
+      "lines": [
+        "Forge",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 501,
+      "y": 109,
+      "z": 307,
+      "lines": [
+        "Réserve",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 499,
+      "y": 109,
+      "z": 297,
+      "lines": [
+        "Maison",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 501,
+      "y": 109,
+      "z": 280,
+      "lines": [
+        "Vigie",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 520,
+      "y": 109,
+      "z": 255,
+      "lines": [
+        "Astréon",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": 520,
+      "y": 109,
+      "z": 325,
+      "lines": [
+        "Astréon",
+        "Village protégé",
+        "Les Cinq Horizons",
+        "Aéloria"
+      ]
+    },
+    {
+      "x": -630,
+      "y": 87,
+      "z": -34,
+      "lines": [
+        "Sanctuaire de Sylveronce",
+        "Le Cœur des Racines",
+        "Chemin des anciens",
+        ""
+      ]
+    },
+    {
+      "x": 104,
+      "y": 93,
+      "z": 635,
+      "lines": [
+        "Abbaye des Veilleurs",
+        "Le silence a une mémoire",
+        "Crypte sous la nef",
+        ""
+      ]
+    },
+    {
+      "x": -477,
+      "y": 149,
+      "z": -569,
+      "lines": [
+        "Citadelle de Boréalis",
+        "Gardienne du Glacier",
+        "La lumière veille",
+        ""
+      ]
+    },
+    {
+      "x": 593,
+      "y": 106,
+      "z": -74,
+      "lines": [
+        "Temple du Soleil brisé",
+        "Les Dunes d’Ignis",
+        "Le brasier se souvient",
+        ""
+      ]
+    },
+    {
+      "x": 553,
+      "y": 125,
+      "z": 608,
+      "lines": [
+        "Observatoire d’Astréon",
+        "Au-delà des Cinq Horizons",
+        "Passerelles stellaires",
+        ""
+      ]
+    },
+    {
+      "x": -265,
+      "y": 82,
+      "z": 270,
+      "lines": [
+        "Cercle des druides",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -685,
+      "y": 69,
+      "z": 320,
+      "lines": [
+        "Tour des Roseaux",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -333,
+      "y": 71,
+      "z": 642,
+      "lines": [
+        "Refuge",
+        "Sylveronce",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -335,
+      "y": 71,
+      "z": 660,
+      "lines": [
+        "Moulin des Brumes",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -75,
+      "y": 80,
+      "z": 650,
+      "lines": [
+        "Ossuaire des Errants",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 305,
+      "y": 75,
+      "z": 670,
+      "lines": [
+        "Chapelle effondrée",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 217,
+      "y": 89,
+      "z": 300,
+      "lines": [
+        "Refuge",
+        "Val",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 215,
+      "y": 89,
+      "z": 320,
+      "lines": [
+        "Camp des Veilleurs",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -215,
+      "y": 113,
+      "z": -630,
+      "lines": [
+        "Phare du Glacier",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -635,
+      "y": 114,
+      "z": -290,
+      "lines": [
+        "Entrée des mines boréales",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -163,
+      "y": 99,
+      "z": -328,
+      "lines": [
+        "Refuge",
+        "Hauts",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -165,
+      "y": 99,
+      "z": -310,
+      "lines": [
+        "Refuge des cols",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 225,
+      "y": 86,
+      "z": -610,
+      "lines": [
+        "Caravane de l’Oasis",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 685,
+      "y": 89,
+      "z": -370,
+      "lines": [
+        "Tour du Vent de cuivre",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 277,
+      "y": 85,
+      "z": -200,
+      "lines": [
+        "Refuge",
+        "Dunes",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 275,
+      "y": 85,
+      "z": -180,
+      "lines": [
+        "Porte des Dunes",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 655,
+      "y": 81,
+      "z": 140,
+      "lines": [
+        "Éclat du Zénith",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 315,
+      "y": 96,
+      "z": 410,
+      "lines": [
+        "Ruines de la Veille astrale",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 687,
+      "y": 101,
+      "z": 692,
+      "lines": [
+        "Refuge",
+        "Éclats",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": 685,
+      "y": 101,
+      "z": 710,
+      "lines": [
+        "Dernier fanal",
+        "Route des Horizons",
+        "Aéloria",
+        ""
+      ]
+    },
+    {
+      "x": -663,
+      "y": 80,
+      "z": 203,
+      "lines": [
+        "Haut-Perchoir",
+        "Village dans les arbres",
+        "Village protégé",
+        "Sylveronce"
+      ]
+    },
+    {
+      "x": -640,
+      "y": 70,
+      "z": 522,
+      "lines": [
+        "Cabane de la Sorcière",
+        "Marais de Brumevert",
+        "Tenez-vous à l’écart",
+        ""
+      ]
+    },
+    {
+      "x": -403,
+      "y": 82,
+      "z": 224,
+      "lines": [
+        "Cromlech des Anciens",
+        "Cercle de pierres",
+        "Sylveronce se souvient",
+        ""
+      ]
+    },
+    {
+      "x": 194,
+      "y": 87,
+      "z": 614,
+      "lines": [
+        "Cimetière des Brumes",
+        "Val des Cryptes",
+        "Ici repose la veille",
+        ""
+      ]
+    },
+    {
+      "x": -56,
+      "y": 78,
+      "z": 556,
+      "lines": [
+        "Manoir de Valmort",
+        "Propriété abandonnée",
+        "On entend encore",
+        "les violons"
+      ]
+    },
+    {
+      "x": -106,
+      "y": 109,
+      "z": -644,
+      "lines": [
+        "Château d’Aelwyn",
+        "Le froid y règne",
+        "depuis le premier hiver",
+        ""
+      ]
+    },
+    {
+      "x": -643,
+      "y": 163,
+      "z": -475,
+      "lines": [
+        "Givrebord",
+        "Village d’igloos",
+        "Village protégé",
+        "Les Hauts de Boréalis"
+      ]
+    },
+    {
+      "x": -123,
+      "y": 111,
+      "z": -187,
+      "lines": [
+        "Mammouth gelé",
+        "Pris par la glace",
+        "avant l’aube",
+        ""
+      ]
+    },
+    {
+      "x": 257,
+      "y": 85,
+      "z": -558,
+      "lines": [
+        "Léviathan des sables",
+        "Ossements géants",
+        "Ne réveillez pas",
+        "ce qui dort"
+      ]
+    },
+    {
+      "x": 237,
+      "y": 83,
+      "z": -283,
+      "lines": [
+        "Oasis du Mirage",
+        "Halte des caravanes",
+        "Eau fraîche",
+        "Village protégé"
+      ]
+    },
+    {
+      "x": 597,
+      "y": 90,
+      "z": -310,
+      "lines": [
+        "Tombeau du Pharaon",
+        "doré",
+        "Le soleil y dort",
+        "depuis mille ans"
+      ]
+    },
+    {
+      "x": 464,
+      "y": 77,
+      "z": -128,
+      "lines": [
+        "Allée des obélisques",
+        "Les Dunes d’Ignis",
+        "Le Soleil compte",
+        "les siècles"
+      ]
+    },
+    {
+      "x": 366,
+      "y": 95,
+      "z": 364,
+      "lines": [
+        "Anneau stellaire",
+        "Éclats d’Astréon",
+        "Il s’ouvre",
+        "quand les astres s’alignent"
+      ]
+    },
+    {
+      "x": 696,
+      "y": 100,
+      "z": 292,
+      "lines": [
+        "Cratère de la Comète",
+        "Chute d’une étoile",
+        "La roche chante",
+        "encore la nuit"
+      ]
+    },
+    {
+      "x": 657,
+      "y": 86,
+      "z": 526,
+      "lines": [
+        "Jardin des Éclats",
+        "Rien n’y pousse",
+        "que la lumière",
+        ""
+      ]
+    },
+    {
+      "x": 4,
+      "y": 84,
+      "z": 7,
+      "lines": [
+        "Les Cinq Horizons",
+        "Bienvenue en Aéloria",
+        "Choisis ta route",
+        "Explore les cinq régions"
+      ]
+    },
+    {
+      "x": -640,
+      "y": 74,
+      "z": 258,
+      "lines": [
+        "Galerie des Racines",
+        "Galerie accessible",
+        "Veines anciennes",
+        ""
+      ]
+    },
+    {
+      "x": -206,
+      "y": 118,
+      "z": -562,
+      "lines": [
+        "Mine du Givre",
+        "Galerie accessible",
+        "Veines anciennes",
+        ""
+      ]
+    },
+    {
+      "x": 284,
+      "y": 83,
+      "z": -632,
+      "lines": [
+        "Fonderie des Cendres",
+        "Galerie accessible",
+        "Veines anciennes",
+        ""
+      ]
+    },
+    {
+      "x": 688,
+      "y": 100,
+      "z": 418,
+      "lines": [
+        "Géode des Échos",
+        "Galerie accessible",
+        "Veines anciennes",
+        ""
+      ]
+    }
+  ],
+  "safeAreas": [
+    {
+      "name": "Aéloria — Place des Horizons",
+      "x": 0,
+      "z": 0,
+      "radius": 56
+    },
+    {
+      "name": "Clairbois",
+      "x": -460,
+      "z": 90,
+      "radius": 51
+    },
+    {
+      "name": "Brumevert",
+      "x": -490,
+      "z": 440,
+      "radius": 43
+    },
+    {
+      "name": "Veillepierre",
+      "x": 140,
+      "z": 490,
+      "radius": 49
+    },
+    {
+      "name": "Boréalis",
+      "x": -400,
+      "z": -370,
+      "radius": 50
+    },
+    {
+      "name": "Sahr-Éclat",
+      "x": 420,
+      "z": -350,
+      "radius": 53
+    },
+    {
+      "name": "Astréon",
+      "x": 520,
+      "z": 290,
+      "radius": 48
+    },
+    {
+      "name": "Haut-Perchoir",
+      "x": -660,
+      "z": 170,
+      "radius": 44
+    },
+    {
+      "name": "Village d’igloos de Givrebord",
+      "x": -640,
+      "z": -500,
+      "radius": 36
+    },
+    {
+      "name": "Oasis du Mirage",
+      "x": 240,
+      "z": -310,
+      "radius": 38
+    }
+  ]
+}

@@ -46,7 +46,12 @@ public final class DevMountChecks {
             check(entity != null && entity.isSaddled(), "saddle included");
             var pig = net.minecraft.world.entity.EntityTypes.PIG.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             check(pig != null && !pig.startRiding(entity), "foreign rider denied");
-            check(p.startRiding(entity) && entity.getControllingPassenger() == p, "owner can ride and steer");
+            check(entity.canSprint(), "mount allows sprint");
+            float walk = entity.getRiddenSpeed(p);
+            p.setSprinting(true);
+            check(entity.getRiddenSpeed(p) > walk * 1.3f, "sprint speeds up mount");
+            p.setSprinting(false);
+            check(p.getVehicle() == entity && entity.getControllingPassenger() == p, "summon mounts owner who steers");
             p.stopRiding();
             check(!MountManager.summon(p, "sanglier"), "summon cooldown");
             MountManager.despawn(p);

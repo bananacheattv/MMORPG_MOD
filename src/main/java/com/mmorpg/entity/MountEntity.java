@@ -251,6 +251,14 @@ public class MountEntity extends Horse {
         }
     }
 
+    /** Sprint a monture : le joueur peut courir (touche sprint / double avant), +40 % de vitesse. */
+    @Override public boolean canSprint() { return true; }
+
+    @Override
+    public float getRiddenSpeed(Player controller) {
+        return super.getRiddenSpeed(controller) * (controller.isSprinting() ? 1.4f : 1f);
+    }
+
     @Override
     protected float getFlyingSpeed() {
         return isFlying() ? getSpeed() * .55f : super.getFlyingSpeed();

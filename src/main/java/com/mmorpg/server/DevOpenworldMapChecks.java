@@ -29,7 +29,8 @@ public final class DevOpenworldMapChecks {
         Path report = Path.of("openworld-map-checks.txt");
         try {
             var data = JsonParser.parseString(Files.readString(Path.of(file))).getAsJsonObject();
-            check(world.getWorldBorder().getSize() == 800, "world border must be 800");
+            int border = data.has("border") ? data.get("border").getAsInt() : 800;   // 800 (ancienne carte) ou 1600 (carte agrandie)
+            check(world.getWorldBorder().getSize() == border, "world border must be " + border);
             var spawn = new BlockPos(0, 84, 0);
             world.getChunkAt(spawn);
             check(world.getBlockState(spawn).isAir() && world.getBlockState(spawn.above()).isAir(), "arrival headroom");
@@ -55,7 +56,7 @@ public final class DevOpenworldMapChecks {
                 for (int i = 0; i < lines.size(); i++) check(sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).getMessages(false).get(i).getString().equals(lines.get(i).getAsString()), "sign text at " + pos + " line " + i);
                 signs++;
             }
-            String result = "PASS: saved map reload, safe arrival, 800 border, " + samples + " landmarks/buildings, " + biomes + " biomes, " + signs + " French signs\n";
+            String result = "PASS: saved map reload, safe arrival, " + border + " border, " + samples + " landmarks/buildings, " + biomes + " biomes, " + signs + " French signs\n";
             Files.writeString(report, result);MMORPG.LOGGER.info("[OPENWORLD MAP] {}", result.trim());
         } catch (Throwable error) {
             Files.writeString(report, "FAIL: " + error + "\n");throw error;

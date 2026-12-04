@@ -1,4 +1,6 @@
-# Aéloria — Les Cinq Horizons (800 × 800)
+# Aéloria — Les Cinq Horizons (800 × 800, agrandie en 1600 × 1600 le 4 décembre 2026)
+
+> Mise à jour du 4/12/2026 : carte doublée (1600 × 1600, X/Z −800 à 799), transitions de biomes en dégradé, 15 constructions de biome (`layout.py`, `sites_*.py`) et contrôle de cohérence `validate_map.py`. Voir `maps/openworld-1600/README.md`.
 
 Demande : créer une vraie carte Minecraft Java 26.3, très détaillée, villages et monuments emblématiques, réunissant les cinq régions des mobs.
 
