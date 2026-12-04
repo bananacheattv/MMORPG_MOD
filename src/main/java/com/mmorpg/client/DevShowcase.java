@@ -291,6 +291,17 @@ public final class DevShowcase {
             if(tick==320)shot(mc,"shaders_cinema");
             if(tick==330){ClientConfig.SHADER_MODE.set(ClientConfig.ShaderMode.OFF);stop(mc);}return;
         }
+        if(MODE.equals("alchimie")){          // grille d'alchimie (donnees fictives) + onglet Alchimie de la boutique
+            if(mc.player==null||mc.level==null)return;tick++;if(tick<90)return;int frame=tick-90;
+            if(frame==0){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();}
+            if(frame==10){var d=new CompoundTag();d.putInt("clay",4);d.putString("status","");var grid=new ListTag();for(var row:com.mmorpg.alchemy.Alchemy.GRID){var l=new ListTag();for(var c:row){var e=new CompoundTag();e.putString("item",c.item());e.putInt("count",c.count());l.add(e);}grid.add(l);}d.put("grid",grid);d.putIntArray("chance",com.mmorpg.alchemy.Alchemy.CHANCE);d.putBoolean("active",true);d.putInt("row",3);d.putIntArray("picks",new int[]{2,5,1,0,0});d.putInt("rewardRow",-1);d.putInt("rewardCol",-1);mc.gui.setScreen(new com.mmorpg.client.screen.AlchemyScreen(d));}
+            if(frame==40)shot(mc,"alchimie_grille");
+            if(frame==45){var d=new CompoundTag();d.putInt("clay",3);d.putString("status","Échec à l'essai 4 : tu retombes d'une ligne.");var grid=new ListTag();for(var row:com.mmorpg.alchemy.Alchemy.GRID){var l=new ListTag();for(var c:row){var e=new CompoundTag();e.putString("item",c.item());e.putInt("count",c.count());l.add(e);}grid.add(l);}d.put("grid",grid);d.putIntArray("chance",com.mmorpg.alchemy.Alchemy.CHANCE);d.putBoolean("active",false);d.putBoolean("over",true);d.putBoolean("failed",true);d.putInt("row",3);d.putIntArray("picks",new int[]{2,5,1,0,0});d.putInt("rewardRow",1);d.putInt("rewardCol",5);((com.mmorpg.client.screen.AlchemyScreen)mc.gui.screen()).update(d);}
+            if(frame==75)shot(mc,"alchimie_fin");
+            if(frame==80){var st=new com.mmorpg.client.screen.PremiumStoreScreen(expansionStore());mc.gui.setScreen(st);st.previewCategory("Alchimie");}
+            if(frame==110)shot(mc,"alchimie_boutique");
+            if(frame==115)stop(mc);return;
+        }
         if(MODE.equals("boutique_web")){          // boutique en jeu réelle (serveur) : crédits achetés sur le site, cf. backend/README.md
             if(mc.player==null||mc.level==null)return;tick++;
             if(tick==80){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();mc.player.connection.sendCommand("boutique");}

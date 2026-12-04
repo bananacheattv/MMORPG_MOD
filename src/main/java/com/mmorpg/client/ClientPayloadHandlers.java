@@ -111,6 +111,7 @@ public final class ClientPayloadHandlers {
             case S2COpenScreen.SHOP -> mc.gui.setScreen(new com.mmorpg.client.screen.ShopScreen(payload.extra()));
             case S2COpenScreen.DUNGEON_MASTER -> mc.gui.setScreen(new com.mmorpg.client.screen.DungeonMasterScreen(payload.extra()));
             case S2COpenScreen.SPAWN_EDITOR -> mc.gui.setScreen(new com.mmorpg.client.screen.SpawnEditorScreen(payload.extra()));
+            case S2COpenScreen.ALCHEMY -> { if (mc.gui.screen() instanceof com.mmorpg.client.screen.AlchemyScreen s) s.update(payload.extra()); else mc.gui.setScreen(new com.mmorpg.client.screen.AlchemyScreen(payload.extra())); }
             case S2COpenScreen.PREMIUM_STORE -> mc.gui.setScreen(new com.mmorpg.client.screen.PremiumStoreScreen(payload.extra()));
             case S2COpenScreen.FRIENDS -> mc.gui.setScreen(new com.mmorpg.client.screen.FriendsScreen(payload.extra()));
             case S2COpenScreen.PHOTO -> com.mmorpg.client.PhotoMode.start(payload.extra().getIntOr("seconds", 5));

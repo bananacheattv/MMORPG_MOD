@@ -266,6 +266,7 @@ public final class ModItems {
     public static final DeferredItem<RpgConsumableItem> NOURRITURE_FAMILIER = consumable("nourriture_familier", Rarity.PEU_COMMUN,
             RpgConsumableItem.Kind.PET_FOOD, 25, "Restaure 25 points de bonheur au familier invoqué.\nLes bonus varient de 50 % à 100 % selon son bonheur.");
 
+    public static final DeferredItem<RpgConsumableItem> ARGILE_ALCHIMIE = consumable("argile_alchimie", Rarity.RARE, RpgConsumableItem.Kind.ALCHEMY_CLAY, 0, "Ouvre la grille d'alchimie : une argile = une tentative.\nPlus tu montes d'essais, meilleure est la récompense. Vendue en boutique.");
     public static final DeferredItem<RpgConsumableItem> CHARME_EXPERIENCE = consumable("charme_experience", Rarity.RARE,
             RpgConsumableItem.Kind.XP_CHARM, 0, "+25 % d'expérience pendant 30 minutes de jeu. Non cumulable.");
     public static final DeferredItem<RpgConsumableItem> CHARME_CHANCE = consumable("charme_chance", Rarity.RARE,

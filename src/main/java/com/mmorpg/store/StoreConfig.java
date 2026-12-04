@@ -17,6 +17,7 @@ public final class StoreConfig {
         for(String id:new String[]{"potion_soin_mineure","potion_soin","potion_soin_majeure","potion_mana_mineure","potion_mana","potion_mana_majeure"})c.products.add(new Product(id,id.replace('_',' '),"mmorpg:"+id,"Potions",30,5));
         for(var tier:com.mmorpg.block.LuckyTier.values())c.products.add(new Product(tier.id,"Lucky Block "+tier.label,"mmorpg:"+tier.id,"Lucky Blocks",100L*(tier.ordinal()+1),1));
         for(int i=1;i<5;i++){var p=new Product("grade_"+c.ranks.get(i).id,"Grade "+c.ranks.get(i).label,"","Grades",new long[]{0,500,1200,2500,5000}[i],1);p.rank=i;c.products.add(p);}
+        c.products.add(new Product("argile_alchimie","Argile d'alchimie","mmorpg:argile_alchimie","Alchimie",60,1));c.products.add(new Product("argile_alchimie_x10","Argile d'alchimie","mmorpg:argile_alchimie","Alchimie",540,10));
         c.creditPacks.put("decouverte",500L);c.creditPacks.put("aventurier",1200L);c.creditPacks.put("legende",3000L);return c;
     }
     public static Path path(MinecraftServer server){return com.mmorpg.guild.GuildStore.directory(server).resolveSibling("commerce").resolve("boutique.json");}
@@ -27,8 +28,10 @@ public final class StoreConfig {
         if(cached!=null&&p.equals(cachedPath)&&Files.exists(p)){var attrs=Files.readAttributes(p,java.nio.file.attribute.BasicFileAttributes.class);if(attrs.lastModifiedTime().equals(cachedTime)&&attrs.size()==cachedSize)return cached;}
         Files.createDirectories(p.getParent());try(var channel=java.nio.channels.FileChannel.open(p.resolveSibling("boutique.lock"),StandardOpenOption.CREATE,StandardOpenOption.WRITE);var lock=channel.lock()){if(!Files.exists(p))try{Files.writeString(p,new GsonBuilder().setPrettyPrinting().create().toJson(defaults()),StandardOpenOption.CREATE_NEW);}catch(FileAlreadyExistsException ignored){}
         var attrs=Files.readAttributes(p,java.nio.file.attribute.BasicFileAttributes.class);
-        var c=new com.google.gson.Gson().fromJson(Files.readString(p),Config.class);validate(c);cached=c;cachedPath=p;cachedTime=attrs.lastModifiedTime();cachedSize=attrs.size();return c;}
+        var c=new com.google.gson.Gson().fromJson(Files.readString(p),Config.class);ensureAlchemy(c);validate(c);cached=c;cachedPath=p;cachedTime=attrs.lastModifiedTime();cachedSize=attrs.size();return c;}
     }catch(java.io.IOException e){throw new IllegalStateException("Catalogue indisponible",e);}}
+    /** Catalogues deja ecrits avant la grille d'alchimie : ajoute les argiles en memoire (le fichier n'est pas reecrit). */
+    static void ensureAlchemy(Config c){if(c==null||c.products==null)return;for(var d:defaults().products)if(d.category.equals("Alchimie")&&c.products.stream().noneMatch(p->p!=null&&d.id.equals(p.id)))c.products.add(d);}
     public static void validate(Config c){
         if(c==null||c.ranks==null||c.ranks.size()!=5||!"aelorien".equals(c.ranks.getFirst().id)||c.products==null||c.products.size()>150||c.creditPacks==null)throw new IllegalArgumentException("Catalogue : cinq grades dont Aelorien sont requis.");
         Set<String> ids=new HashSet<>();for(var r:c.ranks)if(r==null||r.label==null||r.label.length()>24||r.auctionSlots<12||r.auctionSlots>60||r.cosmetic==null||!r.cosmetic.isEmpty()&&com.mmorpg.cosmetic.Cosmetic.byId(r.cosmetic)==null)throw new IllegalArgumentException("Avantage de grade invalide.");
