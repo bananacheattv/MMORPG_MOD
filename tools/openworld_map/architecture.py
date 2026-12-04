@@ -1,7 +1,7 @@
 """Authored voxel architecture: furnished villages and five unique landmarks."""
 import math, random
 import numpy as np
-from world import REGIONS, SEED
+from world import REGIONS, SEED, HALF, K
 
 THEMES = [
  dict(wall='white_terracotta',beam='stripped_spruce_log',base='mossy_stone_bricks',floor='spruce_planks',roof='dark_oak',glass='green_stained_glass',accent='moss_block'),
@@ -44,10 +44,10 @@ def level_site(w,b,y,hw,hl,margin=2,skirt=4):
     for dz in range(-hl-margin-skirt-2,hl+margin+skirt+3):
         for dx in range(-hw-margin-skirt-2,hw+margin+skirt+3):
             cx,_,cz=b.at(dx,0,dz)
-            if (cx,cz) in seen or not -399<=cx<=398 or not -399<=cz<=398:continue
+            if (cx,cz) in seen or not -HALF+1<=cx<=HALF-2 or not -HALF+1<=cz<=HALF-2:continue
             seen.add((cx,cz))
             ox=max(0,abs(dx)-hw-margin);oz=max(0,abs(dz)-hl-margin);d=math.hypot(ox,oz)
-            if d>=skirt or (d>0 and w.roads[cz+400,cx+400]):continue
+            if d>=skirt or (d>0 and w.roads[cz+HALF,cx+HALF]):continue
             k=d/skirt;k=k*k*(3-2*k)
             g=w.ground(cx,cz);target=int(round((y-1)*(1-k)+g*k))
             if g==target:continue
@@ -56,7 +56,7 @@ def level_site(w,b,y,hw,hl,margin=2,skirt=4):
             if g>target:w.box(cx,target+1,cz,cx,g+6,cz,'air')
             else:w.box(cx,g+1,cz,cx,target,cz,'dirt')
             w.put(cx,target,cz,top)
-            w.height[cz+400,cx+400]=target
+            w.height[cz+HALF,cx+HALF]=target
 
 def house(w,x,y,z,rid,index,rot=0,role='Maison'):
     t=THEMES[rid];b=Local(w,x,y,z,rot)
@@ -180,7 +180,7 @@ def village(w,spec):
         w.box(x+8,64,z+40,x+8,71,z+40,'spruce_fence');w.box(x+9,68,z+40,x+12,71,z+40,'white_wool')
 
 def tree_sanctuary(w):
-    x,z,y=-315,-5,86
+    x,z,y=-630,-10,86
     for dy in range(48):
         r=max(3,8-dy//10);w.disk(x+round(2*math.sin(dy/15)),y+dy,z,r,'oak_log')
     for i in range(9):
@@ -221,7 +221,7 @@ def tower(w,x,y,z,r,h,stone,roof,ice=False):
         xx=x+round((r-2)*math.cos(a));zz=z+round((r-2)*math.sin(a));w.put(xx,yy,zz,stone)
 
 def abbey(w):
-    x,z,y=55,332,91;b=Local(w,x,y,z)
+    x,z,y=110,664,91;b=Local(w,x,y,z)
     b.box(-15,0,-29,15,1,26,'stone_bricks');b.box(-15,2,-24,15,27,24,'stone_bricks')
     b.box(-13,2,-22,13,26,22,'air')
     b.box(-3,1,-25,3,13,-21,'air')
@@ -264,7 +264,7 @@ def abbey(w):
     sign(w,x-6,y+2,z-29,['Abbaye des Veilleurs','Le silence a une mémoire','Crypte sous la nef',''],8)
 
 def ice_citadel(w):
-    x,z,y=-235,-300,147
+    x,z,y=-470,-600,147
     w.disk(x,y,z,39,'stone_bricks');w.disk(x,y+1,z,36,'packed_ice')
     for xx in [-27,27]:w.box(x+xx-1,y+2,z-27,x+xx+1,y+13,z+27,'stone_bricks')
     for zz in [-27,27]:w.box(x-27,y+2,z+zz-1,x+27,y+13,z+zz+1,'stone_bricks')
@@ -299,7 +299,7 @@ def crystal(w,x,y,z,r,h,ice=False):
                     w.put(x+dx,y+dy,z+dz,b)
 
 def sun_temple(w):
-    x,z,y=300,-55,105
+    x,z,y=600,-110,105
     for tier in range(5):
         r=34-tier*5
         w.box(x-r,y+tier*4,z-r,x+r,y+tier*4+3,z+r,'smooth_sandstone')
@@ -324,7 +324,7 @@ def sun_temple(w):
     sign(w,x-7,y+1,z+36,['Temple du Soleil brisé','Les Dunes d’Ignis','Le brasier se souvient',''],0)
 
 def observatory(w):
-    x,z,y=280,285,124
+    x,z,y=560,570,124
     for dy in range(7):w.disk(x,y+dy,z,36-dy//2,'polished_blackstone_bricks')
     w.disk(x,y+7,z,32,'smooth_quartz');w.disk(x,y+7,z,29,'polished_deepslate')
     for r in [12,22,29]:w.disk(x,y+7,z,r,'amethyst_block',r-1)
@@ -355,16 +355,16 @@ def observatory(w):
     sign(w,x-7,y+1,z+38,['Observatoire d’Astréon','Au-delà des Cinq Horizons','Passerelles stellaires',''],0)
 
 def volcano(w):
-    x,z=265,-310;y=w.ground(x,z)
+    x,z=530,-620;y=w.ground(x,z)
     for yy in range(y-22,256):w.disk(x,yy,z,15,'air')
     for yy in range(y-23,y-16):w.disk(x,yy,z,14,'lava[level=0]')
     for i in range(5):
         a=i*math.tau/5+.35
-        for r in range(16,65):
+        for r in range(16,98):
             xx=x+round(r*math.cos(a)+3*math.sin(r/8));zz=z+round(r*math.sin(a))
-            if not(-390<xx<390 and -390<zz<390):continue
+            if not(-HALF+10<xx<HALF-10 and -HALF+10<zz<HALF-10):continue
             yy=w.ground(xx,zz)
-            w.disk(xx,yy,zz,3,'blackstone');w.disk(xx,yy+1,zz,1.3,'magma_block' if r>49 else 'lava[level=0]')
+            w.disk(xx,yy,zz,3,'blackstone');w.disk(xx,yy+1,zz,1.3,'magma_block' if r>74 else 'lava[level=0]')
     for i in range(18):
         a=i*math.tau/18;xx=x+round(20*math.cos(a));zz=z+round(20*math.sin(a));yy=w.ground(xx,zz)
         w.box(xx-1,yy,zz-1,xx+1,yy+4+i%4,zz+1,'basalt[axis=y]')
@@ -372,11 +372,11 @@ def volcano(w):
 
 def secondary_sites(w):
     # Authored ruins/camps punctuate the walks rather than filling them uniformly.
-    sites=[(-130,130,0,'Cercle des druides'),(-340,155,0,'Tour des Roseaux'),(-165,325,0,'Moulin des Brumes'),
-           (-35,320,1,'Ossuaire des Errants'),(155,330,1,'Chapelle effondrée'),(110,155,1,'Camp des Veilleurs'),
-           (-105,-320,2,'Phare du Glacier'),(-315,-150,2,'Entrée des mines boréales'),(-80,-160,2,'Refuge des cols'),
-           (115,-310,3,'Caravane de l’Oasis'),(345,-190,3,'Tour du Vent de cuivre'),(140,-95,3,'Porte des Dunes'),
-           (330,65,4,'Éclat du Zénith'),(160,200,4,'Ruines de la Veille astrale'),(345,350,4,'Dernier fanal')]
+    sites=[(-260,260,0,'Cercle des druides'),(-680,310,0,'Tour des Roseaux'),(-330,650,0,'Moulin des Brumes'),
+           (-70,640,1,'Ossuaire des Errants'),(310,660,1,'Chapelle effondrée'),(220,310,1,'Camp des Veilleurs'),
+           (-210,-640,2,'Phare du Glacier'),(-630,-300,2,'Entrée des mines boréales'),(-160,-320,2,'Refuge des cols'),
+           (230,-620,3,'Caravane de l’Oasis'),(690,-380,3,'Tour du Vent de cuivre'),(280,-190,3,'Porte des Dunes'),
+           (660,130,4,'Éclat du Zénith'),(320,400,4,'Ruines de la Veille astrale'),(690,700,4,'Dernier fanal')]
     for i,(x,z,rid,name) in enumerate(sites):
         y=w.ground(x,z);t=THEMES[rid];w.reserve(x,z,13)
         if i%3==0:
@@ -393,7 +393,7 @@ def secondary_sites(w):
         sign(w,x-5,y+1,z+10,[name,'Route des Horizons','Aéloria',''],0)
         w.poi(name,'halte d’exploration',x,z,y+1,REGIONS[rid])
     # Stone arch bridges, centred on the real river (the route crossings are wooden bridges built by finish_roads).
-    for cz,length in [(-25,45),(160,35)]:
+    for cz,length in [(-50,45),(320,35)]:
         cx=w.river_x(cz)
         yy=max(w.ground(cx-length//2,cz),w.ground(cx+length//2,cz),72)
         for dx in range(-length//2,length//2+1):
@@ -413,10 +413,19 @@ def secondary_sites(w):
         w.poi('Pont des pèlerins','pont',cx,cz,yy+4,REGIONS[0])
 
 def build_all(w):
+    import sites_forest,sites_crypts,sites_snow,sites_desert,sites_astral
     print('Villages meublés et marchés...',flush=True)
     for spec in w.villages:village(w,spec)
     print('Les cinq monuments...',flush=True)
     tree_sanctuary(w);abbey(w);ice_citadel(w);sun_temple(w);observatory(w);volcano(w);secondary_sites(w)
+    print('Constructions de biome...',flush=True)
+    from layout import SITE_BY_ID
+    for key,fn in [('treehouse',sites_forest.treehouse),('witch',sites_forest.witch),('cromlech',sites_forest.cromlech),
+                   ('cemetery',sites_crypts.cemetery),('manor',sites_crypts.manor),('icecastle',sites_snow.icecastle),
+                   ('igloos',sites_snow.igloos),('mammoth',sites_snow.mammoth),('dino',sites_desert.dino),('oasis',sites_desert.oasis),
+                   ('tomb',sites_desert.tomb),('obelisks',sites_desert.obelisks),('starring',sites_astral.starring),
+                   ('crater',sites_astral.crater),('garden',sites_astral.garden)]:
+        fn(w,SITE_BY_ID[key])
     # The center is a clear arrival plaza, with a compass rose in the pavement.
     w.disk(0,83,0,6,'chiseled_stone_bricks');w.disk(0,83,0,4,'smooth_quartz')
     for k in range(-5,6):w.put(k,83,0,'gold_block');w.put(0,83,k,'gold_block')
