@@ -58,6 +58,7 @@ public final class MapTexture {
         rebuilds++;
         var pixels = texture.getPixels();
         var chunks = QolClient.chunkMap();
+        boolean base = QolClient.hasBase();
         boolean perChunk = zoom < 0.25;          // dezoom extreme : une couleur par chunk (aucun trou)
         long lastKey = Long.MIN_VALUE;
         int[] cached = null;
@@ -71,6 +72,7 @@ public final class MapTexture {
                     cached = chunks.get(key);
                 }
                 int c = cached == null ? 0 : perChunk ? cached[136] : cached[(z & 15) * 16 + (wx & 15)];
+                if (c == 0 && base) c = QolClient.baseAt(wx, z);   // zone non releve : fond pre-calcule
                 pixels.setPixel(col, row, c);
             }
         }
