@@ -1006,5 +1006,15 @@
   "block.mmorpg.deco_cat_candelabre_geant": "Monumental Candelabrum",
   "block.mmorpg.deco_cat_ange": "Stone Angel",
   "block.mmorpg.deco_cat_triptyque": "Stained Glass Triptych",
-  "block.mmorpg.deco_cat_baldaquin": "Altar Ciborium"
+  "block.mmorpg.deco_cat_baldaquin": "Altar Ciborium",
+  "item.mmorpg.trophee_boss_0": "Trophy of Kharvoss",
+  "item.mmorpg.trophee_boss_1": "Trophy of Sylkaris",
+  "item.mmorpg.trophee_boss_2": "Trophy of Orméa",
+  "item.mmorpg.trophee_boss_3": "Trophy of Thalassyr",
+  "item.mmorpg.trophee_boss_4": "Trophy of Varkhûn",
+  "item.mmorpg.trophee_boss_5": "Trophy of Nyméthis",
+  "item.mmorpg.trophee_boss_6": "Trophy of Ghorzakk",
+  "item.mmorpg.trophee_boss_7": "Trophy of Vespera",
+  "item.mmorpg.trophee_boss_8": "Trophy of Azheryn",
+  "item.mmorpg.trophee_boss_9": "Trophy of Elyndraxx"
 }

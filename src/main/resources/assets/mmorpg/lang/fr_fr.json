@@ -1006,5 +1006,15 @@
   "block.mmorpg.deco_cat_candelabre_geant": "Candélabre monumental",
   "block.mmorpg.deco_cat_ange": "Ange de pierre",
   "block.mmorpg.deco_cat_triptyque": "Triptyque de vitraux",
-  "block.mmorpg.deco_cat_baldaquin": "Baldaquin de l’autel"
+  "block.mmorpg.deco_cat_baldaquin": "Baldaquin de l’autel",
+  "item.mmorpg.trophee_boss_0": "Trophée de Kharvoss",
+  "item.mmorpg.trophee_boss_1": "Trophée de Sylkaris",
+  "item.mmorpg.trophee_boss_2": "Trophée de Orméa",
+  "item.mmorpg.trophee_boss_3": "Trophée de Thalassyr",
+  "item.mmorpg.trophee_boss_4": "Trophée de Varkhûn",
+  "item.mmorpg.trophee_boss_5": "Trophée de Nyméthis",
+  "item.mmorpg.trophee_boss_6": "Trophée de Ghorzakk",
+  "item.mmorpg.trophee_boss_7": "Trophée de Vespera",
+  "item.mmorpg.trophee_boss_8": "Trophée de Azheryn",
+  "item.mmorpg.trophee_boss_9": "Trophée de Elyndraxx"
 }
