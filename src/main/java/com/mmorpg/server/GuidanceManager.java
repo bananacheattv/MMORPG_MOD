@@ -106,7 +106,10 @@ public final class GuidanceManager {
             if(best==null)return null;
             return route(p,new Target("quest",q.name,label,dim,best,dim.equals(dim(p))?NetworkConfig.current.role.name():"MAIN"));
         }
-        var role=switch(key){case "screen:ShopScreen"->com.mmorpg.entity.NpcEntity.Role.MARCHAND;case "screen:DungeonMasterScreen"->com.mmorpg.entity.NpcEntity.Role.DONJON;case "screen:ArenaScreen"->com.mmorpg.entity.NpcEntity.Role.PVP;case "screen:PremiumStoreScreen"->com.mmorpg.entity.NpcEntity.Role.BOUTIQUE;default->null;};
+        if(key.equals("job:fermier")){var origin=SpawnData.get(server).origin();if(origin==null)return null;String dim=SpawnBuilder.DIM.identifier().toString();
+            return route(p,new Target("quest",q.name,"Aller à la ferme du spawn",dim,Vec3.atCenterOf(origin.offset(HubMarket.CX-29,0,17)),dim.equals(dim(p))?NetworkConfig.current.role.name():"MAIN"));}
+        if(key.equals("stat:fish_caught"))return new Target("quest",q.name,"Trouve un lac ou une rivière",dim(p),null);
+        var role=switch(key){case "screen:ShopScreen"->com.mmorpg.entity.NpcEntity.Role.MARCHAND;case "screen:DungeonMasterScreen"->com.mmorpg.entity.NpcEntity.Role.DONJON;case "screen:ArenaScreen"->com.mmorpg.entity.NpcEntity.Role.PVP;case "screen:PremiumStoreScreen"->com.mmorpg.entity.NpcEntity.Role.BOUTIQUE;case "job:mineur"->com.mmorpg.entity.NpcEntity.Role.MINES;default->null;};
         if(role==null)return null;
         CompoundTag best=null;double bd=Double.MAX_VALUE;
         for(var e:com.mmorpg.world.NpcDirectory.get(server).snapshot()){
