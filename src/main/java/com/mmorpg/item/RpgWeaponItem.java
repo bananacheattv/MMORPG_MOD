@@ -14,7 +14,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 
 /** Arme de melee RPG (epees, haches, marteaux). Les degats reels sont calcules par le systeme de combat RPG. */
-public class RpgWeaponItem extends Item implements RpgEquipment {
+public class RpgWeaponItem extends Item implements RpgEquipment, ItemTooltips.HasCard {
     protected final RpgItemDef def;
     protected final ItemDefs.WeaponKind kind;
 
@@ -60,6 +60,11 @@ public class RpgWeaponItem extends Item implements RpgEquipment {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
+        tooltipCard(stack).lines(out);
+    }
+
+    @Override
+    public ItemTooltips.Card tooltipCard(ItemStack stack) {
         String kindLabel = switch (kind) {
             case AXE -> "Hache";
             case HAMMER -> "Marteau";
@@ -67,10 +72,11 @@ public class RpgWeaponItem extends Item implements RpgEquipment {
             case BOW -> "Arc";
             default -> "Épée";
         };
-        ItemTooltips.equipment(stack, def, kindLabel, out);
+        ItemTooltips.Card card = ItemTooltips.card(stack, def, kindLabel);
         if (kind == ItemDefs.WeaponKind.STAFF) {
-            out.accept(Component.literal("Clic droit : projectile magique (3 mana)").withColor(0x80C0FF));
+            card.extras.add(Component.literal("Clic droit : projectile magique (3 mana)").withColor(0x80C0FF));
         }
+        return card;
     }
 
     @Override
