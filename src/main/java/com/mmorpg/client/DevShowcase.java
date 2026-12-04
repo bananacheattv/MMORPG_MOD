@@ -741,6 +741,22 @@ public final class DevShowcase {
             else teleporterPlayerPhase(mc);
             return;
         }
+        if (MODE.equals("talents")) {            // ecran de talents + specialite, donnees locales
+            var d = com.mmorpg.client.ClientData.DATA;
+            if (tick >= 20 && tick < 100 && tick % 5 == 0) {
+                d.level = 60; d.bonusTalentPoints = 4; d.specXp = 900; d.specPct = 20;
+                for (String id : new String[]{"puissance", "precision", "fureur", "robustesse", "armure"}) d.talents.put(id, 3);
+                d.talents.put("fureur", 5); d.talents.put("puissance", 5); d.talents.put("precision", 5);
+                d.spec.put("s_atk", 2);
+                if (!(mc.gui.screen() instanceof com.mmorpg.client.screen.TalentsScreen)) mc.gui.setScreen(new com.mmorpg.client.screen.TalentsScreen());
+            }
+            if (tick == 60) shot(mc, "talents");
+            if (tick == 70 && mc.gui.screen() instanceof com.mmorpg.client.screen.TalentsScreen) {
+                try { var f = com.mmorpg.client.screen.TalentsScreen.class.getDeclaredField("specTab"); f.setAccessible(true); f.set(mc.gui.screen(), true); } catch (Exception e) { }
+            }
+            if (tick == 100) shot(mc, "specialite");
+            return;
+        }
         if (MODE.equals("competences")) {
             skillPhase(mc, me);
             return;
