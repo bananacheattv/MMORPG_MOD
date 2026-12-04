@@ -1476,8 +1476,8 @@ public final class DevShowcase {
             DevPackShowcase.phase(mc, me);
             return;
         }
-        if (MODE.equals("coffres")) {
-            DevChestShowcase.phase(mc, me);
+        if (MODE.equals("coffres") || MODE.equals("lucky_main")) {
+            DevChestShowcase.phase(mc, me, MODE.equals("lucky_main"));
             return;
         }
         if (MODE.equals("skin")) {            // /skin : skin par URL (serveur HTTP local) puis par pseudo
