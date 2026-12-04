@@ -42,6 +42,39 @@ public final class MmoHud {
     private static LivingEntity lastTarget;
     private static long lastTargetTime;
     private static LivingEntity boss;
+    /** Cible verrouillee par la touche de ciblage : reste affichee (PV en continu) jusqu'a sa mort, son eloignement ou un nouvel appui. */
+    private static LivingEntity locked;
+
+    /** Touche de ciblage : verrouille l'ennemi vise (ou le plus proche du reticule), ou libere la cible. */
+    public static void toggleLock(Minecraft mc) {
+        if (mc.player == null || mc.level == null) return;
+        LivingEntity pick = mc.crosshairPickEntity instanceof LivingEntity le && le.isAlive() && le != mc.player ? le : null;
+        if (pick == null) {
+            net.minecraft.world.phys.Vec3 eye = mc.player.getEyePosition(), look = mc.player.getLookAngle();
+            double best = 0.96;
+            for (Entity e : mc.level.entitiesForRendering()) {
+                if (!(e instanceof LivingEntity le) || e == mc.player || !le.isAlive() || le.isInvisible()
+                        || e instanceof com.mmorpg.entity.NpcEntity || e instanceof com.mmorpg.entity.dummy.TrainingDummyEntity) continue;
+                net.minecraft.world.phys.Vec3 to = le.position().add(0, le.getBbHeight() * 0.5, 0).subtract(eye);
+                double d = to.length();
+                if (d < 0.5 || d > 40 || !mc.player.hasLineOfSight(le)) continue;
+                double cos = to.dot(look) / d;
+                if (cos > best) {
+                    best = cos;
+                    pick = le;
+                }
+            }
+        }
+        if (pick == null || pick == locked) {
+            locked = null;
+            mc.player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Cible libérée"));
+        } else {
+            locked = pick;
+            lastTarget = pick;
+            lastTargetTime = System.currentTimeMillis();
+            mc.player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Cible : " + pick.getName().getString()));
+        }
+    }
 
     private MmoHud() {
     }
@@ -54,9 +87,14 @@ public final class MmoHud {
             DUMMIES.clear();
             DUMMY_SHOWN.clear();
             boss = null;
+            locked = null;
             return;
         }
-        if (mc.crosshairPickEntity instanceof LivingEntity le && le.isAlive()) {
+        if (locked != null && (!locked.isAlive() || locked.isRemoved() || locked.distanceToSqr(mc.player) > 48 * 48)) locked = null;
+        if (locked != null) {
+            lastTarget = locked;
+            lastTargetTime = System.currentTimeMillis();
+        } else if (mc.crosshairPickEntity instanceof LivingEntity le && le.isAlive()) {
             lastTarget = le;
             lastTargetTime = System.currentTimeMillis();
         }
