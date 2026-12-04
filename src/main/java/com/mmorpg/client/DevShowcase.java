@@ -439,7 +439,9 @@ public final class DevShowcase {
             if(tick==282)shot(mc,"lucky_rouleaux_attente");
             if(tick==290&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewResult();
             for(int k:new int[]{8,30,55,70,100})if(tick==290+k)shot(mc,"lucky_rouleaux_"+k);
-            if(tick==400)stop(mc);return;
+            if(tick==405){try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.ARMURES.ordinal());f=ForgeScreen.class.getDeclaredField("classOnly");f.setAccessible(true);f.set(null,false);}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
+            if(tick==460)shot(mc,"forge_armures");if(tick==470&&mc.gui.screen() instanceof ForgeScreen f)f.mouseScrolled(10,200,0,-3);if(tick==480)shot(mc,"forge_armures_defile");
+            if(tick==490)stop(mc);return;
         }
         if(MODE.equals("forge_outils")){
             if(mc.player==null||mc.level==null)return;tick++;
@@ -1053,6 +1055,19 @@ public final class DevShowcase {
                 if (phase == 35) shot(mc, "r" + sizes[s][0] + "x" + sizes[s][1] + "_" + tabs[tb].name().toLowerCase());
             }
             if (n >= sizes.length * tabs.length) { mc.gui.setScreen(null); stop(mc); }
+            return;
+        }
+        if (MODE.equals("barre_onglets")) {          // barre d'onglets a icones, 3 resolutions
+            int[][] sizes = {{854, 480}, {1280, 720}, {1920, 1080}};
+            if (tick == 20) { cmd(mc, "gamemode survival " + me); mc.options.guiScale().set(2); }
+            if (tick == 30 && !ClientData.DATA.playerClass.isPlayable()) ClientNet.send(new com.mmorpg.network.Payloads.SelectClass(com.mmorpg.rpg.PlayerClass.GUERRIER.ordinal()));
+            int n = (tick - 60) / 40;
+            if (tick >= 60 && n < sizes.length) {
+                int phase = (tick - 60) % 40;
+                if (phase == 0) { mc.gui.setScreen(null); mc.getWindow().setWindowed(sizes[n][0], sizes[n][1]); mc.resizeGui(); MenuScreen.open(MenuScreen.Tab.MONTURES); }
+                if (phase == 30) shot(mc, "barre_" + sizes[n][0] + "x" + sizes[n][1]);
+            }
+            if (n >= sizes.length) { mc.gui.setScreen(null); stop(mc); }
             return;
         }
         if (MODE.equals("onglets")) {          // un cliche par onglet du menu (Metiers, Succes, Bestiaire, Boutique...)
