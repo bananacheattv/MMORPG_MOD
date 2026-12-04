@@ -50,11 +50,11 @@ public final class GuildScreen extends MmoScreen {
     private void visible(EditBox f){f.visible=true;f.active=true;}
     /** Résumé en lecture seule : les options de guilde se font dans le hall. */
     private void summary(GuiGraphicsExtractor g,boolean keeper){
-        if(guild==null){text(g,"Tu n’as pas de guilde.",left+12,top+50,Ui.TEXT);Ui.wrap(g,"Va voir Élyra, la gardienne des guildes, au hub : elle fonde les guildes et reçoit les invitations.",left+12,top+70,pw-24,Ui.MUTED);return;}
+        if(guild==null){noGuild(g);return;}
         var me=guild.members.get(self);text(g,"Rang : "+(me==null?"—":me.rank)+" · "+guild.members.size()+" / 50 membres",left+12,top+50,Ui.TEXT);
         text(g,"Banque : "+guild.gold+" or · XP "+guild.xp+" / "+Yggdrasil.xpRequired(guild.level),left+12,top+66,Ui.TEXT);
         Ui.wrap(g,keeper?"Toutes les options de guilde (membres, rangs, banque, quêtes, boss, améliorations) se font dans ton hall.":"Rendez-vous au hall de guilde : membres, rangs, banque, quêtes, boss et améliorations s’y gèrent. Élyra, au hub, t’y conduit.",left+12,top+92,pw-24,Ui.GOLD);
-        if(keeper)button(g,left+12,top+140,pw-24,20,"Rejoindre le hall de guilde",true,Ui.GREEN,()->{send("hall");onClose();});}
+        button(g,left+12,top+140,pw-24,20,"Aller au hall de guilde",true,Ui.GREEN,()->{send("hall");onClose();});}
     private void noGuild(GuiGraphicsExtractor g){text(g,"Crée une guilde ou accepte une invitation.",left+12,top+43,Ui.TEXT);visible(name);button(g,left+12,top+90,pw-24,18,"Fonder ma guilde",!name.getValue().isBlank(),Ui.GREEN,()->send("create",t->t.putString("name",name.getValue())));
         var invites=data.getListOrEmpty("invites");int rows=Math.max(1,(ph-162)/23);for(int i=0;i<rows&&i+page*rows<invites.size();i++){var invite=invites.getCompoundOrEmpty(i+page*rows);int y=top+118+i*23;String id=invite.getStringOr("id","");text(g,invite.getStringOr("name",""),left+12,y+4,Ui.TEXT);button(g,left+pw-148,y,65,18,"Accepter",true,Ui.GREEN,()->send("accept",t->t.putString("target",id)));button(g,left+pw-78,y,65,18,"Refuser",true,Ui.RED,()->send("decline",t->t.putString("target",id)));}}
     private void home(GuiGraphicsExtractor g){text(g,guild.members.size()+" / 50 membres · Banque : "+guild.gold+" or",left+12,top+53,Ui.TEXT);text(g,"XP de guilde : "+guild.xp+" / "+Yggdrasil.xpRequired(guild.level),left+12,top+70,Ui.TEXT);
@@ -72,14 +72,40 @@ public final class GuildScreen extends MmoScreen {
     private void bank(GuiGraphicsExtractor g){text(g,"BANQUE DE GUILDE : "+guild.gold+" OR",left+12,top+55,Ui.GOLD);text(g,"Ton or : "+data.getLongOr("wallet",0),left+12,top+74,Ui.TEXT);visible(amount);long n;try{n=Long.parseLong(amount.getValue());}catch(Exception e){n=0;}final long number=n;button(g,left+12,top+121,(pw-28)/2,20,"Déposer",n>0,Ui.GREEN,()->send("deposit",t->t.putLong("amount",number)));button(g,left+pw/2+2,top+121,(pw-28)/2,20,"Retirer (chef)",n>0&&chief(),Ui.GOLD,()->send("withdraw",t->t.putLong("amount",number)));text(g,"Les mouvements sont conservés dans le journal.",left+12,top+154,Ui.MUTED);
         text(g,"COFFRE D’OBJETS (dans le hall) : "+data.getIntOr("vaultCount",0)+" / 27",left+12,top+176,Ui.GOLD);
         button(g,left+12,top+192,(pw-28)/2,20,"Ouvrir le coffre (officier)",officer(),Ui.GOLD,()->send("vault"));button(g,left+pw/2+2,top+192,(pw-28)/2,20,"Déposer l’objet en main",true,Ui.GREEN,()->send("vaultDeposit"));}
-    private void tree(GuiGraphicsExtractor g){int treeW=pw*43/100,cx=left+treeW/2,base=top+ph-55;for(int n=0;n<6;n++){int y=top+55+n*6,spread=32+Math.abs(3-n)*5;g.fill(cx-spread,y,cx+spread,y+9,n%2==0?0xFF335B46:0xFF487650);}g.fill(cx-5,top+60,cx+5,base,0xFF74543A);g.fill(cx-2,top+64,cx+1,base,0xFFB18B51);for(int n=0;n<5;n++){g.fill(cx-9-n*7,base+n,cx+9+n*7,base+n+3,0xFF74543A);}
-        for(int i=0;i<10;i++){final int index=i;int row=i/2,y=base-19-row*24,x=cx+(i%2==0?-43:25);g.fill(Math.min(cx,x),y+8,Math.max(cx,x)+10,y+11,0xFF6D8F53);button(g,x,y,23,19,Integer.toString(i+1),true,Yggdrasil.cleared(guild,i)?Ui.GREEN:i==boss?Ui.GOLD:Ui.MUTED,()->boss=index);}
-        int x=left+treeW+8,w=pw-treeW-20;var def=Yggdrasil.ALL[boss];g.text(font,font.plainSubstrByWidth(def.name(),w),x,top+54,0xFF000000|def.color(),false);g.text(font,font.plainSubstrByWidth(def.form(),w),x,top+73,Ui.TEXT,false);
-        g.text(font,"Gardien "+(boss+1)+" / 10",x,top+94,Ui.GOLD,false);g.text(font,Yggdrasil.cleared(guild,boss)?"Vaincu":"Non vaincu",x,top+111,Yggdrasil.cleared(guild,boss)?Ui.GREEN:Ui.TEXT,false);
+    private final java.util.Map<Integer,net.minecraft.world.entity.LivingEntity> guardians=new java.util.HashMap<>();
+    private net.minecraft.world.entity.LivingEntity guardian(int tier){if(minecraft==null||minecraft.level==null)return null;return guardians.computeIfAbsent(tier,t->{var e=com.mmorpg.registry.ModEntities.GUILD_GUARDIANS.get(t).get().create(minecraft.level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);if(e==null)return null;e.setId(-600-t);return e;});}
+    private void tree(GuiGraphicsExtractor g){
+        int pad=12,lw=pw*38/100,top0=top+50,bottom=top+ph-66,h=bottom-top0,lx=left+pad,rx=lx+lw+8,rw=left+pw-pad-rx;
+        var def=Yggdrasil.ALL[boss];int col=0xFF000000|def.color();boolean done=Yggdrasil.cleared(guild,boss);
+        // Panneau gauche : portrait du gardien
+        g.fill(lx,top0,lx+lw,bottom,0xFF0E1A14);Ui.border(g,lx,top0,lw,h,Ui.GOLD);
+        g.centeredText(font,Component.literal(font.plainSubstrByWidth(def.form(),lw-8)),lx+lw/2,top0+5,Ui.TEXT);
+        int cx=lx+lw/2,cy=top0+h/2+4,r=Math.min(lw/2-8,(h-60)/2);
+        var guardian=guardian(boss);
+        if(guardian!=null){guardian.tickCount=(int)(minecraft.level.getGameTime()%100000);float hh=Math.max(1f,guardian.getBbHeight()),ww=Math.max(1f,guardian.getBbWidth());int size=Math.max(6,(int)Math.min((h-70)/(hh*1.15f),(lw-12)/(ww*1.5f)));
+            Ui.entitySpin(g,lx+4,top0+18,lx+lw-4,bottom-30,size,.0625f,(float)Math.sin(System.currentTimeMillis()/1500.0)*.5f-.3f,0f,guardian);}
+        g.centeredText(font,Component.literal(font.plainSubstrByWidth(def.name(),lw-8)),lx+lw/2,bottom-26,col);
+        g.centeredText(font,Component.literal(done?"Défi terminé":"Gardien "+(boss+1)+" / 10"),lx+lw/2,bottom-14,done?Ui.GREEN:Ui.GOLD);
+        // Panneau droit : carte des épreuves
+        g.fill(rx,top0,rx+rw,bottom,0xFF14120E);Ui.border(g,rx,top0,rw,h,Ui.GOLD);
+        g.centeredText(font,Component.literal("Royaume secret d’Yggdrasil"),rx+rw/2,top0+5,Ui.GOLD);
+        int nw=Math.min(46,rw/3),nh=18,rows=5,gy=(h-30-nh)/(rows-1);int[] px=new int[10],py=new int[10];
+        for(int i=0;i<10;i++){int row=i/2,side=(row%2==0)?(i%2):1-(i%2);px[i]=rx+rw/2+(side==0?-nw-6:6)+(side==0?0:0);py[i]=bottom-8-nh-row*gy;}
+        for(int i=0;i<9;i++){int x1=px[i]+nw/2,y1=py[i]+nh/2,x2=px[i+1]+nw/2,y2=py[i+1]+nh/2;int c=Yggdrasil.cleared(guild,i)?0xFF4CAF50:0xFF6D6A5C;
+            int xa=Math.min(x1,x2),xb=Math.max(x1,x2);g.fill(xa,y1-1,xb+1,y1+1,c);int ya=Math.min(y1,y2),yb=Math.max(y1,y2);g.fill(x2-1,ya,x2+1,yb+1,c);}
+        for(int i=0;i<10;i++){final int index=i;boolean cl=Yggdrasil.cleared(guild,i),open=i<guild.level;int c=cl?Ui.GREEN:i==boss?Ui.GOLD:open?Ui.TEXT:Ui.MUTED;
+            if(i==boss)Ui.border(g,px[i]-2,py[i]-2,nw+4,nh+4,Ui.GOLD);
+            button(g,px[i],py[i],nw,nh,"Lv."+(i+1),true,c,()->boss=index);}
+        // Barre de niveau et actions
+        int by=bottom+6,barX=lx+60,barW=pw-pad*2-60;g.text(font,"Niv. Yggdrasil",lx,by+2,Ui.GOLD,false);
+        long need=Yggdrasil.xpRequired(guild.level);float ratio=guild.level>=10?1f:need<=0?1f:Math.min(1f,guild.xp/(float)need);
+        g.fill(barX,by,barX+barW,by+10,0xFF1B1B1B);g.fill(barX,by,barX+(int)(barW*ratio),by+10,0xFF4CAF50);Ui.border(g,barX,by,barW,10,Ui.GOLD);
+        g.centeredText(font,Component.literal(guild.level>=10?"Niveau max":guild.xp+" / "+need+" XP"),barX+barW/2,by+1,0xFFFFFFFF);
         long remaining=Math.max(0,guild.bossCooldowns.getOrDefault(boss,0L)-System.currentTimeMillis());
         String challenge=remaining>0?String.format("Recharge %dh %02dmin",remaining/3600000,(remaining/60000)%60):"Défier le gardien";
-        button(g,x,top+123,w,18,challenge,boss<guild.level&&remaining==0,Ui.RED,()->send("boss",t->t.putInt("tier",boss)));
-        if(guild.level<10){g.text(font,"10 000 or + "+Yggdrasil.xpRequired(guild.level)+" XP",x,top+145,Ui.TEXT,false);button(g,x,top+ph-66,w,18,"Passer au niveau "+(guild.level+1),officer()&&Yggdrasil.cleared(guild,guild.level-1)&&guild.gold>=10000&&guild.xp>=Yggdrasil.xpRequired(guild.level),Ui.GREEN,()->send("upgrade"));}
+        int bw=(pw-pad*2-6)/2,yb=by+14;
+        button(g,lx,yb,bw,17,challenge,boss<guild.level&&remaining==0,Ui.RED,()->send("boss",t->t.putInt("tier",boss)));
+        if(guild.level<10)button(g,lx+bw+6,yb,bw,17,"Niveau "+(guild.level+1)+" · 10 000 or",officer()&&Yggdrasil.cleared(guild,guild.level-1)&&guild.gold>=10000&&guild.xp>=need,Ui.GREEN,()->send("upgrade"));
     }
     private void buffs(GuiGraphicsExtractor g){text(g,"1 000 or par buff · 1 heure · tous les membres",left+12,top+49,Ui.GOLD);
         for(var kind:GuildBuffs.Kind.values()){int y=top+67+kind.ordinal()*29;long remaining=Math.max(0,guild.buffs.getOrDefault(kind.name(),0L)-System.currentTimeMillis());boolean unlocked=guild.level>=kind.requiredLevel;
