@@ -23,7 +23,7 @@ final class DevChestShowcase {
     private DevChestShowcase() {
     }
 
-    static void phase(Minecraft mc, String me) {
+    static void phase(Minecraft mc, String me, boolean hands) {
         if (com.mmorpg.client.LoadingClient.active()) {
             loadingSeen = true;
             wait = 0;
@@ -39,6 +39,10 @@ final class DevChestShowcase {
         int t = ++tick;
         var level = mc.level;
         if (level == null || mc.player == null) return;
+        if (hands) {
+            hands(mc, t);
+            return;
+        }
         if (t == 5) {
             mc.getWindow().setWindowed(1280, 720);
             mc.player.setYRot(0);
@@ -46,10 +50,10 @@ final class DevChestShowcase {
         }
         var look = Direction.fromYRot(mc.player.getYRot());
         Direction right = look.getClockWise();
-        BlockPos base = mc.player.blockPosition().relative(look, 6);
+        BlockPos base = mc.player.blockPosition().relative(look, 9);
         if (t == 20) {
             for (int i = 0; i < 7; i++) {
-                BlockPos pos = base.relative(right, (i - 3) * 2);
+                BlockPos pos = base.relative(right, (i - 3) * 3);
                 level.setBlock(pos, ModBlocks.CRATES.get(CrateTier.values()[i]).get().defaultBlockState().setValue(CrateBlock.FACING, look.getOpposite()), 3);
                 crates.add(pos);
             }
@@ -77,14 +81,15 @@ final class DevChestShowcase {
         if (t == 455) {
             level.setBlock(dungeon, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
             mc.options.fov().set(40);
+            Minecraft.getInstance().gui.hud.toggle();          // interface visible : nom de la caisse et roue au-dessus du coffre agrandi
         }
         if (t >= 460 && t < 460 + 7 * 100) {
             int i = (t - 460) / 100, k = (t - 460) % 100;
             CrateTier tier = CrateTier.values()[i];
-            BlockPos close = mc.player.blockPosition().relative(look, 3);
+            BlockPos close = mc.player.blockPosition().relative(look, 5);
             if (k == 0) {
                 level.setBlock(close, ModBlocks.CRATES.get(tier).get().defaultBlockState().setValue(CrateBlock.FACING, look.getOpposite()), 3);
-                double dx = close.getX() + .5 - mc.player.getX(), dz = close.getZ() + .5 - mc.player.getZ(), dy = close.getY() + .62 - mc.player.getEyeY();
+                double dx = close.getX() + .5 - mc.player.getX(), dz = close.getZ() + .5 - mc.player.getZ(), dy = close.getY() + 1.1 - mc.player.getEyeY();
                 mc.player.setYRot((float) Math.toDegrees(-Math.atan2(dx, dz)));
                 mc.player.setXRot((float) Math.toDegrees(-Math.atan2(dy, Math.hypot(dx, dz))));
                 shotOpen = false;
@@ -103,5 +108,49 @@ final class DevChestShowcase {
             }
         }
         if (t == 460 + 7 * 100 + 5) DevShowcase.stop(mc);
+    }
+
+    /** Mode -Pshowcase=lucky_main : lucky blocks et caisse tenus en main (1re et 3e personne), a cote d'un lucky block pose. */
+    private static void hands(Minecraft mc, int t) {
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            mc.player.setYRot(0);
+            mc.player.setXRot(10);
+            mc.options.fov().set(70);
+            mc.options.mainHand().set(net.minecraft.world.entity.HumanoidArm.LEFT);   // objet en bas a gauche : la minicarte couvre le bas droit
+            mc.options.broadcastOptions();
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+        if (t == 10 || t == 30 || t == 45) {          // repete : les droits operateur arrivent parfois apres les premieres commandes
+            BlockPos pos = mc.player.blockPosition().relative(Direction.SOUTH, 2).relative(Direction.WEST, 2);
+            cmd(mc, "setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " mmorpg:lucky_celeste");
+            String[] hot = {"lucky_celeste", "lucky_sylvestre", "lucky_infernal", "lucky_givre", "lucky_neant", "caisse_mythique_bloc", "lucky_block"};
+            for (int i = 0; i < hot.length; i++) cmd(mc, "item replace entity @s hotbar." + i + " with mmorpg:" + hot[i]);
+            mc.player.getInventory().setSelectedSlot(0);
+        }
+        if (t == 55) mc.gui.hud.getChat().clearMessages(false);
+        if (t == 60) DevShowcase.shot(mc, "lucky_main_1re_personne");
+        if (t == 62) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        if (t == 90) DevShowcase.shot(mc, "lucky_main_3e_personne");
+        if (t == 92) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        if (t == 120) DevShowcase.shot(mc, "lucky_main_3e_personne_dos");
+        if (t == 122) {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            mc.player.getInventory().setSelectedSlot(4);
+        }
+        if (t == 150) DevShowcase.shot(mc, "lucky_neant_main");
+        if (t == 152) mc.player.getInventory().setSelectedSlot(5);
+        if (t == 180) DevShowcase.shot(mc, "caisse_main_1re_personne");
+        if (t == 182) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        if (t == 210) DevShowcase.shot(mc, "caisse_main_3e_personne");
+        if (t == 215) {
+            mc.options.mainHand().set(net.minecraft.world.entity.HumanoidArm.RIGHT);
+            mc.options.broadcastOptions();
+            DevShowcase.stop(mc);
+        }
+    }
+
+    private static void cmd(Minecraft mc, String command) {
+        mc.player.connection.sendCommand(command);
     }
 }
