@@ -41,6 +41,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
         public float yaw=Float.NaN;
         public final com.mmorpg.client.model.imported.ChestAnimState anim = new com.mmorpg.client.model.imported.ChestAnimState();
         public net.minecraft.resources.Identifier texture;
+        public com.mmorpg.block.crate.CrateTier tier = com.mmorpg.block.crate.CrateTier.COMMUNE;
         public net.minecraft.core.Direction facing = net.minecraft.core.Direction.NORTH;
         public int color = 0xFFFFFF;
         public boolean spinning, showing;
@@ -51,7 +52,12 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
     }
 
     private static final float CHEST_SCALE = 0.6f;
-    private final com.mmorpg.client.model.chest.ChestModels chest = new com.mmorpg.client.model.chest.ChestModels("coffre_bois");
+    /** Un modele de coffre par rarete (tools/gen_crate_models.py) : formes differentes, memes animations. */
+    private final java.util.Map<com.mmorpg.block.crate.CrateTier, com.mmorpg.client.model.chest.ChestModels> chests = new java.util.EnumMap<>(com.mmorpg.block.crate.CrateTier.class);
+    {
+        for (var t : com.mmorpg.block.crate.CrateTier.values())
+            chests.put(t, new com.mmorpg.client.model.chest.ChestModels("coffre_" + t.id));
+    }
     private final ItemModelResolver items;
     private final Font font;
 
@@ -75,6 +81,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
         if (be.getBlockState().getBlock() instanceof CrateBlock block) {
             state.label = block.tier.label;
             state.color = block.tier.color;
+            state.tier = block.tier;
             state.texture = com.mmorpg.MMORPG.id("textures/imported/chests/caisse_" + block.tier.id + ".png");
             state.facing = be.getBlockState().getValue(CrateBlock.FACING);
         }
@@ -117,7 +124,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.texture != null)
-            chest.submit(state.anim, pose, collector, state.texture, state.lightCoords,
+            chests.get(state.tier).submit(state.anim, pose, collector, state.texture, state.lightCoords,
                     Float.isFinite(state.yaw) ? 180 - state.yaw : com.mmorpg.client.model.chest.ChestModels.yaw(state.facing), CHEST_SCALE);
         // ---- nom de la caisse
         if (net.minecraft.client.Minecraft.getInstance().gui.hud.isHidden()) return;

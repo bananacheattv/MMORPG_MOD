@@ -16,7 +16,7 @@ import java.util.List;
 /** Vitrine des coffres (-Pshowcase=coffres) : caisses par rarete (fermees puis ouvertes) et coffre de donjon anime. Rendu cote client uniquement. */
 final class DevChestShowcase {
     private static int tick, wait;
-    private static boolean loadingSeen;
+    private static boolean loadingSeen, shotOpen;
     private static final List<BlockPos> crates = new ArrayList<>();
     private static BlockPos dungeon;
 
@@ -29,6 +29,12 @@ final class DevChestShowcase {
             wait = 0;
             return;
         }
+        // ecran de choix du personnage (nouveau monde) : jouer avec le premier personnage, puis attendre la fin de la cinematique
+        if (tick == 0 && mc.gui.screen() instanceof com.mmorpg.client.screen.CharacterSelectScreen cs) {
+            if (++wait == 40) try { var m = cs.getClass().getDeclaredMethod("play"); m.setAccessible(true); m.invoke(cs); } catch (Exception ex) { throw new RuntimeException(ex); }
+            return;
+        }
+        if (tick == 0 && (mc.gui.screen() != null || com.mmorpg.client.cinematic.CinematicClient.active())) { if (com.mmorpg.client.cinematic.CinematicClient.active()) wait = 0; return; }
         if (!loadingSeen && ++wait < 1800) return;
         int t = ++tick;
         var level = mc.level;
@@ -67,6 +73,35 @@ final class DevChestShowcase {
         if (t == 340 && level.getBlockEntity(dungeon) instanceof DungeonChestBlockEntity be) be.triggerEvent(1, 0);
         if (t == 350) DevShowcase.shot(mc, "coffre_donjon_fermeture");
         if (t == 450) DevShowcase.shot(mc, "coffre_donjon_ferme");
-        if (t == 460) DevShowcase.stop(mc);
+        // gros plan de chaque caisse : posee a 3 blocs devant le joueur, fermee puis ouverte (couvercle leve)
+        if (t == 455) {
+            level.setBlock(dungeon, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+            mc.options.fov().set(40);
+        }
+        if (t >= 460 && t < 460 + 7 * 100) {
+            int i = (t - 460) / 100, k = (t - 460) % 100;
+            CrateTier tier = CrateTier.values()[i];
+            BlockPos close = mc.player.blockPosition().relative(look, 3);
+            if (k == 0) {
+                level.setBlock(close, ModBlocks.CRATES.get(tier).get().defaultBlockState().setValue(CrateBlock.FACING, look.getOpposite()), 3);
+                double dx = close.getX() + .5 - mc.player.getX(), dz = close.getZ() + .5 - mc.player.getZ(), dy = close.getY() + .62 - mc.player.getEyeY();
+                mc.player.setYRot((float) Math.toDegrees(-Math.atan2(dx, dz)));
+                mc.player.setXRot((float) Math.toDegrees(-Math.atan2(dy, Math.hypot(dx, dz))));
+                shotOpen = false;
+            }
+            if (k == 1 && level.getBlockEntity(close) instanceof CrateBlockEntity be) be.yaw = 150f;   // vue de trois quarts
+            if (k == 30) DevShowcase.shot(mc, "caisse_" + tier.id);          // la section du tronçon est recompilee avant la capture
+            if (k == 32 && level.getBlockEntity(close) instanceof CrateBlockEntity be) {
+                List<String> reel = new ArrayList<>();
+                for (int n = 0; n < 40; n++) reel.add("mmorpg:piece_or");
+                be.start(reel, 34, level.getGameTime(), mc.player.getUUID(), "Test", "");
+            }
+            // couvercle grand ouvert entre ~24 et ~43 ticks de jeu apres le depart (le serveur peut ralentir sous Mesa)
+            if (k > 32 && !shotOpen && level.getBlockEntity(close) instanceof CrateBlockEntity be && level.getGameTime() - be.startTick >= 30) {
+                DevShowcase.shot(mc, "caisse_" + tier.id + "_ouverte");
+                shotOpen = true;
+            }
+        }
+        if (t == 460 + 7 * 100 + 5) DevShowcase.stop(mc);
     }
 }
