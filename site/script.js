@@ -37,7 +37,7 @@ const CONFIG = {
   },
 
   links: {
-    discord: 'https://discord.gg/aeloria-mmorpg',
+    discord: 'https://discord.gg/js6SgRbvuV',
   },
 
   // Comptes Aéloria + boutique de crédits (back-end : dossier backend/ du dépôt, voir site/README.md).
@@ -54,6 +54,24 @@ const CONFIG = {
   // Actualités : les 3 plus récentes (par date) sont affichées.
   // type : 'maj' | 'nouveaute' | 'evenement' | 'correctif' (couleur de l’étiquette).
   news: [
+    {
+      date: '2026-12-04',
+      type: 'maj',
+      title: 'Un site et un fond en haute définition',
+      text: 'Le fond du site passe en HD (jusqu’à 4K) et une nouvelle section présente tout ce qui t’attend en jeu.',
+    },
+    {
+      date: '2026-11-22',
+      type: 'nouveaute',
+      title: 'Monde ouvert 800×800',
+      text: 'Cinq horizons, villages reliés par des routes et des ponts, 72 PNJ de quêtes et zones de chasse partagées.',
+    },
+    {
+      date: '2026-10-31',
+      type: 'nouveaute',
+      title: 'Tutoriel et dragon mascotte',
+      text: 'Un tutoriel de 35 quêtes guidé par ton dragon, des boss durcis en 4 phases et un butin directement dans l’inventaire.',
+    },
     {
       date: '2026-11-16',
       type: 'maj',
@@ -83,7 +101,7 @@ const CONFIG = {
 
   // Staff : « skin » = pseudo Minecraft (tête via mc-heads.net). Vide = emblème d’Aéloria.
   staff: [
-    { name: 'Copassist', role: 'Fondateur', bio: 'Crée le monde d’Aéloria, ses quêtes et ses systèmes.', skin: '' },
+    { name: 'BananaCheat', role: 'Fondateur', bio: 'Crée le monde d’Aéloria, ses quêtes et ses systèmes.', skin: '' },
   ],
 
   legal: {
@@ -178,7 +196,7 @@ function initNavigation() {
   const nav = $('[data-nav]');
   const main = $('main');
   const footer = $('.site-footer');
-  const desktop = window.matchMedia('(min-width: 66rem)');
+  const desktop = window.matchMedia('(min-width: 75rem)');
   if (!header || !toggle || !nav) return;
 
   const setOpen = (open) => {

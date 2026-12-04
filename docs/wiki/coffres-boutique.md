@@ -6,7 +6,7 @@ Les coffres utilisent leurs clés correspondantes. L’interface indique les cl�
 
 Le butin d’un coffre est déterminé et versé par le serveur au début de l’ouverture ; l’animation montre ensuite le résultat. Les clés, tables de butin et récompenses dépendent du type de coffre. Le nom de la caisse permet de les distinguer.
 
-Les cinq Lucky Blocks sont **Céleste, Sylvestre, Infernal, Givre et Néant**. Chacun possède son aspect et ses couleurs. Le menu affiche d’abord trois cubes 3D « ? », puis les objets défilent. Utilise **Ouvrir le Lucky Block** pour lancer le tirage. Les probabilités ne sont pas affichées dans l’interface ; le calcul reste côté serveur.
+Les cinq Lucky Blocks sont **Céleste, Sylvestre, Infernal, Givre et Néant**. Chacun possède son aspect et ses couleurs. Au tirage, trois rouleaux de cases défilent comme une machine à sous (les objets restent droits dans leurs cases), ralentissent l’un après l’autre et s’arrêtent sur le lot. Utilise **Ouvrir le Lucky Block** pour lancer le tirage. Les probabilités ne sont pas affichées dans l’interface ; le calcul reste côté serveur.
 
 La boutique premium utilise des crédits. Elle peut proposer des clés, charmes, une rune de changement de classe, des potions, Lucky Blocks et grades. Les achats en argent réel restent désactivés pour le moment.
 

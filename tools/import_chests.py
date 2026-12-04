@@ -73,7 +73,10 @@ def convert(path, main_name, key):
                     faces[fid] = dict(uv=uv, vertices=f['vertices'])
                 return dict(uuid=e['uuid'], type='mesh', origin=o, rotation=e.get('rotation', [0, 0, 0]), vertices=verts, faces=faces,
                             emissive=True)
-            return {k: e[k] for k in ('uuid', 'from', 'to', 'origin', 'rotation', 'inflate') if k in e} | dict(faces=faces_of(e))
+            cube = {k: e[k] for k in ('uuid', 'from', 'to', 'origin', 'rotation', 'inflate') if k in e} | dict(faces=faces_of(e))
+            if e.get('name', '').startswith('glow'):      # gemmes / runes : repassees en pleine lumiere pendant l'ouverture
+                cube['emissive'] = True
+            return cube
         g = groups[entry['uuid']]
         return dict(uuid=entry['uuid'], name=g['name'], origin=g.get('origin', [0, 0, 0]), rotation=g.get('rotation', [0, 0, 0]),
                     children=[node(c) for c in entry.get('children', [])])
@@ -142,9 +145,17 @@ def tint(main, shine, hue, strength, star):
 def main():
     tex = RES / 'textures/imported/chests'
     tex.mkdir(parents=True, exist_ok=True)
-    wood_main, wood_shine = convert(ART / 'wooden-chest.bbmodel', 'woodenchest', 'coffre_bois')
+    convert(ART / 'wooden-chest.bbmodel', 'woodenchest', 'coffre_bois')
+    # caisses a cle : un modele par rarete (art/imported_models/chests/aeloria, genere par tools/gen_crate_models.py, retouchable
+    # dans Blockbench). Texture 256x256 pour un espace UV 128 : l'atlas est double (etoile agrandie en dessous).
     for tier, (hue, strength, star) in TIERS.items():
-        tint(wood_main, wood_shine, hue, strength, star).save(tex / f'caisse_{tier}.png')
+        main_img, shine = convert(ART / 'aeloria' / f'coffre_{tier}.bbmodel', f'coffre_{tier}', f'coffre_{tier}')
+        k = main_img.width // 128
+        star_img = tint(Image.new('RGBA', (128, 128)), shine, 0.0, 1.0, star).crop((0, SHINE_Y, 32, SHINE_Y + 32))
+        img = Image.new('RGBA', (128 * k, 160 * k))
+        img.paste(main_img, (0, 0))
+        img.paste(star_img.resize((32 * k, 32 * k), Image.NEAREST), (0, SHINE_Y * k))
+        img.save(tex / f'caisse_{tier}.png')
     dark_main, dark_shine = convert(ART / 'big-dark-chest.bbmodel', 'chestlowpalette2', 'coffre_sombre')
     atlas(dark_main, dark_shine).save(tex / 'coffre_sombre.png')
     print('coffres importes')

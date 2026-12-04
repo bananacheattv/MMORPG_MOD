@@ -135,10 +135,54 @@ public final class QolClient {
                 case "MINES" -> "Mines";
                 case "PLAINS" -> "Plaines";
                 case "MAIN" -> "Monde d'Aeloria";
+                case "OPENWORLD" -> "Monde d'Aeloria";
                 default -> "Monde ouvert";
             };
             default -> d;
         };
+    }
+
+    // ---- fond de carte pre-calcule du monde ouvert (vue de dessus, 1 pixel par bloc) : la carte n'est plus limitee aux chunks charges
+    private static int[] baseColors;
+    private static int baseMinX, baseMinZ, baseSize;
+    private static boolean baseTried;
+
+    /** Vrai si la carte courante est le monde ouvert et que son fond est disponible. */
+    public static boolean hasBase() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return false;
+        boolean test = Boolean.getBoolean("mmorpg.carteBase");   // banc d'essai : force le fond quelle que soit la dimension
+        if (!test && !("OPENWORLD".equals(role) && mc.level.dimension().equals(Level.OVERWORLD))) return false;
+        if (!baseTried) {
+            baseTried = true;
+            try {
+                var rm = mc.getResourceManager();
+                var id = com.mmorpg.MMORPG.id("map/openworld.json");
+                try (var in = rm.getResourceOrThrow(id).open()) {
+                    var j = com.google.gson.JsonParser.parseString(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                    baseMinX = j.get("minX").getAsInt();
+                    baseMinZ = j.get("minZ").getAsInt();
+                    baseSize = j.get("size").getAsInt();
+                }
+                try (var in = rm.getResourceOrThrow(com.mmorpg.MMORPG.id("map/openworld.png")).open();
+                     var img = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+                    int n = Math.min(baseSize, Math.min(img.getWidth(), img.getHeight()));
+                    baseColors = new int[baseSize * baseSize];
+                    for (int z = 0; z < n; z++) for (int x = 0; x < n; x++) baseColors[z * baseSize + x] = img.getPixel(x, z) | 0xFF000000;
+                }
+            } catch (Exception e) {
+                baseColors = null;
+                com.mmorpg.MMORPG.LOGGER.warn("Fond de carte du monde ouvert introuvable : {}", e.toString());
+            }
+        }
+        return baseColors != null;
+    }
+
+    /** Couleur ARGB du fond de carte en (x, z), 0 hors de la carte. */
+    public static int baseAt(int x, int z) {
+        int bx = x - baseMinX, bz = z - baseMinZ;
+        if (baseColors == null || bx < 0 || bz < 0 || bx >= baseSize || bz >= baseSize) return 0;
+        return baseColors[bz * baseSize + bx];
     }
 
     /** Couleur ARGB de la colonne (x, z) connue du cache, 0 si inexplore. */

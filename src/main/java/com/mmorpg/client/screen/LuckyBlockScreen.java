@@ -10,15 +10,28 @@ import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-/** Tier-coloured relic chamber, staggered reels and a pageable, server-authored probability catalogue. */
+/** Tier-coloured relic chamber, staggered slot reels (the slots scroll, items stay upright) and a pageable, server-authored probability catalogue. */
 public class LuckyBlockScreen extends MmoScreen {
- private final BlockPos pos;private final ListTag table;private final LuckyTier tier;private CompoundTag loot;private boolean requested;private int elapsed,page,idle;private String error="";private final ReelBoard board;private final ItemPreview3D[] previews={new ItemPreview3D(),new ItemPreview3D(),new ItemPreview3D()};
- public LuckyBlockScreen(CompoundTag data){super("Reliquaire de fortune");pos=BlockPos.of(data.getLongOr("pos",0));table=data.getListOrEmpty("table");tier=LuckyTier.of(data.getIntOr("tier",0));board=new ReelBoard(table);}
+ private final BlockPos pos;private final ListTag table;private final LuckyTier tier;private CompoundTag loot;private boolean requested;private int elapsed,page,idle;private String error="";private final ReelBoard board;
+ /** Rouleaux : position (en cases) au moment du resultat et case d'arret de chaque colonne. */
+ private final float[] from=new float[3];private final int[] target=new int[3];private int reqAt,errAt=-1;private final java.util.List<ItemStack> strip=new java.util.ArrayList<>();
+ public LuckyBlockScreen(CompoundTag data){super("Reliquaire de fortune");pos=BlockPos.of(data.getLongOr("pos",0));table=data.getListOrEmpty("table");tier=LuckyTier.of(data.getIntOr("tier",0));board=new ReelBoard(table);for(int i=0;i<table.size();i++)strip.add(icon(table.getCompoundOrEmpty(i).getStringOr("item","mmorpg:piece_or")));if(strip.isEmpty())strip.add(icon("mmorpg:piece_or"));}
  @Override protected int designHeight(){return 400;}
  @Override public void tick(){idle++;if(loot!=null)elapsed++;}
- public void result(CompoundTag data){if(data.getLongOr("pos",Long.MIN_VALUE)!=pos.asLong()||!requested||loot!=null)return;error=data.getStringOr("error","");if(error.isEmpty()){loot=data.getCompoundOrEmpty("loot");elapsed=0;}}
- public void start(){if(requested)return;requested=true;ClientNet.send(new Payloads.LuckyRoll(pos));}
- public void previewResult(){if(System.getProperty("mmorpg.showcase","").isEmpty())throw new IllegalStateException("Private preview");requested=true;loot=new CompoundTag();loot.putString("item","mmorpg:potion_soin_majeure");loot.putInt("count",5);elapsed=0;}
+ public void result(CompoundTag data){if(data.getLongOr("pos",Long.MIN_VALUE)!=pos.asLong()||!requested||loot!=null)return;error=data.getStringOr("error","");if(error.isEmpty())land(data.getCompoundOrEmpty("loot"));else errAt=idle;}
+ /** Le resultat arrive : chaque rouleau garde sa vitesse puis ralentit jusqu'a la case du lot. */
+ private void land(CompoundTag l){for(int c=0;c<3;c++){from[c]=reel(c,0);target[c]=(int)Math.ceil(from[c])+24+c*8;}loot=l;elapsed=0;}
+ public void start(){if(requested)return;requested=true;reqAt=idle;ClientNet.send(new Payloads.LuckyRoll(pos));}
+ public void previewRequest(){if(System.getProperty("mmorpg.showcase","").isEmpty())throw new IllegalStateException("Private preview");requested=true;reqAt=idle;}
+ public void previewResult(){if(System.getProperty("mmorpg.showcase","").isEmpty())throw new IllegalStateException("Private preview");if(!requested){requested=true;reqAt=idle;}var l=new CompoundTag();l.putString("item","mmorpg:potion_soin_majeure");l.putInt("count",5);land(l);}
+ private static float duration(int col){return 48f+col*16;}
+ /** Position du rouleau {@code col} en cases (la case k est centree quand la position vaut k). */
+ private float reel(int col,float partial){
+  if(loot==null){if(!requested)return 0;float tt=(errAt>=0?errAt:idle+partial)-reqAt;return col*1.37f+tt*.55f;}
+  float p=Math.clamp((elapsed+partial)/duration(col),0,1);float u=p-1,c1=.9f;float e=1+(c1+1)*u*u*u+c1*u*u;
+  return from[col]+(target[col]-from[col])*e;}
+ private ItemStack slot(int col,int k){if(loot!=null&&k==target[col])return icon(loot.getStringOr("item","mmorpg:piece_or"));return strip.get(Math.floorMod(k*7+col*5+Math.floorMod(k*k,11),strip.size()));}
+ private static void bigItem(GuiGraphicsExtractor g,ItemStack s,float cx,float cy,float scale){g.pose().pushMatrix();g.pose().translate(cx-8*scale,cy-8*scale);g.pose().scale(scale,scale);g.item(s,0,0);g.pose().popMatrix();}
  @Override public boolean mouseScrolled(double x,double y,double sx,double sy){board.scroll(-(int)Math.signum(sy));return true;}
  private ItemStack icon(String id){return new ItemStack(ForgeRecipes.resolveItem(id));}
  @Override protected void renderContent(GuiGraphicsExtractor g,int mx,int my,float partial){
@@ -38,17 +51,29 @@ public class LuckyBlockScreen extends MmoScreen {
   Ui.inset(g,x,y,rw,rh);
   int cw=(rw-16)/3;
   for(int col=0;col<3;col++){
-   int sx=x+6+col*(cw+2);Ui.rounded(g,sx,y+7,cw,rh-14,7,Ui.withAlpha(Ui.darker(tier.color,.25f),190));Ui.border(g,sx,y+7,cw,rh-14,Ui.alpha(tier.color,.4f));
-   boolean stopped=loot!=null&&elapsed>=48+col*16;
-   float p=loot==null?0:Math.clamp((elapsed+partial)/(48f+col*16),0,1);
-   float turns=(float)((1-Math.pow(1-p,3))*Math.PI*20);
-   ItemStack shown;
-   if(!requested||loot==null){shown=new ItemStack(com.mmorpg.registry.ModItems.MYSTERY_CUBE.get());shown.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,com.mmorpg.MMORPG.id("ui_mystery_"+tier.id.substring(6)));}
-   else if(stopped)shown=icon(loot.getStringOr("item","mmorpg:piece_or"));
-   else{int frame=(int)(turns/(Math.PI/2))+col*7;shown=table.isEmpty()?icon("mmorpg:piece_or"):icon(table.getCompoundOrEmpty(Math.floorMod(frame,table.size())).getStringOr("item","mmorpg:piece_or"));}
-   float rx=!requested?(float)Math.sin((idle+partial)*.018+col)*.12f:turns;
-   float ry=!requested?(idle+partial)*.012f+col*.35f:stopped?.3f:.25f;
-   previews[col].draw(g,shown,sx+2,y+9,cw-4,rh-18,rx,ry);
+   int sx=x+6+col*(cw+2),wy=y+7,wh=rh-14;
+   Ui.rounded(g,sx,wy,cw,wh,7,Ui.withAlpha(Ui.darker(tier.color,.25f),190));Ui.border(g,sx,wy,cw,wh,Ui.alpha(tier.color,.4f));
+   boolean stopped=loot!=null&&elapsed>=duration(col);
+   int cs=Math.max(20,Math.min(cw-28,(wh-16)/3-8)),pitch=cs+10;float cyc=wy+wh/2f;
+   float s=reel(col,partial),speed=Math.abs(reel(col,partial+.5f)-s)*2;int base=(int)Math.floor(s);
+   // les cases defilent de haut en bas ; les objets restent fixes dans leur case
+   g.enableScissor(sx+2,wy+2,sx+cw-2,wy+wh-2);
+   for(int k=base-3;k<=base+3;k++){
+    float yc=cyc+(s-k)*pitch;int ix=sx+(cw-cs)/2,iy=Math.round(yc-cs/2f);
+    if(iy>wy+wh||iy+cs<wy)continue;
+    boolean win=stopped&&k==target[col];
+    Ui.rounded(g,ix,iy,cs,cs,4,win?Ui.darker(tier.color,.45f):0xFF1C162C);
+    Ui.border(g,ix,iy,cs,cs,win?Ui.lighter(tier.color,.25f+.2f*(float)Math.sin((idle+partial)*.25f)):Ui.alpha(tier.color,.45f));
+    if(speed>.35f){int streak=Math.min(cs/2,Math.round(speed*10));g.fill(ix+3,iy-streak,ix+4,iy,Ui.alpha(tier.color,.35f));g.fill(ix+cs-4,iy-streak,ix+cs-3,iy,Ui.alpha(tier.color,.35f));}
+    bigItem(g,slot(col,k),ix+cs/2f,iy+cs/2f,Math.max(1f,(cs-10)/16f));
+   }
+   g.disableScissor();
+   // fondus haut/bas : effet de tambour
+   int fade=Math.max(8,wh/4),edge=Ui.withAlpha(Ui.darker(tier.color,.12f),235);
+   g.fillGradient(sx+1,wy+1,sx+cw-1,wy+fade,edge,edge&0x00FFFFFF);g.fillGradient(sx+1,wy+wh-fade,sx+cw-1,wy+wh-1,edge&0x00FFFFFF,edge);
+   // ligne de gain : reperes fixes au centre de la colonne
+   int ly=Math.round(cyc);g.fill(sx+3,ly,sx+(cw-cs)/2-3,ly+1,tier.color);g.fill(sx+(cw+cs)/2+3,ly,sx+cw-3,ly+1,tier.color);
+   Ui.diamond(g,sx+4,ly,3,tier.color);Ui.diamond(g,sx+cw-5,ly,3,tier.color);
    Ui.rounded(g,sx+cw/2-9,y+rh-12,18,2,1,tier.color);
   }
   }

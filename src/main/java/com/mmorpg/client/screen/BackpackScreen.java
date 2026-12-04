@@ -42,7 +42,7 @@ public final class BackpackScreen extends AbstractContainerScreen<ChestMenu>{
   Ui.panel(g,px,py,pw,ph);
   navRects.clear();navActions.clear();
   MenuScreen.drawTabs(g,font,px,py,pw,MenuScreen.Tab.PERSONNAGE,mx,my,(r,action)->{navRects.add(r);navActions.add(()->{minecraft.player.closeContainer();action.run();});});
-  g.fill(px+6,py+48,px+pw-6,py+49,Ui.LINE);
+  g.fill(px+6,py+UiFrame.NAV_H-5,px+pw-6,py+UiFrame.NAV_H-4,Ui.LINE);
   Ui.inset(g,px+8,py+UiFrame.NAV_H+4,pw/2-12,ph-UiFrame.NAV_H-12);
   Ui.inset(g,px+pw/2+4,py+UiFrame.NAV_H+4,pw/2-12,ph-UiFrame.NAV_H-12);
   for(var slot:menu.slots){int x=leftPos+slot.x-1,y=topPos+slot.y-1,s=cell-2;

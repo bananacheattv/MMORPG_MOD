@@ -560,6 +560,7 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  flex: none; /* la marque ne rétrécit jamais : c'est le menu qui se compacte */
   color: var(--color-text);
   text-decoration: none;
 }
@@ -669,7 +670,7 @@ body.is-menu-open {
   overflow: hidden;
 }
 
-@media (min-width: 66rem) {
+@media (min-width: 75rem) {
   .nav-toggle {
     display: none;
   }
@@ -2199,7 +2200,7 @@ body.is-menu-open {
   color: var(--color-gold-bright);
 }
 
-@media (min-width: 66rem) {
+@media (min-width: 75rem) {
   .site-nav__link[aria-current="page"]::after {
     transform: scaleX(1);
   }
@@ -2221,7 +2222,7 @@ body.is-menu-open {
 }
 
 /* Comptes actifs : deux entrées de plus, la navigation se compacte pour tenir sur une ligne. */
-@media (min-width: 66rem) and (max-width: 99.99rem) {
+@media (min-width: 75rem) {
   .site-nav:has([data-requires-api]:not([hidden])) .site-nav__list {
     gap: clamp(0.6rem, 0.9vw, 1.1rem);
   }
@@ -2442,6 +2443,73 @@ body.is-menu-open {
 .button:disabled {
   cursor: progress;
   opacity: 0.6;
+}
+
+/* Connexion Microsoft (bouton aux couleurs du guide Microsoft, variante sombre) */
+.auth__microsoft {
+  display: grid;
+  gap: var(--space-s);
+  margin-block-end: var(--space-m);
+}
+
+.auth__microsoft[hidden],
+.field[hidden] {
+  display: none;
+}
+
+.button--microsoft {
+  gap: 0.75rem;
+  color: #fff;
+  font-family: "Segoe UI", var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  background-color: #2f2f2f;
+  border-color: #8c8c8c;
+}
+
+.auth__microsoft .button--microsoft {
+  inline-size: 100%;
+}
+
+.button--microsoft:hover {
+  background-color: #3b3b3b;
+  border-color: #c8c8c8;
+}
+
+.button__logo {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.auth__or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  color: var(--color-text-muted);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.auth__or::before,
+.auth__or::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background: var(--color-line);
+}
+
+.auth__title {
+  color: var(--color-gold);
+  font-size: var(--step-2);
+}
+
+.auth__intro {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
 }
 
 /* Tableau de bord */
@@ -2691,4 +2759,29 @@ body.is-menu-open {
     background: #fff;
     color: #000;
   }
+}
+
+/* Section « Le jeu » */
+.features__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.feature-card {
+  padding: 1.4rem 1.3rem;
+  background: var(--color-bg-raised);
+}
+.feature-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.1rem;
+  color: var(--color-gold-bright);
+}
+.feature-card__text {
+  margin: 0;
+  color: var(--color-text-muted, #b9b4a8);
+  line-height: 1.55;
 }

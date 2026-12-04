@@ -30,8 +30,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CrateBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
-    /** Modele compact : dimensions et collisions reduites de moitie. */
-    private static final VoxelShape SHAPE = Block.box(0.5, 0, 0.5, 15.5, 13.5, 15.5);
+    /** Coffre en taille double : la collision occupe tout le bloc (le modele deborde d'environ 0,4 bloc de chaque cote). */
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public final CrateTier tier;
 

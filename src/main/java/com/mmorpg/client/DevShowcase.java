@@ -426,6 +426,23 @@ public final class DevShowcase {
             if(tick>=615&&tick<990&&tick%25==15)shot(mc,"bestiary_"+((tick-615)/25));
             if(tick==1000)stop(mc);return;
         }
+        if(MODE.equals("forge_anim")){
+            if(mc.player==null||mc.level==null)return;tick++;mc.gui.toastManager().clear();
+            if(tick==80){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();try{var f=ForgeScreen.class.getDeclaredField("selectedRecipe");f.setAccessible(true);f.set(null,"lame_tempetes");}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
+            for(int k:new int[]{6,16,26,31,36,40})if(tick==80+k)shot(mc,"forge_intro_"+k);
+            if(tick==140)shot(mc,"forge_panneau");
+            if(tick==150&&mc.gui.screen() instanceof ForgeScreen f)f.previewCraft("lame_tempetes");
+            for(int k:new int[]{5,14,24,34,42,48,52,56,60,70,90})if(tick==150+k)shot(mc,"forge_craft_"+k);
+            if(tick==242)mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));if(tick==256)shot(mc,"forge_intro_reouverture");
+            if(tick==260){var data=new CompoundTag();data.putInt("tier",2);data.put("table",com.mmorpg.server.AdventureLoot.preview("lucky_infernal"));mc.gui.setScreen(new com.mmorpg.client.screen.LuckyBlockScreen(data));}
+            if(tick==270&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewRequest();
+            if(tick==282)shot(mc,"lucky_rouleaux_attente");
+            if(tick==290&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewResult();
+            for(int k:new int[]{8,30,55,70,100})if(tick==290+k)shot(mc,"lucky_rouleaux_"+k);
+            if(tick==405){try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.ARMURES.ordinal());f=ForgeScreen.class.getDeclaredField("classOnly");f.setAccessible(true);f.set(null,false);}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
+            if(tick==460)shot(mc,"forge_armures");if(tick==470&&mc.gui.screen() instanceof ForgeScreen f)f.mouseScrolled(10,200,0,-3);if(tick==480)shot(mc,"forge_armures_defile");
+            if(tick==490)stop(mc);return;
+        }
         if(MODE.equals("forge_outils")){
             if(mc.player==null||mc.level==null)return;tick++;
             if(tick==80){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.OUTILS.ordinal());}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
@@ -550,6 +567,19 @@ public final class DevShowcase {
             }
             if (tick == 25) shot(mc, "invitation_boss");
             if (tick == 35) stop(mc);
+            return;
+        }
+        if (MODE.equals("infobulles")) {     // infobulles custom des objets du mod (une capture par objet)
+            String[] ids = {"masse_garde", "baton_archimage", "archimage_plastron", "arc_aube_divine", "acier_orc", "canne_pecheur", "bouteille_vide"};
+            if (tick == 5) mc.gui.setScreen(new TooltipShowcaseScreen());
+            if (mc.gui.screen() instanceof TooltipShowcaseScreen sc) {
+                int i = (tick - 20) / 25;
+                if (tick >= 20 && i < ids.length) {
+                    if ((tick - 20) % 25 == 0) sc.show(ids[i]);
+                    if ((tick - 20) % 25 == 12) shot(mc, "infobulle_" + ids[i]);
+                }
+                if (i >= ids.length) stop(mc);
+            }
             return;
         }
         if (MODE.equals("histoire")) {       // cinematique d'histoire principale
@@ -1027,6 +1057,19 @@ public final class DevShowcase {
             if (n >= sizes.length * tabs.length) { mc.gui.setScreen(null); stop(mc); }
             return;
         }
+        if (MODE.equals("barre_onglets")) {          // barre d'onglets a icones, 3 resolutions
+            int[][] sizes = {{854, 480}, {1280, 720}, {1920, 1080}};
+            if (tick == 20) { cmd(mc, "gamemode survival " + me); mc.options.guiScale().set(2); }
+            if (tick == 30 && !ClientData.DATA.playerClass.isPlayable()) ClientNet.send(new com.mmorpg.network.Payloads.SelectClass(com.mmorpg.rpg.PlayerClass.GUERRIER.ordinal()));
+            int n = (tick - 60) / 40;
+            if (tick >= 60 && n < sizes.length) {
+                int phase = (tick - 60) % 40;
+                if (phase == 0) { mc.gui.setScreen(null); mc.getWindow().setWindowed(sizes[n][0], sizes[n][1]); mc.resizeGui(); MenuScreen.open(MenuScreen.Tab.MONTURES); }
+                if (phase == 30) shot(mc, "barre_" + sizes[n][0] + "x" + sizes[n][1]);
+            }
+            if (n >= sizes.length) { mc.gui.setScreen(null); stop(mc); }
+            return;
+        }
         if (MODE.equals("onglets")) {          // un cliche par onglet du menu (Metiers, Succes, Bestiaire, Boutique...)
             if (tick == 5) mc.getWindow().setWindowed(1280, 720);
             if (tick == 20) { cmd(mc, "gamemode survival " + me); mc.options.guiScale().set(2); mc.resizeGui(); }
@@ -1461,8 +1504,8 @@ public final class DevShowcase {
             DevPackShowcase.phase(mc, me);
             return;
         }
-        if (MODE.equals("coffres")) {
-            DevChestShowcase.phase(mc, me);
+        if (MODE.equals("coffres") || MODE.equals("lucky_main")) {
+            DevChestShowcase.phase(mc, me, MODE.equals("lucky_main"));
             return;
         }
         if (MODE.equals("skin")) {            // /skin : skin par URL (serveur HTTP local) puis par pseudo
