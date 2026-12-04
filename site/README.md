@@ -35,7 +35,7 @@ Tout se change dans l’objet `CONFIG`, en haut de `script.js` :
 
 ### Comptes et boutique de crédits
 
-`compte.html` (inscription, connexion, personnage lié, solde, commandes) et `boutique.html` (packs, paiement Stripe) utilisent `espace.js` et le back-end du dossier `backend/` (installation, Stripe en mode test, sécurité : voir `backend/README.md`). Tant que `api.url` est vide, rien ne change pour les visiteurs.
+`compte.html` (inscription, connexion, personnage lié, solde, commandes) et `boutique.html` (packs, paiement Stripe) utilisent `espace.js` et le back-end du dossier `backend/` (installation, Stripe en mode test, sécurité : voir `backend/README.md`). Tant que `api.url` est vide, rien ne change pour les visiteurs. Le bouton « Continuer avec Microsoft » (inscription, connexion, liaison depuis l’espace joueur) n’apparaît que si le back-end a une application Microsoft configurée (`MICROSOFT_CLIENT_ID`, voir `backend/README.md`).
 
 Les classes, le règlement et la FAQ sont rédigés directement dans `index.html` (meilleur pour le SEO ; la FAQ porte le balisage schema.org `FAQPage`).
 

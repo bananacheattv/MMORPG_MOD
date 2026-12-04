@@ -196,7 +196,7 @@ function initNavigation() {
   const nav = $('[data-nav]');
   const main = $('main');
   const footer = $('.site-footer');
-  const desktop = window.matchMedia('(min-width: 66rem)');
+  const desktop = window.matchMedia('(min-width: 75rem)');
   if (!header || !toggle || !nav) return;
 
   const setOpen = (open) => {
