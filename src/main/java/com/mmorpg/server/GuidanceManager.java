@@ -78,6 +78,7 @@ public final class GuidanceManager {
             return route(p,new Target("quest",q.name,"Parler à "+n.getStringOr("name","ce PNJ"),n.getStringOr("dimension",""),Vec3.atCenterOf(BlockPos.of(n.getLongOr("pos",0))),n.getStringOr("backend",NetworkConfig.current.role.name())));
         }
         if(o.navigation!=null){var n=o.navigation;return route(p,new Target("quest",q.name,"Rejoindre l’objectif",n.dimension,new Vec3(n.x,n.y,n.z),n.backend.isEmpty()?NetworkConfig.current.role.name():n.backend));}
+        if(o.type.equals("action")){var a=actionTarget(p,q,o);if(a!=null)return a;}
         if(o.type.equals("collect")){
             var item=com.mmorpg.crafting.ForgeRecipes.resolveItem(o.target);
             var dropped=scan(p,"item:"+o.target,()->p.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(64),e->e.isAlive()&&e.getItem().is(item)&&(e.getOwner()==null||e.getOwner()==p)&&e.entityTags().stream().noneMatch(tag->tag.startsWith("aeloria_loot:")&&!tag.equals(PetLoot.tag(p)))).stream().min(Comparator.comparingDouble(p::distanceToSqr)));
@@ -91,6 +92,32 @@ public final class GuidanceManager {
             var region=region(p,q,wanted);if(region!=null)return region;
         }
         return new Target("quest",q.name,o.type.equals("level")?"Progresser jusqu’au niveau "+o.count:o.type.equals("collect")?"Explorer pour trouver les matériaux":"Explorer pour trouver les cibles",dim(p),null);
+    }
+    /** Objectifs « ouvrir un ecran » du tutoriel : montre la station du spawn (forge, banque...) ou le PNJ correspondant, au lieu de « Explorer pour trouver les cibles ». */
+    private static Target actionTarget(ServerPlayer p,QuestDef q,QuestDef.Objective o){
+        String key=o.target==null?"":o.target.split("\\|")[0];
+        String block=switch(key){case "screen:ForgeScreen"->"forge_arcanique";case "screen:CompressorScreen"->"presse_compression";case "screen:BankScreen"->"banque_aeloria";case "screen:AuctionScreen"->"hdv_aeloria";case "screen:TeleporterScreen"->"teleporteur";case "screen:WeeklyQuestScreen"->"quetes_hebdo";default->null;};
+        var server=p.level().getServer();
+        if(block!=null){
+            var origin=SpawnData.get(server).origin();if(origin==null)return null;
+            String dim=SpawnBuilder.DIM.identifier().toString();String label=switch(block){case "forge_arcanique"->"Aller à la Forge Arcanique";case "presse_compression"->"Aller à la presse de compression";case "banque_aeloria"->"Aller à la banque";case "hdv_aeloria"->"Aller à l’hôtel des ventes";case "teleporteur"->"Aller au téléporteur";default->"Aller à la pancarte hebdomadaire";};
+            Vec3 best=null;
+            for(var s:ConfigManager.spawn().stations){if(!s.block.equals(block))continue;var at=origin.offset(HubMarket.CX+s.x,0,s.z);var v=Vec3.atCenterOf(at);if(best==null||(dim.equals(dim(p))&&p.position().distanceToSqr(v)<p.position().distanceToSqr(best)))best=v;}
+            if(best==null)return null;
+            return route(p,new Target("quest",q.name,label,dim,best,dim.equals(dim(p))?NetworkConfig.current.role.name():"MAIN"));
+        }
+        if(key.equals("job:fermier")){var origin=SpawnData.get(server).origin();if(origin==null)return null;String dim=SpawnBuilder.DIM.identifier().toString();
+            return route(p,new Target("quest",q.name,"Aller à la ferme du spawn",dim,Vec3.atCenterOf(origin.offset(HubMarket.CX-29,0,17)),dim.equals(dim(p))?NetworkConfig.current.role.name():"MAIN"));}
+        if(key.equals("stat:fish_caught"))return new Target("quest",q.name,"Trouve un lac ou une rivière",dim(p),null);
+        var role=switch(key){case "screen:ShopScreen"->com.mmorpg.entity.NpcEntity.Role.MARCHAND;case "screen:DungeonMasterScreen"->com.mmorpg.entity.NpcEntity.Role.DONJON;case "screen:ArenaScreen"->com.mmorpg.entity.NpcEntity.Role.PVP;case "screen:PremiumStoreScreen"->com.mmorpg.entity.NpcEntity.Role.BOUTIQUE;case "job:mineur"->com.mmorpg.entity.NpcEntity.Role.MINES;default->null;};
+        if(role==null)return null;
+        CompoundTag best=null;double bd=Double.MAX_VALUE;
+        for(var e:com.mmorpg.world.NpcDirectory.get(server).snapshot()){
+            if(!(e instanceof CompoundTag t)||t.getIntOr("role",-1)!=role.ordinal()||t.getBooleanOr("tutorialGuide",false)||!t.getStringOr("dimension","").equals(dim(p)))continue;
+            double d=p.position().distanceToSqr(Vec3.atCenterOf(BlockPos.of(t.getLongOr("pos",0))));if(d<bd){bd=d;best=t;}
+        }
+        if(best==null)return null;
+        return new Target("quest",q.name,"Aller voir : "+best.getStringOr("name",role.label),dim(p),Vec3.atCenterOf(BlockPos.of(best.getLongOr("pos",0))));
     }
     private static boolean sameItem(String a,String b){return a.replace("mmorpg:","").equals(b.replace("mmorpg:",""));}
     private static boolean matches(net.minecraft.world.entity.Mob m,Set<String> wanted){

@@ -51,7 +51,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
         public String winner = "";
     }
 
-    private static final float CHEST_SCALE = 0.6f;
+    private static final float CHEST_SCALE = 1.2f;            // coffres en taille double (~1,8 bloc de large)
     /** Un modele de coffre par rarete (tools/gen_crate_models.py) : formes differentes, memes animations. */
     private final java.util.Map<com.mmorpg.block.crate.CrateTier, com.mmorpg.client.model.chest.ChestModels> chests = new java.util.EnumMap<>(com.mmorpg.block.crate.CrateTier.class);
     {
@@ -128,7 +128,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
                     Float.isFinite(state.yaw) ? 180 - state.yaw : com.mmorpg.client.model.chest.ChestModels.yaw(state.facing), CHEST_SCALE);
         // ---- nom de la caisse
         if (net.minecraft.client.Minecraft.getInstance().gui.hud.isHidden()) return;
-        float labelY = state.spinning || state.showing ? 4.6f : 2.65f;
+        float labelY = state.spinning || state.showing ? 5.2f : 3.05f;
         text(pose, collector, camera, labelY, Component.literal("✦ " + state.label + " ✦"), 0xFF000000 | state.color, 0.05f);
         if (!state.spinning && !state.showing) {
             text(pose, collector, camera, labelY - .45f, Component.literal("Clic droit pour ouvrir"), 0xFFD8D0C0, 0.03f);
@@ -136,7 +136,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
         }
         // ---- roue
         pose.pushPose();
-        pose.translate(0.5f, 3.3f, 0.5f);
+        pose.translate(0.5f, 3.85f, 0.5f);
         pose.rotate(camera.orientation);
         if (state.spinning) {
             for (int i = 0; i < state.items.size(); i++) {
@@ -172,7 +172,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
             pose.popPose();
         }
         pose.popPose();
-        if (state.showing) text(pose, collector, camera, 2.55f, Component.literal(state.winner), 0xFFFFE070, 0.022f);
+        if (state.showing) text(pose, collector, camera, 3.15f, Component.literal(state.winner), 0xFFFFE070, 0.022f);
     }
 
     private void text(PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera, float y, Component text, int color, float scale) {
@@ -187,7 +187,7 @@ public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity, Crat
 
     @Override
     public AABB getRenderBoundingBox(CrateBlockEntity be) {
-        return new AABB(be.getBlockPos()).inflate(2, 0, 2).expandTowards(0, 5, 0);
+        return new AABB(be.getBlockPos()).inflate(3, 0, 3).expandTowards(0, 6, 0);
     }
 
     @Override
