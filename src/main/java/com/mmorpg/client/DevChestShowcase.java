@@ -46,10 +46,10 @@ final class DevChestShowcase {
         }
         var look = Direction.fromYRot(mc.player.getYRot());
         Direction right = look.getClockWise();
-        BlockPos base = mc.player.blockPosition().relative(look, 6);
+        BlockPos base = mc.player.blockPosition().relative(look, 9);
         if (t == 20) {
             for (int i = 0; i < 7; i++) {
-                BlockPos pos = base.relative(right, (i - 3) * 2);
+                BlockPos pos = base.relative(right, (i - 3) * 3);
                 level.setBlock(pos, ModBlocks.CRATES.get(CrateTier.values()[i]).get().defaultBlockState().setValue(CrateBlock.FACING, look.getOpposite()), 3);
                 crates.add(pos);
             }
@@ -77,14 +77,15 @@ final class DevChestShowcase {
         if (t == 455) {
             level.setBlock(dungeon, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
             mc.options.fov().set(40);
+            Minecraft.getInstance().gui.hud.toggle();          // interface visible : nom de la caisse et roue au-dessus du coffre agrandi
         }
         if (t >= 460 && t < 460 + 7 * 100) {
             int i = (t - 460) / 100, k = (t - 460) % 100;
             CrateTier tier = CrateTier.values()[i];
-            BlockPos close = mc.player.blockPosition().relative(look, 3);
+            BlockPos close = mc.player.blockPosition().relative(look, 5);
             if (k == 0) {
                 level.setBlock(close, ModBlocks.CRATES.get(tier).get().defaultBlockState().setValue(CrateBlock.FACING, look.getOpposite()), 3);
-                double dx = close.getX() + .5 - mc.player.getX(), dz = close.getZ() + .5 - mc.player.getZ(), dy = close.getY() + .62 - mc.player.getEyeY();
+                double dx = close.getX() + .5 - mc.player.getX(), dz = close.getZ() + .5 - mc.player.getZ(), dy = close.getY() + 1.1 - mc.player.getEyeY();
                 mc.player.setYRot((float) Math.toDegrees(-Math.atan2(dx, dz)));
                 mc.player.setXRot((float) Math.toDegrees(-Math.atan2(dy, Math.hypot(dx, dz))));
                 shotOpen = false;
