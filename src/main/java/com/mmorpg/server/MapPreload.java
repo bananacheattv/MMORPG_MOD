@@ -62,14 +62,14 @@ public final class MapPreload {
         if (++waited < DELAY_TICKS) return;
         LOADING.removeIf(p -> {
             if (level.getChunkSource().getChunkNow(p.x(), p.z()) == null) return false;
-            level.setChunkForced(p.x(), p.z(), false);
+            level.getChunkSource().removeTicketWithRadius(net.minecraft.server.level.TicketType.FORCED, p, 0);
             return true;
         });
         // ne charge rien de plus quand le serveur est deja en retard (construction des mines, joueurs...)
         int budget = dt < 40_000_000L ? IN_FLIGHT : 4;
         while (budget-- > 0 && LOADING.size() < IN_FLIGHT && !TODO.isEmpty()) {
             ChunkPos p = TODO.poll();
-            level.setChunkForced(p.x(), p.z(), true);
+            level.getChunkSource().addTicketAndLoadWithRadius(net.minecraft.server.level.TicketType.FORCED, p, 0);   // asynchrone : ne bloque pas le thread serveur
             LOADING.add(p);
         }
         if (waited % 600 == 0) MMORPG.LOGGER.info("[MMORPG] Pre-chargement : {} / {} chunks", total - TODO.size() - LOADING.size(), total);

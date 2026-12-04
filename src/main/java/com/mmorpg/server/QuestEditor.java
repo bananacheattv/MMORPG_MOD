@@ -120,6 +120,7 @@ public final class QuestEditor {
                     require(o.count==1,"Un dialogue valide cet objectif une seule fois.");
                 }
                 case "visit" -> require(o.navigation!=null,"Un repère est requis pour la découverte.");
+                case "action" -> require(o.target!=null&&!o.target.isBlank(),"Clé d’action requise.");
                 case "level" -> require(o.count<=100,"Niveau cible : 1 à 100.");
                 case "collect" -> require(validItem(o.target),"Objet à collecter inconnu : "+o.target);
                 case "kill" -> require(o.target.equals("*")||o.target.equals("boss")||ConfigManager.mobs().containsKey(o.target)
@@ -129,7 +130,7 @@ public final class QuestEditor {
         }
         var r=q.rewards;require(r!=null&&r.items!=null&&r.items.size()<=16,"Récompenses invalides.");
         require(r.gold>=0&&r.gold<=1000000000L&&r.xp>=0&&r.xp<=1000000000L,"Or / XP : 0 à 1 milliard.");
-        require(Double.isFinite(r.xpPercentOfLevel)&&r.xpPercentOfLevel>=0&&r.xpPercentOfLevel<=100,"Pourcentage XP invalide.");
+        require(Double.isFinite(r.xpPercentOfLevel)&&r.xpPercentOfLevel>=0&&r.xpPercentOfLevel<=200,"Pourcentage XP invalide.");
         for(var item:r.items) require(item!=null&&validItem(item.item)&&item.count>=1&&item.count<=4096,"Objet de récompense invalide (1 à 4 096).");
         require(r.pet!=null&&(r.pet.isEmpty()||Arrays.stream(PetType.values()).anyMatch(p->p.id.equals(r.pet))),"Familier inconnu.");
         require(r.mount!=null&&(r.mount.isEmpty()||com.mmorpg.mount.MountType.byId(r.mount)!=null),"Monture inconnue.");
