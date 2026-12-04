@@ -82,28 +82,58 @@ public class JobDetailScreen extends MenuScreen {
         g.text(font, font.plainSubstrByWidth(txt, w), x, y, next == null ? Ui.GREEN : Ui.GOLD_LIGHT, false);
     }
 
+    private int scroll;
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        if (page == 1) {
+            scroll = Math.max(0, scroll - (int) Math.signum(sy) * 20);
+            return true;
+        }
+        return super.mouseScrolled(x, y, sx, sy);
+    }
+
     private void rewards(GuiGraphicsExtractor g, int x, int y, int w, int bottom, int lvl) {
         List<Job.Perk> perks = Job.perks(job);
-        int units = perks.size() + job.rewards.size();
-        int unit = Math.max(11, (bottom - y) / units);
+        int total = 0;
+        for (Job.Perk perk : perks) total += (hasReward(perk.level()) ? 28 : 14);
+        int view = bottom - y;
+        scroll = Math.min(scroll, Math.max(0, total - view));
+        int top = y;
+        g.enableScissor(x, top, x + w, bottom);
+        y -= scroll;
         for (Job.Perk perk : perks) {
             Job.Reward r = job.rewards.stream().filter(q -> q.level() == perk.level()).findFirst().orElse(null);
             boolean ok = lvl >= perk.level();
-            int rowH = unit * (r == null ? 1 : 2);
-            int col = ok ? job.color : 0xFF6A6478;
-            Ui.frame(g, x, y, w, rowH - 2, col, hovered(x, y, w, rowH - 2));
-            int ty = r == null ? y + (rowH - 2 - 8) / 2 : y + 3;
-            g.text(font, font.plainSubstrByWidth((ok ? "✔ " : "🔒 ") + "Niv. " + perk.level() + " — " + perk.text(), w - (r != null && ok ? 76 : 10)), x + 5, ty, ok ? Ui.TEXT : Ui.MUTED, false);
-            if (r != null) {
-                if (ok) {
-                    boolean on = r.title().equals(ClientData.DATA.pvpTitle);
-                    final int level = r.level();
-                    button(g, x + w - 4 - 60, y + 2, 60, 12, on ? "Retirer" : "Équiper", true, on ? Ui.GREEN : Ui.GOLD, () -> send(on ? null : job, on ? 0 : level));
+            int rowH = r == null ? 14 : 28;
+            if (y + rowH > top && y < bottom) {
+                boolean full = y >= top && y + rowH <= bottom;
+                int col = ok ? job.color : 0xFF6A6478;
+                Ui.frame(g, x, y, w - 8, rowH - 2, col, full && hovered(x, y, w - 8, rowH - 2));
+                int ty = r == null ? y + 3 : y + 3;
+                g.text(font, font.plainSubstrByWidth((ok ? "✔ " : "🔒 ") + "Niv. " + perk.level() + " — " + perk.text(), w - 16 - (r != null && ok ? 66 : 0)), x + 5, ty, ok ? Ui.TEXT : Ui.MUTED, false);
+                if (r != null) {
+                    if (ok && full) {
+                        boolean on = r.title().equals(ClientData.DATA.pvpTitle);
+                        final int level = r.level();
+                        button(g, x + w - 8 - 4 - 60, y + 2, 60, 12, on ? "Retirer" : "Équiper", true, on ? Ui.GREEN : Ui.GOLD, () -> send(on ? null : job, on ? 0 : level));
+                    }
+                    g.text(font, font.plainSubstrByWidth("« " + r.title() + " » · " + rewardLine(r), w - 18), x + 5, y + 15, ok ? Ui.GOLD_LIGHT : Ui.MUTED, false);
                 }
-                g.text(font, font.plainSubstrByWidth("« " + r.title() + " » · " + rewardLine(r), w - 10), x + 5, y + 3 + Math.max(10, unit - 4), ok ? Ui.GOLD_LIGHT : Ui.MUTED, false);
             }
             y += rowH;
         }
+        g.disableScissor();
+        if (total > view) {
+            int bh = Math.max(12, view * view / total);
+            int by = top + (view - bh) * scroll / Math.max(1, total - view);
+            g.fill(x + w - 5, top, x + w - 2, bottom, 0xFF2A2538);
+            g.fill(x + w - 5, by, x + w - 2, by + bh, 0xFFB9ABCF);
+        }
+    }
+
+    private boolean hasReward(int level) {
+        return job.rewards.stream().anyMatch(q -> q.level() == level);
     }
 
     private static String rewardLine(Job.Reward r) {

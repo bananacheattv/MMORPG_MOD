@@ -38,7 +38,7 @@ public final class GuildService {
     private static boolean allowed(ServerPlayer p,String action){
         if(bypass()||action.equals("raidLeave")||action.equals("open"))return true;
         String place=place(p);
-        if(KEEPER_ACTIONS.contains(action))return place.equals("keeper");
+        if(KEEPER_ACTIONS.contains(action))return true;
         return place.equals("hall");
     }
     public static void open(ServerPlayer p){open(p,"");}

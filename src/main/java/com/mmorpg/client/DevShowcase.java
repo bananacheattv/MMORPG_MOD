@@ -363,7 +363,7 @@ public final class DevShowcase {
         if(MODE.equals("guilde_hall")){
             if(mc.player==null||mc.level==null)return;tick++;if(tick<90)return;int frame=tick-90;
             if(frame==0){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();}
-            String[] places={"menu","keeper","keeper","hall"};boolean[] has={true,false,true,true};String[] names={"menu_resume","keeper_creation","keeper_guilde","hall_conseil"};
+            String[] places={"menu","menu","keeper","hall"};boolean[] has={true,false,true,true};String[] names={"menu_resume","menu_creation","keeper_guilde","hall_conseil"};
             for(int i=0;i<4;i++){
                 if(frame==10+i*30){var guild=new com.mmorpg.guild.GuildStore.Guild();guild.name="Les Veilleurs d’Aeloria";guild.level=4;guild.gold=25000;var self=new java.util.UUID(0,1);guild.members.put(self,new com.mmorpg.guild.GuildStore.Member(self,"Aeloria","CHEF"));
                     var data=new CompoundTag();data.putString("self",self.toString());data.putString("place",places[i]);if(has[i])data.putString("guild",new com.google.gson.Gson().toJson(guild));mc.gui.setScreen(new com.mmorpg.client.screen.GuildScreen(data));}
@@ -3787,8 +3787,10 @@ public final class DevShowcase {
         if (t == 130) shot(mc, "mascotte_page1");
         if (t == 136) { MascotDialogClient.turn(1); }
         if (t == 146) shot(mc, "mascotte_page2");
-        if (t == 150) { FreeCursorScreen.force = false; shot(mc, "mascotte"); }
-        if (t == 150) stop(mc);
+        if (t >= 138 && t < 149) MascotDialogClient.turn(1);   // jusqu'a OK sur la derniere page
+        if (t == 150) { FreeCursorScreen.force = false; }
+        if (t == 170) { System.out.println("DIALOG_VISIBLE_AFTER_OK=" + MascotDialogClient.visible()); shot(mc, "mascotte"); }
+        if (t == 175) stop(mc);
     }
 
     private static int npTick, npWait; private static net.minecraft.client.player.RemotePlayer npEntity;
