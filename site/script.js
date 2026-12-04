@@ -37,7 +37,7 @@ const CONFIG = {
   },
 
   links: {
-    discord: 'https://discord.gg/aeloria-mmorpg',
+    discord: 'https://discord.gg/js6SgRbvuV',
   },
 
   // Comptes Aéloria + boutique de crédits (back-end : dossier backend/ du dépôt, voir site/README.md).
@@ -101,7 +101,7 @@ const CONFIG = {
 
   // Staff : « skin » = pseudo Minecraft (tête via mc-heads.net). Vide = emblème d’Aéloria.
   staff: [
-    { name: 'Copassist', role: 'Fondateur', bio: 'Crée le monde d’Aéloria, ses quêtes et ses systèmes.', skin: '' },
+    { name: 'BananaCheat', role: 'Fondateur', bio: 'Crée le monde d’Aéloria, ses quêtes et ses systèmes.', skin: '' },
   ],
 
   legal: {
