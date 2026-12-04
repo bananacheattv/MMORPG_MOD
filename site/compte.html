@@ -100,9 +100,21 @@
         <span class="notice__title">Les comptes ouvrent bientôt.</span>
         <span>En attendant, télécharge le launcher et connecte-toi avec ton compte Microsoft.</span>
       </p>
+      <p class="notice notice--success" role="status" data-launcher-done hidden>
+        <span class="notice__title">C’est fait : tu es connecté dans le launcher.</span>
+        <span>Tu peux fermer cet onglet et retourner dans le launcher.</span>
+      </p>
 
       <!-- Connexion / inscription -->
       <section class="auth frame" aria-label="Connexion ou création de compte" data-auth hidden>
+        <div class="auth__microsoft" data-microsoft hidden>
+          <button class="button button--microsoft" type="button" data-microsoft-start>
+            <svg class="button__logo" viewBox="0 0 21 21" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>
+            <span>Continuer avec Microsoft</span>
+          </button>
+          <p class="form__error" role="alert" data-microsoft-error></p>
+          <p class="auth__or">ou avec un mot de passe</p>
+        </div>
         <div class="auth__tabs" role="tablist" aria-label="Choisir">
           <button class="auth__tab" type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true" data-auth-tab="login">Se connecter</button>
           <button class="auth__tab" type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1" data-auth-tab="register">Créer un compte</button>
@@ -147,6 +159,31 @@
         </form>
       </section>
 
+      <!-- Inscription avec Microsoft : dernière étape -->
+      <section class="auth frame" aria-labelledby="microsoft-signup-title" data-microsoft-signup hidden>
+        <form class="form" data-form="microsoft" novalidate>
+          <h2 class="auth__title" id="microsoft-signup-title">Dernière étape</h2>
+          <p class="auth__intro">Ton compte Microsoft est vérifié. Choisis ton pseudo Aéloria pour terminer.</p>
+          <div class="field">
+            <label class="field__label" for="microsoft-name">Pseudo Aéloria</label>
+            <input class="field__input" id="microsoft-name" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" aria-describedby="microsoft-name-hint" required>
+            <p class="field__hint" id="microsoft-name-hint">3 à 16 caractères : lettres, chiffres ou _.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="microsoft-email">Adresse e-mail</label>
+            <input class="field__input" id="microsoft-email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="254" aria-describedby="microsoft-email-hint" required>
+            <p class="field__hint" id="microsoft-email-hint">Pour te joindre au sujet de ton compte et de tes achats.</p>
+          </div>
+          <label class="field field--check">
+            <input type="checkbox" name="acceptRules" required>
+            <span>J’ai lu et j’accepte le <a class="link" href="index.html#reglement">règlement d’Aéloria</a>.</span>
+          </label>
+          <p class="form__error" role="alert" data-form-error></p>
+          <button class="button button--primary" type="submit">Créer mon compte</button>
+          <button class="button button--ghost button--small" type="button" data-action="microsoft-cancel">Annuler</button>
+        </form>
+      </section>
+
       <!-- Tableau de bord -->
       <section class="dashboard" aria-labelledby="dashboard-title" data-dashboard hidden>
         <h2 class="visually-hidden" id="dashboard-title">Tableau de bord</h2>
@@ -178,9 +215,9 @@
           <article class="panel panel--wide frame">
             <h3 class="panel__title">Sécurité</h3>
             <details class="panel__details">
-              <summary class="link">Changer de mot de passe</summary>
+              <summary class="link" data-password-summary>Changer de mot de passe</summary>
               <form class="form" data-form="password" novalidate>
-                <div class="field">
+                <div class="field" data-password-current>
                   <label class="field__label" for="password-current">Mot de passe actuel</label>
                   <input class="field__input" id="password-current" name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required>
                 </div>
@@ -193,6 +230,11 @@
                 <button class="button button--primary button--small" type="submit">Enregistrer</button>
               </form>
             </details>
+            <p class="panel__text" data-microsoft-state hidden></p>
+            <button class="button button--microsoft button--small" type="button" data-microsoft-link hidden>
+              <svg class="button__logo" viewBox="0 0 21 21" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>
+              <span>Lier mon compte Microsoft</span>
+            </button>
             <button class="button button--ghost button--small" type="button" data-action="logout">Se déconnecter</button>
           </article>
         </div>

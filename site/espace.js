@@ -60,7 +60,24 @@ const portal = (() => {
     try { return await work(); } finally { button.disabled = false; }
   }
 
-  return { api, session, money, STATUS, busy, enabled: Boolean(CONFIG.api.url) };
+  /** Clé de l'onglet qui commence une connexion Microsoft : le retour ne s'échange qu'avec elle. */
+  const microsoftKey = {
+    get() {
+      try { return window.sessionStorage.getItem('aeloria.microsoft'); } catch { return null; }
+    },
+    set(key) {
+      try {
+        if (key) window.sessionStorage.setItem('aeloria.microsoft', key);
+        else window.sessionStorage.removeItem('aeloria.microsoft');
+      } catch { /* stockage indisponible : le retour de Microsoft sera refusé, recommencer */ }
+    },
+  };
+
+  return {
+    api, session, money, STATUS, busy, microsoftKey,
+    go: (url) => window.location.assign(url),
+    enabled: Boolean(CONFIG.api.url),
+  };
 })();
 
 /* =========================================================================
@@ -69,10 +86,22 @@ const portal = (() => {
 function initAccountPage() {
   const auth = $('[data-auth]');
   const dashboard = $('[data-dashboard]');
+  const microsoftSignup = $('[data-microsoft-signup]');
   const params = new URLSearchParams(window.location.search);
+  let microsoftEnabled = false;
+
+  const MICROSOFT_ERRORS = {
+    annule: 'Connexion Microsoft annulée.',
+    expire: 'Connexion Microsoft expirée : recommence.',
+    refuse: 'Microsoft n’a pas validé la connexion. Réessaie.',
+    indisponible: 'Microsoft ne répond pas. Réessaie dans un instant.',
+    'deja-lie': 'Ton compte Aéloria est déjà lié à un autre compte Microsoft.',
+    'autre-compte': 'Ce compte Microsoft est déjà lié à un autre compte Aéloria.',
+  };
 
   const showAuth = () => {
     dashboard.hidden = true;
+    microsoftSignup.hidden = true;
     auth.hidden = false;
     $('[data-portal-title]').textContent = 'Mon compte Aéloria';
     $('[data-portal-lead]').textContent = 'Un seul compte pour le site, le launcher et la boutique.';
@@ -80,6 +109,7 @@ function initAccountPage() {
 
   function renderDashboard({ account, credits, orders }) {
     auth.hidden = true;
+    microsoftSignup.hidden = true;
     dashboard.hidden = false;
     $('[data-portal-title]').textContent = `Bonjour, ${account.username}`;
     $('[data-portal-lead]').textContent = `Compte créé le ${dateFormatter.format(new Date(account.createdAt))} · ${account.email}`;
@@ -113,6 +143,19 @@ function initAccountPage() {
       return item;
     }));
     $('[data-orders-empty]').hidden = orders.length > 0;
+
+    // Sécurité : compte Microsoft lié ou non ; un compte créé avec Microsoft définit son premier mot de passe.
+    const microsoftState = $('[data-microsoft-state]');
+    microsoftState.hidden = !microsoftEnabled && !account.microsoft;
+    microsoftState.textContent = account.microsoft
+      ? 'Compte Microsoft lié : tu peux te connecter avec, ici et dans le launcher.'
+      : 'Lie ton compte Microsoft pour te connecter sans mot de passe.';
+    $('[data-microsoft-link]').hidden = !microsoftEnabled || account.microsoft === true;
+    const hasPassword = account.hasPassword !== false;
+    const current = $('#password-current');
+    current.disabled = !hasPassword;
+    $('[data-password-current]').hidden = !hasPassword;
+    $('[data-password-summary]').textContent = hasPassword ? 'Changer de mot de passe' : 'Définir un mot de passe';
   }
 
   async function load() {
@@ -164,6 +207,7 @@ function initAccountPage() {
   };
 
   const afterLogin = async (data) => {
+    portal.microsoftKey.set(null);
     portal.session.set(data.token);
     if (params.get('suite') === 'boutique') {
       window.location.assign('boutique.html');
@@ -215,7 +259,99 @@ function initAccountPage() {
     toast('Tu es déconnecté.');
   });
 
-  load();
+  /* ----- Connexion, inscription et liaison avec Microsoft ----- */
+  async function startMicrosoft(intent, button, showError) {
+    await portal.busy(button, async () => {
+      try {
+        const data = await portal.api('/auth/microsoft/start', {
+          method: 'POST',
+          body: { intent, next: params.get('suite') === 'boutique' ? 'boutique' : undefined },
+        });
+        // Seule la page de connexion Microsoft est acceptée comme destination.
+        if (!/^https:\/\/login\.microsoftonline\.com\//.test(String(data.url))) throw new Error('Lien Microsoft inattendu.');
+        portal.microsoftKey.set(data.key);
+        portal.go(data.url);
+      } catch (error) {
+        showError(error.message);
+      }
+    });
+  }
+
+  const microsoftError = $('[data-microsoft-error]');
+  $('[data-microsoft-start]').addEventListener('click', (event) => {
+    microsoftError.textContent = '';
+    startMicrosoft('login', event.currentTarget, (message) => { microsoftError.textContent = message; });
+  });
+  $('[data-microsoft-link]').addEventListener('click', (event) => {
+    startMicrosoft('link', event.currentTarget, (message) => toast(message, { error: true, duration: 6000 }));
+  });
+
+  let signupTicket = null;
+  function showMicrosoftSignup(ticket, info) {
+    signupTicket = ticket;
+    auth.hidden = true;
+    dashboard.hidden = true;
+    microsoftSignup.hidden = false;
+    $('[data-portal-title]').textContent = 'Créer ton compte';
+    $('[data-portal-lead]').textContent = 'Avec ton compte Microsoft : pas de mot de passe à retenir.';
+    $('#microsoft-email').value = info.email || '';
+    $('#microsoft-name').focus();
+  }
+
+  submit('microsoft', async (values) => {
+    const data = await portal.api('/auth/microsoft/register', {
+      method: 'POST',
+      body: {
+        ticket: signupTicket, key: portal.microsoftKey.get(), username: values.username, email: values.email,
+        acceptRules: values.acceptRules === 'on',
+      },
+    });
+    toast(data.launcher ? 'Compte créé ! Retourne dans le launcher : tu y es connecté.' : 'Compte créé ! Connecte-toi maintenant dans le launcher avec Microsoft.', { duration: 6000 });
+    if (data.launcher) $('[data-launcher-done]').hidden = false;
+    await afterLogin(data);
+  });
+  $('[data-action="microsoft-cancel"]').addEventListener('click', () => {
+    signupTicket = null;
+    portal.microsoftKey.set(null);
+    showAuth();
+  });
+
+  /** Retour de Microsoft : compte.html#microsoft=<ticket>, #microsoft-ok=… ou #microsoft-erreur=… */
+  async function microsoftReturn() {
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const ticket = hash.get('microsoft');
+    const ok = hash.get('microsoft-ok');
+    const failure = hash.get('microsoft-erreur');
+    if (ticket === null && ok === null && failure === null) return false;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (failure !== null) {
+      toast(MICROSOFT_ERRORS[failure] || MICROSOFT_ERRORS.refuse, { error: true, duration: 7000 });
+      microsoftError.textContent = MICROSOFT_ERRORS[failure] || MICROSOFT_ERRORS.refuse;
+      return false;
+    }
+    if (ok === 'lie') toast('Compte Microsoft lié : tu peux maintenant te connecter avec.');
+    if (ok === 'launcher') $('[data-launcher-done]').hidden = false;
+    if (!ticket) return false;
+    try {
+      const data = await portal.api('/auth/microsoft/ticket', { method: 'POST', body: { ticket, key: portal.microsoftKey.get() } });
+      if (data.signup) {
+        if (data.signup.launcher) toast('Crée ton compte : le launcher se connectera tout seul ensuite.', { duration: 6000 });
+        showMicrosoftSignup(ticket, data.signup);
+        return true;
+      }
+      await afterLogin(data);
+      return true;
+    } catch (error) {
+      toast(error.message, { error: true, duration: 7000 });
+      return false;
+    }
+  }
+
+  (async () => {
+    microsoftEnabled = await portal.api('/health').then((health) => health.microsoft === true, () => false);
+    $('[data-microsoft]').hidden = !microsoftEnabled;
+    if (!(await microsoftReturn())) await load();
+  })();
 }
 
 /* =========================================================================
@@ -301,7 +437,7 @@ function initShopPage() {
       const { url } = await portal.api('/shop/checkout', { method: 'POST', body: { pack: selected.id, waiver: true } });
       // Seule une page de paiement Stripe est acceptée : une réponse altérée ne peut pas rediriger ailleurs.
       if (!/^https:\/\/checkout\.stripe\.com\//.test(String(url))) throw new Error('Lien de paiement inattendu.');
-      window.location.assign(url);
+      portal.go(url);
     } catch (error) {
       errorText.textContent = error.message;
     }
