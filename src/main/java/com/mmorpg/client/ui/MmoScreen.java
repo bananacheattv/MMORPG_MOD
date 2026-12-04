@@ -201,7 +201,7 @@ public abstract class MmoScreen extends Screen {
             }
             int rmx = Math.round(mouseX * uiScale), rmy = Math.round(mouseY * uiScale);
             MenuScreen.drawTabs(g, this.font, fx, fy, fw, navActive(), rmx, rmy, (r, action) -> navHits.add(new Hit(r[0], r[1], r[2], r[3], action, null)));
-            g.fill(fx + 6, fy + UiFrame.NAV_H - 5, fx + fw - 6, fy + UiFrame.NAV_H - 4, Ui.LINE);
+            g.fill(fx + 6, fy + UiFrame.NAV_H - 9, fx + fw - 6, fy + UiFrame.NAV_H - 8, Ui.LINE);
         }
         g.pose().pushMatrix();
         g.pose().scale(uiScale, uiScale);
