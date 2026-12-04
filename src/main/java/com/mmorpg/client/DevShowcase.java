@@ -441,7 +441,15 @@ public final class DevShowcase {
             for(int k:new int[]{8,30,55,70,100})if(tick==290+k)shot(mc,"lucky_rouleaux_"+k);
             if(tick==405){try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.ARMURES.ordinal());f=ForgeScreen.class.getDeclaredField("classOnly");f.setAccessible(true);f.set(null,false);}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
             if(tick==460)shot(mc,"forge_armures");if(tick==470&&mc.gui.screen() instanceof ForgeScreen f)f.mouseScrolled(10,200,0,-3);if(tick==480)shot(mc,"forge_armures_defile");
-            if(tick==490)stop(mc);return;
+            if(tick==485){try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.ARMES.ordinal());}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
+            if(tick==540)shot(mc,"forge_armes");if(tick==545&&mc.gui.screen() instanceof ForgeScreen f)f.mouseScrolled(10,200,0,-3);if(tick==552)shot(mc,"forge_armes_defile");
+            java.util.function.BiConsumer<String,String> tabRecipe=(cat,rec)->{try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.valueOf(cat).ordinal());f=ForgeScreen.class.getDeclaredField("classOnly");f.setAccessible(true);f.set(null,false);f=ForgeScreen.class.getDeclaredField("selectedRecipe");f.setAccessible(true);f.set(null,rec);}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));};
+            if(tick==560)tabRecipe.accept("OUTILS",null);if(tick==615)shot(mc,"forge_outils_arc");
+            if(tick==620)tabRecipe.accept("MATERIAUX","alliage_celeste");if(tick==675)shot(mc,"forge_materiaux_arc");
+            if(tick==680)tabRecipe.accept("CONSOMMABLES",null);if(tick==735)shot(mc,"forge_consommables_arc");
+            if(tick==740)tabRecipe.accept("ARMURES","titan_plastron");if(tick==795)shot(mc,"forge_titan");
+            if(tick==800){mc.getWindow().setWindowed(1280,540);mc.resizeGui();tabRecipe.accept("ARMURES","titan_plastron");}if(tick==855)shot(mc,"forge_titan_ecran_large");
+            if(tick==870)stop(mc);return;
         }
         if(MODE.equals("forge_outils")){
             if(mc.player==null||mc.level==null)return;tick++;
