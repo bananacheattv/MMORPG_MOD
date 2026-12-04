@@ -59,9 +59,12 @@ public class ForgeScreen extends MmoScreen {
         return intro != null || craft != null;
     }
 
+    private int idleTicks;
+
     @Override
     public void tick() {
         super.tick();
+        idleTicks++;
         if (intro != null) {
             intro.tick();
             if (intro.done()) intro = null;
@@ -358,6 +361,22 @@ public class ForgeScreen extends MmoScreen {
         return r.result();
     }
 
+    /** Mannequins (joueurs factices) portant chaque panoplie, pour la liste de gauche. */
+    private final java.util.Map<String, net.minecraft.client.player.RemotePlayer> mannequins = new java.util.HashMap<>();
+
+    private net.minecraft.client.player.RemotePlayer mannequin(String setId, ForgeRecipes.Recipe[] pieces) {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) return null;
+        return mannequins.computeIfAbsent(setId, k -> {
+            var p = new net.minecraft.client.player.RemotePlayer(mc.level, mc.player.getGameProfile());
+            p.setId(-4000 - mannequins.size());                 // sans id, le rendu leve une erreur
+            net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                    net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+            for (int i = 0; i < 4; i++) if (pieces[i] != null) p.setItemSlot(slots[i], new ItemStack(pieces[i].resultItem()));
+            return p;
+        });
+    }
+
     private static String setName(String setId) {
         var set = com.mmorpg.item.ItemDefs.SETS.get(setId);
         return set != null ? set.name() : setId;
@@ -384,7 +403,7 @@ public class ForgeScreen extends MmoScreen {
             for (int i = 0; i < 4; i++) if (r.result().equals(id + "_" + com.mmorpg.item.ItemDefs.PIECES[i])) pieces[i] = r;
         }
         List<String> ids = new ArrayList<>(sets.keySet());
-        int rowH = 30, visible = (top + ph - 10 - listTop) / rowH;
+        int rowH = 46, visible = (top + ph - 10 - listTop) / rowH;
         scroll = Math.min(scroll, Math.max(0, ids.size() - visible));
         if (selectedSet == null || !sets.containsKey(selectedSet)) selectedSet = ids.isEmpty() ? null : ids.get(0);
         for (int i = 0; i < Math.min(visible, ids.size() - scroll); i++) {
@@ -395,11 +414,19 @@ public class ForgeScreen extends MmoScreen {
             Rarity rar = rarityOf(any.resultItem());
             boolean sel = id.equals(selectedSet);
             Ui.frame(g, x0, ry, lw, rowH - 2, rar.color, sel || hovered(x0, ry, lw, rowH - 2));
-            Ui.itemBox(g, font, new ItemStack(any.resultItem()), x0 + 2, ry + 2, rowH - 6);
-            g.text(font, font.plainSubstrByWidth(setName(id), lw - rowH - 24), x0 + rowH + 3, ry + 5, rar.color, false);
+            // la panoplie complete portee par un mannequin
+            int box = 34;
+            g.fillGradient(x0 + 2, ry + 2, x0 + 2 + box, ry + rowH - 4, 0xFF4A4466, 0xFF2C2842);
+            Ui.border(g, x0 + 2, ry + 2, box, rowH - 6, Ui.alpha(rar.color, .6f));
+            var dummy = mannequin(id, pieces);
+            if (dummy != null) Ui.entitySpin(g, x0 + 3, ry + 3, x0 + 1 + box, ry + rowH - 5, 19, .0625f,
+                    sel ? (idleTicks + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)) * .05f : .45f, 0f, dummy);
+            else Ui.itemBox(g, font, new ItemStack(any.resultItem()), x0 + 2, ry + 2, rowH - 6);
+            int tx = x0 + box + 7;
+            g.text(font, font.plainSubstrByWidth(setName(id), lw - box - 12), tx, ry + 9, rar.color, false);
             int ready = 0;
             for (ForgeRecipes.Recipe p : pieces) if (p != null && canCraft(inv, p)) ready++;
-            Ui.scaledText(g, "Niv. " + any.level() + (ready > 0 ? "  ·  " + ready + " prête" + (ready > 1 ? "s" : "") : ""), x0 + rowH + 3, ry + 16, .75f,
+            Ui.scaledText(g, "Niv. " + any.level() + (ready > 0 ? "  ·  " + ready + " prête" + (ready > 1 ? "s" : "") : ""), tx, ry + 22, .75f,
                     ClientData.DATA.level >= any.level() ? (ready > 0 ? Ui.GREEN : Ui.MUTED) : Ui.RED, false);
             click(x0, ry, lw, rowH - 2, () -> selectedSet = id);
         }
