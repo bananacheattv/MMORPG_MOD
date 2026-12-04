@@ -426,6 +426,20 @@ public final class DevShowcase {
             if(tick>=615&&tick<990&&tick%25==15)shot(mc,"bestiary_"+((tick-615)/25));
             if(tick==1000)stop(mc);return;
         }
+        if(MODE.equals("forge_anim")){
+            if(mc.player==null||mc.level==null)return;tick++;mc.gui.toastManager().clear();
+            if(tick==80){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();try{var f=ForgeScreen.class.getDeclaredField("selectedRecipe");f.setAccessible(true);f.set(null,"lame_tempetes");}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}
+            for(int k:new int[]{6,16,26,31,36,40})if(tick==80+k)shot(mc,"forge_intro_"+k);
+            if(tick==140)shot(mc,"forge_panneau");
+            if(tick==150&&mc.gui.screen() instanceof ForgeScreen f)f.previewCraft("lame_tempetes");
+            for(int k:new int[]{5,14,24,34,42,48,52,56,60,70,90})if(tick==150+k)shot(mc,"forge_craft_"+k);
+            if(tick==260){var data=new CompoundTag();data.putInt("tier",2);data.put("table",com.mmorpg.server.AdventureLoot.preview("lucky_infernal"));mc.gui.setScreen(new com.mmorpg.client.screen.LuckyBlockScreen(data));}
+            if(tick==270&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewRequest();
+            if(tick==282)shot(mc,"lucky_rouleaux_attente");
+            if(tick==290&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewResult();
+            for(int k:new int[]{8,30,55,70,100})if(tick==290+k)shot(mc,"lucky_rouleaux_"+k);
+            if(tick==400)stop(mc);return;
+        }
         if(MODE.equals("forge_outils")){
             if(mc.player==null||mc.level==null)return;tick++;
             if(tick==80){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();try{var f=ForgeScreen.class.getDeclaredField("tab");f.setAccessible(true);f.set(null,com.mmorpg.crafting.ForgeRecipes.Category.OUTILS.ordinal());}catch(Exception e){throw new IllegalStateException(e);}mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));}

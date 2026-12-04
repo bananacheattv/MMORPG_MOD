@@ -2,11 +2,17 @@
 // API HTTP : comptes (site + launcher), liaison Minecraft, boutique de crédits, webhook Stripe, livraison au serveur.
 const { openStore } = require('./db');
 const security = require('./security');
-const { HttpError, createCheckoutSession, verifyStripeSignature, bridgeCall, hasJoined } = require('./services');
+const {
+  HttpError, createCheckoutSession, verifyStripeSignature, bridgeCall, hasJoined,
+  microsoftAuthorizeUrl, microsoftRedeem, verifyMicrosoftIdToken,
+} = require('./services');
 
 const DAY = 86400000;
 const SESSION_TTL = { web: 30 * DAY, launcher: 180 * DAY };
 const CHALLENGE_TTL = 120000;
+const MS_STATE_TTL = 600000;   // aller-retour chez Microsoft
+const MS_TICKET_TTL = { session: 120000, signup: 900000 };
+const MS_POLL_TTL = 600000;    // le launcher attend la fin de la connexion dans le navigateur
 const USERNAME = /^[A-Za-z0-9_]{3,16}$/;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 
@@ -14,6 +20,7 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
   const store = openStore(cfg.databaseFile);
   const { st } = store;
   const limits = new Map();
+  const microsoftKeys = new Map();
 
   // ---------- utilitaires ----------
   function rateLimit(req, bucket, max, windowMs, subject) {
@@ -94,6 +101,8 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
       email: a.email,
       createdAt: new Date(a.created_at).toISOString(),
       minecraft: a.mc_uuid ? { uuid: a.mc_uuid, name: a.mc_name } : null,
+      microsoft: Boolean(a.ms_sub),
+      hasPassword: Boolean(a.password),
     };
   }
 
@@ -122,6 +131,83 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
     const profile = await hasJoined(cfg.mojangSessionUrl, fetchImpl, name, serverId);
     if (!profile) throw new HttpError(403, 'Mojang n’a pas confirmé ce compte Minecraft.');
     return profile;
+  }
+
+  // ---------- connexion Microsoft ----------
+  // Site : bouton → /start → Microsoft → /callback → retour sur compte.html avec un ticket à usage unique dans le #fragment
+  // (jamais le jeton de session dans une adresse). Le ticket ne s'échange qu'avec la clé gardée par l'onglet qui a
+  // commencé la connexion (pas de connexion forcée à un autre compte par un lien piégé). Launcher : même parcours dans
+  // le navigateur, puis le launcher récupère sa session avec /poll et le secret reçu au départ.
+  function requireMicrosoft() {
+    if (!cfg.microsoft) throw new HttpError(503, 'La connexion Microsoft n’est pas encore activée.');
+    return cfg.microsoft;
+  }
+
+  function purgeMicrosoft() {
+    const t = now();
+    st.purgeMsStates.run(t);
+    st.purgeMsTickets.run(t);
+    st.purgeMsPolls.run(t);
+  }
+
+  const siteReturn = (fragment, next) => `${cfg.siteUrl}/compte.html${next === 'boutique' ? '?suite=boutique' : ''}#${fragment}`;
+
+  function newTicket(kind, fields) {
+    const ticket = security.randomId('', 24);
+    st.insertMsTicket.run(security.sha256(ticket), kind, fields.accountId ?? null, fields.subject ?? null, fields.email ?? null,
+      fields.pollHash ?? null, fields.keyHash ?? null, fields.next ?? null, now() + MS_TICKET_TTL[kind]);
+    return ticket;
+  }
+
+  /** Ticket valide et présenté par l'onglet qui a commencé la connexion. */
+  function readTicket(body) {
+    const hash = security.sha256(text(body.ticket, 100));
+    const ticket = st.msTicket.get(hash, now());
+    if (!ticket) throw new HttpError(410, 'Connexion Microsoft expirée : recommence.');
+    if (ticket.key_hash && !security.safeEqualHex(security.sha256(text(body.key, 100)), ticket.key_hash)) {
+      throw new HttpError(403, 'Connexion Microsoft commencée dans un autre navigateur : recommence ici.');
+    }
+    return { hash, ticket };
+  }
+
+  async function microsoftCallback(req, url) {
+    const ms = requireMicrosoft();
+    const fail = (code, next) => ({ redirect: siteReturn(`microsoft-erreur=${code}`, next) });
+    const stateParam = url.searchParams.get('state') || '';
+    const state = /^[A-Za-z0-9_-]{20,100}$/.test(stateParam) ? st.takeMsState.get(security.sha256(stateParam), now()) : null;
+    if (!state) return fail('expire');
+    const next = state.next;
+    const error = url.searchParams.get('error');
+    if (error) return fail(error === 'access_denied' ? 'annule' : 'refuse', next);
+    const code = url.searchParams.get('code') || '';
+    if (!code || code.length > 4096) return fail('refuse', next);
+    let identity;
+    try {
+      identity = await verifyMicrosoftIdToken(ms, fetchImpl, await microsoftRedeem(ms, fetchImpl, code, state.verifier), state.nonce, now(), microsoftKeys);
+    } catch (err) {
+      log.warn(`[microsoft] connexion refusée : ${err.message}`);
+      return fail(err.status === 502 ? 'indisponible' : 'refuse', next);
+    }
+
+    if (state.intent === 'link') {
+      const account = st.accountById.get(state.account_id);
+      if (!account) return fail('expire', next);
+      const owner = st.accountByMs.get(identity.subject);
+      if (owner && owner.id !== account.id) return fail('autre-compte', next);
+      if (account.ms_sub && account.ms_sub !== identity.subject) return fail('deja-lie', next);
+      if (!account.ms_sub && !st.linkMicrosoft.run(identity.subject, account.id).changes) return fail('deja-lie', next);
+      return { redirect: siteReturn('microsoft-ok=lie', next) };
+    }
+
+    const account = st.accountByMs.get(identity.subject);
+    if (account && state.poll_hash) {
+      st.readyMsPoll.run(account.id, state.poll_hash, now());
+      return { redirect: siteReturn('microsoft-ok=launcher', next) };
+    }
+    if (account) return { redirect: siteReturn(`microsoft=${newTicket('session', { accountId: account.id, keyHash: state.key_hash, next })}`, next) };
+    // Premier passage : le joueur choisit son pseudo sur le site (l'adresse Microsoft est seulement proposée).
+    const ticket = newTicket('signup', { subject: identity.subject, email: identity.email, pollHash: state.poll_hash, keyHash: state.key_hash, next });
+    return { redirect: siteReturn(`microsoft=${ticket}`, next) };
   }
 
   // ---------- livraison des crédits ----------
@@ -213,7 +299,96 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
       ok: true,
       shop: cfg.stripe ? (cfg.stripe.live ? 'live' : 'test') : 'fermee',
       delivery: Boolean(cfg.bridge),
+      microsoft: Boolean(cfg.microsoft),
     }),
+
+    // ----- connexion / inscription avec Microsoft -----
+    'POST /api/auth/microsoft/start': async (req) => {
+      const ms = requireMicrosoft();
+      rateLimit(req, 'ms-start', 30, 900000);
+      const body = await readJson(req);
+      const intent = body.intent === 'link' ? 'link' : 'login';
+      const launcher = body.client === 'launcher' && intent === 'login';
+      const account = intent === 'link' ? authenticate(req).account : null;
+      if (account?.ms_sub) throw new HttpError(409, 'Ton compte est déjà lié à un compte Microsoft.');
+      purgeMicrosoft();
+      const state = security.randomId('', 24);
+      const verifier = security.randomId('', 48);
+      const nonce = security.randomId('', 18);
+      let poll = null;
+      let key = null;
+      if (launcher) {
+        poll = security.randomId('', 32);
+        st.insertMsPoll.run(security.sha256(poll), now() + MS_POLL_TTL);
+      } else {
+        key = security.randomId('', 24);
+      }
+      st.insertMsState.run(security.sha256(state), verifier, nonce, intent, account?.id ?? null, poll && security.sha256(poll),
+        key && security.sha256(key), body.next === 'boutique' ? 'boutique' : null, now() + MS_STATE_TTL);
+      const url = microsoftAuthorizeUrl(ms, { state, nonce, verifier });
+      return launcher ? { url, poll, expiresIn: MS_POLL_TTL / 1000 } : { url, key };
+    },
+
+    'GET /api/auth/microsoft/callback': microsoftCallback,
+
+    'POST /api/auth/microsoft/ticket': async (req) => {
+      requireMicrosoft();
+      rateLimit(req, 'ms-ticket', 30, 900000);
+      const { hash, ticket } = readTicket(await readJson(req));
+      if (ticket.kind === 'signup') {
+        return { signup: { email: ticket.email || '', launcher: Boolean(ticket.poll_hash) }, next: ticket.next };
+      }
+      st.deleteMsTicket.run(hash);
+      const account = st.accountById.get(ticket.account_id);
+      if (!account) throw new HttpError(410, 'Connexion Microsoft expirée : recommence.');
+      return { token: openSession(account, 'web'), account: publicAccount(account), next: ticket.next };
+    },
+
+    'POST /api/auth/microsoft/register': async (req) => {
+      requireMicrosoft();
+      rateLimit(req, 'register', 5, 3600000);
+      const body = await readJson(req);
+      const { hash, ticket } = readTicket(body);
+      if (ticket.kind !== 'signup') throw new HttpError(410, 'Connexion Microsoft expirée : recommence.');
+      const username = text(body.username, 32);
+      const email = text(body.email, 254).toLowerCase();
+      if (!USERNAME.test(username)) throw new HttpError(400, 'Pseudo : 3 à 16 caractères (lettres, chiffres, _).');
+      if (!EMAIL.test(email)) throw new HttpError(400, 'Adresse e-mail invalide.');
+      if (body.acceptRules !== true) throw new HttpError(400, 'Accepte le règlement pour créer un compte.');
+      if (st.accountByMs.get(ticket.ms_sub)) throw new HttpError(409, 'Ce compte Microsoft a déjà un compte Aéloria : connecte-toi avec Microsoft.');
+      if (st.usernameTaken.get(username)) throw new HttpError(409, 'Ce pseudo est déjà pris.');
+      if (st.emailTaken.get(email)) {
+        throw new HttpError(409, 'Un compte existe déjà avec cette adresse e-mail : connecte-toi avec ton mot de passe, puis lie Microsoft depuis ton espace.');
+      }
+      let id;
+      try {
+        id = st.insertMsAccount.run(username, email, now(), ticket.ms_sub).lastInsertRowid;
+      } catch {
+        throw new HttpError(409, 'Ce pseudo ou cette adresse e-mail est déjà utilisé.');
+      }
+      st.deleteMsTicket.run(hash);
+      if (ticket.poll_hash) st.readyMsPoll.run(id, ticket.poll_hash, now());
+      const account = st.accountById.get(id);
+      return {
+        status: 201,
+        body: { token: openSession(account, 'web'), account: publicAccount(account), launcher: Boolean(ticket.poll_hash), next: ticket.next },
+      };
+    },
+
+    // Launcher : attend que la connexion Microsoft ouverte dans le navigateur aboutisse.
+    'POST /api/auth/microsoft/poll': async (req) => {
+      requireMicrosoft();
+      rateLimit(req, 'ms-poll', 400, 900000);
+      const body = await readJson(req);
+      const hash = security.sha256(text(body.poll, 100));
+      const poll = st.msPoll.get(hash, now());
+      if (!poll) throw new HttpError(410, 'Connexion Microsoft expirée : recommence.');
+      if (!poll.account_id) return { pending: true };
+      st.deleteMsPoll.run(hash);
+      const account = st.accountById.get(poll.account_id);
+      if (!account) throw new HttpError(410, 'Connexion Microsoft expirée : recommence.');
+      return { token: openSession(account, 'launcher'), account: publicAccount(account) };
+    },
 
     'POST /api/auth/register': async (req) => {
       rateLimit(req, 'register', 5, 3600000);
@@ -245,7 +420,7 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
       if (login) rateLimit(req, 'login-account', 20, 900000, login.toLowerCase());
       const password = typeof body.password === 'string' ? body.password.slice(0, 128) : '';
       const account = login && st.accountByLogin.get(login, login.toLowerCase());
-      const valid = account ? await security.verifyPassword(password, account.password) : await security.burnPasswordCheck(password);
+      const valid = account?.password ? await security.verifyPassword(password, account.password) : await security.burnPasswordCheck(password);
       if (!valid) throw new HttpError(401, 'Identifiant ou mot de passe incorrect.');
       st.purgeSessions.run(now());
       return { token: openSession(account, body.client), account: publicAccount(account) };
@@ -270,7 +445,7 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
       rateLimit(req, 'password', 10, 900000);
       const { account } = authenticate(req);
       const body = await readJson(req);
-      if (!(await security.verifyPassword(String(body.currentPassword || '').slice(0, 128), account.password))) {
+      if (account.password && !(await security.verifyPassword(String(body.currentPassword || '').slice(0, 128), account.password))) {
         throw new HttpError(401, 'Mot de passe actuel incorrect.');
       }
       checkPassword(body.newPassword);
@@ -402,6 +577,11 @@ function createApp(cfg, { fetchImpl = fetch, now = Date.now, log = console } = {
       const route = routes[`${req.method} ${url.pathname.replace(/\/+$/, '')}`];
       if (!route) throw new HttpError(404, 'Route inconnue.');
       const result = await route(req, url);
+      if (result && result.redirect) {
+        // Retour de Microsoft : navigation du navigateur vers le site (jamais ailleurs que PUBLIC_SITE_URL).
+        res.writeHead(302, { Location: result.redirect, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' }).end();
+        return;
+      }
       if (result && result.status && result.body) ({ status, body } = result);
       else body = result;
     } catch (error) {

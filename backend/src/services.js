@@ -1,5 +1,7 @@
 'use strict';
-// Appels sortants : Stripe (API REST, sans SDK), passerelle crédits du serveur Minecraft, serveur de session Mojang.
+// Appels sortants : Stripe (API REST, sans SDK), passerelle crédits du serveur Minecraft, serveur de session Mojang,
+// connexion Microsoft (OpenID Connect, code d'autorisation + PKCE).
+const crypto = require('node:crypto');
 const { hmacHex, safeEqualHex } = require('./security');
 
 class HttpError extends Error {
@@ -90,4 +92,113 @@ async function hasJoined(sessionUrl, fetchImpl, username, serverId) {
   return { uuid: `${id.slice(0, 8)}-${id.slice(8, 12)}-${id.slice(12, 16)}-${id.slice(16, 20)}-${id.slice(20)}`, name: json.name };
 }
 
-module.exports = { HttpError, formEncode, createCheckoutSession, verifyStripeSignature, bridgeCall, hasJoined };
+// ---------- Microsoft : OpenID Connect ----------
+// Locataire des comptes Microsoft personnels (ceux de Minecraft).
+const CONSUMERS_TENANT = '9188040d-6c67-4c5b-b112-36a304b66dad';
+
+function microsoftAuthorizeUrl(ms, { state, nonce, verifier }) {
+  const url = new URL(`${ms.authority}/${ms.tenant}/oauth2/v2.0/authorize`);
+  url.search = new URLSearchParams({
+    client_id: ms.clientId,
+    response_type: 'code',
+    response_mode: 'query',
+    redirect_uri: ms.redirectUri,
+    scope: 'openid profile email',
+    state,
+    nonce,
+    code_challenge: crypto.createHash('sha256').update(verifier).digest('base64url'),
+    code_challenge_method: 'S256',
+    prompt: 'select_account',
+  }).toString();
+  return url.toString();
+}
+
+async function microsoftRedeem(ms, fetchImpl, code, verifier) {
+  let res;
+  try {
+    res = await fetchImpl(`${ms.authority}/${ms.tenant}/oauth2/v2.0/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: ms.clientId,
+        client_secret: ms.clientSecret,
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: ms.redirectUri,
+        code_verifier: verifier,
+        scope: 'openid profile email',
+      }).toString(),
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    throw new HttpError(502, 'Microsoft injoignable.');
+  }
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || typeof json.id_token !== 'string') throw new HttpError(502, `Microsoft a refusé la connexion (${json.error || res.status}).`);
+  return json.id_token;
+}
+
+// Clés publiques de signature Microsoft, gardées une heure (rechargées si une clé inconnue apparaît, 1 fois / 30 s au plus).
+async function microsoftKey(ms, fetchImpl, kid, nowMs, cache) {
+  let entry = cache.get('keys');
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const jwk = entry && entry.expires > nowMs ? entry.keys.find((k) => k.kid === kid) : null;
+    if (jwk) return jwk;
+    if (entry && entry.fetchedAt > nowMs - 30000 && entry.expires > nowMs) break;
+    let res;
+    try {
+      res = await fetchImpl(`${ms.authority}/${ms.tenant}/discovery/v2.0/keys`, { signal: AbortSignal.timeout(10000) });
+    } catch {
+      throw new HttpError(502, 'Microsoft injoignable.');
+    }
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !Array.isArray(json.keys)) throw new HttpError(502, 'Clés Microsoft indisponibles.');
+    entry = { keys: json.keys, fetchedAt: nowMs, expires: nowMs + 3600000 };
+    cache.set('keys', entry);
+  }
+  return null;
+}
+
+const decodePart = (part) => JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
+
+/** Vérifie le jeton d'identité (signature RS256, émetteur, audience, nonce, dates) et rend l'identité Microsoft. */
+async function verifyMicrosoftIdToken(ms, fetchImpl, idToken, nonce, nowMs, cache) {
+  const parts = String(idToken).split('.');
+  if (parts.length !== 3) throw new HttpError(401, 'Jeton Microsoft invalide.');
+  let header;
+  let claims;
+  try {
+    header = decodePart(parts[0]);
+    claims = decodePart(parts[1]);
+  } catch {
+    throw new HttpError(401, 'Jeton Microsoft invalide.');
+  }
+  if (header.alg !== 'RS256' || typeof header.kid !== 'string') throw new HttpError(401, 'Jeton Microsoft invalide.');
+  const jwk = await microsoftKey(ms, fetchImpl, header.kid, nowMs, cache);
+  if (!jwk || jwk.kty !== 'RSA') throw new HttpError(401, 'Signature Microsoft inconnue.');
+  const valid = crypto.verify('RSA-SHA256', Buffer.from(`${parts[0]}.${parts[1]}`), crypto.createPublicKey({ key: jwk, format: 'jwk' }), Buffer.from(parts[2], 'base64url'));
+  if (!valid) throw new HttpError(401, 'Signature Microsoft invalide.');
+
+  const now = Math.floor(nowMs / 1000);
+  const tid = String(claims.tid || '');
+  const expectedTenant = ms.tenant === 'consumers' ? CONSUMERS_TENANT : /^[0-9a-f-]{36}$/.test(ms.tenant) ? ms.tenant : null;
+  if (!/^[0-9a-f-]{36}$/.test(tid) || (expectedTenant && tid !== expectedTenant) || (ms.tenant === 'organizations' && tid === CONSUMERS_TENANT)) {
+    throw new HttpError(401, 'Type de compte Microsoft non accepté.');
+  }
+  if (claims.iss !== `${ms.authority}/${tid}/v2.0`) throw new HttpError(401, 'Émetteur Microsoft inattendu.');
+  if (claims.aud !== ms.clientId) throw new HttpError(401, 'Jeton Microsoft destiné à une autre application.');
+  if (typeof claims.exp !== 'number' || claims.exp < now - 60 || (typeof claims.nbf === 'number' && claims.nbf > now + 300)) {
+    throw new HttpError(401, 'Jeton Microsoft expiré.');
+  }
+  if (typeof claims.nonce !== 'string' || !safeEqualHex(Buffer.from(claims.nonce).toString('hex'), Buffer.from(nonce).toString('hex'))) {
+    throw new HttpError(401, 'Jeton Microsoft rejoué.');
+  }
+  if (typeof claims.sub !== 'string' || !claims.sub || claims.sub.length > 200) throw new HttpError(401, 'Jeton Microsoft invalide.');
+  const email = typeof claims.email === 'string' ? claims.email.trim().toLowerCase().slice(0, 254) : '';
+  return { subject: `${tid}:${claims.sub}`, email };
+}
+
+module.exports = {
+  HttpError, formEncode, createCheckoutSession, verifyStripeSignature, bridgeCall, hasJoined,
+  microsoftAuthorizeUrl, microsoftRedeem, verifyMicrosoftIdToken, CONSUMERS_TENANT,
+};

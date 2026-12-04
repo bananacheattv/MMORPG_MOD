@@ -42,9 +42,103 @@ public class ForgeScreen extends MmoScreen {
     /** Utiliser le trefle du palier (reussite garantie) lors de la prochaine amelioration. */
     private static boolean useClover = true;
 
+    /** Ouverture animee : une fois par session de jeu (toujours en vitrine de captures). */
+    private static boolean introPlayed;
+    private com.mmorpg.client.ui.ForgeCinematic.Intro intro;
+    private com.mmorpg.client.ui.ForgeCinematic.Craft craft;
+    private int[] craftButton;
+    /** Commande de fabrication envoyee au serveur a l'explosion de l'animation (ou a la fermeture). */
+    private Payloads.ForgeAction pendingCraft;
+
     public ForgeScreen(BlockPos pos) {
         super("Forge Arcanique");
         this.pos = pos;
+        if (!introPlayed || !System.getProperty("mmorpg.showcase", "").isEmpty()) {
+            introPlayed = true;
+            intro = new com.mmorpg.client.ui.ForgeCinematic.Intro();
+        }
+    }
+
+    private boolean animating() {
+        return intro != null || craft != null;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (intro != null) {
+            intro.tick();
+            if (intro.done()) intro = null;
+        }
+        if (craft != null) {
+            craft.tick();
+            if (craft.revealed()) flushCraft();
+        }
+    }
+
+    private void flushCraft() {
+        if (pendingCraft != null) ClientNet.send(pendingCraft);
+        pendingCraft = null;
+    }
+
+    private void startCraft(ForgeRecipes.Recipe r, int times) {
+        List<ItemStack> mats = new ArrayList<>();
+        for (ForgeRecipes.Ingredient ing : r.ingredients()) mats.add(new ItemStack(ing.resolve(), ing.count()));
+        if (r.gold() > 0) mats.add(new ItemStack(ModItems.PIECE_OR.get()));
+        craft = new com.mmorpg.client.ui.ForgeCinematic.Craft(new ItemStack(r.resultItem(), r.count() * times), mats,
+                rarityOf(r.resultItem()).color, times > 1);
+        craftButton = null;
+        pendingCraft = new Payloads.ForgeAction(Payloads.ForgeAction.CRAFT, r.id(), times, pos);
+    }
+
+    /** Vitrine de captures : joue l'animation de fabrication sans rien envoyer au serveur. */
+    public void previewCraft(String recipeId) {
+        if (System.getProperty("mmorpg.showcase", "").isEmpty()) throw new IllegalStateException("Private preview");
+        intro = null;
+        startCraft(ForgeRecipes.get(recipeId), 1);
+        pendingCraft = null;
+    }
+
+    @Override
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        if (intro != null) {
+            intro = null;
+            return true;
+        }
+        if (craft != null) {
+            if (!craft.revealed()) {
+                craft.skip();
+                flushCraft();
+            } else if (craftButton != null && Ui.in(event.x(), event.y(), craftButton[0], craftButton[1], craftButton[2], craftButton[3])) {
+                playClick();
+                craft = null;
+            }
+            return true;
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        if (!animating()) return super.keyPressed(event);
+        if (intro != null) intro = null;
+        else if (!craft.revealed()) {
+            craft.skip();
+            flushCraft();
+        } else if (event.isEscape() || event.isConfirmation()) craft = null;
+        return true;
+    }
+
+    @Override
+    public void removed() {
+        flushCraft();
+        super.removed();
+    }
+
+    @Override
+    protected void renderOverlay(GuiGraphicsExtractor g, int mx, int my, float a) {
+        if (craft != null) craftButton = craft.render(g, font, left, top, pw, ph, a, mx, my);
+        if (intro != null) intro.render(g, font, width, height, a);
     }
 
     @Override
@@ -92,6 +186,10 @@ public class ForgeScreen extends MmoScreen {
 
     @Override
     protected void renderContent(GuiGraphicsExtractor g, int mx, int my, float a) {
+        if (animating()) {      // pas de survol ni d'infobulle sous l'animation
+            mouseX = -10000;
+            mouseY = -10000;
+        }
         Ui.panel(g, left, top, pw, ph);
         Ui.title(g, left + pw / 2, top + 8, "FORGE ARCANIQUE", Ui.GOLD_LIGHT);
         ForgeRecipes.Category[] cats = ForgeRecipes.Category.values();
@@ -110,7 +208,7 @@ public class ForgeScreen extends MmoScreen {
         String goldTxt = "Or : " + gold;
         g.item(new ItemStack(ModItems.PIECE_OR.get()), left + pw - 24 - font.width(goldTxt), top + 4);
         g.text(font, goldTxt, left + pw - 8 - font.width(goldTxt), top + 9, 0xFFFFD040, true);
-        search.visible = tab < cats.length;
+        search.visible = tab < cats.length && !animating();
         if (tab < cats.length) {
             renderRecipes(g, inv, cats[tab]);
         } else {
@@ -237,9 +335,9 @@ public class ForgeScreen extends MmoScreen {
         boolean ok = canCraft(inv, r);
         int by = dy + dh - 22;
         button(g, dx + 6, by, dw - 62, 16, "Fabriquer", ok, 0xFF2A6A3A,
-                () -> ClientNet.send(new Payloads.ForgeAction(Payloads.ForgeAction.CRAFT, r.id(), 1, pos)));
+                () -> startCraft(r, 1));
         button(g, dx + dw - 52, by, 46, 16, "x5", ok, 0xFF2A5A4A,
-                () -> ClientNet.send(new Payloads.ForgeAction(Payloads.ForgeAction.CRAFT, r.id(), 5, pos)));
+                () -> startCraft(r, 5));
     }
 
     // ================================================================== amelioration

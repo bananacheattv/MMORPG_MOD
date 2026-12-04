@@ -63,8 +63,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
     print("Hero (citadelle de Valdhéris)")
-    hero = Image.open(GUI / "brand/citadel_twilight.png")
-    save_photo(hero, "hero-citadelle", [960, 1672])
+    # Source HD : citadel_twilight.png agrandie x4 (Real-ESRGAN) puis ramenée à 3840x2160 (outils/hero_hd.jpg)
+    hero = Image.open(Path(__file__).with_name("hero_hd.jpg"))
+    save_photo(hero, "hero-citadelle", [960, 1672, 2560, 3840], avif_q=62, webp_q=84)
 
     print("Univers (3 chapitres)")
     for src, name in [

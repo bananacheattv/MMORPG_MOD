@@ -58,6 +58,20 @@ function loadConfig(env = process.env) {
   const bridgeUrl = String(env.CREDIT_BRIDGE_URL || 'http://127.0.0.1:8099').replace(/\/+$/, '');
   if (!LOCAL_HTTP.test(bridgeUrl)) errors.push('CREDIT_BRIDGE_URL doit rester sur la machine du serveur (http://127.0.0.1:8099).');
 
+  // Connexion Microsoft (OpenID Connect) : application Azure de type « Web », voir README.
+  const apiUrl = String(env.PUBLIC_API_URL || siteUrl).replace(/\/+$/, '');
+  if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(apiUrl) && !LOCAL_HTTP.test(apiUrl)) errors.push('PUBLIC_API_URL : adresse https publique du back-end, sans chemin.');
+  const msClientId = String(env.MICROSOFT_CLIENT_ID || '').trim();
+  const msSecret = String(env.MICROSOFT_CLIENT_SECRET || '');
+  const msTenant = String(env.MICROSOFT_TENANT || 'consumers').trim().toLowerCase();
+  const msAuthority = String(env.MICROSOFT_AUTHORITY || 'https://login.microsoftonline.com').replace(/\/+$/, '');
+  if (msClientId) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(msClientId)) errors.push('MICROSOFT_CLIENT_ID : identifiant d’application (client) Azure attendu.');
+    if (msSecret.length < 16) errors.push('MICROSOFT_CLIENT_SECRET requis avec MICROSOFT_CLIENT_ID (valeur du secret client Azure).');
+    if (!/^(consumers|common|organizations|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(msTenant)) errors.push('MICROSOFT_TENANT : consumers (comptes personnels), common, organizations ou un identifiant de locataire.');
+    if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(msAuthority) && !LOCAL_HTTP.test(msAuthority)) errors.push('MICROSOFT_AUTHORITY invalide.');
+  }
+
   const port = Number(env.PORT || 8787);
   if (!Number.isInteger(port) || port < 1 || port > 65535) errors.push('PORT invalide.');
 
@@ -83,6 +97,13 @@ function loadConfig(env = process.env) {
       apiBase: String(env.STRIPE_API_BASE || 'https://api.stripe.com').replace(/\/+$/, ''),
     } : null,
     bridge: creditSecret ? { url: bridgeUrl, secret: creditSecret } : null,
+    microsoft: msClientId ? {
+      clientId: msClientId.toLowerCase(),
+      clientSecret: msSecret,
+      tenant: msTenant,
+      authority: msAuthority,
+      redirectUri: `${apiUrl}/api/auth/microsoft/callback`,
+    } : null,
     mojangSessionUrl: String(env.MOJANG_SESSION_URL || 'https://sessionserver.mojang.com').replace(/\/+$/, ''),
     shop,
   };
