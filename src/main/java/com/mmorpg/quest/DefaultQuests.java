@@ -155,7 +155,7 @@ public final class DefaultQuests {
                 "Parle au Maître des donjons : choisis un donjon et sa difficulté. Attention, le butin de session peut être perdu à la mort !",
                 "Chaque donjon cache un boss et un butin rare.", 150, 20), "DungeonMasterScreen", "Parler au Maître des donjons");
         open(tq(m, "donjon", "guilde", "Les guildes", "Une guilde réunit des joueurs : chat, coffre, raids et arènes.",
-                "Rejoins ou fonde une guilde dans l'onglet Guilde. Tu auras un chat privé, des raids et des arènes de guilde !",
+                "Pour créer ou rejoindre une guilde, va voir Élyra au hall des guildes. L'onglet Guilde résume ensuite la tienne : chat privé, raids et arènes de guilde !",
                 "Une guilde, c'est une famille. Le chat de guilde est un canal à part.", 150, 20), "GuildScreen", "Ouvrir l'onglet Guilde");
         open(tq(m, "guilde", "arene", "L'arène", "L'arène oppose les joueurs dans des duels et des matchs classés.",
                 "Dans l'arène, tu affrontes d'autres joueurs et gagnes des points de rang. Ouvre l'onglet Arène !",
@@ -179,7 +179,7 @@ public final class DefaultQuests {
                 "Un héros doit avoir de la prestance ! Ouvre l'onglet Cosmétiques pour personnaliser ton apparence.",
                 "Les cosmétiques n'ont aucun effet sur le combat.", 100, 10), "CosmeticsScreen", "Ouvrir l'onglet Cosmétiques");
         open(tq(m, "cosmetiques", "sac", "Le sac à dos", "Le sac à dos étend votre capacité de rangement.",
-                "Ton sac à dos te donne de la place en plus. Ouvre-le avec la touche prévue !",
+                "Ton sac à dos te donne de la place en plus. Dans le menu personnage [M], clique sur « Ouvrir les sacs » !",
                 "Des sacs plus grands se fabriquent à la forge.", 100, 10), "BackpackScreen", "Ouvrir le sac à dos");
         open(tq(m, "sac", "boutique", "La boutique", "La boutique d'Aeloria propose des cosmétiques et des avantages.",
                 "La boutique d'Aeloria a des cosmétiques et des extras. Jette-y un œil, rien ne t'oblige à acheter !",

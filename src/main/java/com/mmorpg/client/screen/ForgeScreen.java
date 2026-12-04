@@ -384,7 +384,7 @@ public class ForgeScreen extends MmoScreen {
             for (int i = 0; i < 4; i++) if (r.result().equals(id + "_" + com.mmorpg.item.ItemDefs.PIECES[i])) pieces[i] = r;
         }
         List<String> ids = new ArrayList<>(sets.keySet());
-        int rowH = 30, visible = (top + ph - 10 - listTop) / rowH;
+        int rowH = 42, visible = (top + ph - 10 - listTop) / rowH;
         scroll = Math.min(scroll, Math.max(0, ids.size() - visible));
         if (selectedSet == null || !sets.containsKey(selectedSet)) selectedSet = ids.isEmpty() ? null : ids.get(0);
         for (int i = 0; i < Math.min(visible, ids.size() - scroll); i++) {
@@ -395,11 +395,21 @@ public class ForgeScreen extends MmoScreen {
             Rarity rar = rarityOf(any.resultItem());
             boolean sel = id.equals(selectedSet);
             Ui.frame(g, x0, ry, lw, rowH - 2, rar.color, sel || hovered(x0, ry, lw, rowH - 2));
-            Ui.itemBox(g, font, new ItemStack(any.resultItem()), x0 + 2, ry + 2, rowH - 6);
-            g.text(font, font.plainSubstrByWidth(setName(id), lw - rowH - 24), x0 + rowH + 3, ry + 5, rar.color, false);
+            // les quatre pieces de la panoplie dans la case (2 x 2)
+            int box = 38;
+            g.fillGradient(x0 + 2, ry + 2, x0 + 2 + box, ry + 2 + box, 0xFF5E587A, 0xFF3C3756);
+            Ui.border(g, x0 + 2, ry + 2, box, box, Ui.alpha(rar.color, .7f));
+            for (int k = 0; k < 4; k++) {
+                if (pieces[k] == null) continue;
+                int ix = x0 + 4 + (k % 2) * 18, iy = ry + 4 + (k / 2) * 18;
+                g.item(new ItemStack(pieces[k].resultItem()), ix + 1, iy + 1);
+                if (Ui.in(mouseX, mouseY, ix, iy, 17, 17)) g.setTooltipForNextFrame(font, new ItemStack(pieces[k].resultItem()), mouseX, mouseY);
+            }
+            int tx = x0 + box + 7;
+            g.text(font, font.plainSubstrByWidth(setName(id), lw - box - 12), tx, ry + 8, rar.color, false);
             int ready = 0;
             for (ForgeRecipes.Recipe p : pieces) if (p != null && canCraft(inv, p)) ready++;
-            Ui.scaledText(g, "Niv. " + any.level() + (ready > 0 ? "  ·  " + ready + " prête" + (ready > 1 ? "s" : "") : ""), x0 + rowH + 3, ry + 16, .75f,
+            Ui.scaledText(g, "Niv. " + any.level() + (ready > 0 ? "  ·  " + ready + " prête" + (ready > 1 ? "s" : "") : ""), tx, ry + 21, .75f,
                     ClientData.DATA.level >= any.level() ? (ready > 0 ? Ui.GREEN : Ui.MUTED) : Ui.RED, false);
             click(x0, ry, lw, rowH - 2, () -> selectedSet = id);
         }

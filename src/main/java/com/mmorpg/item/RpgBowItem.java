@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.function.Consumer;
 
 /** Arc RPG : ne consomme pas de fleches, les degats dependent de l'Attaque du joueur et de la tension de l'arc. */
-public class RpgBowItem extends BowItem implements RpgEquipment {
+public class RpgBowItem extends BowItem implements RpgEquipment, ItemTooltips.HasCard {
     /** Full draw in 10 ticks (0.5 seconds), twice as fast as a vanilla bow. */
     public static float rpgPowerForTime(int ticks) { return BowItem.getPowerForTime(Math.clamp(ticks, 0, 10) * 2); }
     private final RpgItemDef def;
@@ -88,9 +88,15 @@ public class RpgBowItem extends BowItem implements RpgEquipment {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        ItemTooltips.equipment(stack, def, "Arc", out);
-        out.accept(Component.literal("Ne nécessite pas de flèches").withColor(0x80C0FF));
-        out.accept(Component.literal("Charge complète : 0,5 seconde").withColor(0x80C0FF));
+        tooltipCard(stack).lines(out);
+    }
+
+    @Override
+    public ItemTooltips.Card tooltipCard(ItemStack stack) {
+        ItemTooltips.Card card = ItemTooltips.card(stack, def, "Arc");
+        card.extras.add(Component.literal("Ne nécessite pas de flèches").withColor(0x80C0FF));
+        card.extras.add(Component.literal("Charge complète : 0,5 seconde").withColor(0x80C0FF));
+        return card;
     }
 
     @Override
