@@ -433,6 +433,7 @@ public final class DevShowcase {
             if(tick==140)shot(mc,"forge_panneau");
             if(tick==150&&mc.gui.screen() instanceof ForgeScreen f)f.previewCraft("lame_tempetes");
             for(int k:new int[]{5,14,24,34,42,48,52,56,60,70,90})if(tick==150+k)shot(mc,"forge_craft_"+k);
+            if(tick==242)mc.gui.setScreen(new ForgeScreen(net.minecraft.core.BlockPos.ZERO));if(tick==256)shot(mc,"forge_intro_reouverture");
             if(tick==260){var data=new CompoundTag();data.putInt("tier",2);data.put("table",com.mmorpg.server.AdventureLoot.preview("lucky_infernal"));mc.gui.setScreen(new com.mmorpg.client.screen.LuckyBlockScreen(data));}
             if(tick==270&&mc.gui.screen() instanceof com.mmorpg.client.screen.LuckyBlockScreen l)l.previewRequest();
             if(tick==282)shot(mc,"lucky_rouleaux_attente");

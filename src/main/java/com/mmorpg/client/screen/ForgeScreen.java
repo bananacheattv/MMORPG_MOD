@@ -42,8 +42,7 @@ public class ForgeScreen extends MmoScreen {
     /** Utiliser le trefle du palier (reussite garantie) lors de la prochaine amelioration. */
     private static boolean useClover = true;
 
-    /** Ouverture animee : une fois par session de jeu (toujours en vitrine de captures). */
-    private static boolean introPlayed;
+    /** Ouverture animee : jouee a chaque ouverture de la forge (un clic la passe). */
     private com.mmorpg.client.ui.ForgeCinematic.Intro intro;
     private com.mmorpg.client.ui.ForgeCinematic.Craft craft;
     private int[] craftButton;
@@ -53,10 +52,7 @@ public class ForgeScreen extends MmoScreen {
     public ForgeScreen(BlockPos pos) {
         super("Forge Arcanique");
         this.pos = pos;
-        if (!introPlayed || !System.getProperty("mmorpg.showcase", "").isEmpty()) {
-            introPlayed = true;
-            intro = new com.mmorpg.client.ui.ForgeCinematic.Intro();
-        }
+        intro = new com.mmorpg.client.ui.ForgeCinematic.Intro();
     }
 
     private boolean animating() {
