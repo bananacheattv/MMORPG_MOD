@@ -98,8 +98,7 @@ public abstract class MenuScreen extends MmoScreen {
         var available=new java.util.ArrayList<Tab>(java.util.Arrays.asList(Tab.values()));available.remove(Tab.CREATIF);
         if(Minecraft.getInstance().player!=null&&ClientData.creativeAllowed&&Minecraft.getInstance().player.hasInfiniteMaterials())available.add(1,Tab.CREATIF);
         available.removeIf(t->!enabled(t));
-        Tab[] tabs=available.toArray(Tab[]::new);int count=(tabs.length+1)/2;
-        int tw=(pw-54)/count;
+        Tab[] tabs=available.toArray(Tab[]::new);
         // bouton d'edition de l'interface (HUD) au bout de la barre d'onglets
         int ex = left + pw - 8 - 18;
         boolean eh = Ui.in(mx, my, ex, top + 6, 18, 18);
@@ -116,12 +115,21 @@ public abstract class MenuScreen extends MmoScreen {
         click.accept(new int[]{ex, top + 6, 18, 18}, () -> Minecraft.getInstance().gui.setScreen(new HudEditorScreen(Minecraft.getInstance().gui.screen())));
         drawMusicButton(g, font, ex - 20, top + 6, mx, my, click);
         drawArrowButton(g, font, ex - 40, top + 6, mx, my, click);
+        // une seule ligne d'icones, a gauche des boutons son / fleche / HUD ; le nom s'affiche au survol
+        int availW=ex-40-4-(left+8);int cell=Math.max(14,Math.min(26,availW/tabs.length));int sz=cell>=24?20:cell>=20?16:12;
+        int x0=left+8,iy=top+5;
         for(int i=0;i<tabs.length;i++){
-            Tab t=tabs[i];int tx=left+8+(i%count)*tw,ty=top+5+(i/count)*22;
-            boolean on=t==active,hover=Ui.in(mx,my,tx,ty,tw-3,19);
-            Ui.button(g,tx,ty,tw-3,19,t.label,true,mx,my,on?Ui.GOLD:Ui.LINE);
-            if(!on)click.accept(new int[]{tx,ty,tw-3,19},()->open(t));
+            Tab t=tabs[i];int tx=x0+i*cell;
+            boolean on=t==active,hover=Ui.in(mx,my,tx,iy,cell-2,cell-2);
+            g.fill(tx,iy,tx+cell-2,iy+cell-2,on?Ui.CARD_HOVER:hover?Ui.CARD_HOVER:Ui.CARD);
+            Ui.border(g,tx,iy,cell-2,cell-2,on?Ui.GOLD:hover?Ui.GOLD_DARK:Ui.LINE);
+            int off=(cell-2-sz)/2;
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,com.mmorpg.MMORPG.id("textures/gui/tabs/"+t.name().toLowerCase(java.util.Locale.ROOT)+".png"),tx+off,iy+off,0,0,sz,sz,16,16,16,16,on||hover?0xFFFFFFFF:0xCCFFFFFF);
+            if(hover)g.setComponentTooltipForNextFrame(font,java.util.List.of(net.minecraft.network.chat.Component.literal(t.label)),mx,my);
+            if(!on)click.accept(new int[]{tx,iy,cell-2,cell-2},()->open(t));
         }
+        // nom de l'onglet actif sous la barre d'icones
+        g.text(font,active.label,left+8,top+5+cell+3,Ui.GOLD,false);
     }
 
     /** Bouton flèche : active ou désactive la flèche de quête. */
