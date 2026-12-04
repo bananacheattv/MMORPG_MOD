@@ -1,0 +1,90 @@
+# Contrôle de cohérence de la carte 1600
+
+- ✅ Haut-Perchoir : au cœur de « Sylveronce et Brumevert » (mélange minimal 100 %)
+- ✅ Haut-Perchoir : socle nivelé à y=79 sur 100 % du rayon 34
+- ✅ Haut-Perchoir : hors de l'eau
+- ✅ Haut-Perchoir : relié par un sentier ((-460, 90))
+- ✅ Haut-Perchoir : panneau d'entrée « Haut-Perchoir »
+- ✅ Cabane de la Sorcière des Brumes : au cœur de « Sylveronce et Brumevert » (mélange minimal 100 %)
+- ✅ Cabane de la Sorcière des Brumes : socle nivelé à y=65 sur 100 % du rayon 12
+- ✅ Cabane de la Sorcière des Brumes : îlot voulu, entouré d'eau du marais
+- ✅ Cabane de la Sorcière des Brumes : relié par un sentier ((-490, 440))
+- ✅ Cabane de la Sorcière des Brumes : panneau d'entrée « Cabane de la Sorcière »
+- ✅ Cromlech des Anciens : au cœur de « Sylveronce et Brumevert » (mélange minimal 99 %)
+- ✅ Cromlech des Anciens : socle nivelé à y=81 sur 100 % du rayon 26
+- ✅ Cromlech des Anciens : hors de l'eau
+- ✅ Cromlech des Anciens : relié par un sentier ((-460, 90))
+- ✅ Cromlech des Anciens : panneau d'entrée « Cromlech des Anciens »
+- ✅ Cimetière des Brumes : au cœur de « Val des Cryptes » (mélange minimal 98 %)
+- ✅ Cimetière des Brumes : socle nivelé à y=86 sur 100 % du rayon 30
+- ✅ Cimetière des Brumes : hors de l'eau
+- ✅ Cimetière des Brumes : relié par un sentier ((140, 490))
+- ✅ Cimetière des Brumes : panneau d'entrée « Cimetière des Brumes »
+- ✅ Manoir de Valmort : au cœur de « Val des Cryptes » (mélange minimal 92 %)
+- ✅ Manoir de Valmort : socle nivelé à y=77 sur 100 % du rayon 34
+- ✅ Manoir de Valmort : hors de l'eau
+- ✅ Manoir de Valmort : relié par un sentier ((140, 490))
+- ✅ Manoir de Valmort : panneau d'entrée « Manoir de Valmort »
+- ✅ Château de glace d’Aelwyn : au cœur de « Hauts de Boréalis » (mélange minimal 99 %)
+- ✅ Château de glace d’Aelwyn : socle nivelé à y=108 sur 100 % du rayon 38
+- ✅ Château de glace d’Aelwyn : hors de l'eau
+- ✅ Château de glace d’Aelwyn : relié par un sentier ((-400, -370))
+- ✅ Château de glace d’Aelwyn : panneau d'entrée « Château d’Aelwyn »
+- ✅ Village d’igloos de Givrebord : au cœur de « Hauts de Boréalis » (mélange minimal 100 %)
+- ✅ Village d’igloos de Givrebord : socle nivelé à y=162 sur 100 % du rayon 26
+- ✅ Village d’igloos de Givrebord : hors de l'eau
+- ✅ Village d’igloos de Givrebord : relié par un sentier ((-400, -370))
+- ✅ Village d’igloos de Givrebord : panneau d'entrée « Givrebord »
+- ✅ Cimetière du Mammouth gelé : au cœur de « Hauts de Boréalis » (mélange minimal 98 %)
+- ✅ Cimetière du Mammouth gelé : socle nivelé à y=110 sur 100 % du rayon 24
+- ✅ Cimetière du Mammouth gelé : hors de l'eau
+- ✅ Cimetière du Mammouth gelé : relié par un sentier ((0, 0))
+- ✅ Cimetière du Mammouth gelé : panneau d'entrée « Mammouth gelé »
+- ✅ Squelette du Léviathan des sables : au cœur de « Dunes d'Ignis » (mélange minimal 94 %)
+- ✅ Squelette du Léviathan des sables : socle nivelé à y=84 sur 100 % du rayon 44
+- ✅ Squelette du Léviathan des sables : hors de l'eau
+- ✅ Squelette du Léviathan des sables : relié par un sentier ((420, -350))
+- ✅ Squelette du Léviathan des sables : panneau d'entrée « Léviathan des sables »
+- ✅ Oasis du Mirage : au cœur de « Dunes d'Ignis » (mélange minimal 97 %)
+- ✅ Oasis du Mirage : socle nivelé à y=82 sur 100 % du rayon 28
+- ✅ Oasis du Mirage : hors de l'eau
+- ✅ Oasis du Mirage : relié par un sentier ((420, -350))
+- ✅ Oasis du Mirage : panneau d'entrée « Oasis du Mirage »
+- ✅ Tombeau du Pharaon doré : au cœur de « Dunes d'Ignis » (mélange minimal 99 %)
+- ✅ Tombeau du Pharaon doré : socle nivelé à y=89 sur 100 % du rayon 40
+- ✅ Tombeau du Pharaon doré : hors de l'eau
+- ✅ Tombeau du Pharaon doré : relié par un sentier ((420, -350))
+- ✅ Tombeau du Pharaon doré : panneau d'entrée « Tombeau du Pharaon »
+- ✅ Allée des obélisques : au cœur de « Dunes d'Ignis » (mélange minimal 99 %)
+- ✅ Allée des obélisques : socle nivelé à y=76 sur 100 % du rayon 24
+- ✅ Allée des obélisques : hors de l'eau
+- ✅ Allée des obélisques : relié par un sentier ((600, -110))
+- ✅ Allée des obélisques : panneau d'entrée « Allée des obélisques »
+- ✅ Anneau stellaire : au cœur de « Éclats d'Astréon » (mélange minimal 95 %)
+- ✅ Anneau stellaire : socle nivelé à y=94 sur 100 % du rayon 24
+- ✅ Anneau stellaire : hors de l'eau
+- ✅ Anneau stellaire : relié par un sentier ((520, 290))
+- ✅ Anneau stellaire : panneau d'entrée « Anneau stellaire »
+- ✅ Cratère de la Comète : au cœur de « Éclats d'Astréon » (mélange minimal 99 %)
+- ✅ Cratère de la Comète : socle nivelé à y=99 sur 100 % du rayon 34
+- ✅ Cratère de la Comète : hors de l'eau
+- ✅ Cratère de la Comète : relié par un sentier ((520, 290))
+- ✅ Cratère de la Comète : panneau d'entrée « Cratère de la Comète »
+- ✅ Jardin des Éclats : au cœur de « Éclats d'Astréon » (mélange minimal 98 %)
+- ✅ Jardin des Éclats : socle nivelé à y=85 sur 100 % du rayon 26
+- ✅ Jardin des Éclats : hors de l'eau
+- ✅ Jardin des Éclats : relié par un sentier ((560, 570))
+- ✅ Jardin des Éclats : panneau d'entrée « Jardin des Éclats »
+- ✅ Lieux d'origine : chacun dans la région de son thème (mélange ≥ 70 % au centre)
+- ✅ 15 constructions de biome sans recouvrement avec 38 autres lieux
+- ✅ 126 repères posés sur un sol plein
+- ✅ Arrivée 0 / 84 / 0 libre sur sol plein
+- ✅ Lisière Sylveronce / Val : biome de transition dark_forest (337449 cases)
+- ✅ Lisière Sylveronce / Hauts : biome de transition taiga (74238 cases)
+- ✅ Lisière Sylveronce / Dunes : biome de transition savanna (1851 cases)
+- ✅ Lisière Val / Éclats : biome de transition pale_garden (60570 cases)
+- ✅ Lisière Hauts / Dunes : biome de transition snowy_slopes (32360 cases)
+- ✅ Lisière Dunes / Éclats : biome de transition eroded_badlands (47093 cases)
+- ✅ 72 PNJ de quêtes posés sur sol libre, hors eau et hors bâtiment
+
+**Résultat : PASS** (0 écart(s)).

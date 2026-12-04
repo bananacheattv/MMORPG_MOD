@@ -53,10 +53,10 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * /aeloriaimport : importe les 100 secteurs Sponge v3 d'Aéloria dans la dimension de l'opérateur, dans l'ordre et aux
+ * /aeloriaimport : importe les secteurs Sponge v3 d'Aéloria (100 pour une carte 800, 400 pour la carte Openworld 1600) dans la dimension de l'opérateur, dans l'ordre et aux
  * origines absolues de importation.csv, comme un {@code //paste -a -o -b} (air ignoré, eau collée, biomes appliqués).
  *
- * <p>Module autonome (aucune dépendance à WorldEdit ni aux systèmes de jeu). Contrôle préalable des 100 fichiers
+ * <p>Module autonome (aucune dépendance à WorldEdit ni aux systèmes de jeu). Contrôle préalable de tous les fichiers
  * (présence, taille, SHA-256, en-tête, palettes) avant la première modification, puis un secteur à la fois : lecture
  * asynchrone, écriture chunk par chunk par tranches de temps sur le thread serveur, sauvegarde du monde, enregistrement
  * de la reprise. Sous-commandes : status, stop, verify, reset, budget.
@@ -205,8 +205,10 @@ public final class AeloriaImport {
                 all = AeloriaSector.parse(in);
             }
         }
-        if (all.size() != 100) {
-            throw new IOException("le CSV contient " + all.size() + " secteurs au lieu de 100");
+        int side = (int) Math.round(Math.sqrt(all.size()));
+        if (all.isEmpty() || side * side != all.size() || all.size() > 1024) {
+            // 100 secteurs (cartes 800 × 800) ou 400 (carte Openworld 1600 × 1600) : toujours une grille carrée complète
+            throw new IOException("le CSV contient " + all.size() + " secteurs : une grille carrée complète est attendue (100, 400…)");
         }
         return all;
     }
@@ -248,6 +250,13 @@ public final class AeloriaImport {
             MMORPG.LOGGER.info(TAG + "pause serveur vide désactivée pendant l'import (était {} s)", savedPause);
         }
     }
+
+    /** Garde les chunks du secteur en cours chargés : un chunk déchargé entre deux ticks
+     *  serait enregistré à moitié collé, et la suite du collage irait dans une copie morte. */
+    public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.server.level.TicketType> TICKETS =
+            net.neoforged.neoforge.registries.DeferredRegister.create(Registries.TICKET_TYPE, MMORPG.MODID);
+    static final java.util.function.Supplier<net.minecraft.server.level.TicketType> SECTOR_TICKET = TICKETS.register("aeloria_import",
+            () -> new net.minecraft.server.level.TicketType(0L, net.minecraft.server.level.TicketType.FLAG_LOADING | net.minecraft.server.level.TicketType.FLAG_KEEP_DIMENSION_ACTIVE));
 
     private static void release(MinecraftServer server) {
         if (savedPause >= 0 && server instanceof net.minecraft.server.dedicated.DedicatedServer ds) {
@@ -307,6 +316,9 @@ public final class AeloriaImport {
         final List<String> samples = new ArrayList<>();
         // chunk en cours
         LevelChunk chunk;
+        int curCx;
+        int curCz;
+        final List<net.minecraft.world.level.ChunkPos> held = new ArrayList<>();
         int phaseIn; // 0 blocs, 1 biomes
         int x;
         int y;
@@ -670,6 +682,12 @@ public final class AeloriaImport {
             cxCount = Math.floorDiv(cur.x() + cur.width() - 1, 16) - cx0 + 1;
             czCount = Math.floorDiv(cur.z() + cur.length() - 1, 16) - cz0 + 1;
             chunksTotal = cxCount * czCount;
+            unhold();
+            for (int i = 0; i < chunksTotal; i++) {
+                var cp = new net.minecraft.world.level.ChunkPos(cx0 + i % cxCount, cz0 + i / cxCount);
+                level.getChunkSource().addTicketWithRadius(SECTOR_TICKET.get(), cp, 0);
+                held.add(cp);
+            }
             chunkIndex = 0;
             chunksDone = 0;
             chunk = null;
@@ -677,10 +695,19 @@ public final class AeloriaImport {
             samples.clear();
         }
 
+        void unhold() {
+            for (var cp : held) {
+                level.getChunkSource().removeTicketWithRadius(SECTOR_TICKET.get(), cp, 0);
+            }
+            held.clear();
+        }
+
         void openChunk() {
             int cx = cx0 + chunkIndex % cxCount;
             int cz = cz0 + chunkIndex / cxCount;
             chunkIndex++;
+            curCx = cx;
+            curCz = cz;
             chunk = level.getChunk(cx, cz);
             sx0 = Math.max(0, cx * 16 - cur.x());
             sx1 = Math.min(cur.width() - 1, cx * 16 + 15 - cur.x());
@@ -708,12 +735,19 @@ public final class AeloriaImport {
                         return;
                     }
                     openChunk();
+                } else if (level.getChunkSource().getChunkNow(curCx, curCz) != chunk) {
+                    // chunk déchargé puis rechargé entre deux ticks : on reprend ce chunk depuis le début
+                    chunkIndex--;
+                    openChunk();
                 }
                 if (!slice(deadline)) {
                     return;
                 }
                 if (mode == Mode.PASTE) {
                     chunk.markUnsaved();
+                    // Collage direct dans le chunk : la lumière n'est pas recalculée. isLightOn=false
+                    // à l'enregistrement fait rééclairer le chunk par le jeu à son prochain chargement.
+                    chunk.setLightCorrect(false);
                 }
                 chunk = null;
                 chunksDone++;
@@ -818,6 +852,7 @@ public final class AeloriaImport {
         void sectorDone(MinecraftServer server) {
             data = null;
             if (mode == Mode.VERIFY) {
+                unhold();
                 totalMismatch += sectorMismatch;
                 verified.add(cur.order());
                 sectorsThisRun++;
@@ -832,6 +867,7 @@ public final class AeloriaImport {
 
         void save(MinecraftServer server) throws IOException {
             server.saveAllChunks(true, true, false);
+            unhold();
             done.add(cur.order());
             saveProgress();
             sectorsThisRun++;
@@ -876,6 +912,7 @@ public final class AeloriaImport {
         }
 
         void finish(MinecraftServer server) {
+            unhold();
             state = State.DONE;
             stop = true;
             synchronized (AeloriaImport.class) {

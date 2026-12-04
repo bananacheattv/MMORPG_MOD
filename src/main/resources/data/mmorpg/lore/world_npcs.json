@@ -5,80 +5,80 @@
    0
   ],
   "Bois de Murmurelle": [
-   -230,
-   45
+   -460,
+   90
   ],
   "Marais de Fangeterre": [
-   -245,
-   220
+   -490,
+   440
   ],
   "Mines de Creuse-Braise": [
-   -315,
-   -150
+   -630,
+   -300
   ],
   "Marches du Rempart": [
-   -80,
-   -160
-  ],
-  "Plaines de Cendrelune": [
-   140,
-   -95
-  ],
-  "Ruines de Haute-Cadette": [
-   110,
-   155
-  ],
-  "Désert de Verre": [
-   210,
-   -175
-  ],
-  "Vallée de Refuge-Bas": [
-   260,
-   145
-  ],
-  "Terres du Fort de la Brisure": [
-   345,
-   -190
-  ],
-  "Pics d'Hivernoir": [
-   -200,
-   -185
-  ],
-  "Forêt Pétrifiée": [
-   -315,
-   -5
-  ],
-  "Abysses de Sombrelac": [
-   -105,
+   -160,
    -320
   ],
+  "Plaines de Cendrelune": [
+   280,
+   -190
+  ],
+  "Ruines de Haute-Cadette": [
+   220,
+   310
+  ],
+  "Désert de Verre": [
+   420,
+   -350
+  ],
+  "Vallée de Refuge-Bas": [
+   520,
+   290
+  ],
+  "Terres du Fort de la Brisure": [
+   690,
+   -380
+  ],
+  "Pics d'Hivernoir": [
+   -400,
+   -370
+  ],
+  "Forêt Pétrifiée": [
+   -630,
+   -10
+  ],
+  "Abysses de Sombrelac": [
+   -210,
+   -640
+  ],
   "Faille des Murmures": [
-   330,
-   65
+   660,
+   130
   ],
   "Marches Renégates": [
-   -165,
-   325
+   -330,
+   650
   ],
   "Lisières du Cratère": [
-   265,
-   -310
+   530,
+   -620
   ],
   "Forge de Malvorn": [
-   140,
-   -315
+   280,
+   -630
   ],
   "Nécropole d'Aelis": [
-   55,
-   305
+   110,
+   610
   ],
   "Entre-Monde": [
-   280,
-   323
+   560,
+   646
   ],
   "Cœur de la Brisure": [
-   300,
-   -19
+   600,
+   -38
   ]
  },
  "npcs": [
@@ -420,8 +420,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Ferraille Gobeline : butin des Gobelins des forêts et plaines.",
    "dim": "openworld",
    "region": "Valdhéris et les Contreforts",
-   "dx": -12,
-   "dz": -1,
+   "dx": 7,
+   "dz": 18,
    "quests": [
     "qs_098",
     "qs_099",
@@ -436,8 +436,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Valdhéris et les Contreforts",
-   "dx": 16,
-   "dz": 11,
+   "dx": -9,
+   "dz": -16,
    "quests": [
     "qs_481",
     "qs_097",
@@ -452,8 +452,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Valdhéris et les Contreforts",
-   "dx": 12,
-   "dz": -17,
+   "dx": -19,
+   "dz": 9,
    "quests": [
     "qs_101",
     "qs_103"
@@ -467,8 +467,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Croc de Loup Sombre : butin des Loups Sombres, la nuit.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 10,
-   "dz": -8,
+   "dx": 13,
+   "dz": 21,
    "quests": [
     "qs_105",
     "qs_106"
@@ -482,8 +482,8 @@
    "dialogue": "Le camp avancé manque de tout. Rapporte-moi 10 Racine de Lueur : se cultive avec une graine de Lueur plantée à la houe, métier Fermier.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": -19,
-   "dz": 12,
+   "dx": -10,
+   "dz": 0,
    "quests": [
     "qs_109",
     "qs_482"
@@ -497,8 +497,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": -19,
-   "dz": -20,
+   "dx": 28,
+   "dz": -5,
    "quests": [
     "qs_421",
     "qs_422"
@@ -512,8 +512,8 @@
    "dialogue": "Une bête plus grosse que les autres terrorise la région.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 115,
-   "dz": 106,
+   "dx": 203,
+   "dz": 188,
    "quests": [
     "qs_104",
     "qs_107"
@@ -527,8 +527,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 123,
-   "dz": 77,
+   "dx": 181,
+   "dz": 173,
    "quests": [
     "qs_108",
     "qs_110"
@@ -542,8 +542,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 92,
-   "dz": 63,
+   "dx": 207,
+   "dz": 142,
    "quests": [
     "qs_423",
     "qs_361"
@@ -557,8 +557,8 @@
    "dialogue": "Le chronomètre démarre à l'acceptation.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 139,
-   "dz": -21,
+   "dx": 234,
+   "dz": -58,
    "quests": [
     "qs_362",
     "qs_363"
@@ -572,8 +572,8 @@
    "dialogue": "Le chronomètre démarre à l'acceptation.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 114,
-   "dz": -31,
+   "dx": 202,
+   "dz": -60,
    "quests": [
     "qs_364",
     "qs_365"
@@ -587,8 +587,8 @@
    "dialogue": "Le chronomètre démarre à l'acceptation.",
    "dim": "openworld",
    "region": "Bois de Murmurelle",
-   "dx": 108,
-   "dz": 4,
+   "dx": 260,
+   "dz": -50,
    "quests": [
     "qs_366"
    ]
@@ -601,8 +601,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Mucus Acide : butin des monstres des marais.",
    "dim": "openworld",
    "region": "Marais de Fangeterre",
-   "dx": 14,
-   "dz": -1,
+   "dx": -13,
+   "dz": 0,
    "quests": [
     "qs_112",
     "qs_113"
@@ -616,8 +616,8 @@
    "dialogue": "Le camp avancé manque de tout. Rapporte-moi 10 Goujon des marais : se pêche à la canne dans les marais, métier Pêcheur.",
    "dim": "openworld",
    "region": "Marais de Fangeterre",
-   "dx": -12,
-   "dz": -20,
+   "dx": 13,
+   "dz": -1,
    "quests": [
     "qs_116",
     "qs_483"
@@ -632,7 +632,7 @@
    "dim": "openworld",
    "region": "Marais de Fangeterre",
    "dx": -8,
-   "dz": 28,
+   "dz": -28,
    "quests": [
     "qs_111",
     "qs_114"
@@ -646,8 +646,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Marais de Fangeterre",
-   "dx": -112,
-   "dz": -67,
+   "dx": -173,
+   "dz": -137,
    "quests": [
     "qs_115",
     "qs_117"
@@ -661,8 +661,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Marais de Fangeterre",
-   "dx": -86,
-   "dz": -52,
+   "dx": -194,
+   "dz": -101,
    "quests": [
     "qs_424",
     "qs_425"
@@ -676,8 +676,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Marais de Fangeterre",
-   "dx": -85,
-   "dz": -82,
+   "dx": -204,
+   "dz": -131,
    "quests": [
     "qs_426"
    ]
@@ -690,8 +690,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Poussière d'Âme : butin des morts-vivants.",
    "dim": "openworld",
    "region": "Mines de Creuse-Braise",
-   "dx": 7,
-   "dz": -8,
+   "dx": 12,
+   "dz": 23,
    "quests": [
     "qs_119",
     "qs_120",
@@ -706,8 +706,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Mines de Creuse-Braise",
-   "dx": -8,
-   "dz": 16,
+   "dx": -16,
+   "dz": 7,
    "quests": [
     "qs_484",
     "qs_118",
@@ -722,8 +722,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Mines de Creuse-Braise",
-   "dx": -24,
-   "dz": -12,
+   "dx": 10,
+   "dz": -5,
    "quests": [
     "qs_122",
     "qs_124"
@@ -737,8 +737,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Acier Orc : butin des Orcs Guerriers.",
    "dim": "openworld",
    "region": "Marches du Rempart",
-   "dx": 28,
-   "dz": 3,
+   "dx": 9,
+   "dz": 27,
    "quests": [
     "qs_126",
     "qs_127",
@@ -754,8 +754,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Marches du Rempart",
-   "dx": -14,
-   "dz": -12,
+   "dx": -20,
+   "dz": 7,
    "quests": [
     "qs_427",
     "qs_125",
@@ -771,8 +771,8 @@
    "dialogue": "Une rumeur parle d'une grotte que même les géants ont oubliée.",
    "dim": "openworld",
    "region": "Marches du Rempart",
-   "dx": 5,
-   "dz": 20,
+   "dx": -5,
+   "dz": -28,
    "quests": [
     "qs_131",
     "qs_428",
@@ -787,8 +787,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Carapace de Cuivre : butin des monstres du désert.",
    "dim": "openworld",
    "region": "Plaines de Cendrelune",
-   "dx": -6,
-   "dz": -14,
+   "dx": -11,
+   "dz": 18,
    "quests": [
     "qs_133",
     "qs_134",
@@ -804,8 +804,8 @@
    "dialogue": "Une bête plus grosse que les autres terrorise la région.",
    "dim": "openworld",
    "region": "Plaines de Cendrelune",
-   "dx": 24,
-   "dz": 13,
+   "dx": 4,
+   "dz": -23,
    "quests": [
     "qs_132",
     "qs_135",
@@ -821,8 +821,8 @@
    "dialogue": "Le chronomètre démarre à l'acceptation.",
    "dim": "openworld",
    "region": "Plaines de Cendrelune",
-   "dx": -28,
-   "dz": 2,
+   "dx": 22,
+   "dz": 9,
    "quests": [
     "qs_367",
     "qs_368",
@@ -838,8 +838,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Fragment d'Ossuaire : butin des monstres des cryptes.",
    "dim": "openworld",
    "region": "Ruines de Haute-Cadette",
-   "dx": 19,
-   "dz": -5,
+   "dx": 16,
+   "dz": 13,
    "quests": [
     "qs_140",
     "qs_141"
@@ -853,8 +853,8 @@
    "dialogue": "Le camp avancé manque de tout. Rapporte-moi 10 Poussière d'Âme : butin des morts-vivants.",
    "dim": "openworld",
    "region": "Ruines de Haute-Cadette",
-   "dx": -21,
-   "dz": -8,
+   "dx": 0,
+   "dz": -20,
    "quests": [
     "qs_144",
     "qs_487"
@@ -868,8 +868,8 @@
    "dialogue": "Une bête plus grosse que les autres terrorise la région.",
    "dim": "openworld",
    "region": "Ruines de Haute-Cadette",
-   "dx": 4,
-   "dz": -28,
+   "dx": -25,
+   "dz": -11,
    "quests": [
     "qs_139",
     "qs_142"
@@ -883,8 +883,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Ruines de Haute-Cadette",
-   "dx": 23,
-   "dz": 42,
+   "dx": 116,
+   "dz": 113,
    "quests": [
     "qs_143",
     "qs_145"
@@ -898,8 +898,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Ruines de Haute-Cadette",
-   "dx": 63,
-   "dz": 54,
+   "dx": 126,
+   "dz": 88,
    "quests": [
     "qs_430",
     "qs_431"
@@ -913,8 +913,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Ruines de Haute-Cadette",
-   "dx": 40,
-   "dz": 67,
+   "dx": 104,
+   "dz": 71,
    "quests": [
     "qs_432"
    ]
@@ -927,8 +927,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Bandelette Ancienne : butin des monstres du désert.",
    "dim": "openworld",
    "region": "Désert de Verre",
-   "dx": 5,
-   "dz": -17,
+   "dx": 3,
+   "dz": -10,
    "quests": [
     "qs_147",
     "qs_148",
@@ -943,8 +943,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Désert de Verre",
-   "dx": -2,
-   "dz": 14,
+   "dx": -5,
+   "dz": 23,
    "quests": [
     "qs_488",
     "qs_146",
@@ -959,8 +959,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Désert de Verre",
-   "dx": 29,
-   "dz": -3,
+   "dx": 20,
+   "dz": 13,
    "quests": [
     "qs_150",
     "qs_152"
@@ -974,8 +974,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Blé d'Argent : se cultive avec une graine d'Argent, Fermier niveau 18.",
    "dim": "openworld",
    "region": "Vallée de Refuge-Bas",
-   "dx": 14,
-   "dz": 4,
+   "dx": 12,
+   "dz": 19,
    "quests": [
     "qs_154",
     "qs_155",
@@ -991,8 +991,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Vallée de Refuge-Bas",
-   "dx": -7,
-   "dz": 28,
+   "dx": -13,
+   "dz": 0,
    "quests": [
     "qs_433",
     "qs_153",
@@ -1008,8 +1008,8 @@
    "dialogue": "Une rumeur parle d'une grotte que même les géants ont oubliée.",
    "dim": "openworld",
    "region": "Vallée de Refuge-Bas",
-   "dx": -16,
-   "dz": 2,
+   "dx": 16,
+   "dz": -12,
    "quests": [
     "qs_159",
     "qs_434",
@@ -1024,8 +1024,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Acier Orc : butin des Orcs Guerriers.",
    "dim": "openworld",
    "region": "Terres du Fort de la Brisure",
-   "dx": -16,
-   "dz": 17,
+   "dx": -14,
+   "dz": -21,
    "quests": [
     "qs_161",
     "qs_162",
@@ -1040,8 +1040,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Terres du Fort de la Brisure",
-   "dx": 18,
-   "dz": -23,
+   "dx": -10,
+   "dz": 15,
    "quests": [
     "qs_490",
     "qs_160",
@@ -1056,8 +1056,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Terres du Fort de la Brisure",
-   "dx": 21,
-   "dz": 4,
+   "dx": 16,
+   "dz": -8,
    "quests": [
     "qs_164",
     "qs_166"
@@ -1071,8 +1071,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Carapace Givrée : butin des bêtes des terres gelées.",
    "dim": "openworld",
    "region": "Pics d'Hivernoir",
-   "dx": 10,
-   "dz": 16,
+   "dx": -14,
+   "dz": -18,
    "quests": [
     "qs_168",
     "qs_169",
@@ -1088,8 +1088,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Pics d'Hivernoir",
-   "dx": -6,
-   "dz": -16,
+   "dx": -7,
+   "dz": 23,
    "quests": [
     "qs_436",
     "qs_167",
@@ -1105,8 +1105,8 @@
    "dialogue": "Une rumeur parle d'une grotte que même les géants ont oubliée.",
    "dim": "openworld",
    "region": "Pics d'Hivernoir",
-   "dx": -18,
-   "dz": 15,
+   "dx": 12,
+   "dz": -14,
    "quests": [
     "qs_173",
     "qs_437",
@@ -1121,8 +1121,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Sève Lumineuse : butin des monstres de forêt.",
    "dim": "openworld",
    "region": "Forêt Pétrifiée",
-   "dx": 19,
-   "dz": 23,
+   "dx": 7,
+   "dz": 19,
    "quests": [
     "qs_175",
     "qs_176",
@@ -1137,8 +1137,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Forêt Pétrifiée",
-   "dx": -12,
-   "dz": 27,
+   "dx": 21,
+   "dz": -20,
    "quests": [
     "qs_492",
     "qs_174",
@@ -1153,8 +1153,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Forêt Pétrifiée",
-   "dx": 26,
-   "dz": -5,
+   "dx": -7,
+   "dz": -29,
    "quests": [
     "qs_178",
     "qs_180"
@@ -1168,8 +1168,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Anchois des abysses : se pêche dans les abysses.",
    "dim": "openworld",
    "region": "Abysses de Sombrelac",
-   "dx": -21,
-   "dz": -7,
+   "dx": -17,
+   "dz": -9,
    "quests": [
     "qs_182",
     "qs_183",
@@ -1185,8 +1185,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Abysses de Sombrelac",
-   "dx": 15,
-   "dz": -7,
+   "dx": 0,
+   "dz": 23,
    "quests": [
     "qs_439",
     "qs_181",
@@ -1203,7 +1203,7 @@
    "dim": "openworld",
    "region": "Abysses de Sombrelac",
    "dx": 24,
-   "dz": 18,
+   "dz": 11,
    "quests": [
     "qs_187",
     "qs_440",
@@ -1218,8 +1218,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Poussière d'Étoile : butin des créatures du vide, îles du large, océans profonds, End.",
    "dim": "openworld",
    "region": "Faille des Murmures",
-   "dx": 10,
-   "dz": -22,
+   "dx": 6,
+   "dz": 24,
    "quests": [
     "qs_189",
     "qs_190",
@@ -1234,8 +1234,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Faille des Murmures",
-   "dx": -17,
-   "dz": -18,
+   "dx": -24,
+   "dz": -8,
    "quests": [
     "qs_494",
     "qs_188",
@@ -1250,8 +1250,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Faille des Murmures",
-   "dx": -12,
-   "dz": 14,
+   "dx": 23,
+   "dz": -16,
    "quests": [
     "qs_192",
     "qs_194"
@@ -1265,8 +1265,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Éclat Astral : butin des créatures du vide, îles du large, océans profonds, End.",
    "dim": "openworld",
    "region": "Marches Renégates",
-   "dx": 18,
-   "dz": 17,
+   "dx": 22,
+   "dz": 13,
    "quests": [
     "qs_196",
     "qs_197",
@@ -1282,8 +1282,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Marches Renégates",
-   "dx": 1,
-   "dz": -28,
+   "dx": -28,
+   "dz": -10,
    "quests": [
     "qs_442",
     "qs_195",
@@ -1299,8 +1299,8 @@
    "dialogue": "Une rumeur parle d'une grotte que même les géants ont oubliée.",
    "dim": "openworld",
    "region": "Marches Renégates",
-   "dx": -18,
-   "dz": -3,
+   "dx": 13,
+   "dz": -15,
    "quests": [
     "qs_201",
     "qs_443",
@@ -1315,8 +1315,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Griffe du Vide : butin des Rôdeurs du vide.",
    "dim": "openworld",
    "region": "Lisières du Cratère",
-   "dx": 80,
-   "dz": -49,
+   "dx": 28,
+   "dz": 1,
    "quests": [
     "qs_203",
     "qs_204",
@@ -1331,8 +1331,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Lisières du Cratère",
-   "dx": -63,
-   "dz": 75,
+   "dx": -11,
+   "dz": 23,
    "quests": [
     "qs_496",
     "qs_202",
@@ -1347,8 +1347,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Lisières du Cratère",
-   "dx": 20,
-   "dz": 97,
+   "dx": -21,
+   "dz": -21,
    "quests": [
     "qs_206",
     "qs_208"
@@ -1362,8 +1362,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Lingot de Glacium : s'obtient en minant les veines de Glacium des Mines d'Aeloria.",
    "dim": "openworld",
    "region": "Forge de Malvorn",
-   "dx": 2,
-   "dz": -25,
+   "dx": -2,
+   "dz": -21,
    "quests": [
     "qs_210",
     "qs_211",
@@ -1380,7 +1380,7 @@
    "dim": "openworld",
    "region": "Forge de Malvorn",
    "dx": -5,
-   "dz": 21,
+   "dz": 26,
    "quests": [
     "qs_209",
     "qs_212",
@@ -1396,8 +1396,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Forge de Malvorn",
-   "dx": 23,
-   "dz": 19,
+   "dx": 22,
+   "dz": 17,
    "quests": [
     "qs_445",
     "qs_446",
@@ -1412,7 +1412,7 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Pupille du Chaos : butin des Yeux du chaos du vide.",
    "dim": "openworld",
    "region": "Nécropole d'Aelis",
-   "dx": -4,
+   "dx": -5,
    "dz": -22,
    "quests": [
     "qs_217",
@@ -1428,8 +1428,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Nécropole d'Aelis",
-   "dx": 22,
-   "dz": -12,
+   "dx": 21,
+   "dz": -19,
    "quests": [
     "qs_498",
     "qs_216",
@@ -1444,8 +1444,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Nécropole d'Aelis",
-   "dx": -21,
-   "dz": 17,
+   "dx": 12,
+   "dz": 23,
    "quests": [
     "qs_220",
     "qs_222"
@@ -1459,8 +1459,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Éclat Fracturé : butin des êtres du vide.",
    "dim": "openworld",
    "region": "Entre-Monde",
-   "dx": 7,
-   "dz": 26,
+   "dx": -14,
+   "dz": -9,
    "quests": [
     "qs_224",
     "qs_225",
@@ -1477,7 +1477,7 @@
    "dim": "openworld",
    "region": "Entre-Monde",
    "dx": -18,
-   "dz": -4,
+   "dz": 23,
    "quests": [
     "qs_223",
     "qs_226",
@@ -1493,8 +1493,8 @@
    "dialogue": "Histoire à choix. Chaque fin a ses conséquences.",
    "dim": "openworld",
    "region": "Entre-Monde",
-   "dx": 9,
-   "dz": -1,
+   "dx": 20,
+   "dz": -6,
    "quests": [
     "qs_448",
     "qs_449",
@@ -1509,8 +1509,8 @@
    "dialogue": "Le journal d'un Cadet raconte les jours qui ont suivi la Brisure. Rapporte-moi 5 Éclat Fracturé : butin des êtres du vide.",
    "dim": "openworld",
    "region": "Cœur de la Brisure",
-   "dx": 13,
-   "dz": 26,
+   "dx": -13,
+   "dz": 12,
    "quests": [
     "qs_231",
     "qs_232",
@@ -1525,8 +1525,8 @@
    "dialogue": "Sélian cartographie tout Aeloria, une région à la fois.",
    "dim": "openworld",
    "region": "Cœur de la Brisure",
-   "dx": -11,
-   "dz": 2,
+   "dx": 11,
+   "dz": -8,
    "quests": [
     "qs_500",
     "qs_230",
@@ -1541,8 +1541,8 @@
    "dialogue": "Les Ancéliens aimaient cacher leurs trésors derrière des énigmes à leur taille.",
    "dim": "openworld",
    "region": "Cœur de la Brisure",
-   "dx": 21,
-   "dz": 1,
+   "dx": 7,
+   "dz": 29,
    "quests": [
     "qs_234",
     "qs_236"

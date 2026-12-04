@@ -38,6 +38,7 @@ public final class MMORPG {
         ModItems.ITEMS.register(modBus);
         com.mmorpg.registry.ModSounds.SOUNDS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
+        com.mmorpg.aeloria.AeloriaImport.TICKETS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         modBus.addListener(ModEntities::registerAttributes);
         modBus.addListener(Net::register);

@@ -1,0 +1,70 @@
+{
+  "openWorld": {
+    "centerX": 0,
+    "centerZ": 0,
+    "mapRadius": 800,
+    "safeRadius": 58,
+    "safeAreas": [
+      {
+        "name": "Aéloria — Place des Horizons",
+        "x": 0,
+        "z": 0,
+        "radius": 56
+      },
+      {
+        "name": "Clairbois",
+        "x": -460,
+        "z": 90,
+        "radius": 51
+      },
+      {
+        "name": "Brumevert",
+        "x": -490,
+        "z": 440,
+        "radius": 43
+      },
+      {
+        "name": "Veillepierre",
+        "x": 140,
+        "z": 490,
+        "radius": 49
+      },
+      {
+        "name": "Boréalis",
+        "x": -400,
+        "z": -370,
+        "radius": 50
+      },
+      {
+        "name": "Sahr-Éclat",
+        "x": 420,
+        "z": -350,
+        "radius": 53
+      },
+      {
+        "name": "Astréon",
+        "x": 520,
+        "z": 290,
+        "radius": 48
+      },
+      {
+        "name": "Haut-Perchoir",
+        "x": -660,
+        "z": 170,
+        "radius": 44
+      },
+      {
+        "name": "Village d’igloos de Givrebord",
+        "x": -640,
+        "z": -500,
+        "radius": 36
+      },
+      {
+        "name": "Oasis du Mirage",
+        "x": 240,
+        "z": -310,
+        "radius": 38
+      }
+    ]
+  }
+}
