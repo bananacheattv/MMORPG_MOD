@@ -3780,8 +3780,10 @@ public final class DevShowcase {
         if (t == 130) shot(mc, "mascotte_page1");
         if (t == 136) { MascotDialogClient.turn(1); }
         if (t == 146) shot(mc, "mascotte_page2");
-        if (t == 150) { FreeCursorScreen.force = false; shot(mc, "mascotte"); }
-        if (t == 150) stop(mc);
+        if (t >= 138 && t < 149) MascotDialogClient.turn(1);   // jusqu'a OK sur la derniere page
+        if (t == 150) { FreeCursorScreen.force = false; }
+        if (t == 170) { System.out.println("DIALOG_VISIBLE_AFTER_OK=" + MascotDialogClient.visible()); shot(mc, "mascotte"); }
+        if (t == 175) stop(mc);
     }
 
     private static int npTick, npWait; private static net.minecraft.client.player.RemotePlayer npEntity;
