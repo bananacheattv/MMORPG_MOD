@@ -191,6 +191,8 @@ public final class RpgPlayers {
             if (b.expiresAt <= now) {
                 it.remove();
                 buffsChanged = true;
+            } else if (b.type.nucleus()) {
+                if (now % 4 == 0 && player.isAlive() && !player.isSpectator()) NucleusAura.tick(player, b, now);
             } else if (b.type == BuffType.SACRED_AURA && now % 20 == 0) {
                 heal(player, d.stats.get(Stat.MAX_HP) * b.magnitude, true);
             } else if (b.type == BuffType.ARCANE_EXHAUSTION && now % 20 == 0) {
@@ -604,7 +606,7 @@ public final class RpgPlayers {
 
     public static void onRespawn(ServerPlayer player) {
         PlayerData d = get(player);
-        d.buffs.clear();
+        d.buffs.values().removeIf(b -> !b.type.nucleus());
         d.cooldowns.clear();
         recompute(player);
         fullRestore(player);
