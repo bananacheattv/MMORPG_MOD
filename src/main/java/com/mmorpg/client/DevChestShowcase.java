@@ -23,7 +23,7 @@ final class DevChestShowcase {
     private DevChestShowcase() {
     }
 
-    static void phase(Minecraft mc, String me) {
+    static void phase(Minecraft mc, String me, boolean hands) {
         if (com.mmorpg.client.LoadingClient.active()) {
             loadingSeen = true;
             wait = 0;
@@ -39,6 +39,10 @@ final class DevChestShowcase {
         int t = ++tick;
         var level = mc.level;
         if (level == null || mc.player == null) return;
+        if (hands) {
+            hands(mc, t);
+            return;
+        }
         if (t == 5) {
             mc.getWindow().setWindowed(1280, 720);
             mc.player.setYRot(0);
@@ -104,5 +108,49 @@ final class DevChestShowcase {
             }
         }
         if (t == 460 + 7 * 100 + 5) DevShowcase.stop(mc);
+    }
+
+    /** Mode -Pshowcase=lucky_main : lucky blocks et caisse tenus en main (1re et 3e personne), a cote d'un lucky block pose. */
+    private static void hands(Minecraft mc, int t) {
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            mc.player.setYRot(0);
+            mc.player.setXRot(10);
+            mc.options.fov().set(70);
+            mc.options.mainHand().set(net.minecraft.world.entity.HumanoidArm.LEFT);   // objet en bas a gauche : la minicarte couvre le bas droit
+            mc.options.broadcastOptions();
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+        if (t == 10 || t == 30 || t == 45) {          // repete : les droits operateur arrivent parfois apres les premieres commandes
+            BlockPos pos = mc.player.blockPosition().relative(Direction.SOUTH, 2).relative(Direction.WEST, 2);
+            cmd(mc, "setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " mmorpg:lucky_celeste");
+            String[] hot = {"lucky_celeste", "lucky_sylvestre", "lucky_infernal", "lucky_givre", "lucky_neant", "caisse_mythique_bloc", "lucky_block"};
+            for (int i = 0; i < hot.length; i++) cmd(mc, "item replace entity @s hotbar." + i + " with mmorpg:" + hot[i]);
+            mc.player.getInventory().setSelectedSlot(0);
+        }
+        if (t == 55) mc.gui.hud.getChat().clearMessages(false);
+        if (t == 60) DevShowcase.shot(mc, "lucky_main_1re_personne");
+        if (t == 62) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        if (t == 90) DevShowcase.shot(mc, "lucky_main_3e_personne");
+        if (t == 92) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        if (t == 120) DevShowcase.shot(mc, "lucky_main_3e_personne_dos");
+        if (t == 122) {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            mc.player.getInventory().setSelectedSlot(4);
+        }
+        if (t == 150) DevShowcase.shot(mc, "lucky_neant_main");
+        if (t == 152) mc.player.getInventory().setSelectedSlot(5);
+        if (t == 180) DevShowcase.shot(mc, "caisse_main_1re_personne");
+        if (t == 182) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        if (t == 210) DevShowcase.shot(mc, "caisse_main_3e_personne");
+        if (t == 215) {
+            mc.options.mainHand().set(net.minecraft.world.entity.HumanoidArm.RIGHT);
+            mc.options.broadcastOptions();
+            DevShowcase.stop(mc);
+        }
+    }
+
+    private static void cmd(Minecraft mc, String command) {
+        mc.player.connection.sendCommand(command);
     }
 }

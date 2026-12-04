@@ -26,53 +26,115 @@ public final class ItemTooltips {
                 .append(Component.literal("— " + kind).withColor(GREY));
     }
 
-    public static void equipment(ItemStack stack, RpgItemDef def, String kind, Consumer<Component> out) {
-        out.accept(rarityLine(def.rarity(), kind));
-        if(def.id().startsWith("pvp_")){
-            out.accept(Component.literal("ÉQUIPEMENT D’ARÈNE · Exclusivité PvP").withColor(0xEF6F91));
-            out.accept(Component.literal(def.slot()==RpgItemDef.Slot.WEAPON?"Joueurs : +12 % dégâts · Monstres : −15 % dégâts":"Par pièce : +3 % dégâts / −5 % dégâts subis en PvP").withColor(0x85C7FF));
-            if(def.slot()!=RpgItemDef.Slot.WEAPON)out.accept(Component.literal("PvE : −2,5 % dégâts / +2,5 % dégâts subis par pièce").withColor(0xCF9A85));
+    /** Ligne de statistique structuree (valeur coloree, libelle) pour l'infobulle custom comme pour les lignes classiques. */
+    /** Objet dont l'infobulle custom est une carte structuree. */
+    public interface HasCard {
+        Card tooltipCard(ItemStack stack);
+    }
+
+    public record Row(String value, int color, String label) {
+    }
+
+    /** Contenu structure d'un equipement : source unique des infobulles (carte du mod et lignes de texte classiques). */
+    public static final class Card {
+        public Rarity rarity;
+        public String kind;
+        public final java.util.List<Component> pvp = new java.util.ArrayList<>();
+        public PlayerClass playerClass = PlayerClass.NONE;
+        public boolean classOk;
+        public int level;
+        public boolean levelOk;
+        public int upgrade;
+        public int upgradePct;
+        public final java.util.List<Row> stats = new java.util.ArrayList<>();
+        public final java.util.List<Row> affixes = new java.util.ArrayList<>();
+        public String reforge;
+        public boolean bossLock;
+        public String creator;
+        public String setName;
+        public int setCount;
+        public String set2;
+        public String set4;
+        public String lore;
+        public final java.util.List<Component> extras = new java.util.ArrayList<>();
+
+        /** Lignes de texte classiques (info-bulles hors rendu du mod). */
+        public void lines(Consumer<Component> out) {
+            out.accept(rarityLine(rarity, kind));
+            pvp.forEach(out);
+            if (playerClass != PlayerClass.NONE) {
+                out.accept(Component.literal("Classe : ").withColor(GREY)
+                        .append(Component.literal(playerClass.label).withColor(classOk ? playerClass.color & 0xFFFFFF : RED)));
+            } else {
+                out.accept(Component.literal("Classe : ").withColor(GREY).append(Component.literal("Toutes").withColor(GREEN)));
+            }
+            out.accept(Component.literal("Niveau requis : ").withColor(GREY)
+                    .append(Component.literal(String.valueOf(level)).withColor(levelOk ? GREEN : RED)));
+            if (upgrade > 0) {
+                out.accept(Component.literal("Amélioration : +" + upgrade + " (+" + upgradePct + " % de stats)").withColor(0xFFD040));
+            }
+            out.accept(Component.literal(" "));
+            for (Row r : stats) {
+                out.accept(Component.literal("  " + r.value() + " ").withColor(r.color()).append(Component.literal(r.label()).withColor(0xD8D0C0)));
+            }
+            for (Row r : affixes) {
+                out.accept(Component.literal("  ✦ " + r.value() + " ").withColor(r.color()).append(Component.literal(r.label()).withColor(r.color())));
+            }
+            if (reforge != null) out.accept(Component.literal("  ⟳ " + reforge).withColor(0xC7A6FF));
+            if (bossLock) out.accept(Component.literal("  ☠ Lié à un boss : trophée requis à la Forge").withColor(0xFF9C2A));
+            if (creator != null) out.accept(Component.literal("  Forgé par " + creator).withColor(0x9A9488).withStyle(s -> s.withItalic(true)));
+            if (setName != null) {
+                out.accept(Component.literal(" "));
+                out.accept(Component.literal("Set « " + setName + " » (" + setCount + "/4)").withColor(GOLD));
+                out.accept(Component.literal("  (2) " + set2).withColor(setCount >= 2 ? GREEN : GREY));
+                out.accept(Component.literal("  (4) " + set4).withColor(setCount >= 4 ? GREEN : GREY));
+            }
+            if (lore != null && !lore.isEmpty()) {
+                out.accept(Component.literal(" "));
+                out.accept(Component.literal("« " + lore + " »").withColor(0x8A8070).withStyle(s -> s.withItalic(true)));
+            }
+            extras.forEach(out);
         }
-        PlayerClass cls = ClientView.playerClass;
-        int level = ClientView.level;
-        if (def.playerClass() != PlayerClass.NONE) {
-            boolean ok = def.playerClass() == cls;
-            out.accept(Component.literal("Classe : ").withColor(GREY)
-                    .append(Component.literal(def.playerClass().label).withColor(ok ? def.playerClass().color & 0xFFFFFF : RED)));
-        } else {
-            out.accept(Component.literal("Classe : ").withColor(GREY).append(Component.literal("Toutes").withColor(GREEN)));
+    }
+
+    public static Card card(ItemStack stack, RpgItemDef def, String kind) {
+        Card c = new Card();
+        c.rarity = def.rarity();
+        c.kind = kind;
+        if (def.id().startsWith("pvp_")) {
+            c.pvp.add(Component.literal("ÉQUIPEMENT D’ARÈNE · Exclusivité PvP").withColor(0xEF6F91));
+            c.pvp.add(Component.literal(def.slot() == RpgItemDef.Slot.WEAPON ? "Joueurs : +12 % dégâts · Monstres : −15 % dégâts" : "Par pièce : +3 % dégâts / −5 % dégâts subis en PvP").withColor(0x85C7FF));
+            if (def.slot() != RpgItemDef.Slot.WEAPON) c.pvp.add(Component.literal("PvE : −2,5 % dégâts / +2,5 % dégâts subis par pièce").withColor(0xCF9A85));
         }
-        out.accept(Component.literal("Niveau requis : ").withColor(GREY)
-                .append(Component.literal(String.valueOf(def.level())).withColor(level >= def.level() ? GREEN : RED)));
+        c.playerClass = def.playerClass();
+        c.classOk = def.playerClass() == ClientView.playerClass;
+        c.level = def.level();
+        c.levelOk = ClientView.level >= def.level();
         int up = RpgEquipment.upgrade(stack);
         if (up > 0) {
-            out.accept(Component.literal("Amélioration : +" + up + " (+" + Math.round(up * RpgEquipment.UPGRADE_BONUS * 100) + " % de stats)").withColor(0xFFD040));
+            c.upgrade = up;
+            c.upgradePct = (int) Math.round(up * RpgEquipment.UPGRADE_BONUS * 100);
         }
-        out.accept(Component.literal(" "));
         double mult = RpgEquipment.upgradeMult(stack);
-        statLines(def.stats(), mult, out);
+        for (Stat s : Stat.values()) {
+            double v = def.stats().get(s);
+            if (v == 0) continue;
+            double shown = s.kind == Stat.Kind.FLAT || s.kind == Stat.Kind.PRIMARY ? Math.round(v * mult) : v * mult;
+            c.stats.add(new Row(s.format(shown, true), s.color & 0xFFFFFF, s.label));
+        }
         for (var e : Affixes.affixes(stack).entrySet()) {
             int ti = Affixes.tier(e.getKey(), e.getValue(), def.level());
-            out.accept(Component.literal("  ✦ " + e.getKey().format(e.getValue(), true) + " ").withColor(Affixes.TIER_COLORS[ti])
-                    .append(Component.literal(e.getKey().label).withColor(Affixes.TIER_COLORS[ti])));
+            c.affixes.add(new Row(e.getKey().format(e.getValue(), true), Affixes.TIER_COLORS[ti], e.getKey().label));
         }
         Stat[] rf = Affixes.reforge(stack);
-        if (rf != null) {
-            out.accept(Component.literal("  ⟳ Reforgé : " + rf[0].label + " → " + rf[1].label + " (" + Math.round(Affixes.REFORGE_SHARE * 100) + " %)").withColor(0xC7A6FF));
-        }
-        if (def.slot() == RpgItemDef.Slot.WEAPON && def.rarity().ordinal() >= Rarity.LEGENDAIRE.ordinal()) {
-            out.accept(Component.literal("  ☠ Lié à un boss : trophée requis à la Forge").withColor(0xFF9C2A));
-        }
-        if (Affixes.creator(stack) != null) {
-            out.accept(Component.literal("  Forgé par " + Affixes.creator(stack)).withColor(0x9A9488).withStyle(s -> s.withItalic(true)));
-        }
+        if (rf != null) c.reforge = "Reforgé : " + rf[0].label + " → " + rf[1].label + " (" + Math.round(Affixes.REFORGE_SHARE * 100) + " %)";
+        c.bossLock = def.slot() == RpgItemDef.Slot.WEAPON && def.rarity().ordinal() >= Rarity.LEGENDAIRE.ordinal();
+        c.creator = Affixes.creator(stack);
         if (def.setId() != null) {
             ItemDefs.ArmorSet set = ItemDefs.SETS.get(def.setId());
             if (set != null) {
-                int count = ClientView.setPieceCounter.applyAsInt(set.id());
-                out.accept(Component.literal(" "));
-                out.accept(Component.literal("Set « " + set.name() + " » (" + count + "/4)").withColor(GOLD));
-                MutableComponent two = Component.literal("  (2) ");
+                c.setName = set.name();
+                c.setCount = ClientView.setPieceCounter.applyAsInt(set.id());
                 StringBuilder sb = new StringBuilder();
                 for (Stat s : Stat.values()) {
                     double v = set.bonus2().get(s);
@@ -81,14 +143,16 @@ public final class ItemTooltips {
                         sb.append(s.format(v, true)).append(' ').append(s.label);
                     }
                 }
-                out.accept(two.append(sb.toString()).withColor(count >= 2 ? GREEN : GREY));
-                out.accept(Component.literal("  (4) " + set.bonus4Text()).withColor(count >= 4 ? GREEN : GREY));
+                c.set2 = sb.toString();
+                c.set4 = set.bonus4Text();
             }
         }
-        if (def.lore() != null && !def.lore().isEmpty()) {
-            out.accept(Component.literal(" "));
-            out.accept(Component.literal("« " + def.lore() + " »").withColor(0x8A8070).withStyle(s -> s.withItalic(true)));
-        }
+        c.lore = def.lore();
+        return c;
+    }
+
+    public static void equipment(ItemStack stack, RpgItemDef def, String kind, Consumer<Component> out) {
+        card(stack, def, kind).lines(out);
     }
 
     public static void statLines(StatBlock stats, double mult, Consumer<Component> out) {
