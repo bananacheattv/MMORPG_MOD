@@ -1582,6 +1582,7 @@ public final class DevShowcase {
             DevChestShowcase.phase(mc, me, MODE.equals("lucky_main"));
             return;
         }
+        if (MODE.equals("trophees")) { DevTrophyShowcase.phase(mc, me); return; }
         if (MODE.equals("skin")) {            // /skin : skin par URL (serveur HTTP local) puis par pseudo
             skinPhase(mc);
             return;
@@ -5419,7 +5420,7 @@ public final class DevShowcase {
     }
 
     private static net.minecraft.core.BlockPos LIGHT_BASE;
-    private static void cmd(Minecraft mc, String command) {
+    static void cmd(Minecraft mc, String command) {
         mc.player.connection.sendCommand(command);
     }
 

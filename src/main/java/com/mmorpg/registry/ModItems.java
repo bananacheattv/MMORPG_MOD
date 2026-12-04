@@ -37,6 +37,7 @@ public final class ModItems {
     public static final DeferredItem<com.mmorpg.item.SpawnEditorItem> SPAWN_EDITOR = ITEMS.registerItem("outil_spawn", com.mmorpg.item.SpawnEditorItem::new);
     public static final DeferredItem<com.mmorpg.item.NpcEditorItem> NPC_EDITOR = ITEMS.registerItem("outil_pnj", com.mmorpg.item.NpcEditorItem::new);
 
+    static {for(int i=0;i<10;i++)ITEMS.registerSimpleItem("trophee_boss_"+i,p->p.stacksTo(1));}
     public static final DeferredItem<Item> MYSTERY_CUBE=ITEMS.registerSimpleItem("cube_mystere",p->p.stacksTo(1));
     public static final DeferredItem<com.mmorpg.item.ArmorStandEditorItem> ARMOR_STAND_EDITOR=ITEMS.registerItem("outil_armure",com.mmorpg.item.ArmorStandEditorItem::new);
     public static final List<DeferredItem<Item>> PALADIN_SHIELDS=new ArrayList<>();
