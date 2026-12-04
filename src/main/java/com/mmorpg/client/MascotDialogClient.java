@@ -19,7 +19,7 @@ public final class MascotDialogClient {
     private static NpcEntity portrait, fallback;
     /** Page choisie à la main (curseur libre) ; -1 = défilement automatique. */
     private static int manual = -1, pages = 1, shownPage;
-    private static boolean free;
+    private static boolean free, closed;
     private static final int[] PREV = new int[4], NEXT = new int[4];
     private static int originX, originY; private static float originScale = 1f;
 
@@ -31,14 +31,14 @@ public final class MascotDialogClient {
         free = on;
         long now = System.currentTimeMillis();
         if (on && manual < 0) manual = shownPage;
-        if (!on) until = Math.max(until, now + 6000);
+        if (!on && !closed) until = Math.max(until, now + 6000);
     }
     /** Page suivante (+1) ou précédente (-1) ; après la dernière page, le dialogue se ferme. */
     public static void turn(int d) {
         long now = System.currentTimeMillis();
         if (manual < 0) manual = shownPage;
         int n = manual + d;
-        if (n >= pages) { until = now; manual = -1; return; }
+        if (n >= pages) { until = now; manual = -1; closed = true; return; }
         manual = Math.max(0, n);
         until = Math.max(until, now + 6000);
     }
@@ -56,7 +56,7 @@ public final class MascotDialogClient {
         text = line;
         since = System.currentTimeMillis();
         until = since + Math.max(8000, 5000 + 65L * line.length());
-        manual = -1; pages = 1; shownPage = 0;
+        manual = -1; pages = 1; shownPage = 0; closed = false;
         var mc = Minecraft.getInstance();
         world = mc.level; portrait = null; fallback = null;
         if (mc.level == null || mc.player == null) return;
