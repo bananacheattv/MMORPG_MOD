@@ -1052,7 +1052,42 @@ def roche(ctx, nom='pierre_noire', base=3.0, ton=0.0, **_):
     return nom, _face_light(ctx, v, up=.6, down=-1.0)
 
 
-PEINTRES = {'roche': roche, 'lave': lave, 'flamme_pleine': flamme_pleine, 'aile_insecte': aile_insecte, 'coquille': coquille, 'ecorce': ecorce, 'chapeau': chapeau, 'verrues': verrues, 'gluant': gluant, 'bandelette': bandelette, 'mailles': mailles, 'os': os_, 'plaque': plaque, 'voile': voile, 'caisse': caisse, 'peau_tissu': peau_tissu, 'marbre': marbre, 'flamme': flamme, 'feuilles': feuilles, 'braises': braises, 'tuyaux': tuyaux, 'cordage': cordage, 'pics': pics, 'scutes': scutes, 'cuirasse': cuirasse, 'crete_arriere': crete_arriere, 'membrane_pliee': membrane_pliee, 'segments': segments, 'rayures': rayures, 'aile_plumes': aile_plumes, 'aile_membrane': aile_membrane, 'nacre': nacre, 'griffe': griffe, 'creneau_pierre': creneau_pierre, 'plumes': plumes, 'ecailles': ecailles, 'plaques': plaques, 'peau_plissee': peau_plissee, 'poils_longs': poils_longs, 'laine': laine, 'basalte': basalte, 'etoile': etoile, 'glace': glace, 'uni': uni, 'corne': corne, 'fourrure': fourrure, 'peau': peau, 'soies': soies, 'crete': crete, 'plan': plan_masque, 'coeur_puits': coeur_puits, 'toit': toit, 'seau_bois': seau_bois, 'tambour_corde': tambour_corde, 'pignon': pignon, 'cristal': cristal, 'cuir': cuir, 'metal': metal, 'ivoire': ivoire, 'sabot': sabot, 'tissu': tissu,
+def plaque_ornee(ctx, nom='orchidee', base=3.2, ton=0.0, liseret='or', filet=True, rivets=True, reflet=True, **_):
+    """Plaque d'armure ciselee : metal brosse eclaire par le haut, reflet diagonal, filet grave en retrait (sillon sombre + arete claire),
+    puis, peints apres les ombres : liseret du pourtour (or par defaut) et rivets aux coins. Les tranches fines (2 texels ou moins) sont entierement du liseret."""
+    W, H, u, w = ctx.W, ctx.H, ctx.Iu, ctx.Iv
+    v = _full(ctx, base + ton) + .14 * (ctx.noise((.6, .6, .6), 13) - .5) * 2 + .5 * (_vgrad(ctx) - .5)
+    if reflet and W >= 5 and H >= 4:
+        v = v + .75 * (np.mod(u + w, 15) < 2)
+    if filet and W >= 10 and H >= 10:
+        i = 3
+        inner = (u >= i) & (u <= W - 1 - i) & (w >= i) & (w <= H - 1 - i)
+        groove = inner & ((u == i) | (u == W - 1 - i) | (w == i) | (w == H - 1 - i))
+        ridge = (u >= i + 1) & (u <= W - 2 - i) & (w >= i + 1) & (w <= H - 2 - i) & ((u == i + 1) | (w == i + 1))
+        v = np.where(groove, v - 1.5, np.where(ridge, v + .9, v))
+    v = _face_light(ctx, v, up=.8, down=-1.1)
+    if liseret:
+        def _trim(c, face):
+            from materiaux import RAMPS as R
+            o = R[liseret]
+            hh, ww = face.shape[:2]
+            if min(hh, ww) <= 2:
+                face[:, :, :3] = o[len(o) // 2]
+                face[0, :, :3] = o[-2]
+                return
+            face[:, 0, :3] = o[-3]
+            face[:, -1, :3] = o[2]
+            face[0, :, :3] = o[-2]
+            face[-1, :, :3] = o[1]
+            if rivets and min(hh, ww) >= 8:
+                for x, y in ((2, 2), (ww - 3, 2), (2, hh - 3), (ww - 3, hh - 3)):
+                    face[y, x, :3] = o[-1]
+                    face[min(y + 1, hh - 1), x, :3] = o[1]
+        ctx.proj.meta.setdefault('_post', []).append((ctx.cube.name, ctx.face, _trim))
+    return nom, v
+
+
+PEINTRES = {'plaque_ornee': plaque_ornee, 'roche': roche, 'lave': lave, 'flamme_pleine': flamme_pleine, 'aile_insecte': aile_insecte, 'coquille': coquille, 'ecorce': ecorce, 'chapeau': chapeau, 'verrues': verrues, 'gluant': gluant, 'bandelette': bandelette, 'mailles': mailles, 'os': os_, 'plaque': plaque, 'voile': voile, 'caisse': caisse, 'peau_tissu': peau_tissu, 'marbre': marbre, 'flamme': flamme, 'feuilles': feuilles, 'braises': braises, 'tuyaux': tuyaux, 'cordage': cordage, 'pics': pics, 'scutes': scutes, 'cuirasse': cuirasse, 'crete_arriere': crete_arriere, 'membrane_pliee': membrane_pliee, 'segments': segments, 'rayures': rayures, 'aile_plumes': aile_plumes, 'aile_membrane': aile_membrane, 'nacre': nacre, 'griffe': griffe, 'creneau_pierre': creneau_pierre, 'plumes': plumes, 'ecailles': ecailles, 'plaques': plaques, 'peau_plissee': peau_plissee, 'poils_longs': poils_longs, 'laine': laine, 'basalte': basalte, 'etoile': etoile, 'glace': glace, 'uni': uni, 'corne': corne, 'fourrure': fourrure, 'peau': peau, 'soies': soies, 'crete': crete, 'plan': plan_masque, 'coeur_puits': coeur_puits, 'toit': toit, 'seau_bois': seau_bois, 'tambour_corde': tambour_corde, 'pignon': pignon, 'cristal': cristal, 'cuir': cuir, 'metal': metal, 'ivoire': ivoire, 'sabot': sabot, 'tissu': tissu,
             'maconnerie': maconnerie, 'dalle': dalle, 'bois': bois, 'tuiles': tuiles, 'corde': corde, 'eau': eau}
 
 
