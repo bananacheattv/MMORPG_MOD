@@ -43,17 +43,61 @@ final class DevSkinShowcase {
         if (mc.gui.hud.isHidden() == visible) mc.gui.hud.toggle();
     }
 
-    /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
-    static void phase(Minecraft mc, boolean skinsOnly) {
-        if (com.mmorpg.client.LoadingClient.active()) { loadingSeen = true; wait = 0; return; }
+    /** Tic courant de la vitrine une fois le monde charge (personnage choisi, chargement et cinematique passes), ou -1 en attendant. */
+    private static int step(Minecraft mc) {
+        if (com.mmorpg.client.LoadingClient.active()) { loadingSeen = true; wait = 0; return -1; }
         if (tick == 0 && mc.gui.screen() instanceof com.mmorpg.client.screen.CharacterSelectScreen cs) {
             if (++wait == 40) try { var m = cs.getClass().getDeclaredMethod("play"); m.setAccessible(true); m.invoke(cs); } catch (Exception ex) { throw new RuntimeException(ex); }
-            return;
+            return -1;
         }
-        if (tick == 0 && (mc.gui.screen() != null || com.mmorpg.client.cinematic.CinematicClient.active())) { if (com.mmorpg.client.cinematic.CinematicClient.active()) wait = 0; return; }
-        if (!loadingSeen && ++wait < 1800) return;
+        if (tick == 0 && (mc.gui.screen() != null || com.mmorpg.client.cinematic.CinematicClient.active())) { if (com.mmorpg.client.cinematic.CinematicClient.active()) wait = 0; return -1; }
+        if (!loadingSeen && ++wait < 1800) return -1;
         int t = ++tick;
-        if (mc.level == null || mc.player == null) return;
+        return mc.level == null || mc.player == null ? -1 : t;
+    }
+
+    /**
+     * Vitrine -Pshowcase=panoplies_<classe> (tank, guerrier, mage, archer) : chaque panoplie de la classe portee par le joueur,
+     * du niveau 1 au niveau 100, de face puis de dos (3e personne, sans interface).
+     */
+    static void panoplies(Minecraft mc, String cls) {
+        int t = step(mc);
+        if (t < 0) return;
+        var sets = com.mmorpg.item.ItemDefs.SETS.values().stream()
+                .filter(a -> a.cls().name().equalsIgnoreCase(cls) && !a.id().startsWith("pvp_"))
+                .sorted(java.util.Comparator.comparingInt(com.mmorpg.item.ItemDefs.ArmorSet::level)).toList();
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;
+        }
+        if (t == 20) { cmd(mc, "time set noon"); cmd(mc, "weather clear"); }
+        if (t == 40) {
+            hud(mc, false);
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
+            cmd(mc, "item replace entity @s hotbar.0 with minecraft:air");
+            mc.player.getInventory().setSelectedSlot(0);
+            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(60);
+        }
+        for (int i = 0; i < sets.size(); i++) {
+            int at = 50 + i * 70;
+            String id = sets.get(i).id();
+            if (t == at) {
+                for (int j = 0; j < 4; j++)
+                    cmd(mc, "item replace entity @s armor." + new String[]{"head", "chest", "legs", "feet"}[j] + " with mmorpg:" + id + "_" + com.mmorpg.item.ItemDefs.PIECES[j]);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            }
+            if (t == at + 30) DevShowcase.shot(mc, String.format("pano_%d_%s_face", i, id));
+            if (t == at + 32) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            if (t == at + 60) DevShowcase.shot(mc, String.format("pano_%d_%s_dos", i, id));
+        }
+        if (t == 50 + sets.size() * 70 + 5) { mc.options.fov().set(70); DevShowcase.stop(mc); }
+    }
+
+    /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
+    static void phase(Minecraft mc, boolean skinsOnly) {
+        int t = step(mc);
+        if (t < 0) return;
         if (t == 5) {
             mc.getWindow().setWindowed(1280, 720);
             x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;

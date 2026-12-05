@@ -26,8 +26,8 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 
 /**
- * Armures 3D (panoplies Blockbench, voir ArmorLayers) : chaque piece remplace le modele d'armure vanilla par le
- * modele de sa panoplie pour son emplacement ; la texture est celle de la panoplie (textures/entity/armor/).
+ * Armures 3D : chaque piece remplace le modele d'armure vanilla par le modele de sa panoplie pour son emplacement.
+ * Panoplie detaillee (bbmodels/armor_sets, une texture par set) si elle existe, sinon la silhouette de RpgArmorSculptor.
  * Le modele est un HumanoidModel : il suit les mouvements du porteur (marche, accroupi, bras...).
  */
 public final class ArmorModels {
@@ -83,15 +83,63 @@ public final class ArmorModels {
                 public Model getHumanoidArmorModel(ItemStack stack, EquipmentClientInfo.LayerType type, Model original) {
                     Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
                     if (type == EquipmentClientInfo.LayerType.HUMANOID_BABY || equippable == null) return original;
-                    return model(panoply, equippable.slot());
+                    var detailed = detailed(setId, equippable.slot());
+                    return detailed != null ? detailed : model(panoply, equippable.slot());
                 }
 
                 @Override
                 public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier fallback) {
-                    return type == EquipmentClientInfo.LayerType.HUMANOID_BABY ? fallback : texture;
+                    if (type == EquipmentClientInfo.LayerType.HUMANOID_BABY) return fallback;
+                    return hasDetailed(setId) ? detailedTexture(setId) : texture;
                 }
             }, armor);
         }
+    }
+
+    // ------------------------------------------------------------------ panoplies detaillees (Blockbench, une par set)
+    /** Sets qui ont un modele detaille (bbmodels/armor_sets/<set>_<piece>.json), relus apres chaque rechargement des ressources. */
+    private static final Map<String, Boolean> DETAILED = new HashMap<>();
+    private static final Map<String, HumanoidModel<HumanoidRenderState>> DETAILED_MODELS = new HashMap<>();
+    private static final Map<String, HumanoidModel<HumanoidRenderState>> GLOW_MODELS = new HashMap<>();
+    private static Object detailedOwner;
+
+    private static void checkReload() {
+        var manager = Minecraft.getInstance().getResourceManager();
+        if (manager != detailedOwner) {
+            DETAILED.clear();
+            DETAILED_MODELS.clear();
+            GLOW_MODELS.clear();
+            detailedOwner = manager;
+        }
+    }
+
+    /** Vrai si la panoplie a son modele detaille (genere par art/refonte_3d/outils/construire_panoplies.py). */
+    public static boolean hasDetailed(String setId) {
+        checkReload();
+        return DETAILED.computeIfAbsent(setId, s -> Minecraft.getInstance().getResourceManager()
+                .getResource(MMORPG.id("bbmodels/armor_sets/" + s + "_head.json")).isPresent());
+    }
+
+    public static Identifier detailedTexture(String setId) {
+        return MMORPG.id("textures/imported/armor_sets/" + setId + ".png");
+    }
+
+    /** Modele detaille d'une piece (os du HumanoidModel : il suit la pose du porteur), ou null si le set n'en a pas. */
+    public static HumanoidModel<HumanoidRenderState> detailed(String setId, EquipmentSlot slot) {
+        if (!hasDetailed(setId)) return null;
+        return DETAILED_MODELS.computeIfAbsent(setId + "_" + slot.getName(),
+                k -> new PosedArmorModel(new com.mmorpg.client.model.imported.ImportedModel("armor_sets", k).root()));
+    }
+
+    /** Parties lumineuses (cubes 'lueur') d'une piece detaillee, ou null s'il n'y en a pas. */
+    public static HumanoidModel<HumanoidRenderState> detailedGlow(String setId, EquipmentSlot slot) {
+        if (!hasDetailed(setId)) return null;
+        String key = setId + "_" + slot.getName();
+        if (!GLOW_MODELS.containsKey(key)) {
+            var glow = new com.mmorpg.client.model.imported.ImportedModel("armor_sets", key, true);
+            GLOW_MODELS.put(key, glow.hasGeometry ? new PosedArmorModel(glow.root()) : null);
+        }
+        return GLOW_MODELS.get(key);
     }
 
     private static HumanoidModel<HumanoidRenderState> model(String panoply, EquipmentSlot slot) {
