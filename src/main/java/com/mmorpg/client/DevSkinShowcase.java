@@ -57,15 +57,16 @@ final class DevSkinShowcase {
     }
 
     /**
-     * Vitrine -Pshowcase=panoplies_<classe> (tank, guerrier, mage, archer) : chaque panoplie de la classe portee par le joueur,
+     * Vitrine -Pshowcase=panoplies_<classe> (tank, guerrier, mage, archer, pvp) : chaque panoplie de la classe portee par le joueur,
      * du niveau 1 au niveau 100, de face puis de dos (3e personne, sans interface).
      */
     static void panoplies(Minecraft mc, String cls) {
         int t = step(mc);
         if (t < 0) return;
         var sets = com.mmorpg.item.ItemDefs.SETS.values().stream()
-                .filter(a -> a.cls().name().equalsIgnoreCase(cls) && !a.id().startsWith("pvp_"))
-                .sorted(java.util.Comparator.comparingInt(com.mmorpg.item.ItemDefs.ArmorSet::level)).toList();
+                .filter(a -> cls.equals("pvp") ? a.id().startsWith("pvp_") : a.cls().name().equalsIgnoreCase(cls) && !a.id().startsWith("pvp_"))
+                .sorted(java.util.Comparator.comparing((com.mmorpg.item.ItemDefs.ArmorSet a) -> a.cls().ordinal())
+                        .thenComparingInt(com.mmorpg.item.ItemDefs.ArmorSet::level)).toList();
         if (t == 5) {
             mc.getWindow().setWindowed(1280, 720);
             x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;

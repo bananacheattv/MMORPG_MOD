@@ -23,7 +23,7 @@ ROOT = HERE.parent
 LIV = ROOT / 'livraison'
 RES = LIV / 'src/main/resources/assets/mmorpg'
 MOD = ROOT.parents[1]
-CLASSES = {'tank': 'panoplies_tank', 'guerrier': 'panoplies_guerrier', 'mage': 'panoplies_mage', 'archer': 'panoplies_archer'}
+CLASSES = {'tank': 'panoplies_tank', 'guerrier': 'panoplies_guerrier', 'mage': 'panoplies_mage', 'archer': 'panoplies_archer', 'pvp': 'panoplies_pvp'}
 
 
 def registre():
