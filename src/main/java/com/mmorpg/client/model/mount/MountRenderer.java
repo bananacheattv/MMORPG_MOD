@@ -19,6 +19,8 @@ public class MountRenderer extends MobRenderer<MountEntity, MountRenderer.State,
     public MountRenderer(EntityRendererProvider.Context ctx, MountType type) {
         super(ctx, new ImportedModel("mounts", type.id), type.width * .55f * type.scale());
         this.scale = type.scale();
+        var glow = new ImportedModel("mounts", type.id, true);          // cubes "lueur" : yeux, joyaux, fanons lumineux
+        if (glow.hasGeometry) addLayer(new com.mmorpg.client.model.ImportedGlowLayer<>(this, s -> glow));
     }
 
     @Override

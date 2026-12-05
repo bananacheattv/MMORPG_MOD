@@ -1007,5 +1007,18 @@
   "block.mmorpg.deco_cat_candelabre_geant": "Monumental Candelabrum",
   "block.mmorpg.deco_cat_ange": "Stone Angel",
   "block.mmorpg.deco_cat_triptyque": "Stained Glass Triptych",
-  "block.mmorpg.deco_cat_baldaquin": "Altar Ciborium"
+  "block.mmorpg.deco_cat_baldaquin": "Altar Ciborium",
+  "entity.mmorpg.monture_dragon_braise": "Ember Dragon",
+  "item.mmorpg.sceau_dragon_braise": "Mount seal: Ember Dragon",
+  "entity.mmorpg.monture_bicephale_givre": "Twin-headed Frost Beast",
+  "item.mmorpg.sceau_bicephale_givre": "Mount seal: Twin-headed Frost Beast",
+  "entity.mmorpg.monture_griffon_crepuscule": "Twilight Griffin",
+  "item.mmorpg.sceau_griffon_crepuscule": "Mount seal: Twilight Griffin",
+  "entity.mmorpg.monture_destrier_caparacon": "Barded Destrier",
+  "item.mmorpg.sceau_destrier_caparacon": "Mount seal: Barded Destrier",
+  "entity.mmorpg.monture_coureur_nuees": "Cloud Strider",
+  "item.mmorpg.sceau_coureur_nuees": "Mount seal: Cloud Strider",
+  "item.mmorpg.skin_lame_braise": "Skin: Ember Blade",
+  "item.mmorpg.skin_baton_givre": "Skin: Everfrost Staff",
+  "item.mmorpg.skin_marteau_solaire": "Skin: Solar Hammer"
 }

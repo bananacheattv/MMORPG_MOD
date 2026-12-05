@@ -31,7 +31,7 @@ public final class ImportedCosmetics extends RenderLayer<AvatarRenderState,Playe
     private final Map<Cosmetic,ImportedModel> models=new EnumMap<>(Cosmetic.class);
     private ImportedCosmetics(RenderLayerParent<AvatarRenderState,PlayerModel> parent) {
         super(parent);
-        for(var c:Cosmetic.values()) if(c.hasModel()) models.put(c,new ImportedModel("cosmetics",c.id));
+        for(var c:Cosmetic.values()) if(c.hasModel()&&!c.isSkin()) models.put(c,new ImportedModel("cosmetics",c.id));
     }
     @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers event) {
         for(var skin:event.getSkins()) {
@@ -46,10 +46,10 @@ public final class ImportedCosmetics extends RenderLayer<AvatarRenderState,Playe
                 boolean self=entity==Minecraft.getInstance().player;
                 Collection<String> ids=self?ClientData.DATA.equippedCosmetics.values():pub==null?List.of():pub.cosmetics;
                 var cosmetics=new ArrayList<Cosmetic>();
-                for(var id:ids) {var c=Cosmetic.byId(id);if(c!=null&&c.hasModel()) cosmetics.add(c);}
+                for(var id:ids) {var c=Cosmetic.byId(id);if(c!=null&&c.hasModel()&&!c.isSkin()) cosmetics.add(c);}
                 if(self&&preview!=null) {
                     cosmetics.removeIf(c->c.category==preview.category);
-                    if(preview.hasModel()) cosmetics.add(preview);
+                    if(preview.hasModel()&&!preview.isSkin()) cosmetics.add(preview);
                 }
                 state.setRenderData(EQUIPPED,List.copyOf(cosmetics));
             }

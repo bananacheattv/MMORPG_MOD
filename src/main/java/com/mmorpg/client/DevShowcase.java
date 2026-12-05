@@ -1521,6 +1521,10 @@ public final class DevShowcase {
             DevPackShowcase.phase(mc, me);
             return;
         }
+        if (MODE.equals("montures_skins")) {
+            DevSkinShowcase.phase(mc);
+            return;
+        }
         if (MODE.equals("coffres") || MODE.equals("lucky_main")) {
             DevChestShowcase.phase(mc, me, MODE.equals("lucky_main"));
             return;

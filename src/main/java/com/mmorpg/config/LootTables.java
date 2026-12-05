@@ -30,6 +30,9 @@ public class LootTables {
     public static boolean isDungeonTable(String id) { return id != null && id.startsWith("donjon_") && dungeonTables().contains(id); }
 
     public Map<String, List<Entry>> tables = new LinkedHashMap<>();
+    /** Lots de montures deja reportes dans la table des sceaux d'un fichier existant (1 = lot du 04/12/2026). */
+    public int lotMontures = 0;
+    private static final List<String> LOT_MONTURES_1 = List.of("mmorpg:sceau_dragon_braise", "mmorpg:sceau_bicephale_givre", "mmorpg:sceau_griffon_crepuscule", "mmorpg:sceau_destrier_caparacon", "mmorpg:sceau_coureur_nuees");
 
     public static class Entry {
         /** Identifiant d'objet, ou "or" pour des pieces d'or versees dans la bourse. */
@@ -149,7 +152,8 @@ public class LootTables {
         t.tables.put(SCEAU, new ArrayList<>(List.of(
                 e("sceau_sanglier", 1, 1, 40), e("sceau_loup_givre", 1, 1, 22), e("sceau_cerf_sylvestre", 1, 1, 22), e("sceau_tortue_cristal", 1, 1, 22),
                 e("sceau_chevre_celeste", 1, 1, 22), e("sceau_lezard_lave", 1, 1, 12), e("sceau_raptor_sables", 1, 1, 12), e("sceau_ours_runique", 1, 1, 12),
-                e("sceau_scorpion_dunes", 1, 1, 12), e("sceau_felin_vide", 1, 1, 5), e("sceau_araignee_cavernes", 1, 1, 5), e("sceau_hippogriffe", 1, 1, 2), e("sceau_taureau_guerre", 1, 1, 14), e("sceau_lion_dore", 1, 1, 10), e("sceau_rhinoceros_cuirasse", 1, 1, 9), e("sceau_bison_geant", 1, 1, 7), e("sceau_mammouth", 1, 1, 5), e("sceau_elephant_guerre", 1, 1, 3), e("sceau_tortue_forteresse", 1, 1, 2), e("sceau_drake_caravane", 1, 1, 1))));
+                e("sceau_scorpion_dunes", 1, 1, 12), e("sceau_felin_vide", 1, 1, 5), e("sceau_araignee_cavernes", 1, 1, 5), e("sceau_hippogriffe", 1, 1, 2), e("sceau_taureau_guerre", 1, 1, 14), e("sceau_lion_dore", 1, 1, 10), e("sceau_rhinoceros_cuirasse", 1, 1, 9), e("sceau_bison_geant", 1, 1, 7), e("sceau_mammouth", 1, 1, 5), e("sceau_elephant_guerre", 1, 1, 3), e("sceau_tortue_forteresse", 1, 1, 2), e("sceau_drake_caravane", 1, 1, 1),
+                e("sceau_coureur_nuees", 1, 1, 8), e("sceau_bicephale_givre", 1, 1, 4), e("sceau_destrier_caparacon", 1, 1, 4), e("sceau_dragon_braise", 1, 1, 1), e("sceau_griffon_crepuscule", 1, 1, 1))));
         for (var dt : com.mmorpg.world.DungeonBuilder.DungeonType.values()) {
             int lv = dt.level;
             String heal = lv >= 50 ? "potion_soin_majeure" : lv >= 20 ? "potion_soin" : "potion_soin_mineure";
@@ -194,6 +198,13 @@ public class LootTables {
         for (String id : every) {
             List<Entry> list = tables.get(id);
             if (list == null) tables.put(id, d.tables.get(id));
+        }
+        // montures ajoutees apres la creation du fichier : leurs sceaux entrent une seule fois dans la table des sceaux (un retrait par l'admin reste respecte)
+        if (lotMontures < 1) {
+            List<Entry> seals = tables.get(SCEAU);
+            if (seals != null) for (Entry x : d.tables.get(SCEAU))
+                if (LOT_MONTURES_1.contains(x.item) && seals.stream().noneMatch(y -> y != null && x.item.equals(y.item))) seals.add(new Entry(x.item, x.min, x.max, x.weight));
+            lotMontures = 1;
         }
         // un seul Oeuf mystere / Sceau mystere dans les caisses : les oeufs et sceaux individuels y sont regroupes
         for (Map.Entry<String, List<Entry>> t : tables.entrySet()) {

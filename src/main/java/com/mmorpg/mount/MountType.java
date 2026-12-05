@@ -29,7 +29,13 @@ public enum MountType {
     ELEPHANT_GUERRE("elephant_guerre", "Éléphant de guerre", Rarity.LEGENDAIRE, 1.6f, 3.4f, 2.57f, false, -.344f, .5f, .344f, .5f, -.344f, -.5f, .344f, -.5f),
     TORTUE_FORTERESSE("tortue_forteresse", "Tortue forteresse", Rarity.LEGENDAIRE, 1.9f, 2.75f, 1.69f, false, 0, .812f, -.375f, .188f, .375f, .188f, -.375f, -.5f, .375f, -.5f),
     DRAKE_CARAVANE("drake_caravane", "Drake de caravane", Rarity.MYTHIQUE, 1.6f, 3.06f, 2.0f, false, 0, .812f, -.344f, .188f, .344f, .188f, -.344f, -.5f, .344f, -.5f),
-    DRAKE_ASCENDANT("drake_ascendant","Drake ascendant",Rarity.MYTHIQUE,1.0f,1.6f,1.6f,true);
+    DRAKE_ASCENDANT("drake_ascendant","Drake ascendant",Rarity.MYTHIQUE,1.0f,1.6f,1.6f,true),
+    // lot du 04/12 (art/refonte_3d/outils/modeles) : modeles Blockbench originaux
+    DRAGON_BRAISE("dragon_braise", "Dragon de braise", Rarity.MYTHIQUE, 1.2f, 1.9f, 1.76f, true),
+    BICEPHALE_GIVRE("bicephale_givre", "Bicéphale de givre", Rarity.LEGENDAIRE, 1.4f, 1.8f, 1.6f, false),
+    GRIFFON_CREPUSCULE("griffon_crepuscule", "Griffon du crépuscule", Rarity.MYTHIQUE, 1.0f, 1.9f, 1.76f, true),
+    DESTRIER_CAPARACON("destrier_caparacon", "Destrier caparaçonné", Rarity.LEGENDAIRE, 1.0f, 2.0f, 1.82f, false),
+    COUREUR_NUEES("coureur_nuees", "Coureur des nuées", Rarity.EPIQUE, .9f, 2.0f, 1.76f, false);
 
     public final String id, label;
     /** Echelle d'affichage et de collision (la chimere est 2x plus petite que les autres montures). */

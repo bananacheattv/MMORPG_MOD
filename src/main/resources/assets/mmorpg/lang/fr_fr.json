@@ -1007,5 +1007,18 @@
   "block.mmorpg.deco_cat_candelabre_geant": "Candélabre monumental",
   "block.mmorpg.deco_cat_ange": "Ange de pierre",
   "block.mmorpg.deco_cat_triptyque": "Triptyque de vitraux",
-  "block.mmorpg.deco_cat_baldaquin": "Baldaquin de l’autel"
+  "block.mmorpg.deco_cat_baldaquin": "Baldaquin de l’autel",
+  "entity.mmorpg.monture_dragon_braise": "Dragon de braise",
+  "item.mmorpg.sceau_dragon_braise": "Sceau de monture : Dragon de braise",
+  "entity.mmorpg.monture_bicephale_givre": "Bicéphale de givre",
+  "item.mmorpg.sceau_bicephale_givre": "Sceau de monture : Bicéphale de givre",
+  "entity.mmorpg.monture_griffon_crepuscule": "Griffon du crépuscule",
+  "item.mmorpg.sceau_griffon_crepuscule": "Sceau de monture : Griffon du crépuscule",
+  "entity.mmorpg.monture_destrier_caparacon": "Destrier caparaçonné",
+  "item.mmorpg.sceau_destrier_caparacon": "Sceau de monture : Destrier caparaçonné",
+  "entity.mmorpg.monture_coureur_nuees": "Coureur des nuées",
+  "item.mmorpg.sceau_coureur_nuees": "Sceau de monture : Coureur des nuées",
+  "item.mmorpg.skin_lame_braise": "Apparence : Lame de braise",
+  "item.mmorpg.skin_baton_givre": "Apparence : Bâton du givre éternel",
+  "item.mmorpg.skin_marteau_solaire": "Apparence : Marteau solaire"
 }

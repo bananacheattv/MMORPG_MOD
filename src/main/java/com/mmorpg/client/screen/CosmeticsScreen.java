@@ -110,7 +110,18 @@ public class CosmeticsScreen extends MenuScreen {
                 } finally { com.mmorpg.client.model.imported.ImportedCosmetics.preview = null; }
             }
             if (!c.hasModel()) drawPreview(g, c, px + pwid / 2, boxY + boxH / 2 + 6);
+            var skinItem = com.mmorpg.registry.ModItems.WEAPON_SKINS.get(c);
+            if (skinItem != null) {                 // apparence d'arme : l'objet en grand a cote du personnage
+                float sc = Math.max(2f, Math.min(4f, boxH / 20f));
+                g.pose().pushMatrix();
+                g.pose().translate(px + pwid - 8 - 16 * sc, boxY + (boxH - 16 * sc) / 2);
+                g.pose().scale(sc, sc);
+                g.item(new net.minecraft.world.item.ItemStack(skinItem.get()), 0, 0);
+                g.pose().popMatrix();
+            }
             int ty = boxY + boxH + 6;
+            if (skinItem != null) { g.text(font, "S'applique à : " + com.mmorpg.cosmetic.WeaponSkins.label(c), px + 6, ty, Ui.GOLD, false); ty += 11; }
+            if (c.category == Cosmetic.Category.ARMURES) { g.text(font, "Remplace l'apparence de l'armure portée", px + 6, ty, Ui.GOLD, false); ty += 11; }
             ty += Ui.wrap(g, c.description, px + 6, ty, pwid - 12, Ui.TEXT) + 2;
             Ui.wrap(g, c.unlockText(), px + 6, ty, pwid - 12, Ui.MUTED);
             boolean has = d.cosmetics.contains(c.id);

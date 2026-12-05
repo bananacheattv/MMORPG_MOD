@@ -3,7 +3,7 @@ package com.mmorpg.cosmetic;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Cosmetiques animes (particules) : auras, ailes, halos et trainees. */
+/** Cosmetiques : particules (auras, ailes, halos, trainees), accessoires 3D, apparences d'arme et d'armure. */
 public enum Cosmetic {
     TRAINEE_COEURS("trainee_coeurs", "Traînée de Cœurs", Category.TRAINEE, -1, 0xFFFF6080,
             "Des cœurs s'échappent de vos pas."),
@@ -65,11 +65,20 @@ public enum Cosmetic {
     CAPE_VAMPIRE("cape_vampire", "Cape de Vampire", Category.DOS, -1, 0xFFB01830, "Une cape sombre au haut col et doublure pourpre."),
     SAC_AVENTURIER("sac_aventurier", "Sac d'Aventurier", Category.DOS, -1, 0xFF8A5A30, "Sac, couchage, casserole et lanterne vacillante."),
     BOUCLIER_CROISE("bouclier_croise", "Bouclier du Croisé", Category.DOS, -1, 0xFF2850B8, "Bouclier bleu et épée dans le dos."),
-    REACTEUR_VAPEUR("reacteur_vapeur", "Réacteur à Vapeur", Category.DOS, -1, 0xFFD8A840, "Réservoirs de cuivre, cadran, engrenage et vapeur.");
+    REACTEUR_VAPEUR("reacteur_vapeur", "Réacteur à Vapeur", Category.DOS, -1, 0xFFD8A840, "Réservoirs de cuivre, cadran, engrenage et vapeur."),
+    // apparences d'arme : remplacent le modele de l'arme tenue de la meme famille (WeaponSkins), sans changer ses statistiques
+    LAME_BRAISE("lame_braise", "Lame de braise", Category.ARMES, -1, 0xFFE8402A, "Apparence d'épée ou de hache : lame d'obsidienne à cœur de braise, garde en ailes de dragon."),
+    BATON_GIVRE("baton_givre", "Bâton du givre éternel", Category.ARMES, -1, 0xFF70B0FF, "Apparence de bâton : quatre griffes de glace autour d'un cristal lumineux."),
+    MARTEAU_SOLAIRE("marteau_solaire", "Marteau solaire", Category.ARMES, -1, 0xFFFFD050, "Apparence de marteau : tête d'argent et d'orchidée frappée d'un soleil d'or."),
+    // apparences d'armure : panoplie complete dessinee a la place de l'armure portee (les statistiques restent celles de l'armure)
+    ARMURE_PALADIN_SOLAIRE("armure_paladin_solaire", "Armure du Paladin solaire", Category.ARMURES, -1, 0xFFD048A8, "Plates d'orchidée et d'argent, heaume à cimier d'or, soleil sur le plastron."),
+    ARMURE_BRAISE("armure_braise", "Armure de braise", Category.ARMURES, -1, 0xFFE0342A, "Obsidienne et écailles écarlates, heaume cornu, regard de braise."),
+    ARMURE_GIVRE("armure_givre", "Sentinelle de givre", Category.ARMURES, -1, 0xFF94CDEB, "Acier bleu et argent, éclats de glace, étoile de givre sur le plastron.");
 
     public enum Category {
         AURA("Auras"), AILES("Ailes"), HALO("Halos"), TRAINEE("Traînées"),
-        COIFFE("Coiffes"), DOS("Dos"), VISAGE("Visage"), EPAULES("Épaules");
+        COIFFE("Coiffes"), DOS("Dos"), VISAGE("Visage"), EPAULES("Épaules"),
+        ARMES("Armes"), ARMURES("Armures");
 
         public final String label;
 
@@ -115,4 +124,6 @@ public enum Cosmetic {
     }
 
     public boolean hasModel() { return category.ordinal() >= Category.COIFFE.ordinal(); }
+    /** Apparence d'arme ou d'armure : dessinee par CosmeticSkins (pas par le calque des accessoires). */
+    public boolean isSkin() { return category == Category.ARMES || category == Category.ARMURES; }
 }

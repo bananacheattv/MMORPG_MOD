@@ -203,6 +203,11 @@ MOUNT_SEALS = {
     'sceau_elephant_guerre': ('seal', '#8a8478', '#7a1a1a', '#e0b040', '#ffd040'),
     'sceau_tortue_forteresse': ('seal', '#4a7a52', '#1a6a6a', '#e8d070', '#40f0d0'),
     'sceau_drake_caravane': ('seal', '#5a2a6a', '#ffd040', '#ff9a30', '#c060ff'),
+    'sceau_dragon_braise': ('seal', '#2a0c0c', '#e8402a', '#ffb040', '#ff5020'),
+    'sceau_bicephale_givre': ('seal', '#5ea6d2', '#1f3450', '#d6f2ff', '#80d0ff'),
+    'sceau_griffon_crepuscule': ('seal', '#1b2862', '#e0b030', '#70b0ff', '#5378d8'),
+    'sceau_destrier_caparacon': ('seal', '#22222b', '#bcc3cc', '#c080ff', '#9a40f0'),
+    'sceau_coureur_nuees': ('seal', '#e2e3e8', '#eab535', '#94cdeb', None),
 }
 
 

@@ -15,6 +15,23 @@ def ramp(*colors):
 
 
 RAMPS = {
+    # --- montures lot 6 (04/12)
+    'dragon_rouge': ramp('#240505', '#420909', '#6a0f0f', '#951a15', '#c22a1d', '#e84a2a', '#ff7c48'),
+    'obsidienne': ramp('#060508', '#0e0b10', '#18131a', '#241c26', '#332a36', '#4a3d4e', '#6a5870'),
+    'membrane_braise': ramp('#2a0404', '#4a0806', '#73110a', '#a01e0e', '#d03a14', '#f2682a'),
+    'givre_bleu': ramp('#0f2440', '#183a60', '#265a88', '#3a7fb0', '#5ea6d2', '#94cdeb', '#d2f0ff'),
+    'givre_sombre': ramp('#070d18', '#0d1828', '#15253a', '#1f3450', '#2b4768', '#3c5e84'),
+    'plume_nuit': ramp('#05061a', '#0b0e2c', '#121a44', '#1b2862', '#273b86', '#3653ae', '#5378d8'),
+    'fourrure_nuit': ramp('#07070e', '#0f0f1a', '#181828', '#232338', '#30304c', '#424262'),
+    'cheval_noir': ramp('#08080b', '#101015', '#18181f', '#22222b', '#2e2e3a', '#3e3e4e', '#54546a'),
+    'argent': ramp('#2a2f3a', '#454c5a', '#68707f', '#9099a6', '#bcc3cc', '#e2e7ec', '#ffffff'),
+    'lueur_violette': ramp('#3a0a6a', '#6a1ab0', '#9a40f0', '#c080ff', '#e8c8ff', '#ffffff'),
+    'lueur_bleue': ramp('#0a2a6a', '#1a4ab0', '#3a7af0', '#70b0ff', '#c0e4ff', '#ffffff'),
+    'lueur_rouge': ramp('#5a0a04', '#a01a08', '#e0400c', '#ff7a20', '#ffc060', '#fff4c0'),
+    'lueur_or': ramp('#6a3a04', '#a8650a', '#e0a020', '#ffd050', '#fff0a0', '#ffffff'),
+    'orchidee': ramp('#2a0820', '#4a0f3a', '#7a1a5e', '#a82a82', '#d048a8', '#f080cc', '#ffc0ea'),
+    'acier_bleu': ramp('#0e1626', '#1a2840', '#2a4060', '#40608a', '#6a8cb4', '#a0bede', '#e0eeff'),
+    'saphir': ramp('#06103a', '#0c1f68', '#163498', '#2550c8', '#4a7cf0', '#90b8ff'),
     'venin_vert': ramp('#123a12', '#1f6a1c', '#35a02c', '#62d043', '#a6f06a', '#e4ffc0'),
     'rouille': ramp('#1f110d', '#3d2015', '#5f3119', '#83482a', '#a96c44', '#c79a72'),
     # --- matieres communes (toute la collection)

@@ -297,6 +297,14 @@ public final class ModItems {
     }
     public static final DeferredItem<com.mmorpg.item.MysteryItem> OEUF_MYSTERE = mystery("oeuf_mystere", com.mmorpg.item.MysteryItem.Kind.PET);
     public static final DeferredItem<com.mmorpg.item.MysteryItem> SCEAU_MYSTERE = mystery("sceau_mystere", com.mmorpg.item.MysteryItem.Kind.MOUNT);
+    /** Modeles des apparences d'arme (cosmetiques) : objets d'affichage seulement, jamais donnes ni listes (hors BY_ID et onglets). */
+    public static final java.util.Map<com.mmorpg.cosmetic.Cosmetic, DeferredItem<Item>> WEAPON_SKINS = new java.util.EnumMap<>(com.mmorpg.cosmetic.Cosmetic.class);
+
+    static {
+        for (var c : com.mmorpg.cosmetic.Cosmetic.values())
+            if (c.category == com.mmorpg.cosmetic.Cosmetic.Category.ARMES)
+                WEAPON_SKINS.put(c, ITEMS.registerSimpleItem(com.mmorpg.cosmetic.WeaponSkins.itemId(c), p -> p.stacksTo(1)));
+    }
 
     private static DeferredItem<com.mmorpg.item.MysteryItem> mystery(String id, com.mmorpg.item.MysteryItem.Kind kind) {
         DeferredItem<com.mmorpg.item.MysteryItem> item = ITEMS.registerItem(id, p -> new com.mmorpg.item.MysteryItem(p, kind));
