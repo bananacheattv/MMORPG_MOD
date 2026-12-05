@@ -52,6 +52,12 @@ public class WikiScreen extends MenuScreen {
         for (var group : PAGES) for (var candidate : group) if(candidate.file.equals(page)) selected = candidate;
     }
 
+    /** Démonstration figée à un instant donné (captures de contrôle). */
+    public WikiScreen(String page, int tick) { this(page); load(selected); sceneTick = tick; playing = false; }
+
+    /** Identifiants de toutes les pages, dans l'ordre de la liste. */
+    public static java.util.List<String> pageIds() { var out = new ArrayList<String>(); for (var group : PAGES) for (var p : group) out.add(p.file); return out; }
+
     @Override
     public boolean mouseScrolled(double x, double y, double sx, double sy) {
         int lx = left + 8;
@@ -188,15 +194,31 @@ public class WikiScreen extends MenuScreen {
     }
     private void renderScene(GuiGraphicsExtractor g, com.mmorpg.client.wiki.WikiStories.Story story, int x, int y, int w, int h) {
         int step = Math.min(2, sceneTick / 120);
-        int sceneH = Math.max(55, h - 100);
-        float[] spin = spinZone("wiki", x + 4, y, w - 8, sceneH);
-        scene.draw(g, story, step, (sceneTick % 120) / 120f, (float)Math.toDegrees(spin[0]), (float)Math.toDegrees(spin[1]), zoom, x + 4, y, w - 8, sceneH);
-        g.text(font, "Glisser : tourner · Molette : zoomer", x + 9, y + 4, Ui.MUTED, false);
-        int captionY = y + sceneH + 2;
-        Ui.inset(g,x+6,captionY,w-12,62);
-        g.text(font,"ÉTAPE " + (step + 1) + " / 3",x+14,captionY+6,Ui.GOLD_LIGHT,false);
+        var titles = com.mmorpg.client.wiki.WikiStories.TITLES.get(selected.file);
+        // Suivi des 3 étapes (cliquable) : icône de l'objet, numéro et titre ; l'étape en cours est en or.
+        int cw = (w - 24) / 3;
+        for (int i = 0; i < 3; i++) {
+            int cx = x + 6 + i * (cw + 6), cy = y + 2, target = i;
+            Ui.frame(g, cx, cy, cw, 22, i == step ? Ui.GOLD : i < step ? Ui.GREEN : Ui.MUTED, i == step || hovered(cx, cy, cw, 22));
+            var it = com.mmorpg.crafting.ForgeRecipes.resolveItem(story.items()[i]);
+            if (it != net.minecraft.world.item.Items.AIR) g.item(new net.minecraft.world.item.ItemStack(it), cx + 3, cy + 3);
+            String ttl = (i < step ? "✔ " : (i + 1) + ". ") + (titles != null ? titles[i] : "");
+            if (font.width(ttl) > cw - 24) ttl = font.plainSubstrByWidth(ttl, cw - 24 - font.width("…")) + "…";
+            g.text(font, ttl, cx + 22, cy + 7, i == step ? Ui.GOLD_LIGHT : i < step ? Ui.GREEN : Ui.MUTED, false);
+            click(cx, cy, cw, 22, () -> { sceneTick = target * 120; playing = false; });
+        }
+        // Explication de l'étape sous la scène, hauteur ajustée au texte.
         var text = font.split(net.minecraft.network.chat.Component.literal(story.steps()[step]), w-30);
-        for(int i=0;i<Math.min(4,text.size());i++) g.text(font,text.get(i),x+14,captionY+20+i*10,Ui.TEXT,false);
+        int lines = Math.min(4, text.size()), capH = 22 + lines * 10;
+        int sy = y + 28, sceneH = Math.max(55, h - 28 - capH - 4 - 26);
+        float[] spin = spinZone("wiki", x + 4, sy, w - 8, sceneH);
+        scene.draw(g, selected.file, story, step, (sceneTick % 120) / 120f, (float)Math.toDegrees(spin[0]), (float)Math.toDegrees(spin[1]), zoom, x + 4, sy, w - 8, sceneH);
+
+        int captionY = sy + sceneH + 2;
+        Ui.inset(g,x+6,captionY,w-12,capH);
+        g.text(font,"ÉTAPE " + (step + 1) + " / 3" + (titles != null ? " · " + titles[step] : ""),x+14,captionY+6,Ui.GOLD_LIGHT,false);
+        String hint = "Glisser : tourner · Molette : zoom"; if (font.width(hint) < w - 30 - font.width("ÉTAPE 3 / 3 · " + (titles != null ? titles[step] : "")) - 10) g.text(font, hint, x + w - 14 - font.width(hint), captionY + 6, Ui.MUTED, false);
+        for(int i=0;i<lines;i++) g.text(font,text.get(i),x+14,captionY+19+i*10,Ui.TEXT,false);
         int by=y+h-24, bw=(w-30)/4;
         button(g,x+6,by,bw,19,"◀ Étape",step>0,Ui.MUTED,()->{sceneTick=(step-1)*120;playing=false;});
         button(g,x+12+bw,by,bw,19,playing?"Pause":"Lecture",true,Ui.GOLD,()->{if(sceneTick>=359)sceneTick=0;playing=!playing;});

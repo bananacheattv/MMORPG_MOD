@@ -42,6 +42,20 @@ public final class DevExpansionChecks {
    p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(ModItems.LUCKY_BLOCK.get(),3));LuckyMigration.inventory(p.getInventory());check(p.getInventory().countItem(ModItems.LUCKY_BLOCKS.getFirst().get())==3&&p.getInventory().countItem(ModItems.LUCKY_BLOCK.get())==0,"legacy lucky blocks migrate without loss");
    var origin=p.blockPosition().offset(2,0,0);p.setPos(origin.getX(),origin.getY(),origin.getZ());
    for(var tier:com.mmorpg.block.LuckyTier.values()){p.level().setBlock(origin,ModBlocks.LUCKY_BLOCKS.get(tier.ordinal()).get().defaultBlockState(),2);check(LuckyBlockManager.roll(p,origin),"tier opens "+tier.id);check(!LuckyBlockManager.roll(p,origin),"tier cannot roll twice "+tier.id);}
+   check(cfg.products.stream().anyMatch(x->x.id.equals("argile_alchimie")&&x.category.equals("Alchimie")),"alchemy clay sold in store");
+   {var copyCfg=new com.google.gson.Gson().fromJson(new com.google.gson.Gson().toJson(cfg),StoreConfig.Config.class);copyCfg.products.removeIf(x->x.category.equals("Alchimie"));var old=StoreConfig.class.getDeclaredMethod("ensureAlchemy",StoreConfig.Config.class);old.setAccessible(true);old.invoke(null,copyCfg);check(copyCfg.products.stream().filter(x->x.category.equals("Alchimie")).count()==2,"old catalogues receive clay products");}
+   for(var row:com.mmorpg.alchemy.Alchemy.GRID){check(row.length==8,"alchemy rows have 8 cells");for(var c:row)check(com.mmorpg.crafting.ForgeRecipes.resolveItem(c.item())!=Items.AIR&&c.count()>0,"alchemy reward exists "+c.item());}
+   {var a=new net.minecraft.nbt.CompoundTag();p.getInventory().clearContent();a.putString("action","start");com.mmorpg.alchemy.Alchemy.action(p,a);check(!com.mmorpg.alchemy.Alchemy.state(p,"").getBooleanOr("active",true),"alchemy refuses without clay");
+    var clay=com.mmorpg.crafting.ForgeRecipes.resolveItem(com.mmorpg.alchemy.Alchemy.CLAY);int wins=0,fails=0,top=0;
+    for(int t=0;t<60;t++){p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(clay,1));a.putString("action","start");com.mmorpg.alchemy.Alchemy.action(p,a);var st=com.mmorpg.alchemy.Alchemy.state(p,"");check(st.getBooleanOr("active",false)&&st.getIntOr("row",-1)==0&&p.getInventory().countItem(clay)==0,"clay consumed, run starts");
+     a.putString("action","start");com.mmorpg.alchemy.Alchemy.action(p,a);
+     int goal=t%5+1;while(true){st=com.mmorpg.alchemy.Alchemy.state(p,"");if(!st.getBooleanOr("active",false))break;a.putString("action",st.getIntOr("row",0)>=goal?"cash":"step");com.mmorpg.alchemy.Alchemy.action(p,a);}
+     st=com.mmorpg.alchemy.Alchemy.state(p,"");int rr=st.getIntOr("rewardRow",-1),rc=st.getIntOr("rewardCol",-1),reached=st.getIntOr("row",0);boolean failed=st.getBooleanOr("failed",false);
+     check(st.getBooleanOr("over",false)&&rr>=0&&rr<5&&rc>=0&&rc<8,"alchemy run settles");check(failed?rr==Math.max(1,reached-1)-1:rr==reached-1,"reward row follows reached essay");
+     var cell=com.mmorpg.alchemy.Alchemy.GRID[rr][rc];check(p.getInventory().countItem(com.mmorpg.crafting.ForgeRecipes.resolveItem(cell.item()))==cell.count(),"alchemy reward delivered once");
+     if(failed)fails++;else wins++;top=Math.max(top,reached);}
+    check(wins>0&&fails>0&&top>=4,"alchemy has wins, failures and high rows");p.getInventory().clearContent();}
+   com.mmorpg.MMORPG.LOGGER.info("[CODEX CHECKS] ALCHEMY PASS: clay store item, grid, attempts, failure fallback, rewards");
    com.mmorpg.MMORPG.LOGGER.info("[CODEX CHECKS] CREDIT_STORE PASS: signed bridge, idempotent payment/debit/delivery, full inventory, grade upgrades, staff isolation, persistence and five lucky tiers");
    // Same advertised seed for a party, a fresh seed after release, and no global reroll of a resumed expedition.
    String pool=InstanceManager.pool(com.mmorpg.world.DungeonBuilder.DungeonType.CRYPTE_GOBELINE,0),owner=UUID.randomUUID().toString();long first=DungeonVariants.preview(server,pool,owner);

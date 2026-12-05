@@ -191,6 +191,8 @@ public final class RpgPlayers {
             if (b.expiresAt <= now) {
                 it.remove();
                 buffsChanged = true;
+            } else if (b.type.nucleus()) {
+                if (now % 4 == 0 && player.isAlive() && !player.isSpectator()) NucleusAura.tick(player, b, now);
             } else if (b.type == BuffType.SACRED_AURA && now % 20 == 0) {
                 heal(player, d.stats.get(Stat.MAX_HP) * b.magnitude, true);
             } else if (b.type == BuffType.ARCANE_EXHAUSTION && now % 20 == 0) {
@@ -305,9 +307,16 @@ public final class RpgPlayers {
         if (com.mmorpg.hub.ClassTrial.active(player)) return;          // essai de classe : aucune recompense
         if(amount>0&&get(player).playerClass.isPlayable())com.mmorpg.guild.GuildService.earned(player,amount);
         PlayerData d = get(player);
-        if (!d.playerClass.isPlayable() || d.level >= LevelSystem.MAX_LEVEL || amount <= 0) return;
-        if (evolutionLocked(d)) return;                                 // palier 25/50/75 : XP gelee tant que la quete d'evolution n'est pas faite
+        if (!d.playerClass.isPlayable() || amount <= 0) return;
+        if (d.level < LevelSystem.MAX_LEVEL && evolutionLocked(d)) return;                                 // palier 25/50/75 : XP gelee tant que la quete d'evolution n'est pas faite
         amount = Math.max(1, Math.round(amount * ConfigManager.general().xpMultiplier * (d.xpCharmSeconds > 0 ? 1.25 : 1.0)*(1+(com.mmorpg.guild.GuildBuffs.active(d,com.mmorpg.guild.GuildBuffs.Kind.SAVOIR)?d.guildLevel*.01:0))));
+        long toSpec = d.level >= LevelSystem.MAX_LEVEL ? amount : amount * d.specPct / 100;   // niveau max : tout va en specialite
+        if (toSpec > 0) {
+            d.specXp += toSpec;
+            amount -= toSpec;
+            d.dirty = true;
+            if (amount <= 0) return;
+        }
         AdventureSummary.count(player,"xp",amount);
         d.xp += amount;
         CombatTexts.send(player, player.getX(), player.getY() + player.getBbHeight() + 0.6, player.getZ(), amount, Payloads.CombatText.XP);
@@ -604,7 +613,7 @@ public final class RpgPlayers {
 
     public static void onRespawn(ServerPlayer player) {
         PlayerData d = get(player);
-        d.buffs.clear();
+        d.buffs.values().removeIf(b -> !b.type.nucleus());
         d.cooldowns.clear();
         recompute(player);
         fullRestore(player);

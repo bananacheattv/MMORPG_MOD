@@ -20,7 +20,7 @@ public final class PremiumStoreScreen extends MmoScreen {
  @Override protected void renderContent(GuiGraphicsExtractor g,int mx,int my,float a){
   Ui.frame(g,left,top,pw,ph,Ui.GOLD,false);Ui.title(g,left+pw/2,top+9,"✦ BOUTIQUE D’AELORIA ✦",Ui.GOLD_LIGHT);
   g.centeredText(font,Component.literal(data.getLongOr("credits",0)+" CRÉDITS · "+data.getIntOr("pending",0)+" livraison(s) en attente"),left+pw/2,top+25,0xFFC8A2FF);
-  String[] categories={"Clés","Charmes","Runes","Potions","Lucky Blocks","Grades"};int tw=(pw-24)/6;
+  String[] categories={"Clés","Charmes","Runes","Potions","Lucky Blocks","Alchimie","Grades"};int tw=(pw-24)/7;
   for(int i=0;i<categories.length;i++){String c=categories[i];button(g,left+12+i*tw,top+42,tw-3,18,c,true,c.equals(category)?Ui.GOLD:Ui.MUTED,()->{category=c;page=0;confirm="";});}
   var found=products.stream().filter(p->p.getStringOr("category","").equals(category)).toList();int rows=Math.max(1,(ph-142)/43);page=Math.clamp(page,0,Math.max(0,(found.size()-1)/rows));
   for(int i=0;i<rows&&page*rows+i<found.size();i++){var p=found.get(page*rows+i);String id=p.getStringOr("id","");int y=top+68+i*43;Ui.inset(g,left+12,y,pw-24,39);
