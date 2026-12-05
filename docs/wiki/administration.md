@@ -12,6 +12,18 @@ Cette page s’adresse aux OP. Le grade affiché dans le chat n’accorde pas le
 
 **Écran des fonctionnalités** : `/fonctionnalites` (opérateurs, aussi dans le Menu Aeloria) ouvre les 35 interrupteurs groupés par catégorie (Combat, Économie, Progression, Social, Collection, Monde), avec l'état activée/désactivée et une bascule au clic. Permission revérifiée par le serveur à chaque clic, effet immédiat sur le réseau, changement écrit dans `admin-actions.log` et le journal de la base ; les onglets du menu apparaissent ou disparaissent chez les joueurs. `/fonctionnalite` liste les interrupteurs. `/fonctionnalite donjons desactiver` puis `activer` modifie une activité sans redémarrage. Les états sont persistants, partagés entre les serveurs sous une seconde et conservés dans `coordination/features.json`. Une activité désactivée ferme ses nouvelles interactions ; les parties engagées peuvent se terminer. Les interrupteurs couvrent notamment arènes, donjons, drones, boutiques, quêtes, sacs, HDV, guildes, compétences, bouclier, coffres, Lucky Blocks, montures, familiers, mines et plaines.
 
+## Atelier d'architecte (construction)
+
+`/architecte` (OP) donne la **baguette d'architecte**, un outil de construction rapide inspiré des éditeurs de construction. Tout se fait à distance (128 blocs), baguette en main.
+
+- **Outils** (Maj + molette pour changer, ou touche **O** pour le menu) : Sélection (clic gauche coin 1, clic droit coin 2), Pinceau (clic droit ajoute, clic gauche efface), Gomme, Peinture (repeint la surface, ou tout le volume), Coller (clic droit colle, clic gauche tourne de 90°).
+- **Pinceaux** : sphère, cube ou cylindre, taille 0 à 32 (Ctrl + molette). Clic droit maintenu : trait continu. L'aperçu 3D suit le bloc visé.
+- **Bloc actif** : clic molette sur un bloc du monde (garde son orientation), ou recherche dans le menu. Le second bloc « À remplacer » sert à l'opération Remplacer.
+- **Sélection** (menu) : Remplir, Vider, Murs, Contour, Remplacer, Copier, Effacer. Le cadre bleu montre la zone et le panneau à droite ses dimensions.
+- **Annuler / Refaire** : boutons du menu, `/architecte annuler`, `/architecte refaire` ; 40 opérations par administrateur, jusqu'à l'arrêt du serveur.
+
+Limites : 300 000 blocs par opération, zone entièrement chargée, 160 blocs autour de l'administrateur. Les coffres effacés ne lâchent rien ; leur contenu revient avec Annuler, et Copier/Coller conserve contenus et orientations. Pas de mises à jour de voisins (le sable ne tombe pas, l'eau ne coule pas). Chaque opération importante est écrite dans la console du serveur. Contrôle : `./gradlew runServer -ParchitectChecks` ; vitrine en jeu : `tools/screens/capture.sh architecte`.
+
 ## Gestion des joueurs
 
 `/adminjoueurs` (OP) ouvre le menu de gestion complète d'un joueur : liste à gauche (en ligne, et hors ligne si la base du réseau est activée), puis quatre pages.

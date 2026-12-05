@@ -11,6 +11,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 /** Demande au client d'ouvrir un ecran (choix de classe, forge, teleporteur...). */
 public record S2COpenScreen(int screen, CompoundTag extra) implements CustomPacketPayload {
     public static final int CLASS_SELECT = 0;
+    /** Etat de l'atelier d'architecte (pas d'ecran) : selection, presse-papiers, historique, message. */
+    public static final int ARCHITECT_STATE = 92;
     public static final int FORGE = 1;
     public static final int TELEPORTER = 2;
     public static final int TELEPORTER_SETUP = 3;

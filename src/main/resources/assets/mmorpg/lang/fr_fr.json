@@ -645,6 +645,8 @@
   "item.mmorpg.outil_pnj": "Outil d'édition des PNJ",
   "key.mmorpg.camera_near": "Rapprocher la caméra",
   "key.mmorpg.zoom": "Zoom x4 (maintenir)",
+  "item.mmorpg.baguette_architecte": "Baguette d’architecte",
+  "key.mmorpg.architect": "Atelier d’architecte (menu)",
   "key.mmorpg.camera_far": "Éloigner la caméra",
   "item.mmorpg.bouclier_paladin_0": "Écu du novice",
   "item.mmorpg.bouclier_paladin_1": "Rempart du gardien",

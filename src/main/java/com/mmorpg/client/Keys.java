@@ -62,6 +62,7 @@ public final class Keys {
         event.register(CAMERA_FAR);
         event.register(ZOOM);
         event.register(FREE_CURSOR);
+        event.register(ArchitectClient.KEY);
         for (KeyMapping skill : SKILLS) event.register(skill);
     }
 

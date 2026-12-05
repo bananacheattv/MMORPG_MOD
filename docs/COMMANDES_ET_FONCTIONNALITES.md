@@ -159,6 +159,7 @@ Types de donjon : `crypte_gobeline`, `catacombes`, `forteresse_infernale`, `sanc
 | `/zone creer <nom>` · `liste` · `ici` · `supprimer <id>` | Zones (baguette de zone) |
 | `/zone style <id> <zone\|boss\|dungeon> [sous-titre]` | Style d'annonce d'entrée |
 | `/zone regle <id> <construction\|pvp\|monstres> <interdit\|autorisé…>` | Règles de zone |
+| `/architecte` · `annuler` · `refaire` | Baguette d'architecte (construction rapide, touche O : menu) |
 | `/amenagement` | Éditeur d'aménagement du Spawn |
 | `/amenagement outil` · `outilarmure` · `outilpnj` | Donne les outils |
 | `/amenagement poser <élément> <orientation>` | Pose un élément du catalogue |

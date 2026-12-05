@@ -98,6 +98,7 @@ neoForge {
             if (project.hasProperty('mascotChecks')) systemProperty 'mmorpg.mascotChecks', 'true'
             if (project.hasProperty('qaDir')) gameDirectory = file(project.property('qaDir'))
             if (project.hasProperty('lightChecks')) systemProperty 'mmorpg.checkLight', 'true'
+            if (project.hasProperty('architectChecks')) systemProperty 'mmorpg.checkArchitect', 'true'
             if (project.hasProperty('visualChecks')) systemProperty 'mmorpg.visualChecks', 'true'
             if (project.hasProperty('guidanceVisual')) systemProperty 'mmorpg.guidanceVisual', 'true'
             if (project.hasProperty('guideVisual')) systemProperty 'mmorpg.guideVisual', 'true'

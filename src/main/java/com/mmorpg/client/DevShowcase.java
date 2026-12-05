@@ -567,6 +567,10 @@ public final class DevShowcase {
         mc.options.pauseOnLostFocus = false;
         if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.PauseScreen && !MODE.equals("interface")) mc.gui.setScreen(null);
         String me = mc.player.getName().getString();
+        if (MODE.equals("architecte")) {     // atelier d'architecte : clics de la baguette, aperçus, menu
+            DevArchitectShowcase.tick(mc, tick, me);
+            return;
+        }
         if (MODE.equals("personnages")) {    // ecran de choix de personnage (donnees d'exemple)
             if (tick == 20) {
                 var t = new net.minecraft.nbt.CompoundTag();
