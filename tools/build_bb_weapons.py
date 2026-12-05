@@ -1,4 +1,5 @@
-"""Finalise les armes modelisees dans Blockbench (MCP) : lit bbmodels/weapons/raw/<id>.json (export Blockbench brut,
+"""OBSOLETE (05/12) : les armes sont maintenant generees par art/refonte_3d/outils/construire_armes.py ; ne plus lancer ce script (il ecraserait les modeles detailles).
+Finalise les armes modelisees dans Blockbench (MCP) : lit bbmodels/weapons/raw/<id>.json (export Blockbench brut,
 cubes nommes « <matiere>:<piece> »), genere la palette de texture de l'arme (textures/item/weapons/<id>.png, 32x32,
 16 cases de matiere) et ecrit models/item/sculpted_<id>.json (UV vers la case de matiere, display d'origine conserve).
 Arcs : derive aussi les 3 modeles « pulling » (corde tiree + fleche) depuis le cube « st:cord ».

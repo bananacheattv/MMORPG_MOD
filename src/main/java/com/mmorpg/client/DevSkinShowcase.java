@@ -95,6 +95,59 @@ final class DevSkinShowcase {
         if (t == 50 + sets.size() * 70 + 5) { mc.options.fov().set(70); DevShowcase.stop(mc); }
     }
 
+    /**
+     * Vitrine -Pshowcase=armes_<classe> (guerrier, mage, archer, tank, pvp, tous) : chaque arme tenue en main (3e personne de face, zoom),
+     * puis en 1re personne, puis toutes les icones dans l'inventaire.
+     */
+    static void armes(Minecraft mc, String cls) {
+        int t = step(mc);
+        if (t < 0) return;
+        var armes = com.mmorpg.item.ItemDefs.WEAPONS.stream()
+                .filter(w -> cls.equals("tous") || (cls.equals("pvp") ? w.id().startsWith("pvp_") : w.cls().name().equalsIgnoreCase(cls) && !w.id().startsWith("pvp_")))
+                .sorted(java.util.Comparator.comparing((com.mmorpg.item.ItemDefs.WeaponDef w) -> w.id().startsWith("pvp_"))
+                        .thenComparing(w -> w.cls().ordinal())
+                        .thenComparingInt(com.mmorpg.item.ItemDefs.WeaponDef::level)).toList();
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;
+        }
+        if (t == 20) { cmd(mc, "time set noon"); cmd(mc, "weather clear"); }
+        if (t == 40) {
+            hud(mc, false);
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
+            for (String s : new String[]{"head", "chest", "legs", "feet"}) cmd(mc, "item replace entity @s armor." + s + " with minecraft:air");
+            mc.player.getInventory().setSelectedSlot(0);
+            mc.options.fov().set(45);
+        }
+        for (int i = 0; i < armes.size(); i++) {
+            int at = 50 + i * 60;
+            String id = armes.get(i).id();
+            if (t == at) {
+                cmd(mc, "item replace entity @s hotbar.0 with mmorpg:" + id);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            }
+            if (t == at + 25) DevShowcase.shot(mc, String.format("arme_%02d_%s_main", i, id));
+            if (t == at + 27) { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); hud(mc, true); }
+            if (t == at + 50) { DevShowcase.shot(mc, String.format("arme_%02d_%s_1p", i, id)); mc.options.fov().set(45); hud(mc, false); }
+        }
+        int fin = 50 + armes.size() * 60, pages = (armes.size() + 35) / 36;
+        for (int pg = 0; pg < pages; pg++) {
+            int at = fin + pg * 60;
+            if (t == at) {
+                mc.gui.setScreen(null);
+                mc.options.fov().set(70);
+                for (int k = 0; k < 36; k++) {
+                    int i = pg * 36 + k;
+                    cmd(mc, "item replace entity @s " + (k < 9 ? "hotbar." + k : "inventory." + (k - 9)) + " with "
+                            + (i < armes.size() ? "mmorpg:" + armes.get(i).id() : "minecraft:air"));
+                }
+            }
+            if (t == at + 20) { hud(mc, true); mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)); }
+            if (t == at + 40) DevShowcase.shot(mc, "armes_inventaire_" + pg);
+        }
+        if (t == fin + pages * 60 + 5) { mc.gui.setScreen(null); DevShowcase.stop(mc); }
+    }
+
     /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
     static void phase(Minecraft mc, boolean skinsOnly) {
         int t = step(mc);
