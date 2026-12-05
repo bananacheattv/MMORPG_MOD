@@ -77,7 +77,7 @@ public final class ModItems {
     static {
         String[] ids = {"force", "agilite", "vitalite", "intelligence"};
         String[] names = {"Force", "Agilité", "Vitalité", "Intelligence"};
-        com.mmorpg.rpg.BuffType[] types = {com.mmorpg.rpg.BuffType.NUCLEUS_FORCE, com.mmorpg.rpg.BuffType.NUCLEUS_AGILITE, com.mmorpg.rpg.BuffType.NUCLEUS_VITALITE, com.mmorpg.rpg.BuffType.NUCLEUS_INTELLIGENCE};
+        
         String[] suf = {"", "_eclatant", "_colore", "_radieux", "_salem"};
         double[] pct = {4, 6, 8, 12, 10};
         double[] spd = {0, 0, 0, 0, 10};
@@ -86,7 +86,7 @@ public final class ModItems {
         for (int s = 0; s < 4; s++) for (int t = 0; t < 5; t++) {
             final int fs = s, ft = t;
             String id = "nucleus_" + ids[s] + suf[t];
-            var item = ITEMS.registerItem(id, p -> new com.mmorpg.item.NucleusItem(p, rar[ft], types[fs], pct[ft], spd[ft], min[ft], names[fs]));
+            var item = ITEMS.registerItem(id, p -> new com.mmorpg.item.NucleusItem(p, rar[ft], com.mmorpg.rpg.BuffType.valueOf(("NUCLEUS_" + ids[fs] + suf[ft]).toUpperCase(java.util.Locale.ROOT)), pct[ft], spd[ft], min[ft], names[fs]));
             CONSUMABLES.add(item); BY_ID.put(id, item);
         }
     }

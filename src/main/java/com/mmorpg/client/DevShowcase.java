@@ -655,15 +655,17 @@ public final class DevShowcase {
                 if(!(use.apply("nucleus_force_radieux") instanceof net.minecraft.world.InteractionResult.Success))fails.add("utilisation force");
                 if(p.getMainHandItem().isEmpty())fails.add("objet consomme");
                 double for1=d.stats.get(com.mmorpg.rpg.Stat.FORCE);if(Math.abs(for1-for0*1.12)>0.6)fails.add("force "+for0+" -> "+for1);
-                if(use.apply("nucleus_force")instanceof net.minecraft.world.InteractionResult.Success)fails.add("cumul force accepte");
-                if(Math.abs(d.stats.get(com.mmorpg.rpg.Stat.FORCE)-for1)>0.01)fails.add("cumul a change la force");
+                if(use.apply("nucleus_force_radieux")instanceof net.minecraft.world.InteractionResult.Success)fails.add("meme nucleus accepte deux fois");
+                if(Math.abs(d.stats.get(com.mmorpg.rpg.Stat.FORCE)-for1)>0.01)fails.add("doublon a change la force");
+                if(!(use.apply("nucleus_force")instanceof net.minecraft.world.InteractionResult.Success))fails.add("cumul qualites refuse");
+                if(Math.abs(d.stats.get(com.mmorpg.rpg.Stat.FORCE)-for0*1.16)>0.6)fails.add("cumul force "+d.stats.get(com.mmorpg.rpg.Stat.FORCE));
                 if(!(use.apply("nucleus_agilite_salem") instanceof net.minecraft.world.InteractionResult.Success))fails.add("utilisation agilite salem");
                 if(d.stats.get(com.mmorpg.rpg.Stat.AGILITE)<agi0*1.09)fails.add("agilite");
                 if(d.stats.get(com.mmorpg.rpg.Stat.SPEED)<spd0+9.9)fails.add("vitesse "+spd0+" -> "+d.stats.get(com.mmorpg.rpg.Stat.SPEED));
-                var salem=d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_AGILITE);if(salem==null||salem.totalTicks!=24*3600*20)fails.add("duree salem");
+                var salem=d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_AGILITE_SALEM);if(salem==null||salem.totalTicks!=24*3600*20)fails.add("duree salem");
                 use.apply("nucleus_intelligence_colore");use.apply("nucleus_vitalite_eclatant");
                 com.mmorpg.server.RpgPlayers.onRespawn(p);
-                if(d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_FORCE)==null)fails.add("perdu a la mort");
+                if(d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_FORCE_RADIEUX)==null)fails.add("perdu a la mort");
                 com.mmorpg.server.RpgPlayers.recomputeAndSync(p);
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("nucleus_force_salem")));
                 for(String st:new String[]{"force","agilite","vitalite","intelligence"})for(String t:new String[]{"","_eclatant","_colore","_radieux","_salem"})p.getInventory().add(new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("nucleus_"+st+t)));
@@ -683,9 +685,9 @@ public final class DevShowcase {
                 d.buffs.keySet().removeIf(com.mmorpg.rpg.BuffType::nucleus);com.mmorpg.server.RpgPlayers.recomputeAndSync(p);NUCLEUS_BASE=d.stats.get(com.mmorpg.rpg.Stat.FORCE);
                 String[] t={"_radieux","","_eclatant","_colore","_salem"};for(int i=0;i<5;i++)p.getInventory().setItem(i,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("nucleus_force"+t[i])));});}
             if(tick>=590&&tick<=670&&tick%20==10){int i=(tick-590)/20;mc.player.getInventory().setSelectedSlot(i);}
-            if(tick>=590&&tick<=670&&tick%20==0){mc.gameMode.useItem(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND);}
-            if(tick==700)mc.getSingleplayerServer().execute(()->{var p=mc.getSingleplayerServer().getPlayerList().getPlayerByName(me);var d=com.mmorpg.server.RpgPlayers.get(p);double f=d.stats.get(com.mmorpg.rpg.Stat.FORCE);var b=d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_FORCE);
-                MMORPG.LOGGER.info("[NUCLEUS-CLIC] base="+NUCLEUS_BASE+" force="+f+" ratio="+(f/NUCLEUS_BASE)+" buff="+(b==null?"aucun":b.magnitude)+" "+(Math.abs(f/NUCLEUS_BASE-1.12)<0.02?"OK":"ECHEC"));});
+            if(tick>=600&&tick<=680&&tick%20==0){mc.gameMode.useItem(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND);}
+            if(tick==700)mc.getSingleplayerServer().execute(()->{var p=mc.getSingleplayerServer().getPlayerList().getPlayerByName(me);var d=com.mmorpg.server.RpgPlayers.get(p);double f=d.stats.get(com.mmorpg.rpg.Stat.FORCE);long b=d.buffs.keySet().stream().filter(k->k.nucleusStat()==com.mmorpg.rpg.Stat.FORCE).count();
+                MMORPG.LOGGER.info("[NUCLEUS-CLIC] base="+NUCLEUS_BASE+" force="+f+" ratio="+(f/NUCLEUS_BASE)+" nucleus="+b+" "+(Math.abs(f/NUCLEUS_BASE-1.40)<0.02&&b==5?"OK":"ECHEC"));});
             if(tick==720)stop(mc);
             return;
         }

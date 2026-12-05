@@ -13,15 +13,23 @@ import net.minecraft.server.level.ServerPlayer;
 public final class NucleusAura {
     private NucleusAura() {}
 
+    /** Plusieurs nucléus d'un même attribut se cumulent : une seule aura, celle du plus fort. */
+    static boolean strongest(com.mmorpg.rpg.PlayerData d, Buff b) {
+        for (Buff o : d.buffs.values()) if (o != b && o.type.nucleus() && o.type.nucleusStat() == b.type.nucleusStat() && rank(o) > rank(b)) return false;
+        return true;
+    }
+
+    private static double rank(Buff b) { return b.magnitude2 > 0 ? 99 : b.magnitude; }
+
     public static void tick(ServerPlayer p, Buff b, long now) {
         ServerLevel sl = p.level();
         int rgb = b.type.color & 0xFFFFFF;
         boolean salem = b.magnitude2 > 0;
         int tier = salem ? 4 : b.magnitude >= .12 ? 3 : b.magnitude >= .08 ? 2 : b.magnitude >= .06 ? 1 : 0;
         double x = p.getX(), y = p.getY(), z = p.getZ();
-        double spin = now * 0.09 + b.type.ordinal() * 1.3;
+        double spin = now * 0.09 + b.type.nucleusStat().ordinal() * 1.3;
         // cercle au sol, decale par attribut pour que plusieurs auras se superposent sans se cacher
-        double r = .75 + (b.type.ordinal() % 4) * .07;
+        double r = .75 + (b.type.nucleusStat().ordinal() % 4) * .07;
         int n = 10 + 2 * tier;
         for (int i = 0; i < n; i++) {
             double a = spin + i * Math.PI * 2 / n;

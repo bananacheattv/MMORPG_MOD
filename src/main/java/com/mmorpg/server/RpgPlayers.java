@@ -192,7 +192,7 @@ public final class RpgPlayers {
                 it.remove();
                 buffsChanged = true;
             } else if (b.type.nucleus()) {
-                if (now % 4 == 0 && player.isAlive() && !player.isSpectator()) NucleusAura.tick(player, b, now);
+                if (now % 4 == 0 && player.isAlive() && !player.isSpectator()) if (NucleusAura.strongest(d, b)) NucleusAura.tick(player, b, now);
             } else if (b.type == BuffType.SACRED_AURA && now % 20 == 0) {
                 heal(player, d.stats.get(Stat.MAX_HP) * b.magnitude, true);
             } else if (b.type == BuffType.ARCANE_EXHAUSTION && now % 20 == 0) {
