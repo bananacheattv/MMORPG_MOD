@@ -25,6 +25,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
 public final class DevShowcase {
     private static final String MODE = System.getProperty("mmorpg.showcase", "");
+    private static double NUCLEUS_BASE;
     private static final boolean ENABLED = !MODE.isEmpty() && !MODE.equals("false");
     private static final boolean QUEST_ONLY = MODE.equals("quetes");
     private static int tick = -1;
@@ -678,7 +679,14 @@ public final class DevShowcase {
             if(tick==522&&mc.gui.hud.isHidden())mc.gui.hud.toggle();
             if(tick==524)mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
             if(tick==560)shot(mc,"nucleus_inventaire");
-            if(tick==570)stop(mc);
+            if(tick==570){mc.gui.setScreen(null);mc.getSingleplayerServer().execute(()->{var p=mc.getSingleplayerServer().getPlayerList().getPlayerByName(me);var d=com.mmorpg.server.RpgPlayers.get(p);
+                d.buffs.keySet().removeIf(com.mmorpg.rpg.BuffType::nucleus);com.mmorpg.server.RpgPlayers.recomputeAndSync(p);NUCLEUS_BASE=d.stats.get(com.mmorpg.rpg.Stat.FORCE);
+                String[] t={"_radieux","","_eclatant","_colore","_salem"};for(int i=0;i<5;i++)p.getInventory().setItem(i,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("nucleus_force"+t[i])));});}
+            if(tick>=590&&tick<=670&&tick%20==10){int i=(tick-590)/20;mc.player.getInventory().setSelectedSlot(i);}
+            if(tick>=590&&tick<=670&&tick%20==0){mc.gameMode.useItem(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND);}
+            if(tick==700)mc.getSingleplayerServer().execute(()->{var p=mc.getSingleplayerServer().getPlayerList().getPlayerByName(me);var d=com.mmorpg.server.RpgPlayers.get(p);double f=d.stats.get(com.mmorpg.rpg.Stat.FORCE);var b=d.buffs.get(com.mmorpg.rpg.BuffType.NUCLEUS_FORCE);
+                MMORPG.LOGGER.info("[NUCLEUS-CLIC] base="+NUCLEUS_BASE+" force="+f+" ratio="+(f/NUCLEUS_BASE)+" buff="+(b==null?"aucun":b.magnitude)+" "+(Math.abs(f/NUCLEUS_BASE-1.12)<0.02?"OK":"ECHEC"));});
+            if(tick==720)stop(mc);
             return;
         }
         if (MODE.equals("orientation_scene")) {
