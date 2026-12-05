@@ -43,7 +43,8 @@ final class DevSkinShowcase {
         if (mc.gui.hud.isHidden() == visible) mc.gui.hud.toggle();
     }
 
-    static void phase(Minecraft mc) {
+    /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
+    static void phase(Minecraft mc, boolean skinsOnly) {
         if (com.mmorpg.client.LoadingClient.active()) { loadingSeen = true; wait = 0; return; }
         if (tick == 0 && mc.gui.screen() instanceof com.mmorpg.client.screen.CharacterSelectScreen cs) {
             if (++wait == 40) try { var m = cs.getClass().getDeclaredMethod("play"); m.setAccessible(true); m.invoke(cs); } catch (Exception ex) { throw new RuntimeException(ex); }
@@ -64,6 +65,7 @@ final class DevSkinShowcase {
         }
         // estrade d'herbe dans le ciel au-dessus du hub (tronçons deja charges, fond degage) ; montures en rang, 8 blocs d'ecart, tournees de trois quarts
         double px = x0, py = y0 + 50, pz = z0;
+        if (!skinsOnly) {
         if (t == 45) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", px, py, pz));
         if (t == 30) cmd(mc, String.format(java.util.Locale.ROOT, "fill %d %d %d %d %d %d minecraft:grass_block", (int) px - 24, (int) py - 1, (int) pz - 10, (int) px + 24, (int) py - 1, (int) pz + 24));
         for (int i = 0; i < MOUNTS.length; i++) {
@@ -79,8 +81,10 @@ final class DevSkinShowcase {
             if (t == at) { mc.options.fov().set(50); cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 15 -8", px + (i - 2) * 8 + 2.6, py, pz + 12 - 9.7)); }
             if (t == at + 30) DevShowcase.shot(mc, "monture_" + MOUNTS[i]);
         }
+        }
         // apparences : armure reelle portee (doit etre masquee), apparence d'armure + d'arme
-        int s = 340;
+        int s = skinsOnly ? 50 : 340;
+        if (skinsOnly && t == s - 2) hud(mc, false);
         if (t == s) {
             cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
             for (String[] a : new String[][]{{"head", "casque"}, {"chest", "plastron"}, {"legs", "jambieres"}, {"feet", "bottes"}})
@@ -109,6 +113,16 @@ final class DevSkinShowcase {
         if (t == s + 215) DevShowcase.shot(mc, "skin_7_garde_robe_arme");
         if (t == s + 217) mc.gui.setScreen(new com.mmorpg.client.screen.CosmeticsScreen(Cosmetic.ARMURE_PALADIN_SOLAIRE));
         if (t == s + 240) DevShowcase.shot(mc, "skin_8_garde_robe_armure");
-        if (t == s + 245) DevShowcase.stop(mc);
+        // Paladin solaire de dos puis de face, sans interface
+        if (t == s + 242) {
+            mc.gui.setScreen(null); hud(mc, false); mc.options.fov().set(50);
+            equip(Cosmetic.Category.ARMURES, "armure_paladin_solaire"); equip(Cosmetic.Category.ARMES, "lame_braise");
+            mc.player.getInventory().setSelectedSlot(0);
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        }
+        if (t == s + 270) DevShowcase.shot(mc, "skin_9_paladin_dos");
+        if (t == s + 272) mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        if (t == s + 295) DevShowcase.shot(mc, "skin_10_paladin_face");
+        if (t == s + 300) { mc.options.fov().set(70); DevShowcase.stop(mc); }
     }
 }
