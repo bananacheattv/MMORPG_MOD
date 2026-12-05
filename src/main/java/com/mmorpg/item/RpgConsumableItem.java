@@ -24,7 +24,7 @@ public class RpgConsumableItem extends RpgMaterialItem {
     public static final Identifier POTION_GROUP = MMORPG.id("potions");
 
     public enum Kind {
-        ADVENTURE_CRATE, HEAL, MANA, PET_FOOD, XP_CHARM, LUCK_CHARM, ELIXIR, TELEPORT_SCROLL, FORGET_SCROLL, REBIRTH_ORB, CLASS_RUNE, COSMETIC_CHEST, DISH
+        ADVENTURE_CRATE, HEAL, MANA, PET_FOOD, XP_CHARM, LUCK_CHARM, ELIXIR, TELEPORT_SCROLL, FORGET_SCROLL, REBIRTH_ORB, CLASS_RUNE, COSMETIC_CHEST, DISH, ALCHEMY_CLAY
     }
 
     private final Kind kind;
@@ -48,6 +48,10 @@ public class RpgConsumableItem extends RpgMaterialItem {
         switch (kind) {
             case ADVENTURE_CRATE -> {
                 return com.mmorpg.server.AdventureLoot.openCrate(sp, stack) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            }
+            case ALCHEMY_CLAY -> {
+                com.mmorpg.alchemy.Alchemy.open(sp, "");
+                return InteractionResult.SUCCESS;
             }
             case HEAL -> {
                 if (sp.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
