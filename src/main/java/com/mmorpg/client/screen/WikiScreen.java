@@ -52,6 +52,12 @@ public class WikiScreen extends MenuScreen {
         for (var group : PAGES) for (var candidate : group) if(candidate.file.equals(page)) selected = candidate;
     }
 
+    /** Démonstration figée à un instant donné (captures de contrôle). */
+    public WikiScreen(String page, int tick) { this(page); load(selected); sceneTick = tick; playing = false; }
+
+    /** Identifiants de toutes les pages, dans l'ordre de la liste. */
+    public static java.util.List<String> pageIds() { var out = new ArrayList<String>(); for (var group : PAGES) for (var p : group) out.add(p.file); return out; }
+
     @Override
     public boolean mouseScrolled(double x, double y, double sx, double sy) {
         int lx = left + 8;
@@ -206,7 +212,7 @@ public class WikiScreen extends MenuScreen {
         int lines = Math.min(4, text.size()), capH = 22 + lines * 10;
         int sy = y + 28, sceneH = Math.max(55, h - 28 - capH - 4 - 26);
         float[] spin = spinZone("wiki", x + 4, sy, w - 8, sceneH);
-        scene.draw(g, story, step, (sceneTick % 120) / 120f, (float)Math.toDegrees(spin[0]), (float)Math.toDegrees(spin[1]), zoom, x + 4, sy, w - 8, sceneH);
+        scene.draw(g, selected.file, story, step, (sceneTick % 120) / 120f, (float)Math.toDegrees(spin[0]), (float)Math.toDegrees(spin[1]), zoom, x + 4, sy, w - 8, sceneH);
 
         int captionY = sy + sceneH + 2;
         Ui.inset(g,x+6,captionY,w-12,capH);

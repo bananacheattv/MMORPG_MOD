@@ -48,6 +48,7 @@ public final class DevShowcase {
         DevFreshWorld.tick(mc);
         if (MODE.equals("integration_checks")) { DevSkinModelChecks.tick(mc); return; }
         if (MODE.equals("guide_polish")) { DevGuidePolish.tick(mc); return; }
+        if (MODE.equals("wiki_scenes")) { DevWikiScenes.tick(mc); return; }
         if (MODE.equals("metiers")) {          // menu Metiers (sans monde) : verifications puis captures de chaque onglet
             int t = ++jobTick;
             if (t == 5) { mc.getWindow().setWindowed(1280, 720); mc.options.guiScale().set(2); mc.resizeGui(); }
