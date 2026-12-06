@@ -72,10 +72,6 @@ public enum Cosmetic {
     AILES_DEVOREUSES("ailes_devoreuses", "Ailes dévoreuses", Category.DOS, -1, 0xFF5AB040, "Armature d'acier et membranes de feuilles carnivores."),
     AILES_DES_COEURS("ailes_des_coeurs", "Ailes des cœurs", Category.DOS, -1, 0xFFE0388C, "Bras d'or et de ruban rose, plumes roses, petits cœurs lumineux."),
     CARQUOIS_DES_COEURS("carquois_des_coeurs", "Carquois des cœurs", Category.DOS, -1, 0xFFE0388C, "Étui rose cerclé d'or, flèches à pointe en cœur."),
-    OMBRELLE_ROUGE("ombrelle_rouge", "Ombrelle rouge", Category.DOS, -1, 0xFFC02828, "Ombrelle à pans rouges et blancs, portée dans le dos."),
-    OMBRELLE_ROSE("ombrelle_rose", "Ombrelle rose", Category.DOS, -1, 0xFFE0388C, "Ombrelle à pans roses et blancs, portée dans le dos."),
-    OMBRELLE_CYAN("ombrelle_cyan", "Ombrelle cyan", Category.DOS, -1, 0xFF30B0B0, "Ombrelle à pans cyan et blancs, portée dans le dos."),
-    OMBRELLE_JAUNE("ombrelle_jaune", "Ombrelle jaune", Category.DOS, -1, 0xFFE8B838, "Ombrelle à pans dorés et blancs, portée dans le dos."),
     CAPUCHE_DEVOREUSE("capuche_devoreuse", "Capuche dévoreuse", Category.COIFFE, -1, 0xFF4C9A3A, "Mâchoire de plante carnivore posée sur la tête, crocs et gros yeux."),
     COURONNE_DES_COEURS("couronne_des_coeurs", "Couronne des cœurs", Category.COIFFE, -1, 0xFFE0388C, "Bandeau rouge cerclé d'or, cœur lumineux, petites ailes, flèche."),
     // apparences d'arme : remplacent le modele de l'arme tenue de la meme famille (WeaponSkins), sans changer ses statistiques

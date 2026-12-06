@@ -182,8 +182,7 @@ final class DevSkinShowcase {
     static final String[][] LOT3_ARMES = {
             {"lame_devoreuse", "0"}, {"hache_devoreuse", "0"}, {"lance_devoreuse", "0"}, {"faux_devoreuse", "1"}, {"baton_devoreur", "1"}, {"marteau_devoreur", "2"},
             {"lame_des_coeurs", "0"}, {"hache_des_coeurs", "0"}, {"lance_des_coeurs", "0"}, {"baton_des_coeurs", "1"}, {"marteau_des_coeurs", "2"}, {"lame_bifide", "0"}};
-    static final String[] LOT3_DOS = {"ailes_voltaiques", "ailes_de_forge", "ailes_devoreuses", "ailes_des_coeurs", "carquois_des_coeurs",
-            "ombrelle_rouge", "ombrelle_rose", "ombrelle_cyan", "ombrelle_jaune"};
+    static final String[] LOT3_DOS = {"ailes_voltaiques", "ailes_de_forge", "ailes_devoreuses", "ailes_des_coeurs", "carquois_des_coeurs"};
     static final String[] LOT3_COIFFES = {"capuche_devoreuse", "couronne_des_coeurs"};
 
     /**
@@ -245,6 +244,46 @@ final class DevSkinShowcase {
         if (t == n + 42) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 131 8", x0 + 2.2, y0, z0 - 14.6));
         if (t == n + 80) DevShowcase.shot(mc, "lot3_pnj_marchand_profil");
         if (t == n + 85) { mc.options.fov().set(70); DevShowcase.stop(mc); }
+    }
+
+    static final String[] PARASOLS = {"deco_parasol_rouge", "deco_parasol_rose", "deco_parasol_cyan", "deco_parasol_jaune"};
+
+    /** Vitrine -Pshowcase=parasols : les quatre parasols poses au sol (decors), vue d'ensemble, gros plan, puis le joueur debout sous la toile. */
+    static void parasols(Minecraft mc) {
+        int t = step(mc);
+        if (t < 0) return;
+        if (t > 40) { mc.player.setYBodyRot(mc.player.getYRot()); mc.player.yBodyRotO = mc.player.getYRot(); }
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY() + 50; z0 = Math.floor(mc.player.getZ()) + .5;   // estrade dans le ciel : fond degage
+        }
+        if (t == 20) {
+            cmd(mc, "time set noon"); cmd(mc, "weather clear");
+            cmd(mc, String.format(java.util.Locale.ROOT, "fill %d %d %d %d %d %d minecraft:grass_block", (int) x0 - 14, (int) y0 - 1, (int) z0 - 22, (int) x0 + 14, (int) y0 - 1, (int) z0 + 2));
+            cmd(mc, String.format(java.util.Locale.ROOT, "fill %d %d %d %d %d %d minecraft:air", (int) x0 - 14, (int) y0, (int) z0 - 22, (int) x0 + 14, (int) y0 + 6, (int) z0 + 2));
+        }
+        if (t == 25) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 180 0", x0, y0, z0));
+        if (t == 40) {
+            var server = mc.getSingleplayerServer();
+            String name = mc.player.getGameProfile().name();
+            server.execute(() -> {
+                var p = server.getPlayerList().getPlayerByName(name);
+                var sl = (net.minecraft.server.level.ServerLevel) p.level();
+                var o = net.minecraft.core.BlockPos.containing(x0, y0, z0 - 12);
+                for (int i = 0; i < PARASOLS.length; i++)
+                    sl.setBlock(o.offset((i - 1) * 4 - 2, 0, 0), com.mmorpg.registry.DecorBlocks.state(PARASOLS[i])
+                            .setValue(com.mmorpg.block.DecorModelBlock.FACING, net.minecraft.core.Direction.SOUTH), 3);
+            });
+        }
+        if (t == 45) { hud(mc, false); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 180 2", x0, y0 + 1, z0)); }
+        if (t == 90) DevShowcase.shot(mc, "parasols_ensemble");
+        if (t == 92) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 150 -6", x0 - 3, y0 + .5, z0 - 7.5));
+        if (t == 130) DevShowcase.shot(mc, "parasols_gros_plan");
+        if (t == 132) { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0 - 6 + .9, y0, z0 - 12 + 1.2)); }
+        if (t == 170) DevShowcase.shot(mc, "parasols_sous_la_toile");
+        if (t == 172) { mc.options.setCameraType(CameraType.FIRST_PERSON); cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 -70", x0 - 6 + .9, y0, z0 - 12 + 1.2)); }
+        if (t == 200) DevShowcase.shot(mc, "parasols_dessous");
+        if (t == 205) DevShowcase.stop(mc);
     }
 
     /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */

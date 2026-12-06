@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cosmetiques portes, lot 3 (06/12) : modeles originaux inspires des themes de packs fournis par l'utilisateur
-(ailes voltaiques, ailes de forge, ailes devoreuses, ailes et carquois des coeurs, ombrelles, capuche devoreuse, couronne des coeurs).
+(ailes voltaiques, ailes de forge, ailes devoreuses, ailes et carquois des coeurs, capuche devoreuse, couronne des coeurs ;
+les parasols sont des decors a poser : decors_lot3.py).
 Aucune geometrie ni texture n'est reprise des packs. Construits par construire_cosmetiques.py.
 
 Reperes (coordonnees Blockbench, y vers le haut, avant = -z) :
@@ -276,39 +277,6 @@ def carquois_des_coeurs():
     return p
 
 
-PARAPLUIES = {'rouge': ('rouge', 'creme'), 'rose': ('rose_chaos', 'creme'), 'cyan': ('turquoise', 'creme'), 'jaune': ('or', 'creme')}
-
-
-def ombrelle(couleur):
-    rampe, blanc = PARAPLUIES[couleur]
-    p = projet(f'ombrelle_{couleur}', 1229 + len(couleur), f'Ombrelle {couleur} : toile a pans alternes, baleines d\'argent, manche de bois a crosse, portee dans le dos.')
-    p.bone('ombrelle', (-3, -8, 3), 'racine', rot=(8, 0, -12))
-    O = 'ombrelle'
-    x0, y0, z0 = -3, -8, 3
-    p.cube(O, 'manche', (x0 - .5, y0, z0 - .5), (x0 + .5, y0 + 25, z0 + .5), ('bois', 'bois'), base=3.2)
-    p.cube(O, 'crosse0', (x0 - .5, y0 - 1, z0 - .5), (x0 + 2.5, y0, z0 + .5), ('bois', 'bois'), base=3.0)
-    p.cube(O, 'crosse1', (x0 + 2, y0, z0 - .5), (x0 + 3, y0 + 1.5, z0 + .5), ('bois', 'bois'), base=3.1)
-    p.cube(O, 'bague', (x0 - .75, y0 + 6, z0 - .75), (x0 + .75, y0 + 7, z0 + .75), OR, base=3.8)
-    cy = y0 + 22
-    # toile : quatre pans triangulaires inclines (pyramide basse), couleurs alternees, baleines d'argent sous les aretes
-    r, pente = 9, 20
-    h = r * math.tan(math.radians(pente))
-    n = int(2 * r * 4)
-    tri = [''.join('#' if abs(c + .5 - n / 2) <= rr + 1 else '.' for c in range(n)) for rr in range(n // 2)]
-    for j in range(4):
-        os_ = f'pan{j}'
-        p.bone(os_, (x0, cy + h, z0), O, rot=(0, 90 * j, 0))
-        p.cube(os_, f'toile{j}', (x0 - r, g(cy + h) - .25, z0), (x0 + r, g(cy + h), z0 + r), ('plan', rampe if j % 2 == 0 else blanc), base=3.2 if j % 2 == 0 else 3.6,
-               masque=tri, no_ao=True, rot=(pente, 0, 0), pivot=(x0, g(cy + h), z0), hide={'north', 'south', 'east', 'west'}, no_shadow=True)
-        os_b = f'baleine_os{j}'
-        p.bone(os_b, (x0, cy + h, z0), O, rot=(0, 45 + 90 * j, 0))
-        pb = math.degrees(math.atan(math.tan(math.radians(pente)) / math.sqrt(2)))
-        p.cube(os_b, f'baleine{j}', (x0 - .25, g(cy + h) - .75, z0), (x0 + .25, g(cy + h) - .25, z0 + 12.5), ARGENT, base=3.8, rot=(pb, 0, 0), pivot=(x0, g(cy + h), z0))
-        p.cube(os_b, f'embout{j}', (x0 - .5, g(cy + h) - 1, z0 + 12.25), (x0 + .5, g(cy + h), z0 + 13.25), OR, base=3.9, rot=(pb, 0, 0), pivot=(x0, g(cy + h), z0))
-    p.cube(O, 'pointe', (x0 - .75, g(cy + h) - .5, z0 - .75), (x0 + .75, g(cy + h) + 1.5, z0 + .75), OR, base=3.9)
-    return p
-
-
 # ====================================================================== COIFFE
 def capuche_devoreuse():
     p = projet('capuche_devoreuse', 1237, 'Capuche devoreuse : machoire de plante carnivore posee sur la tete, crocs d\'ivoire, gros yeux, feuilles.')
@@ -365,6 +333,5 @@ def couronne_des_coeurs():
 TOUS = {
     'ailes_voltaiques': ailes_voltaiques, 'ailes_de_forge': ailes_de_forge, 'ailes_devoreuses': ailes_devoreuses, 'ailes_des_coeurs': ailes_des_coeurs,
     'carquois_des_coeurs': carquois_des_coeurs,
-    **{f'ombrelle_{c}': (lambda c=c: ombrelle(c)) for c in PARAPLUIES},
     'capuche_devoreuse': capuche_devoreuse, 'couronne_des_coeurs': couronne_des_coeurs,
 }
