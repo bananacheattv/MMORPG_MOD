@@ -167,6 +167,12 @@ def faux_infernale():
             q = (mx - nx * o * -1, my - ny * o * -1)
             q = (mx + nx * o, my + ny * o)
             seg(p, f'barbe{k}', q, (q[0] - nx * 1.25 - ux * 1.25, q[1] - ny * 1.25 - uy * 1.25), .5, .5, RG, base=3.8)
+    # miroir en x : la lame passe de l'autre cote du manche (tenue en main : lame vers le bas, pas au-dessus de la tete)
+    for c in p.cubes:
+        c.frm[0], c.to[0] = -c.to[0], -c.frm[0]
+        c.pivot = (-c.pivot[0], c.pivot[1], c.pivot[2])
+        c.rot = (c.rot[0], -c.rot[1], -c.rot[2])
+        c.hide = {{'east': 'west', 'west': 'east'}.get(h, h) for h in c.hide}
     return p, 'sculpted_baton_archimage'
 
 
