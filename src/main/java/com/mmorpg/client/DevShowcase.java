@@ -1608,6 +1608,10 @@ public final class DevShowcase {
             DevSkinShowcase.phase(mc, MODE.equals("skins"));
             return;
         }
+        if (MODE.equals("skins_toutes")) {
+            DevSkinShowcase.skinsToutes(mc);
+            return;
+        }
         if (MODE.equals("parasols")) {
             DevSkinShowcase.parasols(mc);
             return;

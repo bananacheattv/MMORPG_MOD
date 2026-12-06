@@ -286,6 +286,62 @@ final class DevSkinShowcase {
         if (t == 205) DevShowcase.stop(mc);
     }
 
+    /**
+     * Vitrine -Pshowcase=skins_toutes : une apparence d'arme sur chaque famille d'arme (epee, baton, marteau, arc, y compris arc tendu
+     * en 3e et 1re personne), puis une apparence d'armure sur des armures de classes differentes.
+     */
+    static void skinsToutes(Minecraft mc) {
+        int t = step(mc);
+        if (t < 0) return;
+        if (t > 40) { mc.player.setYBodyRot(mc.player.getYRot()); mc.player.yBodyRotO = mc.player.getYRot(); }
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;
+        }
+        if (t == 20) { cmd(mc, "time set noon"); cmd(mc, "weather clear"); cmd(mc, "mmorpg cosmetique " + mc.player.getGameProfile().name() + " tous"); }
+        if (t == 30) cmd(mc, "mmorpg classe " + mc.player.getGameProfile().name() + " archer");   // l'arc ne se tend que pour sa classe
+        if (t > 32 && mc.gui.screen() != null) mc.gui.setScreen(null);                                        // offre de quete du tutoriel
+        String[] armes = {"epee_recrue", "baton_apprenti", "marteau_titan", "arc_chasseur"};
+        if (t == 40) {
+            hud(mc, false);
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
+            for (int i = 0; i < armes.length; i++) cmd(mc, "item replace entity @s hotbar." + i + " with mmorpg:" + armes[i]);
+            cmd(mc, "item replace entity @s inventory.0 with minecraft:arrow 64");
+            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(45);
+        }
+        if (t == 50) equip(Cosmetic.Category.ARMES, "lame_devoreuse");
+        for (int i = 0; i < armes.length; i++) {
+            int at = 55 + i * 30;
+            if (t == at) mc.player.getInventory().setSelectedSlot(i);
+            if (t == at + 25) DevShowcase.shot(mc, String.format("toutes_%d_%s", i, armes[i]));
+        }
+        int b = 55 + armes.length * 30;                 // arc tendu (la vraie pile tire, seul le modele change)
+        if (t == b) { mc.player.getInventory().setSelectedSlot(3); mc.options.keyUse.setDown(true); }
+        if (t == b + 20) DevShowcase.shot(mc, "toutes_5_arc_tendu_3e");
+        if (t == b + 22) { mc.options.setCameraType(CameraType.FIRST_PERSON); hud(mc, true); }   // sans HUD la main n'est pas dessinee
+        if (t == b + 35) DevShowcase.shot(mc, "toutes_6_arc_tendu_1re");
+        if (t == b + 36) equip(Cosmetic.Category.ARMES, "");
+        if (t == b + 44) DevShowcase.shot(mc, "toutes_7_arc_tendu_1re_sans_apparence");
+        if (t == b + 46) { mc.options.keyUse.setDown(false); hud(mc, false); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.player.getInventory().setSelectedSlot(5); equip(Cosmetic.Category.ARMES, ""); }
+        // apparence d'armure sur des armures de classes differentes
+        var sets = com.mmorpg.item.ItemDefs.SETS.values().stream().filter(a -> !a.id().startsWith("pvp_"))
+                .collect(java.util.stream.Collectors.toMap(a -> a.cls(), a -> a.id(), (x, y) -> x, java.util.LinkedHashMap::new)).values().stream().toList();
+        int a = b + 55;
+        for (int i = 0; i < sets.size(); i++) {
+            int at = a + 5 + i * 45;
+            if (t == at) {
+                equip(Cosmetic.Category.ARMURES, "");
+                for (int j = 0; j < 4; j++)
+                    cmd(mc, "item replace entity @s armor." + new String[]{"head", "chest", "legs", "feet"}[j] + " with mmorpg:" + sets.get(i) + "_" + com.mmorpg.item.ItemDefs.PIECES[j]);
+            }
+            if (t == at + 18) DevShowcase.shot(mc, String.format("toutes_armure_%d_%s_vraie", i, sets.get(i)));
+            if (t == at + 20) equip(Cosmetic.Category.ARMURES, "armure_paladin_solaire");
+            if (t == at + 40) DevShowcase.shot(mc, String.format("toutes_armure_%d_%s_apparence", i, sets.get(i)));
+        }
+        if (t == a + 5 + sets.size() * 45 + 5) { mc.options.fov().set(70); DevShowcase.stop(mc); }
+    }
+
     /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
     static void phase(Minecraft mc, boolean skinsOnly) {
         int t = step(mc);
