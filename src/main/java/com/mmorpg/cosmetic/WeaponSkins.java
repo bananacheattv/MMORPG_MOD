@@ -14,11 +14,23 @@ import java.util.Set;
  * art/refonte_3d/outils/construire_skins_armes.py) ; seules l'image en main et la vue a la premiere personne changent.
  */
 public final class WeaponSkins {
-    private static final Map<Cosmetic, Set<WeaponKind>> KINDS = Map.of(
-            Cosmetic.LAME_BRAISE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE),
-            Cosmetic.BATON_GIVRE, EnumSet.of(WeaponKind.STAFF),
-            Cosmetic.MARTEAU_SOLAIRE, EnumSet.of(WeaponKind.HAMMER),
-            Cosmetic.FAUX_INFERNALE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE, WeaponKind.STAFF, WeaponKind.HAMMER));
+    private static final Map<Cosmetic, Set<WeaponKind>> KINDS = Map.ofEntries(
+            Map.entry(Cosmetic.LAME_BRAISE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.BATON_GIVRE, EnumSet.of(WeaponKind.STAFF)),
+            Map.entry(Cosmetic.MARTEAU_SOLAIRE, EnumSet.of(WeaponKind.HAMMER)),
+            Map.entry(Cosmetic.FAUX_INFERNALE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE, WeaponKind.STAFF, WeaponKind.HAMMER)),
+            Map.entry(Cosmetic.LAME_DEVOREUSE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.HACHE_DEVOREUSE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.MARTEAU_DEVOREUR, EnumSet.of(WeaponKind.HAMMER)),
+            Map.entry(Cosmetic.FAUX_DEVOREUSE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE, WeaponKind.STAFF, WeaponKind.HAMMER)),
+            Map.entry(Cosmetic.LANCE_DEVOREUSE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.BATON_DEVOREUR, EnumSet.of(WeaponKind.STAFF)),
+            Map.entry(Cosmetic.LAME_DES_COEURS, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.HACHE_DES_COEURS, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.MARTEAU_DES_COEURS, EnumSet.of(WeaponKind.HAMMER)),
+            Map.entry(Cosmetic.LANCE_DES_COEURS, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)),
+            Map.entry(Cosmetic.BATON_DES_COEURS, EnumSet.of(WeaponKind.STAFF)),
+            Map.entry(Cosmetic.LAME_BIFIDE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE)));
 
     private WeaponSkins() {
     }

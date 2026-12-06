@@ -26,6 +26,8 @@ RAMPS = {
     'cheval_noir': ramp('#08080b', '#101015', '#18181f', '#22222b', '#2e2e3a', '#3e3e4e', '#54546a'),
     'argent': ramp('#2a2f3a', '#454c5a', '#68707f', '#9099a6', '#bcc3cc', '#e2e7ec', '#ffffff'),
     'lueur_violette': ramp('#3a0a6a', '#6a1ab0', '#9a40f0', '#c080ff', '#e8c8ff', '#ffffff'),
+    'lueur_rose': ramp('#5a0a34', '#a0185e', '#e0388c', '#ff70b4', '#ffc0de', '#ffffff'),
+    'lueur_cyan': ramp('#043a44', '#0a6e80', '#14a8c0', '#40e0f0', '#b0f8ff', '#ffffff'),
     # --- armures Archer (05/12)
     'cuir_vert': ramp('#0e1a10', '#18291a', '#233a24', '#305031', '#416a40', '#588652'),
     'cuir_noir': ramp('#09080b', '#131116', '#1d1a21', '#29252e', '#38333f', '#4c4654'),

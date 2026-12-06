@@ -179,6 +179,74 @@ final class DevSkinShowcase {
         if (t == 190) { mc.gui.setScreen(null); DevShowcase.stop(mc); }
     }
 
+    static final String[][] LOT3_ARMES = {
+            {"lame_devoreuse", "0"}, {"hache_devoreuse", "0"}, {"lance_devoreuse", "0"}, {"faux_devoreuse", "1"}, {"baton_devoreur", "1"}, {"marteau_devoreur", "2"},
+            {"lame_des_coeurs", "0"}, {"hache_des_coeurs", "0"}, {"lance_des_coeurs", "0"}, {"baton_des_coeurs", "1"}, {"marteau_des_coeurs", "2"}, {"lame_bifide", "0"}};
+    static final String[] LOT3_DOS = {"ailes_voltaiques", "ailes_de_forge", "ailes_devoreuses", "ailes_des_coeurs", "carquois_des_coeurs",
+            "ombrelle_rouge", "ombrelle_rose", "ombrelle_cyan", "ombrelle_jaune"};
+    static final String[] LOT3_COIFFES = {"capuche_devoreuse", "couronne_des_coeurs"};
+
+    /**
+     * Vitrine -Pshowcase=lot3 : les 12 apparences d'arme du lot 3 tenues en main (3e personne de face), les cosmetiques de dos (dos puis face),
+     * les coiffes (face), puis le PNJ marchand ambulant (index d'apparence 19).
+     */
+    static void lot3(Minecraft mc) {
+        int t = step(mc);
+        if (t < 0) return;
+        if (t > 40) { mc.player.setYBodyRot(mc.player.getYRot()); mc.player.yBodyRotO = mc.player.getYRot(); }   // immobile, le corps garde sinon jusqu'a 50 degres d'ecart avec la camera
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;
+        }
+        if (t == 20) { cmd(mc, "time set noon"); cmd(mc, "weather clear"); cmd(mc, "mmorpg cosmetique " + mc.player.getGameProfile().name() + " tous"); }
+        if (t == 40) {
+            hud(mc, false);
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
+            cmd(mc, "item replace entity @s hotbar.0 with mmorpg:epee_recrue");
+            cmd(mc, "item replace entity @s hotbar.1 with mmorpg:baton_apprenti");
+            cmd(mc, "item replace entity @s hotbar.2 with mmorpg:marteau_titan");
+            cmd(mc, "item replace entity @s hotbar.3 with minecraft:air");
+            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(50);
+        }
+        int a = 50;
+        for (int i = 0; i < LOT3_ARMES.length; i++) {
+            int at = a + i * 30;
+            if (t == at) { mc.player.getInventory().setSelectedSlot(Integer.parseInt(LOT3_ARMES[i][1])); equip(Cosmetic.Category.ARMES, LOT3_ARMES[i][0]); }
+            if (t == at + 25) DevShowcase.shot(mc, String.format("lot3_arme_%02d_%s", i, LOT3_ARMES[i][0]));
+        }
+        int d = a + LOT3_ARMES.length * 30;
+        if (t == d) { equip(Cosmetic.Category.ARMES, ""); mc.player.getInventory().setSelectedSlot(3); mc.options.fov().set(60); }
+        for (int i = 0; i < LOT3_DOS.length; i++) {
+            int at = d + 5 + i * 60;
+            if (t == at) { equip(Cosmetic.Category.DOS, LOT3_DOS[i]); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); }
+            if (t == at + 28) DevShowcase.shot(mc, String.format("lot3_dos_%02d_%s_dos", i, LOT3_DOS[i]));
+            if (t == at + 30) mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            if (t == at + 58) DevShowcase.shot(mc, String.format("lot3_dos_%02d_%s_face", i, LOT3_DOS[i]));
+        }
+        int c = d + 5 + LOT3_DOS.length * 60;
+        if (t == c) { equip(Cosmetic.Category.DOS, ""); mc.options.fov().set(40); }
+        for (int i = 0; i < LOT3_COIFFES.length; i++) {
+            int at = c + 5 + i * 60;
+            if (t == at) { equip(Cosmetic.Category.COIFFE, LOT3_COIFFES[i]); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); }
+            if (t == at + 28) DevShowcase.shot(mc, String.format("lot3_coiffe_%d_%s_face", i, LOT3_COIFFES[i]));
+            if (t == at + 30) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            if (t == at + 58) DevShowcase.shot(mc, String.format("lot3_coiffe_%d_%s_dos", i, LOT3_COIFFES[i]));
+        }
+        int n = c + 5 + LOT3_COIFFES.length * 60;
+        if (t == n) {
+            equip(Cosmetic.Category.COIFFE, "");
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.fov().set(60);
+            cmd(mc, String.format(java.util.Locale.ROOT, "summon mmorpg:pnj %.1f %.1f %.1f {NpcSkin:19,NoAI:1b,Rotation:[180f,0f]}", x0, y0, z0 - 16.5));
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 8", x0, y0, z0 - 20));
+        }
+        if (t == n + 40) DevShowcase.shot(mc, "lot3_pnj_marchand_face");
+        if (t == n + 42) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 131 8", x0 + 2.2, y0, z0 - 14.6));
+        if (t == n + 80) DevShowcase.shot(mc, "lot3_pnj_marchand_profil");
+        if (t == n + 85) { mc.options.fov().set(70); DevShowcase.stop(mc); }
+    }
+
     /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
     static void phase(Minecraft mc, boolean skinsOnly) {
         int t = step(mc);

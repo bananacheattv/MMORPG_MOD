@@ -177,6 +177,9 @@ def faux_infernale():
 
 
 ARMES = {'lame_braise': lame_braise, 'baton_givre': baton_givre, 'marteau_solaire': marteau_solaire, 'faux_infernale': faux_infernale}
+sys.path.insert(0, str(HERE / 'modeles'))
+from skins_lot2 import TOUS as LOT2  # noqa: E402  (sets devoreur / des coeurs, lame bifide)
+ARMES.update(LOT2)
 
 
 def construire(key, fn):
