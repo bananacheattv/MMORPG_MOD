@@ -70,6 +70,7 @@ public enum Cosmetic {
     LAME_BRAISE("lame_braise", "Lame de braise", Category.ARMES, -1, 0xFFE8402A, "Apparence d'épée ou de hache : lame d'obsidienne à cœur de braise, garde en ailes de dragon."),
     BATON_GIVRE("baton_givre", "Bâton du givre éternel", Category.ARMES, -1, 0xFF70B0FF, "Apparence de bâton : quatre griffes de glace autour d'un cristal lumineux."),
     MARTEAU_SOLAIRE("marteau_solaire", "Marteau solaire", Category.ARMES, -1, 0xFFFFD050, "Apparence de marteau : tête d'argent et d'orchidée frappée d'un soleil d'or."),
+    FAUX_INFERNALE("faux_infernale", "Faux infernale", Category.ARMES, -1, 0xFFA040E0, "Apparence d'épée, de hache, de bâton ou de marteau : grande faux au manche d'obsidienne, lame courbe au sillon violet, volute d'ivoire."),
     // apparences d'armure : panoplie complete dessinee a la place de l'armure portee (les statistiques restent celles de l'armure)
     ARMURE_PALADIN_SOLAIRE("armure_paladin_solaire", "Armure du Paladin solaire", Category.ARMURES, -1, 0xFFD048A8, "Plates d'orchidée et d'argent, heaume à cimier d'or, soleil sur le plastron."),
     ARMURE_BRAISE("armure_braise", "Armure de braise", Category.ARMURES, -1, 0xFFE0342A, "Obsidienne et écailles écarlates, heaume cornu, regard de braise."),

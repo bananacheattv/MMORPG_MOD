@@ -17,7 +17,8 @@ public final class WeaponSkins {
     private static final Map<Cosmetic, Set<WeaponKind>> KINDS = Map.of(
             Cosmetic.LAME_BRAISE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE),
             Cosmetic.BATON_GIVRE, EnumSet.of(WeaponKind.STAFF),
-            Cosmetic.MARTEAU_SOLAIRE, EnumSet.of(WeaponKind.HAMMER));
+            Cosmetic.MARTEAU_SOLAIRE, EnumSet.of(WeaponKind.HAMMER),
+            Cosmetic.FAUX_INFERNALE, EnumSet.of(WeaponKind.SWORD, WeaponKind.AXE, WeaponKind.STAFF, WeaponKind.HAMMER));
 
     private WeaponSkins() {
     }
@@ -39,6 +40,7 @@ public final class WeaponSkins {
     /** Familles couvertes, en clair (fiche du cosmetique). */
     public static String label(Cosmetic c) {
         var k = kinds(c);
+        if (k.size() > 3) return "Toutes les armes sauf les arcs";
         if (k.contains(WeaponKind.SWORD)) return "Épées et haches";
         if (k.contains(WeaponKind.STAFF)) return "Bâtons";
         if (k.contains(WeaponKind.HAMMER)) return "Marteaux";

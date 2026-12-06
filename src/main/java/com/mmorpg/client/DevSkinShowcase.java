@@ -148,6 +148,37 @@ final class DevSkinShowcase {
         if (t == fin + pages * 60 + 5) { mc.gui.setScreen(null); DevShowcase.stop(mc); }
     }
 
+    /** Vitrine -Pshowcase=faux : apparence « Faux infernale » sur un baton puis une epee (face, dos, 1re personne, garde-robe). */
+    static void faux(Minecraft mc) {
+        int t = step(mc);
+        if (t < 0) return;
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;
+        }
+        if (t == 20) { cmd(mc, "time set noon"); cmd(mc, "weather clear"); cmd(mc, "mmorpg cosmetique " + mc.player.getGameProfile().name() + " tous"); }
+        if (t == 40) {
+            hud(mc, false);
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
+            cmd(mc, "item replace entity @s hotbar.0 with mmorpg:baton_apprenti");
+            cmd(mc, "item replace entity @s hotbar.1 with mmorpg:epee_recrue");
+            mc.player.getInventory().setSelectedSlot(0);
+            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(50);
+        }
+        if (t == 50) equip(Cosmetic.Category.ARMES, "faux_infernale");
+        if (t == 80) DevShowcase.shot(mc, "faux_0_baton_face");
+        if (t == 82) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        if (t == 110) DevShowcase.shot(mc, "faux_1_baton_dos");
+        if (t == 112) { mc.options.setCameraType(CameraType.FIRST_PERSON); hud(mc, true); }
+        if (t == 130) DevShowcase.shot(mc, "faux_2_1re");
+        if (t == 132) { hud(mc, false); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.player.getInventory().setSelectedSlot(1); }
+        if (t == 160) DevShowcase.shot(mc, "faux_3_epee_face");
+        if (t == 162) { mc.options.fov().set(70); mc.gui.setScreen(new com.mmorpg.client.screen.CosmeticsScreen(Cosmetic.FAUX_INFERNALE)); }
+        if (t == 185) DevShowcase.shot(mc, "faux_4_garde_robe");
+        if (t == 190) { mc.gui.setScreen(null); DevShowcase.stop(mc); }
+    }
+
     /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
     static void phase(Minecraft mc, boolean skinsOnly) {
         int t = step(mc);

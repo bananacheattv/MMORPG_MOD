@@ -103,7 +103,74 @@ def marteau_solaire():
     return p, 'sculpted_marteau_titan'
 
 
-ARMES = {'lame_braise': lame_braise, 'baton_givre': baton_givre, 'marteau_solaire': marteau_solaire}
+def faux_infernale():
+    """Faux : long manche d'obsidienne bague de pourpre, bulbe ecarlate a joyau violet, volute d'ivoire,
+    grande lame courbe d'acier pale au fil d'argent, sillon violet lumineux, barbelures sur le dos, crochet arriere."""
+    import math
+    sys.path.insert(0, str(HERE / 'modeles'))
+    from kit_armes import seg, g
+    p = Project('skin_faux_infernale', density=4, kind='java', seed=839)
+    p.meta['y_corps'] = (0, 32)
+    p.bone('arme', (0, 0, 0))
+    OB = ('metal', 'obsidienne')
+    RG = ('metal', 'dragon_rouge')
+    IV = ('corne', 'ivoire')
+    LA = ('metal', 'acier')
+    FIL = ('metal', 'argent')
+    LV = ('uni', 'lueur_violette')
+    # talon, manche, poignee, bagues
+    p.cube('arme', 'talon', (-1, 0, -1), (1, 1.5, 1), RG, base=3.4)
+    p.cube('arme', 'talon_pointe', (-.5, -1.5, -.5), (.5, 0, .5), RG, base=3.9)
+    p.cube('arme', 'manche', (-.75, 1.5, -.75), (.75, 26, .75), OB, base=3.0)
+    p.cube('arme', 'poignee', (-1, 4, -1), (1, 9.5, 1), ('cuir', 'cuir_noir'), base=2.6, couture=False)
+    for i, y in enumerate((3.5, 9.5, 14, 18.5)):
+        p.cube('arme', f'bague{i}', (-1.25, y, -1.25), (1.25, y + .5, 1.25), RG, base=3.5)
+    p.cube('arme', 'manche_runes_lueur', (-.5, 15, -1), (.5, 17.5, 1), LV, base=4.2)
+    # bulbe ecarlate a joyau violet
+    p.cube('arme', 'bulbe', (-1.5, 21.5, -1.5), (1.5, 24, 1.5), RG, base=3.3)
+    p.cube('arme', 'bulbe_x', (-1.25, 21.25, -1.25), (1.25, 24.25, 1.25), RG, base=3.6, rot=(0, 45, 0), pivot=(0, 22.75, 0))
+    p.cube('arme', 'bulbe_joyau_lueur', (-.5, 22.25, -1.75), (.5, 23.25, 1.75), LV, base=4.4)
+    p.cube('arme', 'douille', (-1.25, 25.5, -1), (1.75, 28.5, 1), OB, base=3.4)
+    p.cube('arme', 'douille_bague', (-1.5, 25.25, -1.25), (2, 25.75, 1.25), RG, base=3.7)
+    # volute d'ivoire enroulee au sommet, cote dos
+    vol = [(0, 28.25), (-1.25, 29.75), (-2.75, 30.25), (-3.75, 29.25), (-3.5, 27.75), (-2.5, 27.5)]
+    for k, (a, b) in enumerate(zip(vol, vol[1:])):
+        seg(p, f'volute{k}', a, b, 1.25 - .1 * k, 1, IV, base=3.2 + .1 * k)
+    p.cube('arme', 'volute_coeur_lueur', (-3, 28.25, -.75), (-2.25, 29, .75), LV, base=4.3)
+    # crochet arriere
+    seg(p, 'crochet', (-1, 26.5), (-3.75, 25), 1, .75, RG, base=3.6)
+    seg(p, 'crochet_pointe', (-3.75, 25), (-4.5, 23.75), .5, .5, RG, base=3.9)
+    # grande lame courbe : axe, largeurs, fil interieur, sillon lumineux, barbelures du dos
+    pts = [(1, 27), (4, 28.25), (7.5, 28.25), (10.75, 27), (13.25, 24.75), (15, 21.75), (15.75, 18.5), (15.75, 16.25)]
+    larg = [3.5, 3.5, 3.25, 3, 2.5, 2, 1.25, .5]
+    centre = (8, 20)
+    for k in range(len(pts) - 1):
+        (ax, ay), (bx, by) = pts[k], pts[k + 1]
+        L = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        e = .35                                                    # recouvrement aux jointures
+        a, b = (ax - ux * e, ay - uy * e), (bx + ux * e, by + uy * e)
+        w = larg[k]
+        seg(p, f'lame{k}', a, b, w, .5, LA, base=3.1 + .05 * k)
+        nx, ny = -uy, ux                                           # normale vers l'interieur de la courbe
+        mx, my = (ax + bx) / 2, (ay + by) / 2
+        if (centre[0] - mx) * nx + (centre[1] - my) * ny < 0:
+            nx, ny = -nx, -ny
+        if w > .75:
+            o = w / 2
+            seg(p, f'lame_fil{k}', (a[0] + nx * o, a[1] + ny * o), (b[0] + nx * o, b[1] + ny * o), .75, .25, FIL, base=4.0)
+        if w >= 2:
+            o = -w / 2 + .75
+            seg(p, f'lame_sillon_lueur{k}', (ax + nx * o, ay + ny * o), (bx + nx * o, by + ny * o), .5, .75, LV, base=4.2)
+        if 1 <= k <= 4:                                            # barbelure sur le dos, vers l'arriere
+            o = -w / 2
+            q = (mx - nx * o * -1, my - ny * o * -1)
+            q = (mx + nx * o, my + ny * o)
+            seg(p, f'barbe{k}', q, (q[0] - nx * 1.25 - ux * 1.25, q[1] - ny * 1.25 - uy * 1.25), .5, .5, RG, base=3.8)
+    return p, 'sculpted_baton_archimage'
+
+
+ARMES = {'lame_braise': lame_braise, 'baton_givre': baton_givre, 'marteau_solaire': marteau_solaire, 'faux_infernale': faux_infernale}
 
 
 def construire(key, fn):
@@ -116,7 +183,11 @@ def construire(key, fn):
     tex.parent.mkdir(parents=True, exist_ok=True)
     tex.write_bytes(p.png_bytes())
     base = json.loads((ASSETS / f'models/item/{ref}.json').read_text(encoding='utf-8'))
-    j = vers_json(p, f'mmorpg:item/skins/skin_{key}', base)
+    try:
+        j = vers_json(p, f'mmorpg:item/skins/skin_{key}', base)
+    except ValueError:                     # angles libres (faux) : format d'objet 26.x, rotation quelconque
+        from construire_armes import vers_json as vers_json_libre
+        j = vers_json_libre(p, f'mmorpg:item/skins/skin_{key}', base)
     j['credit'] = 'Aeloria : apparence d\'arme (art/refonte_3d/outils/construire_skins_armes.py)'
     j.pop('render_type', None)
     for e in j['elements']:
@@ -128,5 +199,6 @@ def construire(key, fn):
 
 
 if __name__ == '__main__':
-    for k, fn in ARMES.items():
-        construire(k, fn)
+    choix = sys.argv[1:] or list(ARMES)
+    for k in choix:
+        construire(k, ARMES[k])

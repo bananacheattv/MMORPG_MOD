@@ -1608,6 +1608,10 @@ public final class DevShowcase {
             DevSkinShowcase.phase(mc, MODE.equals("skins"));
             return;
         }
+        if (MODE.equals("faux")) {
+            DevSkinShowcase.faux(mc);
+            return;
+        }
         if (MODE.startsWith("armes_")) {
             DevSkinShowcase.armes(mc, MODE.substring("armes_".length()));
             return;
