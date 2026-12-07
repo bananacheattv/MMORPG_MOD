@@ -134,6 +134,7 @@ public final class DevShowcase {
         if(MODE.equals("ui_frames")){DevUiFrames.tick(mc);return;}if(MODE.equals("debordements")){if(!pnjInit){pnjInit=true;DevUiFrames.overflowMode();}DevUiFrames.tick(mc);return;}if(MODE.equals("pnj_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.pnjMode();}DevUiFrames.tick(mc);return;}
         if(MODE.equals("outils_retires")){DevToolsRemoved.tick(mc);return;}
         if(MODE.equals("cible")){DevTargetCheck.tick(mc);return;}
+        if(MODE.equals("barre_vie")){DevMobPlates.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}
         if(MODE.equals("chat_canaux")){DevChatVisual.tick(mc);return;}

@@ -388,18 +388,71 @@ public final class MmoHud {
             frac = t.getHealth() / Math.max(1, t.getMaxHealth());
             hpText = Math.round(t.getHealth()) + " / " + Math.round(t.getMaxHealth());
         }
-        drawTarget(g, name, level, frac, hpText, bossFlag);
+        drawTarget(g, name, level, frac, hpText, bossFlag, t instanceof Player);
     }
 
     private static void drawTarget(GuiGraphicsExtractor g, String name, int level, float frac, String hpText, boolean bossFlag) {
-        int x = 0, y = 0, w = 168, h = 30;
+        drawTarget(g, name, level, frac, hpText, bossFlag, false);
+    }
+
+    private static void drawTarget(GuiGraphicsExtractor g, String name, int level, float frac, String hpText, boolean bossFlag, boolean player) {
+        String lv = level > 0 ? "Nv. " + level : "";
+        int lvColor = level > 0 ? Ui.levelColor(level, ClientData.DATA.level) : Ui.MUTED;
+        mobPlate(g, bossFlag ? MED_BOSS : player ? MED_PLAYER : MED_MOB, name, lv, plateNameColor(bossFlag, player), lvColor, frac, hpText, 168, 10, 1f);
+    }
+
+    // ------------------------------------------------------------------ plaque de vie (medaillon dore + nom + barre)
+
+    private static final net.minecraft.resources.Identifier MED_MOB = com.mmorpg.MMORPG.id("textures/gui/hud/medaillon_monstre.png");
+    private static final net.minecraft.resources.Identifier MED_BOSS = com.mmorpg.MMORPG.id("textures/gui/hud/medaillon_boss.png");
+    private static final net.minecraft.resources.Identifier MED_PLAYER = com.mmorpg.MMORPG.id("textures/gui/hud/medaillon_joueur.png");
+
+    private static int plateNameColor(boolean boss, boolean player) {
+        return boss ? 0xFFFF6A5A : player ? 0xFF9FD4FF : 0xFF8CF060;
+    }
+
+    private static int plateHeight(int barH) {
+        return 16 + barH + 4;
+    }
+
+    private static int plateWidth(Font f, String name, String lv, int barH) {
+        int m = plateHeight(barH) + 2;
+        return Math.max(96, m + 4 + f.width(name) + (lv.isEmpty() ? 0 : f.width(lv) + 6) + 8);
+    }
+
+    /** Plaque facon MMO : medaillon dore a gauche, nom en couleur, barre de vie arrondie avec reflet. Dessinee depuis l'origine. */
+    private static void mobPlate(GuiGraphicsExtractor g, net.minecraft.resources.Identifier medal, String name, String lv, int nameColor,
+                                 int lvColor, float frac, String hpText, int w, int barH, float a) {
         Font f = font();
-        int lvlColor = level > 0 ? Ui.levelColor(level, ClientData.DATA.level) : Ui.MUTED;
-        smallPanel(g, x, y, w, h, bossFlag ? 0xFFFF4040 : lvlColor);
-        String lv = level > 0 ? (bossFlag ? "☠ " : "") + "Nv. " + level : "";
-        g.text(f, f.plainSubstrByWidth(name, w - 16 - f.width(lv)), x + 6, y + 5, bossFlag ? 0xFFFF7070 : 0xFFFFFFFF, true);
-        g.text(f, lv, x + w - 6 - f.width(lv), y + 5, lvlColor, true);
-        Ui.bar(g, x + 6, y + 17, w - 12, 8, frac, 0xFFE84040, 0xFF7A1010, hpText);
+        frac = Math.max(0, Math.min(1, frac));
+        int h = plateHeight(barH);
+        int m = h + 2;
+        int px = m / 2;
+        Ui.rounded(g, px, 0, w - px, h, 7, Ui.alpha(0xFF3A3020, a));
+        Ui.rounded(g, px + 1, 1, w - px - 2, h - 2, 6, Ui.alpha(0xF00B0A12, a));
+        int tx = m + 3;
+        int lvW = lv.isEmpty() ? 0 : f.width(lv) + 6;
+        g.text(f, f.plainSubstrByWidth(name, w - tx - 6 - lvW), tx, 4, Ui.alpha(nameColor, a), true);
+        if (!lv.isEmpty()) g.text(f, lv, w - 7 - f.width(lv), 4, Ui.alpha(lvColor, a), true);
+        int bx = tx, by = 14, bw = w - tx - 7;
+        int fill = frac > 0.5f ? 0xFF4CC83A : frac > 0.25f ? 0xFFE0B030 : 0xFFE03A30;
+        int r = Math.max(1, barH / 2);
+        Ui.rounded(g, bx - 1, by - 1, bw + 2, barH + 2, r + 1, Ui.alpha(0xFF020203, a));
+        Ui.rounded(g, bx, by, bw, barH, r, Ui.alpha(0xFF1A2219, a));
+        int fw = Math.round(bw * frac);
+        if (fw > 0) {
+            Ui.rounded(g, bx, by, fw, barH, r, Ui.alpha(fill, a));
+            int hl = Math.max(1, barH / 3);
+            if (fw > 2 * r) {
+                g.fill(bx + r, by + 1, bx + fw - r, by + 1 + hl, Ui.alpha(Ui.mix(fill, 0xFFFFFFFF, 0.45f), a));
+                g.fill(bx + r, by + barH - 1, bx + fw - r, by + barH, Ui.alpha(Ui.mix(fill, 0xFF000000, 0.35f), a));
+            }
+        }
+        if (hpText != null && barH >= 9) {
+            int tw = f.width(hpText);
+            g.text(f, hpText, bx + (bw - tw) / 2, by + (barH - 8) / 2 + 1, Ui.alpha(0xFFFFFFFF, a), true);
+        }
+        Ui.icon(g, medal, 0, (h - m) / 2, m, 64, Ui.alpha(0xFFFFFFFF, a));
     }
 
     private static void aeloriaBoard(GuiGraphicsExtractor g, Minecraft mc) {
@@ -724,21 +777,15 @@ public final class MmoHud {
                 if (s == null) continue;
                 float fade = Math.max(0.25f, Math.min(1f, 1.4f - s[2] / 26f));
                 String name = e instanceof RpgMob rm ? BestiaryScreen.displayName(rm.mobKey()) : e.getName().getString();
-                String lv = "Nv." + md.level + " ";
+                String lv = "Nv." + md.level;
                 int lc = Ui.levelColor(md.level, ClientData.DATA.level);
+                int pw = plateWidth(f, name, lv, 5), ph = plateHeight(5);
+                float sc = 0.7f;
                 g.pose().pushMatrix();
-                g.pose().translate(s[0], s[1]);
-                g.pose().scale(0.75f, 0.75f);
-                int tw = f.width(lv + name);
-                g.fill(-tw / 2 - 2, -11, tw / 2 + 2, 0, Ui.alpha(0x90000000, fade));
-                g.text(f, lv, -tw / 2, -10, Ui.alpha(lc, fade), false);
-                g.text(f, name, -tw / 2 + f.width(lv), -10, Ui.alpha(0xFFFFFFFF, fade), false);
+                g.pose().translate(s[0] - pw * sc / 2f, s[1] - ph * sc + 4);
+                g.pose().scale(sc, sc);
+                mobPlate(g, md.boss ? MED_BOSS : MED_MOB, name, lv, plateNameColor(md.boss, false), lc, md.hpFraction(), null, pw, 5, fade);
                 g.pose().popMatrix();
-                int bw = 36;
-                int bx = (int) s[0] - bw / 2;
-                int by = (int) s[1] + 1;
-                g.fill(bx - 1, by - 1, bx + bw + 1, by + 3, Ui.alpha(0xFF000000, fade));
-                g.fill(bx, by, bx + (int) (bw * md.hpFraction()), by + 2, Ui.alpha(md.hpFraction() > 0.5f ? 0xFF40D040 : md.hpFraction() > 0.25f ? 0xFFE0C030 : 0xFFE03030, fade));
             }
         }
         dummyPanels(g, mc, w, h, partial);
