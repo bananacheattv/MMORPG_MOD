@@ -3,9 +3,9 @@
 <style>
 @font-face{font-family:Inter;src:url(../../../site/assets/fonts/inter-latin-wght.woff2) format('woff2');font-weight:100 900}
 @font-face{font-family:Cinzel;src:url(../../../site/assets/fonts/cinzel-latin-wght.woff2) format('woff2');font-weight:400 900}
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07040f}
+html,body{margin:0;width:var(--W,1080px);height:var(--H,1920px);overflow:hidden;background:#07040f}
 #stage{position:absolute;inset:0;overflow:hidden}
-.layer{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.layer{position:absolute;inset:0;width:var(--W,1080px);height:var(--H,1920px);object-fit:cover;transform-origin:50% 50%;will-change:transform}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #vignette{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(4,2,12,.55) 100%),
@@ -16,6 +16,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07040f
   letter-spacing:-.5px;line-height:1.02;text-transform:uppercase;
   -webkit-text-stroke:0;paint-order:stroke fill;
   text-shadow:0 0 2px #000,0 6px 0 rgba(0,0,0,.85),0 10px 30px rgba(0,0,0,.75)}
+.cap.cz{font-family:Cinzel;font-weight:800;letter-spacing:.08em;color:#f3e7c9;text-shadow:0 0 30px rgba(150,90,255,.55),0 6px 24px #000}
 .cap .w{display:inline-block;margin:0 .12em;transform-origin:50% 70%}
 .cap .hl{color:#ffcf4a;text-shadow:0 0 2px #2a1600,0 6px 0 rgba(40,15,0,.9),0 0 34px rgba(255,190,60,.55)}
 .cap .vi{color:#c9a6ff;text-shadow:0 0 2px #12002a,0 6px 0 rgba(20,0,40,.9),0 0 34px rgba(160,100,255,.6)}
@@ -67,12 +68,12 @@ function renderCaps(t){
     let words=c.text.split(' ');let i=0;
     const per=c.per??.09;
     const lines=words.map(w=>{
-      const k=i++;const wt=lt-k*per; if(wt<0&&!c.all)return `<span class="w" style="opacity:0">${w.replace(/[*_]/g,'')}</span>`;
+      const k=i++;const wt=lt-(c.wt?c.wt[k]:k*per); if(wt<0&&!c.all)return `<span class="w" style="opacity:0">${w.replace(/[*_]/g,'')}</span>`;
       const s=c.all?1:outBack(wt/.18); const op=c.all?1:clamp(wt/.06,0,1);
       let cls='w';let txt=w.replace(/[*_]/g,''); if(w.startsWith('*'))cls+=' hl'; if(w.startsWith('_'))cls+=' vi';
       return `<span class="${cls}" style="opacity:${op};transform:scale(${.4+.6*s})">${txt}</span>`}).join(' ');
     const fade=clamp(out/.12,0,1);
-    html+=`<div class="cap" style="top:${y}px;font-size:${size}px;opacity:${fade}">${lines}</div>`;
+    html+=`<div class="cap${c.cz?' cz':''}" style="letter-spacing:${c.cz?(.08+.06*clamp(lt/(c.t1-c.t0),0,1)).toFixed(3)+'em':''};top:${y}px;font-size:${size}px;opacity:${fade*(c.cz?clamp(lt/.35,0,1):1)}">${lines}</div>`;
     if(c.chip){const ct=lt-.15;const s=outBack(ct/.25);html+=`<div class="chip" style="top:${c.chipY??(y-100)}px;opacity:${clamp(ct/.1,0,1)*fade};transform:translateX(-50%) scale(${.5+.5*s})">${c.chip}</div>`}
   }
   box.innerHTML=html;
@@ -80,8 +81,9 @@ function renderCaps(t){
 window.renderFrame=async function(n){
   const t=n/FPS;
   const [s,lt,start]=segAt(t);
-  const src=s.ui?s.ui:frameSrc(s,lt);
-  if(s.layout==='card'||s.ui){
+  const src=s.black?null:(s.ui?s.ui:frameSrc(s,lt));
+  if(s.black){$('A').style.opacity=0;$('BG').style.opacity=0;$('CARD').style.opacity=0;}
+  else if(s.layout==='card'||s.ui){
     await load($('BG'),src);await load($('CARD'),src);
     $('A').style.opacity=0;$('BG').style.opacity=1;$('CARD').style.opacity=1;
     const u=lt/s.dur, k=outBack(lt/.35);
@@ -103,6 +105,10 @@ window.renderFrame=async function(n){
   $('grade').style.opacity=o&&t>=o.t0?0:.22;
   return true;
 }
-window.setTimeline=tl=>{T=tl};
+window.setTimeline=tl=>{T=tl;const r=document.documentElement.style;r.setProperty('--W',(tl.w||1080)+'px');r.setProperty('--H',(tl.h||1920)+'px');
+  if(tl.wmTop!=null)$('wm').style.top=tl.wmTop+'px'; if(tl.wmH)$('wm').style.height=tl.wmH+'px';
+  if(tl.cardLeft!=null){$('CARD').style.left=tl.cardLeft+'px';$('CARD').style.width=tl.cardW+'px'}
+  if(tl.outroW)$('outro').querySelector('img').style.width=tl.outroW+'px'; if(tl.outroPad!=null)$('outro').style.paddingBottom=tl.outroPad+'px';
+  if(tl.subSize)$('outroSub').style.fontSize=tl.subSize+'px';};
 </script>
 </body></html>

@@ -1,0 +1,12 @@
+[
+{"out":"../sortie/shorts/01_hub.png","clip":"drone","in":2.5,"l1":"Une *citadelle","l2":"au-dessus du vide","chip":"Aeloria · Minecraft"},
+{"out":"../sortie/shorts/02_classes.png","clip":"classe_guerrier","in":2.0,"l1":"Quelle *classe ?","l2":"Guerrier · Mage · Archer · Paladin","chip":"Niveau 100"},
+{"out":"../sortie/shorts/03_boss.png","clip":"boss","in":2.2,"l1":"Boss en *4 phases","l2":"Tu tiens combien ?","chip":"Seigneur Ignis"},
+{"out":"../sortie/shorts/04_mage.png","clip":"classe_mage","in":2.0,"l1":"Le *mage","l2":"des dégâts énormes","chip":"Bâton de l'Archimage"},
+{"out":"../sortie/shorts/05_montures.png","clip":"dragon","in":1.5,"l1":"*27 montures","l2":"même un dragon","chip":"Lion · Mammouth · Griffon"},
+{"out":"../sortie/shorts/06_caisses.png","clip":"caisses","in":1.2,"l1":"Caisse *mythique","l2":"qu'est-ce qui va sortir ?","chip":"7 caisses"},
+{"out":"../sortie/shorts/07_armures.png","clip":"armures","in":0.3,"l1":"*36 panoplies","l2":"laquelle tu choisis ?","chip":"Armures 3D"},
+{"out":"../sortie/shorts/08_bestiaire.png","clip":"boss_titan","in":2.0,"l1":"*+40 monstres","l2":"lequel te fait peur ?","chip":"Bestiaire 3D"},
+{"out":"../sortie/shorts/09_style.png","clip":"ailes","in":1.0,"l1":"Ton *style","l2":"familiers · ailes · auras","chip":"Cosmétiques"},
+{"out":"../sortie/shorts/10_tout.png","clip":"boss","in":2.2,"l1":"Un *vrai *MMORPG","l2":"dans Minecraft","chip":"Boss · Donjons · Guildes"}
+]

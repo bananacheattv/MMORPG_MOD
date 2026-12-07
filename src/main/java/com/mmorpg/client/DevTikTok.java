@@ -303,6 +303,8 @@ final class DevTikTok {
     private static void cleanup(MinecraftServer srv) {
         var lv = HubData.get(srv).level(srv);
         if (lv != null) hubCmd(srv, lv, "kill @e[tag=tiktok]");
+        // les montures d'exposition ignorent /kill : on les retire directement
+        if (lv != null) { var gone = new java.util.ArrayList<net.minecraft.world.entity.Entity>(); for (var e : lv.getAllEntities()) if (e.entityTags().contains("tiktok")) gone.add(e); gone.forEach(net.minecraft.world.entity.Entity::discard); }
         var sp = srv.getPlayerList().getPlayers().getFirst();
         com.mmorpg.server.MountManager.despawn(sp);
     }
@@ -517,6 +519,126 @@ final class DevTikTok {
                     double e = ease(u);
                     return new Pose(rel(-4.5 + 9 * e, 2.5, -64.2), rel(-4 + 8 * e, .9, -69.5), 60);
                 }));
+        // ===== plans supplementaires (shorts + bande-annonce) =====
+        String[][] classes = {{"guerrier", "valkyrie", "epee_roi_dragon"}, {"mage", "eternel_arcanes", "baton_archimage"},
+                {"archer", "sentinelle_astrale", "arc_aube_divine"}, {"tank", "egide_divine", "marteau_egide"}};
+        for (String[] c : classes) {
+            add.accept(new Shot("classe_" + c[0], 4).setup(160)
+                    .at(2, (mc, srv, lv, sp, o) -> {
+                        String me = sp.getName().getString();
+                        server(srv, "mmorpg classe " + me + " " + c[0]);
+                        server(srv, "gamemode survival " + me);
+                        armor(srv, me, c[1], c[2]);
+                        pet(sp, ""); cosmetic(sp, com.mmorpg.cosmetic.Cosmetic.Category.AILES, ""); cosmetic(sp, com.mmorpg.cosmetic.Cosmetic.Category.AURA, "");
+                        tp(sp, lv, rel(0, 0, 30), 0, 0);
+                    })
+                    .tick((mc, t, u) -> {
+                        int ft = (int) Math.round(t * 20);
+                        if (c[0].equals("archer")) mc.options.keyUse.setDown(ft > 20 && ft < 70);
+                        else if (ft == 40) mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+                        if (u >= 1) mc.options.keyUse.setDown(false);
+                    })
+                    .cam((t, u) -> {
+                        double e = ease(u);
+                        Vec3 c0 = rel(0, 0, 30);
+                        return new Pose(orbit(c0, 3.4 - .9 * e, 35 - 70 * e, .7 + .6 * e), c0.add(0, 1.2, 0), 60);
+                    }));
+        }
+        String[] sets = {"dieu_guerre", "avatar_arcanique", "sylvestre", "titan", "valkyrie", "eternel_arcanes", "sentinelle_astrale", "egide_divine"};
+        add.accept(new Shot("armures", 8).setup(160)
+                .at(2, (mc, srv, lv, sp, o) -> {
+                    String me = sp.getName().getString();
+                    server(srv, "gamemode survival " + me);
+                    armor(srv, me, sets[0], "");
+                    pet(sp, ""); cosmetic(sp, com.mmorpg.cosmetic.Cosmetic.Category.AILES, ""); cosmetic(sp, com.mmorpg.cosmetic.Cosmetic.Category.AURA, "");
+                    tp(sp, lv, rel(0, 0, 30), 0, 0);
+                })
+                .tick((mc, t, u) -> {
+                    int ft = (int) Math.round(t * 20);
+                    if (ft % 20 == 0 && ft / 20 < sets.length) { String me = mc.player.getName().getString(); var srv = mc.getSingleplayerServer(); String set = sets[ft / 20]; srv.execute(() -> armor(srv, me, set, "")); }
+                })
+                .cam((t, u) -> {
+                    Vec3 c0 = rel(0, 0, 30);
+                    return new Pose(orbit(c0, 3.0, -20 + 360 * u, 1.2), c0.add(0, 1.1, 0), 60);
+                }));
+        String[] mounts = {"lion_dore", "mammouth", "griffon_crepuscule", "elephant_guerre", "dragon_braise", "felin_vide", "tortue_forteresse", "hippogriffe"};
+        add.accept(new Shot("montures", 6).setup(160)
+                .at(2, (mc, srv, lv, sp, o) -> { server(srv, "gamemode creative " + sp.getName().getString()); tp(sp, lv, rel(0, 0, -58), 180, 0); })
+                .at(20, (mc, srv, lv, sp, o) -> {
+                    for (int i = 0; i < mounts.length; i++) {
+                        var type = com.mmorpg.mount.MountType.byId(mounts[i]);
+                        var m = new com.mmorpg.entity.MountEntity(com.mmorpg.registry.ModEntities.MOUNTS.get(type).get(), lv);
+                        Vec3 p = rel(-19 + i * 5.4, 0, -80 + (i % 2) * 2);
+                        m.snapTo(p.x, p.y, p.z, -30, 0); m.setYHeadRot(-30); m.yBodyRot = -30;
+                        m.setDisplay(); m.addTag("tiktok"); lv.addFreshEntity(m);
+                    }
+                })
+                .cam((t, u) -> {
+                    double e = ease(u);
+                    return new Pose(rel(-20 + 38 * e, 3.4, -69.5), rel(-18.5 + 36 * e, 2.2, -80), 62);
+                }));
+        String[] pets = {"feu_follet", "slime", "chouette", "loup_spectral", "golem", "fee", "phenix", "dragonnet"};
+        add.accept(new Shot("familiers", 5).setup(160)
+                .at(2, (mc, srv, lv, sp, o) -> { server(srv, "gamemode creative " + sp.getName().getString()); pet(sp, ""); tp(sp, lv, rel(0, 0, -58), 180, 0); })
+                .at(20, (mc, srv, lv, sp, o) -> {
+                    for (int i = 0; i < pets.length; i++) {
+                        var pe = new com.mmorpg.entity.PetEntity(com.mmorpg.registry.ModEntities.PET.get(), lv);
+                        Vec3 p = rel(-5.6 + i * 1.6, 0, -72);
+                        pe.snapTo(p.x, p.y, p.z, 0, 0); pe.displayOnly(com.mmorpg.pet.PetType.byId(pets[i]), 0); pe.addTag("tiktok"); lv.addFreshEntity(pe);
+                    }
+                })
+                .cam((t, u) -> {
+                    double e = ease(u);
+                    return new Pose(rel(-6.2 + 12.4 * e, 1.05, -69.6), rel(-5.6 + 11.2 * e, .45, -72), 54);
+                }));
+        String[] wings = {"ailes_dragon", "ailes_angeliques", "ailes_demoniaques", "ailes_phenix", "ailes_voltaiques", "ailes_celestes"};
+        add.accept(new Shot("ailes", 5).setup(160)
+                .at(2, (mc, srv, lv, sp, o) -> {
+                    String me = sp.getName().getString();
+                    server(srv, "gamemode survival " + me);
+                    armor(srv, me, "valkyrie", "");
+                    cosmetic(sp, com.mmorpg.cosmetic.Cosmetic.Category.AURA, "aura_arcane");
+                    cosmetic(sp, com.mmorpg.cosmetic.Cosmetic.Category.AILES, wings[0]);
+                    tp(sp, lv, rel(0, 0, 30), 0, 0);
+                })
+                .tick((mc, t, u) -> {
+                    int ft = (int) Math.round(t * 20);
+                    if (ft % 16 == 0 && ft / 16 < wings.length) { var srv = mc.getSingleplayerServer(); String w = wings[ft / 16]; srv.execute(() -> cosmetic(srv.getPlayerList().getPlayers().getFirst(), com.mmorpg.cosmetic.Cosmetic.Category.AILES, w)); }
+                })
+                .cam((t, u) -> {
+                    Vec3 c0 = rel(0, 0, 30);
+                    return new Pose(orbit(c0, 3.6, 150 + 60 * ease(u), 1.5), c0.add(0, 1.3, 0), 60);
+                }));
+        String[] mobs2 = {"wyrm_boreal", "roi_cryptes", "momie_dunes", "oeil_chaos", "chevalier_fracture", "morghul", "seigneur_squelette"};
+        add.accept(new Shot("bestiaire2", 4.5).setup(160)
+                .at(2, (mc, srv, lv, sp, o) -> { server(srv, "gamemode creative " + sp.getName().getString()); tp(sp, lv, rel(0, 0, -58), 180, 0); })
+                .at(20, (mc, srv, lv, sp, o) -> { for (int i = 0; i < mobs2.length; i++) summon(srv, lv, "mmorpg:" + mobs2[i], rel(-15 + i * 5, 0, -83 + (i % 2) * 2.5), 0, "NoAI:1b,PersistenceRequired:1b"); })
+                .cam((t, u) -> {
+                    double e = ease(u);
+                    return new Pose(rel(-16 + 32 * e, 3.2, -69), rel(-15 + 30 * e, 2.4, -82), 62);
+                }));
+        for (String[] b : new String[][]{{"titan_glace", "titan"}, {"avatar_neant", "neant"}}) {
+            add.accept(new Shot("boss_" + b[1], 5).setup(200)
+                    .at(2, hero)
+                    .at(6, (mc, srv, lv, sp, o) -> { pet(sp, ""); tp(sp, lv, rel(0, 0, -62), 180, 0); })
+                    .at(40, (mc, srv, lv, sp, o) -> summon(srv, lv, "mmorpg:" + b[0], rel(0, 0, -78), 0, ""))
+                    .tick((mc, t, u) -> {
+                        int ft = (int) Math.round(t * 20);
+                        var boss = nearest(mc, b[0]);
+                        if (boss != null) {
+                            Vec3 d = boss.position().subtract(mc.player.position());
+                            mc.player.setYRot((float) Math.toDegrees(-Math.atan2(d.x, d.z)));
+                            if (ft % 14 == 7 && d.length() < 6) { mc.gameMode.attack(mc.player, boss); mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false); }
+                        }
+                    })
+                    .cam((t, u) -> {
+                        double e = ease(u);
+                        var boss = nearest(Minecraft.getInstance(), b[0]);
+                        Vec3 p = Minecraft.getInstance().player.position();
+                        Vec3 bb = boss != null ? boss.position() : rel(0, 0, -78);
+                        return new Pose(p.add(-2.2 + .8 * e, 2.6, 7.5 - 2 * e), lerp(bb.add(0, 3.6, 0), p.add(bb).scale(.5).add(0, 2.8, 0), e), 66);
+                    }));
+        }
         // 7. final : la camera recule du chateau jusqu'au ciel
         add.accept(new Shot("final", 5).setup(140)
                 .at(2, (mc, srv, lv, sp, o) -> { server(srv, "gamemode spectator " + sp.getName().getString()); tp(sp, lv, rel(-20, -40, -20), 0, 0); })
