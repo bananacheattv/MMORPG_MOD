@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path');
   const total = Math.round(tl.segments.reduce((a, s) => a + s.dur, 0) * 30);
   const from = +(process.argv[5] || 0), to = +(process.argv[6] || total);
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const page = await browser.newPage({ viewport: { width: tl.w || 1080, height: tl.h || 1920 } });
   await page.goto('file://' + path.resolve(__dirname, 'index.html'));
   await page.evaluate(tl => window.setTimeline(tl), tl);
   await page.evaluate(() => document.fonts.ready);
