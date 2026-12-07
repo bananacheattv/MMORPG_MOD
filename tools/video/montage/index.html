@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../../../site/assets/fonts/inter-latin-wght.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Cinzel;src:url(../../../site/assets/fonts/cinzel-latin-wght.woff2) format('woff2');font-weight:400 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07040f}
+#stage{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(4,2,12,.55) 100%),
+  linear-gradient(180deg,rgba(6,3,16,.55) 0%,rgba(6,3,16,0) 16%,rgba(6,3,16,0) 72%,rgba(6,3,16,.6) 100%)}
+#grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(180deg,#5b2bbf 0%,#000 50%,#d9a53b 100%);opacity:.22}
+#wm{position:absolute;top:150px;left:50%;transform:translateX(-50%);height:74px;opacity:.95;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-family:Inter;font-weight:900;color:#fff;
+  letter-spacing:-.5px;line-height:1.02;text-transform:uppercase;
+  -webkit-text-stroke:0;paint-order:stroke fill;
+  text-shadow:0 0 2px #000,0 6px 0 rgba(0,0,0,.85),0 10px 30px rgba(0,0,0,.75)}
+.cap .w{display:inline-block;margin:0 .12em;transform-origin:50% 70%}
+.cap .hl{color:#ffcf4a;text-shadow:0 0 2px #2a1600,0 6px 0 rgba(40,15,0,.9),0 0 34px rgba(255,190,60,.55)}
+.cap .vi{color:#c9a6ff;text-shadow:0 0 2px #12002a,0 6px 0 rgba(20,0,40,.9),0 0 34px rgba(160,100,255,.6)}
+.chip{position:absolute;left:50%;transform:translateX(-50%);font-family:Inter;font-weight:800;font-size:40px;color:#1a0b33;
+  background:linear-gradient(180deg,#ffe08a,#f1b53a);padding:12px 30px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:260px;opacity:0}
+#outro img{width:900px;filter:drop-shadow(0 0 40px rgba(150,90,255,.6))}
+.sub{font-family:Cinzel;font-weight:700;color:#f3e7c9;font-size:58px;letter-spacing:4px;text-align:center;text-shadow:0 4px 20px #000}
+.bar{position:absolute;left:0;bottom:0;height:10px;background:linear-gradient(90deg,#8d5cff,#ffcf4a)}
+</style></head>
+<body>
+<div id="stage">
+  <img id="A" class="layer"><img id="BG" class="layer" style="opacity:0;filter:blur(28px) brightness(.45) saturate(1.3);transform:scale(1.15)"><img id="CARD" style="position:absolute;left:40px;width:1000px;top:640px;border-radius:28px;opacity:0;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 3px rgba(255,207,74,.55);transform-origin:50% 50%">
+  <div id="grade"></div>
+  <div id="vignette"></div>
+  <div id="dim" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(20,8,40,.35),rgba(5,2,12,.85));opacity:0"></div>
+  <div id="caps"></div>
+  <div id="outro"><img src="aeloria_logo_clean.png"><div class="sub" id="outroSub"></div></div>
+  <img id="wm" src="aeloria_logo_clean.png">
+  <div id="flash"></div>
+</div>
+<script>
+let T=null;            // timeline injecte par render.js
+const FPS=30;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+const outBack=u=>{u=clamp(u,0,1);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const outCubic=u=>1-Math.pow(1-clamp(u,0,1),3);
+function load(img,src){return new Promise(r=>{if(img.dataset.src===src)return r();img.onload=()=>r();img.onerror=()=>r();img.dataset.src=src;img.src=src;})}
+function segAt(t){let acc=0;for(const s of T.segments){if(t<acc+s.dur)return [s,t-acc,acc];acc+=s.dur}const s=T.segments[T.segments.length-1];return [s,s.dur-1e-3,acc-s.dur]}
+function frameSrc(s,lt){const n=Math.min(s.frames-1,Math.max(0,Math.round((s.in+lt*(s.speed||1))*FPS)));return `frames/${s.clip}/${String(n+1).padStart(5,'0')}.jpg`}
+function camTransform(s,lt){
+  const u=lt/s.dur; const z=s.zoom||[1,1]; let sc=z[0]+(z[1]-z[0])*ease(u);
+  let x=0,y=0,rot=0;
+  if(s.pan){x=s.pan[0]*(u-.5);y=s.pan[1]*(u-.5)}
+  // coup de zoom a l'entree du plan
+  const p=s.punch??0.12; if(p>0&&lt<.3){sc*=1+p*(1-outCubic(lt/.3))}
+  // tremblement (impacts)
+  for(const h of (s.shake||[])){const d=lt-h;if(d>=0&&d<.35){const a=(1-d/.35)*18;x+=Math.sin(d*90)*a;y+=Math.cos(d*77)*a;rot+=Math.sin(d*60)*a*.04}}
+  return `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`;
+}
+function renderCaps(t){
+  const box=$('caps');let html='';
+  for(const c of T.captions){
+    if(t<c.t0||t>=c.t1)continue;
+    const lt=t-c.t0, out=c.t1-t;
+    const y=c.y??1180, size=c.size??104;
+    let words=c.text.split(' ');let i=0;
+    const per=c.per??.09;
+    const lines=words.map(w=>{
+      const k=i++;const wt=lt-k*per; if(wt<0&&!c.all)return `<span class="w" style="opacity:0">${w.replace(/[*_]/g,'')}</span>`;
+      const s=c.all?1:outBack(wt/.18); const op=c.all?1:clamp(wt/.06,0,1);
+      let cls='w';let txt=w.replace(/[*_]/g,''); if(w.startsWith('*'))cls+=' hl'; if(w.startsWith('_'))cls+=' vi';
+      return `<span class="${cls}" style="opacity:${op};transform:scale(${.4+.6*s})">${txt}</span>`}).join(' ');
+    const fade=clamp(out/.12,0,1);
+    html+=`<div class="cap" style="top:${y}px;font-size:${size}px;opacity:${fade}">${lines}</div>`;
+    if(c.chip){const ct=lt-.15;const s=outBack(ct/.25);html+=`<div class="chip" style="top:${c.chipY??(y-100)}px;opacity:${clamp(ct/.1,0,1)*fade};transform:translateX(-50%) scale(${.5+.5*s})">${c.chip}</div>`}
+  }
+  box.innerHTML=html;
+}
+window.renderFrame=async function(n){
+  const t=n/FPS;
+  const [s,lt,start]=segAt(t);
+  const src=s.ui?s.ui:frameSrc(s,lt);
+  if(s.layout==='card'||s.ui){
+    await load($('BG'),src);await load($('CARD'),src);
+    $('A').style.opacity=0;$('BG').style.opacity=1;$('CARD').style.opacity=1;
+    const u=lt/s.dur, k=outBack(lt/.35);
+    const ry=(s.tilt??10)*(1-2*u), sc=(.86+.14*k)*(1+.05*u);
+    $('CARD').style.top=(s.cardY??620)+'px';
+    $('CARD').style.transform=`perspective(1600px) rotateY(${ry}deg) rotateX(${3-3*u}deg) scale(${sc})`;
+  }else{
+    await load($('A'),src);
+    $('A').style.opacity=1;$('BG').style.opacity=0;$('CARD').style.opacity=0;
+    $('A').style.transform=camTransform(s,lt);
+    $('A').style.filter=s.filter||'saturate(1.12) contrast(1.06)';
+  }
+  // flash blanc aux coupes
+  let fl=0;const d=lt; if(s.flash!==false&&start>0&&d<.12)fl=(1-d/.12)*(s.flashA??.75);
+  $('flash').style.opacity=fl;
+  renderCaps(t);
+  // outro
+  const o=T.outro; if(o&&t>=o.t0){const u=(t-o.t0);$('outro').style.opacity=clamp(u/.4,0,1);$('dim').style.opacity=clamp(u/.6,0,1);$('outro').querySelector('img').style.transform=`scale(${.85+.15*outBack(u/.6)})`;$('outroSub').innerHTML=o.sub;$('wm').style.opacity=0}else{$('dim').style.opacity=0;$('outro').style.opacity=0;$('wm').style.opacity=T.wm===false?0:.95}
+  $('grade').style.opacity=o&&t>=o.t0?0:.22;
+  return true;
+}
+window.setTimeline=tl=>{T=tl};
+</script>
+</body></html>

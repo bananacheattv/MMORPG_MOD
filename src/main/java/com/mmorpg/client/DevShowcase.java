@@ -38,7 +38,7 @@ public final class DevShowcase {
     private static int jobTick;
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
-        if (!ENABLED) return;
+        if (!ENABLED || MODE.equals("tiktok")) return;
         Minecraft mc = Minecraft.getInstance();
         if (MODE.equals("startup_check")) {
             if (!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen || mc.gui.screen() instanceof com.mmorpg.client.screen.AeloriaTitleScreen) || mc.gui.overlay()!=null) return;
