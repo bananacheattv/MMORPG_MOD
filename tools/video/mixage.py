@@ -1,9 +1,9 @@
 import os
-# mixage.py (MUSIC=donjon_boss.ogg START=0 MVOL=3.2 pour la v2) video_muette.mp4 sortie.mp4 : musique + bruitages calés sur le montage
+# mixage.py (v3 : MUSIC=/chemin/trailer.wav START=0 MVOL=1.2 ; sans musique : MVOL=0) video_muette.mp4 sortie.mp4 : musique + bruitages calés sur le montage
 import subprocess, sys
 S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/main/resources/assets/mmorpg/sounds/')
 import os
-music=S+'music/'+os.environ.get('MUSIC','aeloria_theme.ogg'); start=float(os.environ.get('START','40')); dur=29.6
+m0=os.environ.get('MUSIC','aeloria_theme.ogg'); music=m0 if m0.startswith('/') else S+'music/'+m0; start=float(os.environ.get('START','40')); dur=29.6
 fx=[ # (fichier, instant, volume)
  ('whoosh',3.72,0.7),('whoosh',6.15,0.5),('boom',8.12,1.0),('growl',8.5,0.6),('warrior',9.3,0.5),
  ('arcane',11.6,0.6),('whoosh',13.45,0.7),('whoosh',16.40,0.5),('rise',18.4,0.5),('coins',19.9,0.6),('fanfare',20.3,0.45),
