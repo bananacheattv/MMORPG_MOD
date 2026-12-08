@@ -23,18 +23,18 @@ def T(text, a, b, cz=True, y=None, size=None, **o):
     c.update(o); cap.append(c)
 # ---- intro (sombre)
 a = S('black', 3.0); T('Il existe un monde', a + .5, a + 2.9)
-a = S('drone', 3.0, 0, speed=.6, punch=0, flash=False, zoom=[1.08, 1.0]); T('suspendu au-dessus du vide', a + .3, a + 2.9)
-a = S('final', 3.0, 0, speed=.6, punch=0, flash=False); T('où naissent les héros', a + .3, a + 2.9)
+a = S('drone', 3.0, 0, speed=.6, punch=0, flash=False, zoom=[1.08, 1.0]); T('une cité légendaire', a + .3, a + 2.9)
+a = S('sp_chateau', 3.0, .5, speed=.6, punch=0, flash=False); T('où naissent les héros', a + .3, a + 2.9)
 a = S('heros', 3.0, .3, speed=.6, punch=0, flash=False, zoom=[1.12, 1.02])
 a = S('black', 2.0); T('Prépare-toi', a + .4, a + 1.95, size=(110 if H else 100))
 # ---- drop 1 (14 s) : le monde
 a = S('drone', 2.0, 2.0, shake=[0]); T('Un *vrai *MMORPG', a + .05, a + 1.95, cz=False); sfx.append(('boom', a, .7))
 a = S('dragon', 2.0, .2)
-a = S('heros', 1.5, 1.5)
-a = S('montures', 2.0, 3.0)
+a = S('sp_marche', 1.5, 1.5)
+a = S('sp_port', 2.0, 1.0)
 a = S('dragon', 1.5, 2.5); T('dans *Minecraft', a + .05, a + 1.5, cz=False)
-a = S('ailes', 1.5, 1.0)
-a = S('drone', 1.5, 4.0)
+a = S('heros', 1.5, 1.5)
+a = S('sp_moulin', 1.5, 1.0)
 # ---- classes (26 s)
 a = S('black', 1.5); T('Choisis ta voie', a + .2, a + 1.48)
 for k, (c, n) in enumerate((('classe_guerrier', 'Guerrier'), ('classe_mage', 'Mage'), ('classe_archer', 'Archer'), ('classe_tank', 'Paladin'))):
@@ -63,8 +63,13 @@ a = S('dragon', 2.0, 1.0)
 a = S('black', 1.0)
 # ---- logo (75 s)
 a = S('final', 84.0 - t, .5, speed=.5, punch=0, zoom=[1.0, 1.1]); sfx += [('boom', a, .9), ('levelup', a + .2, .4)]
+acc = 0
+for s_ in seg[:-1]:
+    acc += s_['dur']
+    if not s_.get('black'): sfx.append(('whoosh', round(acc - .12, 3), .25))
+for h in (14, 38, 64): sfx.append(('boom', h, .8))
 tl = {'w': W, 'h': Hh, 'segments': seg, 'captions': cap, 'outro': {'t0': a, 'sub': 'Rejoins l\'aventure<br><span style="font-size:.6em;color:#ffcf4a">Lien en bio · Discord</span>'},
-      'audio': {'music': VID + '/musique_84s.wav', 'start': 0, 'mvol': 1.0, 'sfx': sfx}}
+      'audio': {'music': None, 'sfx': sfx}}
 if H: tl.update({'wmTop': 40, 'wmH': 60, 'cardLeft': 330, 'cardW': 1260, 'outroW': 900, 'outroPad': 120, 'subSize': 50})
 for s in seg:
     if 'ui' in s: s['cardY'] = 150 if H else 620

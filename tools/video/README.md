@@ -12,9 +12,13 @@
 4. **Son** : `python3 tools/video/mixage.py muet.mp4 final.mp4` (thème d'Aeloria à partir de 40 s, pic calé sur le boss, bruitages du mod).
 5. **Miniature** : `node tools/video/montage/thumb.js miniature.png 0.6`.
 
+## Tourner dans le spawn (Cité d'Aeloria)
+- `EXTRA_JVM="-Dmmorpg.tiktok.lieu=spawn"` : tous les plans sont tournés dans la dimension `mmorpg:spawn` (voir `DevTikTok.stageOffset`),
+  plus les plans propres à la cité : `sp_marche`, `sp_chateau`, `sp_port`, `sp_moulin`, `sp_halles` (`sp_carte` = vue du dessus pour placer les plans).
+
 ## 10 shorts avec voix IA (`shorts/`)
-- Voix : edge-tts (voix Microsoft `fr-FR-HenriNeural`, +6 %), un `.mp3` + `.vtt` au mot par short, dans `tools/video/voix/` (textes : project-files `tiktok/shorts/voix.json`).
-- `python3 shorts/build.py` → `shorts/tl/NN.json` (sous-titres calés mot à mot sur le `.vtt`, coupes, bruitages), puis `shorts/render_all.sh`.
+- Voix : edge-tts (voix narrative `fr-FR-RemyMultilingualNeural`, +4 %, sous-titres au mot via WordBoundary), un `.mp3` + `.vtt` au mot par short, dans `tools/video/voix/` (textes : project-files `tiktok/shorts/voix.json`).
+- `python3 shorts/build.py` → `shorts/tl/NN.json` (accroche plein écran 2 s, coupes sur les mots-clés de la voix, plans de 1,7 s, 30 s minimum, sans musique : le son tendance s'ajoute dans TikTok), puis `shorts/render_all.sh`.
 - Son : `mixage_voix.py` (musique baissée sous la voix par sidechain, -14 LUFS). Miniatures : `cd montage && node thumbs.js ../shorts/miniatures.json`.
 
 ## Grande bande-annonce 84 s (`bande_annonce/`)

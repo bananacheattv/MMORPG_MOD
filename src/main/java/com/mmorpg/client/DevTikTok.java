@@ -75,6 +75,10 @@ final class DevTikTok {
     private static int csWait, wait, idx = -1, k, filmTicks, emitted, total, dupEvents, frames;
     private static boolean loadingSeen, started, filming, pending, rateAsked, between;
     private static BlockPos O;
+    /** -Dmmorpg.tiktok.lieu=spawn : tourne dans la Cite d'Aeloria (dimension mmorpg:spawn) au lieu du hub.
+     *  Les plans « arene » tombent dans la cour du chateau, les plans « place » sur l'avenue du marche. */
+    static final boolean SPAWN = "spawn".equals(System.getProperty("mmorpg.tiktok.lieu"));
+    private static Vec3 OFF = Vec3.ZERO;
     private static ArmorStand cam;
     private static Pose last;
     private static Process ff;
@@ -85,7 +89,24 @@ final class DevTikTok {
 
     // ---------------------------------------------------------------- outils
 
-    static Vec3 rel(double x, double y, double z) { return new Vec3(O.getX() + .5 + x, O.getY() + y, O.getZ() + .5 + z); }
+    static Vec3 rel(double x, double y, double z) { return new Vec3(O.getX() + .5 + OFF.x + x, O.getY() + y, O.getZ() + .5 + OFF.z + z); }
+    /** Point de la cite du spawn, centre du marche = (0, 0, 0). */
+    static Vec3 city(double x, double y, double z) { return new Vec3(O.getX() + .5 + com.mmorpg.hub.HubMarket.CX + x, O.getY() + y, O.getZ() + .5 + z); }
+    /** Cite du spawn : ou poser chaque plan ecrit pour le hub (x, z ajoutes au centre du marche).
+     *  Rangees de monstres et de montures sur la pelouse sud (decor : le marche et le chateau), combats sur la moitie est
+     *  du marche, vol du dragon au-dessus de la place, plans « place » sur l'avenue de l'est. */
+    static Vec3 stageOffset(String shot) {
+        double cx = com.mmorpg.hub.HubMarket.CX;
+        return switch (shot) {
+            case "bestiaire", "bestiaire2", "familiers" -> new Vec3(cx + 8, 0, 135);
+            case "montures" -> new Vec3(cx + 14, 0, 135);
+            case "caisses" -> new Vec3(cx + 8, 0, 130);
+            case "boss", "boss_titan", "boss_neant", "mage" -> new Vec3(cx + 19, 0, 56);
+            case "dragon" -> new Vec3(cx, 0, 74);
+            default -> new Vec3(cx + 50, 0, -30);
+        };
+    }
+    static ServerLevel stage(MinecraftServer srv) { return SPAWN ? srv.getLevel(com.mmorpg.hub.SpawnBuilder.DIM) : HubData.get(srv).level(srv); }
     static double ease(double u) { u = Math.clamp(u, 0, 1); return u * u * (3 - 2 * u); }
     static double easeOut(double u) { u = Math.clamp(u, 0, 1); return 1 - Math.pow(1 - u, 3); }
     static Vec3 lerp(Vec3 a, Vec3 b, double u) { return a.add(b.subtract(a).scale(u)); }
@@ -145,13 +166,15 @@ final class DevTikTok {
         if (idx < 0) {
             var srv = mc.getSingleplayerServer();
             String me = mc.player.getName().getString();
-            if (k == 2) srv.execute(() -> { com.mmorpg.server.FeatureFlags.set(srv, "quetes", false); HubManager.goToHub(srv.getPlayerList().getPlayerByName(me), 0); });
+            if (k == 2) srv.execute(() -> { com.mmorpg.server.FeatureFlags.set(srv, "quetes", false); if (SPAWN) HubManager.goToSpawn(srv.getPlayerList().getPlayerByName(me)); else HubManager.goToHub(srv.getPlayerList().getPlayerByName(me), 0); });
             if (k == 5) { srv0(mc, "mmorpg niveau " + me + " 100"); srv0(mc, "mmorpg classe " + me + " guerrier"); }
             if (k == 8) { srv0(mc, "time set 6000"); srv0(mc, "weather clear"); srv0(mc, "gamerule advance_time false"); srv0(mc, "gamerule doDaylightCycle false"); }
             if (k < 60) return;
             var hub = HubData.get(srv);
-            if (hub.origin() == null) { if (k > 4000) { MMORPG.LOGGER.info("[TIKTOK] hub absent"); DevShowcase.stop(mc); } return; }
-            O = hub.origin();
+            BlockPos origin = SPAWN ? com.mmorpg.hub.SpawnData.get(srv).origin() : hub.origin();
+            if (origin == null) { if (k > 4000) { MMORPG.LOGGER.info("[TIKTOK] hub absent"); DevShowcase.stop(mc); } return; }
+            O = origin;
+
             MMORPG.LOGGER.info("[TIKTOK] origine du hub {}", O);
             next(mc);
             return;
@@ -163,8 +186,7 @@ final class DevTikTok {
             for (int i = 0; i < s.steps.size(); i++) if (s.stepAt.get(i)[0] == k) {
                 Setup st = s.steps.get(i);
                 srv.execute(() -> {
-                    var hub = HubData.get(srv);
-                    var lv = hub.level(srv);
+                    var lv = stage(srv);
                     var sp = srv.getPlayerList().getPlayers().getFirst();
                     try { st.run(mc, srv, lv, sp, O); } catch (Exception ex) { MMORPG.LOGGER.error("[TIKTOK] etape " + s.name, ex); }
                 });
@@ -187,6 +209,7 @@ final class DevTikTok {
         }
         k = 0;
         Shot s = SHOTS.get(idx);
+        OFF = SPAWN ? stageOffset(s.name) : Vec3.ZERO;
         MMORPG.LOGGER.info("[TIKTOK] preparation du plan {} ({} s)", s.name, s.dur);
         ensureCam(mc);
         last = s.cam.at(0, 0);
@@ -203,6 +226,7 @@ final class DevTikTok {
     }
 
     private static void start(Minecraft mc, Shot s) {
+        ensureCam(mc);
         try {
             Path dir = mc.gameDirectory.toPath().resolve("tiktok");
             Files.createDirectories(dir);
@@ -301,7 +325,7 @@ final class DevTikTok {
 
     /** Retire les entites de tournage (tag tiktok), la monture et le familier entre deux plans. */
     private static void cleanup(MinecraftServer srv) {
-        var lv = HubData.get(srv).level(srv);
+        var lv = stage(srv);
         if (lv != null) hubCmd(srv, lv, "kill @e[tag=tiktok]");
         // les montures d'exposition ignorent /kill : on les retire directement
         if (lv != null) { var gone = new java.util.ArrayList<net.minecraft.world.entity.Entity>(); for (var e : lv.getAllEntities()) if (e.entityTags().contains("tiktok")) gone.add(e); gone.forEach(net.minecraft.world.entity.Entity::discard); }
@@ -339,7 +363,8 @@ final class DevTikTok {
 
     static Vec3 dragonPath(double t) {
         double a = Math.toRadians(-48 + 19 * t);
-        return rel(Math.sin(a) * 58, 26 + 3 * Math.sin(t * 1.3), -74 + Math.cos(a) * 58);
+        double r = SPAWN ? 46 : 58;
+        return rel(Math.sin(a) * r, (SPAWN ? 40 : 26) + 3 * Math.sin(t * 1.3), -74 + Math.cos(a) * r);
     }
 
     /** Monture volante pilotee image par image le long de dragonPath (le joueur suit sur sa selle). */
@@ -422,6 +447,7 @@ final class DevTikTok {
                 .at(2, (mc, srv, lv, sp, o) -> { server(srv, "gamemode spectator " + sp.getName().getString()); tp(sp, lv, rel(-20, -40, -20), 0, 0); })
                 .cam((t, u) -> {
                     double e = ease(u);
+                    if (SPAWN) return new Pose(lerp(orbit(city(0, 0, 0), 175, 35, 70), city(34, 14, 58), e), lerp(city(0, 0, -10), city(0, 12, -88), e), (float) (72 - 10 * e));
                     Vec3 a = orbit(rel(-20, 0, -20), 175, -25, 55), b = rel(0, 13, 80);
                     return new Pose(lerp(a, b, e), lerp(rel(-20, 0, -30), rel(0, 16, -50), e), (float) (72 - 10 * e));
                 }));
@@ -639,11 +665,30 @@ final class DevTikTok {
                         return new Pose(p.add(-2.2 + .8 * e, 2.6, 7.5 - 2 * e), lerp(bb.add(0, 3.6, 0), p.add(bb).scale(.5).add(0, 2.8, 0), e), 66);
                     }));
         }
+        // plans propres a la Cite d'Aeloria (spawn) : marche, chateau, port, moulin, halles
+        if (SPAWN) {
+            Setup spec = (mc, srv, lv, sp, o) -> { server(srv, "gamemode spectator " + sp.getName().getString()); tp(sp, lv, city(0, -30, 0), 0, 0); };
+            add.accept(new Shot("sp_carte", 1).setup(160).at(2, spec)
+                    .cam((t, u) -> new Pose(city(0, 175, 0.5), city(0, 0, 0), 80)));
+            add.accept(new Shot("sp_carte_n", 1).setup(120).at(2, spec)
+                    .cam((t, u) -> new Pose(city(0, 70, -90.5), city(0, 0, -91), 80)));
+            add.accept(new Shot("sp_marche", 5).setup(140).at(2, spec)
+                    .cam((t, u) -> { double e = ease(u); return new Pose(lerp(city(38, 2.6, 4), city(15, 6.5, 2), e), lerp(city(0, 2.2, 0), city(-14, 3, 0), e), 66); }));
+            add.accept(new Shot("sp_chateau", 5).setup(140).at(2, spec)
+                    .cam((t, u) -> { double e = ease(u); return new Pose(lerp(city(0, 1.8, -55), city(0, 9, -57), e), lerp(city(0, 16, -100), city(0, 24, -100), e), 74); }));
+            add.accept(new Shot("sp_port", 5).setup(140).at(2, spec)
+                    .cam((t, u) -> { double e = ease(u); return new Pose(orbit(city(0, 0, 96), 48, 200 + 45 * e, 16 - 4 * e), city(18, 5, 98), 68); }));
+            add.accept(new Shot("sp_moulin", 4.5).setup(140).at(2, spec)
+                    .cam((t, u) -> { double e = ease(u); return new Pose(orbit(city(-84, 0, -30), 24 - 4 * e, 60 + 50 * e, 5 + 3 * e), city(-84, 9, -30), 66); }));
+            add.accept(new Shot("sp_halles", 4.5).setup(140).at(2, spec)
+                    .cam((t, u) -> { double e = ease(u); return new Pose(lerp(city(50, 3, 12), city(62, 7, 8), e), city(94, 8, -22), 66); }));
+        }
         // 7. final : la camera recule du chateau jusqu'au ciel
         add.accept(new Shot("final", 5).setup(140)
                 .at(2, (mc, srv, lv, sp, o) -> { server(srv, "gamemode spectator " + sp.getName().getString()); tp(sp, lv, rel(-20, -40, -20), 0, 0); })
                 .cam((t, u) -> {
                     double e = ease(u);
+                    if (SPAWN) return new Pose(lerp(city(4, 5, 21), city(30, 85, 230), e), lerp(city(0, 14, -40), city(0, 4, -20), e), (float) (60 + 10 * e));
                     return new Pose(lerp(rel(0, 12, 20), rel(10, 70, 210), e), lerp(rel(0, 18, -60), rel(-10, 10, -40), e), (float) (60 + 10 * e));
                 }));
     }
