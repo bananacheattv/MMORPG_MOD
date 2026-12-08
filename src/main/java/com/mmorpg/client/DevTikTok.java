@@ -170,6 +170,7 @@ final class DevTikTok {
             if (k == 5) { srv0(mc, "mmorpg niveau " + me + " 100"); srv0(mc, "mmorpg classe " + me + " guerrier"); }
             if (k == 8) { srv0(mc, "time set 6000"); srv0(mc, "weather clear"); srv0(mc, "gamerule advance_time false"); srv0(mc, "gamerule doDaylightCycle false"); }
             if (k < 60) return;
+            if (SPAWN && !mc.level.dimension().equals(com.mmorpg.hub.SpawnBuilder.DIM)) return;   // attendre l'arrivee dans la cite
             var hub = HubData.get(srv);
             BlockPos origin = SPAWN ? com.mmorpg.hub.SpawnData.get(srv).origin() : hub.origin();
             if (origin == null) { if (k > 4000) { MMORPG.LOGGER.info("[TIKTOK] hub absent"); DevShowcase.stop(mc); } return; }
