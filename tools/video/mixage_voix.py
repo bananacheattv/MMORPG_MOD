@@ -3,9 +3,14 @@
 import json, os, subprocess, sys
 S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/main/resources/assets/mmorpg/sounds/')
 tl=json.load(open(sys.argv[1])); a=tl['audio']; dur=sum(s['dur'] for s in tl['segments'])
-mus=a['music']; mus=mus if mus.startswith('/') else S+'music/'+mus
-args=['ffmpeg','-y','-loglevel','error','-i',sys.argv[2],'-ss',str(a.get('start',0)),'-t',str(dur),'-i',mus]
-flt=[f"[1:a]volume={a.get('mvol',0.8)},afade=t=in:d=0.15,afade=t=out:st={dur-1.2}:d=1.2[m0]"]
+mus=a.get('music')
+if mus:
+    mus=mus if mus.startswith('/') else S+'music/'+mus
+    args=['ffmpeg','-y','-loglevel','error','-i',sys.argv[2],'-ss',str(a.get('start',0)),'-t',str(dur),'-i',mus]
+    flt=[f"[1:a]volume={a.get('mvol',0.8)},afade=t=in:d=0.15,afade=t=out:st={dur-1.2}:d=1.2[m0]"]
+else:   # sans musique : piste muette (le son tendance est ajoute dans l'application)
+    args=['ffmpeg','-y','-loglevel','error','-i',sys.argv[2],'-f','lavfi','-t',str(dur),'-i','anullsrc=r=48000:cl=stereo']
+    flt=['[1:a]anull[m0]']
 n=2; mixin=[]
 if a.get('voice'):
     args+=['-i',a['voice']]; d=int(a.get('voiceAt',0.3)*1000)
