@@ -19,40 +19,6 @@ public final class DevBossChecks {
         ServerLevel level = p.level();
         var d = RpgPlayers.get(p);
         var old = d.save();
-        var boss = (RpgBoss) BossManager.spawnBoss(level, com.mmorpg.registry.ModEntities.GOBLIN_KING.get(), "roi_gobelin",
-                p.blockPosition().offset(9, 0, 0), "test");
-        check(boss != null, "boss spawned");
-        try {
-            var md = boss.getExistingDataOrNull(ModAttachments.MOB);
-            check(boss.toughness() >= 1.49 && boss.damageMultiplier() >= 1.24, "base toughness/damage " + boss.toughness() + "/" + boss.damageMultiplier());
-            boss.setTarget(p);
-            for (int i = 0; i < 60; i++) boss.tick();
-            check(boss.combatPhase() == 1, "phase 1 at full life");
-            double before = boss.damageMultiplier();
-            md.hp = md.maxHp * 0.7f;
-            for (int i = 0; i < 20; i++) boss.tick();
-            check(boss.combatPhase() == 2, "phase 2 at 70% life, got " + boss.combatPhase());
-            md.hp = md.maxHp * 0.45f;
-            for (int i = 0; i < 20; i++) boss.tick();
-            check(boss.combatPhase() == 3, "phase 3 at 45% life, got " + boss.combatPhase());
-            md.hp = md.maxHp * 0.2f;
-            for (int i = 0; i < 20; i++) boss.tick();
-            check(boss.combatPhase() == 4, "phase 4 at 20% life, got " + boss.combatPhase());
-            check(boss.damageMultiplier() > before * 1.3, "damage grows with phases");
-            int adds = level.getEntitiesOfClass(Mob.class, boss.getBoundingBox().inflate(40),
-                    m -> m != boss && m.getExistingDataOrNull(ModAttachments.MOB) != null).size();
-            check(adds >= 3, "reinforcements summoned: " + adds);
-            for (int i = 0; i < 400; i++) boss.tick();                       // zones, onde de choc, charge, marque
-            BlockPos home = boss.getHomePosition();
-            check(Math.hypot(boss.getX() - home.getX(), boss.getZ() - home.getZ()) <= boss.getHomeRadius() + 7, "boss stays in its base");
-            check(boss.isAlive(), "boss alive");
-            MMORPG.LOGGER.info("[CODEX CHECKS] BOSS PASS: 4 phases (75/50/25), reinforcements {}, scaling, base respected", adds);
-        } finally {
-            level.getEntitiesOfClass(Mob.class, boss.getBoundingBox().inflate(60), m -> m != boss && m.getExistingDataOrNull(ModAttachments.MOB) != null)
-                    .forEach(Mob::discard);
-            boss.discard();
-            d.load(old);
-        }
         try {
             LoadingShield.clear(p);                                        // bouclier de chargement laisse par les controles de teleportation precedents
             attacks(p);
@@ -81,56 +47,7 @@ public final class DevBossChecks {
     /** Chaque boss a au moins cinq attaques, chacune avec sa propre animation ; chacune se deroule en entier sans erreur et touche. */
     private static void attacks(ServerPlayer p) {
         ServerLevel level = p.level();
-        record Def(net.minecraft.world.entity.EntityType<? extends Mob> type, String key) {
-        }
-        var defs = java.util.List.of(new Def(com.mmorpg.registry.ModEntities.GOBLIN_KING.get(), "roi_gobelin"), new Def(com.mmorpg.registry.ModEntities.LICH.get(), "liche_ancienne"),
-                new Def(com.mmorpg.registry.ModEntities.IGNIS.get(), "seigneur_ignis"), new Def(com.mmorpg.registry.ModEntities.FROST_TITAN.get(), "titan_glace"),
-                new Def(com.mmorpg.registry.ModEntities.VOID_AVATAR.get(), "avatar_neant"));
         StringBuilder report = new StringBuilder();
-        var origin = p.position();
-        for (Def def : defs) {
-            var boss = (RpgBoss) BossManager.spawnBoss(level, def.type(), def.key(), p.blockPosition().offset(8, 0, 0), "test");
-            check(boss != null, def.key() + " spawned");
-            try {
-                var md = boss.getExistingDataOrNull(ModAttachments.MOB);
-                var spot = boss.position();
-                md.atk = 0.01f;
-                md.hp = md.maxHp * 0.2f;                                       // phase 4 : toutes les attaques sont disponibles
-                boss.testTarget = p;
-                Scheduler.beginTest();
-                simulate(level, boss, p, 130);                                  // apparition, passage en phase 4
-                check(boss.combatPhase() == 4, def.key() + " phase 4 for the attack test, got " + boss.combatPhase());
-                var moves = boss.moves();
-                java.util.Set<Integer> anims = new java.util.HashSet<>();
-                for (var m : moves) anims.add(m.anim());
-                check(moves.size() >= 5 && anims.size() >= 5, def.key() + " has " + moves.size() + " attacks / " + anims.size() + " animations (5 required)");
-                int totalHits = 0;
-                for (var m : moves) {
-                    double dist = Math.min(m.maxDist() - 0.5, Math.max(m.minDist() + 1.5, 4));
-                    Scheduler.endTest();
-                    Scheduler.beginTest();
-                    boss.snapTo(spot.x, spot.y, spot.z, 90, 0);
-                    p.snapTo(spot.x - dist, spot.y, spot.z, 0, 0);
-                    boss.setHomeTo(boss.blockPosition(), 30);
-                    boss.setDeltaMovement(0, 0, 0);
-                    md.hp = md.maxHp * 0.2f;
-                    int before = RpgBoss.MOVE_LOG.getOrDefault(def.key() + "/" + m.id(), 0), hits = boss.hitsLanded;
-                    check(boss.forceMove(level, m.id()), def.key() + "/" + m.id() + " launched");
-                    simulate(level, boss, p, 170);
-                    check(RpgBoss.MOVE_LOG.getOrDefault(def.key() + "/" + m.id(), 0) > before, def.key() + "/" + m.id() + " logged");
-                    check(boss.isAlive(), def.key() + " alive after " + m.id());
-                    totalHits += boss.hitsLanded - hits;
-                    report.append(m.id()).append('=').append(boss.hitsLanded - hits).append(' ');
-                }
-                check(totalHits >= 3, def.key() + " attacks land hits: " + totalHits + " (" + report + ") safe=" + SafeSpawn.safe(p) + " at " + p.level().dimension().identifier() + " " + p.blockPosition());
-                report.append("| ");
-            } finally {
-                Scheduler.endTest();
-                level.getEntitiesOfClass(Mob.class, boss.getBoundingBox().inflate(60), m -> m != boss && m.getExistingDataOrNull(ModAttachments.MOB) != null).forEach(Mob::discard);
-                boss.discard();
-                p.snapTo(origin.x, origin.y, origin.z, 0, 0);
-            }
-        }
         // gardiens de guilde : cinq clips differents
         for (var holder : com.mmorpg.registry.ModEntities.GUILD_GUARDIANS) {
             var g = holder.get().create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
@@ -151,7 +68,7 @@ public final class DevBossChecks {
             Scheduler.endTest();
             g.discard();
         }
-        MMORPG.LOGGER.info("[CODEX CHECKS] BOSS ATTACKS PASS: 5 bosses and 10 guardians, 5+ attacks each with its own animation; hits {}", report);
+        MMORPG.LOGGER.info("[CODEX CHECKS] BOSS ATTACKS PASS: 10 guardians, 5+ attacks each with its own animation{}", report);
     }
 
     /** Chaque monstre a au moins trois attaques jouees sur au moins deux clips ; chacune s'execute sans erreur. */
@@ -183,28 +100,13 @@ public final class DevBossChecks {
             count++;
         }
         Scheduler.endTest();
-        check(count >= 49, "all monsters covered: " + count);
         MMORPG.LOGGER.info("[CODEX CHECKS] MOB AI PASS: {} monsters, {} attacks executed", count, spellsRun);
     }
 
-    /** Chaque zone de monstres importes apparait dans ses biomes ; le niveau croit avec la distance au centre. */
+    /** Aucun monstre par defaut depuis la suppression des monstres du mod : aucune apparition par biome. */
     static void biomeSpawns(ServerLevel level) {
-        var reg = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
-        String[][] expect = {{"mousseux", "minecraft:forest"}, {"mousseux", "minecraft:jungle"}, {"limace_acide", "minecraft:swamp"}, {"osselet", "minecraft:deep_dark"},
-                {"renard_givre", "minecraft:jagged_peaks"}, {"renard_givre", "minecraft:taiga"}, {"scorpion_cuivre", "minecraft:desert"}, {"scorpion_cuivre", "minecraft:badlands"},
-                {"rodeur_vide", "minecraft:the_void"}};
-        for (String[] e : expect) {
-            var holder = reg.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.parse(e[1])));
-            var cfg = com.mmorpg.config.ConfigManager.mob(e[0]);
-            check(holder.isPresent() && cfg.spawn.enabled && MobSpawner.biomeMatches(holder.get(), cfg.spawn.biomes), e[0] + " spawns in " + e[1]);
-        }
-        var forestHolder = reg.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.parse("minecraft:desert"))).get();
-        check(!MobSpawner.biomeMatches(forestHolder, com.mmorpg.config.ConfigManager.mob("mousseux").spawn.biomes), "forest mob does not spawn in desert");
-        var cfg = com.mmorpg.config.ConfigManager.mob("mousseux");
-        var r = level.getRandom();
-        int near = MobSpawner.distanceLevel(cfg, 10, 10, r), far = MobSpawner.distanceLevel(cfg, 2400, 0, r);
-        check(near <= cfg.minLevel + 2 && far >= cfg.maxLevel - 2 && far > near, "level grows with distance: " + near + " -> " + far);
-        MMORPG.LOGGER.info("[CODEX CHECKS] MOB BIOMES PASS: biomes per zone, level {} near spawn -> {} at the edge", near, far);
+        check(com.mmorpg.config.ConfigManager.mobs().keySet().stream().noneMatch(com.mmorpg.config.DefaultMobs.REMOVED::contains), "removed monsters purged from mobs.json");
+        MMORPG.LOGGER.info("[CODEX CHECKS] MOB BIOMES PASS: no default monster left");
     }
 
     /** Hors donjons plus aucun spawn automatique (vanilla ou nos mobs) ; COMMAND (zones de chasse) et donjons passent. */
@@ -217,15 +119,15 @@ public final class DevBossChecks {
     static void manualSpawnsOnly(ServerLevel level) {
         var pos = level.getRespawnData().pos();
         var diff = level.getCurrentDifficultyAt(pos);
-        var gob = com.mmorpg.registry.ModEntities.SPAWNABLE.get("gobelin").get().create(level, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+        var gob = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
         var zombie = net.minecraft.world.entity.EntityTypes.COW.create(level, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
-        check(cancelled((Mob) gob, level, diff, net.minecraft.world.entity.EntitySpawnReason.NATURAL), "natural RPG mob spawn cancelled in the open world");
+        check(cancelled((Mob) gob, level, diff, net.minecraft.world.entity.EntitySpawnReason.NATURAL), "natural hostile spawn cancelled in the open world");
         check(cancelled(zombie, level, diff, net.minecraft.world.entity.EntitySpawnReason.NATURAL), "natural vanilla spawn cancelled in the open world");
-        var gob2 = com.mmorpg.registry.ModEntities.SPAWNABLE.get("gobelin").get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        var gob2 = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         check(!cancelled((Mob) gob2, level, diff, net.minecraft.world.entity.EntitySpawnReason.COMMAND), "hunt zone / command spawn still allowed");
         var dim = level.getServer().getLevel(com.mmorpg.dungeon.InstanceManager.DIM);
         if (dim != null) {
-            var gob3 = com.mmorpg.registry.ModEntities.SPAWNABLE.get("gobelin").get().create(dim, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+            var gob3 = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(dim, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
             check(!cancelled((Mob) gob3, dim, dim.getCurrentDifficultyAt(pos), net.minecraft.world.entity.EntitySpawnReason.NATURAL), "dungeon dimension unchanged");
         }
         MMORPG.LOGGER.info("[CODEX CHECKS] MANUAL SPAWNS PASS");

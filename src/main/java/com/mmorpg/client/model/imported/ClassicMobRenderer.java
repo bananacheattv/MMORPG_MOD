@@ -5,13 +5,13 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
 
-/** Authored cubic anatomy and materials replace the stock vanilla silhouettes. */
+/** Rendu generique d'un monstre Blockbench : modele bbmodels/classic/<id>.json, texture textures/imported/classic/<id>.png, clips d'attaque de SmartMonster. */
 public final class ClassicMobRenderer<T extends Mob> extends MobRenderer<T,ClassicMobRenderer.State,ImportedModel> {
     public static final class State extends LivingEntityRenderState {public float attackTicks=-1,castTicks=-1;public String clip;}
     private final float size;
     public ClassicMobRenderer(EntityRendererProvider.Context context,String id){
-        super(context,new ImportedModel("classic",id),id.equals("golem_cristal")?.8f:.45f);
-        size=id.equals("gobelin")?.82f:1f;
+        super(context,new ImportedModel("classic",id),.45f);
+        size=1f;
         var glow=new ImportedModel("classic",id,true);addLayer(new com.mmorpg.client.model.ImportedGlowLayer<>(this,s->glow));
     }
     @Override protected void scale(State state,com.mojang.blaze3d.vertex.PoseStack pose){pose.scale(size,size,size);}

@@ -28,13 +28,9 @@ public final class BossFury {
     /** Ticks de combat avant l'enrage progressif (3 minutes). */
     static final long ENRAGE_AFTER = 20 * 180;
 
-    private static final Map<String, List<String>> ADDS = Map.of(
-            "roi_gobelin", List.of("gobelin", "loup_sombre"),
-            "liche_ancienne", List.of("squelette_maudit"),
-            "seigneur_ignis", List.of("elementaire_feu"),
-            "titan_glace", List.of("spectre_givre"),
-            "avatar_neant", List.of("chevalier_neant"));
-    private static final List<String> GUARDIAN_ADDS = List.of("squelette_maudit", "spectre_givre");
+    /** Renforts par boss (cle du boss -> monstres) : vides depuis la suppression des monstres du mod. */
+    private static final Map<String, List<String>> ADDS = Map.of();
+    private static final List<String> GUARDIAN_ADDS = List.of();
 
     private BossFury() {
     }
@@ -135,6 +131,7 @@ public final class BossFury {
         count = Math.min(count, maxAlive - s.adds.size());
         if (count <= 0) return;
         List<String> keys = addKeys(boss);
+        if (keys.isEmpty()) return;
         var rnd = level.getRandom();
         int lvl = Math.max(1, data.level - 15);
         Vec3 home = boss.hasHome() ? Vec3.atCenterOf(boss.getHomePosition()) : boss.position();

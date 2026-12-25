@@ -85,14 +85,6 @@ public final class DevExpansionChecks {
      DungeonRun.victory(level,o.offset(0,1,Layout.ARENA.z()));var board=DungeonRun.ranking(server,slot.pool);check(!board.isEmpty()&&run.done&&run.hasBonus&&level.getBlockState(BlockPos.of(run.bonusPos)).is(ModBlocks.DUNGEON_CHEST.get()),"victory records speed time and spawns no-death bonus chest");
      DungeonRun.cleanup(server,slot);check(DungeonRun.find(server,slot)==null,"run cleared on reset");
     }
-    var healer=ModEntities.IMPORTED.get("veilleur_champignon").get().create(level,EntitySpawnReason.COMMAND);var colossus=ModEntities.IMPORTED.get("colosse_racine").get().create(level,EntitySpawnReason.COMMAND);var scout=ModEntities.IMPORTED.get("archer_sylvestre").get().create(level,EntitySpawnReason.COMMAND);
-    try{
-        healer.snapTo(o.getX(),o.getY(),o.getZ()+122,0,0);colossus.snapTo(o.getX()+3,o.getY(),o.getZ()+122,0,0);scout.snapTo(o.getX(),o.getY(),o.getZ()+120,0,0);healer.setNoAi(true);colossus.setNoAi(true);scout.setNoAi(true);level.addFreshEntity(healer);level.addFreshEntity(colossus);level.addFreshEntity(scout);
-        player.setPos(o.getX(),o.getY(),o.getZ()+130);player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);player.setPermanentlyInvulnerable(false);healer.setTarget(player);scout.setTarget(player);healer.tickCount=20;scout.tickCount=20;
-        var hp=colossus.getData(ModAttachments.MOB);hp.hp=hp.maxHp*.2f;colossus.setData(ModAttachments.MOB,hp);float before=hp.hp;
-        com.mmorpg.entity.MobCooperation.tick(healer,level);check(colossus.getData(ModAttachments.MOB).hp>before,"healer actually restores wounded colossus");float healed=colossus.getData(ModAttachments.MOB).hp;com.mmorpg.entity.MobCooperation.tick(healer,level);check(colossus.getData(ModAttachments.MOB).hp==healed,"healer cooldown prevents spam");
-        check(colossus.getTarget()==null,"colossus begins without target");com.mmorpg.entity.MobCooperation.tick(scout,level);check(colossus.getTarget()==player,"scout rallies existing ally onto its target");
-    }finally{healer.discard();colossus.discard();scout.discard();}
     var barrier=o.offset(2,0,150);level.setBlock(barrier,Blocks.AIR.defaultBlockState(),2);com.mmorpg.entity.WorldBarricades.place(level,java.util.List.of(barrier));check(level.getBlockState(barrier).is(Blocks.OAK_FENCE),"engineer obstacle exists physically");
     com.mmorpg.network.SharedLedger.access(server,"mob-barricades",com.mmorpg.entity.WorldBarricades.State.class,com.mmorpg.entity.WorldBarricades.State::new,state->{state.cells.forEach(c->c.expires=0);return null;});
     var cleanup=com.mmorpg.entity.WorldBarricades.class.getDeclaredMethod("clean",net.minecraft.server.MinecraftServer.class,boolean.class);cleanup.setAccessible(true);cleanup.invoke(null,server,false);check(level.isEmptyBlock(barrier),"barricades expire and restore walkable space");
@@ -111,7 +103,7 @@ public final class DevExpansionChecks {
    }finally{InstanceData.get(server).slots.remove(slot);InstanceData.get(server).dirty();DungeonVariants.finish(server,pool,owner);}
    check(com.mmorpg.quest.SpawnDiscovery.definitions().size()==5&&com.mmorpg.quest.SpawnDiscovery.definitions().values().stream().allMatch(q->q.giver.startsWith("spawn_decouverte_")),"five spawn-specific introductory quests");
    var hall=new com.mmorpg.guild.GuildStore.Guild();hall.hallIndex=1;hall.hallLevel=3;hall.banner="EMERAUDE";hall.bosses=3;var job=com.mmorpg.guild.GuildHall.build(hall);check(job.blocks.size()>20000&&job.blocks.stream().filter(c->c.state().is(Blocks.SKELETON_SKULL)).count()==2,"upgraded hall includes exactly earned trophies");
-   check(com.mmorpg.entity.MobCooperation.role("veilleur_champignon")==com.mmorpg.entity.MobCooperation.Role.HEALER&&com.mmorpg.entity.MobCooperation.role("archer_sylvestre")==com.mmorpg.entity.MobCooperation.Role.SCOUT&&com.mmorpg.entity.MobCooperation.role("gobelin")==com.mmorpg.entity.MobCooperation.Role.ENGINEER,"existing bestiary provides all squad roles");
+   check(com.mmorpg.entity.MobCooperation.role("druide_test")==com.mmorpg.entity.MobCooperation.Role.HEALER&&com.mmorpg.entity.MobCooperation.role("eclaireur_test")==com.mmorpg.entity.MobCooperation.Role.SCOUT&&com.mmorpg.entity.MobCooperation.role("gobelin_test")==com.mmorpg.entity.MobCooperation.Role.ENGINEER,"monster keys map to all squad roles");
    com.mmorpg.MMORPG.LOGGER.info("[CODEX CHECKS] EXPEDITIONS PASS: stable previews/rerolls, walkable route variants, real runic puzzle/cosmetic, class seal, reversible bridge/flood, spawn quests, hall upgrades, earned trophies and session loot (relog, backpack)");
   }finally{NetworkConfig.current=original;}
  }

@@ -130,76 +130,8 @@ public final class ImportedSpells {
 
     private static final Element F = Element.FEU, G = Element.GIVRE, N = Element.NEANT, O = Element.OMBRE, E = Element.ECLAIR, A = Element.ARCANE;
 
-    /** Tous les monstres (3D importes et bestiaire classique) : au moins trois attaques chacun, chacune avec son clip. */
-    public static final Map<String, List<Spell>> TABLE = Map.ofEntries(
-            // ---- foret ancienne
-            Map.entry("mousseux", List.of(charge("charge", 130, 9, 1.1), combo("double_coup", 90, 0.7), cloud("spores_mousse", O, 170, 3.5, 0.3))),
-            Map.entry("sanglier_ronce", List.of(charge("charge", 110, 11, 1.4), cleave("coup_de_defenses", 80, 3.2, 1.2), roar("grognement", 260))),
-            Map.entry("archer_sylvestre", List.of(bolt("fleche", E, 45, 17, 0.9, 0), volley("triple_fleche", E, 140, 16, 0.6, 3), retreat("bond_arriere", 110))),
-            Map.entry("veilleur_champignon", List.of(cloud("spores", O, 130, 4.5, 0.4), roots("mycelium", O, 200, 5, 0.5), bolt("spore_lancee", O, 70, 12, 0.7, 1.5))),
-            Map.entry("colosse_racine", List.of(roots("racines", O, 170, 6, 0.9), slam("ecrasement", A, 230, 5, 1.6).ultime(), cleave("revers_de_branche", 100, 4.5, 1.3),
-                    summon("pousses", 420, "fernling", 2))),
-            Map.entry("fernling", List.of(combo("fouets", 80, 0.6), roots("ronces", O, 180, 4, 0.5), bolt("graine", A, 80, 10, 0.7, 0))),
-            Map.entry("champion_gobelin", List.of(cleave("moulinet", 80, 3.5, 1.2), charge("ruee", 130, 10, 1.3), roar("cri_de_guerre", 260), slam("coup_de_couperet", A, 170, 4, 1.5))),
-            // ---- marais
-            Map.entry("crapaud_venimeux", List.of(bolt("crachat_venin", O, 70, 11, 0.8, 0), pounce("bond_gluant", 110, 9, 1.1), cloud("bave_toxique", O, 180, 3.5, 0.35))),
-            Map.entry("limace_acide", List.of(bolt("jet_acide", O, 80, 10, 0.9, 1.8), cloud("flaque_acide", O, 170, 3.5, 0.4), nova("eclaboussure", O, 200, 3.5, 0.7))),
-            Map.entry("luciole_geante", List.of(nova("eclat_aveuglant", E, 150, 4, 0.5), bolt("etincelle", E, 60, 12, 0.7, 0), charge("pique", 120, 10, 1.0))),
-            Map.entry("sorcier_roseaux", List.of(bolt("eau_noire", O, 55, 16, 1.0, 0), roots("lianes", O, 210, 5, 0.7), volley("pluie_noire", O, 150, 15, 0.6, 3), retreat("pas_de_brume", 160))),
-            Map.entry("hydre_marais", List.of(volley("triple_crachat", O, 120, 13, 0.7, 3), cloud("brume_putride", O, 260, 5, 0.5), cleave("morsures", 90, 4.5, 1.2),
-                    slam("coup_de_queue", A, 200, 5, 1.4).ultime())),
-            // ---- cryptes
-            Map.entry("osselet", List.of(bolt("os_lance", A, 70, 12, 0.7, 0), combo("griffes_os", 80, 0.6), pounce("sursaut", 130, 8, 1.0))),
-            Map.entry("araignee_os", List.of(bolt("toile_gluante", O, 100, 10, 0.5, 0), pounce("bond", 100, 9, 1.1), combo("crochets", 80, 0.6))),
-            Map.entry("garde_funeraire", List.of(slam("frappe_funeraire", O, 150, 4.5, 1.4), cleave("fauchage", 90, 3.8, 1.2), charge("assaut", 150, 10, 1.3))),
-            Map.entry("spectre_enchaine", List.of(bolt("chaine_spectrale", O, 70, 13, 0.9, 0), blink("glissade", O, 190, 1.1), nova("lamentation", O, 190, 4.5, 0.8),
-                    volley("chaines", O, 150, 12, 0.6, 3))),
-            Map.entry("roi_cryptes", List.of(summon("sujets", 360, "osselet", 2), slam("sceptre", O, 170, 5, 1.7), cleave("lame_royale", 90, 4.5, 1.3),
-                    nova("decret_funebre", O, 240, 6, 1.1).ultime(), bolt("eclat_tombal", O, 80, 14, 1.0, 1.5))),
-            Map.entry("voyageur_squelette", List.of(combo("passes", 80, 0.65), cleave("taille", 100, 3.5, 1.2), charge("fente", 140, 9, 1.3))),
-            Map.entry("seigneur_squelette", List.of(cleave("grande_lame", 90, 6, 1.4), slam("jugement", O, 180, 6, 1.6), summon("garde", 400, "osselet", 3),
-                    nova("effroi", O, 240, 7, 1.0).ultime(), charge("marche_funebre", 160, 12, 1.4))),
-            // ---- terres gelees
-            Map.entry("renard_givre", List.of(bolt("souffle_givre", G, 80, 9, 0.7, 1.2), pounce("bond_glace", 100, 9, 1.1), combo("morsures", 80, 0.6))),
-            Map.entry("scarabee_polaire", List.of(nova("carapace_glacee", G, 170, 3.8, 0.6), charge("roulade", 120, 10, 1.2), cleave("mandibules", 80, 3, 1.1))),
-            Map.entry("harpie_neiges", List.of(volley("plumes_de_givre", G, 90, 13, 0.6, 3), charge("pique", 110, 12, 1.2), nova("bourrasque", G, 180, 4.5, 0.7))),
-            Map.entry("golem_iceberg", List.of(nova("onde_glaciale", G, 150, 6.5, 1.3), slam("poings_de_glace", G, 240, 4.5, 1.6).ultime(), cleave("revers_glace", 100, 4.5, 1.3),
-                    bolt("bloc_de_glace", G, 120, 14, 1.2, 2.5))),
-            Map.entry("wyrm_boreal", List.of(bolt("souffle_polaire", G, 90, 13, 1.3, 2.6), cleave("coup_de_queue", 100, 5, 1.3), nova("tempete", G, 220, 6, 1.0).ultime(),
-                    volley("eclats", G, 140, 14, 0.7, 3))),
-            Map.entry("sentinelle_hibou", List.of(bolt("plume_de_givre", G, 60, 16, 0.9, 0), volley("rafale", G, 140, 15, 0.6, 3), nova("battement", G, 190, 5, 0.8), retreat("envol", 150))),
-            Map.entry("gardien_citadelle", List.of(slam("poing", G, 160, 6, 1.6), nova("givre", G, 220, 8, 1.2).ultime(), bolt("lance_de_glace", G, 100, 18, 1.3, 2.5),
-                    cleave("balayage", 90, 6, 1.3))),
-            // ---- desert volcanique
-            Map.entry("scorpion_cuivre", List.of(bolt("dard_venimeux", O, 80, 10, 1.0, 0), combo("pinces", 80, 0.65), pounce("embuscade", 130, 8, 1.1))),
-            Map.entry("momie_dunes", List.of(cloud("malediction", O, 150, 4, 0.4), roots("bandelettes", O, 180, 5, 0.6), cleave("etreinte", 90, 3.2, 1.2))),
-            Map.entry("hyene_cendree", List.of(charge("bond", 100, 10, 1.3), combo("morsures", 70, 0.6), roar("ricanement", 240))),
-            Map.entry("djinn_braises", List.of(bolt("boule_de_feu", F, 55, 17, 1.2, 2.0), nova("anneau_de_braise", F, 200, 5, 1.0), volley("gerbe", F, 140, 15, 0.7, 3),
-                    blink("mirage", F, 200, 1.0))),
-            Map.entry("tortue_volcanique", List.of(slam("eruption", F, 170, 4.5, 1.3), bolt("crachat_de_lave", F, 90, 12, 1.0, 2), nova("carapace_ardente", F, 200, 4, 0.8))),
-            Map.entry("minotaure", List.of(charge("charge", 120, 14, 1.6), slam("marteau", A, 160, 5, 1.6), cleave("revers", 90, 5, 1.3), roar("mugissement", 280))),
-            // ---- neant astral
-            Map.entry("mite_astrale", List.of(bolt("eclat_astral", N, 50, 15, 0.8, 0), charge("pique", 110, 10, 1.0), nova("poussiere", N, 180, 4, 0.6))),
-            Map.entry("rodeur_vide", List.of(blink("pas_du_vide", N, 130, 1.3), combo("lacerations", 70, 0.65), pounce("bond", 110, 9, 1.2))),
-            Map.entry("oeil_chaos", List.of(bolt("regard_du_chaos", N, 45, 19, 1.0, 0), nova("pulsation", N, 190, 5, 0.9), volley("regards", N, 140, 17, 0.6, 3),
-                    blink("clignement", N, 220, 0.8))),
-            Map.entry("chevalier_fracture", List.of(blink("fente", N, 140, 1.5), slam("tranchant_du_neant", N, 200, 4, 1.4), cleave("taille", 80, 3.8, 1.3), charge("assaut", 150, 11, 1.4))),
-            Map.entry("devoreur_etoiles", List.of(bolt("souffle_du_neant", N, 80, 15, 1.6, 3.0), slam("ecrasement_astral", N, 210, 6, 1.7), summon("rejetons", 420, "mite_astrale", 2),
-                    cleave("machoires", 100, 6, 1.4), nova("supernova", N, 260, 8, 1.3).ultime())),
-            Map.entry("morghul", List.of(slam("ecrasement", N, 170, 7, 1.7), cleave("griffes", 90, 7, 1.4), nova("abysse", N, 240, 9, 1.3).ultime(), bolt("bile", N, 90, 16, 1.3, 3),
-                    summon("rejetons", 420, "rodeur_vide", 2))),
-            // ---- bestiaire classique
-            Map.entry("gobelin", List.of(combo("coups_de_dague", 70, 0.6), pounce("bond", 100, 8, 1.0), retreat("esquive", 200))),
-            Map.entry("loup_sombre", List.of(pounce("bond", 80, 9, 1.1), combo("morsures", 70, 0.6), roar("hurlement", 240))),
-            Map.entry("orc_guerrier", List.of(cleave("fendoir", 80, 3.5, 1.3), slam("coup_ecrasant", A, 140, 3.5, 1.7), roar("cri_de_guerre", 300), charge("ruee", 150, 10, 1.3))),
-            Map.entry("golem_cristal", List.of(slam("frappe_au_sol", A, 160, 5, 1.4), cleave("revers", 100, 4, 1.2), volley("eclats_de_cristal", A, 150, 12, 0.6, 5))),
-            Map.entry("elementaire_feu", List.of(bolt("boule_de_feu", F, 50, 16, 1.0, 1.5), nova("anneau_de_feu", F, 180, 4.5, 0.9), volley("gerbe", F, 140, 14, 0.6, 3), retreat("recul", 160))),
-            Map.entry("spectre_givre", List.of(bolt("eclat_de_glace", G, 50, 16, 1.0, 0), nova("souffle_glacial", G, 180, 4.5, 0.8), blink("glissement", G, 200, 0.9))),
-            Map.entry("chevalier_neant", List.of(blink("pas_du_neant", N, 160, 1.2), cleave("taille", 80, 3.5, 1.3), slam("entaille", N, 180, 4, 1.4))),
-            Map.entry("bandit_arbaletrier", List.of(bolt("carreau", A, 45, 18, 1.0, 0), volley("salve", A, 150, 16, 0.6, 3), retreat("roulade", 120), combo("coups_de_crosse", 90, 0.6))),
-            Map.entry("zombie_des_cryptes", List.of(combo("griffes", 80, 0.65), cloud("haleine_putride", O, 170, 3.5, 0.35), pounce("ruee", 140, 7, 1.1))),
-            Map.entry("squelette_maudit", List.of(bolt("fleche_maudite", O, 45, 18, 1.0, 0), volley("pluie_de_fleches", O, 150, 16, 0.6, 3), retreat("recul", 130))),
-            Map.entry("araignee_venimeuse", List.of(pounce("bond", 90, 9, 1.0), bolt("toile", O, 110, 10, 0.4, 0), combo("morsure_venimeuse", 80, 0.6))));
+    /** Attaques de chaque monstre (cle du monstre -> sorts) : vide depuis la suppression des monstres du mod ; les aides ci-dessus servent aux prochains. */
+    public static final Map<String, List<Spell>> TABLE = Map.of();
 
     /** Vrai si l'attaque de base du monstre est un tir : il garde alors ses distances au lieu de venir au contact. */
     public static boolean rangedRole(String key) {

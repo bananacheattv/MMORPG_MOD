@@ -64,7 +64,6 @@ public final class RpgCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         List<String> classes = Arrays.stream(PlayerClass.values()).map(c -> c == PlayerClass.TANK ? "paladin" : c.id()).toList();
-        List<String> bosses = List.of("roi_gobelin", "liche_ancienne", "seigneur_ignis", "titan_glace", "avatar_neant");
         List<String> mobs = new ArrayList<>(ModEntities.SPAWNABLE.keySet());
         List<String> dungeons = Arrays.stream(DungeonBuilder.DungeonType.values()).map(t -> t.id).toList();
         List<String> pets = new ArrayList<>(Arrays.stream(PetType.values()).map(p -> p.id).toList());
@@ -180,7 +179,7 @@ public final class RpgCommands {
                     return 1;
                 })))
                 .then(Commands.literal("boss").then(Commands.argument("type", StringArgumentType.word())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(bosses, b))
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(ConfigManager.mobs().entrySet().stream().filter(e -> e.getValue().boss).map(java.util.Map.Entry::getKey), b))
                         .executes(c -> {
                             String key = StringArgumentType.getString(c, "type");
                             EntityType<? extends Mob> type = BossManager.typeFor(key);

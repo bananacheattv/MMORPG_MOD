@@ -1,7 +1,6 @@
 package com.mmorpg.client;
 
 import com.mmorpg.entity.NpcEntity;
-import com.mmorpg.entity.mob.ImportedMobs;
 import com.mmorpg.registry.DecorBlocks;
 import com.mmorpg.registry.ModEntities;
 import net.minecraft.client.Minecraft;
@@ -9,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntitySpawnReason;
 
-/** Vitrine du 2e lot de modeles (-Pshowcase=modeles2) : decor, PNJ et monstres, rendus cote client uniquement. */
+/** Vitrine du 2e lot de modeles (-Pshowcase=modeles2) : decor et PNJ, rendus cote client uniquement. */
 final class DevPackShowcase {
     private static int tick, wait;
     private static boolean loadingSeen;
@@ -50,15 +49,6 @@ final class DevPackShowcase {
                 n.setup(NpcEntity.Role.QUETES, "PNJ", 14 + i, "");
                 var np = base.relative(look.getOpposite(), 4).relative(right, (i - 2) * 3);
                 place(mc, n, np.getX() + .5, base.getY(), np.getZ() + .5, look);
-            }
-            int i = 0;
-            for (var key : new String[]{"fernling", "champion_gobelin", "voyageur_squelette", "sentinelle_hibou", "minotaure", "seigneur_squelette", "morghul", "gardien_citadelle"}) {
-                var e = ModEntities.IMPORTED.get(key).get().create(level, EntitySpawnReason.COMMAND);
-                if (e == null) continue;
-                e.setId(-6300 - i);
-                var p = base.relative(look.getOpposite(), 9).relative(right, (i - 3) * 6);
-                place(mc, e, p.getX() + .5, base.getY(), p.getZ() + .5, look);
-                i++;
             }
         }
         if (t == 90) Minecraft.getInstance().gui.hud.toggle();

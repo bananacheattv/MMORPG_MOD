@@ -27,19 +27,19 @@ public final class DungeonBuilder {
 
     public enum DungeonType {
         CRYPTE_GOBELINE("crypte_gobeline", "Crypte Gobeline", 15, Blocks.MOSSY_COBBLESTONE, Blocks.COBBLESTONE, Blocks.OAK_PLANKS, Blocks.LANTERN, Blocks.OAK_LOG,
-                () -> List.of(ModEntities.GOBLIN.get(), ModEntities.DARK_WOLF.get()), "sceau_roi_gobelin",
+                () -> List.of(), "",
                 List.of("oreille_gobelin", "ferraille_gobeline", "croc_loup")),
         CATACOMBES("catacombes", "Catacombes de la Liche", 35, Blocks.DEEPSLATE_BRICKS, Blocks.DEEPSLATE_TILES, Blocks.CRACKED_DEEPSLATE_BRICKS, Blocks.SOUL_LANTERN, Blocks.POLISHED_DEEPSLATE,
-                () -> List.of(ModEntities.CURSED_SKELETON.get(), ModEntities.ORC.get()), "grimoire_interdit",
+                () -> List.of(), "",
                 List.of("os_maudit", "poussiere_ame", "acier_orc")),
         FORTERESSE_INFERNALE("forteresse_infernale", "Forteresse Infernale", 55, Blocks.NETHER_BRICKS, Blocks.BLACKSTONE, Blocks.MAGMA_BLOCK, Blocks.SHROOMLIGHT, Blocks.POLISHED_BLACKSTONE_BRICKS,
-                () -> List.of(ModEntities.FIRE_ELEMENTAL.get(), ModEntities.ORC.get()), "braise_eternelle",
+                () -> List.of(), "",
                 List.of("noyau_flamme", "defense_orc", "acier_orc")),
         SANCTUAIRE_GLACE("sanctuaire_glace", "Sanctuaire Glacé", 70, Blocks.PACKED_ICE, Blocks.SNOW_BLOCK, Blocks.BLUE_ICE, Blocks.SEA_LANTERN, Blocks.CALCITE,
-                () -> List.of(ModEntities.ICE_WRAITH.get(), ModEntities.CRYSTAL_GOLEM.get()), "cristal_glacial",
+                () -> List.of(), "",
                 List.of("eclat_givre", "cristal_arcanique")),
         CITADELLE_NEANT("citadelle_neant", "Citadelle du Néant", 90, Blocks.OBSIDIAN, Blocks.END_STONE_BRICKS, Blocks.PURPUR_BLOCK, Blocks.END_ROD, Blocks.CRYING_OBSIDIAN,
-                () -> List.of(ModEntities.VOID_KNIGHT.get(), ModEntities.CRYSTAL_GOLEM.get()), "oeil_neant",
+                () -> List.of(), "",
                 List.of("essence_neant", "cristal_arcanique"));
 
         public final String id;
@@ -110,7 +110,7 @@ public final class DungeonBuilder {
         l.add(new ItemStack(t.level >= 50 ? ModItems.POTION_MANA_MAJEURE.get() : t.level >= 20 ? ModItems.POTION_MANA.get() : ModItems.POTION_MANA_MINEURE.get(), 1 + r.nextInt(2)));
         if (r.nextInt(3) == 0) l.add(new ItemStack(ModItems.PIERRE_AMELIORATION.get(), 1));
         if (boss) {
-            l.add(new ItemStack(ModItems.get(t.bossKey), 1));
+            if (ModItems.get(t.bossKey) != null) l.add(new ItemStack(ModItems.get(t.bossKey), 1));
             l.add(new ItemStack(ModItems.PARCHEMIN_TELEPORTATION.get(), 2));
         }
         return l;

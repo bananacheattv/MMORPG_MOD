@@ -183,6 +183,7 @@ public final class ConfigManager {
                     if (loaded != null) result.putAll(loaded);
                 }
             }
+            result.keySet().removeAll(DefaultMobs.REMOVED);                                          // monstres et boss supprimes du mod
             for (Map.Entry<String, MobConfig> e : defaults.entrySet()) {
                 MobConfig existing = result.putIfAbsent(e.getKey(), e.getValue());
                 if (existing != null) e.getValue().abilities.forEach(existing.abilities::putIfAbsent);          // nouveaux reglages de sorts

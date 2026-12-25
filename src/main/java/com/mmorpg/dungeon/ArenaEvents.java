@@ -22,13 +22,6 @@ import java.util.Map;
  */
 @net.neoforged.fml.common.EventBusSubscriber(modid = com.mmorpg.MMORPG.MODID)
 public final class ArenaEvents {
-    private static final Map<String, List<String>> ADDS = Map.of(
-            "roi_gobelin", List.of("gobelin", "loup_sombre"),
-            "liche_ancienne", List.of("squelette_maudit"),
-            "seigneur_ignis", List.of("elementaire_feu"),
-            "titan_glace", List.of("spectre_givre"),
-            "avatar_neant", List.of("chevalier_neant"));
-
     private ArenaEvents() {
     }
 
@@ -100,6 +93,7 @@ public final class ArenaEvents {
             String[] xz = group.substring(t.id.length() + 1).split("_");
             BlockPos altar = new BlockPos(Integer.parseInt(xz[0]), floorY, Integer.parseInt(xz[1]) + Theme.ARENA_Z);
             var key = com.mmorpg.registry.ModItems.get(t.bossKey);
+            if (key == null) return;                                     // aucun boss ni objet d'invocation (monstres du mod supprimes)
             net.minecraft.world.phys.AABB around = new net.minecraft.world.phys.AABB(altar).inflate(14);
             if (!KEYS_DROPPED.add(group)) return;
             if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, around, e -> e.getItem().is(key)).isEmpty()) return;
@@ -126,7 +120,7 @@ public final class ArenaEvents {
         var zone = ZoneManager.zoneAt(level, boss.blockPosition());
         if (zone == null || !zone.boss()) return;
         var data = boss.getExistingDataOrNull(ModAttachments.MOB);
-        if (data == null || !ADDS.containsKey(data.key)) return;
+        if (data == null || !data.boss) return;
         List<ServerPlayer> near = level.players().stream().filter(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(boss) < 48 * 48).toList();
         // les renforts sont invoques par BossFury.onPhase (tous les boss, nombre selon les joueurs)
         for (int i = 0; i < 24; i++) {

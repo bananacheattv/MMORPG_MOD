@@ -18,24 +18,6 @@ public final class ClientRenderers {
         for(int i=0;i<10;i++){final int tier=i;event.registerEntityRenderer(ModEntities.GUILD_GUARDIANS.get(i).get(),c->new com.mmorpg.client.model.YggdrasilRenderer(c,tier));}
         event.registerEntityRenderer(ModEntities.ARENA_DRONE.get(),com.mmorpg.client.model.ArenaDroneRenderer::new);
         event.registerEntityRenderer(ModEntities.ARENA_CRYSTAL.get(),com.mmorpg.client.model.ArenaCrystalRenderer::new);
-        ModEntities.IMPORTED.forEach((key, type) -> event.registerEntityRenderer(type.get(), c -> new com.mmorpg.client.model.imported.ImportedMobRenderer(c, key)));
-        event.registerEntityRenderer(ModEntities.CRYPT_ZOMBIE.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"zombie_des_cryptes"));
-        event.registerEntityRenderer(ModEntities.VENOM_SPIDER.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"araignee_venimeuse"));
-        event.registerEntityRenderer(ModEntities.BANDIT.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"bandit_arbaletrier"));
-        event.registerEntityRenderer(ModEntities.GOBLIN.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"gobelin"));
-        event.registerEntityRenderer(ModEntities.DARK_WOLF.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"loup_sombre"));
-        event.registerEntityRenderer(ModEntities.CURSED_SKELETON.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"squelette_maudit"));
-        event.registerEntityRenderer(ModEntities.ORC.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"orc_guerrier"));
-        event.registerEntityRenderer(ModEntities.FIRE_ELEMENTAL.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"elementaire_feu"));
-        event.registerEntityRenderer(ModEntities.ICE_WRAITH.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"spectre_givre"));
-        event.registerEntityRenderer(ModEntities.CRYSTAL_GOLEM.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"golem_cristal"));
-        event.registerEntityRenderer(ModEntities.VOID_KNIGHT.get(),c->new com.mmorpg.client.model.imported.ClassicMobRenderer<>(c,"chevalier_neant"));
-        // boss : modeles animes Blockbench (art/boss_blockbench), voir AnimatedModels
-        event.registerEntityRenderer(ModEntities.GOBLIN_KING.get(), AnimatedModels::goblinKing);
-        event.registerEntityRenderer(ModEntities.LICH.get(), AnimatedModels::lich);
-        event.registerEntityRenderer(ModEntities.IGNIS.get(), AnimatedModels::ignis);
-        event.registerEntityRenderer(ModEntities.FROST_TITAN.get(), AnimatedModels::frostTitan);
-        event.registerEntityRenderer(ModEntities.VOID_AVATAR.get(), AnimatedModels::voidAvatar);
         event.registerEntityRenderer(ModEntities.MAGIC_PROJECTILE.get(), com.mmorpg.client.fx.MagicProjectileRenderer::new);
         event.registerEntityRenderer(ModEntities.SPELL_PROJECTILE.get(), com.mmorpg.client.fx.SpellProjectileRenderer::new);
         event.registerEntityRenderer(ModEntities.SKILL_FX.get(), com.mmorpg.client.fx.SkillFxRenderer::new);

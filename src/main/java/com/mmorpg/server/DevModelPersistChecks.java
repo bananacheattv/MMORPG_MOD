@@ -15,13 +15,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Persistance des modeles 3D poses (-PmodelChecks=spawn puis -PmodelChecks=verify avec le meme monde) : monstres poses par oeuf,
- * PNJ aux nouvelles apparences et blocs de decor doivent encore etre la apres un redemarrage du serveur.
+ * Persistance des modeles 3D poses (-PmodelChecks=spawn puis -PmodelChecks=verify avec le meme monde) : PNJ aux nouvelles apparences et blocs de decor doivent encore etre la apres un redemarrage du serveur.
  */
 @EventBusSubscriber(modid = MMORPG.MODID)
 public final class DevModelPersistChecks {
     private static final String MODE = System.getProperty("mmorpg.modelChecks", "");
-    private static final String[] MOBS = {"fernling", "champion_gobelin", "voyageur_squelette", "sentinelle_hibou", "minotaure", "seigneur_squelette", "morghul", "gardien_citadelle"};
     private static final int SX = 40, SZ = 40;
     private static int ticks;
     private static boolean done;
@@ -48,12 +46,6 @@ public final class DevModelPersistChecks {
         level.getChunk(SX >> 4, SZ >> 4);
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SX, SZ);
         if (MODE.equals("spawn")) {
-            for (int i = 0; i < MOBS.length; i++) {
-                var pos = new BlockPos(SX + i * 2, y, SZ);
-                var e = ModEntities.IMPORTED.get(MOBS[i]).get().spawn(level, pos, EntitySpawnReason.SPAWN_ITEM_USE);
-                check(e != null && e.isPersistenceRequired(), MOBS[i] + " pose par oeuf, persistant");
-                if (e != null) e.setNoAi(true);
-            }
             for (int i = 0; i < 4; i++) {
                 var n = new NpcEntity(ModEntities.NPC.get(), level);
                 n.setup(NpcEntity.Role.QUETES, "PNJ " + i, 14 + i, "");
@@ -67,9 +59,6 @@ public final class DevModelPersistChecks {
         } else {
             var box = new AABB(SX - 2, y - 40, SZ - 2, SX + 30, y + 60, SZ + 10);
             var mobs = level.getEntitiesOfClass(Mob.class, box);
-            for (String key : MOBS) {
-                check(mobs.stream().anyMatch(m -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath().equals(key)), key + " toujours present apres redemarrage");
-            }
             for (int i = 0; i < 4; i++) {
                 int skin = 14 + i;
                 check(mobs.stream().anyMatch(m -> m instanceof NpcEntity n && n.skin() == skin), "PNJ apparence " + skin + " toujours present");

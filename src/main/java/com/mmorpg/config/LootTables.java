@@ -178,8 +178,7 @@ public class LootTables {
         int weight = 0;
         for (var it = list.iterator(); it.hasNext(); ) {
             Entry x = it.next();
-            if (x != null && x.item != null && x.item.startsWith(prefix) && !x.item.equals(mystery)
-                    && !x.item.equals("mmorpg:sceau_roi_gobelin")) {
+            if (x != null && x.item != null && x.item.startsWith(prefix) && !x.item.equals(mystery)) {
                 weight += x.weight;
                 it.remove();
             }

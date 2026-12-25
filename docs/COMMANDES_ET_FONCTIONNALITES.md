@@ -121,7 +121,7 @@ Disponibles pour tous. Les commandes marquées *(OP)* sont détaillées en §3.
 | `cosmetique <joueur> <id\|tous>` | Débloque un/tous les cosmétiques |
 | `quetes <joueur> reset` | Réinitialise les quêtes |
 | `mob <type> [niveau]` | Fait apparaître un monstre |
-| `boss <roi_gobelin\|liche_ancienne\|seigneur_ignis\|titan_glace\|avatar_neant>` | Fait apparaître un boss |
+| `boss <cle>` | Fait apparaître un boss déclaré dans mobs.json (aucun depuis la suppression des boss du 25/12/2026) |
 | `mannequin <standard\|blinde\|magique>` / `mannequin supprimer` | Pose / retire des mannequins (rayon 10) |
 | `pnj quetes <nom>` · `pnj marchand <nom>` | PNJ (`@0`…`@3` avant le nom = apparence) |
 | `pnj quetes_groupe <groupe> <0-3> <nom>` | PNJ d'un groupe de quêtes |

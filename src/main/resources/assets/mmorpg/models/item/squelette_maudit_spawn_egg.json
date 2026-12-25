@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mmorpg:item/squelette_maudit_spawn_egg"
-  }
-}

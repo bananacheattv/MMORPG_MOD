@@ -24,15 +24,12 @@ public final class BossManager {
     private BossManager() {
     }
 
+    /** Type d'entite d'un boss par sa cle (aucun boss n'est enregistre depuis la suppression des monstres du mod). */
+    @SuppressWarnings("unchecked")
     public static EntityType<? extends Mob> typeFor(String key) {
-        return switch (key) {
-            case "roi_gobelin" -> ModEntities.GOBLIN_KING.get();
-            case "liche_ancienne" -> ModEntities.LICH.get();
-            case "seigneur_ignis" -> ModEntities.IGNIS.get();
-            case "titan_glace" -> ModEntities.FROST_TITAN.get();
-            case "avatar_neant" -> ModEntities.VOID_AVATAR.get();
-            default -> null;
-        };
+        var holder = ModEntities.SPAWNABLE.get(key);
+        MobConfig cfg = ConfigManager.mob(key);
+        return holder == null || cfg == null || !cfg.boss ? null : (EntityType<? extends Mob>) holder.get();
     }
 
     public static boolean summon(ServerLevel level, BlockPos altar, String key, ServerPlayer summoner) {

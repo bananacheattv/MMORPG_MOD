@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mmorpg:item/chevalier_neant_spawn_egg"
-  }
-}

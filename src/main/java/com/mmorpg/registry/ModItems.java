@@ -252,11 +252,6 @@ public final class ModItems {
             com.mmorpg.item.PortalToolItem::new);
 
     // ------------------------------------------------------------------ invocations
-    public static final DeferredItem<SummonKeyItem> SCEAU_ROI_GOBELIN = summon("sceau_roi_gobelin", Rarity.RARE, "roi_gobelin", "Roi Gobelin", 20);
-    public static final DeferredItem<SummonKeyItem> GRIMOIRE_INTERDIT = summon("grimoire_interdit", Rarity.EPIQUE, "liche_ancienne", "Liche Ancienne", 45);
-    public static final DeferredItem<SummonKeyItem> BRAISE_ETERNELLE = summon("braise_eternelle", Rarity.EPIQUE, "seigneur_ignis", "Seigneur Démon Ignis", 65);
-    public static final DeferredItem<SummonKeyItem> CRISTAL_GLACIAL = summon("cristal_glacial", Rarity.LEGENDAIRE, "titan_glace", "Titan de Glace", 80);
-    public static final DeferredItem<SummonKeyItem> OEIL_NEANT = summon("oeil_neant", Rarity.MYTHIQUE, "avatar_neant", "Avatar du Néant", 100);
 
     // ------------------------------------------------------------------ consommables
     public static final DeferredItem<RpgConsumableItem> POTION_SOIN_MINEURE = potion("potion_soin_mineure", Rarity.COMMUN, RpgConsumableItem.Kind.HEAL, 150, "Rend 150 PV.");

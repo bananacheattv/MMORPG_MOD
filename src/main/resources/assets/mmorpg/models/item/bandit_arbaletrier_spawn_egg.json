@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mmorpg:item/bandit_arbaletrier_spawn_egg"
-  }
-}

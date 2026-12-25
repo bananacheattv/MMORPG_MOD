@@ -71,7 +71,6 @@ public class HuntZoneScreen extends MmoScreen {
     public HuntZoneScreen preview() {
         min = 1;
         max = 18;
-        picked.addAll(List.of("gobelin", "loup_sombre"));
         return this;
     }
 

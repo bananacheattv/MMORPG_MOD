@@ -8,7 +8,7 @@ import java.util.function.IntFunction;
 /** Quetes par defaut : une campagne qui suit la progression des niveaux 1 a 100, plus des quetes journalieres. */
 public final class DefaultQuests {
     /** Incremente quand les quetes par defaut changent : les quetes d'un quests.json plus ancien sont alors remplacees une fois. */
-    public static final int REVISION = 13;
+    public static final int REVISION = 14;
 
     private DefaultQuests() {
     }
@@ -117,9 +117,9 @@ public final class DefaultQuests {
         open(tq(m, "personnage", "competences", "Les compétences", "Chaque classe possède des compétences à débloquer et à améliorer.",
                 "Ouvre l'onglet Compétences. Place-les dans ta barre pour les lancer en combat !",
                 "Les compétences montent de rang avec tes points. Choisis bien !", 100, 10), "SkillsScreen", "Ouvrir l'onglet Compétences");
-        obj(tq(m, "competences", "combat", "Baptême du feu", "Éliminez trois gobelins dans les zones de chasse.",
-                "Pars en zone de chasse et élimine 3 gobelins avec ton arme. Garde des potions sous la main !",
-                "Bien joué ! Le butin des monstres sert à forger de meilleurs équipements.", 200, 20, "potion_soin_mineure", 2), "kill", "gobelin", 3);
+        obj(tq(m, "competences", "combat", "Baptême du feu", "Éliminez trois monstres dans les zones de chasse.",
+                "Pars en zone de chasse et élimine 3 monstres avec ton arme. Garde des potions sous la main !",
+                "Bien joué ! Le butin des monstres sert à forger de meilleurs équipements.", 200, 20, "potion_soin_mineure", 2), "kill", "*", 3);
         open(tq(m, "combat", "bestiaire", "Le bestiaire", "Le bestiaire recense les monstres rencontrés et leur butin.",
                 "Chaque monstre vaincu s'ajoute au Bestiaire, avec son butin. Ouvre-le pour voir ce que tu as déjà croisé !",
                 "Compléter le bestiaire apporte des récompenses et des succès.", 100, 10), "BestiaryScreen", "Ouvrir le bestiaire");
@@ -234,15 +234,14 @@ public final class DefaultQuests {
                 "La troisième évolution exige une maîtrise totale : triomphez de plusieurs boss du royaume."),
                 "level", "niveau", 75), "kill", "*", 300), "kill", "boss", 3), 3, 300000, 4000), "evolution_2"));
         m.put("evolution_4", req(evolution(obj(obj(q("Épreuve de la Légende", 100,
-                "L'ultime évolution n'appartient qu'aux légendes. Abattez l'Avatar du Néant et revenez auprès du Maître."),
-                "level", "niveau", 100), "kill", "avatar_neant", 1), 4, 1500000, 10000), "evolution_3"));
+                "L'ultime évolution n'appartient qu'aux légendes. Abattez un boss de niveau 100 et revenez auprès du Maître."),
+                "level", "niveau", 100), "kill", "boss", 1), 4, 1500000, 10000), "evolution_3"));
         // Alternative to boss drops: a non-repeatable crafting license at every progression tier (Thorgal).
-        String[] targets = {"gobelin", "squelette_maudit", "orc_guerrier", "spectre_givre", "chevalier_neant"};
         for (int tier = 1; tier <= com.mmorpg.crafting.ForgeProgression.TIERS; tier++) {
             int level = (tier - 1) * 20 + 1;
             QuestDef license = by(reward(obj(q("Le savoir du forgeron " + tier, level,
                     "Aidez les artisans : éliminez " + (tier * 10) + " monstres pour recevoir le parchemin d’une pièce d’armure. Il débloque uniquement cette recette."),
-                    "kill", targets[tier - 1], tier * 10), tier * 200L, tier * 25L,
+                    "kill", "*", tier * 10), tier * 200L, tier * 25L,
                     scroll.apply(tier), 1), QuestNpcPlan.GROUP_FORGE);
             license.requires.add(tier > 1 ? "parchemin_forge_" + (tier - 1) : "spawn_premiere_chasse");
             m.put("parchemin_forge_" + tier, license);
@@ -273,7 +272,7 @@ public final class DefaultQuests {
     /** Une chaine de onze epreuves par classe, du niveau 5 au niveau 100 ; chaque epreuve exige la precedente et se rend au Maitre des classes. */
     public static Map<String, QuestDef> classQuests() {
         Map<String, QuestDef> m = new LinkedHashMap<>();
-        String[] mobs = {"gobelin", "loup_sombre", "squelette_maudit", "orc_guerrier", "elementaire_feu", "spectre_givre", "golem_cristal"};
+        // cibles : n'importe quel monstre (les monstres du mod ont ete supprimes)
         int[] counts = {12, 15, 25, 25, 25, 30, 20};
         for (int c = 0; c < CLASS_IDS.length; c++) {
             for (int i = 0; i < CLASS_LEVELS.length; i++) {
@@ -285,7 +284,7 @@ public final class DefaultQuests {
                     case 9 -> "seuls les plus grands boss vous attendent.";
                     default -> "atteignez le sommet de votre art et inscrivez votre nom dans la légende.";
                 });
-                if (i < mobs.length) obj(d, "kill", mobs[i], counts[i]);
+                if (i < counts.length) obj(d, "kill", "*", counts[i]);
                 else if (i == 7) { obj(d, "kill", "boss", 2); obj(d, "kill", "*", 100); }
                 else if (i == 8) { obj(d, "kill", "*", 200); obj(d, "kill", "boss", 3); }
                 else if (i == 9) obj(d, "kill", "boss", 5);

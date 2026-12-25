@@ -14,7 +14,7 @@ import java.util.*;
 @EventBusSubscriber(modid=MMORPG.MODID)
 public final class MobCooperation {
     public enum Role {HEALER,SCOUT,ENGINEER,SOLDIER}
-    public static Role role(String key){String k=key.toLowerCase(Locale.ROOT);if(k.equals("veilleur_champignon")||k.equals("sorcier_roseaux")||k.equals("spectre_enchaine")||k.contains("chaman")||k.contains("soigneur")||k.contains("pretresse")||k.contains("druide"))return Role.HEALER;if(k.equals("archer_sylvestre")||k.equals("rodeur_vide")||k.contains("eclaireur")||k.contains("guetteur")||k.contains("sentinelle")||k.contains("bandit"))return Role.SCOUT;if(k.contains("gobelin"))return Role.ENGINEER;return Role.SOLDIER;}
+    public static Role role(String key){String k=key.toLowerCase(Locale.ROOT);if(k.contains("chaman")||k.contains("soigneur")||k.contains("pretresse")||k.contains("druide"))return Role.HEALER;if(k.contains("eclaireur")||k.contains("guetteur")||k.contains("sentinelle")||k.contains("bandit"))return Role.SCOUT;if(k.contains("gobelin"))return Role.ENGINEER;return Role.SOLDIER;}
     public static void tick(Mob mob,ServerLevel level){
         if(!(mob instanceof RpgMob rpg)||mob instanceof com.mmorpg.entity.boss.RpgBoss||mob.getTarget()==null||!RpgCombat.isEnemy(mob,mob.getTarget())||mob.tickCount%20!=0)return;
         long now=level.getGameTime();var persistent=mob.getPersistentData();if(persistent.getLongOr("squad_next",0)>now)return;
