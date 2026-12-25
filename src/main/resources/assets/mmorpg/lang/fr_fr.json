@@ -1062,5 +1062,17 @@
   "subtitles.mmorpg.sablarcos.pas": "Des os foulent le sable",
   "subtitles.mmorpg.sablarcos.cri": "Le Sablarcos est touché",
   "subtitles.mmorpg.sablarcos.mort": "Le Sablarcos tombe en poussière",
-  "subtitles.mmorpg.sablarcos.ambiance": "Le Sablarcos cliquette"
+  "subtitles.mmorpg.sablarcos.ambiance": "Le Sablarcos cliquette",
+  "entity.mmorpg.scorpios": "Scorpios",
+  "item.mmorpg.scorpios_spawn_egg": "Œuf d'apparition de Scorpios",
+  "subtitles.mmorpg.scorpios.pinces": "Le Scorpios claque des pinces",
+  "subtitles.mmorpg.scorpios.dard": "Le Scorpios frappe du dard",
+  "subtitles.mmorpg.scorpios.charge": "Le venin du Scorpios bouillonne",
+  "subtitles.mmorpg.scorpios.crachat": "Le Scorpios crache du venin",
+  "subtitles.mmorpg.scorpios.flaque": "Le venin grésille",
+  "subtitles.mmorpg.scorpios.tourbillon": "Le Scorpios tournoie",
+  "subtitles.mmorpg.scorpios.pas": "Des pattes d'os cliquettent",
+  "subtitles.mmorpg.scorpios.cri": "Le Scorpios siffle",
+  "subtitles.mmorpg.scorpios.mort": "Le Scorpios se recroqueville",
+  "subtitles.mmorpg.scorpios.ambiance": "Le Scorpios cliquette"
 }

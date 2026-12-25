@@ -31,7 +31,10 @@ public class BoneShotEntity extends ThrowableProjectile {
     public static final int SOUL_ARROW = 1;
     /** Fleche de volee qui monte au ciel (visuelle, disparait en hauteur). */
     public static final int VOLLEY = 2;
-    private static final double[] GRAVITY = {0.012, 0.0, 0.0};
+    /** Glob de venin du Scorpios : tir en cloche, eclate en flaque toxique ({@link BoneHazardEntity#VENOM_POOL}). */
+    public static final int VENOM = 3;
+    public static final double VENOM_GRAVITY = 0.04;
+    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(BoneShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -92,6 +95,7 @@ public class BoneShotEntity extends ThrowableProjectile {
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
         Vec3 c = result.getLocation();
+        if (kind() == VENOM) target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), this);
         if (kind() == SOUL_ARROW) {
             pierced.add(target.getId());
             Vec3 v = getDeltaMovement().normalize().scale(0.8);
@@ -112,6 +116,11 @@ public class BoneShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 c = result.getLocation();
+        if (kind() == VENOM) {
+            splash(level, result);
+            this.discard();
+            return;
+        }
         level.playSound(null, c.x, c.y, c.z, DesertFamilyRegistry.SND_ARCHER_IMPACT.get(), SoundSource.HOSTILE, kind() == SOUL_ARROW ? 1.2F : 0.8F,
                 0.9F + random.nextFloat() * 0.3F);
         level.sendParticles(DesertFamilyRegistry.BONE_CHIP.get(), c.x, c.y + 0.05, c.z, kind() == SOUL_ARROW ? 6 : 3, 0.05, 0.05, 0.05, 0.08);
@@ -119,5 +128,19 @@ public class BoneShotEntity extends ThrowableProjectile {
             level.sendParticles(DesertFamilyRegistry.SAND_PUFF.get(), c.x, c.y + 0.05, c.z, 4, 0.1, 0.02, 0.1, 0.02);
         level.sendParticles(DesertFamilyRegistry.SOUL_WISP.get(), c.x, c.y + 0.05, c.z, kind() == SOUL_ARROW ? 12 : 2, 0.1, 0.1, 0.1, 0.05);
         this.discard();
+    }
+
+    /** Le glob eclate : gerbe de gouttes et flaque de venin posee sur le sol sous le point d'impact. */
+    private void splash(ServerLevel level, HitResult result) {
+        Vec3 c = result.getLocation();
+        level.playSound(null, c.x, c.y, c.z, DesertFamilyRegistry.SND_SCORP_POOL.get(), SoundSource.HOSTILE, 1.2F, 0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(DesertFamilyRegistry.VENOM_DROP.get(), c.x, c.y + 0.1, c.z, 16, 0.15, 0.05, 0.15, 0.18);
+        net.minecraft.world.phys.BlockHitResult down = level.clip(new net.minecraft.world.level.ClipContext(c.add(0, 0.5, 0), c.add(0, -5.0, 0),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+        double y = down.getType() == HitResult.Type.BLOCK ? down.getLocation().y : c.y;
+        BoneHazardEntity h = new BoneHazardEntity(DesertFamilyRegistry.BONE_HAZARD.get(), level);
+        h.setup(getOwner() instanceof LivingEntity o ? o : null, BoneHazardEntity.VENOM_POOL, 1.9F, BoneHazardEntity.POOL_TICKS, 0.25);
+        h.setPos(c.x, y + 0.02, c.z);
+        level.addFreshEntity(h);
     }
 }

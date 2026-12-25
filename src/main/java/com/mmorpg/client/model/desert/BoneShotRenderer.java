@@ -26,7 +26,8 @@ import java.util.List;
 public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRenderer.State> {
     private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
     private static final Identifier SOUL_ARROW = MMORPG.id("textures/entity/sablarcos/fleche_ame.png");
-    private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2;
+    private static final Identifier VENOM = MMORPG.id("textures/entity/scorpios/goutte.png");
+    private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM_LIGHT = 0xB4F59A, VENOM_DARK = 0x2F9A48;
 
     public static class State extends EntityRenderState {
         int kind;
@@ -62,6 +63,11 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
+        if (s.kind == BoneShotEntity.VENOM) {
+            venom(s, ps, out, cam);
+            super.submit(s, ps, out, camera);
+            return;
+        }
         boolean soul = s.kind == BoneShotEntity.SOUL_ARROW;
         float len = soul ? 1.6F : 0.9F, w = soul ? 0.22F : 0.12F;
         Vector3f tip = new Vector3f(s.dir).mul(len * 0.5F), tail = new Vector3f(s.dir).mul(-len * 0.5F);
@@ -79,6 +85,21 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
         if (soul) out.submitCustomGeometry(ps, FxDraw.additive(SOUL_ARROW), (p, b) -> arrow(b, p, tip, tail, side1, side2, FxDraw.col(0xFFFFFF, 1.0F)));
         else out.submitCustomGeometry(ps, FxDraw.translucent(ARROW), (p, b) -> arrow(b, p, tip, tail, side1, side2, 0xFFFFFFFF));
         super.submit(s, ps, out, camera);
+    }
+
+    /** Glob de venin : boule gluante qui tremblote, halo vert, trainee de gouttes. */
+    private void venom(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float wob = 1.0F + 0.08F * (float) Math.sin(s.ageInTicks * 1.7F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.55F, 0, FxDraw.col(VENOM_DARK, 0.6F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, c, 0.18F * k0, 0.18F * k1, 0, 1, FxDraw.col(VENOM_LIGHT, 0.5F * k0), FxDraw.col(VENOM_DARK, 0.4F * k1));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(VENOM), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.3F * wob, s.ageInTicks * 0.2F, 0xFFFFFFFF));
     }
 
     /** Deux quads croises de la pointe (u = 0) a l'empennage (u = 1). */
