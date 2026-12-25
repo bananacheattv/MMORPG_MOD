@@ -95,11 +95,29 @@ public final class AcidFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_AMBIENT = sound("scolastre.ambiance");
     public static final DeferredItem<SpawnEggItem> SCOLASTRE_EGG = ITEMS.registerItem("scolastre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SCOLASTRE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Matriastre (boss)
+    public static final DeferredHolder<EntityType<?>, EntityType<MatriastreEntity>> MATRIASTRE =
+            ENTITIES.registerEntityType("matriastre", MatriastreEntity::new, MobCategory.MONSTER, b -> b.sized(3.0F, 2.6F).clientTrackingRange(24).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_ROAR = sound("matriastre.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_SCYTHE = sound("matriastre.faux");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_SLAM = sound("matriastre.choc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_CHARGE = sound("matriastre.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_SPIT = sound("matriastre.crachat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_TAIL = sound("matriastre.queue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_WINGS = sound("matriastre.ailes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_BROOD = sound("matriastre.ponte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_RAIN = sound("matriastre.pluie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_HURT = sound("matriastre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_DEATH = sound("matriastre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MATRI_AMBIENT = sound("matriastre.ambiance");
+    public static final DeferredItem<SpawnEggItem> MATRIASTRE_EGG = ITEMS.registerItem("matriastre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MATRIASTRE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("veneflore", VENEFLORE);
         ModEntities.SPAWNABLE.put("ailestre", AILESTRE);
         ModEntities.SPAWNABLE.put("bourdastre", BOURDASTRE);
         ModEntities.SPAWNABLE.put("scolastre", SCOLASTRE);
+        ModEntities.SPAWNABLE.put("matriastre", MATRIASTRE);
     }
 
     private AcidFamilyRegistry() {
@@ -146,6 +164,12 @@ public final class AcidFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(MATRIASTRE.get(), com.mmorpg.entity.boss.RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2200)
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.STEP_HEIGHT, 1.5)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -154,6 +178,7 @@ public final class AcidFamilyRegistry {
             event.accept(AILESTRE_EGG.get());
             event.accept(BOURDASTRE_EGG.get());
             event.accept(SCOLASTRE_EGG.get());
+            event.accept(MATRIASTRE_EGG.get());
         }
     }
 }

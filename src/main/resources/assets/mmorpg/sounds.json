@@ -812,6 +812,114 @@
       }
     ]
   },
+  "matriastre.rugissement": {
+    "subtitle": "subtitles.mmorpg.matriastre.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/rugissement"
+      }
+    ]
+  },
+  "matriastre.faux": {
+    "subtitle": "subtitles.mmorpg.matriastre.faux",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/faux"
+      }
+    ]
+  },
+  "matriastre.choc": {
+    "subtitle": "subtitles.mmorpg.matriastre.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/choc1"
+      },
+      {
+        "name": "mmorpg:matriastre/choc2"
+      }
+    ]
+  },
+  "matriastre.charge": {
+    "subtitle": "subtitles.mmorpg.matriastre.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/charge"
+      }
+    ]
+  },
+  "matriastre.crachat": {
+    "subtitle": "subtitles.mmorpg.matriastre.crachat",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/crachat1"
+      },
+      {
+        "name": "mmorpg:matriastre/crachat2"
+      }
+    ]
+  },
+  "matriastre.queue": {
+    "subtitle": "subtitles.mmorpg.matriastre.queue",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/queue"
+      }
+    ]
+  },
+  "matriastre.ailes": {
+    "subtitle": "subtitles.mmorpg.matriastre.ailes",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/ailes"
+      }
+    ]
+  },
+  "matriastre.ponte": {
+    "subtitle": "subtitles.mmorpg.matriastre.ponte",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/ponte"
+      }
+    ]
+  },
+  "matriastre.pluie": {
+    "subtitle": "subtitles.mmorpg.matriastre.pluie",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/pluie"
+      }
+    ]
+  },
+  "matriastre.cri": {
+    "subtitle": "subtitles.mmorpg.matriastre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/cri1"
+      },
+      {
+        "name": "mmorpg:matriastre/cri2"
+      }
+    ]
+  },
+  "matriastre.mort": {
+    "subtitle": "subtitles.mmorpg.matriastre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/mort"
+      }
+    ]
+  },
+  "matriastre.ambiance": {
+    "subtitle": "subtitles.mmorpg.matriastre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:matriastre/ambiance1"
+      },
+      {
+        "name": "mmorpg:matriastre/ambiance2"
+      }
+    ]
+  },
   "sablarcos.bander": {
     "subtitle": "subtitles.mmorpg.sablarcos.bander",
     "sounds": [

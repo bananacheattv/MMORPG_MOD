@@ -38,6 +38,7 @@ public final class AcidFamilyClient {
                 new AcidCreatureModel(c.bakeLayer(ScolastreModel.LAYER), ScolastreModel.animations(), ScolastreAnims.LENGTH_TICKS,
                         AcidCreatureModel.Move.WALK, "tete", 0.4F),
                 "scolastre", ScolastreAnims.COUNT, 0.8F));
+        event.registerEntityRenderer(AcidFamilyRegistry.MATRIASTRE.get(), MatriastreRenderer::new);
     }
 
     @SubscribeEvent
@@ -46,6 +47,7 @@ public final class AcidFamilyClient {
         event.registerLayerDefinition(AilestreModel.LAYER, AilestreModel::createBodyLayer);
         event.registerLayerDefinition(BourdastreModel.LAYER, BourdastreModel::createBodyLayer);
         event.registerLayerDefinition(ScolastreModel.LAYER, ScolastreModel::createBodyLayer);
+        event.registerLayerDefinition(MatriastreModel.LAYER, MatriastreModel::createBodyLayer);
     }
 
     @SubscribeEvent
