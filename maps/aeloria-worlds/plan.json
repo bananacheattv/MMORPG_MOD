@@ -1,0 +1,2139 @@
+{
+ "monde": {
+  "nom": "Aeloria: The Shattered Realms",
+  "min": -2500,
+  "max": 2499,
+  "secteur": 500
+ },
+ "regions": {
+  "START": {
+   "nom": "Starting Lands",
+   "niveaux": "1-10",
+   "x": [
+    -500,
+    499
+   ],
+   "z": [
+    -1000,
+    999
+   ]
+  },
+  "GOBLIN": {
+   "nom": "Goblin Territory",
+   "niveaux": "10-20",
+   "x": [
+    -2500,
+    -501
+   ],
+   "z": [
+    -500,
+    499
+   ]
+  },
+  "ACID": {
+   "nom": "Acid Wastes",
+   "niveaux": "20-30",
+   "x": [
+    500,
+    2499
+   ],
+   "z": [
+    -500,
+    499
+   ]
+  },
+  "BONE": {
+   "nom": "Bone Kingdom",
+   "niveaux": "25-35",
+   "x": [
+    500,
+    2499
+   ],
+   "z": [
+    -2500,
+    -501
+   ]
+  },
+  "IGNIS": {
+   "nom": "Ignis",
+   "niveaux": "30-40",
+   "x": [
+    -2500,
+    -501
+   ],
+   "z": [
+    500,
+    2499
+   ]
+  },
+  "FROST": {
+   "nom": "Frostheim",
+   "niveaux": "35-45",
+   "x": [
+    -2500,
+    -501
+   ],
+   "z": [
+    -2500,
+    -501
+   ]
+  },
+  "VOID": {
+   "nom": "The Void",
+   "niveaux": "45-50",
+   "x": [
+    500,
+    2499
+   ],
+   "z": [
+    500,
+    2499
+   ]
+  },
+  "CROWN": {
+   "nom": "Crown Pass",
+   "niveaux": "35-40",
+   "x": [
+    -500,
+    499
+   ],
+   "z": [
+    -2500,
+    -1001
+   ]
+  },
+  "CINDER": {
+   "nom": "Cinder Rift",
+   "niveaux": "40-45",
+   "x": [
+    -500,
+    499
+   ],
+   "z": [
+    1000,
+    2499
+   ]
+  }
+ },
+ "secteurs": [
+  {
+   "secteur": "A1",
+   "region": "FROST",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "B1",
+   "region": "FROST",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "C1",
+   "region": "FROST",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "D1",
+   "region": "FROST",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "E1",
+   "region": "CROWN",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "F1",
+   "region": "CROWN",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "G1",
+   "region": "BONE",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "H1",
+   "region": "BONE",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "I1",
+   "region": "BONE",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "J1",
+   "region": "BONE",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    -2500,
+    -2001
+   ]
+  },
+  {
+   "secteur": "A2",
+   "region": "FROST",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "B2",
+   "region": "FROST",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "C2",
+   "region": "FROST",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "D2",
+   "region": "FROST",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "E2",
+   "region": "CROWN",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "F2",
+   "region": "CROWN",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "G2",
+   "region": "BONE",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "H2",
+   "region": "BONE",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "I2",
+   "region": "BONE",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "J2",
+   "region": "BONE",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    -2000,
+    -1501
+   ]
+  },
+  {
+   "secteur": "A3",
+   "region": "FROST",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "B3",
+   "region": "FROST",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "C3",
+   "region": "FROST",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "D3",
+   "region": "FROST",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "E3",
+   "region": "CROWN",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "F3",
+   "region": "CROWN",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "G3",
+   "region": "BONE",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "H3",
+   "region": "BONE",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "I3",
+   "region": "BONE",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "J3",
+   "region": "BONE",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    -1500,
+    -1001
+   ]
+  },
+  {
+   "secteur": "A4",
+   "region": "FROST",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "B4",
+   "region": "FROST",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "C4",
+   "region": "FROST",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "D4",
+   "region": "FROST",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "E4",
+   "region": "START",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "F4",
+   "region": "START",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "G4",
+   "region": "BONE",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "H4",
+   "region": "BONE",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "I4",
+   "region": "BONE",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "J4",
+   "region": "BONE",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    -1000,
+    -501
+   ]
+  },
+  {
+   "secteur": "A5",
+   "region": "GOBLIN",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "B5",
+   "region": "GOBLIN",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "C5",
+   "region": "GOBLIN",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "D5",
+   "region": "GOBLIN",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "E5",
+   "region": "START",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "F5",
+   "region": "START",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "G5",
+   "region": "ACID",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "H5",
+   "region": "ACID",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "I5",
+   "region": "ACID",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "J5",
+   "region": "ACID",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    -500,
+    -1
+   ]
+  },
+  {
+   "secteur": "A6",
+   "region": "GOBLIN",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "B6",
+   "region": "GOBLIN",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "C6",
+   "region": "GOBLIN",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "D6",
+   "region": "GOBLIN",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "E6",
+   "region": "START",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "F6",
+   "region": "START",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "G6",
+   "region": "ACID",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "H6",
+   "region": "ACID",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "I6",
+   "region": "ACID",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "J6",
+   "region": "ACID",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    0,
+    499
+   ]
+  },
+  {
+   "secteur": "A7",
+   "region": "IGNIS",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "B7",
+   "region": "IGNIS",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "C7",
+   "region": "IGNIS",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "D7",
+   "region": "IGNIS",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "E7",
+   "region": "START",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "F7",
+   "region": "START",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "G7",
+   "region": "VOID",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "H7",
+   "region": "VOID",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "I7",
+   "region": "VOID",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "J7",
+   "region": "VOID",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    500,
+    999
+   ]
+  },
+  {
+   "secteur": "A8",
+   "region": "IGNIS",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "B8",
+   "region": "IGNIS",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "C8",
+   "region": "IGNIS",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "D8",
+   "region": "IGNIS",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "E8",
+   "region": "CINDER",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "F8",
+   "region": "CINDER",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "G8",
+   "region": "VOID",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "H8",
+   "region": "VOID",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "I8",
+   "region": "VOID",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "J8",
+   "region": "VOID",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    1000,
+    1499
+   ]
+  },
+  {
+   "secteur": "A9",
+   "region": "IGNIS",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "B9",
+   "region": "IGNIS",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "C9",
+   "region": "IGNIS",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "D9",
+   "region": "IGNIS",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "E9",
+   "region": "CINDER",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "F9",
+   "region": "CINDER",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "G9",
+   "region": "VOID",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "H9",
+   "region": "VOID",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "I9",
+   "region": "VOID",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "J9",
+   "region": "VOID",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    1500,
+    1999
+   ]
+  },
+  {
+   "secteur": "A10",
+   "region": "IGNIS",
+   "x": [
+    -2500,
+    -2001
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "B10",
+   "region": "IGNIS",
+   "x": [
+    -2000,
+    -1501
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "C10",
+   "region": "IGNIS",
+   "x": [
+    -1500,
+    -1001
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "D10",
+   "region": "IGNIS",
+   "x": [
+    -1000,
+    -501
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "E10",
+   "region": "CINDER",
+   "x": [
+    -500,
+    -1
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "F10",
+   "region": "CINDER",
+   "x": [
+    0,
+    499
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "G10",
+   "region": "VOID",
+   "x": [
+    500,
+    999
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "H10",
+   "region": "VOID",
+   "x": [
+    1000,
+    1499
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "I10",
+   "region": "VOID",
+   "x": [
+    1500,
+    1999
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  },
+  {
+   "secteur": "J10",
+   "region": "VOID",
+   "x": [
+    2000,
+    2499
+   ],
+   "z": [
+    2000,
+    2499
+   ]
+  }
+ ],
+ "lieux": [
+  {
+   "cle": "aetherfall",
+   "nom": "Aetherfall",
+   "type": "ville",
+   "region": "START",
+   "x": 0,
+   "z": 0,
+   "rayon": 140
+  },
+  {
+   "cle": "greenhaven",
+   "nom": "Greenhaven",
+   "type": "village",
+   "region": "START",
+   "x": -300,
+   "z": -250,
+   "rayon": 70
+  },
+  {
+   "cle": "riverwatch",
+   "nom": "Riverwatch",
+   "type": "village",
+   "region": "START",
+   "x": 300,
+   "z": 250,
+   "rayon": 70
+  },
+  {
+   "cle": "ruines_anciennes",
+   "nom": "Ruines anciennes",
+   "type": "poi",
+   "region": "START",
+   "x": -180,
+   "z": -640,
+   "rayon": 50
+  },
+  {
+   "cle": "petite_mine",
+   "nom": "Petite mine",
+   "type": "mine",
+   "region": "START",
+   "x": -320,
+   "z": 520,
+   "rayon": 40
+  },
+  {
+   "cle": "grotte_apprentissage",
+   "nom": "Grotte d'apprentissage",
+   "type": "grotte",
+   "region": "START",
+   "x": 250,
+   "z": 660,
+   "rayon": 50
+  },
+  {
+   "cle": "donjon_ruines",
+   "nom": "Premier donjon : Crypte des Ruines",
+   "type": "donjon",
+   "region": "START",
+   "x": 220,
+   "z": -780,
+   "rayon": 70
+  },
+  {
+   "cle": "arene_gardien",
+   "nom": "Arene du Gardien des ruines",
+   "type": "arene",
+   "region": "START",
+   "x": 220,
+   "z": -860,
+   "rayon": 30
+  },
+  {
+   "cle": "goblin_hold",
+   "nom": "Goblin Hold",
+   "type": "ville",
+   "region": "GOBLIN",
+   "x": -1700,
+   "z": 0,
+   "rayon": 130
+  },
+  {
+   "cle": "village_chasseurs",
+   "nom": "Village de chasseurs",
+   "type": "village",
+   "region": "GOBLIN",
+   "x": -1100,
+   "z": 300,
+   "rayon": 70
+  },
+  {
+   "cle": "camp_militaire",
+   "nom": "Camp militaire",
+   "type": "village",
+   "region": "GOBLIN",
+   "x": -2200,
+   "z": -200,
+   "rayon": 80
+  },
+  {
+   "cle": "mine_abandonnee",
+   "nom": "Mine abandonnee",
+   "type": "donjon",
+   "region": "GOBLIN",
+   "x": -800,
+   "z": -300,
+   "rayon": 60
+  },
+  {
+   "cle": "grotte_chamans",
+   "nom": "Grotte des chamans",
+   "type": "donjon",
+   "region": "GOBLIN",
+   "x": -1400,
+   "z": -320,
+   "rayon": 60
+  },
+  {
+   "cle": "forteresse_clans",
+   "nom": "Forteresse des clans",
+   "type": "donjon",
+   "region": "GOBLIN",
+   "x": -2050,
+   "z": 300,
+   "rayon": 90
+  },
+  {
+   "cle": "arene_warlord",
+   "nom": "Arene du Goblin Warlord (dans la forteresse)",
+   "type": "arene",
+   "region": "GOBLIN",
+   "x": -2050,
+   "z": 330,
+   "rayon": 35
+  },
+  {
+   "cle": "acid_haven",
+   "nom": "Acid Haven",
+   "type": "ville",
+   "region": "ACID",
+   "x": 1600,
+   "z": 0,
+   "rayon": 130
+  },
+  {
+   "cle": "raffinerie",
+   "nom": "Raffinerie",
+   "type": "village",
+   "region": "ACID",
+   "x": 2100,
+   "z": -250,
+   "rayon": 80
+  },
+  {
+   "cle": "marais",
+   "nom": "Marais",
+   "type": "village",
+   "region": "ACID",
+   "x": 1000,
+   "z": 250,
+   "rayon": 80
+  },
+  {
+   "cle": "laboratoire_oublie",
+   "nom": "Laboratoire oublie",
+   "type": "donjon",
+   "region": "ACID",
+   "x": 1250,
+   "z": -300,
+   "rayon": 60
+  },
+  {
+   "cle": "egouts_toxiques",
+   "nom": "Egouts toxiques",
+   "type": "donjon",
+   "region": "ACID",
+   "x": 1650,
+   "z": 300,
+   "rayon": 60
+  },
+  {
+   "cle": "nid_mutants",
+   "nom": "Nid des mutants",
+   "type": "donjon",
+   "region": "ACID",
+   "x": 2250,
+   "z": 250,
+   "rayon": 70
+  },
+  {
+   "cle": "arene_colossus",
+   "nom": "Arene de l'Acid Colossus",
+   "type": "arene",
+   "region": "ACID",
+   "x": 2250,
+   "z": 150,
+   "rayon": 40
+  },
+  {
+   "cle": "necropolis",
+   "nom": "Necropolis",
+   "type": "ville",
+   "region": "BONE",
+   "x": 1700,
+   "z": -1700,
+   "rayon": 150
+  },
+  {
+   "cle": "cimetiere",
+   "nom": "Cimetiere",
+   "type": "village",
+   "region": "BONE",
+   "x": 1100,
+   "z": -1100,
+   "rayon": 80
+  },
+  {
+   "cle": "forteresse_osseuse",
+   "nom": "Forteresse osseuse",
+   "type": "village",
+   "region": "BONE",
+   "x": 2200,
+   "z": -1900,
+   "rayon": 90
+  },
+  {
+   "cle": "catacombes_royales",
+   "nom": "Catacombes royales",
+   "type": "donjon",
+   "region": "BONE",
+   "x": 1500,
+   "z": -2150,
+   "rayon": 80
+  },
+  {
+   "cle": "crypte_chevaliers",
+   "nom": "Crypte des chevaliers",
+   "type": "donjon",
+   "region": "BONE",
+   "x": 900,
+   "z": -1700,
+   "rayon": 60
+  },
+  {
+   "cle": "ossuaire",
+   "nom": "Ossuaire",
+   "type": "donjon",
+   "region": "BONE",
+   "x": 1950,
+   "z": -1050,
+   "rayon": 60
+  },
+  {
+   "cle": "arene_skeleton_king",
+   "nom": "Arene royale du Skeleton King",
+   "type": "arene",
+   "region": "BONE",
+   "x": 1500,
+   "z": -2260,
+   "rayon": 45
+  },
+  {
+   "cle": "ignis_fortress",
+   "nom": "Ignis Fortress",
+   "type": "ville",
+   "region": "IGNIS",
+   "x": -1700,
+   "z": 1700,
+   "rayon": 140
+  },
+  {
+   "cle": "volcan",
+   "nom": "Volcan",
+   "type": "poi",
+   "region": "IGNIS",
+   "x": -2100,
+   "z": 2200,
+   "rayon": 120
+  },
+  {
+   "cle": "forge_demoniaque",
+   "nom": "Forge demoniaque",
+   "type": "village",
+   "region": "IGNIS",
+   "x": -1100,
+   "z": 1200,
+   "rayon": 80
+  },
+  {
+   "cle": "temple_lave",
+   "nom": "Temple de lave",
+   "type": "donjon",
+   "region": "IGNIS",
+   "x": -2150,
+   "z": 1000,
+   "rayon": 60
+  },
+  {
+   "cle": "forge_damnes",
+   "nom": "Forge des damnes",
+   "type": "donjon",
+   "region": "IGNIS",
+   "x": -850,
+   "z": 1850,
+   "rayon": 60
+  },
+  {
+   "cle": "antre_dragon",
+   "nom": "Antre du dragon",
+   "type": "donjon",
+   "region": "IGNIS",
+   "x": -1400,
+   "z": 2250,
+   "rayon": 70
+  },
+  {
+   "cle": "arene_demon_lord",
+   "nom": "Arene volcanique de l'Ignis Demon Lord (caldeira)",
+   "type": "arene",
+   "region": "IGNIS",
+   "x": -2100,
+   "z": 2200,
+   "rayon": 50
+  },
+  {
+   "cle": "frostheim_citadel",
+   "nom": "Frostheim Citadel",
+   "type": "ville",
+   "region": "FROST",
+   "x": -1700,
+   "z": -1700,
+   "rayon": 150
+  },
+  {
+   "cle": "glacier",
+   "nom": "Glacier",
+   "type": "poi",
+   "region": "FROST",
+   "x": -1100,
+   "z": -2000,
+   "rayon": 110
+  },
+  {
+   "cle": "forteresse_gelee",
+   "nom": "Forteresse gelee",
+   "type": "village",
+   "region": "FROST",
+   "x": -2200,
+   "z": -1400,
+   "rayon": 90
+  },
+  {
+   "cle": "temple_gele",
+   "nom": "Temple gele",
+   "type": "donjon",
+   "region": "FROST",
+   "x": -2150,
+   "z": -2200,
+   "rayon": 60
+  },
+  {
+   "cle": "cavernes_cristallines",
+   "nom": "Cavernes cristallines",
+   "type": "donjon",
+   "region": "FROST",
+   "x": -900,
+   "z": -1250,
+   "rayon": 70
+  },
+  {
+   "cle": "tombe_titan",
+   "nom": "Tombe du titan",
+   "type": "donjon",
+   "region": "FROST",
+   "x": -1450,
+   "z": -2280,
+   "rayon": 80
+  },
+  {
+   "cle": "arene_frost_titan",
+   "nom": "Arene geante du Frost Titan",
+   "type": "arene",
+   "region": "FROST",
+   "x": -1450,
+   "z": -2280,
+   "rayon": 60
+  },
+  {
+   "cle": "void_sanctuary",
+   "nom": "Void Sanctuary",
+   "type": "ville",
+   "region": "VOID",
+   "x": 1700,
+   "z": 1700,
+   "rayon": 150
+  },
+  {
+   "cle": "temple_flottant",
+   "nom": "Temple flottant",
+   "type": "poi",
+   "region": "VOID",
+   "x": 1100,
+   "z": 1200,
+   "rayon": 80
+  },
+  {
+   "cle": "grande_faille",
+   "nom": "Grande faille",
+   "type": "poi",
+   "region": "VOID",
+   "x": 2200,
+   "z": 1700,
+   "rayon": 120
+  },
+  {
+   "cle": "temple_neant",
+   "nom": "Temple du neant",
+   "type": "donjon",
+   "region": "VOID",
+   "x": 2150,
+   "z": 1000,
+   "rayon": 60
+  },
+  {
+   "cle": "labyrinthe",
+   "nom": "Labyrinthe dimensionnel",
+   "type": "donjon",
+   "region": "VOID",
+   "x": 900,
+   "z": 2100,
+   "rayon": 80
+  },
+  {
+   "cle": "sanctuaire_dragon",
+   "nom": "Sanctuaire du dragon",
+   "type": "donjon",
+   "region": "VOID",
+   "x": 1650,
+   "z": 2250,
+   "rayon": 80
+  },
+  {
+   "cle": "arene_void_dragon",
+   "nom": "Arene finale du Void Dragon",
+   "type": "arene",
+   "region": "VOID",
+   "x": 1650,
+   "z": 2250,
+   "rayon": 70
+  },
+  {
+   "cle": "fort_couronne",
+   "nom": "Crown Pass : Fort de la Couronne",
+   "type": "passage",
+   "region": "CROWN",
+   "x": 0,
+   "z": -1750,
+   "rayon": 70
+  },
+  {
+   "cle": "tour_couronne_o",
+   "nom": "Crown Pass : tour de garde ouest",
+   "type": "poi",
+   "region": "CROWN",
+   "x": -330,
+   "z": -1850,
+   "rayon": 25
+  },
+  {
+   "cle": "tour_couronne_e",
+   "nom": "Crown Pass : tour de garde est",
+   "type": "poi",
+   "region": "CROWN",
+   "x": 330,
+   "z": -1650,
+   "rayon": 25
+  },
+  {
+   "cle": "pont_couronne",
+   "nom": "Crown Pass : pont du ravin",
+   "type": "poi",
+   "region": "CROWN",
+   "x": -60,
+   "z": -2150,
+   "rayon": 30
+  },
+  {
+   "cle": "pont_cendres",
+   "nom": "Cinder Rift : Pont des Cendres",
+   "type": "passage",
+   "region": "CINDER",
+   "x": 0,
+   "z": 1750,
+   "rayon": 70
+  },
+  {
+   "cle": "ruines_cendres",
+   "nom": "Cinder Rift : ruines anciennes",
+   "type": "poi",
+   "region": "CINDER",
+   "x": -300,
+   "z": 1500,
+   "rayon": 40
+  },
+  {
+   "cle": "fissure_lumineuse",
+   "nom": "Cinder Rift : fissure lumineuse",
+   "type": "poi",
+   "region": "CINDER",
+   "x": 280,
+   "z": 2050,
+   "rayon": 40
+  }
+ ],
+ "routes": [
+  [
+   "aetherfall",
+   "greenhaven"
+  ],
+  [
+   "aetherfall",
+   "riverwatch"
+  ],
+  [
+   "aetherfall",
+   "village_chasseurs"
+  ],
+  [
+   "village_chasseurs",
+   "goblin_hold"
+  ],
+  [
+   "goblin_hold",
+   "camp_militaire"
+  ],
+  [
+   "aetherfall",
+   "marais"
+  ],
+  [
+   "marais",
+   "acid_haven"
+  ],
+  [
+   "acid_haven",
+   "raffinerie"
+  ],
+  [
+   "aetherfall",
+   "fort_couronne"
+  ],
+  [
+   "fort_couronne",
+   "frostheim_citadel"
+  ],
+  [
+   "fort_couronne",
+   "necropolis"
+  ],
+  [
+   "aetherfall",
+   "pont_cendres"
+  ],
+  [
+   "pont_cendres",
+   "ignis_fortress"
+  ],
+  [
+   "pont_cendres",
+   "void_sanctuary"
+  ],
+  [
+   "acid_haven",
+   "cimetiere"
+  ],
+  [
+   "cimetiere",
+   "necropolis"
+  ],
+  [
+   "goblin_hold",
+   "forteresse_gelee"
+  ],
+  [
+   "goblin_hold",
+   "temple_lave"
+  ],
+  [
+   "temple_lave",
+   "ignis_fortress"
+  ],
+  [
+   "forteresse_gelee",
+   "frostheim_citadel"
+  ],
+  [
+   "acid_haven",
+   "temple_neant"
+  ],
+  [
+   "temple_neant",
+   "void_sanctuary"
+  ]
+ ],
+ "frontieres": [
+  {
+   "a": "START",
+   "b": "FROST",
+   "relief": "crete rocheuse enneigee"
+  },
+  {
+   "a": "START",
+   "b": "BONE",
+   "relief": "falaises et ravin"
+  },
+  {
+   "a": "START",
+   "b": "IGNIS",
+   "relief": "coulee de basalte"
+  },
+  {
+   "a": "START",
+   "b": "VOID",
+   "relief": "gouffre aux cristaux"
+  },
+  {
+   "a": "GOBLIN",
+   "b": "FROST",
+   "relief": "chaine de montagnes (col ferme)"
+  },
+  {
+   "a": "GOBLIN",
+   "b": "IGNIS",
+   "relief": "canyon de cendres"
+  },
+  {
+   "a": "ACID",
+   "b": "VOID",
+   "relief": "falaises effondrees"
+  },
+  {
+   "a": "ACID",
+   "b": "BONE",
+   "relief": "riviere morte (gue ouvert)"
+  },
+  {
+   "a": "START",
+   "b": "GOBLIN",
+   "relief": "foret et riviere (pont)"
+  },
+  {
+   "a": "START",
+   "b": "ACID",
+   "relief": "marais (chaussee)"
+  },
+  {
+   "a": "START",
+   "b": "CROWN",
+   "relief": "contreforts (route du col)"
+  },
+  {
+   "a": "START",
+   "b": "CINDER",
+   "relief": "plaine brulee (route)"
+  },
+  {
+   "a": "CROWN",
+   "b": "FROST",
+   "relief": "col montagneux"
+  },
+  {
+   "a": "CROWN",
+   "b": "BONE",
+   "relief": "col montagneux"
+  },
+  {
+   "a": "CINDER",
+   "b": "IGNIS",
+   "relief": "falaises volcaniques"
+  },
+  {
+   "a": "CINDER",
+   "b": "VOID",
+   "relief": "fissures lumineuses"
+  }
+ ],
+ "sanctuary": {
+  "min": -250,
+  "max": 249,
+  "zones": [
+   {
+    "cle": "chateau",
+    "nom": "Chateau d'Aeloria (point central)",
+    "x": 0,
+    "z": -150,
+    "demi_x": 75,
+    "demi_z": 65
+   },
+   {
+    "cle": "statue_n",
+    "nom": "Statue monumentale (allee du chateau)",
+    "x": 0,
+    "z": -62,
+    "demi_x": 8,
+    "demi_z": 8
+   },
+   {
+    "cle": "place",
+    "nom": "Grande place principale",
+    "x": 0,
+    "z": 5,
+    "demi_x": 45,
+    "demi_z": 40
+   },
+   {
+    "cle": "marchand",
+    "nom": "Quartier marchand",
+    "x": 140,
+    "z": 5,
+    "demi_x": 65,
+    "demi_z": 55
+   },
+   {
+    "cle": "guilde",
+    "nom": "Guilde des aventuriers",
+    "x": -140,
+    "z": 5,
+    "demi_x": 55,
+    "demi_z": 50
+   },
+   {
+    "cle": "portails",
+    "nom": "Cercle des portails (7 portails)",
+    "x": 0,
+    "z": 155,
+    "demi_x": 85,
+    "demi_z": 85
+   },
+   {
+    "cle": "sanctuaire",
+    "nom": "Sanctuaire magique (centre du cercle)",
+    "x": 0,
+    "z": 155,
+    "demi_x": 38,
+    "demi_z": 38
+   },
+   {
+    "cle": "residentiel",
+    "nom": "Quartier residentiel",
+    "x": -170,
+    "z": 165,
+    "demi_x": 62,
+    "demi_z": 75
+   },
+   {
+    "cle": "jardins",
+    "nom": "Jardins et fontaines",
+    "x": 170,
+    "z": 165,
+    "demi_x": 62,
+    "demi_z": 75
+   },
+   {
+    "cle": "rassemblement",
+    "nom": "Amphitheatre de rassemblement",
+    "x": -170,
+    "z": -160,
+    "demi_x": 55,
+    "demi_z": 55
+   },
+   {
+    "cle": "caserne",
+    "nom": "Caserne et ecuries (decor)",
+    "x": 170,
+    "z": -160,
+    "demi_x": 55,
+    "demi_z": 55
+   }
+  ],
+  "portails": [
+   {
+    "region": "GOBLIN",
+    "x": -57,
+    "z": 122
+   },
+   {
+    "region": "IGNIS",
+    "x": -65,
+    "z": 166
+   },
+   {
+    "region": "CINDER",
+    "x": -42,
+    "z": 206
+   },
+   {
+    "region": "VOID",
+    "x": 42,
+    "z": 206
+   },
+   {
+    "region": "ACID",
+    "x": 65,
+    "z": 166
+   },
+   {
+    "region": "START",
+    "x": 57,
+    "z": 122
+   },
+   {
+    "region": "CROWN",
+    "x": 0,
+    "z": 221
+   }
+  ],
+  "note": "7 portails : zone de depart, Goblin, Acid, Ignis, The Void, Crown Pass (vers Frostheim et Bone Kingdom) et Cinder Rift (vers Ignis et The Void). Les regions de haut niveau se rejoignent aussi par la route."
+ }
+}
