@@ -128,6 +128,100 @@ public final class DesertParticles {
         }
     }
 
+    /** Goutte de venin : tombe, s'ecrase au sol (s'aplatit et s'efface), legerement lumineuse. */
+    public static final class VenomDrop extends SingleQuadParticle {
+        private int splat = -1;
+        private final float size0;
+
+        VenomDrop(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites) {
+            super(level, x, y, z, xa, ya, za, sprites.get(level.getRandom()));
+            this.xd = xa;
+            this.yd = ya;
+            this.zd = za;
+            this.gravity = 0.7F;
+            this.friction = 0.96F;
+            this.lifetime = 24 + this.random.nextInt(16);
+            this.size0 = this.quadSize = 0.05F + this.random.nextFloat() * 0.05F;
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            if (this.onGround && splat < 0) {
+                splat = this.age;
+                this.lifetime = Math.min(this.lifetime, this.age + 8);
+            }
+            if (splat >= 0) {
+                float k = (this.age - splat) / 8.0F;
+                this.quadSize = size0 * (1.0F + k);
+                this.alpha = 1.0F - k;
+                this.xd = this.zd = 0;
+            }
+        }
+
+        @Override
+        public SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
+        }
+
+        @Override
+        public int getLightCoords(float a) {
+            return LightCoordsUtil.pack(12, 12);
+        }
+    }
+
+    /** Bulle de venin : nait a la surface, gonfle (images 0 a 2), eclate (image 3). */
+    public static final class VenomBubble extends SingleQuadParticle {
+        private final SpriteSet sprites;
+        private final float size0;
+
+        VenomBubble(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites) {
+            super(level, x, y, z, xa, ya, za, sprites.first());
+            this.sprites = sprites;
+            this.xd = xa;
+            this.yd = ya;
+            this.zd = za;
+            this.gravity = 0.0F;
+            this.friction = 0.8F;
+            this.hasPhysics = false;
+            this.lifetime = 10 + this.random.nextInt(10);
+            this.size0 = this.quadSize = 0.06F + this.random.nextFloat() * 0.07F;
+            this.setSpriteFromAge(sprites);
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            this.setSpriteFromAge(sprites);
+            float t = (float) this.age / this.lifetime;
+            this.quadSize = size0 * (0.5F + 0.7F * t);
+        }
+
+        @Override
+        public SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
+        }
+
+        @Override
+        public int getLightCoords(float a) {
+            return LightCoordsUtil.pack(13, 13);
+        }
+    }
+
+    public record VenomDropProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {
+            return new VenomDrop(l, x, y, z, xa, ya, za, sprites);
+        }
+    }
+
+    public record VenomBubbleProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {
+            return new VenomBubble(l, x, y, z, xa, ya, za, sprites);
+        }
+    }
+
     public record SoulWispProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {

@@ -176,7 +176,220 @@ def chacalos():
         save(m, f'ambiance{v + 1}', mix(n, (0, pant), (0.3, moan), (0.2 + 0.3 * v, rattle(rng, 0.3, 18, gain=0.3, lo=1600, hi=2600))), rng, wet=0.25)
 
 
-ALL = {'commun': commun, 'chacalos': chacalos}
+# ------------------------------------------------------------------------------------------------ Sablarcos
+def creak(rng, dur, f0=140, f1=220, gain=1.0):
+    """Grincement de l'arc d'os qu'on bande : train d'impulsions qui accelere, filtre en formant boise."""
+    n = int(dur * SR)
+    rate = np.geomspace(f0, f1, n) * (1 + 0.1 * lp(rng.standard_normal(n), 6))
+    ph = np.cumsum(rate) / SR
+    pulses = (np.diff(np.floor(ph), prepend=0) > 0).astype(float) * rng.uniform(0.4, 1.0, n)
+    return (bp(pulses, 600, 1500) * 5 + bp(pulses, 1800, 3200) * 2) * gain
+
+
+def twang(rng, f0=None, gain=1.0):
+    """Corde qui claque : note grave qui retombe vite + harmoniques + choc sec."""
+    d = 0.35
+    t = t_(d)
+    f0 = f0 or rng.uniform(150, 190)
+    f = f0 * (1 + 0.25 * np.exp(-t * 60))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3.01 * ph)) * np.exp(-t * 14)
+    return (tone + clack(rng, 2200, 0.5, dry=True)[:len(t)] if False else tone) * gain + mix(len(t), (0, clack(rng, 2400, 0.5 * gain, dry=True)))
+
+
+def whistle(rng, dur, f0, f1, gain=1.0):
+    """Sifflement de fleche : bruit en bande etroite dont la frequence glisse."""
+    n = int(dur * SR)
+    x = rng.standard_normal(n)
+    out = np.zeros(n)
+    seg = 10
+    for i in range(seg):
+        a, b = i * n // seg, (i + 1) * n // seg
+        f = f0 * (f1 / f0) ** (i / (seg - 1))
+        out[a:b] = bp(x, f * 0.92, f * 1.08)[a:b]
+    return out * np.sin(np.pi * t_(dur) / dur) * gain * 3
+
+
+def thunk(rng, gain=1.0):
+    """Fleche qui se plante : coup sourd court + vibration de la hampe."""
+    d = 0.25
+    t = t_(d)
+    hit = thump(rng, rng.uniform(140, 200), 0.12, 0.8)
+    vib = np.sin(2 * np.pi * rng.uniform(380, 460) * t) * np.exp(-t * 25) * (1 + np.sin(2 * np.pi * 38 * t)) * 0.3
+    return mix(len(t), (0, hit), (0, vib), (0, sand(rng, 0.1, 0.3) * env(int(0.1 * SR), 0.002, 0.03))) * gain
+
+
+def sablarcos():
+    rng = np.random.default_rng(23)
+    m = 'sablarcos'
+    # bander (0,6 s) : l'arc d'os grince en se tendant, cliquetis du bras
+    d = 0.6
+    n = int(d * SR)
+    t = t_(d)
+    save(m, 'bander', mix(n, (0, creak(rng, d, 90, 260, 0.6) * (0.3 + t / d)), (0.0, rattle(rng, 0.2, 30, gain=0.3, lo=1400, hi=2400))), rng, wet=0.1)
+    # tir (0,5 s, 2 variantes) : corde qui claque + sifflement qui s'eloigne
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        save(m, f'tir{v + 1}', mix(n, (0, twang(rng)), (0.01, whistle(rng, 0.4, 2600, 1700, 0.5))), rng, wet=0.12)
+    # impact (0,35 s, 2 variantes) : la fleche se plante / l'os se brise
+    for v in range(2):
+        d = 0.35
+        n = int(d * SR)
+        save(m, f'impact{v + 1}', mix(n, (0, thunk(rng)), (0.0, rattle(rng, 0.12, 60, gain=0.4, lo=1800, hi=3000))), rng, wet=0.1)
+    # volee (1,0 s) : corde, puis trois sifflements qui montent et s'eteignent tres haut
+    d = 1.0
+    n = int(d * SR)
+    parts = [(0, twang(rng, 140, 1.0))] + [(0.02 + 0.04 * k, whistle(rng, 0.9, 1200 + 200 * k, 3600 + 300 * k, 0.45)) for k in range(3)]
+    save(m, 'volee', mix(n, *parts), rng, wet=0.2)
+    # pluie (1,2 s) : sifflements qui descendent, puis une grele de fleches qui se plantent
+    d = 1.2
+    n = int(d * SR)
+    parts = [(rng.uniform(0, 0.15), whistle(rng, 0.35, rng.uniform(3200, 3800), rng.uniform(1200, 1600), 0.3)) for _ in range(6)]
+    parts += [(0.3 + rng.uniform(0, 0.35), thunk(rng, rng.uniform(0.5, 1.0))) for _ in range(12)]
+    save(m, 'pluie', mix(n, *parts), rng, wet=0.18)
+    # charge (1,3 s) : voix d'ame qui monte en tremblant, l'arc grince fort, souffle qui s'intensifie
+    d = 1.3
+    n = int(d * SR)
+    t = t_(d)
+    rise = ghost(rng, d, 300, 900, voices=5, gain=0.7, breath=0.3, vib=9) * (t / d) ** 1.2
+    save(m, 'charge', mix(n, (0, rise), (0, creak(rng, d, 60, 200, 0.5)), (0, bp(rng.standard_normal(n), 2000, 6000) * (t / d) ** 2 * 0.15)), rng, wet=0.2)
+    # percante (0,9 s) : claquement puissant, deflagration d'ame qui hurle et file
+    d = 0.9
+    n = int(d * SR)
+    scream = shape(ghost(rng, 0.8, 1200, 500, voices=6, gain=0.8, breath=0.4), 0.003, 0.3)
+    save(m, 'percante', mix(n, (0, twang(rng, 110, 1.2)), (0, thump(rng, 70, 0.3, 0.7)), (0.01, scream), (0.0, whoosh(rng, 0.7, 3000, 400, 0.7))), rng, wet=0.25)
+    # sable (0,6 s) : coup de pied qui balaie le sable (souffle granuleux)
+    d = 0.6
+    n = int(d * SR)
+    t = t_(0.5)
+    save(m, 'sable', mix(n, (0, whoosh(rng, 0.35, 600, 2500, 0.6)), (0.05, sand(rng, 0.5, 0.9, 800, 7000) * np.exp(-t * 6))), rng, wet=0.1)
+    # pas (0,14 s, 4 variantes) : pied d'os sur le sable
+    for v in range(4):
+        d = 0.14
+        n = int(d * SR)
+        save(m, f'pas{v + 1}', mix(n, (0, clack(rng, rng.uniform(1200, 1800), 0.5, dry=True)), (0.0, sand(rng, 0.12, 0.5, 900, 6000) * env(int(0.12 * SR), 0.004, 0.04))),
+             rng, wet=0.05)
+    # cri (0,5 s, 2 variantes) : rale d'ame bref + os qui s'entrechoquent
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        save(m, f'cri{v + 1}', mix(n, (0, shape(ghost(rng, 0.4, rng.uniform(520, 600), rng.uniform(380, 420), voices=4, gain=0.7, breath=0.4), 0.005, 0.15)),
+                                   (0, rattle(rng, 0.3, 45, 10, gain=0.6))), rng, wet=0.15)
+    # mort (2,0 s) : soupir d'ame qui s'eteint, l'arc tombe, le corps s'effondre a genoux
+    d = 2.0
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, shape(ghost(rng, 1.4, 480, 200, voices=5, gain=0.7, breath=0.35, vib=3), 0.02, 0.7)), (0.45, thunk(rng, 0.7)),
+                        (0.5, rattle(rng, 0.5, 30, 6, gain=0.5)), (1.2, rattle(rng, 0.6, 40, 5, gain=0.5))), rng, wet=0.3)
+    # ambiance (1,5 s, 2 variantes) : vent dans l'echarpe, chuchotement d'ame, cliquetis
+    for v in range(2):
+        d = 1.5
+        n = int(d * SR)
+        t = t_(d)
+        wind = bp(rng.standard_normal(n), 700, 2400) * (0.3 + 0.3 * np.sin(np.pi * t / d)) * 0.4
+        save(m, f'ambiance{v + 1}', mix(n, (0, wind), (0.3, shape(ghost(rng, 0.8, 330 + 30 * v, 300, voices=3, gain=0.25, breath=0.3), 0.2, 0.4)),
+                                        (0.5, rattle(rng, 0.25, 20, gain=0.3, lo=1500, hi=2500))), rng, wet=0.25)
+
+
+# ------------------------------------------------------------------------------------------------ Scorpios
+def gurgle(rng, dur, rate=18, f0=300, f1=900, gain=1.0):
+    """Bouillonnement : bulles = petits chirps sinusoidaux montants a intervalles aleatoires."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    t0 = 0.0
+    while t0 < dur - 0.05:
+        f = rng.uniform(f0, f1)
+        d = rng.uniform(0.02, 0.05)
+        t = t_(d)
+        ch = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.5 * t / d)) / SR) * np.sin(np.pi * t / d) ** 2
+        i = int(t0 * SR)
+        out[i:i + len(ch)] += ch[:n - i] * rng.uniform(0.4, 1.0)
+        t0 += rng.exponential(1.0 / rate)
+    return lp(out, 3000) * gain
+
+
+def sizzle(rng, dur, gain=1.0, density=0.03):
+    """Gresillement : crepitements aigus clairsemes sur un souffle filtre."""
+    n = int(dur * SR)
+    crack = (rng.random(n) < density / 10).astype(float) * rng.uniform(-1, 1, n)
+    return (hp(crack, 3000) * 3 + bp(rng.standard_normal(n), 3000, 9000) * 0.12) * gain
+
+
+def splat(rng, gain=1.0):
+    """Ecrasement gluant : choc mou + bouillie de bulles."""
+    d = 0.4
+    n = int(d * SR)
+    t = t_(d)
+    hit = lp(rng.standard_normal(n), 900) * np.exp(-t * 30) * 1.5
+    return mix(n, (0, hit), (0, thump(rng, 80, 0.15, 0.6)), (0.02, gurgle(rng, 0.35, 40, 250, 700, 0.5) * np.exp(-t_(0.35) * 6))) * gain
+
+
+def scorpios():
+    rng = np.random.default_rng(31)
+    m = 'scorpios'
+    # pinces (0,4 s, 2 variantes) : deux claquements d'os secs presque simultanes + frottement
+    for v in range(2):
+        d = 0.4
+        n = int(d * SR)
+        save(m, f'pinces{v + 1}', mix(n, (0, whoosh(rng, 0.12, 800, 2000, 0.3)), (0.08, clack(rng, rng.uniform(700, 900), 1.0, dry=True)),
+                                     (0.095, clack(rng, rng.uniform(1000, 1300), 0.9, dry=True)), (0.1, rattle(rng, 0.15, 50, gain=0.3))), rng, wet=0.1)
+    # dard (0,6 s) : fouet de queue (souffle qui monte) puis piqure seche et giclee
+    d = 0.6
+    n = int(d * SR)
+    save(m, 'dard', mix(n, (0, whoosh(rng, 0.3, 400, 3000, 0.8)), (0.25, clack(rng, 2200, 1.0, dry=True)), (0.26, thump(rng, 120, 0.12, 0.5)),
+                        (0.27, splat(rng, 0.4)), (0.0, rattle(rng, 0.3, 40, 70, gain=0.3, lo=1500, hi=3000))), rng, wet=0.12)
+    # charge (1,0 s) : la glande bouillonne de plus en plus fort, souffle d'ame
+    d = 1.0
+    n = int(d * SR)
+    t = t_(d)
+    save(m, 'charge', mix(n, (0, gurgle(rng, d, 25, 250, 800, 0.9) * (0.3 + t / d)), (0, ghost(rng, d, 200, 420, voices=3, gain=0.3, breath=0.4) * (t / d))),
+         rng, wet=0.15)
+    # crachat (0,5 s) : expulsion gluante + sifflement du glob qui part
+    d = 0.5
+    n = int(d * SR)
+    save(m, 'crachat', mix(n, (0, lp(rng.standard_normal(int(0.12 * SR)), 1800) * env(int(0.12 * SR), 0.004, 0.06) * 1.5),
+                           (0.02, gurgle(rng, 0.15, 60, 300, 900, 0.6)), (0.05, whoosh(rng, 0.4, 1500, 600, 0.5))), rng, wet=0.12)
+    # flaque (1,4 s) : eclaboussure puis gresillement et bulles qui decroissent
+    d = 1.4
+    n = int(d * SR)
+    t = t_(1.2)
+    save(m, 'flaque', mix(n, (0, splat(rng, 1.0)), (0.1, sizzle(rng, 1.2, 0.6) * np.exp(-t * 1.5)), (0.15, gurgle(rng, 1.2, 12, 200, 600, 0.5) * np.exp(-t * 1.2))),
+         rng, wet=0.15)
+    # tourbillon (1,0 s) : rotation rapide, souffle tournant (modulation), os qui cliquettent, sable
+    d = 1.0
+    n = int(d * SR)
+    t = t_(d)
+    w = whoosh(rng, d, 300, 1200, 1.0) * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * t))
+    save(m, 'tourbillon', mix(n, (0, w), (0, sand(rng, d, 0.4) * np.sin(np.pi * t / d)), (0.1, rattle(rng, 0.7, 35, 15, gain=0.5))), rng, wet=0.15)
+    # pas (0,1 s, 4 variantes) : pointes d'os qui piquent le sable (2-3 tics rapides)
+    for v in range(4):
+        d = 0.12
+        n = int(d * SR)
+        parts = [(k * rng.uniform(0.018, 0.03), clack(rng, rng.uniform(1800, 2600), rng.uniform(0.3, 0.6), dry=True)) for k in range(3)]
+        save(m, f'pas{v + 1}', mix(n, *parts), rng, wet=0.04)
+    # cri (0,5 s, 2 variantes) : sifflement d'insecte (souffle aigu module) + cliquetis
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        t = t_(d)
+        hiss = bp(rng.standard_normal(n), 2500 + 500 * v, 6000) * (1 + 0.6 * np.sin(2 * np.pi * 30 * t)) * np.sin(np.pi * t / d) ** 0.5 * 0.6
+        save(m, f'cri{v + 1}', mix(n, (0, hiss), (0, rattle(rng, 0.3, 60, 30, gain=0.5, lo=1500, hi=3000))), rng, wet=0.12)
+    # mort (2,0 s) : long sifflement qui s'eteint, pattes qui cliquettent en se repliant, ame qui soupire
+    d = 2.0
+    n = int(d * SR)
+    t = t_(1.0)
+    hiss = bp(rng.standard_normal(int(1.0 * SR)), 1800, 5000) * np.exp(-t * 3) * 0.6
+    save(m, 'mort', mix(n, (0, hiss), (0.2, rattle(rng, 0.8, 45, 8, gain=0.6)), (0.4, shape(ghost(rng, 1.3, 380, 160, voices=4, gain=0.5, breath=0.4), 0.05, 0.6)),
+                        (1.1, thump(rng, 90, 0.2, 0.5)), (1.15, rattle(rng, 0.5, 30, 6, gain=0.4))), rng, wet=0.3)
+    # ambiance (1,2 s, 2 variantes) : cliquetis de pinces au repos, glande qui gargouille doucement
+    for v in range(2):
+        d = 1.2
+        n = int(d * SR)
+        parts = [(rng.uniform(0, 0.8), clack(rng, rng.uniform(800, 1200), 0.35, dry=True)) for _ in range(3)]
+        save(m, f'ambiance{v + 1}', mix(n, *parts, (0.2, gurgle(rng, 0.8, 8, 200, 500, 0.3))), rng, wet=0.2)
+
+
+ALL = {'commun': commun, 'chacalos': chacalos, 'sablarcos': sablarcos, 'scorpios': scorpios}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(ALL)):

@@ -138,7 +138,8 @@ public abstract class AcidCreature extends RpgMonster {
 
     /** Les attaques de la famille touchent les ennemis habituels des monstres, et aussi les mannequins d'entrainement. */
     public static boolean canHurt(@Nullable Entity owner, Entity target) {
-        if (target instanceof AcidCreature || target instanceof PallastreEntity || !(target instanceof LivingEntity le) || !le.isAlive()) return false;
+        if (target instanceof AcidCreature || target instanceof PallastreEntity || target instanceof MatriastreEntity || !(target instanceof LivingEntity le) || !le.isAlive()) return false;
+        if (target instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())) return false;
         if (target instanceof TrainingDummyEntity) return true;
         return owner == null || RpgCombat.isEnemy(owner, target);
     }

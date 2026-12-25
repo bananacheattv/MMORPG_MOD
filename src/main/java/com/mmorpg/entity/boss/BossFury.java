@@ -28,8 +28,8 @@ public final class BossFury {
     /** Ticks de combat avant l'enrage progressif (3 minutes). */
     static final long ENRAGE_AFTER = 20 * 180;
 
-    /** Renforts par boss (cle du boss -> monstres) : vides depuis la suppression des monstres du mod. */
-    private static final Map<String, List<String>> ADDS = Map.of();
+    /** Renforts par boss (cle du boss -> monstres). */
+    private static final Map<String, List<String>> ADDS = Map.of("matriastre", List.of("scolastre", "bourdastre", "ailestre"));
     private static final List<String> GUARDIAN_ADDS = List.of();
 
     private BossFury() {

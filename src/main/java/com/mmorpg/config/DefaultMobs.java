@@ -84,6 +84,18 @@ public final class DefaultMobs {
 
     /** Aucun monstre ni boss par defaut : les monstres du mod ont ete supprimes ; les aides ci-dessus servent aux prochains. */
     public static Map<String, MobConfig> create() {
-        return new LinkedHashMap<>();
+        Map<String, MobConfig> m = new LinkedHashMap<>();
+        // Matriastre, la Mere-Couvee : boss de la famille du Pallastre (renforts : Scolastre, Bourdastre, Ailestre)
+        MobConfig mere = boss(30, 2200, 300, 18, 4.0, 2.8, 0.2, 1.0);
+        mere.displayName = "Matriastre, la Mère-Couvée";
+        drop(mere, "perle_acide", 1.0, 1, 2);
+        drop(mere, "mucus_acide", 1.0, 2, 4);
+        drop(mere, "glande_venin", 0.6, 1, 2);
+        drop(mere, "venin_marais", 0.5, 1, 2);
+        drop(mere, "piece_or", 1.0, 30, 60);
+        drop(mere, "pierre_amelioration", 1.0, 2, 4);
+        mere.abilities.put("leashRadius", 16.0);
+        m.put("matriastre", mere);
+        return m;
     }
 }

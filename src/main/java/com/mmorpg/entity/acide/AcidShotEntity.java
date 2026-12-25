@@ -96,7 +96,7 @@ public class AcidShotEntity extends ThrowableProjectile {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return super.canHitEntity(target) && !(target instanceof AcidShotEntity) && AcidCreature.canHurt(getOwner(), target);
+        return damageMult > 0 && super.canHitEntity(target) && !(target instanceof AcidShotEntity) && AcidCreature.canHurt(getOwner(), target);
     }
 
     @Override
@@ -134,7 +134,7 @@ public class AcidShotEntity extends ThrowableProjectile {
                 level.addFreshEntity(h);
             }
             level.sendParticles(PallastreRegistry.ACID_SPLASH.get(), c.x, c.y + 0.1, c.z, 2, 0.2, 0.05, 0.2, 0);
-        } else if (kind == SPIT) {                // eclaboussure : touche aussi ce qui est juste a cote
+        } else if (kind == SPIT && damageMult > 0) {                // eclaboussure : touche aussi ce qui est juste a cote
             Entity direct = result instanceof EntityHitResult eh ? eh.getEntity() : null;
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.1),
                     e -> e != direct && AcidCreature.canHurt(getOwner(), e))) {

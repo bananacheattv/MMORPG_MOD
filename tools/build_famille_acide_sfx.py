@@ -346,7 +346,89 @@ def scolastre():
         save(m, f'ambiance{v + 1}', patter(rng, d, 45 + 10 * v, 0.8) * np.sin(np.pi * t_(d) / d) + mix(n, (0.6, patter(rng, 0.15, 120, 0.6, 1200, 4000))), rng)
 
 
-MOBS = {'veneflore': veneflore, 'ailestre': ailestre, 'bourdastre': bourdastre, 'scolastre': scolastre}
+def whoosh(rng, dur, lo=200, hi=1600, gain=1.0):
+    """Souffle large (aile, faux) : bruit filtre en cloche."""
+    n = int(dur * SR)
+    return bp(rng.standard_normal(n), lo, hi) * np.sin(np.pi * np.linspace(0, 1, n)) ** 2 * gain
+
+
+def matriastre():
+    rng = np.random.default_rng(47)
+    m = 'matriastre'
+    deep = ((180, 420), (500, 900), (1200, 1900))
+    # rugissement (2,6 s) : grondement grave qui enfle, rugissement rauque a double voix, cristaux qui tintent
+    d = 2.6
+    n = int(d * SR)
+    swell = rumble(rng, 1.2, gain=0.6) * np.linspace(0.2, 1.0, int(1.2 * SR))
+    roar = growl(rng, 1.3, 70, 52, deep, 1.0, 0.7) * env(int(1.3 * SR), 0.08, 0.5)
+    roar2 = growl(rng, 1.3, 105, 80, ((700, 1300), (1800, 2600)), 0.5, 0.6) * env(int(1.3 * SR), 0.1, 0.5)
+    save(m, 'rugissement', mix(n, (0, swell), (1.0, roar), (1.0, roar2), (1.1, chime(rng, 1.2, 1600, 0.3)), (1.0, sizzle(rng, 1.4, 600, 0.25))), rng, wet=0.3)
+    # faux (0,7 s) : les faux d'os se levent (raclement), sifflement de la fauche a 0,55 s
+    d = 0.8
+    n = int(d * SR)
+    scrape = bp(rng.standard_normal(int(0.4 * SR)), 900, 3500) * np.linspace(0.2, 0.7, int(0.4 * SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * 30 * t_(0.4)))
+    save(m, 'faux', mix(n, (0, scrape), (0.42, whoosh(rng, 0.3, 600, 4000, 1.4)), (0.1, patter(rng, 0.3, 30, 0.5, 600, 3000))), rng)
+    # choc (0,9 s, 2 variantes) : impact lourd (coup sourd + craquement de sol + eclaboussure)
+    for v in range(2):
+        d = 0.9
+        n = int(d * SR)
+        thud = np.sin(2 * np.pi * np.cumsum(np.geomspace(75 + 10 * v, 30, n)) / SR) * env(n, 0.002, 0.3) * 1.4
+        crack = lp(rng.standard_normal(n), 2500) * env(n, 0.001, 0.08)
+        save(m, f'choc{v + 1}', thud + crack + mix(n, (0.02, patter(rng, 0.5, 50, 0.6, 300, 1800)), (0.04, sizzle(rng, 0.6, 700, 0.3))), rng, wet=0.25)
+    # charge (0,7 s) : la gorge se remplit d'acide (gargouillis qui monte, grondement)
+    d = 0.7
+    n = int(d * SR)
+    save(m, 'charge', mix(n, (0, gargle(rng, 0.65, 6, 22, 120, 420, 0.8))) + growl(rng, d, 55, 70, deep, 0.4, 0.5) * np.linspace(0.2, 1, n), rng)
+    # crachat (0,5 s, 2 variantes) : jet epais d'acide
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        jet = bp(rng.standard_normal(n), 400 + 100 * v, 3000) * env(n, 0.004, 0.2) * 1.2
+        save(m, f'crachat{v + 1}', jet + mix(n, (0, gargle(rng, 0.25, 20, 10, 200, 600, 0.5)), (0.05, sizzle(rng, 0.4, 800, 0.3))), rng)
+    # queue (1,1 s) : cliquetis des anneaux qui se dressent, puis plongee (souffle)
+    d = 1.1
+    n = int(d * SR)
+    save(m, 'queue', mix(n, (0, patter(rng, 0.8, 80, 1.0, 500, 3000) * np.linspace(0.3, 1.0, int(0.8 * SR))), (0.75, whoosh(rng, 0.3, 300, 2500, 1.2))), rng)
+    # ailes (1,8 s) : trois battements lourds (0,7 / 1,1 / 1,5 s apres le debut de l'attaque spores)
+    d = 1.8
+    n = int(d * SR)
+    save(m, 'ailes', mix(n, (0.0, whoosh(rng, 0.35, 120, 900, 0.5)), (0.55, whoosh(rng, 0.35, 90, 800, 1.3)), (0.95, whoosh(rng, 0.35, 90, 800, 1.3)),
+                         (1.35, whoosh(rng, 0.4, 90, 800, 1.4))), rng, wet=0.2)
+    # ponte (1,8 s) : sac a oeufs qui gonfle (gargouillis, succions), eclate a 1,3 s
+    d = 1.8
+    n = int(d * SR)
+    squelch = sum(mix(n, (rng.uniform(0.2, 1.2), lp(rng.standard_normal(int(0.08 * SR)), 900) * env(int(0.08 * SR), 0.01, 0.03) * 0.7)) for _ in range(8))
+    burst = lp(rng.standard_normal(int(0.5 * SR)), 1800) * env(int(0.5 * SR), 0.002, 0.15) * 1.3
+    save(m, 'ponte', squelch + mix(n, (0.1, gargle(rng, 1.1, 4, 16, 90, 300, 0.8)), (1.3, burst), (1.32, patter(rng, 0.4, 60, 0.6))), rng, wet=0.2)
+    # pluie (2,2 s) : bourdonnement cristallin qui monte (la couronne s'embrase), eclat a 1,2 s, sifflements de gouttes
+    d = 2.2
+    n = int(d * SR)
+    f = np.geomspace(180, 720, int(1.2 * SR))
+    hum = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)) * np.linspace(0.05, 0.6, len(f))
+    flash = hp(rng.standard_normal(int(0.6 * SR)), 1500) * env(int(0.6 * SR), 0.003, 0.25)
+    save(m, 'pluie', mix(n, (0, hum), (1.2, flash), (1.2, chime(rng, 1.0, 2000, 0.5)), (1.2, growl(rng, 0.9, 80, 60, deep, 0.6, 0.6) * env(int(0.9 * SR), 0.02, 0.4))),
+         rng, wet=0.3)
+    # cri (0,6 s, 2 variantes) : hurlement strident et grave
+    for v in range(2):
+        d = 0.6
+        n = int(d * SR)
+        save(m, f'cri{v + 1}', growl(rng, d, 120 + 20 * v, 85, ((600, 1200), (1600, 2800)), 1.0, 0.8) * env(n, 0.01, 0.25) + patter(rng, d, 40, 0.4), rng)
+    # mort (3 s) : long rugissement brise, chute lourde a 2,1 s, gresillement et tintements qui s'eteignent
+    d = 3.0
+    n = int(d * SR)
+    dying = growl(rng, 1.8, 90, 38, deep, 1.0, 0.9) * np.linspace(1, 0.1, int(1.8 * SR))
+    fall = np.sin(2 * np.pi * np.cumsum(np.geomspace(60, 25, int(0.8 * SR))) / SR) * env(int(0.8 * SR), 0.002, 0.4) * 1.5
+    save(m, 'mort', mix(n, (0, dying), (2.05, fall), (2.05, lp(rng.standard_normal(int(0.4 * SR)), 1500) * env(int(0.4 * SR), 0.001, 0.1)),
+                        (2.1, sizzle(rng, 0.9, 500, 0.3)), (1.0, chime(rng, 2.0, 1400, 0.25))), rng, wet=0.3)
+    # ambiance (2 s, 2 variantes) : respiration grondante, cliquetis de mandibules
+    for v in range(2):
+        d = 2.0
+        n = int(d * SR)
+        breath = growl(rng, d, 48 + 6 * v, 44, deep, 0.6, 0.5) * np.sin(np.pi * t_(d) / d) ** 2
+        save(m, f'ambiance{v + 1}', breath + mix(n, (0.9, patter(rng, 0.25, 90, 0.4, 1200, 4000))), rng, wet=0.25)
+
+
+MOBS = {'veneflore': veneflore, 'ailestre': ailestre, 'bourdastre': bourdastre, 'scolastre': scolastre, 'matriastre': matriastre}
 
 if __name__ == '__main__':
     for name in (sys.argv[1:] or MOBS):

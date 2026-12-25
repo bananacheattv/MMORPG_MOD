@@ -166,6 +166,49 @@ public final class AcidFamilyFx {
                     0, 0.03, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Matriastre (boss)
+
+    static void matriastreTick(MatriastreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        Vec3 c = e.crown(1.0F);
+        if (a == MatriastreAnims.PLUIE || a == MatriastreAnims.EVEIL) {          // la couronne s'embrase
+            float ms = e.animMillis(a);
+            if (ms > (a == MatriastreAnims.EVEIL ? 1800 : 500) && ms < (a == MatriastreAnims.EVEIL ? 3200 : 2800))
+                for (int i = 0; i < 3; i++)
+                    level.addParticle(PallastreRegistry.ACID_GLOW.get(), c.x + (r.nextDouble() - 0.5) * 0.8, c.y + r.nextDouble() * 0.6,
+                            c.z + (r.nextDouble() - 0.5) * 0.8, (r.nextDouble() - 0.5) * 0.06, 0.08 + r.nextDouble() * 0.08, (r.nextDouble() - 0.5) * 0.06);
+        } else if (a == MatriastreAnims.SPORES && e.animMillis(a) < 1700) {
+            for (int i = 0; i < 2; i++)
+                level.addParticle(AcidFamilyRegistry.SPORE.get(), c.x + (r.nextDouble() - 0.5) * 2.5, c.y - r.nextDouble() * 0.8,
+                        c.z + (r.nextDouble() - 0.5) * 2.5, 0, 0.02, 0);
+        } else if (a == MatriastreAnims.CRACHAT && e.animMillis(a) < 600) {
+            Vec3 m = e.mouth(1.0F);
+            level.addParticle(PallastreRegistry.ACID_DROP.get(), m.x + (r.nextDouble() - 0.5) * 0.4, m.y, m.z + (r.nextDouble() - 0.5) * 0.4, 0, -0.03, 0);
+        } else if (a == MatriastreAnims.PONTE && e.animMillis(a) < 1300 && r.nextInt(2) == 0) {
+            Vec3 s = e.sac(1.0F);
+            level.addParticle(PallastreRegistry.ACID_BUBBLE.get(), s.x + (r.nextDouble() - 0.5) * 0.9, s.y + (r.nextDouble() - 0.5) * 0.7,
+                    s.z + (r.nextDouble() - 0.5) * 0.9, 0, 0.01, 0);
+        }
+        if (r.nextInt(5) == 0)                                                  // pollen lumineux de la couronne, gouttes du sac
+            level.addParticle(AcidFamilyRegistry.SPORE.get(), c.x + (r.nextDouble() - 0.5) * 1.2, c.y + r.nextDouble() * 0.4, c.z + (r.nextDouble() - 0.5) * 1.2,
+                    0, -0.01, 0);
+        if (r.nextInt(8) == 0) {
+            Vec3 s = e.sac(1.0F);
+            level.addParticle(PallastreRegistry.ACID_DROP.get(), s.x + (r.nextDouble() - 0.5) * 0.6, s.y - 0.4, s.z + (r.nextDouble() - 0.5) * 0.6, 0, -0.02, 0);
+        }
+    }
+
+    static void matriastreDeath(MatriastreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int n = e.deathTime > 40 ? 4 : 1;
+        for (int i = 0; i < n; i++)
+            level.addParticle(e.deathTime > 40 ? PallastreRegistry.ACID_GLOW.get() : AcidFamilyRegistry.SPORE.get(), e.getX() + (r.nextDouble() - 0.5) * 3.0,
+                    e.getY() + 0.3 + r.nextDouble() * 1.5, e.getZ() + (r.nextDouble() - 0.5) * 3.0, 0, 0.04, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- projectiles, zones
 
     static void shotTick(AcidShotEntity s) {

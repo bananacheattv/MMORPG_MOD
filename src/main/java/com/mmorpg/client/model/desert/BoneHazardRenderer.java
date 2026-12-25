@@ -12,20 +12,26 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import org.joml.Vector3f;
 
 /**
  * Zones au sol de la famille des squelettes du desert.
  * <ul>
  *   <li>Hurlement : anneau d'ame a crocs (texture) qui s'elargit avec le front de l'onde, mur d'ame translucide sur le
  *       front, echo plus pale derriere, disque qui s'eteint.</li>
+ *   <li>Pluie de fleches : cible de bronze qui tourne et se resserre au sol (de plus en plus vive), puis des fleches d'os
+ *       tombent du ciel et restent plantees un instant.</li>
  * </ul>
  */
 public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHazardRenderer.State> {
     private static final Identifier HOWL = MMORPG.id("textures/entity/chacalos/onde.png");
-    private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2;
+    private static final Identifier TARGET = MMORPG.id("textures/entity/sablarcos/cible.png");
+    private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
+    private static final Identifier POOL = MMORPG.id("textures/entity/scorpios/flaque.png");
+    private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM = 0x62D06A;
 
     public static class State extends EntityRenderState {
-        int kind, life;
+        int kind, life, seed;
         float radius, age;
     }
 
@@ -50,12 +56,59 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
         s.life = e.life();
         s.radius = e.radius();
         s.age = e.tickCount + partial;
+        s.seed = e.getId();
     }
 
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == BoneHazardEntity.HOWL) howl(s, ps, out);
+        else if (s.kind == BoneHazardEntity.ARROW_RAIN) rain(s, ps, out);
+        else if (s.kind == BoneHazardEntity.VENOM_POOL) pool(s, ps, out);
         super.submit(s, ps, out, camera);
+    }
+
+    private void rain(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, r = s.radius, d = BoneHazardEntity.RAIN_DELAY;
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        if (t < BoneHazardEntity.RAIN_HIT + 2) {              // cible annoncee
+            float k = Mth.clamp(t / d, 0.0F, 1.0F);
+            float pulse = 0.75F + 0.25F * Mth.sin(t * (0.4F + k * 0.8F));
+            out.submitCustomGeometry(ps, FxDraw.translucent(TARGET), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (1.25F - 0.25F * FxDraw.ease(k)), t * 0.06F, FxDraw.colA(0xFFFFFF, Math.min(1.0F, 0.3F + k) * pulse)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.1F, 0, FxDraw.col(SOUL, 0.15F + 0.35F * k)));
+        }
+        if (t < d) return;
+        net.minecraft.util.RandomSource rnd = net.minecraft.util.RandomSource.create(s.seed * 31L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ARROW), (p, b) -> {
+            for (int i = 0; i < 14; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, k = (float) Math.sqrt(rnd.nextFloat()) * r;
+                float delay = rnd.nextFloat() * BoneHazardEntity.RAIN_FALL;
+                float fall = Mth.clamp((t - d - delay) / 3.0F, 0.0F, 1.0F);
+                if (t - d - delay < 0) continue;
+                float x = Mth.cos(a) * k, z = Mth.sin(a) * k, lean = (rnd.nextFloat() - 0.5F) * 0.3F;
+                float y = 7.0F * (1.0F - fall) + 0.35F;            // tombe puis reste plantee (pointe dans le sol)
+                Vector3f dir = new Vector3f(lean, -1.0F, lean * 0.5F).normalize();
+                Vector3f tip = new Vector3f(x, y - 0.35F, z), tail = new Vector3f(dir).mul(-0.9F).add(tip);
+                Vector3f s1 = new Vector3f(dir).cross(new Vector3f(1, 0, 0)).normalize().mul(0.12F), s2 = new Vector3f(dir).cross(s1).normalize().mul(0.12F);
+                BoneShotRenderer.arrow(b, p, tip, tail, s1, s2, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Flaque de venin : s'etale d'un coup (eclaboussure), ondule lentement, palpite au rythme des pulsations, seche a la fin. */
+    private void pool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius * (0.3F + 0.7F * grow) * (0.85F + 0.15F * fade);
+        float pulse = 0.5F + 0.5F * Mth.cos((t % BoneHazardEntity.POOL_PULSE - 5) / BoneHazardEntity.POOL_PULSE * Mth.TWO_PI);
+        float rot = (s.seed % 7) * 0.9F + t * 0.004F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(POOL), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.8F * fade));
+            FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.7F + 0.04F * Mth.sin(t * 0.2F)), -rot * 1.3F + 1.0F, FxDraw.colA(0xFFFFFF, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.15F, 0, FxDraw.col(VENOM, (0.18F + 0.22F * pulse) * fade)));
     }
 
     private void howl(State s, PoseStack ps, SubmitNodeCollector out) {

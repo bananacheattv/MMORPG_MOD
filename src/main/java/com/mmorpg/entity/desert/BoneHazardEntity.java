@@ -30,11 +30,17 @@ import java.util.UUID;
  *   <li>{@link #HOWL} : onde d'ame du hurlement du Chacalos ; l'anneau s'elargit de 0,5 bloc jusqu'au rayon en
  *       {@link #HOWL_TICKS} ticks et frappe une fois chaque ennemi au passage du front (degats, faiblesse, lenteur,
  *       petite poussee vers l'exterieur). On l'evite en sautant par-dessus ou en restant hors de portee.</li>
+ *   <li>{@link #ARROW_RAIN} : cible de la volee du Sablarcos ; le cercle s'annonce au sol pendant {@link #RAIN_DELAY} ticks,
+ *       puis une pluie de fleches d'os s'abat ({@link #RAIN_HIT}) : degats et lenteur dans le cercle, il faut en sortir.</li>
+ *   <li>{@link #VENOM_POOL} : flaque du crachat du Scorpios ; toutes les {@link #POOL_PULSE} ticks, petits degats, poison et
+ *       lenteur a qui se tient dedans, pendant {@link #POOL_TICKS} ticks.</li>
  * </ul>
  */
 public class BoneHazardEntity extends Entity {
-    public static final int HOWL = 0;
+    public static final int HOWL = 0, ARROW_RAIN = 1, VENOM_POOL = 2;
+    public static final int POOL_TICKS = 110, POOL_PULSE = 10;
     public static final int HOWL_TICKS = 16;
+    public static final int RAIN_DELAY = 20, RAIN_FALL = 5, RAIN_HIT = RAIN_DELAY + RAIN_FALL;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(BoneHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(BoneHazardEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(BoneHazardEntity.class, EntityDataSerializers.INT);
@@ -92,6 +98,8 @@ public class BoneHazardEntity extends Entity {
         ServerLevel level = (ServerLevel) this.level();
         if (owner == null && ownerId != null && level.getEntity(ownerId) instanceof LivingEntity o) owner = o;
         if (kind() == HOWL && tickCount <= HOWL_TICKS + 1) howl(level);
+        else if (kind() == ARROW_RAIN && tickCount == RAIN_HIT) rain(level);
+        else if (kind() == VENOM_POOL && tickCount % POOL_PULSE == 5 && tickCount < life() - 10) venom(level);
         if (tickCount >= life()) this.discard();
     }
 
@@ -114,6 +122,26 @@ public class BoneHazardEntity extends Entity {
                 e.push(out.x, 0.15, out.z);
                 e.needsSync = true;
             }
+        }
+    }
+
+    private void rain(ServerLevel level) {
+        float r = radius();
+        level.playSound(null, getX(), getY(), getZ(), DesertFamilyRegistry.SND_ARCHER_RAIN.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.4F,
+                0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(DesertFamilyRegistry.SAND_PUFF.get(), getX(), getY() + 0.1, getZ(), 24, r * 0.5, 0.05, r * 0.5, 0.04);
+        level.sendParticles(DesertFamilyRegistry.BONE_CHIP.get(), getX(), getY() + 0.1, getZ(), 10, r * 0.5, 0.05, r * 0.5, 0.06);
+        for (LivingEntity e : victims(level, r, 2.5)) {
+            hurt(e, damageMult);
+            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);
+        }
+    }
+
+    private void venom(ServerLevel level) {
+        for (LivingEntity e : victims(level, radius(), 1.2)) {
+            hurt(e, damageMult);
+            e.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0), this);
+            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 0), this);
         }
     }
 

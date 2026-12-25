@@ -20,7 +20,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Famille des squelettes du desert (os blanchis, feu d'ame turquoise, bronze dore, bandelettes) : entites, zones au sol,
+ * Famille des squelettes du desert (os blanchis, feu d'ame turquoise, bronze dore, bandelettes) : entites, projectiles, zones au sol,
  * sons, particules et oeufs. MMORPG appelle {@link #register(IEventBus)}.
  */
 public final class DesertFamilyRegistry {
@@ -33,12 +33,19 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<BoneHazardEntity>> BONE_HAZARD =
             ENTITIES.registerEntityType("zone_desert", BoneHazardEntity::new, MobCategory.MISC,
                     b -> b.sized(1.0F, 0.25F).clientTrackingRange(16).updateInterval(10).fireImmune().noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<BoneShotEntity>> BONE_SHOT =
+            ENTITIES.registerEntityType("tir_desert", BoneShotEntity::new, MobCategory.MISC,
+                    b -> b.sized(0.3F, 0.3F).clientTrackingRange(16).updateInterval(1).noSave());
     /** Flammeche d'ame turquoise qui monte en ondulant et s'eteint. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SOUL_WISP = PARTICLES.register("desert_ame", () -> new SimpleParticleType(false));
     /** Bouffee de sable qui s'etale et retombe. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SAND_PUFF = PARTICLES.register("desert_sable", () -> new SimpleParticleType(false));
     /** Eclat d'os qui saute, tournoie et rebondit au sol. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BONE_CHIP = PARTICLES.register("desert_eclat_os", () -> new SimpleParticleType(false));
+    /** Goutte de venin d'ame qui tombe et s'ecrase. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENOM_DROP = PARTICLES.register("desert_venin", () -> new SimpleParticleType(false));
+    /** Bulle de venin qui gonfle et eclate (flaque). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENOM_BUBBLE = PARTICLES.register("desert_bulle", () -> new SimpleParticleType(false));
     /** Le squelette d'un mob de la famille s'effondre en os. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_BONES_COLLAPSE = sound("desert.effondrement");
 
@@ -56,8 +63,42 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHACAL_AMBIENT = sound("chacalos.ambiance");
     public static final DeferredItem<SpawnEggItem> CHACALOS_EGG = ITEMS.registerItem("chacalos_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CHACALOS.get())));
 
+    // ---------------------------------------------------------------------------------------------- Sablarcos
+    public static final DeferredHolder<EntityType<?>, EntityType<SablarcosEntity>> SABLARCOS =
+            ENTITIES.registerEntityType("sablarcos", SablarcosEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 1.95F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_DRAW = sound("sablarcos.bander");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_SHOT = sound("sablarcos.tir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_IMPACT = sound("sablarcos.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_VOLLEY = sound("sablarcos.volee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_RAIN = sound("sablarcos.pluie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_CHARGE = sound("sablarcos.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_PIERCE = sound("sablarcos.percante");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_SAND = sound("sablarcos.sable");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_STEP = sound("sablarcos.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_HURT = sound("sablarcos.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_DEATH = sound("sablarcos.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_AMBIENT = sound("sablarcos.ambiance");
+    public static final DeferredItem<SpawnEggItem> SABLARCOS_EGG = ITEMS.registerItem("sablarcos_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SABLARCOS.get())));
+
+    // ---------------------------------------------------------------------------------------------- Scorpios
+    public static final DeferredHolder<EntityType<?>, EntityType<ScorpiosEntity>> SCORPIOS =
+            ENTITIES.registerEntityType("scorpios", ScorpiosEntity::new, MobCategory.MONSTER, b -> b.sized(1.3F, 0.9F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_CLAWS = sound("scorpios.pinces");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_STING = sound("scorpios.dard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_CHARGE = sound("scorpios.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_SPIT = sound("scorpios.crachat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_POOL = sound("scorpios.flaque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_SPIN = sound("scorpios.tourbillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_STEP = sound("scorpios.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_HURT = sound("scorpios.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_DEATH = sound("scorpios.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_AMBIENT = sound("scorpios.ambiance");
+    public static final DeferredItem<SpawnEggItem> SCORPIOS_EGG = ITEMS.registerItem("scorpios_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SCORPIOS.get())));
+
     static {
         ModEntities.SPAWNABLE.put("chacalos", CHACALOS);
+        ModEntities.SPAWNABLE.put("sablarcos", SABLARCOS);
+        ModEntities.SPAWNABLE.put("scorpios", SCORPIOS);
     }
 
     private DesertFamilyRegistry() {
@@ -84,11 +125,27 @@ public final class DesertFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(SABLARCOS.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 50)
+                .add(Attributes.MOVEMENT_SPEED, 0.26)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .build());
+        event.put(SCORPIOS.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 70)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 6)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(CHACALOS_EGG.get());
+            event.accept(SABLARCOS_EGG.get());
+            event.accept(SCORPIOS_EGG.get());
         }
     }
 }
