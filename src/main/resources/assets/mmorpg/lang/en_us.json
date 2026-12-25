@@ -1024,5 +1024,19 @@
   "subtitles.mmorpg.chacalos.cri": "Chacalos yelps",
   "subtitles.mmorpg.chacalos.mort": "Chacalos fades",
   "subtitles.mmorpg.chacalos.ambiance": "Chacalos pants",
-  "subtitles.mmorpg.desert.effondrement": "A skeleton collapses"
+  "subtitles.mmorpg.desert.effondrement": "A skeleton collapses",
+  "entity.mmorpg.sablarcos": "Sablarcos",
+  "item.mmorpg.sablarcos_spawn_egg": "Sablarcos Spawn Egg",
+  "subtitles.mmorpg.sablarcos.bander": "Sablarcos draws its bow",
+  "subtitles.mmorpg.sablarcos.tir": "A bone arrow whistles",
+  "subtitles.mmorpg.sablarcos.impact": "A bone arrow shatters",
+  "subtitles.mmorpg.sablarcos.volee": "A volley rises",
+  "subtitles.mmorpg.sablarcos.pluie": "Arrows rain down",
+  "subtitles.mmorpg.sablarcos.charge": "A soul arrow charges",
+  "subtitles.mmorpg.sablarcos.percante": "A soul arrow pierces",
+  "subtitles.mmorpg.sablarcos.sable": "Sand is thrown",
+  "subtitles.mmorpg.sablarcos.pas": "Bones tread on sand",
+  "subtitles.mmorpg.sablarcos.cri": "Sablarcos hurts",
+  "subtitles.mmorpg.sablarcos.mort": "Sablarcos crumbles",
+  "subtitles.mmorpg.sablarcos.ambiance": "Sablarcos rattles"
 }

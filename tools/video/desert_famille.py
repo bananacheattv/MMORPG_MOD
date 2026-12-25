@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+"""Video MP4 d'un mob de la famille des squelettes du desert, a partir de la vitrine en jeu (une image par tick) et des sons
+du mod remixes aux instants du journal [DESSND] (Xvfb n'a pas de sortie audio).
+
+1) tournage : JAVA_TOOL_OPTIONS=-Dmmorpg.desert.frames=true tools/screens/capture.sh desert_<cle>
+2) montage  : python tools/video/desert_famille.py <cle> <sortie.mp4> [journal]   (journal : /tmp/screens-client-desert_<cle>.log)
+Les images _fNNNN sont retirees de docs/screens/desert_<cle>/ (elles ne vont pas dans le depot). Dependances : ffmpeg, numpy, soundfile."""
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+import soundfile as sf
+
+RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+SONS = os.path.join(RACINE, 'src', 'main', 'resources', 'assets', 'mmorpg', 'sounds')
+SR = 44100
+FIRST_FRAME_TICK = 795          # DevDesertShowcase : premiere image _f0000
+START, GAP = 830, 70            # DevDesertShowcase : debut des attaques, ecart entre deux
+
+# Par mob : sons de chaque attaque (indice d'animation -> [(decalage en s, fichier, volume)]), degats, mort, duree de mort (ticks)
+MOBS = {
+    'chacalos': {
+        'attaques': {
+            2: [(0.3, 'chacalos/morsure1', 1.0)],
+            3: [(0.0, 'chacalos/grognement', 0.8), (0.6, 'chacalos/bond', 0.9), (0.98, 'chacalos/atterrissage1', 1.0), (1.0, 'chacalos/morsure2', 0.8)],
+            4: [(0.1, 'chacalos/hurlement', 1.0)],
+        },
+        'debut': [(0.3, 'chacalos/ambiance1', 0.6)],
+        'degats': [(0.0, 'chacalos/cri1', 0.9)],
+        'mort': [(0.0, 'chacalos/mort', 0.9)],
+        'mort_ticks': 38,
+    },
+    'sablarcos': {
+        'attaques': {
+            2: [(0.0, 'sablarcos/bander', 0.8), (0.55, 'sablarcos/tir1', 1.0), (0.75, 'sablarcos/impact1', 0.7)],
+            3: [(0.0, 'sablarcos/bander', 0.7), (1.05, 'sablarcos/volee', 1.0), (2.3, 'sablarcos/pluie', 1.0)],
+            4: [(0.0, 'sablarcos/charge', 1.0), (1.3, 'sablarcos/percante', 1.0), (1.5, 'sablarcos/impact2', 0.8)],
+            5: [(0.35, 'sablarcos/sable', 1.0)],
+        },
+        'debut': [(0.3, 'sablarcos/ambiance1', 0.6)],
+        'degats': [(0.0, 'sablarcos/cri1', 0.9)],
+        'mort': [(0.0, 'sablarcos/mort', 0.9)],
+        'mort_ticks': 42,
+    },
+}
+
+
+def load(name):
+    x, sr = sf.read(os.path.join(SONS, name + '.ogg'), dtype='float32')
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    if sr != SR:
+        idx = np.arange(0, len(x), sr / SR)
+        x = np.interp(idx, np.arange(len(x)), x).astype(np.float32)
+    return x
+
+
+def main(key, out, log):
+    cfg = MOBS[key]
+    events = []
+    with open(log, encoding='utf-8', errors='replace') as f:
+        for line in f:
+            m = re.search(r'\[DESSND\] (\d+) (attaque (\d+)|mort)', line)
+            if m:
+                events.append((int(m.group(1)), int(m.group(3)) if m.group(3) else -1))
+    shots = os.path.join(RACINE, 'docs', 'screens', f'desert_{key}')
+    frames = sorted(glob.glob(os.path.join(shots, f'showcase_{key}_f*.png')))
+    if not frames:
+        frames = sorted(glob.glob(os.path.join(RACINE, 'run', 'screenshots', f'showcase_{key}_f*.png')))
+    assert frames, 'aucune image : tourner avec -Dmmorpg.desert.frames=true'
+    tmp = tempfile.mkdtemp()
+    for i, fr in enumerate(frames):
+        shutil.move(fr, os.path.join(tmp, f'f{i:05d}.png'))
+    dur = len(frames) / 20.0
+    track = np.zeros(int((dur + 1) * SR), dtype=np.float32)
+
+    def put(t, name, vol):
+        x = load(name) * vol
+        i = int(t * SR)
+        if 0 <= i < len(track):
+            n = min(len(x), len(track) - i)
+            track[i:i + n] += x[:n]
+
+    attacks = 0
+    for tick, anim in events:
+        t = (tick - FIRST_FRAME_TICK) / 20.0
+        if anim >= 0:
+            attacks += 1
+            for off, name, vol in cfg['attaques'].get(anim, []):
+                put(t + off, name, vol)
+        else:
+            for off, name, vol in cfg['mort']:
+                put(t + off, name, vol)
+            put(t + cfg['mort_ticks'] / 20.0, 'desert/effondrement', 1.0)
+    hurt = (START + attacks * GAP - FIRST_FRAME_TICK) / 20.0
+    for off, name, vol in cfg['degats']:
+        put(hurt + off, name, vol)
+    for off, name, vol in cfg['debut']:
+        put(off, name, vol)
+    peak = float(np.max(np.abs(track))) or 1.0
+    track = track / max(peak, 1.0) * 0.95
+    wav = os.path.join(tmp, 'son.wav')
+    sf.write(wav, track[:int(dur * SR)], SR)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '20', '-i', os.path.join(tmp, 'f%05d.png'), '-i', wav,
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30',
+                           '-c:a', 'aac', '-b:a', '160k', '-shortest', out])
+    shutil.rmtree(tmp)
+    print(out, f'{dur:.1f} s')
+
+
+if __name__ == '__main__':
+    k = sys.argv[1]
+    main(k, sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else f'/tmp/screens-client-desert_{k}.log')

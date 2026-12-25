@@ -3,6 +3,7 @@ package com.mmorpg.client.model.desert;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.desert.ChacalosAnims;
 import com.mmorpg.entity.desert.DesertFamilyRegistry;
+import com.mmorpg.entity.desert.SablarcosAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -18,15 +19,21 @@ public final class DesertFamilyClient {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DesertFamilyRegistry.BONE_HAZARD.get(), BoneHazardRenderer::new);
+        event.registerEntityRenderer(DesertFamilyRegistry.BONE_SHOT.get(), BoneShotRenderer::new);
         event.registerEntityRenderer(DesertFamilyRegistry.CHACALOS.get(), c -> new DesertCreatureRenderer<>(c,
                 new DesertCreatureModel(c.bakeLayer(ChacalosModel.LAYER), ChacalosModel.animations(), ChacalosAnims.LENGTH_TICKS,
                         DesertCreatureModel.Move.WALK, "tete", 0.6F),
                 "chacalos", ChacalosAnims.COUNT, 0.5F));
+        event.registerEntityRenderer(DesertFamilyRegistry.SABLARCOS.get(), c -> new DesertCreatureRenderer<>(c,
+                new DesertCreatureModel(c.bakeLayer(SablarcosModel.LAYER), SablarcosModel.animations(), SablarcosAnims.LENGTH_TICKS,
+                        DesertCreatureModel.Move.WALK, "tete", 0.5F),
+                "sablarcos", SablarcosAnims.COUNT, 0.45F));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ChacalosModel.LAYER, ChacalosModel::createBodyLayer);
+        event.registerLayerDefinition(SablarcosModel.LAYER, SablarcosModel::createBodyLayer);
     }
 
     @SubscribeEvent

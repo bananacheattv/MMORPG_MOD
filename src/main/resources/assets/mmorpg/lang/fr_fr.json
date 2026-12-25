@@ -1024,5 +1024,19 @@
   "subtitles.mmorpg.chacalos.cri": "Le Chacalos glapit",
   "subtitles.mmorpg.chacalos.mort": "L'âme du Chacalos s'éteint",
   "subtitles.mmorpg.chacalos.ambiance": "Le Chacalos halète",
-  "subtitles.mmorpg.desert.effondrement": "Un squelette s'effondre"
+  "subtitles.mmorpg.desert.effondrement": "Un squelette s'effondre",
+  "entity.mmorpg.sablarcos": "Sablarcos",
+  "item.mmorpg.sablarcos_spawn_egg": "Œuf d'apparition de Sablarcos",
+  "subtitles.mmorpg.sablarcos.bander": "Le Sablarcos bande son arc",
+  "subtitles.mmorpg.sablarcos.tir": "Une flèche d'os siffle",
+  "subtitles.mmorpg.sablarcos.impact": "Une flèche d'os se brise",
+  "subtitles.mmorpg.sablarcos.volee": "Une volée de flèches monte au ciel",
+  "subtitles.mmorpg.sablarcos.pluie": "Des flèches pleuvent",
+  "subtitles.mmorpg.sablarcos.charge": "L'âme se concentre sur la flèche",
+  "subtitles.mmorpg.sablarcos.percante": "Une flèche d'âme fend l'air",
+  "subtitles.mmorpg.sablarcos.sable": "Du sable est projeté",
+  "subtitles.mmorpg.sablarcos.pas": "Des os foulent le sable",
+  "subtitles.mmorpg.sablarcos.cri": "Le Sablarcos est touché",
+  "subtitles.mmorpg.sablarcos.mort": "Le Sablarcos tombe en poussière",
+  "subtitles.mmorpg.sablarcos.ambiance": "Le Sablarcos cliquette"
 }
