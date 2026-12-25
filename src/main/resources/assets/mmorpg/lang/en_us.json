@@ -1012,5 +1012,19 @@
   "subtitles.mmorpg.scolastre.surgir": "Scolastre erupts",
   "subtitles.mmorpg.scolastre.cri": "Scolastre hisses",
   "subtitles.mmorpg.scolastre.mort": "Scolastre dies",
-  "subtitles.mmorpg.scolastre.ambiance": "Scolastre clicks"
+  "subtitles.mmorpg.scolastre.ambiance": "Scolastre clicks",
+  "entity.mmorpg.matriastre": "Matriastre, the Brood Mother",
+  "item.mmorpg.matriastre_spawn_egg": "Matriastre Spawn Egg",
+  "subtitles.mmorpg.matriastre.rugissement": "Matriastre roars",
+  "subtitles.mmorpg.matriastre.faux": "Matriastre raises its scythes",
+  "subtitles.mmorpg.matriastre.choc": "Crushing impact",
+  "subtitles.mmorpg.matriastre.charge": "Matriastre gathers acid",
+  "subtitles.mmorpg.matriastre.crachat": "Matriastre spits acid",
+  "subtitles.mmorpg.matriastre.queue": "Matriastre raises its tail",
+  "subtitles.mmorpg.matriastre.ailes": "Wing beats",
+  "subtitles.mmorpg.matriastre.ponte": "Matriastre lays eggs",
+  "subtitles.mmorpg.matriastre.pluie": "Acid rain",
+  "subtitles.mmorpg.matriastre.cri": "Matriastre shrieks",
+  "subtitles.mmorpg.matriastre.mort": "Matriastre dies",
+  "subtitles.mmorpg.matriastre.ambiance": "Matriastre rumbles"
 }

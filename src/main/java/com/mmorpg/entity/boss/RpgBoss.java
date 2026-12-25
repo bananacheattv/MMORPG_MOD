@@ -65,7 +65,7 @@ public abstract class RpgBoss extends RpgMonster {
      * Animations d'un boss (tableaux des classes generees XxxAnims) et role de certaines d'entre elles (-1 si absente) :
      * melee = attaque au corps a corps, death = mort, spawn = jouee a l'apparition.
      */
-    protected record AnimSet(int[] lengths, int[] strikes, boolean[] looping, boolean[] hold, int melee, int death, int spawn) {
+    public record AnimSet(int[] lengths, int[] strikes, boolean[] looping, boolean[] hold, int melee, int death, int spawn) {
     }
 
     private final Map<String, Integer> cooldowns = new HashMap<>();
@@ -82,6 +82,8 @@ public abstract class RpgBoss extends RpgMonster {
     public double toughness(){return BossFury.toughness(fury,baseToughness())*(exposed()?0.5:1.0);}
     @Override public void die(DamageSource source){if(level() instanceof ServerLevel sl)BossFury.discardAdds(sl,fury);super.die(source);}
     public int combatPhase(){return phase;}
+    /** Renforts du boss (cles de BossFury.ADDS), au plus maxAlive en vie. */
+    protected void summonAdds(ServerLevel level, int count, int maxAlive){BossFury.summon(this, level, count, maxAlive, fury);}
     /** Etats des animations ponctuelles (client), lus par le rendu. */
     public final AnimationState[] animStates = new AnimationState[MAX_ANIMS];
     private int actionEnd;
