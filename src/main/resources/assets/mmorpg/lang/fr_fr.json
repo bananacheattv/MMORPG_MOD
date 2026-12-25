@@ -1000,5 +1000,17 @@
   "subtitles.mmorpg.bourdastre.miel": "Le miel acide s'étale",
   "subtitles.mmorpg.bourdastre.cri": "Le Bourdastre est blessé",
   "subtitles.mmorpg.bourdastre.mort": "Le Bourdastre tombe",
-  "subtitles.mmorpg.bourdastre.ambiance": "Le Bourdastre bourdonne"
+  "subtitles.mmorpg.bourdastre.ambiance": "Le Bourdastre bourdonne",
+  "entity.mmorpg.chacalos": "Chacalos",
+  "item.mmorpg.chacalos_spawn_egg": "Œuf d'apparition de Chacalos",
+  "subtitles.mmorpg.chacalos.morsure": "Le Chacalos mord",
+  "subtitles.mmorpg.chacalos.grognement": "Le Chacalos gronde",
+  "subtitles.mmorpg.chacalos.bond": "Le Chacalos bondit",
+  "subtitles.mmorpg.chacalos.atterrissage": "Le Chacalos retombe",
+  "subtitles.mmorpg.chacalos.hurlement": "Le Chacalos hurle à l'âme",
+  "subtitles.mmorpg.chacalos.pas": "Des griffes grattent le sable",
+  "subtitles.mmorpg.chacalos.cri": "Le Chacalos glapit",
+  "subtitles.mmorpg.chacalos.mort": "L'âme du Chacalos s'éteint",
+  "subtitles.mmorpg.chacalos.ambiance": "Le Chacalos halète",
+  "subtitles.mmorpg.desert.effondrement": "Un squelette s'effondre"
 }

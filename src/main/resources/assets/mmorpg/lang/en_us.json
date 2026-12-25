@@ -1000,5 +1000,17 @@
   "subtitles.mmorpg.bourdastre.miel": "Acid honey splatters",
   "subtitles.mmorpg.bourdastre.cri": "Bourdastre hurts",
   "subtitles.mmorpg.bourdastre.mort": "Bourdastre falls",
-  "subtitles.mmorpg.bourdastre.ambiance": "Bourdastre buzzes"
+  "subtitles.mmorpg.bourdastre.ambiance": "Bourdastre buzzes",
+  "entity.mmorpg.chacalos": "Chacalos",
+  "item.mmorpg.chacalos_spawn_egg": "Chacalos Spawn Egg",
+  "subtitles.mmorpg.chacalos.morsure": "Chacalos bites",
+  "subtitles.mmorpg.chacalos.grognement": "Chacalos growls",
+  "subtitles.mmorpg.chacalos.bond": "Chacalos leaps",
+  "subtitles.mmorpg.chacalos.atterrissage": "Chacalos lands",
+  "subtitles.mmorpg.chacalos.hurlement": "Chacalos howls",
+  "subtitles.mmorpg.chacalos.pas": "Claws scrape the sand",
+  "subtitles.mmorpg.chacalos.cri": "Chacalos yelps",
+  "subtitles.mmorpg.chacalos.mort": "Chacalos fades",
+  "subtitles.mmorpg.chacalos.ambiance": "Chacalos pants",
+  "subtitles.mmorpg.desert.effondrement": "A skeleton collapses"
 }
