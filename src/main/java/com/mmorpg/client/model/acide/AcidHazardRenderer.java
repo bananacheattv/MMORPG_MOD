@@ -63,6 +63,7 @@ public class AcidHazardRenderer extends EntityRenderer<AcidHazardEntity, AcidHaz
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == AcidHazardEntity.ROOTS) roots(s, ps, out);
         else if (s.kind == AcidHazardEntity.HONEY) honey(s, ps, out);
+        else if (s.kind == AcidHazardEntity.BURROW) burrow(s, ps, out);
         else spores(s, ps, out);
         super.submit(s, ps, out, camera);
     }
@@ -116,6 +117,26 @@ public class AcidHazardRenderer extends EntityRenderer<AcidHazardEntity, AcidHaz
                 FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.05F, s.seed * 0.9F, FxDraw.colA(0xFFFFFF, 0.92F * Math.max(end, 0.3F))));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.2F, 0, FxDraw.col(0xC8E040, (0.25F + 0.1F * Mth.sin(t * 0.2F)) * end)));
+    }
+
+    /** Fouir : fissures qui s'etendent en tournant, disque qui pulse de plus en plus vite, eclair a l'emergence, puis trou qui se referme. */
+    private void burrow(State s, PoseStack ps, SubmitNodeCollector out) {
+        float d = AcidHazardEntity.BURROW_DELAY, t = s.age, r = s.radius;
+        float k = Mth.clamp(t / d, 0.0F, 1.0F), after = t > d ? (t - d) : 0.0F;
+        float fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        float pulse = t < d ? 0.5F + 0.5F * Mth.sin(t * (0.4F + k * 1.2F)) : 0.0F;
+        float flash = t > d ? Math.max(0.0F, 1.0F - after / 8.0F) : 0.0F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(CRACKS), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.4F + 0.8F * FxDraw.ease(k)), s.seed * 0.7F, FxDraw.colA(0xFFFFFF, Math.min(1, k * 1.5F) * fade));
+            FxDraw.ground(b, p, 0, 0.036F, 0, r * (0.3F + 0.6F * FxDraw.ease(k)), s.seed * 0.7F + 1.9F, FxDraw.colA(0xFFFFFF, Math.min(1, k * 1.5F) * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.2F, 0, FxDraw.col(LIME, (0.15F + 0.35F * k * pulse + flash * 0.7F) * fade)));
+        if (t < d + 4) {
+            float ring = r * (1.5F - 0.5F * FxDraw.ease(k)) + after * 0.25F;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, ring, -t * 0.06F, FxDraw.col(PALE, (0.35F + 0.5F * k) * (t > d ? 1 - after / 4.0F : 1))));
+        }
     }
 
     private void spores(State s, PoseStack ps, SubmitNodeCollector out) {

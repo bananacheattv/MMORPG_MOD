@@ -124,6 +124,48 @@ public final class AcidFamilyFx {
                     0, 0.03, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Scolastre
+
+    static void scolastreTick(ScolastreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+        if (a == ScolastreAnims.GERBE) {
+            float ms = e.animMillis(a);
+            if (ms < 740) {                                               // les epines du dos se chargent
+                double k = (r.nextDouble() - 0.5) * 2.4;
+                level.addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() - Mth.sin(yaw) * k, e.getY() + 0.55 + r.nextDouble() * 0.25,
+                        e.getZ() + Mth.cos(yaw) * k, 0, 0.02, 0);
+            }
+        } else if (a == ScolastreAnims.MORSURE) {
+            float ms = e.animMillis(a);
+            if (ms < 450 && r.nextInt(2) == 0) {                          // bave d'acide aux pinces
+                Vec3 h = e.head(1.0F);
+                level.addParticle(PallastreRegistry.ACID_DROP.get(), h.x, h.y, h.z, 0, -0.02, 0);
+            }
+        } else if (a == ScolastreAnims.FOUIR) {
+            float ms = e.animMillis(a);
+            if (ms > 300 && ms < 1000 || ms > 2050 && ms < 2400) {      // terre projetee en plongeant et en jaillissant
+                Vec3 h = ms < 1000 ? e.head(1.0F) : e.position();
+                for (int i = 0; i < 2; i++)
+                    level.addParticle(PallastreRegistry.ACID_GLOW.get(), h.x + (r.nextDouble() - 0.5) * 0.6, e.getY() + 0.1, h.z + (r.nextDouble() - 0.5) * 0.6,
+                            (r.nextDouble() - 0.5) * 0.1, 0.12 + r.nextDouble() * 0.1, (r.nextDouble() - 0.5) * 0.1);
+            }
+        }
+        if (e.isAlive() && !e.isInvisible() && r.nextInt(12) == 0) {      // lueur des epines
+            double k = (r.nextDouble() - 0.5) * 2.4;
+            level.addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() - Mth.sin(yaw) * k, e.getY() + 0.6, e.getZ() + Mth.cos(yaw) * k, 0, 0.01, 0);
+        }
+    }
+
+    static void scolastreDeath(ScolastreEntity e) {
+        RandomSource r = e.getRandom();
+        if (r.nextInt(2) == 0)
+            e.level().addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() + (r.nextDouble() - 0.5) * 1.4, e.getY() + 0.2, e.getZ() + (r.nextDouble() - 0.5) * 1.4,
+                    0, 0.03, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- projectiles, zones
 
     static void shotTick(AcidShotEntity s) {
@@ -131,6 +173,8 @@ public final class AcidFamilyFx {
         if (s.kind() == AcidShotEntity.SEED && r.nextInt(2) == 0)
             s.level().addParticle(AcidFamilyRegistry.SPORE.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
         else if (s.kind() == AcidShotEntity.HONEY)
+            s.level().addParticle(PallastreRegistry.ACID_DROP.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
+        else if (s.kind() == AcidShotEntity.SPIT && r.nextInt(2) == 0)
             s.level().addParticle(PallastreRegistry.ACID_DROP.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
         else if (s.kind() == AcidShotEntity.SCALE)
             s.level().addParticle(AcidFamilyRegistry.SCALE_DUST.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
@@ -144,6 +188,14 @@ public final class AcidFamilyFx {
             if (h.tickCount < AcidHazardEntity.ROOT_DELAY) {       // le sol se fissure : etincelles sur le cercle
                 double a = r.nextDouble() * Math.PI * 2, k = rad * (0.3 + 0.7 * r.nextDouble());
                 level.addParticle(PallastreRegistry.ACID_GLOW.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.05, h.getZ() + Math.sin(a) * k, 0, 0.03, 0);
+            }
+        } else if (h.kind() == AcidHazardEntity.BURROW) {
+            if (h.tickCount < AcidHazardEntity.BURROW_DELAY) {     // le sol tremble et crache de la poussiere d'acide
+                for (int i = 0; i < 1 + h.tickCount / 7; i++) {
+                    double a = r.nextDouble() * Math.PI * 2, k = rad * Math.sqrt(r.nextDouble());
+                    level.addParticle(PallastreRegistry.ACID_GLOW.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.05, h.getZ() + Math.sin(a) * k,
+                            0, 0.04 + r.nextDouble() * 0.05, 0);
+                }
             }
         } else if (h.kind() == AcidHazardEntity.HONEY) {
             if (r.nextInt(5) == 0) {                                       // bulles visqueuses

@@ -619,6 +619,98 @@
       }
     ]
   },
+  "scolastre.morsure": {
+    "subtitle": "subtitles.mmorpg.scolastre.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/morsure"
+      }
+    ]
+  },
+  "scolastre.impact": {
+    "subtitle": "subtitles.mmorpg.scolastre.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/impact1"
+      },
+      {
+        "name": "mmorpg:scolastre/impact2"
+      }
+    ]
+  },
+  "scolastre.charge": {
+    "subtitle": "subtitles.mmorpg.scolastre.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/charge"
+      }
+    ]
+  },
+  "scolastre.gerbe": {
+    "subtitle": "subtitles.mmorpg.scolastre.gerbe",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/gerbe"
+      }
+    ]
+  },
+  "scolastre.eclabousse": {
+    "subtitle": "subtitles.mmorpg.scolastre.eclabousse",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/eclabousse1"
+      },
+      {
+        "name": "mmorpg:scolastre/eclabousse2"
+      }
+    ]
+  },
+  "scolastre.fouir": {
+    "subtitle": "subtitles.mmorpg.scolastre.fouir",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/fouir"
+      }
+    ]
+  },
+  "scolastre.surgir": {
+    "subtitle": "subtitles.mmorpg.scolastre.surgir",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/surgir"
+      }
+    ]
+  },
+  "scolastre.cri": {
+    "subtitle": "subtitles.mmorpg.scolastre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/cri1"
+      },
+      {
+        "name": "mmorpg:scolastre/cri2"
+      }
+    ]
+  },
+  "scolastre.mort": {
+    "subtitle": "subtitles.mmorpg.scolastre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/mort"
+      }
+    ]
+  },
+  "scolastre.ambiance": {
+    "subtitle": "subtitles.mmorpg.scolastre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:scolastre/ambiance1"
+      },
+      {
+        "name": "mmorpg:scolastre/ambiance2"
+      }
+    ]
+  },
   "chacalos.morsure": {
     "subtitle": "subtitles.mmorpg.chacalos.morsure",
     "sounds": [

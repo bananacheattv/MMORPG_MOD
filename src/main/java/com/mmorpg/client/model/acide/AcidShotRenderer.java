@@ -22,7 +22,7 @@ import java.util.List;
 public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRenderer.State> {
     private static final Identifier[] SPRITE = {MMORPG.id("textures/entity/veneflore/graine.png"),
             MMORPG.id("textures/entity/ailestre/ecaille_tir.png"), MMORPG.id("textures/entity/bourdastre/dard.png"),
-            MMORPG.id("textures/entity/bourdastre/goutte_miel.png")};
+            MMORPG.id("textures/entity/bourdastre/goutte_miel.png"), MMORPG.id("textures/entity/scolastre/glaviot.png")};
     private static final int LIME = 0xB4F03C, DEEP = 0x5CA01A;
 
     public static class State extends EntityRenderState {
@@ -61,6 +61,7 @@ public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRen
         float size = switch (s.kind) {
             case AcidShotEntity.SCALE -> 0.2F;
             case AcidShotEntity.HONEY -> 0.3F;
+            case AcidShotEntity.SPIT -> 0.24F;
             default -> 0.16F;
         };
         ps.pushPose();

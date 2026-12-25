@@ -31,7 +31,9 @@ public class AcidShotEntity extends ThrowableProjectile {
     public static final int STINGER = 2;
     /** Goutte de miel acide du Bourdastre : tombe, laisse une flaque collante a l'impact. */
     public static final int HONEY = 3;
-    private static final double[] GRAVITY = {0.02, 0.0, 0.008, 0.05};
+    /** Glaviot d'acide du Scolastre : tir en cloche, eclabousse a l'impact (petite zone). */
+    public static final int SPIT = 4;
+    private static final double[] GRAVITY = {0.02, 0.0, 0.008, 0.05, 0.04};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AcidShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -118,6 +120,7 @@ public class AcidShotEntity extends ThrowableProjectile {
             case SCALE -> AcidFamilyRegistry.SND_AILE_IMPACT.get();
             case STINGER -> AcidFamilyRegistry.SND_BEE_IMPACT.get();
             case HONEY -> AcidFamilyRegistry.SND_BEE_HONEY.get();
+            case SPIT -> AcidFamilyRegistry.SND_SCOLO_SPLASH.get();
             default -> AcidFamilyRegistry.SND_FLORE_IMPACT.get();
         };
         level.playSound(null, c.x, c.y, c.z, snd, SoundSource.HOSTILE, kind == HONEY ? 1.3F : 0.7F, 0.9F + random.nextFloat() * 0.3F);
@@ -131,6 +134,14 @@ public class AcidShotEntity extends ThrowableProjectile {
                 level.addFreshEntity(h);
             }
             level.sendParticles(PallastreRegistry.ACID_SPLASH.get(), c.x, c.y + 0.1, c.z, 2, 0.2, 0.05, 0.2, 0);
+        } else if (kind == SPIT) {                // eclaboussure : touche aussi ce qui est juste a cote
+            Entity direct = result instanceof EntityHitResult eh ? eh.getEntity() : null;
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.1),
+                    e -> e != direct && AcidCreature.canHurt(getOwner(), e))) {
+                if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, e, damageMult * 0.6);
+                e.addEffect(new MobEffectInstance(MobEffects.POISON, 40, 0), this);
+            }
+            level.sendParticles(PallastreRegistry.ACID_SPLASH.get(), c.x, c.y + 0.1, c.z, 1, 0.1, 0.05, 0.1, 0);
         }
         for (int i = 0; i < 6; i++) {
             double a = random.nextDouble() * Math.PI * 2, s = 0.08 * (0.4 + random.nextDouble());
