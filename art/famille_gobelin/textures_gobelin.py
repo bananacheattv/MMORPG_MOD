@@ -104,7 +104,73 @@ def gobelin_cogneur():
     oeuf('gobelin_cogneur', BRAISE[3], [(7, 4), (8, 4), (6, 5), (7, 5), (8, 5), (9, 5), (7, 6), (8, 6), (7, 7), (8, 7), (7, 8), (8, 8)])
 
 
-TOUT = {'gobelin_cogneur': gobelin_cogneur}
+POISON = [(42, 12, 74), (74, 26, 128), (114, 50, 194), (154, 92, 240), (198, 154, 255), (236, 220, 255)]
+ACIER = [(60, 63, 70), (85, 89, 98), (112, 117, 127), (143, 148, 158), (178, 183, 192), (212, 216, 222)]
+FUMEE = [(34, 30, 42), (48, 42, 60), (64, 56, 80), (82, 74, 100), (104, 96, 122)]
+
+
+def dague_tir():
+    """Dague 16 x 16 en diagonale : lame d'acier au fil violet, garde, manche de cuir."""
+    im = img(16, 16)
+    p = im.load()
+    for k in range(14):
+        x, y = 1 + k, 14 - k
+        if k < 4:
+            p[x, y] = CUIR[2 + (k % 2)] + (255,)
+        elif k == 4:
+            for d in (-2, -1, 0, 1, 2):
+                if 0 <= x + d < 16 and 0 <= y + d < 16:
+                    p[x + d, y + d] = (110, 112, 118, 255)
+        else:
+            p[x, y] = ACIER[4 if k < 12 else 5] + (255,)
+            if y + 1 < 16:
+                p[x, y + 1] = POISON[4 if k > 8 else 3] + (255,)
+            if x - 1 >= 0 and k < 12:
+                p[x - 1, y] = ACIER[2] + (255,)
+    save(im, ASSETS, 'textures', 'entity', 'gobelin_surineur', 'dague_tir.png')
+
+
+def ombre():
+    """3 volutes d'ombre 8 x 8 : flamme violette lumineuse."""
+    for k, h in enumerate((5, 6, 7)):
+        im = img(8, 8)
+        p = im.load()
+        for y in range(8):
+            for x in range(8):
+                fy = (7 - y) / h
+                w = 2.8 * (1 - fy) ** 0.7 if fy <= 1 else 0
+                dx = abs(x - 3.5 - 0.6 * math.sin(fy * 3 + k))
+                if dx < w:
+                    c = POISON[5] if dx < w * 0.3 and fy < 0.5 else POISON[4] if dx < w * 0.6 else POISON[3]
+                    p[x, y] = c + (int(255 * (1 - fy * 0.5)),)
+        save(im, PART, f'ombre_{k}.png')
+
+
+def fumee():
+    """4 volutes de fumee 16 x 16 : boules sombres violacees, bord doux."""
+    rnd = random.Random(9)
+    for k in range(4):
+        im = img(16, 16)
+        p = im.load()
+        blobs = [(rnd.uniform(5, 11), rnd.uniform(5, 11), rnd.uniform(3, 5.5)) for _ in range(4)]
+        for y in range(16):
+            for x in range(16):
+                v = max(1 - math.hypot(x - bx, y - by) / br for bx, by, br in blobs)
+                if v > 0:
+                    light = 0.5 + 0.5 * ((8 - x) + (8 - y)) / 16
+                    idx = int(min(4, max(0, v * 3 + light * 1.5 + rnd.uniform(-0.3, 0.3))))
+                    p[x, y] = FUMEE[idx] + (int(255 * min(1.0, v * 2.2)),)
+        save(im, PART, f'fumee_{k}.png')
+
+
+def gobelin_surineur():
+    dague_tir()
+    ombre()
+    fumee()
+    oeuf('gobelin_surineur', POISON[3], [(5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (10, 4), (9, 5), (6, 7), (5, 8)])
+
+
+TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or TOUT):
