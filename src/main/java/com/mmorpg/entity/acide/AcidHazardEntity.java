@@ -30,11 +30,14 @@ import java.util.UUID;
  *   <li>{@link #ROOTS} : telegraphe au sol ({@link #ROOT_DELAY} ticks), puis des racines-cristaux jaillissent : degats et immobilisation.</li>
  *   <li>{@link #SPORES} : nuage de spores qui empoisonne et ralentit, une fois par seconde, tant qu'il dure.</li>
  *   <li>{@link #HONEY} : flaque de miel acide collante : englue (forte lenteur) et ronge un peu chaque seconde.</li>
+ *   <li>{@link #BURROW} : le sol se fissure et se souleve ({@link #BURROW_DELAY} ticks), puis le Scolastre jaillit : gros degats, projection en l'air.</li>
  * </ul>
  */
 public class AcidHazardEntity extends Entity {
-    public static final int ROOTS = 0, SPORES = 1, HONEY = 2;
+    public static final int ROOTS = 0, SPORES = 1, HONEY = 2, BURROW = 3;
     public static final int ROOT_DELAY = 16;
+    /** Preavis (ticks) avant que le Scolastre jaillisse sous la zone {@link #BURROW}. */
+    public static final int BURROW_DELAY = 20;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AcidHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(AcidHazardEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(AcidHazardEntity.class, EntityDataSerializers.INT);
@@ -89,6 +92,8 @@ public class AcidHazardEntity extends Entity {
             if (tickCount == ROOT_DELAY) erupt(level);
         } else if (kind() == SPORES && tickCount % 20 == 5) {
             spores(level);
+        } else if (kind() == BURROW) {
+            if (tickCount == BURROW_DELAY) emerge(level);
         } else if (kind() == HONEY && tickCount % 10 == 0) {
             honey(level, tickCount % 20 == 0);
         }
@@ -113,6 +118,23 @@ public class AcidHazardEntity extends Entity {
             hurt(e, damageMult);
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 35, 4), this);
             e.push(0, 0.35, 0);
+            e.needsSync = true;
+        }
+    }
+
+    private void emerge(ServerLevel level) {
+        float r = radius();
+        level.sendParticles(PallastreRegistry.ACID_SPLASH.get(), getX(), getY() + 0.1, getZ(), 3, r * 0.4, 0.05, r * 0.4, 0);
+        for (int i = 0; i < 22; i++) {
+            double a = random.nextDouble() * Math.PI * 2, s = 0.15 * (0.4 + random.nextDouble());
+            level.sendParticles(PallastreRegistry.ACID_DROP.get(), getX(), getY() + 0.2, getZ(), 0, Math.cos(a) * s, 0.45 * (0.5 + random.nextDouble()), Math.sin(a) * s, 1.0);
+        }
+        for (LivingEntity e : victims(level, r, 2.5)) {
+            if (!hit.add(e.getId())) continue;
+            hurt(e, damageMult);
+            e.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1), this);
+            double dx = e.getX() - getX(), dz = e.getZ() - getZ(), l = Math.max(0.3, Math.sqrt(dx * dx + dz * dz));
+            e.push(dx / l * 0.35, 0.75, dz / l * 0.35);
             e.needsSync = true;
         }
     }

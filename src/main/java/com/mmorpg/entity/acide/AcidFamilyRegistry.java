@@ -80,10 +80,26 @@ public final class AcidFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_AMBIENT = sound("bourdastre.ambiance");
     public static final DeferredItem<SpawnEggItem> BOURDASTRE_EGG = ITEMS.registerItem("bourdastre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(BOURDASTRE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Scolastre
+    public static final DeferredHolder<EntityType<?>, EntityType<ScolastreEntity>> SCOLASTRE =
+            ENTITIES.registerEntityType("scolastre", ScolastreEntity::new, MobCategory.MONSTER, b -> b.sized(1.2F, 0.6F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_BITE = sound("scolastre.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_IMPACT = sound("scolastre.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_CHARGE = sound("scolastre.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_SPRAY = sound("scolastre.gerbe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_SPLASH = sound("scolastre.eclabousse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_DIG = sound("scolastre.fouir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_EMERGE = sound("scolastre.surgir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_HURT = sound("scolastre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_DEATH = sound("scolastre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCOLO_AMBIENT = sound("scolastre.ambiance");
+    public static final DeferredItem<SpawnEggItem> SCOLASTRE_EGG = ITEMS.registerItem("scolastre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SCOLASTRE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("veneflore", VENEFLORE);
         ModEntities.SPAWNABLE.put("ailestre", AILESTRE);
         ModEntities.SPAWNABLE.put("bourdastre", BOURDASTRE);
+        ModEntities.SPAWNABLE.put("scolastre", SCOLASTRE);
     }
 
     private AcidFamilyRegistry() {
@@ -123,6 +139,13 @@ public final class AcidFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .build());
+        event.put(SCOLASTRE.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 85)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -130,6 +153,7 @@ public final class AcidFamilyRegistry {
             event.accept(VENEFLORE_EGG.get());
             event.accept(AILESTRE_EGG.get());
             event.accept(BOURDASTRE_EGG.get());
+            event.accept(SCOLASTRE_EGG.get());
         }
     }
 }
