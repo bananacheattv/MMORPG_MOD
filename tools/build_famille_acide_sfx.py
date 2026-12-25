@@ -116,7 +116,86 @@ def veneflore():
                                          (0.4, gargle(rng, 0.8, 3, 6, 250, 600, 0.25))), rng)
 
 
-MOBS = {'veneflore': veneflore}
+def flutter(rng, dur, r0, r1=None, gain=1.0, lo=150, hi=1100):
+    """Battements d'ailes : bouffees d'air sourdes a la cadence r0 -> r1 (battements par seconde)."""
+    r1 = r1 or r0
+    n = int(dur * SR)
+    out = np.zeros(n)
+    pos = 0.0
+    while pos < dur:
+        k = pos / dur
+        bl = int(0.05 * SR)
+        beat = bp(rng.standard_normal(bl), lo, hi) * env(bl, 0.008, 0.018) * rng.uniform(0.7, 1.0)
+        out += mix(n, (pos, beat))
+        pos += 1.0 / (r0 + (r1 - r0) * k)
+    return out * gain
+
+
+def glitter(rng, dur, count, gain=1.0, lo=3000, hi=6500):
+    """Scintillement : petits tintements aigus epars."""
+    n = int(dur * SR)
+    return sum(mix(n, (rng.uniform(0, dur * 0.8), chime(rng, rng.uniform(0.08, 0.25), rng.uniform(lo, hi), rng.uniform(0.2, 0.6)))) for _ in range(count)) * gain
+
+
+def chitter(rng, dur, f0, f1, gain=1.0):
+    """Stridulation aigue : voix nasale hachee par un trille rapide."""
+    t = t_(dur)
+    v = growl(rng, dur, f0, f1, formants=((1100, 1900), (2600, 3800)), gain=1.0, rough=0.3)
+    trill = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * rng.uniform(28, 40) * t))
+    return lp(v * trill, 7000) * gain
+
+
+def ailestre():
+    rng = np.random.default_rng(11)
+    m = 'ailestre'
+    # poudre (1,4 s) : fremissement qui monte + scintillement, puis grand battement souffle + pluie d'eclats
+    d = 1.4
+    n = int(d * SR)
+    trem = flutter(rng, 0.62, 18, 34, 0.6) * np.linspace(0.4, 1.0, int(0.62 * SR))
+    whoosh = lp(rng.standard_normal(int(0.6 * SR)), 1400) * env(int(0.6 * SR), 0.015, 0.15) * 1.6
+    sweep = np.sin(2 * np.pi * np.cumsum(np.geomspace(260, 70, int(0.4 * SR))) / SR) * env(int(0.4 * SR), 0.005, 0.12) * 0.7
+    save(m, 'poudre', mix(n, (0, trem), (0.1, glitter(rng, 0.55, 10, 0.4)), (0.62, whoosh), (0.62, sweep), (0.66, glitter(rng, 0.7, 26, 0.7))), rng, wet=0.25)
+    # ecailles (0,45 s, 2 variantes) : souffle court + tintement de verre + transitoire aigu
+    for v in range(2):
+        d = 0.45
+        n = int(d * SR)
+        puff = bp(rng.standard_normal(n), 1500, 7000) * env(n, 0.003, 0.05) * 0.8
+        tick = hp(rng.standard_normal(n), 5000) * env(n, 0.0005, 0.006)
+        save(m, f'ecailles{v + 1}', mix(n, (0, puff), (0, tick), (0.01, chime(rng, 0.35, 3400 + 400 * v, 0.6))), rng)
+    # impact (0,45 s, 2 variantes) : eclat de cristal
+    for v in range(2):
+        d = 0.45
+        n = int(d * SR)
+        click = hp(rng.standard_normal(n), 2500) * env(n, 0.0005, 0.01) * 1.2
+        save(m, f'impact{v + 1}', mix(n, (0, click), (0, glitter(rng, 0.35, 7, 0.9, 2500, 6000)), (0, lp(rng.standard_normal(n), 3000) * env(n, 0.002, 0.03) * 0.5)), rng)
+    # plongeon (1,8 s) : battements qui accelerent, sifflement du pique (montee puis chute), souffle
+    d = 1.8
+    n = int(d * SR)
+    t = t_(0.7)
+    whistle = np.sin(2 * np.pi * np.cumsum(np.concatenate([np.geomspace(700, 1500, len(t) // 2), np.geomspace(1500, 600, len(t) - len(t) // 2)])) / SR)
+    whistle *= np.sin(np.pi * t / 0.7) ** 1.5 * 0.35
+    air = bp(rng.standard_normal(len(t)), 600, 3500) * np.sin(np.pi * t / 0.7) ** 2 * 0.8
+    save(m, 'plongeon', mix(n, (0, flutter(rng, 0.65, 8, 20, 0.8)), (0.6, whistle + air), (1.25, flutter(rng, 0.5, 9, 6, 0.7))), rng, wet=0.2)
+    # cri (0,5 s, 2 variantes) : stridulation
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        save(m, f'cri{v + 1}', mix(n, (0, chitter(rng, 0.35, 700 + 120 * v, 520) * env(int(0.35 * SR), 0.01, 0.12)), (0, flutter(rng, 0.3, 22, gain=0.4))), rng)
+    # mort (1,7 s) : battements desordonnes qui ralentissent, stridulation qui retombe, eclats qui tombent
+    d = 1.7
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, flutter(rng, 1.1, 22, 4, 0.8) * np.linspace(1, 0.3, int(1.1 * SR))),
+                        (0.05, chitter(rng, 0.7, 640, 260, 0.7) * env(int(0.7 * SR), 0.02, 0.3)), (0.5, glitter(rng, 1.0, 14, 0.4, 1800, 4200)),
+                        (1.0, lp(rng.standard_normal(int(0.3 * SR)), 900) * env(int(0.3 * SR), 0.003, 0.06))), rng, wet=0.25)
+    # ambiance (1,4 s, 2 variantes) : battements doux + scintillement leger
+    for v in range(2):
+        d = 1.4
+        n = int(d * SR)
+        save(m, f'ambiance{v + 1}', mix(n, (0, flutter(rng, d, 10 + 2 * v, gain=0.6) * np.sin(np.pi * t_(d) / d) ** 1.2),
+                                         (0.3, glitter(rng, 0.9, 4, 0.2))), rng)
+
+
+MOBS = {'veneflore': veneflore, 'ailestre': ailestre}
 
 if __name__ == '__main__':
     for name in (sys.argv[1:] or MOBS):

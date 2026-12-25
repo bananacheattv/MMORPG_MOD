@@ -20,7 +20,8 @@ import java.util.List;
 
 /** Projectiles de la famille du Pallastre : sprite pixel art qui tourne face a la camera, halo et trainee. */
 public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRenderer.State> {
-    private static final Identifier[] SPRITE = {MMORPG.id("textures/entity/veneflore/graine.png")};
+    private static final Identifier[] SPRITE = {MMORPG.id("textures/entity/veneflore/graine.png"),
+            MMORPG.id("textures/entity/ailestre/ecaille_tir.png")};
     private static final int LIME = 0xB4F03C, DEEP = 0x5CA01A;
 
     public static class State extends EntityRenderState {
@@ -56,7 +57,7 @@ public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
-        float size = 0.16F;
+        float size = s.kind == AcidShotEntity.SCALE ? 0.2F : 0.16F;
         ps.pushPose();
         ps.translate(0, 0.1F, 0);
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {

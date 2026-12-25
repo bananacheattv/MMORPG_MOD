@@ -474,5 +474,73 @@
         "name": "mmorpg:veneflore/ambiance2"
       }
     ]
+  },
+  "ailestre.poudre": {
+    "subtitle": "subtitles.mmorpg.ailestre.poudre",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/poudre"
+      }
+    ]
+  },
+  "ailestre.ecailles": {
+    "subtitle": "subtitles.mmorpg.ailestre.ecailles",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/ecailles1"
+      },
+      {
+        "name": "mmorpg:ailestre/ecailles2"
+      }
+    ]
+  },
+  "ailestre.impact": {
+    "subtitle": "subtitles.mmorpg.ailestre.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/impact1"
+      },
+      {
+        "name": "mmorpg:ailestre/impact2"
+      }
+    ]
+  },
+  "ailestre.plongeon": {
+    "subtitle": "subtitles.mmorpg.ailestre.plongeon",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/plongeon"
+      }
+    ]
+  },
+  "ailestre.cri": {
+    "subtitle": "subtitles.mmorpg.ailestre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/cri1"
+      },
+      {
+        "name": "mmorpg:ailestre/cri2"
+      }
+    ]
+  },
+  "ailestre.mort": {
+    "subtitle": "subtitles.mmorpg.ailestre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/mort"
+      }
+    ]
+  },
+  "ailestre.ambiance": {
+    "subtitle": "subtitles.mmorpg.ailestre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ailestre/ambiance1"
+      },
+      {
+        "name": "mmorpg:ailestre/ambiance2"
+      }
+    ]
   }
 }

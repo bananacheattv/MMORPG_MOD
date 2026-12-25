@@ -60,12 +60,48 @@ public final class AcidFamilyFx {
                     e.getZ() + (r.nextDouble() - 0.5) * 1.4, 0, 0.02, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Ailestre
+
+    static void ailestreTick(AilestreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+        if (a == AilestreAnims.POUDRE && e.animMillis(a) < 620) {          // les ailes dressees se chargent d'ecailles lumineuses
+            for (int i = 0; i < 2; i++) {
+                double side = (r.nextBoolean() ? 1 : -1) * (0.3 + r.nextDouble() * 0.6);
+                level.addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() + Mth.cos(yaw) * side, e.getY() + 0.7 + r.nextDouble() * 0.6,
+                        e.getZ() + Mth.sin(yaw) * side, 0, 0.01, 0);
+            }
+        } else if (a == AilestreAnims.PLONGEON) {
+            float ms = e.animMillis(a);
+            if (ms > 650 && ms < 1300)                                     // trainee du pique
+                for (int i = 0; i < 2; i++)
+                    level.addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() + (r.nextDouble() - 0.5) * 0.5, e.getY() + 0.4,
+                            e.getZ() + (r.nextDouble() - 0.5) * 0.5, 0, 0, 0);
+        }
+        if (e.isAlive() && r.nextInt(6) == 0) {                           // poussiere d'ailes qui tombe
+            double side = (r.nextBoolean() ? 1 : -1) * (0.2 + r.nextDouble() * 0.7);
+            level.addParticle(AcidFamilyRegistry.SCALE_DUST.get(), e.getX() + Mth.cos(yaw) * side, e.getY() + 0.45, e.getZ() + Mth.sin(yaw) * side,
+                    0, -0.01, 0);
+        }
+    }
+
+    static void ailestreDeath(AilestreEntity e) {
+        RandomSource r = e.getRandom();
+        if (r.nextInt(2) == 0)
+            e.level().addParticle(AcidFamilyRegistry.SCALE_DUST.get(), e.getX() + (r.nextDouble() - 0.5), e.getY() + 0.3 + r.nextDouble() * 0.5,
+                    e.getZ() + (r.nextDouble() - 0.5), 0, 0.02, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- projectiles, zones
 
     static void shotTick(AcidShotEntity s) {
         RandomSource r = s.getRandom();
         if (s.kind() == AcidShotEntity.SEED && r.nextInt(2) == 0)
             s.level().addParticle(AcidFamilyRegistry.SPORE.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
+        else if (s.kind() == AcidShotEntity.SCALE)
+            s.level().addParticle(AcidFamilyRegistry.SCALE_DUST.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
     }
 
     static void hazardTick(AcidHazardEntity h) {

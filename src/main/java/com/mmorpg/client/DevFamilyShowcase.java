@@ -86,7 +86,8 @@ public final class DevFamilyShowcase {
         if (tick == 720) {
             float h = Float.parseFloat(System.getProperty("mmorpg.famille.camy", "1.8"));
             float back = Float.parseFloat(System.getProperty("mmorpg.famille.camz", "3.4"));
-            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.1f %.1f %.1f 0 14", dim, bx + 0.5, by + h, bz - back));
+            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.1f %.1f %.1f 0 %s", dim, bx + 0.5, by + h, bz - back,
+                    System.getProperty("mmorpg.famille.pitch", "9")));
             if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
         }
         if (tick == 760) {
@@ -95,7 +96,7 @@ public final class DevFamilyShowcase {
                 dummy.snapTo(bx - 3.0, by, bz + 3.5, 90.0F, 0.0F);
                 level.addFreshEntity(dummy);
                 mob = (AcidCreature) ModEntities.SPAWNABLE.get(key).get().create(level, EntitySpawnReason.COMMAND);
-                mob.snapTo(bx + 3.5, by, bz + 3.5, 90.0F, 0.0F);
+                mob.snapTo(bx + 3.5, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
                 mob.setNoAi(true);
                 mob.setPersistenceRequired();
                 mob.setYHeadRot(90.0F);
@@ -109,7 +110,7 @@ public final class DevFamilyShowcase {
             if (FRAMES && tick >= 795) DevShowcase.shot(mc, String.format("%s_f%04d", key, frame++));
             return;
         }
-        int attacks = mob.anims.length - 3;                       // 0 repos, 1 deplacement, ..., derniere mort
+        int attacks = mob.anims.length - 4;                       // 0 repos, 1 deplacement, attaques, degats, mort
         int rel = tick - START, i = rel / GAP, k = rel % GAP;
         if (i < attacks) {
             int anim = 2 + i, strike = mob.strikeTick(anim);
@@ -121,6 +122,9 @@ public final class DevFamilyShowcase {
             if (k == strike + 1) DevShowcase.shot(mc, key + "_a" + anim + "_2_frappe");
             if (k == strike + 6) DevShowcase.shot(mc, key + "_a" + anim + "_3_suite");
             if (k == strike + 20) DevShowcase.shot(mc, key + "_a" + anim + "_4_effet");
+        } else if (i == attacks && k < 40) {                     // degats : un coup recu
+            if (k == 0) server(mc, l -> mob.hurtServer(l, l.damageSources().generic(), 1.0F));
+            if (k == 3) DevShowcase.shot(mc, key + "_degats");
         } else if (deathTick < 0) {
             deathTick = tick;
             server(mc, l -> mob.kill(l));

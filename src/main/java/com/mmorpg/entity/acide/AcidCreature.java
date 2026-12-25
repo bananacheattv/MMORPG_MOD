@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Socle des mobs de la famille du Pallastre (meme style, attaques propres a chacun).
  * <p>Convention des animations (generees par art/famille_acide/generer.py) : 0 = repos, 1 = deplacement / vol / alerte,
- * puis les attaques, la derniere = mort. Une attaque est lancee par {@link #startAttack} : l'animation part chez les
+ * puis les attaques, l'avant-derniere = degats (jouee quand il est touche hors attaque), la derniere = mort. Une attaque est lancee par {@link #startAttack} : l'animation part chez les
  * clients (evenement d'entite {@link #EVENT_ANIM} + indice), puis {@link #onAttackTick} est appele a chaque tick serveur ;
  * par defaut il appelle {@link #onStrike} a l'instant de frappe de l'animation. La mort est animee : le corps reste
  * le temps de l'animation de mort.</p>
@@ -56,6 +56,10 @@ public abstract class AcidCreature extends RpgMonster {
         return this.entityData.get(ALERT);
     }
 
+    public int hurtAnim() {
+        return anims.length - 2;
+    }
+
     public int deathAnim() {
         return anims.length - 1;
     }
@@ -74,7 +78,7 @@ public abstract class AcidCreature extends RpgMonster {
 
     /** Attaque jouee en ce moment chez le client (-1 sinon). */
     public int clientAttack() {
-        for (int i = 2; i < anims.length - 1; i++) if (anims[i].isStarted()) return i;
+        for (int i = 2; i < anims.length - 2; i++) if (anims[i].isStarted()) return i;
         return -1;
     }
 
@@ -148,7 +152,7 @@ public abstract class AcidCreature extends RpgMonster {
             tickAttack(level);
             serverTick(level);
         } else {
-            for (int i = 2; i < anims.length - 1; i++)       // fin des attaques jouees une fois
+            for (int i = 2; i < anims.length - 1; i++)       // fin des attaques et des degats (jouees une fois)
                 if (anims[i].isStarted() && anims[i].getTimeInMillis(this.tickCount) > lengthTicks[i] * 50.0F + 100.0F) anims[i].stop();
             clientTick();
         }
@@ -161,6 +165,18 @@ public abstract class AcidCreature extends RpgMonster {
     }
 
     protected void clientDeathTick() {
+    }
+
+    private int lastHurtAnim = -100;
+
+    @Override
+    public boolean hurtServer(ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt && isAlive() && !busy() && tickCount - lastHurtAnim > 12) {
+            lastHurtAnim = tickCount;
+            level.broadcastEntityEvent(this, (byte) (EVENT_ANIM + hurtAnim()));
+        }
+        return hurt;
     }
 
     @Override

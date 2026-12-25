@@ -56,6 +56,52 @@ public final class FamilyParticles {
         }
     }
 
+    /** Ecaille d'aile : suit sa vitesse puis virevolte en tombant doucement, scintille en tournant. */
+    public static final class Scale extends SingleQuadParticle {
+        private final float spin, phase;
+
+        Scale(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites) {
+            super(level, x, y, z, xa, ya, za, sprites.get(level.getRandom()));
+            this.xd = xa;
+            this.yd = ya;
+            this.zd = za;
+            this.gravity = 0.04F;
+            this.friction = 0.88F;
+            this.lifetime = 24 + this.random.nextInt(24);
+            this.quadSize = 0.04F + this.random.nextFloat() * 0.05F;
+            this.spin = (this.random.nextFloat() - 0.5F) * 0.5F;
+            this.phase = this.random.nextFloat() * Mth.TWO_PI;
+            this.roll = this.oRoll = this.random.nextFloat() * Mth.TWO_PI;
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            this.xd += Mth.sin(this.age * 0.35F + phase) * 0.004;
+            this.oRoll = this.roll;
+            this.roll += spin;
+            float t = (float) this.age / this.lifetime;
+            this.alpha = (t > 0.7F ? (1.0F - t) / 0.3F : 1.0F) * (0.6F + 0.4F * Math.abs(Mth.sin(this.age * 0.5F + phase)));
+        }
+
+        @Override
+        public SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
+        }
+
+        @Override
+        public int getLightCoords(float a) {
+            return LightCoordsUtil.FULL_BRIGHT;
+        }
+    }
+
+    public record ScaleProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {
+            return new Scale(l, x, y, z, xa, ya, za, sprites);
+        }
+    }
+
     public record SporeProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {

@@ -39,6 +39,9 @@ public final class AcidFamilyRegistry {
     /** Spore duveteuse qui derive (nuage de la Veneflore, impacts de graines). */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPORE = PARTICLES.register("acide_spore", () -> new SimpleParticleType(false));
 
+    /** Ecaille d'aile irisee qui virevolte en tombant (poudre de l'Ailestre). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SCALE_DUST = PARTICLES.register("acide_ecaille", () -> new SimpleParticleType(false));
+
     // ---------------------------------------------------------------------------------------------- Veneflore
     public static final DeferredHolder<EntityType<?>, EntityType<VenefloreEntity>> VENEFLORE =
             ENTITIES.registerEntityType("veneflore", VenefloreEntity::new, MobCategory.MONSTER, b -> b.sized(1.0F, 2.1F).clientTrackingRange(16));
@@ -52,8 +55,21 @@ public final class AcidFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLORE_AMBIENT = sound("veneflore.ambiance");
     public static final DeferredItem<SpawnEggItem> VENEFLORE_EGG = ITEMS.registerItem("veneflore_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VENEFLORE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Ailestre
+    public static final DeferredHolder<EntityType<?>, EntityType<AilestreEntity>> AILESTRE =
+            ENTITIES.registerEntityType("ailestre", AilestreEntity::new, MobCategory.MONSTER, b -> b.sized(1.1F, 0.8F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_POWDER = sound("ailestre.poudre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_SHOT = sound("ailestre.ecailles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_IMPACT = sound("ailestre.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_DIVE = sound("ailestre.plongeon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_HURT = sound("ailestre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_DEATH = sound("ailestre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_AMBIENT = sound("ailestre.ambiance");
+    public static final DeferredItem<SpawnEggItem> AILESTRE_EGG = ITEMS.registerItem("ailestre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(AILESTRE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("veneflore", VENEFLORE);
+        ModEntities.SPAWNABLE.put("ailestre", AILESTRE);
     }
 
     private AcidFamilyRegistry() {
@@ -79,9 +95,19 @@ public final class AcidFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 20)
                 .build());
+        event.put(AILESTRE.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 70)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.FLYING_SPEED, 0.5)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.2)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) event.accept(VENEFLORE_EGG.get());
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(VENEFLORE_EGG.get());
+            event.accept(AILESTRE_EGG.get());
+        }
     }
 }

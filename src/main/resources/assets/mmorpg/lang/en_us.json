@@ -981,5 +981,14 @@
   "subtitles.mmorpg.veneflore.racines": "Roots erupt",
   "subtitles.mmorpg.veneflore.cri": "Veneflore hurts",
   "subtitles.mmorpg.veneflore.mort": "Veneflore withers",
-  "subtitles.mmorpg.veneflore.ambiance": "Veneflore rustles"
+  "subtitles.mmorpg.veneflore.ambiance": "Veneflore rustles",
+  "entity.mmorpg.ailestre": "Ailestre",
+  "item.mmorpg.ailestre_spawn_egg": "Ailestre Spawn Egg",
+  "subtitles.mmorpg.ailestre.poudre": "Ailestre shakes its wings",
+  "subtitles.mmorpg.ailestre.ecailles": "Ailestre throws scales",
+  "subtitles.mmorpg.ailestre.impact": "Scale shatters",
+  "subtitles.mmorpg.ailestre.plongeon": "Ailestre dives",
+  "subtitles.mmorpg.ailestre.cri": "Ailestre hurts",
+  "subtitles.mmorpg.ailestre.mort": "Ailestre collapses",
+  "subtitles.mmorpg.ailestre.ambiance": "Ailestre flutters"
 }

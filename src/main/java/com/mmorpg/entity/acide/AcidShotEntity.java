@@ -25,10 +25,13 @@ import java.util.Deque;
 public class AcidShotEntity extends ThrowableProjectile {
     /** Graine epineuse de la Veneflore : legere courbe, empoisonne. */
     public static final int SEED = 0;
-    private static final double[] GRAVITY = {0.02};
+    /** Ecaille de l'Ailestre : sans gravite, legerement chercheuse pendant 1 s. */
+    public static final int SCALE = 1;
+    private static final double[] GRAVITY = {0.02, 0.0};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AcidShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
+    private @org.jspecify.annotations.Nullable LivingEntity homing;
     /** Positions precedentes (client) pour la trainee. */
     public final Deque<Vec3> trail = new ArrayDeque<>();
 
@@ -40,6 +43,11 @@ public class AcidShotEntity extends ThrowableProjectile {
         this.setOwner(owner);
         this.entityData.set(KIND, kind);
         this.damageMult = damageMult;
+    }
+
+    /** Cible suivie (serveur) par les projectiles chercheurs. */
+    public void home(@org.jspecify.annotations.Nullable LivingEntity target) {
+        this.homing = target;
     }
 
     public int kind() {
@@ -71,6 +79,13 @@ public class AcidShotEntity extends ThrowableProjectile {
             return;
         }
         if (++life > 80) this.discard();
+        LivingEntity h = homing;
+        if (h != null && h.isAlive() && life < 22) {        // virage progressif vers la cible, vitesse constante
+            Vec3 v = getDeltaMovement();
+            double speed = v.length();
+            Vec3 want = h.position().add(0, h.getBbHeight() * 0.5, 0).subtract(position()).normalize().scale(speed);
+            setDeltaMovement(v.add(want.subtract(v).scale(0.12)).normalize().scale(speed));
+        }
     }
 
     @Override
@@ -83,6 +98,7 @@ public class AcidShotEntity extends ThrowableProjectile {
         if (!(this.level() instanceof ServerLevel) || !(result.getEntity() instanceof LivingEntity target)) return;
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
+        if (kind() == SCALE) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 0), this);
         target.addEffect(new MobEffectInstance(MobEffects.POISON, 30, 0), this);
     }
 
@@ -91,12 +107,14 @@ public class AcidShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 c = result.getLocation();
-        level.playSound(null, c.x, c.y, c.z, AcidFamilyRegistry.SND_FLORE_IMPACT.get(), SoundSource.HOSTILE, 0.7F, 0.9F + random.nextFloat() * 0.3F);
+        boolean scale = kind() == SCALE;
+        level.playSound(null, c.x, c.y, c.z, scale ? AcidFamilyRegistry.SND_AILE_IMPACT.get() : AcidFamilyRegistry.SND_FLORE_IMPACT.get(),
+                SoundSource.HOSTILE, 0.7F, 0.9F + random.nextFloat() * 0.3F);
         for (int i = 0; i < 6; i++) {
             double a = random.nextDouble() * Math.PI * 2, s = 0.08 * (0.4 + random.nextDouble());
             level.sendParticles(PallastreRegistry.ACID_DROP.get(), c.x, c.y + 0.1, c.z, 0, Math.cos(a) * s, 0.2 * (0.5 + random.nextDouble()), Math.sin(a) * s, 1.0);
         }
-        level.sendParticles(AcidFamilyRegistry.SPORE.get(), c.x, c.y + 0.15, c.z, 4, 0.15, 0.1, 0.15, 0.01);
+        level.sendParticles(scale ? AcidFamilyRegistry.SCALE_DUST.get() : AcidFamilyRegistry.SPORE.get(), c.x, c.y + 0.15, c.z, scale ? 8 : 4, 0.15, 0.1, 0.15, 0.03);
         this.discard();
     }
 }

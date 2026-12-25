@@ -8,7 +8,7 @@ Sorties : art/famille_acide/<cle>/<cle>.bbmodel, <cle>.png, <cle>_emissive.png, 
           src/main/java/com/mmorpg/entity/acide/<Cls>Anims.java
           src/main/resources/assets/mmorpg/textures/entity/<cle>/<cle>(_emissive).png
 Convention des animations (lue par le rendu commun) : 0 = repos, 1 = deplacement / vol / alerte, puis les attaques,
-derniere = mort. Necessite Python 3.8+, Pillow et numpy."""
+avant-derniere = degats, derniere = mort. Necessite Python 3.8+, Pillow et numpy."""
 import importlib
 import os
 import shutil
@@ -28,7 +28,7 @@ def main(key, gifs=True):
     m = mod.build()
     mod.animations(m)
     names = [a.name for a in m.animations]
-    assert names[0] == 'repos' and names[-1] == 'mort', names
+    assert names[0] == 'repos' and names[-2] == 'degats' and names[-1] == 'mort', names
     tex, emi = ek.build_texture(m)
     ek.check(m, tex)
     out = os.path.join(ICI, key)

@@ -981,5 +981,14 @@
   "subtitles.mmorpg.veneflore.racines": "Des racines jaillissent",
   "subtitles.mmorpg.veneflore.cri": "La Vénéflore est blessée",
   "subtitles.mmorpg.veneflore.mort": "La Vénéflore fane",
-  "subtitles.mmorpg.veneflore.ambiance": "La Vénéflore bruisse"
+  "subtitles.mmorpg.veneflore.ambiance": "La Vénéflore bruisse",
+  "entity.mmorpg.ailestre": "Ailestre",
+  "item.mmorpg.ailestre_spawn_egg": "Œuf d'apparition d'Ailestre",
+  "subtitles.mmorpg.ailestre.poudre": "L'Ailestre secoue ses ailes",
+  "subtitles.mmorpg.ailestre.ecailles": "L'Ailestre lance des écailles",
+  "subtitles.mmorpg.ailestre.impact": "Une écaille se brise",
+  "subtitles.mmorpg.ailestre.plongeon": "L'Ailestre pique",
+  "subtitles.mmorpg.ailestre.cri": "L'Ailestre est blessé",
+  "subtitles.mmorpg.ailestre.mort": "L'Ailestre s'effondre",
+  "subtitles.mmorpg.ailestre.ambiance": "L'Ailestre bat des ailes"
 }

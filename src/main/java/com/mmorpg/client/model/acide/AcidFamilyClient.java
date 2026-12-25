@@ -2,6 +2,7 @@ package com.mmorpg.client.model.acide;
 
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.acide.AcidFamilyRegistry;
+import com.mmorpg.entity.acide.AilestreAnims;
 import com.mmorpg.entity.acide.VenefloreAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,15 +24,21 @@ public final class AcidFamilyClient {
                 new AcidCreatureModel(c.bakeLayer(VenefloreModel.LAYER), VenefloreModel.animations(), VenefloreAnims.LENGTH_TICKS,
                         AcidCreatureModel.Move.ALERT, "tete", 0.6F),
                 "veneflore", VenefloreAnims.COUNT, 0.7F));
+        event.registerEntityRenderer(AcidFamilyRegistry.AILESTRE.get(), c -> new AcidCreatureRenderer<>(c,
+                new AcidCreatureModel(c.bakeLayer(AilestreModel.LAYER), AilestreModel.animations(), AilestreAnims.LENGTH_TICKS,
+                        AcidCreatureModel.Move.WALK, "tete", 0.5F),
+                "ailestre", AilestreAnims.COUNT, 0.5F));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(VenefloreModel.LAYER, VenefloreModel::createBodyLayer);
+        event.registerLayerDefinition(AilestreModel.LAYER, AilestreModel::createBodyLayer);
     }
 
     @SubscribeEvent
     public static void particles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(AcidFamilyRegistry.SPORE.get(), FamilyParticles.SporeProvider::new);
+        event.registerSpriteSet(AcidFamilyRegistry.SCALE_DUST.get(), FamilyParticles.ScaleProvider::new);
     }
 }

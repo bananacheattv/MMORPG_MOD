@@ -147,6 +147,12 @@ def animations(m):
       bones=TIGE + ['tete'] + RACINES + FEUILLES + PETALES)
     P(a, [(0, {}), (0.45, {'racine': (0, 0.5, 0)}), (0.6, {'racine': (0, -0.8, 0)}, L), (0.8, {}), (1.6, {})], 'position', bones=['racine'])
 
+    # --- degats (0,5 s) : la tige encaisse en arriere, la corolle se crispe, les feuilles sursautent
+    a = m.anim('degats', 0.5, 'once')
+    choc = M({'tige_1': (6, 0, 0), 'tige_2': (10, 0, 4), 'tige_3': (8, 0, 0), 'tete': (14, 0, -6)}, {p: (-28, 0, 0) for p in PETALES},
+             {f: (12, 0, 0) for f in FEUILLES})
+    P(a, [(0, {}), (0.08, choc, L), (0.2, M(choc, {'tete': (-6, 0, 8)})), (0.5, {})], bones=TIGE + ['tete'] + PETALES + FEUILLES)
+
     # --- mort (1,8 s, figee) : la corolle fane et retombe, la tige s'affaisse sur le cote, la tete touche le sol
     a = m.anim('mort', 1.8, 'hold')
     sec = M({'tige_1': (0, 0, 6), 'tige_2': (6, 0, 8), 'tete': (14, 0, 6)}, {p: (30, 0, 0) for p in PETALES})

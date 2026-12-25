@@ -9,7 +9,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Modele anime commun de la famille du Pallastre. Animations : 0 = repos, 1 = deplacement (melange selon le
- * {@link Move mode}), puis les attaques jouees par-dessus, la derniere = mort (pilotee par deathTime, figee a la fin).
+ * {@link Move mode}), puis les attaques jouees par-dessus, l'avant-derniere = degats, la derniere = mort (pilotee par
+ * deathTime, figee a la fin).
  */
 public class AcidCreatureModel extends EntityModel<AcidCreatureRenderState> {
     /** Comment l'animation 1 est melangee au repos. */
