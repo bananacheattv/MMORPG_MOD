@@ -37,6 +37,7 @@ public final class MMORPG {
         ModEntities.ENTITIES.register(modBus);
         com.mmorpg.entity.pallastre.PallastreRegistry.register(modBus);
         com.mmorpg.entity.acide.AcidFamilyRegistry.register(modBus);
+        com.mmorpg.entity.desert.DesertFamilyRegistry.register(modBus);
         ModItems.ITEMS.register(modBus);
         com.mmorpg.registry.ModSounds.SOUNDS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);

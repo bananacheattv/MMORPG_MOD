@@ -711,6 +711,107 @@
       }
     ]
   },
+  "chacalos.morsure": {
+    "subtitle": "subtitles.mmorpg.chacalos.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/morsure1"
+      },
+      {
+        "name": "mmorpg:chacalos/morsure2"
+      }
+    ]
+  },
+  "chacalos.grognement": {
+    "subtitle": "subtitles.mmorpg.chacalos.grognement",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/grognement"
+      }
+    ]
+  },
+  "chacalos.bond": {
+    "subtitle": "subtitles.mmorpg.chacalos.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/bond"
+      }
+    ]
+  },
+  "chacalos.atterrissage": {
+    "subtitle": "subtitles.mmorpg.chacalos.atterrissage",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/atterrissage1"
+      },
+      {
+        "name": "mmorpg:chacalos/atterrissage2"
+      }
+    ]
+  },
+  "chacalos.hurlement": {
+    "subtitle": "subtitles.mmorpg.chacalos.hurlement",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/hurlement"
+      }
+    ]
+  },
+  "chacalos.pas": {
+    "subtitle": "subtitles.mmorpg.chacalos.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/pas1"
+      },
+      {
+        "name": "mmorpg:chacalos/pas2"
+      },
+      {
+        "name": "mmorpg:chacalos/pas3"
+      },
+      {
+        "name": "mmorpg:chacalos/pas4"
+      }
+    ]
+  },
+  "chacalos.cri": {
+    "subtitle": "subtitles.mmorpg.chacalos.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/cri1"
+      },
+      {
+        "name": "mmorpg:chacalos/cri2"
+      }
+    ]
+  },
+  "chacalos.mort": {
+    "subtitle": "subtitles.mmorpg.chacalos.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/mort"
+      }
+    ]
+  },
+  "chacalos.ambiance": {
+    "subtitle": "subtitles.mmorpg.chacalos.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:chacalos/ambiance1"
+      },
+      {
+        "name": "mmorpg:chacalos/ambiance2"
+      }
+    ]
+  },
+  "desert.effondrement": {
+    "subtitle": "subtitles.mmorpg.desert.effondrement",
+    "sounds": [
+      {
+        "name": "mmorpg:desert/effondrement"
+      }
+    ]
+  },
   "matriastre.rugissement": {
     "subtitle": "subtitles.mmorpg.matriastre.rugissement",
     "sounds": [
