@@ -1059,5 +1059,19 @@
   "subtitles.mmorpg.matriastre.pluie": "Acid rain",
   "subtitles.mmorpg.matriastre.cri": "Matriastre shrieks",
   "subtitles.mmorpg.matriastre.mort": "Matriastre dies",
-  "subtitles.mmorpg.matriastre.ambiance": "Matriastre rumbles"
+  "subtitles.mmorpg.matriastre.ambiance": "Matriastre rumbles",
+  "entity.mmorpg.sablarcos": "Sablarcos",
+  "item.mmorpg.sablarcos_spawn_egg": "Sablarcos Spawn Egg",
+  "subtitles.mmorpg.sablarcos.bander": "Sablarcos draws its bow",
+  "subtitles.mmorpg.sablarcos.tir": "A bone arrow whistles",
+  "subtitles.mmorpg.sablarcos.impact": "A bone arrow shatters",
+  "subtitles.mmorpg.sablarcos.volee": "A volley rises",
+  "subtitles.mmorpg.sablarcos.pluie": "Arrows rain down",
+  "subtitles.mmorpg.sablarcos.charge": "A soul arrow charges",
+  "subtitles.mmorpg.sablarcos.percante": "A soul arrow pierces",
+  "subtitles.mmorpg.sablarcos.sable": "Sand is thrown",
+  "subtitles.mmorpg.sablarcos.pas": "Bones tread on sand",
+  "subtitles.mmorpg.sablarcos.cri": "Sablarcos hurts",
+  "subtitles.mmorpg.sablarcos.mort": "Sablarcos crumbles",
+  "subtitles.mmorpg.sablarcos.ambiance": "Sablarcos rattles"
 }

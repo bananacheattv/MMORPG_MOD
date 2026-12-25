@@ -1073,5 +1073,122 @@
         "name": "mmorpg:matriastre/ambiance2"
       }
     ]
+  },
+  "sablarcos.bander": {
+    "subtitle": "subtitles.mmorpg.sablarcos.bander",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/bander"
+      }
+    ]
+  },
+  "sablarcos.tir": {
+    "subtitle": "subtitles.mmorpg.sablarcos.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/tir1"
+      },
+      {
+        "name": "mmorpg:sablarcos/tir2"
+      }
+    ]
+  },
+  "sablarcos.impact": {
+    "subtitle": "subtitles.mmorpg.sablarcos.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/impact1"
+      },
+      {
+        "name": "mmorpg:sablarcos/impact2"
+      }
+    ]
+  },
+  "sablarcos.volee": {
+    "subtitle": "subtitles.mmorpg.sablarcos.volee",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/volee"
+      }
+    ]
+  },
+  "sablarcos.pluie": {
+    "subtitle": "subtitles.mmorpg.sablarcos.pluie",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/pluie"
+      }
+    ]
+  },
+  "sablarcos.charge": {
+    "subtitle": "subtitles.mmorpg.sablarcos.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/charge"
+      }
+    ]
+  },
+  "sablarcos.percante": {
+    "subtitle": "subtitles.mmorpg.sablarcos.percante",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/percante"
+      }
+    ]
+  },
+  "sablarcos.sable": {
+    "subtitle": "subtitles.mmorpg.sablarcos.sable",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/sable"
+      }
+    ]
+  },
+  "sablarcos.pas": {
+    "subtitle": "subtitles.mmorpg.sablarcos.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/pas1"
+      },
+      {
+        "name": "mmorpg:sablarcos/pas2"
+      },
+      {
+        "name": "mmorpg:sablarcos/pas3"
+      },
+      {
+        "name": "mmorpg:sablarcos/pas4"
+      }
+    ]
+  },
+  "sablarcos.cri": {
+    "subtitle": "subtitles.mmorpg.sablarcos.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/cri1"
+      },
+      {
+        "name": "mmorpg:sablarcos/cri2"
+      }
+    ]
+  },
+  "sablarcos.mort": {
+    "subtitle": "subtitles.mmorpg.sablarcos.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/mort"
+      }
+    ]
+  },
+  "sablarcos.ambiance": {
+    "subtitle": "subtitles.mmorpg.sablarcos.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:sablarcos/ambiance1"
+      },
+      {
+        "name": "mmorpg:sablarcos/ambiance2"
+      }
+    ]
   }
 }
