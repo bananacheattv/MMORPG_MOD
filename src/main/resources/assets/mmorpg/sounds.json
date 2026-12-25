@@ -8,6 +8,79 @@
       }
     ]
   },
+  "gobelin_cogneur.coup": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.coup",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/coup"
+      }
+    ]
+  },
+  "gobelin_cogneur.impact": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/impact1"
+      },
+      {
+        "name": "mmorpg:gobelin_cogneur/impact2"
+      }
+    ]
+  },
+  "gobelin_cogneur.tourbillon": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.tourbillon",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/tourbillon"
+      }
+    ]
+  },
+  "gobelin_cogneur.bond": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/bond"
+      }
+    ]
+  },
+  "gobelin_cogneur.atterrissage": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.atterrissage",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/atterrissage"
+      }
+    ]
+  },
+  "gobelin_cogneur.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_cogneur/cri2"
+      }
+    ]
+  },
+  "gobelin_cogneur.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/mort"
+      }
+    ]
+  },
+  "gobelin_cogneur.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_cogneur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_cogneur/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_cogneur/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [
