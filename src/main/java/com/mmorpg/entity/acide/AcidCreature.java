@@ -1,0 +1,195 @@
+package com.mmorpg.entity.acide;
+
+import com.mmorpg.combat.RpgCombat;
+import com.mmorpg.entity.RpgMonster;
+import com.mmorpg.entity.dummy.TrainingDummyEntity;
+import com.mmorpg.entity.pallastre.PallastreEntity;
+import com.mmorpg.entity.pallastre.PallastreRegistry;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Socle des mobs de la famille du Pallastre (meme style, attaques propres a chacun).
+ * <p>Convention des animations (generees par art/famille_acide/generer.py) : 0 = repos, 1 = deplacement / vol / alerte,
+ * puis les attaques, la derniere = mort. Une attaque est lancee par {@link #startAttack} : l'animation part chez les
+ * clients (evenement d'entite {@link #EVENT_ANIM} + indice), puis {@link #onAttackTick} est appele a chaque tick serveur ;
+ * par defaut il appelle {@link #onStrike} a l'instant de frappe de l'animation. La mort est animee : le corps reste
+ * le temps de l'animation de mort.</p>
+ */
+public abstract class AcidCreature extends RpgMonster {
+    public static final byte EVENT_ANIM = 100;
+    private static final EntityDataAccessor<Boolean> ALERT = SynchedEntityData.defineId(AcidCreature.class, EntityDataSerializers.BOOLEAN);
+
+    public final AnimationState[] anims;
+    private final int[] lengthTicks, strikeTicks;
+    protected int attack = -1;
+    protected int attackTick;
+    protected @Nullable LivingEntity attackTarget;
+
+    protected AcidCreature(EntityType<? extends Monster> type, Level level, String key, int[] lengthTicks, int[] strikeTicks) {
+        super(type, level, key);
+        this.lengthTicks = lengthTicks;
+        this.strikeTicks = strikeTicks;
+        this.anims = new AnimationState[lengthTicks.length];
+        for (int i = 0; i < anims.length; i++) anims[i] = new AnimationState();
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ALERT, false);
+    }
+
+    /** Vrai quand le mob a une cible (synchronise : animation d'alerte des mobs immobiles). */
+    public boolean alert() {
+        return this.entityData.get(ALERT);
+    }
+
+    public int deathAnim() {
+        return anims.length - 1;
+    }
+
+    public int deathTicks() {
+        return lengthTicks[deathAnim()] + 2;
+    }
+
+    public int strikeTick(int anim) {
+        return strikeTicks[anim];
+    }
+
+    public int lengthTicks(int anim) {
+        return lengthTicks[anim];
+    }
+
+    /** Attaque jouee en ce moment chez le client (-1 sinon). */
+    public int clientAttack() {
+        for (int i = 2; i < anims.length - 1; i++) if (anims[i].isStarted()) return i;
+        return -1;
+    }
+
+    /** Temps (ms) depuis le debut de l'animation chez le client. */
+    public float animMillis(int anim) {
+        return anims[anim].getTimeInMillis(this.tickCount);
+    }
+
+    public boolean busy() {
+        return attack >= 0;
+    }
+
+    /** Lance une attaque (serveur) : animation chez les clients, puis {@link #onAttackTick} a chaque tick. */
+    public void startAttack(int anim, LivingEntity target) {
+        if (busy() || !(this.level() instanceof ServerLevel level)) return;
+        attack = anim;
+        attackTick = 0;
+        attackTarget = target;
+        this.getNavigation().stop();
+        level.broadcastEntityEvent(this, (byte) (EVENT_ANIM + anim));
+        onAttackStart(level, anim, target);
+    }
+
+    protected void onAttackStart(ServerLevel level, int anim, LivingEntity target) {
+    }
+
+    /** Par defaut : frappe a l'instant de frappe de l'animation. */
+    protected void onAttackTick(ServerLevel level, int anim, int tick, @Nullable LivingEntity target) {
+        if (tick == strikeTicks[anim]) onStrike(level, anim, target);
+    }
+
+    protected abstract void onStrike(ServerLevel level, int anim, @Nullable LivingEntity target);
+
+    /** Vitesse de rotation vers la cible pendant une attaque (degres par tick) avant et apres la frappe. */
+    protected float turnSpeed(boolean beforeStrike) {
+        return beforeStrike ? 12.0F : 3.0F;
+    }
+
+    private void tickAttack(ServerLevel level) {
+        if (attack < 0) return;
+        attackTick++;
+        LivingEntity t = attackTarget;
+        if (t != null && t.isAlive()) {
+            this.getLookControl().setLookAt(t, 40.0F, 30.0F);
+            float yaw = (float) (Mth.atan2(t.getZ() - getZ(), t.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+            this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, turnSpeed(attackTick < strikeTicks[attack])));
+            this.yBodyRot = this.getYRot();
+            this.yHeadRot = this.getYRot();
+        }
+        int a = attack;
+        onAttackTick(level, a, attackTick, t != null && t.isAlive() ? t : null);
+        if (attack == a && attackTick >= lengthTicks[a]) {
+            attack = -1;
+            attackTarget = null;
+        }
+    }
+
+    /** Les attaques de la famille touchent les ennemis habituels des monstres, et aussi les mannequins d'entrainement. */
+    public static boolean canHurt(@Nullable Entity owner, Entity target) {
+        if (target instanceof AcidCreature || target instanceof PallastreEntity || !(target instanceof LivingEntity le) || !le.isAlive()) return false;
+        if (target instanceof TrainingDummyEntity) return true;
+        return owner == null || RpgCombat.isEnemy(owner, target);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.level() instanceof ServerLevel level) {
+            boolean al = getTarget() != null && getTarget().isAlive();
+            if (al != alert()) this.entityData.set(ALERT, al);
+            tickAttack(level);
+            serverTick(level);
+        } else {
+            for (int i = 2; i < anims.length - 1; i++)       // fin des attaques jouees une fois
+                if (anims[i].isStarted() && anims[i].getTimeInMillis(this.tickCount) > lengthTicks[i] * 50.0F + 100.0F) anims[i].stop();
+            clientTick();
+        }
+    }
+
+    protected void serverTick(ServerLevel level) {
+    }
+
+    protected void clientTick() {
+    }
+
+    protected void clientDeathTick() {
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id >= EVENT_ANIM && id < EVENT_ANIM + anims.length) {
+            for (AnimationState s : anims) s.stop();
+            anims[id - EVENT_ANIM].start(this.tickCount);
+            return;
+        }
+        super.handleEntityEvent(id);
+    }
+
+    @Override
+    protected void tickDeath() {
+        this.deathTime++;
+        if (this.level().isClientSide()) {
+            clientDeathTick();
+        } else if (this.deathTime >= deathTicks() && !this.isRemoved()) {
+            if (this.level() instanceof ServerLevel level) {
+                level.sendParticles(PallastreRegistry.ACID_SPLASH.get(), getX(), getY() + 0.3, getZ(), 3, 0.4, 0.1, 0.4, 0);
+                level.sendParticles(PallastreRegistry.ACID_GLOW.get(), getX(), getY() + getBbHeight() * 0.4, getZ(), 20, 0.5, 0.4, 0.5, 0.04);
+            }
+            this.level().broadcastEntityEvent(this, (byte) 60);
+            this.remove(RemovalReason.KILLED);
+        }
+    }
+
+    @Override
+    public SoundSource getSoundSource() {
+        return SoundSource.HOSTILE;
+    }
+}

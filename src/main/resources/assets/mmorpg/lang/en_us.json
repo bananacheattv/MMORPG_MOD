@@ -969,5 +969,17 @@
   "subtitles.mmorpg.pallastre.bulle": "Acid bubble pops",
   "subtitles.mmorpg.pallastre.mort": "Pallastre dies",
   "subtitles.mmorpg.pallastre.cri": "Pallastre hurts",
-  "subtitles.mmorpg.pallastre.ambiance": "Pallastre rumbles"
+  "subtitles.mmorpg.pallastre.ambiance": "Pallastre rumbles",
+  "entity.mmorpg.veneflore": "Veneflore",
+  "entity.mmorpg.tir_acide": "Acid Shot",
+  "entity.mmorpg.zone_acide": "Acid Zone",
+  "item.mmorpg.veneflore_spawn_egg": "Veneflore Spawn Egg",
+  "subtitles.mmorpg.veneflore.graines": "Veneflore spits seeds",
+  "subtitles.mmorpg.veneflore.impact": "Seed bursts",
+  "subtitles.mmorpg.veneflore.charge": "Veneflore closes up",
+  "subtitles.mmorpg.veneflore.spores": "Spores burst",
+  "subtitles.mmorpg.veneflore.racines": "Roots erupt",
+  "subtitles.mmorpg.veneflore.cri": "Veneflore hurts",
+  "subtitles.mmorpg.veneflore.mort": "Veneflore withers",
+  "subtitles.mmorpg.veneflore.ambiance": "Veneflore rustles"
 }

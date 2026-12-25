@@ -1,0 +1,99 @@
+package com.mmorpg.entity.acide;
+
+import com.mmorpg.entity.pallastre.PallastreRegistry;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Effets de particules de la famille du Pallastre calcules chez le client (aucun trafic reseau).
+ * N'utilise que {@link Level#addParticle}, disponible des deux cotes.
+ */
+public final class AcidFamilyFx {
+    private AcidFamilyFx() {
+    }
+
+    // ---------------------------------------------------------------------------------------------- Veneflore
+
+    static void venefloreTick(VenefloreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        Vec3 m = e.mouth(1.0F);
+        int a = e.clientAttack();
+        if (a == VenefloreAnims.SPORES) {
+            float ms = e.animMillis(a);
+            if (ms < 1200) {               // le bouton fume : spores qui s'echappent, de plus en plus
+                int n = 1 + (int) (ms / 400);
+                for (int i = 0; i < n; i++)
+                    level.addParticle(AcidFamilyRegistry.SPORE.get(), m.x + (r.nextDouble() - 0.5) * 0.4, m.y + (r.nextDouble() - 0.5) * 0.4,
+                            m.z + (r.nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
+            }
+        } else if (a == VenefloreAnims.GRAINES) {
+            float ms = e.animMillis(a);
+            if (ms < 480 && r.nextInt(2) == 0) {   // lueurs aspirees vers la gueule
+                double ang = r.nextDouble() * Math.PI * 2;
+                Vec3 from = m.add(Math.cos(ang) * 0.6, (r.nextDouble() - 0.5) * 0.6, Math.sin(ang) * 0.6);
+                Vec3 v = m.subtract(from).scale(0.18);
+                level.addParticle(PallastreRegistry.ACID_GLOW.get(), from.x, from.y, from.z, v.x, v.y, v.z);
+            }
+        } else if (a == VenefloreAnims.RACINES) {
+            float ms = e.animMillis(a);
+            if (ms > 580 && ms < 700) {            // la frappe souleve de la poussiere d'acide autour du bulbe
+                for (int i = 0; i < 4; i++) {
+                    double ang = r.nextDouble() * Math.PI * 2;
+                    level.addParticle(PallastreRegistry.ACID_DROP.get(), e.getX() + Math.cos(ang) * 0.7, e.getY() + 0.2, e.getZ() + Math.sin(ang) * 0.7,
+                            Math.cos(ang) * 0.08, 0.15 + r.nextDouble() * 0.1, Math.sin(ang) * 0.08);
+                }
+            }
+        }
+        if (e.isAlive() && r.nextInt(10) == 0)     // pollen lumineux qui tombe de la corolle
+            level.addParticle(AcidFamilyRegistry.SPORE.get(), m.x + (r.nextDouble() - 0.5) * 0.9, m.y + (r.nextDouble() - 0.3) * 0.6,
+                    m.z + (r.nextDouble() - 0.5) * 0.9, 0, -0.01, 0);
+    }
+
+    static void venefloreDeath(VenefloreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        for (int i = 0; i < (e.deathTime > 20 ? 3 : 1); i++)
+            level.addParticle(AcidFamilyRegistry.SPORE.get(), e.getX() + (r.nextDouble() - 0.5) * 1.4, e.getY() + 0.3 + r.nextDouble() * 1.2,
+                    e.getZ() + (r.nextDouble() - 0.5) * 1.4, 0, 0.02, 0);
+    }
+
+    // ---------------------------------------------------------------------------------------------- projectiles, zones
+
+    static void shotTick(AcidShotEntity s) {
+        RandomSource r = s.getRandom();
+        if (s.kind() == AcidShotEntity.SEED && r.nextInt(2) == 0)
+            s.level().addParticle(AcidFamilyRegistry.SPORE.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
+    }
+
+    static void hazardTick(AcidHazardEntity h) {
+        Level level = h.level();
+        RandomSource r = h.getRandom();
+        float rad = h.radius();
+        if (h.kind() == AcidHazardEntity.ROOTS) {
+            if (h.tickCount < AcidHazardEntity.ROOT_DELAY) {       // le sol se fissure : etincelles sur le cercle
+                double a = r.nextDouble() * Math.PI * 2, k = rad * (0.3 + 0.7 * r.nextDouble());
+                level.addParticle(PallastreRegistry.ACID_GLOW.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.05, h.getZ() + Math.sin(a) * k, 0, 0.03, 0);
+            }
+        } else {
+            float life = h.life(), t = h.tickCount;
+            float fade = t > life - 20 ? Math.max(0, (life - t) / 20.0F) : 1.0F;
+            int n = (int) (3 * fade + r.nextFloat());
+            for (int i = 0; i < n; i++) {
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(AcidFamilyRegistry.SPORE.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.1 + r.nextDouble() * 1.6,
+                        h.getZ() + Math.sin(a) * k, -Math.sin(a) * 0.02, 0.004, Math.cos(a) * 0.02);
+            }
+            if (r.nextInt(4) == 0) {
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(PallastreRegistry.ACID_BUBBLE.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.05, h.getZ() + Math.sin(a) * k, 0, 0, 0);
+            }
+        }
+    }
+
+    static float clamp01(float v) {
+        return Mth.clamp(v, 0.0F, 1.0F);
+    }
+}

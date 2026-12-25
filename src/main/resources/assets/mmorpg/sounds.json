@@ -401,5 +401,78 @@
         "name": "mmorpg:pallastre/ambiance2"
       }
     ]
+  },
+  "veneflore.graines": {
+    "subtitle": "subtitles.mmorpg.veneflore.graines",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/graines"
+      }
+    ]
+  },
+  "veneflore.impact": {
+    "subtitle": "subtitles.mmorpg.veneflore.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/impact1"
+      },
+      {
+        "name": "mmorpg:veneflore/impact2"
+      }
+    ]
+  },
+  "veneflore.charge": {
+    "subtitle": "subtitles.mmorpg.veneflore.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/charge"
+      }
+    ]
+  },
+  "veneflore.spores": {
+    "subtitle": "subtitles.mmorpg.veneflore.spores",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/spores"
+      }
+    ]
+  },
+  "veneflore.racines": {
+    "subtitle": "subtitles.mmorpg.veneflore.racines",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/racines"
+      }
+    ]
+  },
+  "veneflore.cri": {
+    "subtitle": "subtitles.mmorpg.veneflore.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/cri1"
+      },
+      {
+        "name": "mmorpg:veneflore/cri2"
+      }
+    ]
+  },
+  "veneflore.mort": {
+    "subtitle": "subtitles.mmorpg.veneflore.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/mort"
+      }
+    ]
+  },
+  "veneflore.ambiance": {
+    "subtitle": "subtitles.mmorpg.veneflore.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:veneflore/ambiance1"
+      },
+      {
+        "name": "mmorpg:veneflore/ambiance2"
+      }
+    ]
   }
 }

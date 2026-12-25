@@ -1,0 +1,37 @@
+package com.mmorpg.client.model.acide;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.acide.AcidFamilyRegistry;
+import com.mmorpg.entity.acide.VenefloreAnims;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+
+/** Enregistrements client de la famille du Pallastre : rendus, couches de modele, particules. */
+@EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
+public final class AcidFamilyClient {
+    private AcidFamilyClient() {
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(AcidFamilyRegistry.ACID_SHOT.get(), AcidShotRenderer::new);
+        event.registerEntityRenderer(AcidFamilyRegistry.ACID_HAZARD.get(), AcidHazardRenderer::new);
+        event.registerEntityRenderer(AcidFamilyRegistry.VENEFLORE.get(), c -> new AcidCreatureRenderer<>(c,
+                new AcidCreatureModel(c.bakeLayer(VenefloreModel.LAYER), VenefloreModel.animations(), VenefloreAnims.LENGTH_TICKS,
+                        AcidCreatureModel.Move.ALERT, "tete", 0.6F),
+                "veneflore", VenefloreAnims.COUNT, 0.7F));
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(VenefloreModel.LAYER, VenefloreModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(AcidFamilyRegistry.SPORE.get(), FamilyParticles.SporeProvider::new);
+    }
+}
