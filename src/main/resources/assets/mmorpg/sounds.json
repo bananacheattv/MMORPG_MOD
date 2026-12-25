@@ -313,5 +313,93 @@
         "stream": true
       }
     ]
+  },
+  "pallastre.charge": {
+    "subtitle": "subtitles.mmorpg.pallastre.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/charge"
+      }
+    ]
+  },
+  "pallastre.crachat": {
+    "subtitle": "subtitles.mmorpg.pallastre.crachat",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/crachat1"
+      },
+      {
+        "name": "mmorpg:pallastre/crachat2"
+      },
+      {
+        "name": "mmorpg:pallastre/crachat3"
+      }
+    ]
+  },
+  "pallastre.impact": {
+    "subtitle": "subtitles.mmorpg.pallastre.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/impact1"
+      },
+      {
+        "name": "mmorpg:pallastre/impact2"
+      }
+    ]
+  },
+  "pallastre.flaque": {
+    "subtitle": "subtitles.mmorpg.pallastre.flaque",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/flaque"
+      }
+    ]
+  },
+  "pallastre.bulle": {
+    "subtitle": "subtitles.mmorpg.pallastre.bulle",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/bulle1"
+      },
+      {
+        "name": "mmorpg:pallastre/bulle2"
+      },
+      {
+        "name": "mmorpg:pallastre/bulle3"
+      },
+      {
+        "name": "mmorpg:pallastre/bulle4"
+      }
+    ]
+  },
+  "pallastre.mort": {
+    "subtitle": "subtitles.mmorpg.pallastre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/mort"
+      }
+    ]
+  },
+  "pallastre.cri": {
+    "subtitle": "subtitles.mmorpg.pallastre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/cri1"
+      },
+      {
+        "name": "mmorpg:pallastre/cri2"
+      }
+    ]
+  },
+  "pallastre.ambiance": {
+    "subtitle": "subtitles.mmorpg.pallastre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:pallastre/ambiance1"
+      },
+      {
+        "name": "mmorpg:pallastre/ambiance2"
+      }
+    ]
   }
 }

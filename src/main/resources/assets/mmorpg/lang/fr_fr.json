@@ -1070,5 +1070,17 @@
   "item.mmorpg.trophee_boss_6": "Trophée de Ghorzakk",
   "item.mmorpg.trophee_boss_7": "Trophée de Vespera",
   "item.mmorpg.trophee_boss_8": "Trophée de Azheryn",
-  "item.mmorpg.trophee_boss_9": "Trophée de Elyndraxx"
+  "item.mmorpg.trophee_boss_9": "Trophée de Elyndraxx",
+  "entity.mmorpg.pallastre": "Pallastre",
+  "entity.mmorpg.boule_acide": "Boule d'acide",
+  "entity.mmorpg.flaque_acide": "Flaque d'acide",
+  "item.mmorpg.pallastre_spawn_egg": "Œuf d'apparition de Pallastre",
+  "subtitles.mmorpg.pallastre.charge": "Le Pallastre aspire",
+  "subtitles.mmorpg.pallastre.crachat": "Le Pallastre crache",
+  "subtitles.mmorpg.pallastre.impact": "L'acide éclabousse",
+  "subtitles.mmorpg.pallastre.flaque": "L'acide grésille",
+  "subtitles.mmorpg.pallastre.bulle": "Une bulle d'acide éclate",
+  "subtitles.mmorpg.pallastre.mort": "Le Pallastre meurt",
+  "subtitles.mmorpg.pallastre.cri": "Le Pallastre est blessé",
+  "subtitles.mmorpg.pallastre.ambiance": "Le Pallastre gronde"
 }

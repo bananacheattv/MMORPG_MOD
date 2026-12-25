@@ -1070,5 +1070,17 @@
   "item.mmorpg.trophee_boss_6": "Trophy of Ghorzakk",
   "item.mmorpg.trophee_boss_7": "Trophy of Vespera",
   "item.mmorpg.trophee_boss_8": "Trophy of Azheryn",
-  "item.mmorpg.trophee_boss_9": "Trophy of Elyndraxx"
+  "item.mmorpg.trophee_boss_9": "Trophy of Elyndraxx",
+  "entity.mmorpg.pallastre": "Pallastre",
+  "entity.mmorpg.boule_acide": "Acid ball",
+  "entity.mmorpg.flaque_acide": "Acid pool",
+  "item.mmorpg.pallastre_spawn_egg": "Pallastre Spawn Egg",
+  "subtitles.mmorpg.pallastre.charge": "Pallastre inhales",
+  "subtitles.mmorpg.pallastre.crachat": "Pallastre spits",
+  "subtitles.mmorpg.pallastre.impact": "Acid splashes",
+  "subtitles.mmorpg.pallastre.flaque": "Acid sizzles",
+  "subtitles.mmorpg.pallastre.bulle": "Acid bubble pops",
+  "subtitles.mmorpg.pallastre.mort": "Pallastre dies",
+  "subtitles.mmorpg.pallastre.cri": "Pallastre hurts",
+  "subtitles.mmorpg.pallastre.ambiance": "Pallastre rumbles"
 }
