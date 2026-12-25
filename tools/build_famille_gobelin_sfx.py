@@ -123,7 +123,54 @@ def gobelin_cogneur():
         save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng)
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur}
+def gobelin_surineur():
+    rng = np.random.default_rng(23)
+    m = 'gobelin_surineur'
+    # lancer : 5 sifflements rapides de dagues + souffle d'effort
+    d = 0.6
+    n = int(d * SR)
+    parts = [(0.02 + k * 0.025 + rng.uniform(0, 0.01), whoosh(rng, 0.25, 1800, 6500, rng.uniform(0.5, 0.9), 0.3)) for k in range(5)]
+    save(m, 'lancer', mix(n, *parts, (0, voice(rng, 0.2, 380, 300, 0.4))), rng)
+    # impact : lame qui se plante (claquement metallique + vibration) (2 variantes)
+    for v in range(2):
+        d = 0.4
+        n = int(d * SR)
+        f = rng.uniform(1800, 2600)
+        ring = np.sin(2 * np.pi * f * t_(d)) * env(n, 0.001, 0.08) * 0.4 + np.sin(2 * np.pi * f * 1.5 * t_(d)) * env(n, 0.001, 0.05) * 0.2
+        tick = hp(rng.standard_normal(n), 2500) * env(n, 0.0005, 0.01)
+        save(m, f'impact{v + 1}', ring + tick + 0.4 * thud(rng, 120, d, 0.4), rng, wet=0.1)
+    # ruee : souffle aigu et rapide
+    d = 0.5
+    n = int(d * SR)
+    save(m, 'ruee', mix(n, (0, whoosh(rng, 0.45, 900, 5000, 1.0, 0.35)), (0, voice(rng, 0.25, 420, 520, 0.4, nasal=1.2))), rng)
+    # entaille : deux lames qui tranchent (zing metallique)
+    d = 0.45
+    n = int(d * SR)
+    zing = lambda f: np.sin(2 * np.pi * np.cumsum(np.geomspace(f, f * 1.6, int(0.25 * SR))) / SR) * env(int(0.25 * SR), 0.002, 0.06)  # noqa: E731
+    save(m, 'entaille', mix(n, (0, whoosh(rng, 0.18, 2000, 7000, 0.8, 0.4)), (0.04, zing(2400) * 0.5), (0.08, zing(3100) * 0.4)), rng, wet=0.12)
+    # fumee : pouf sourd + chuintement qui s'etale
+    d = 1.6
+    n = int(d * SR)
+    puff = lp(rng.standard_normal(n), 600) * env(n, 0.003, 0.08) * 1.8
+    hiss = bp(rng.standard_normal(n), 1500, 7000) * env(n, 0.05, 0.6) * 0.6
+    save(m, 'fumee', puff + hiss + 0.6 * thud(rng, 90, d, 0.6), rng, wet=0.3)
+    # surprise : ricanement court et proche
+    d = 0.6
+    n = int(d * SR)
+    save(m, 'surprise', mix(n, (0, cackle(rng, 0.45, 360, 12.0, 1.0)), (0, whoosh(rng, 0.2, 800, 3000, 0.4, 0.2))), rng)
+    for v in range(2):
+        save(m, f'cri{v + 1}', voice(rng, 0.3, rng.uniform(400, 460), rng.uniform(280, 320), 1.0, rough=0.9, nasal=1.15), rng)
+    d = 1.1
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, voice(rng, 0.8, 420, 160, 1.0, rough=1.0, nasal=1.15)), (0.7, thud(rng, 70, 0.4, 0.4))), rng)
+    for v in range(2):
+        d = 0.8
+        n = int(d * SR)
+        x = cackle(rng, 0.5, 340, 10.0, 0.6) if v == 0 else voice(rng, 0.6, 300, 260, 0.5, rough=0.5, nasal=1.2)
+        save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.25)
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or MOBS):

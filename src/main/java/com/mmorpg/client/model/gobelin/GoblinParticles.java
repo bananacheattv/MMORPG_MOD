@@ -113,4 +113,91 @@ public final class GoblinParticles {
             return new Ember(l, x, y, z, xa, ya, za, sprites);
         }
     }
+
+    /** Volute d'ombre empoisonnee : flotte en ondulant, gonfle puis s'efface, legerement lumineuse. */
+    public static final class Shadow extends SingleQuadParticle {
+        private final float size0, phase;
+
+        Shadow(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites) {
+            super(level, x, y, z, xa, ya, za, sprites.get(level.getRandom()));
+            this.xd = xa;
+            this.yd = ya;
+            this.zd = za;
+            this.gravity = -0.002F;
+            this.friction = 0.9F;
+            this.hasPhysics = false;
+            this.lifetime = 16 + this.random.nextInt(14);
+            this.size0 = this.quadSize = 0.07F + this.random.nextFloat() * 0.07F;
+            this.phase = this.random.nextFloat() * Mth.TWO_PI;
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            this.xd += Mth.sin(this.age * 0.3F + phase) * 0.002;
+            this.zd += Mth.cos(this.age * 0.3F + phase) * 0.002;
+            float t = (float) this.age / this.lifetime;
+            this.quadSize = size0 * (0.8F + 0.6F * Mth.sin(t * Mth.PI));
+            this.alpha = (t < 0.15F ? t / 0.15F : t > 0.55F ? (1.0F - t) / 0.45F : 1.0F) * 0.9F;
+        }
+
+        @Override
+        public SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
+        }
+
+        @Override
+        public int getLightCoords(float a) {
+            return LightCoordsUtil.FULL_BRIGHT;
+        }
+    }
+
+    public record ShadowProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {
+            return new Shadow(l, x, y, z, xa, ya, za, sprites);
+        }
+    }
+
+
+    /** Volute de fumee : grossit lentement, derive, s'estompe (non lumineuse). */
+    public static final class Smoke extends SingleQuadParticle {
+        private final float size0, spin;
+
+        Smoke(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites) {
+            super(level, x, y, z, xa, ya, za, sprites.get(level.getRandom()));
+            this.xd = xa;
+            this.yd = ya + 0.005;
+            this.zd = za;
+            this.gravity = -0.004F;
+            this.friction = 0.93F;
+            this.hasPhysics = false;
+            this.lifetime = 40 + this.random.nextInt(30);
+            this.size0 = this.quadSize = 0.25F + this.random.nextFloat() * 0.25F;
+            this.spin = (this.random.nextFloat() - 0.5F) * 0.05F;
+            this.roll = this.oRoll = this.random.nextFloat() * Mth.TWO_PI;
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            this.oRoll = this.roll;
+            this.roll += spin;
+            float t = (float) this.age / this.lifetime;
+            this.quadSize = size0 * (0.6F + 0.8F * t);
+            this.alpha = (t < 0.15F ? t / 0.15F : t > 0.6F ? (1.0F - t) / 0.4F : 1.0F) * 0.85F;
+        }
+
+        @Override
+        public SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
+        }
+    }
+
+    public record SmokeProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {
+            return new Smoke(l, x, y, z, xa, ya, za, sprites);
+        }
+    }
 }

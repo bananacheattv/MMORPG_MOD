@@ -81,6 +81,87 @@
       }
     ]
   },
+  "gobelin_surineur.lancer": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.lancer",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/lancer"
+      }
+    ]
+  },
+  "gobelin_surineur.impact": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/impact1"
+      },
+      {
+        "name": "mmorpg:gobelin_surineur/impact2"
+      }
+    ]
+  },
+  "gobelin_surineur.ruee": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.ruee",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/ruee"
+      }
+    ]
+  },
+  "gobelin_surineur.entaille": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.entaille",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/entaille"
+      }
+    ]
+  },
+  "gobelin_surineur.fumee": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.fumee",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/fumee"
+      }
+    ]
+  },
+  "gobelin_surineur.surprise": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.surprise",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/surprise"
+      }
+    ]
+  },
+  "gobelin_surineur.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_surineur/cri2"
+      }
+    ]
+  },
+  "gobelin_surineur.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/mort"
+      }
+    ]
+  },
+  "gobelin_surineur.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_surineur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_surineur/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_surineur/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [

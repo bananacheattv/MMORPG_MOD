@@ -34,6 +34,17 @@ public final class GoblinRegistry {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> DEBRIS = PARTICLES.register("gobelin_debris", () -> new SimpleParticleType(false));
     /** Braise orange qui monte en vacillant (massue du cogneur, explosions). */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EMBER = PARTICLES.register("gobelin_braise", () -> new SimpleParticleType(false));
+    /** Volute d'ombre violette empoisonnee (dagues et embuscades du surineur). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SHADOW = PARTICLES.register("gobelin_ombre", () -> new SimpleParticleType(false));
+    /** Volute de fumee grise qui grossit et derive (bombe fumigene). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SMOKE = PARTICLES.register("gobelin_fumee", () -> new SimpleParticleType(false));
+
+    /** Projectiles des gobelins (genre par donnee synchronisee : dague...). */
+    public static final DeferredHolder<EntityType<?>, EntityType<GoblinShotEntity>> SHOT =
+            ENTITIES.registerEntityType("tir_gobelin", GoblinShotEntity::new, MobCategory.MISC, b -> b.sized(0.3F, 0.3F).clientTrackingRange(16).updateInterval(1).noSave());
+    /** Zones au sol des gobelins (fumee...). */
+    public static final DeferredHolder<EntityType<?>, EntityType<GoblinHazardEntity>> HAZARD =
+            ENTITIES.registerEntityType("zone_gobelin", GoblinHazardEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 0.2F).clientTrackingRange(16).updateInterval(5).fireImmune().noSave());
 
     // ---------------------------------------------------------------------------------------------- Gobelin cogneur
     public static final DeferredHolder<EntityType<?>, EntityType<GobelinCogneurEntity>> COGNEUR =
@@ -48,8 +59,23 @@ public final class GoblinRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_COG_AMBIENT = sound("gobelin_cogneur.ambiance");
     public static final DeferredItem<SpawnEggItem> COGNEUR_EGG = ITEMS.registerItem("gobelin_cogneur_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(COGNEUR.get())));
 
+    // ---------------------------------------------------------------------------------------------- Gobelin surineur
+    public static final DeferredHolder<EntityType<?>, EntityType<GobelinSurineurEntity>> SURINEUR =
+            ENTITIES.registerEntityType("gobelin_surineur", GobelinSurineurEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 1.3F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_THROW = sound("gobelin_surineur.lancer");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_DASH = sound("gobelin_surineur.ruee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_SLASH = sound("gobelin_surineur.entaille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_SMOKE = sound("gobelin_surineur.fumee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_AMBUSH = sound("gobelin_surineur.surprise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_IMPACT = sound("gobelin_surineur.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_HURT = sound("gobelin_surineur.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_DEATH = sound("gobelin_surineur.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SUR_AMBIENT = sound("gobelin_surineur.ambiance");
+    public static final DeferredItem<SpawnEggItem> SURINEUR_EGG = ITEMS.registerItem("gobelin_surineur_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SURINEUR.get())));
+
     static {
         ModEntities.SPAWNABLE.put("gobelin_cogneur", COGNEUR);
+        ModEntities.SPAWNABLE.put("gobelin_surineur", SURINEUR);
     }
 
     private GoblinRegistry() {
@@ -76,11 +102,19 @@ public final class GoblinRegistry {
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .add(Attributes.ARMOR, 4)
                 .build());
+        event.put(SURINEUR.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 60)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .add(Attributes.ARMOR, 2)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(COGNEUR_EGG.get());
+            event.accept(SURINEUR_EGG.get());
         }
     }
 }

@@ -54,4 +54,62 @@ public final class GoblinFx {
             level.addParticle(GoblinRegistry.EMBER.get(), club.x + (r.nextDouble() - 0.5) * 0.2, club.y + 0.1, club.z + (r.nextDouble() - 0.5) * 0.2,
                     0, 0.02, 0);
     }
+
+    // ---------------------------------------------------------------------------------------------- Gobelin surineur
+
+    static void surineurTick(GobelinSurineurEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        if (e.isInvisible()) return;
+        float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+        if (a == GobelinSurineurAnims.LANCER && e.animMillis(a) < 480) {          // les lames se chargent de poison
+            for (int i = 0; i < 2; i++) {
+                double side = (i == 0 ? 1 : -1) * 0.35;
+                level.addParticle(GoblinRegistry.SHADOW.get(), e.getX() + Mth.cos(yaw) * side, e.getY() + 0.8, e.getZ() + Mth.sin(yaw) * side,
+                        0, 0.02, 0);
+            }
+        } else if (a == GobelinSurineurAnims.RUEE) {
+            float ms = e.animMillis(a);
+            if (ms < 330 && r.nextInt(2) == 0)                                       // il se tasse : ombre qui s'amasse aux pieds
+                level.addParticle(GoblinRegistry.SMOKE.get(), e.getX() + (r.nextDouble() - 0.5) * 0.6, e.getY() + 0.1, e.getZ() + (r.nextDouble() - 0.5) * 0.6,
+                        0, 0.01, 0);
+        } else if (a == GobelinSurineurAnims.FUMEE) {
+            float ms = e.animMillis(a);
+            if (ms < 440 && r.nextInt(2) == 0)                                       // la meche de la bombe crepite
+                level.addParticle(GoblinRegistry.EMBER.get(), e.getX() + Mth.cos(yaw) * -0.35, e.getY() + 1.2, e.getZ() + Mth.sin(yaw) * -0.35, 0, 0.03, 0);
+        }
+        if (e.isAlive() && r.nextInt(8) == 0) {                                     // poison qui goutte des dagues
+            double side = (r.nextBoolean() ? 1 : -1) * 0.38;
+            level.addParticle(GoblinRegistry.SHADOW.get(), e.getX() + Mth.cos(yaw) * side, e.getY() + 0.45, e.getZ() + Mth.sin(yaw) * side, 0, -0.02, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- projectiles, zones
+
+    static void shotTick(GoblinShotEntity s) {
+        RandomSource r = s.getRandom();
+        if (s.kind() == GoblinShotEntity.DAGGER && r.nextInt(2) == 0)
+            s.level().addParticle(GoblinRegistry.SHADOW.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
+    }
+
+    static void hazardTick(GoblinHazardEntity h) {
+        Level level = h.level();
+        RandomSource r = h.getRandom();
+        float rad = h.radius();
+        if (h.kind() == GoblinHazardEntity.SMOKE) {
+            float life = h.life(), t = h.tickCount;
+            float fade = t > life - 25 ? Math.max(0, (life - t) / 25.0F) : 1.0F;
+            int n = (int) (3 * fade + r.nextFloat());
+            for (int i = 0; i < n; i++) {
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(GoblinRegistry.SMOKE.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.2 + r.nextDouble() * 1.6,
+                        h.getZ() + Math.sin(a) * k, -Math.sin(a) * 0.015, 0.006, Math.cos(a) * 0.015);
+            }
+            if (r.nextInt(3) == 0) {
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(GoblinRegistry.SHADOW.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.1, h.getZ() + Math.sin(a) * k, 0, 0.02, 0);
+            }
+        }
+    }
 }
