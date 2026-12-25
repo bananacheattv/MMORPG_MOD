@@ -195,7 +195,71 @@ def ailestre():
                                          (0.3, glitter(rng, 0.9, 4, 0.2))), rng)
 
 
-MOBS = {'veneflore': veneflore, 'ailestre': ailestre}
+def buzzing(rng, dur, f0, f1=None, gain=1.0, rough=0.3):
+    """Bourdonnement : dent de scie grave a vibrato rapide, filtree en formants (ailes vibrantes)."""
+    f1 = f1 or f0
+    t = t_(dur)
+    f = np.geomspace(f0, f1, len(t)) * (1 + 0.04 * np.sin(2 * np.pi * 11 * t)) * (1 + rough * 0.03 * lp(rng.standard_normal(len(t)), 30))
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1.0) - 1
+    am = 1 + 0.35 * np.sin(2 * np.pi * rng.uniform(70, 90) * t)
+    return (bp(saw, 250, 900) + 0.6 * bp(saw, 1200, 2600) + 0.3 * lp(saw, 220)) * am * gain
+
+
+def bourdastre():
+    rng = np.random.default_rng(23)
+    m = 'bourdastre'
+    # dard (1,1 s) : bourdonnement qui monte en tension, puis elan (souffle) et coup sec
+    d = 1.1
+    n = int(d * SR)
+    tense = buzzing(rng, 0.55, 170, 300, 0.8) * np.linspace(0.5, 1.0, int(0.55 * SR))
+    rush = bp(rng.standard_normal(int(0.25 * SR)), 800, 5000) * env(int(0.25 * SR), 0.01, 0.08)
+    stab = hp(rng.standard_normal(int(0.05 * SR)), 2500) * env(int(0.05 * SR), 0.0005, 0.01) * 1.5
+    save(m, 'dard', mix(n, (0, tense), (0.5, rush), (0.55, stab), (0.55, buzzing(rng, 0.5, 300, 200, 0.5) * env(int(0.5 * SR), 0.005, 0.2))), rng)
+    # tir (0,25 s, 2 variantes) : dard projete, sifflement bref
+    for v in range(2):
+        d = 0.25
+        n = int(d * SR)
+        whiz = np.sin(2 * np.pi * np.cumsum(np.geomspace(2600 + 300 * v, 1400, n)) / SR) * env(n, 0.002, 0.04) * 0.4
+        puff = bp(rng.standard_normal(n), 2000, 8000) * env(n, 0.001, 0.02)
+        save(m, f'tir{v + 1}', whiz + puff, rng, wet=0.08)
+    # impact (0,3 s, 2 variantes) : piqure (clic + petite eclaboussure)
+    for v in range(2):
+        d = 0.3
+        n = int(d * SR)
+        tick = hp(rng.standard_normal(n), 3000) * env(n, 0.0005, 0.006) * 1.4
+        save(m, f'impact{v + 1}', tick + lp(rng.standard_normal(n), 4000) * env(n, 0.002, 0.03) * 0.6 + mix(n, (0.02, bubble(rng, 900, 0.02, 0.4))), rng, wet=0.1)
+    # bombe (1,6 s) : bourdonnement force qui monte, gargouillis epais (le miel)
+    d = 1.6
+    n = int(d * SR)
+    strain = buzzing(rng, 0.85, 150, 240, 0.9) * np.linspace(0.6, 1.0, int(0.85 * SR))
+    save(m, 'bombe', mix(n, (0, strain), (0.15, gargle(rng, 0.65, 4, 14, 120, 320, 0.6)), (0.8, buzzing(rng, 0.8, 240, 180, 0.6) * env(int(0.8 * SR), 0.01, 0.3))), rng)
+    # miel (1 s) : eclaboussure epaisse, succion collante, bulles graves
+    d = 1.0
+    n = int(d * SR)
+    splat = lp(rng.standard_normal(n), 1800) * env(n, 0.003, 0.08) * 1.3
+    thud = np.sin(2 * np.pi * np.cumsum(np.geomspace(140, 50, n)) / SR) * env(n, 0.002, 0.08)
+    squelch = sum(mix(n, (rng.uniform(0.1, 0.6), lp(rng.standard_normal(int(0.06 * SR)), 900) * env(int(0.06 * SR), 0.01, 0.02) * 0.6)) for _ in range(5))
+    save(m, 'miel', splat + thud + squelch + sum(mix(n, (rng.uniform(0.1, 0.8), bubble(rng, rng.uniform(110, 220), 0.1, 0.5))) for _ in range(4)), rng)
+    # cri (0,4 s, 2 variantes) : bourdonnement aigu et saccade
+    for v in range(2):
+        d = 0.4
+        n = int(d * SR)
+        x = buzzing(rng, 0.3, 380 + 60 * v, 300, 1.0) * env(int(0.3 * SR), 0.005, 0.1) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 25 * t_(0.3))))
+        save(m, f'cri{v + 1}', x, rng)
+    # mort (1,4 s) : le bourdonnement s'essouffle et chute, chute au sol
+    d = 1.4
+    n = int(d * SR)
+    die = buzzing(rng, 1.0, 240, 60, 1.0) * np.linspace(1, 0, int(1.0 * SR)) ** 1.3
+    save(m, 'mort', mix(n, (0, die), (0.95, lp(rng.standard_normal(int(0.2 * SR)), 1200) * env(int(0.2 * SR), 0.002, 0.04)), (0.2, chime(rng, 0.9, 2200, 0.2))), rng, wet=0.2)
+    # ambiance (1,5 s, 2 variantes) : bourdonnement qui passe (monte et descend)
+    for v in range(2):
+        d = 1.5
+        n = int(d * SR)
+        save(m, f'ambiance{v + 1}', buzzing(rng, d, 175 + 15 * v, 165, 0.7) * np.sin(np.pi * t_(d) / d) ** 1.5, rng)
+
+
+MOBS = {'veneflore': veneflore, 'ailestre': ailestre, 'bourdastre': bourdastre}
 
 if __name__ == '__main__':
     for name in (sys.argv[1:] or MOBS):

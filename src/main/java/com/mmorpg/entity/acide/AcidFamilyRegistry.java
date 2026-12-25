@@ -67,9 +67,23 @@ public final class AcidFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_AILE_AMBIENT = sound("ailestre.ambiance");
     public static final DeferredItem<SpawnEggItem> AILESTRE_EGG = ITEMS.registerItem("ailestre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(AILESTRE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Bourdastre
+    public static final DeferredHolder<EntityType<?>, EntityType<BourdastreEntity>> BOURDASTRE =
+            ENTITIES.registerEntityType("bourdastre", BourdastreEntity::new, MobCategory.MONSTER, b -> b.sized(0.9F, 0.8F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_STING = sound("bourdastre.dard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_SHOT = sound("bourdastre.tir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_IMPACT = sound("bourdastre.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_BOMB = sound("bourdastre.bombe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_HONEY = sound("bourdastre.miel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_HURT = sound("bourdastre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_DEATH = sound("bourdastre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BEE_AMBIENT = sound("bourdastre.ambiance");
+    public static final DeferredItem<SpawnEggItem> BOURDASTRE_EGG = ITEMS.registerItem("bourdastre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(BOURDASTRE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("veneflore", VENEFLORE);
         ModEntities.SPAWNABLE.put("ailestre", AILESTRE);
+        ModEntities.SPAWNABLE.put("bourdastre", BOURDASTRE);
     }
 
     private AcidFamilyRegistry() {
@@ -102,12 +116,20 @@ public final class AcidFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.2)
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .build());
+        event.put(BOURDASTRE.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 55)
+                .add(Attributes.MOVEMENT_SPEED, 0.35)
+                .add(Attributes.FLYING_SPEED, 0.6)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(VENEFLORE_EGG.get());
             event.accept(AILESTRE_EGG.get());
+            event.accept(BOURDASTRE_EGG.get());
         }
     }
 }

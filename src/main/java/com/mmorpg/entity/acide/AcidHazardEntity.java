@@ -29,10 +29,11 @@ import java.util.UUID;
  * <ul>
  *   <li>{@link #ROOTS} : telegraphe au sol ({@link #ROOT_DELAY} ticks), puis des racines-cristaux jaillissent : degats et immobilisation.</li>
  *   <li>{@link #SPORES} : nuage de spores qui empoisonne et ralentit, une fois par seconde, tant qu'il dure.</li>
+ *   <li>{@link #HONEY} : flaque de miel acide collante : englue (forte lenteur) et ronge un peu chaque seconde.</li>
  * </ul>
  */
 public class AcidHazardEntity extends Entity {
-    public static final int ROOTS = 0, SPORES = 1;
+    public static final int ROOTS = 0, SPORES = 1, HONEY = 2;
     public static final int ROOT_DELAY = 16;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AcidHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(AcidHazardEntity.class, EntityDataSerializers.FLOAT);
@@ -86,8 +87,10 @@ public class AcidHazardEntity extends Entity {
         if (owner == null && ownerId != null && level.getEntity(ownerId) instanceof LivingEntity o) owner = o;
         if (kind() == ROOTS) {
             if (tickCount == ROOT_DELAY) erupt(level);
-        } else if (tickCount % 20 == 5) {
+        } else if (kind() == SPORES && tickCount % 20 == 5) {
             spores(level);
+        } else if (kind() == HONEY && tickCount % 10 == 0) {
+            honey(level, tickCount % 20 == 0);
         }
         if (tickCount >= life()) this.discard();
     }
@@ -119,6 +122,13 @@ public class AcidHazardEntity extends Entity {
             hurt(e, damageMult);
             e.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0), this);
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 0), this);
+        }
+    }
+
+    private void honey(ServerLevel level, boolean bite) {
+        for (LivingEntity e : victims(level, radius(), 1.2)) {
+            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 3), this);
+            if (bite) hurt(e, damageMult);
         }
     }
 

@@ -21,7 +21,8 @@ import java.util.List;
 /** Projectiles de la famille du Pallastre : sprite pixel art qui tourne face a la camera, halo et trainee. */
 public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRenderer.State> {
     private static final Identifier[] SPRITE = {MMORPG.id("textures/entity/veneflore/graine.png"),
-            MMORPG.id("textures/entity/ailestre/ecaille_tir.png")};
+            MMORPG.id("textures/entity/ailestre/ecaille_tir.png"), MMORPG.id("textures/entity/bourdastre/dard.png"),
+            MMORPG.id("textures/entity/bourdastre/goutte_miel.png")};
     private static final int LIME = 0xB4F03C, DEEP = 0x5CA01A;
 
     public static class State extends EntityRenderState {
@@ -57,7 +58,11 @@ public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
-        float size = s.kind == AcidShotEntity.SCALE ? 0.2F : 0.16F;
+        float size = switch (s.kind) {
+            case AcidShotEntity.SCALE -> 0.2F;
+            case AcidShotEntity.HONEY -> 0.3F;
+            default -> 0.16F;
+        };
         ps.pushPose();
         ps.translate(0, 0.1F, 0);
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
@@ -69,7 +74,8 @@ public class AcidShotRenderer extends EntityRenderer<AcidShotEntity, AcidShotRen
             }
         });
         Identifier tex = SPRITE[Math.min(s.kind, SPRITE.length - 1)];
-        out.submitCustomGeometry(ps, FxDraw.translucent(tex), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, size, s.age * 0.6F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.translucent(tex), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, size,
+                s.kind == AcidShotEntity.STINGER || s.kind == AcidShotEntity.HONEY ? 0.0F : s.age * 0.6F, 0xFFFFFFFF));
         ps.popPose();
         super.submit(s, ps, out, camera);
     }

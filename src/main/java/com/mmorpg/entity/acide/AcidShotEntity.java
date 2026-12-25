@@ -27,7 +27,11 @@ public class AcidShotEntity extends ThrowableProjectile {
     public static final int SEED = 0;
     /** Ecaille de l'Ailestre : sans gravite, legerement chercheuse pendant 1 s. */
     public static final int SCALE = 1;
-    private static final double[] GRAVITY = {0.02, 0.0};
+    /** Dard du Bourdastre : rapide et presque tendu. */
+    public static final int STINGER = 2;
+    /** Goutte de miel acide du Bourdastre : tombe, laisse une flaque collante a l'impact. */
+    public static final int HONEY = 3;
+    private static final double[] GRAVITY = {0.02, 0.0, 0.008, 0.05};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AcidShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -99,7 +103,8 @@ public class AcidShotEntity extends ThrowableProjectile {
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
         if (kind() == SCALE) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 0), this);
-        target.addEffect(new MobEffectInstance(MobEffects.POISON, 30, 0), this);
+        if (kind() == HONEY) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2), this);
+        target.addEffect(new MobEffectInstance(MobEffects.POISON, kind() == STINGER ? 50 : 30, 0), this);
     }
 
     @Override
@@ -107,9 +112,26 @@ public class AcidShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 c = result.getLocation();
-        boolean scale = kind() == SCALE;
-        level.playSound(null, c.x, c.y, c.z, scale ? AcidFamilyRegistry.SND_AILE_IMPACT.get() : AcidFamilyRegistry.SND_FLORE_IMPACT.get(),
-                SoundSource.HOSTILE, 0.7F, 0.9F + random.nextFloat() * 0.3F);
+        int kind = kind();
+        boolean scale = kind == SCALE;
+        var snd = switch (kind) {
+            case SCALE -> AcidFamilyRegistry.SND_AILE_IMPACT.get();
+            case STINGER -> AcidFamilyRegistry.SND_BEE_IMPACT.get();
+            case HONEY -> AcidFamilyRegistry.SND_BEE_HONEY.get();
+            default -> AcidFamilyRegistry.SND_FLORE_IMPACT.get();
+        };
+        level.playSound(null, c.x, c.y, c.z, snd, SoundSource.HOSTILE, kind == HONEY ? 1.3F : 0.7F, 0.9F + random.nextFloat() * 0.3F);
+        if (kind == HONEY) {
+            net.minecraft.world.phys.BlockHitResult down = level.clip(new net.minecraft.world.level.ClipContext(c.add(0, 0.3, 0), c.add(0, -4.5, 0),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+            if (down.getType() == HitResult.Type.BLOCK) {
+                AcidHazardEntity h = new AcidHazardEntity(AcidFamilyRegistry.ACID_HAZARD.get(), level);
+                h.setup(getOwner() instanceof LivingEntity o ? o : null, AcidHazardEntity.HONEY, 2.3F, 150, 0.2);
+                h.setPos(c.x, down.getLocation().y + 0.02, c.z);
+                level.addFreshEntity(h);
+            }
+            level.sendParticles(PallastreRegistry.ACID_SPLASH.get(), c.x, c.y + 0.1, c.z, 2, 0.2, 0.05, 0.2, 0);
+        }
         for (int i = 0; i < 6; i++) {
             double a = random.nextDouble() * Math.PI * 2, s = 0.08 * (0.4 + random.nextDouble());
             level.sendParticles(PallastreRegistry.ACID_DROP.get(), c.x, c.y + 0.1, c.z, 0, Math.cos(a) * s, 0.2 * (0.5 + random.nextDouble()), Math.sin(a) * s, 1.0);

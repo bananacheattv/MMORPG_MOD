@@ -27,6 +27,7 @@ import org.joml.Vector3f;
 public class AcidHazardRenderer extends EntityRenderer<AcidHazardEntity, AcidHazardRenderer.State> {
     private static final Identifier SPIKE = MMORPG.id("textures/entity/veneflore/racine_pic.png");
     private static final Identifier CRACKS = MMORPG.id("textures/entity/veneflore/sol_fissure.png");
+    private static final Identifier HONEY = MMORPG.id("textures/entity/bourdastre/flaque_miel.png");
     private static final int LIME = 0x9EE636, PALE = 0xD6F86A, SPORE = 0x8FCB4A;
 
     public static class State extends EntityRenderState {
@@ -61,6 +62,7 @@ public class AcidHazardRenderer extends EntityRenderer<AcidHazardEntity, AcidHaz
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == AcidHazardEntity.ROOTS) roots(s, ps, out);
+        else if (s.kind == AcidHazardEntity.HONEY) honey(s, ps, out);
         else spores(s, ps, out);
         super.submit(s, ps, out, camera);
     }
@@ -101,6 +103,19 @@ public class AcidHazardRenderer extends EntityRenderer<AcidHazardEntity, AcidHaz
             FxDraw.quad(b, p, new Vector3f(x - cx, -0.1F, z - cz), new Vector3f(x + cx, -0.1F, z + cz),
                     new Vector3f(x + lx + cx, h, z + lz + cz), new Vector3f(x + lx - cx, h, z + lz - cz), 0, 0, 1, 1, 0xFFFFFFFF);
         }
+    }
+
+    /** Miel : decal d'alveoles qui s'etale avec un leger rebond, se resorbe a la fin ; reflet qui pulse. */
+    private void honey(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age;
+        float k = t < 6 ? FxDraw.ease(t / 6.0F) * (1.0F + 0.12F * Mth.sin(t / 6.0F * Mth.PI)) : 1.0F;
+        float end = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * k * (0.6F + 0.4F * end);
+        if (r < 0.05F) return;
+        out.submitCustomGeometry(ps, FxDraw.translucent(HONEY), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.05F, s.seed * 0.9F, FxDraw.colA(0xFFFFFF, 0.92F * Math.max(end, 0.3F))));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.2F, 0, FxDraw.col(0xC8E040, (0.25F + 0.1F * Mth.sin(t * 0.2F)) * end)));
     }
 
     private void spores(State s, PoseStack ps, SubmitNodeCollector out) {

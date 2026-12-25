@@ -10,7 +10,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -32,18 +31,17 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  * Vol maison (sans gravite, trainee de l'air) ; a la mort il retombe au sol.
  */
-public class AilestreEntity extends AcidCreature {
+public class AilestreEntity extends FlyingAcidCreature {
     private static final double ORBIT = 6.5, HEIGHT = 2.6;
     private int powderCooldown = 40, scaleCooldown = 30, diveCooldown = 90;
-    private int dashTicks, wanderTicks;
+    private int wanderTicks;
     private Vec3 dashDir = Vec3.ZERO;
-    private @Nullable Vec3 home, wander;
+    private @Nullable Vec3 wander;
     private float orbit;
     private int orbitDir = 1;
 
     public AilestreEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, "ailestre", AilestreAnims.LENGTH_TICKS, AilestreAnims.STRIKE_TICKS);
-        this.setNoGravity(true);
         this.xpReward = 10;
     }
 
@@ -53,50 +51,6 @@ public class AilestreEntity extends AcidCreature {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-    }
-
-    // ------------------------------------------------------------------------------------------ vol
-
-    @Override
-    public void travel(Vec3 input) {
-        if (!this.isAlive()) {
-            super.travel(input);
-            return;
-        }
-        this.move(MoverType.SELF, this.getDeltaMovement());
-        this.setDeltaMovement(this.getDeltaMovement().scale(dashTicks > 0 ? 0.98 : 0.86));
-    }
-
-    @Override
-    protected boolean omnidirectionalAirMover() {
-        return true;
-    }
-
-    @Override
-    public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {
-        return false;
-    }
-
-    @Override
-    public void die(DamageSource source) {
-        super.die(source);
-        this.setNoGravity(false);
-        dashTicks = 0;
-    }
-
-    private void steer(Vec3 desired, double accel, double max) {
-        Vec3 d = desired.subtract(position());
-        if (d.lengthSqr() < 0.04) return;
-        Vec3 v = getDeltaMovement().add(d.normalize().scale(Math.min(accel, d.length() * 0.05)));
-        if (v.length() > max) v = v.normalize().scale(max);
-        setDeltaMovement(v);
-    }
-
-    private void face(Vec3 at, float speed) {
-        float yaw = (float) (Mth.atan2(at.z - getZ(), at.x - getX()) * Mth.RAD_TO_DEG) - 90.0F;
-        setYRot(Mth.approachDegrees(getYRot(), yaw, speed));
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
     }
 
     // ------------------------------------------------------------------------------------------ attaques
@@ -184,7 +138,6 @@ public class AilestreEntity extends AcidCreature {
         Vec3 aim = t != null ? t.position().add(0, t.getBbHeight() * 0.4, 0) : position().add(Vec3.directionFromRotation(35, getYRot()).scale(6));
         dashDir = aim.subtract(position()).normalize();
         dashTicks = 14;
-        if (this.isNoAi() && home == null) home = position();
     }
 
     private void tickDash(ServerLevel level) {
@@ -208,12 +161,7 @@ public class AilestreEntity extends AcidCreature {
     }
 
     @Override
-    protected void serverTick(ServerLevel level) {
-        flight(level);
-        if (this.isNoAi() && isAlive()) travel(Vec3.ZERO);        // sans IA (vitrine), le moteur n'appelle pas travel
-    }
-
-    private void flight(ServerLevel level) {
+    protected void flight(ServerLevel level) {
         if (powderCooldown > 0) powderCooldown--;
         if (scaleCooldown > 0) scaleCooldown--;
         if (diveCooldown > 0) diveCooldown--;
@@ -222,7 +170,6 @@ public class AilestreEntity extends AcidCreature {
             tickDash(level);
             return;
         }
-        if (home == null) home = position();
         if (this.isNoAi()) {                               // vitrine : revient a sa place apres un plongeon
             if (!busy() || attack != AilestreAnims.PLONGEON || attackTick > strikeTick(attack) + 16) steer(home, 0.05, 0.25);
             return;

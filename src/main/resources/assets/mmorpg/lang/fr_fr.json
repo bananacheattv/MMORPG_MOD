@@ -990,5 +990,15 @@
   "subtitles.mmorpg.ailestre.plongeon": "L'Ailestre pique",
   "subtitles.mmorpg.ailestre.cri": "L'Ailestre est blessé",
   "subtitles.mmorpg.ailestre.mort": "L'Ailestre s'effondre",
-  "subtitles.mmorpg.ailestre.ambiance": "L'Ailestre bat des ailes"
+  "subtitles.mmorpg.ailestre.ambiance": "L'Ailestre bat des ailes",
+  "entity.mmorpg.bourdastre": "Bourdastre",
+  "item.mmorpg.bourdastre_spawn_egg": "Œuf d'apparition de Bourdastre",
+  "subtitles.mmorpg.bourdastre.dard": "Le Bourdastre fonce",
+  "subtitles.mmorpg.bourdastre.tir": "Un dard siffle",
+  "subtitles.mmorpg.bourdastre.impact": "Un dard pique",
+  "subtitles.mmorpg.bourdastre.bombe": "Le Bourdastre force",
+  "subtitles.mmorpg.bourdastre.miel": "Le miel acide s'étale",
+  "subtitles.mmorpg.bourdastre.cri": "Le Bourdastre est blessé",
+  "subtitles.mmorpg.bourdastre.mort": "Le Bourdastre tombe",
+  "subtitles.mmorpg.bourdastre.ambiance": "Le Bourdastre bourdonne"
 }

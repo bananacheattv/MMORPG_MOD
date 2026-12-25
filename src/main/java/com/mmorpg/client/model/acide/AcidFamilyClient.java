@@ -3,6 +3,7 @@ package com.mmorpg.client.model.acide;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.acide.AcidFamilyRegistry;
 import com.mmorpg.entity.acide.AilestreAnims;
+import com.mmorpg.entity.acide.BourdastreAnims;
 import com.mmorpg.entity.acide.VenefloreAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,12 +29,17 @@ public final class AcidFamilyClient {
                 new AcidCreatureModel(c.bakeLayer(AilestreModel.LAYER), AilestreModel.animations(), AilestreAnims.LENGTH_TICKS,
                         AcidCreatureModel.Move.WALK, "tete", 0.5F),
                 "ailestre", AilestreAnims.COUNT, 0.5F));
+        event.registerEntityRenderer(AcidFamilyRegistry.BOURDASTRE.get(), c -> new AcidCreatureRenderer<>(c,
+                new AcidCreatureModel(c.bakeLayer(BourdastreModel.LAYER), BourdastreModel.animations(), BourdastreAnims.LENGTH_TICKS,
+                        AcidCreatureModel.Move.WALK, "tete", 0.5F),
+                "bourdastre", BourdastreAnims.COUNT, 0.45F));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(VenefloreModel.LAYER, VenefloreModel::createBodyLayer);
         event.registerLayerDefinition(AilestreModel.LAYER, AilestreModel::createBodyLayer);
+        event.registerLayerDefinition(BourdastreModel.LAYER, BourdastreModel::createBodyLayer);
     }
 
     @SubscribeEvent

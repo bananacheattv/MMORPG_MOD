@@ -94,12 +94,44 @@ public final class AcidFamilyFx {
                     e.getZ() + (r.nextDouble() - 0.5), 0, 0.02, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Bourdastre
+
+    static void bourdastreTick(BourdastreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        if (a == BourdastreAnims.DARD) {
+            float ms = e.animMillis(a);
+            if (ms < 450 && r.nextInt(2) == 0) {                          // le dard se charge
+                Vec3 s = e.stinger(1.0F);
+                level.addParticle(PallastreRegistry.ACID_GLOW.get(), s.x, s.y, s.z, 0, -0.01, 0);
+            } else if (ms > 450 && ms < 800) {                             // trainee de la charge
+                level.addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX(), e.getY() + 0.4, e.getZ(), 0, 0, 0);
+            }
+        } else if (a == BourdastreAnims.BOMBE && e.animMillis(a) < 800 && r.nextInt(2) == 0) {
+            level.addParticle(PallastreRegistry.ACID_DROP.get(), e.getX() + (r.nextDouble() - 0.5) * 0.3, e.getY() + 0.1,
+                    e.getZ() + (r.nextDouble() - 0.5) * 0.3, 0, -0.02, 0);                   // le miel suinte de l'abdomen
+        }
+        if (e.isAlive() && r.nextInt(14) == 0)
+            level.addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() + (r.nextDouble() - 0.5) * 0.6, e.getY() + 0.6, e.getZ() + (r.nextDouble() - 0.5) * 0.6,
+                    0, 0.01, 0);
+    }
+
+    static void bourdastreDeath(BourdastreEntity e) {
+        RandomSource r = e.getRandom();
+        if (r.nextInt(3) == 0)
+            e.level().addParticle(PallastreRegistry.ACID_GLOW.get(), e.getX() + (r.nextDouble() - 0.5) * 0.8, e.getY() + 0.3, e.getZ() + (r.nextDouble() - 0.5) * 0.8,
+                    0, 0.03, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- projectiles, zones
 
     static void shotTick(AcidShotEntity s) {
         RandomSource r = s.getRandom();
         if (s.kind() == AcidShotEntity.SEED && r.nextInt(2) == 0)
             s.level().addParticle(AcidFamilyRegistry.SPORE.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
+        else if (s.kind() == AcidShotEntity.HONEY)
+            s.level().addParticle(PallastreRegistry.ACID_DROP.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
         else if (s.kind() == AcidShotEntity.SCALE)
             s.level().addParticle(AcidFamilyRegistry.SCALE_DUST.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
     }
@@ -112,6 +144,11 @@ public final class AcidFamilyFx {
             if (h.tickCount < AcidHazardEntity.ROOT_DELAY) {       // le sol se fissure : etincelles sur le cercle
                 double a = r.nextDouble() * Math.PI * 2, k = rad * (0.3 + 0.7 * r.nextDouble());
                 level.addParticle(PallastreRegistry.ACID_GLOW.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.05, h.getZ() + Math.sin(a) * k, 0, 0.03, 0);
+            }
+        } else if (h.kind() == AcidHazardEntity.HONEY) {
+            if (r.nextInt(5) == 0) {                                       // bulles visqueuses
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad * 0.8;
+                level.addParticle(PallastreRegistry.ACID_BUBBLE.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.05, h.getZ() + Math.sin(a) * k, 0, 0, 0);
             }
         } else {
             float life = h.life(), t = h.tickCount;

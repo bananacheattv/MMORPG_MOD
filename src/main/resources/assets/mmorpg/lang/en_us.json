@@ -990,5 +990,15 @@
   "subtitles.mmorpg.ailestre.plongeon": "Ailestre dives",
   "subtitles.mmorpg.ailestre.cri": "Ailestre hurts",
   "subtitles.mmorpg.ailestre.mort": "Ailestre collapses",
-  "subtitles.mmorpg.ailestre.ambiance": "Ailestre flutters"
+  "subtitles.mmorpg.ailestre.ambiance": "Ailestre flutters",
+  "entity.mmorpg.bourdastre": "Bourdastre",
+  "item.mmorpg.bourdastre_spawn_egg": "Bourdastre Spawn Egg",
+  "subtitles.mmorpg.bourdastre.dard": "Bourdastre charges",
+  "subtitles.mmorpg.bourdastre.tir": "Stinger whizzes",
+  "subtitles.mmorpg.bourdastre.impact": "Stinger stabs",
+  "subtitles.mmorpg.bourdastre.bombe": "Bourdastre strains",
+  "subtitles.mmorpg.bourdastre.miel": "Acid honey splatters",
+  "subtitles.mmorpg.bourdastre.cri": "Bourdastre hurts",
+  "subtitles.mmorpg.bourdastre.mort": "Bourdastre falls",
+  "subtitles.mmorpg.bourdastre.ambiance": "Bourdastre buzzes"
 }

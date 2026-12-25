@@ -542,5 +542,81 @@
         "name": "mmorpg:ailestre/ambiance2"
       }
     ]
+  },
+  "bourdastre.dard": {
+    "subtitle": "subtitles.mmorpg.bourdastre.dard",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/dard"
+      }
+    ]
+  },
+  "bourdastre.tir": {
+    "subtitle": "subtitles.mmorpg.bourdastre.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/tir1"
+      },
+      {
+        "name": "mmorpg:bourdastre/tir2"
+      }
+    ]
+  },
+  "bourdastre.impact": {
+    "subtitle": "subtitles.mmorpg.bourdastre.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/impact1"
+      },
+      {
+        "name": "mmorpg:bourdastre/impact2"
+      }
+    ]
+  },
+  "bourdastre.bombe": {
+    "subtitle": "subtitles.mmorpg.bourdastre.bombe",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/bombe"
+      }
+    ]
+  },
+  "bourdastre.miel": {
+    "subtitle": "subtitles.mmorpg.bourdastre.miel",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/miel"
+      }
+    ]
+  },
+  "bourdastre.cri": {
+    "subtitle": "subtitles.mmorpg.bourdastre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/cri1"
+      },
+      {
+        "name": "mmorpg:bourdastre/cri2"
+      }
+    ]
+  },
+  "bourdastre.mort": {
+    "subtitle": "subtitles.mmorpg.bourdastre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/mort"
+      }
+    ]
+  },
+  "bourdastre.ambiance": {
+    "subtitle": "subtitles.mmorpg.bourdastre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:bourdastre/ambiance1"
+      },
+      {
+        "name": "mmorpg:bourdastre/ambiance2"
+      }
+    ]
   }
 }
