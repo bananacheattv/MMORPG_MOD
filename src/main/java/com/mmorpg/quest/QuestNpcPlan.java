@@ -65,7 +65,7 @@ public final class QuestNpcPlan {
             "Vos minerais deviennent des lingots, puis des équipements dans les forges. Les recettes et parchemins se débloquent progressivement. Rencontrez l’intendante pour découvrir le commerce.",
             "L’or sert aux marchands, à la banque et à l’hôtel des ventes. Les crédits de boutique sont une monnaie distincte. Parlez à l’éclaireur pour préparer votre première sortie.",
             "Les plaines accueillent les premières chasses ; les mines se débloquent par niveau. Les donjons sont privés pour votre groupe et annoncent leurs dangers. Le capitaine vous attend.",
-            "Éliminez trois gobelins dans les plaines puis revenez au capitaine. Gardez quelques potions : en expédition, le butin de session peut être perdu à la mort. Ensuite, Brenn le garde-chasse vous confiera les vraies missions."};
+            "Éliminez trois monstres dans les plaines puis revenez au capitaine. Gardez quelques potions : en expédition, le butin de session peut être perdu à la mort. Ensuite, Brenn le garde-chasse vous confiera les vraies missions."};
 
     public static Map<String, QuestDef> discoveryDefinitions() {
         var map = new LinkedHashMap<String, QuestDef>();
@@ -79,7 +79,7 @@ public final class QuestNpcPlan {
             q.revision = DefaultQuests.REVISION;
             if (i > 0) q.requires.add(DISCOVERY_IDS[i - 1]);
             else q.requires.add("tuto_fin");                  // la chaîne de découverte suit le tutoriel de la Mascotte
-            q.objectives.add(new QuestDef.Objective(i == 4 ? "kill" : "visit", i == 4 ? "gobelin" : GIVERS.get(i + 1).name(), i == 4 ? 3 : 1));
+            q.objectives.add(new QuestDef.Objective(i == 4 ? "kill" : "visit", i == 4 ? "*" : GIVERS.get(i + 1).name(), i == 4 ? 3 : 1));
             q.rewards.xp = 80 + i * 40;
             q.rewards.gold = 10 + i * 5;
             q.rewards.items.add(new QuestDef.ItemReward("mmorpg:potion_soin_mineure", i == 4 ? 3 : 1));

@@ -258,7 +258,7 @@ public final class StyledDungeon {
             for (int i = 0; i < Layout.ROOMS.length; i++) {
                 Layout.Room rm = Layout.ROOMS[i];
                 // sans epreuve : deux generateurs de monstres comme un donjon classique
-                if (plan.roomKind(i).equals(Trials.NONE)) {
+                if (plan.roomKind(i).equals(Trials.NONE) && !mobs.isEmpty()) {
                     DungeonBuilder.spawner(level, o.offset(-7, 1, rm.z() - 3), mobs.get(0), r);
                     DungeonBuilder.spawner(level, o.offset(7, 1, rm.z() + 4), mobs.get(mobs.size() > 1 ? 1 : 0), r);
                     DungeonBuilder.spawner(level, o.offset(-7, 1, rm.z() + 6), mobs.get(0), r);

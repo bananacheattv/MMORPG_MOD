@@ -8,6 +8,8 @@ On pose ses propres lieux dans l'openworld et on les déclare comme *zones de ch
 - Cultures du mod : récolte « à la veine » + repousse **dans les zones avec `recolte: true`**.
 - Métiers, quêtes de minage (`job:mineur`), butin direct à l'inventaire dans les zones de chasse.
 
+> **25/12/2026 : tous les monstres et boss du mod ont été supprimés** (49 monstres, 5 boss, leurs objets d'invocation). Les clés citées ici n'existent plus : une zone, un donjon ou une épreuve qui les nomme ne fait rien apparaître. Les quêtes « tuer » visent désormais n'importe quel monstre ; le butin des anciens monstres (`DefaultMobs.MONSTER_MATERIALS`) est à redonner aux prochains via `mobs.json`.
+
 ## Zones de chasse : `config/mmorpg/zones_chasse.json`
 Créé au premier démarrage. Rechargement à chaud : `/zone chasse recharger`.
 ```json

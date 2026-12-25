@@ -4,20 +4,7 @@ import com.mmorpg.MMORPG;
 import com.mmorpg.entity.MagicProjectile;
 import com.mmorpg.entity.PetEntity;
 import com.mmorpg.entity.RpgMonster;
-import com.mmorpg.entity.boss.FrostTitanBoss;
-import com.mmorpg.entity.boss.GoblinKingBoss;
-import com.mmorpg.entity.boss.IgnisBoss;
-import com.mmorpg.entity.boss.LichBoss;
 import com.mmorpg.entity.boss.RpgBoss;
-import com.mmorpg.entity.boss.VoidAvatarBoss;
-import com.mmorpg.entity.mob.CrystalGolemEntity;
-import com.mmorpg.entity.mob.CursedSkeletonEntity;
-import com.mmorpg.entity.mob.DarkWolfEntity;
-import com.mmorpg.entity.mob.FireElementalEntity;
-import com.mmorpg.entity.mob.GoblinEntity;
-import com.mmorpg.entity.mob.IceWraithEntity;
-import com.mmorpg.entity.mob.OrcEntity;
-import com.mmorpg.entity.mob.VoidKnightEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -29,43 +16,11 @@ import java.util.Map;
 
 public final class ModEntities {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MMORPG.MODID);
-    /** Entites disposant d'un oeuf d'apparition (monstres et boss). */
+    /** Entites disposant d'un oeuf d'apparition (monstres et boss) : vide depuis la suppression des monstres du mod. */
     public static final Map<String, DeferredHolder<EntityType<?>, ? extends EntityType<?>>> SPAWNABLE = new LinkedHashMap<>();
 
-    public static final DeferredHolder<EntityType<?>, EntityType<com.mmorpg.entity.mob.CryptZombieEntity>> CRYPT_ZOMBIE = mob("zombie_des_cryptes",
-            ENTITIES.registerEntityType("zombie_des_cryptes", com.mmorpg.entity.mob.CryptZombieEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.95F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<com.mmorpg.entity.mob.VenomSpiderEntity>> VENOM_SPIDER = mob("araignee_venimeuse",
-            ENTITIES.registerEntityType("araignee_venimeuse", com.mmorpg.entity.mob.VenomSpiderEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 0.5F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<com.mmorpg.entity.mob.BanditEntity>> BANDIT = mob("bandit_arbaletrier",
-            ENTITIES.registerEntityType("bandit_arbaletrier", com.mmorpg.entity.mob.BanditEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.95F).clientTrackingRange(16)));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<GoblinEntity>> GOBLIN = mob("gobelin",
-            ENTITIES.registerEntityType("gobelin", GoblinEntity::new, MobCategory.MONSTER, b -> b.sized(0.55F, 1.6F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<DarkWolfEntity>> DARK_WOLF = mob("loup_sombre",
-            ENTITIES.registerEntityType("loup_sombre", DarkWolfEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 0.9F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<CursedSkeletonEntity>> CURSED_SKELETON = mob("squelette_maudit",
-            ENTITIES.registerEntityType("squelette_maudit", CursedSkeletonEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.99F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<OrcEntity>> ORC = mob("orc_guerrier",
-            ENTITIES.registerEntityType("orc_guerrier", OrcEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.95F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<FireElementalEntity>> FIRE_ELEMENTAL = mob("elementaire_feu",
-            ENTITIES.registerEntityType("elementaire_feu", FireElementalEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.8F).fireImmune().clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<IceWraithEntity>> ICE_WRAITH = mob("spectre_givre",
-            ENTITIES.registerEntityType("spectre_givre", IceWraithEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.95F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<CrystalGolemEntity>> CRYSTAL_GOLEM = mob("golem_cristal",
-            ENTITIES.registerEntityType("golem_cristal", CrystalGolemEntity::new, MobCategory.MONSTER, b -> b.sized(1.4F, 2.7F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<VoidKnightEntity>> VOID_KNIGHT = mob("chevalier_neant",
-            ENTITIES.registerEntityType("chevalier_neant", VoidKnightEntity::new, MobCategory.MONSTER, b -> b.sized(0.6F, 1.95F).fireImmune().clientTrackingRange(16)));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<GoblinKingBoss>> GOBLIN_KING = mob("roi_gobelin",
-            ENTITIES.registerEntityType("roi_gobelin", GoblinKingBoss::new, MobCategory.MONSTER, b -> b.sized(1.8F, 3.0F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<LichBoss>> LICH = mob("liche_ancienne",
-            ENTITIES.registerEntityType("liche_ancienne", LichBoss::new, MobCategory.MONSTER, b -> b.sized(1.2F, 3.2F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<IgnisBoss>> IGNIS = mob("seigneur_ignis",
-            ENTITIES.registerEntityType("seigneur_ignis", IgnisBoss::new, MobCategory.MONSTER, b -> b.sized(1.8F, 4.0F).fireImmune().clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<FrostTitanBoss>> FROST_TITAN = mob("titan_glace",
-            ENTITIES.registerEntityType("titan_glace", FrostTitanBoss::new, MobCategory.MONSTER, b -> b.sized(3.0F, 6.0F).clientTrackingRange(16)));
-    public static final DeferredHolder<EntityType<?>, EntityType<VoidAvatarBoss>> VOID_AVATAR = mob("avatar_neant",
-            ENTITIES.registerEntityType("avatar_neant", VoidAvatarBoss::new, MobCategory.MONSTER, b -> b.sized(1.4F, 4.0F).fireImmune().clientTrackingRange(16)));
 
     public static final DeferredHolder<EntityType<?>, EntityType<MagicProjectile>> MAGIC_PROJECTILE =
             ENTITIES.registerEntityType("projectile_magique", MagicProjectile::new, MobCategory.MISC,
@@ -119,15 +74,6 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>,EntityType<com.mmorpg.competition.ArenaDrone>> ARENA_DRONE=ENTITIES.registerEntityType("drone_arene",com.mmorpg.competition.ArenaDrone::new,MobCategory.MISC,b->b.sized(1,1).fireImmune().noSave().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>,EntityType<com.mmorpg.competition.ArenaCrystal>> ARENA_CRYSTAL=ENTITIES.registerEntityType("cristal_arene",com.mmorpg.competition.ArenaCrystal::new,MobCategory.MISC,b->b.sized(2.4F,3.5F).fireImmune().noSave().clientTrackingRange(16).updateInterval(1));
 
-    public static final Map<String, DeferredHolder<EntityType<?>, EntityType<com.mmorpg.entity.mob.ImportedMobEntity>>> IMPORTED = new LinkedHashMap<>();
-    static {
-        for (var entry : com.mmorpg.entity.mob.ImportedMobs.ALL) {
-            var type = ENTITIES.registerEntityType(entry.key(), com.mmorpg.entity.mob.ImportedMobEntity::new, MobCategory.MONSTER,
-                    b -> b.sized(entry.scaledWidth(), entry.scaledHeight()).clientTrackingRange(16));
-            IMPORTED.put(entry.key(), type);
-            mob(entry.key(), type);
-        }
-    }
 
     private static <T extends EntityType<?>> DeferredHolder<EntityType<?>, T> mob(String key, DeferredHolder<EntityType<?>, T> holder) {
         SPAWNABLE.put(key, holder);
@@ -135,24 +81,6 @@ public final class ModEntities {
     }
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
-        IMPORTED.values().forEach(type -> event.put(type.get(), RpgMonster.createAttributes()
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.FLYING_SPEED, 0.45).build()));
-        event.put(CRYPT_ZOMBIE.get(), RpgMonster.createAttributes().build());
-        event.put(VENOM_SPIDER.get(), RpgMonster.createAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.2).build());
-        event.put(BANDIT.get(), RpgMonster.createAttributes().build());
-        event.put(GOBLIN.get(), RpgMonster.createAttributes().build());
-        event.put(DARK_WOLF.get(), RpgMonster.createAttributes().build());
-        event.put(CURSED_SKELETON.get(), RpgMonster.createAttributes().build());
-        event.put(ORC.get(), RpgMonster.createAttributes().build());
-        event.put(FIRE_ELEMENTAL.get(), RpgMonster.createAttributes().build());
-        event.put(ICE_WRAITH.get(), RpgMonster.createAttributes().build());
-        event.put(CRYSTAL_GOLEM.get(), RpgMonster.createAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.8).build());
-        event.put(VOID_KNIGHT.get(), RpgMonster.createAttributes().build());
-        event.put(GOBLIN_KING.get(), RpgBoss.createBossAttributes().build());
-        event.put(LICH.get(), RpgBoss.createBossAttributes().build());
-        event.put(IGNIS.get(), RpgBoss.createBossAttributes().build());
-        event.put(FROST_TITAN.get(), RpgBoss.createBossAttributes().build());
-        event.put(VOID_AVATAR.get(), RpgBoss.createBossAttributes().build());
         GUILD_GUARDIANS.forEach(t->event.put(t.get(),RpgBoss.createBossAttributes().build()));
         event.put(ARENA_DRONE.get(),RpgMonster.createAttributes().build());
         event.put(ARENA_CRYSTAL.get(),RpgMonster.createAttributes().build());

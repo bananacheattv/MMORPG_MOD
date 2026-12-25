@@ -399,11 +399,6 @@ public final class DevShowcase {
             if(frame==160){CompoundTag data=new CompoundTag();data.putString("arena","Arène de feu · 5 contre 5");mc.gui.setScreen(new com.mmorpg.client.screen.ArenaReadyScreen(data));}
             if(frame==175)shot(mc,"arena_ready");if(frame==180)stop(mc);return;
         }
-        if(MODE.equals("bestiary_ui")){
-            if(mc.player==null||mc.level==null)return;tick++;
-            if(tick==80){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();mc.gui.setScreen(new DevBestiaryScreen());}
-            if(mc.gui.screen() instanceof DevBestiaryScreen screen){for(int page=0;page<screen.pages();page++){if(tick==90+page*25)screen.page(page);if(tick==110+page*25)shot(mc,"bestiary_"+page);}if(tick>125+screen.pages()*25)stop(mc);}return;
-        }
         if(MODE.equals("guidance")){
             if(mc.player==null||mc.level==null)return;tick++;
             if(tick==85){mc.player.connection.sendCommand("time set day");mc.player.connection.sendCommand("weather clear");mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);mc.player.connection.sendCommand("tp @s 10 222 15 180 25");}
@@ -445,9 +440,6 @@ public final class DevShowcase {
             if(tick==100){mc.getWindow().setWindowed(1280,720);mc.options.guiScale().set(2);mc.resizeGui();mc.player.connection.sendCommand("execute in mmorpg:competitions run tp @s 500 105 4000 0 -30");}
             if(tick==300)mc.levelExtractor.allChanged();
             if(tick==550)shot(mc,"cave_center");
-            if(tick==575)mc.gui.setScreen(new DevBestiaryScreen());
-            if(tick>=600&&tick<975&&tick%25==0){int page=(tick-600)/25;((DevBestiaryScreen)mc.gui.screen()).page(page);}
-            if(tick>=615&&tick<990&&tick%25==15)shot(mc,"bestiary_"+((tick-615)/25));
             if(tick==1000)stop(mc);return;
         }
         if(MODE.equals("forge_anim")){
@@ -767,15 +759,6 @@ public final class DevShowcase {
                 if(tick==25+i*20) shot(mc,"cosmetique_3d_"+list.get(i).id);
             }
             if(tick==35+list.size()*20) stop(mc);
-            return;
-        }
-        if (MODE.equals("modeles_importes")) {
-            if(tick==5) mc.getWindow().setWindowed(1600,900);
-            for(int zone=0;zone<6;zone++) {
-                if(tick==15+zone*25) mc.gui.setScreen(new com.mmorpg.client.screen.ImportedGalleryScreen(zone));
-                if(tick==30+zone*25) shot(mc,"modeles_zone_"+zone);
-            }
-            if(tick==175) stop(mc);
             return;
         }
         if (MODE.equals("lucky_interface")) {
@@ -1831,7 +1814,7 @@ public final class DevShowcase {
             case 155, 190 -> {
                 int n = 0;
                 for (var e : mc.level.entitiesForRendering()) {
-                    if (e instanceof com.mmorpg.entity.mob.GoblinEntity g && g.distanceToSqr(mc.player) < 100) n++;
+                    if (e instanceof com.mmorpg.entity.mob.SmartMonster g && g.distanceToSqr(mc.player) < 100) n++;
                 }
                 MMORPG.LOGGER.info("[MMORPG] Gobelins proches (tick {}) : {} — mana {}", tick, n, ClientData.mana);
             }
@@ -3026,7 +3009,7 @@ public final class DevShowcase {
         var server = mc.getSingleplayerServer();
         if (server == null) return "?";
         var level = server.getLevel(mc.player.level().dimension());
-        for (var e : level.getEntitiesOfClass(com.mmorpg.entity.boss.GoblinKingBoss.class, mc.player.getBoundingBox().inflate(80))) {
+        for (var e : level.getEntitiesOfClass(com.mmorpg.entity.boss.RpgBoss.class, mc.player.getBoundingBox().inflate(80))) {
             var h = e.getHomePosition();
             return String.format(java.util.Locale.ROOT, "%.1f (rayon %d)", Math.sqrt(Math.pow(e.getX() - h.getX() - 0.5, 2) + Math.pow(e.getZ() - h.getZ() - 0.5, 2)),
                     e.getHomeRadius());
@@ -4526,9 +4509,9 @@ public final class DevShowcase {
                     }
                     // Alice frappe le gobelin le plus proche (le groupe doit partager l'XP)
                     if (t > 90 && t < 330 && t % 12 == 0) {
-                        com.mmorpg.entity.mob.GoblinEntity target = null;
+                        com.mmorpg.entity.mob.SmartMonster target = null;
                         for (var e : mc.level.entitiesForRendering()) {
-                            if (e instanceof com.mmorpg.entity.mob.GoblinEntity g && g.isAlive() && g.distanceToSqr(mc.player) < 16
+                            if (e instanceof com.mmorpg.entity.mob.SmartMonster g && g.isAlive() && g.distanceToSqr(mc.player) < 16
                                     && (target == null || g.distanceToSqr(mc.player) < target.distanceToSqr(mc.player))) target = g;
                         }
                         if (target != null) {

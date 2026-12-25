@@ -155,9 +155,9 @@ public final class DevNetworkChecks {
             check(NetworkPlayers.login(p), "destination login reacquires session");
             check(RpgPlayers.get(p).gold == before - recipe.gold(), "destination reads latest source snapshot");
             NetworkPlayers.logout(p);
-            var boss = com.mmorpg.registry.ModEntities.GOBLIN_KING.get().create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var boss = com.mmorpg.registry.ModEntities.GUILD_GUARDIANS.get(0).get().create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             var md = boss.getData(com.mmorpg.registry.ModAttachments.MOB);
-            md.level = 20; md.key = "roi_gobelin"; md.boss = true;
+            md.level = 20; md.key = "yggdrasil_test"; md.boss = true;
             int scrolls = countPlans(p);
             KillRewards.onDeath(new net.neoforged.neoforge.event.entity.living.LivingDeathEvent(boss, p.damageSources().playerAttack(p)));
             check(countPlans(p) == scrolls + 1, "boss grants a personal crafting scroll");

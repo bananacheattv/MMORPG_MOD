@@ -46,13 +46,15 @@ public final class DevSpawnEditorChecks {
             var own=new net.minecraft.world.entity.item.ItemEntity(level,70,100,70,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.PIECE_OR.get(),2));
             own.addTag(PetLoot.tag(p));PetLoot.collect(p,own);check(!own.isAlive()&&RpgPlayers.get(p).adventureSummary.getCompoundOrEmpty("items").getLongOr("mmorpg:piece_or",0)==5,"pet transfers and counts only accepted owned loot");
             RpgPlayers.get(p).adventureSummary=originalSummary;
-            var mob=com.mmorpg.registry.ModEntities.GOBLIN_KING.get().create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var mob=com.mmorpg.registry.ModEntities.GUILD_GUARDIANS.get(0).get().create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             var drops=new java.util.ArrayList<net.minecraft.world.entity.item.ItemEntity>();
             drops.add(new net.minecraft.world.entity.item.ItemEntity(level,70,100,70,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND)));
             drops.add(new net.minecraft.world.entity.item.ItemEntity(level,70,100,70,new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.PIECE_OR.get())));
             VanillaMobDrops.drops(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(mob,p.damageSources().playerAttack(p),drops,true));
             check(drops.size()==1&&drops.getFirst().entityTags().contains(PetLoot.tag(p)),"vanilla drops removed, mod loot assigned to killer");
-            {var pl=server.getLevel(com.mmorpg.dungeon.InstanceManager.DIM);if(pl!=null){var pat=new BlockPos(40150,90,40100);
+            {var pl=server.getLevel(com.mmorpg.dungeon.InstanceManager.DIM);String testMob=com.mmorpg.registry.ModEntities.SPAWNABLE.keySet().stream().findFirst().orElse(null);   // aucun monstre enregistre : controle saute
+            if(testMob==null)com.mmorpg.MMORPG.LOGGER.info("[CODEX CHECKS] hunt zone direct loot skipped: no monster registered");
+            if(pl!=null&&testMob!=null){var pat=new BlockPos(40150,90,40100);
               for(int cx=-1;cx<=1;cx++)for(int cz=-1;cz<=1;cz++)pl.setChunkForced((pat.getX()>>4)+cx,(pat.getZ()>>4)+cz,true);
               pl.getChunkSource().tick(()->true,true);pl.getChunkAt(pat);
               var box=new net.minecraft.world.phys.AABB(40130,80,40080,40170,110,40120);
@@ -65,7 +67,7 @@ public final class DevSpawnEditorChecks {
               p.teleportTo(pl,pat.getX(),pat.getY(),pat.getZ(),java.util.Set.of(),0,0,true);
               LoadingShield.clear(p);          // bouclier d'un controle de donjon precedent : le faux client ne signale jamais la fin du chargement
               int inv0=0;for(int i=0;i<36;i++)inv0+=p.getInventory().getItem(i).getCount();long gold0=RpgPlayers.get(p).gold;
-              int spawned=0,killed=0;for(int i=0;i<40;i++){var gob=MobSpawner.spawnForCommand(pl,"gobelin",pat,5);if(gob instanceof net.minecraft.world.entity.LivingEntity le){spawned++;com.mmorpg.combat.RpgCombat.dealDamage(p,le,1e7,false,false);if(!le.isAlive())killed++;}}
+              int spawned=0,killed=0;for(int i=0;i<40;i++){var gob=MobSpawner.spawnForCommand(pl,testMob,pat,5);if(gob instanceof net.minecraft.world.entity.LivingEntity le){spawned++;com.mmorpg.combat.RpgCombat.dealDamage(p,le,1e7,false,false);if(!le.isAlive())killed++;}}
               int inv1=0;for(int i=0;i<36;i++)inv1+=p.getInventory().getItem(i).getCount();
               
               check(pl.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,box).isEmpty(),"hunt zone mobs leave no item on the ground");

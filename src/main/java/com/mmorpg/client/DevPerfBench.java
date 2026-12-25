@@ -20,7 +20,7 @@ import java.util.stream.Stream;
  */
 final class DevPerfBench {
     private static final List<DecorCitadelList.Entry> DECORS = Stream.concat(DecorCitadelList.ALL.stream(), DecorBlockbenchList.ALL.stream()).toList();
-    private static final String[] MOBS = {"gobelin", "loup_sombre", "squelette_maudit", "orc_guerrier", "zombie_des_cryptes", "araignee_venimeuse", "golem_cristal", "pnj"};
+    private static final String[] MOBS = {"pnj"};   // les monstres du mod ont ete supprimes : le banc affiche des PNJ
     private static int tick, wait;
     private static boolean loadingSeen;
     private static BlockPos origin;
@@ -72,7 +72,7 @@ final class DevPerfBench {
                 for (int gx = -12; gx <= 12; gx++)
                     for (int gz = 9; gz <= 14; gz++) {
                         BlockPos p = o.offset(gx * 4, 0, gz * 4);
-                        String id = m % 2 == 0 ? MOBS[(m / 2) % MOBS.length] : com.mmorpg.entity.mob.ImportedMobs.ALL[(m / 2) % com.mmorpg.entity.mob.ImportedMobs.ALL.length].key();
+                        String id = MOBS[m % MOBS.length];
                         m++;
                         var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(MMORPG.id(id));
                         var entity = type.create(sl, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
