@@ -3,6 +3,8 @@ package com.mmorpg.client.model.acide;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.acide.AcidCreature;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.LivingEntityEmissiveLayer;
@@ -47,6 +49,15 @@ public class AcidCreatureRenderer<E extends AcidCreature> extends MobRenderer<E,
         }
         s.charge = charge;
         s.hasRedOverlay = e.hurtTime > 0;
+        if (s.isInvisible) {             // sous terre (Fouir du Scolastre) : ni corps, ni couche lumineuse, ni ombre
+            s.shadowRadius = 0.0F;
+            s.shadowPieces.clear();
+        }
+    }
+
+    @Override
+    public void submit(AcidCreatureRenderState s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
+        if (!s.isInvisible) super.submit(s, ps, out, camera);
     }
 
     @Override

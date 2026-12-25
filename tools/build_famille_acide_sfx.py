@@ -259,7 +259,94 @@ def bourdastre():
         save(m, f'ambiance{v + 1}', buzzing(rng, d, 175 + 15 * v, 165, 0.7) * np.sin(np.pi * t_(d) / d) ** 1.5, rng)
 
 
-MOBS = {'veneflore': veneflore, 'ailestre': ailestre, 'bourdastre': bourdastre}
+def patter(rng, dur, rate, gain=1.0, lo=2500, hi=7000):
+    """Cliquetis de pattes chitineuses : petits clics secs et irreguliers."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    k = int(dur * rate)
+    for _ in range(k):
+        i = int(rng.uniform(0, max(1, n - 400)))
+        m = int(rng.uniform(0.003, 0.008) * SR)
+        out[i:i + m] += bp(rng.standard_normal(m), lo, hi) * env(m, 0.0003, 0.003) * rng.uniform(0.4, 1.0)
+    return out * gain
+
+
+def rumble(rng, dur, f0=45, f1=70, gain=1.0):
+    """Grondement de terre remuee : bruit tres grave module + craquements."""
+    n = int(dur * SR)
+    base = lp(rng.standard_normal(n), 220, order=3) * 3.0
+    am = 0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f1, n) / 10.0) / SR)
+    crack = patter(rng, dur, 18, 0.5, 300, 1600)
+    return (base * am + crack) * gain
+
+
+def scolastre():
+    rng = np.random.default_rng(31)
+    m = 'scolastre'
+    # morsure (1,1 s) : sifflement qui monte (il se dresse), cliquetis des pinces, claquement sec a 0,5 s
+    d = 1.1
+    n = int(d * SR)
+    hiss = bp(rng.standard_normal(int(0.48 * SR)), 2500, 7000) * np.linspace(0.1, 0.7, int(0.48 * SR))
+    snap = (hp(rng.standard_normal(int(0.04 * SR)), 1500) * env(int(0.04 * SR), 0.0003, 0.008) * 1.6
+            + np.sin(2 * np.pi * np.cumsum(np.geomspace(420, 120, int(0.04 * SR))) / SR) * env(int(0.04 * SR), 0.0005, 0.02))
+    save(m, 'morsure', mix(n, (0, hiss), (0.1, patter(rng, 0.35, 40, 0.8)), (0.5, snap), (0.52, patter(rng, 0.3, 30, 0.6, 600, 3000))), rng)
+    # impact (0,35 s, 2 variantes) : crochets qui percent, petite giclee d'acide
+    for v in range(2):
+        d = 0.35
+        n = int(d * SR)
+        crunch = bp(rng.standard_normal(n), 800, 4000) * env(n, 0.001, 0.03) * 1.2
+        save(m, f'impact{v + 1}', crunch + mix(n, (0.02, bubble(rng, 700 + 150 * v, 0.05, 0.5)), (0.05, sizzle(rng, 0.25, 600, 0.3))), rng, wet=0.1)
+    # charge (0,8 s) : bourdonnement cristallin qui monte, cliquetis qui s'accelere (il s'enroule)
+    d = 0.8
+    n = int(d * SR)
+    f = np.geomspace(300, 900, n)
+    hum = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR)) * np.linspace(0.05, 0.4, n)
+    save(m, 'charge', hum + patter(rng, d, 70, 0.6) * np.linspace(0.3, 1.0, n) + mix(n, (0, chime(rng, d, 1800, 0.2))), rng)
+    # gerbe (0,8 s) : jet d'acide sous pression (souffle) et pluie de glaviots
+    d = 0.8
+    n = int(d * SR)
+    blast = bp(rng.standard_normal(n), 600, 5000) * env(n, 0.003, 0.35) * 1.2
+    gl = gargle(rng, 0.5, 10, 4, 200, 600, 0.6)
+    save(m, 'gerbe', blast + mix(n, (0.0, gl), (0.05, sizzle(rng, 0.6, 900, 0.4))), rng)
+    # eclabousse (0,4 s, 2 variantes) : glaviot qui s'ecrase et gresille
+    for v in range(2):
+        d = 0.4
+        n = int(d * SR)
+        splat = lp(rng.standard_normal(n), 2500) * env(n, 0.002, 0.04) * 1.1
+        save(m, f'eclabousse{v + 1}', splat + mix(n, (0.03, sizzle(rng, 0.35, 700, 0.35)), (0.02, bubble(rng, 500 + 100 * v, 0.06, 0.4))), rng, wet=0.1)
+    # fouir (2 s) : il gratte puis plonge (terre), grondement sous terre qui file
+    d = 2.0
+    n = int(d * SR)
+    scrape = patter(rng, 0.9, 90, 1.0, 400, 2500) * np.linspace(0.4, 1.0, int(0.9 * SR))
+    dig = rumble(rng, 1.4, gain=0.9) * env(int(1.4 * SR), 0.2, 0.4)
+    save(m, 'fouir', mix(n, (0, scrape), (0.45, dig), (0.3, sizzle(rng, 0.6, 500, 0.2))), rng, wet=0.2)
+    # surgir (1 s) : le sol eclate (craquement grave), terre projetee, sifflement
+    d = 1.0
+    n = int(d * SR)
+    boom = np.sin(2 * np.pi * np.cumsum(np.geomspace(90, 35, n)) / SR) * env(n, 0.002, 0.25) * 1.2
+    burst = lp(rng.standard_normal(n), 3000) * env(n, 0.001, 0.12) * 1.1
+    save(m, 'surgir', boom + burst + mix(n, (0.02, patter(rng, 0.6, 60, 0.7, 300, 2000)), (0.05, bp(rng.standard_normal(int(0.5 * SR)), 2500, 7000) * env(int(0.5 * SR), 0.05, 0.3) * 0.5)), rng, wet=0.22)
+    # cri (0,45 s, 2 variantes) : sifflement strident hache et cliquetis
+    for v in range(2):
+        d = 0.45
+        n = int(d * SR)
+        x = bp(rng.standard_normal(n), 3000 + 500 * v, 8000) * env(n, 0.005, 0.15) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t_(d))))
+        save(m, f'cri{v + 1}', x + patter(rng, d, 50, 0.7), rng)
+    # mort (1,8 s) : convulsions (cliquetis frenetiques), long sifflement qui s'eteint, carapace qui retombe
+    d = 1.8
+    n = int(d * SR)
+    conv = patter(rng, 1.0, 140, 1.0, 600, 5000) * np.linspace(1.0, 0.2, int(1.0 * SR))
+    sigh = bp(rng.standard_normal(int(1.3 * SR)), 2000, 6000) * np.linspace(0.6, 0, int(1.3 * SR)) ** 1.5
+    thud = lp(rng.standard_normal(int(0.25 * SR)), 900) * env(int(0.25 * SR), 0.002, 0.05)
+    save(m, 'mort', mix(n, (0, conv), (0.1, sigh), (1.1, thud), (0.3, chime(rng, 1.0, 1500, 0.15))), rng, wet=0.2)
+    # ambiance (1,5 s, 2 variantes) : pattes qui crapahutent et petit cliquetis de mandibules
+    for v in range(2):
+        d = 1.5
+        n = int(d * SR)
+        save(m, f'ambiance{v + 1}', patter(rng, d, 45 + 10 * v, 0.8) * np.sin(np.pi * t_(d) / d) + mix(n, (0.6, patter(rng, 0.15, 120, 0.6, 1200, 4000))), rng)
+
+
+MOBS = {'veneflore': veneflore, 'ailestre': ailestre, 'bourdastre': bourdastre, 'scolastre': scolastre}
 
 if __name__ == '__main__':
     for name in (sys.argv[1:] or MOBS):
