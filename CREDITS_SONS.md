@@ -85,3 +85,23 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
 - **100 CC0 SFX** — rubberduck — <https://opengameart.org/content/100-cc0-sfx>
 - **100 CC0 SFX #2** — rubberduck — <https://opengameart.org/content/100-cc0-sfx-2>
+- **4 dry snow steps** — qubodup — <https://opengameart.org/content/4-dry-snow-steps>
+- **41 snow shoe steps** — qubodup — <https://opengameart.org/content/41-snow-shoe-steps>
+- **9 wet snow steps** — qubodup — <https://opengameart.org/content/9-wet-snow-steps>
+- **Walking on snow sound** — IgnasD — <https://opengameart.org/content/walking-on-snow-sound>
+- **Freeze Spell** — artisticdude — <https://opengameart.org/content/freeze-spell-0>
+- **Ice breaking/shattering** — IgnasD — <https://opengameart.org/content/ice-breakingshattering>
+- **Ice spells** — bart — <https://opengameart.org/content/ice-spells>
+- **25 sounds from Avalanche minigame** — fvcalderan — <https://opengameart.org/content/25-sounds-from-avalanche-minigame>
+- **Mild Wind Background Noise** — Bashar3A — <https://opengameart.org/content/mild-wind-background-noise>
+- **Space Winds** — aquinn — <https://opengameart.org/content/space-winds>
+- **Low Rumbling** — Musheran — <https://opengameart.org/content/low-rumbling>
+- **Horse Trotting** — EZduzziteh — <https://opengameart.org/content/horse-trotting>
+- **Camel Groan** — AntumDeluge — <https://opengameart.org/content/camel-groan>
+- **Bear Growls** — AntumDeluge — <https://opengameart.org/content/bear-growls>
+- **Gorilla Sounds** — AntumDeluge — <https://opengameart.org/content/gorilla-sounds>
+- **Big scary troll sounds** — Darsycho — <https://opengameart.org/content/big-scary-troll-sounds>
+- **Small Dino Raspy Calls** — CaveboyTup — <https://opengameart.org/content/small-dino-raspy-calls>
+- **Bird,cricket,frog and mosquito sounds** — Aj_ — <https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds>
+- **Crow caw** — zeroisnotnull — <https://opengameart.org/content/crow-caw>
+- **Bat Screeches** — AntumDeluge — <https://opengameart.org/content/bat-screeches>

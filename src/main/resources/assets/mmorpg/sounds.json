@@ -1747,5 +1747,231 @@
         "name": "mmorpg:embaumos/ambiance2"
       }
     ]
+  },
+  "cervigel.bois": {
+    "subtitle": "subtitles.mmorpg.cervigel.bois",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/bois1"
+      },
+      {
+        "name": "mmorpg:cervigel/bois2"
+      }
+    ]
+  },
+  "cervigel.grattement": {
+    "subtitle": "subtitles.mmorpg.cervigel.grattement",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/grattement"
+      }
+    ]
+  },
+  "cervigel.charge": {
+    "subtitle": "subtitles.mmorpg.cervigel.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/charge"
+      }
+    ]
+  },
+  "cervigel.choc": {
+    "subtitle": "subtitles.mmorpg.cervigel.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/choc1"
+      },
+      {
+        "name": "mmorpg:cervigel/choc2"
+      }
+    ]
+  },
+  "cervigel.cabre": {
+    "subtitle": "subtitles.mmorpg.cervigel.cabre",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/cabre"
+      }
+    ]
+  },
+  "cervigel.pics": {
+    "subtitle": "subtitles.mmorpg.cervigel.pics",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/pics"
+      }
+    ]
+  },
+  "cervigel.brame": {
+    "subtitle": "subtitles.mmorpg.cervigel.brame",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/brame"
+      }
+    ]
+  },
+  "cervigel.pas": {
+    "subtitle": "subtitles.mmorpg.cervigel.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/pas1"
+      },
+      {
+        "name": "mmorpg:cervigel/pas2"
+      },
+      {
+        "name": "mmorpg:cervigel/pas3"
+      },
+      {
+        "name": "mmorpg:cervigel/pas4"
+      }
+    ]
+  },
+  "cervigel.cri": {
+    "subtitle": "subtitles.mmorpg.cervigel.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/cri1"
+      },
+      {
+        "name": "mmorpg:cervigel/cri2"
+      }
+    ]
+  },
+  "cervigel.mort": {
+    "subtitle": "subtitles.mmorpg.cervigel.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/mort"
+      }
+    ]
+  },
+  "cervigel.ambiance": {
+    "subtitle": "subtitles.mmorpg.cervigel.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:cervigel/ambiance1"
+      },
+      {
+        "name": "mmorpg:cervigel/ambiance2"
+      }
+    ]
+  },
+  "glace.eclatement": {
+    "subtitle": "subtitles.mmorpg.glace.eclatement",
+    "sounds": [
+      {
+        "name": "mmorpg:glace/eclatement"
+      }
+    ]
+  },
+  "yetigel.poings": {
+    "subtitle": "subtitles.mmorpg.yetigel.poings",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/poings1"
+      },
+      {
+        "name": "mmorpg:yetigel/poings2"
+      }
+    ]
+  },
+  "yetigel.arrache": {
+    "subtitle": "subtitles.mmorpg.yetigel.arrache",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/arrache"
+      }
+    ]
+  },
+  "yetigel.lancer": {
+    "subtitle": "subtitles.mmorpg.yetigel.lancer",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/lancer"
+      }
+    ]
+  },
+  "yetigel.fracas": {
+    "subtitle": "subtitles.mmorpg.yetigel.fracas",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/fracas1"
+      },
+      {
+        "name": "mmorpg:yetigel/fracas2"
+      }
+    ]
+  },
+  "yetigel.bond": {
+    "subtitle": "subtitles.mmorpg.yetigel.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/bond"
+      }
+    ]
+  },
+  "yetigel.onde": {
+    "subtitle": "subtitles.mmorpg.yetigel.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/onde"
+      }
+    ]
+  },
+  "yetigel.rugissement": {
+    "subtitle": "subtitles.mmorpg.yetigel.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/rugissement"
+      }
+    ]
+  },
+  "yetigel.pas": {
+    "subtitle": "subtitles.mmorpg.yetigel.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/pas1"
+      },
+      {
+        "name": "mmorpg:yetigel/pas2"
+      },
+      {
+        "name": "mmorpg:yetigel/pas3"
+      },
+      {
+        "name": "mmorpg:yetigel/pas4"
+      }
+    ]
+  },
+  "yetigel.cri": {
+    "subtitle": "subtitles.mmorpg.yetigel.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/cri1"
+      },
+      {
+        "name": "mmorpg:yetigel/cri2"
+      }
+    ]
+  },
+  "yetigel.mort": {
+    "subtitle": "subtitles.mmorpg.yetigel.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/mort"
+      }
+    ]
+  },
+  "yetigel.ambiance": {
+    "subtitle": "subtitles.mmorpg.yetigel.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:yetigel/ambiance1"
+      },
+      {
+        "name": "mmorpg:yetigel/ambiance2"
+      }
+    ]
   }
 }

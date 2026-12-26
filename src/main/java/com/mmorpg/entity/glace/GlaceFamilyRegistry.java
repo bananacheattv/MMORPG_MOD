@@ -1,0 +1,100 @@
+package com.mmorpg.entity.glace;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.RpgMonster;
+import com.mmorpg.registry.ModEntities;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Famille des glaces (betes du grand nord touchees par le givre : fourrure blanche, cristaux de glace, givre bleu pale) :
+ * entites, zones au sol, projectiles, sons, particules et oeufs. MMORPG appelle {@link #register(IEventBus)}.
+ */
+public final class GlaceFamilyRegistry {
+    public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MMORPG.MODID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MMORPG.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MMORPG.MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MMORPG.MODID);
+
+    // ---------------------------------------------------------------------------------------------- commun
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostHazardEntity>> FROST_HAZARD =
+            ENTITIES.registerEntityType("zone_glace", FrostHazardEntity::new, MobCategory.MISC,
+                    b -> b.sized(1.0F, 0.25F).clientTrackingRange(16).updateInterval(10).fireImmune().noSave());
+    /** Flocon qui tombe en tournoyant et se pose. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLAKE = PARTICLES.register("glace_flocon", () -> new SimpleParticleType(false));
+    /** Bouffee de neige poudreuse qui s'etale et retombe. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SNOW_PUFF = PARTICLES.register("glace_neige", () -> new SimpleParticleType(false));
+    /** Eclat de glace translucide qui saute, tournoie et rebondit. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ICE_SHARD = PARTICLES.register("glace_eclat", () -> new SimpleParticleType(false));
+    /** Paillette de givre lumineuse qui scintille et s'eteint. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FROST_SPARK = PARTICLES.register("glace_givre", () -> new SimpleParticleType(false));
+    /** Souffle glace : volute de brume froide qui se dilate. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FROST_BREATH = PARTICLES.register("glace_souffle", () -> new SimpleParticleType(false));
+    /** Le corps gele d'un mob de la famille eclate en glace. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SHATTER = sound("glace.eclatement");
+
+    // ---------------------------------------------------------------------------------------------- Cervigel
+    public static final DeferredHolder<EntityType<?>, EntityType<CervigelEntity>> CERVIGEL =
+            ENTITIES.registerEntityType("cervigel", CervigelEntity::new, MobCategory.MONSTER, b -> b.sized(1.1F, 2.0F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_ANTLERS = sound("cervigel.bois");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_PAW = sound("cervigel.grattement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_CHARGE = sound("cervigel.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_RAM = sound("cervigel.choc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_REAR = sound("cervigel.cabre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_SPIKES = sound("cervigel.pics");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_BELL = sound("cervigel.brame");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_STEP = sound("cervigel.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_HURT = sound("cervigel.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_DEATH = sound("cervigel.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_AMBIENT = sound("cervigel.ambiance");
+    public static final DeferredItem<SpawnEggItem> CERVIGEL_EGG = ITEMS.registerItem("cervigel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CERVIGEL.get())));
+
+    static {
+        ModEntities.SPAWNABLE.put("cervigel", CERVIGEL);
+    }
+
+    private GlaceFamilyRegistry() {
+    }
+
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(MMORPG.id(name)));
+    }
+
+    public static void register(IEventBus bus) {
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
+        PARTICLES.register(bus);
+        ITEMS.register(bus);
+        bus.addListener(GlaceFamilyRegistry::attributes);
+        bus.addListener(GlaceFamilyRegistry::creativeTab);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(CERVIGEL.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 75)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
+    }
+
+    private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(CERVIGEL_EGG.get());
+        }
+    }
+}
