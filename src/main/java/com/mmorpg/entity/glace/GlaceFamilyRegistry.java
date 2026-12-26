@@ -81,7 +81,24 @@ public final class GlaceFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_AMBIENT = sound("yetigel.ambiance");
     public static final DeferredItem<SpawnEggItem> YETIGEL_EGG = ITEMS.registerItem("yetigel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(YETIGEL.get())));
 
+    // ---------------------------------------------------------------------------------------------- Oursigel
+    public static final DeferredHolder<EntityType<?>, EntityType<OursigelEntity>> OURSIGEL =
+            ENTITIES.registerEntityType("oursigel", OursigelEntity::new, MobCategory.MONSTER, b -> b.sized(1.5F, 1.6F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_CLAWS = sound("oursigel.griffes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_INHALE = sound("oursigel.inspire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_BREATH = sound("oursigel.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_SCRAPE = sound("oursigel.gratte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_VOLLEY = sound("oursigel.rafale");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_SHARD = sound("oursigel.eclat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_GROWL = sound("oursigel.grognement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_STEP = sound("oursigel.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_HURT = sound("oursigel.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_DEATH = sound("oursigel.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OURS_AMBIENT = sound("oursigel.ambiance");
+    public static final DeferredItem<SpawnEggItem> OURSIGEL_EGG = ITEMS.registerItem("oursigel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(OURSIGEL.get())));
+
     static {
+        ModEntities.SPAWNABLE.put("oursigel", OURSIGEL);
         ModEntities.SPAWNABLE.put("cervigel", CERVIGEL);
         ModEntities.SPAWNABLE.put("yetigel", YETIGEL);
     }
@@ -110,6 +127,13 @@ public final class GlaceFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(OURSIGEL.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 95)
+                .add(Attributes.MOVEMENT_SPEED, 0.29)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
         event.put(YETIGEL.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 110)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
@@ -123,6 +147,7 @@ public final class GlaceFamilyRegistry {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(CERVIGEL_EGG.get());
             event.accept(YETIGEL_EGG.get());
+            event.accept(OURSIGEL_EGG.get());
         }
     }
 }

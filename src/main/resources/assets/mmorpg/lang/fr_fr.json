@@ -1245,5 +1245,18 @@
   "subtitles.mmorpg.corbrase.comete": "Une comète de feu file",
   "subtitles.mmorpg.corbrase.cri": "Le Corbrase glapit",
   "subtitles.mmorpg.corbrase.mort": "Le Corbrase s'abat en cendres",
-  "subtitles.mmorpg.corbrase.ambiance": "Le Corbrase jacasse"
+  "subtitles.mmorpg.corbrase.ambiance": "Le Corbrase jacasse",
+  "entity.mmorpg.oursigel": "Oursigel",
+  "item.mmorpg.oursigel_spawn_egg": "Œuf d'apparition de Oursigel",
+  "subtitles.mmorpg.oursigel.griffes": "L'Oursigel laboure de ses griffes",
+  "subtitles.mmorpg.oursigel.inspire": "L'Oursigel inspire profondement",
+  "subtitles.mmorpg.oursigel.souffle": "L'Oursigel rugit un blizzard",
+  "subtitles.mmorpg.oursigel.gratte": "L'Oursigel gratte la glace",
+  "subtitles.mmorpg.oursigel.rafale": "L'Oursigel projette des glacons",
+  "subtitles.mmorpg.oursigel.eclat": "Un glacon se brise",
+  "subtitles.mmorpg.oursigel.grognement": "L'Oursigel gronde",
+  "subtitles.mmorpg.oursigel.pas": "De lourdes pattes ecrasent la neige",
+  "subtitles.mmorpg.oursigel.cri": "L'Oursigel grogne de douleur",
+  "subtitles.mmorpg.oursigel.mort": "L'Oursigel s'effondre",
+  "subtitles.mmorpg.oursigel.ambiance": "L'Oursigel renifle"
 }

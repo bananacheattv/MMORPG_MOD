@@ -1245,5 +1245,18 @@
   "subtitles.mmorpg.corbrase.comete": "A fire comet streaks",
   "subtitles.mmorpg.corbrase.cri": "Embercrow shrieks",
   "subtitles.mmorpg.corbrase.mort": "Embercrow falls in ashes",
-  "subtitles.mmorpg.corbrase.ambiance": "Embercrow chatters"
+  "subtitles.mmorpg.corbrase.ambiance": "Embercrow chatters",
+  "entity.mmorpg.oursigel": "Oursigel",
+  "item.mmorpg.oursigel_spawn_egg": "Oursigel Spawn Egg",
+  "subtitles.mmorpg.oursigel.griffes": "Oursigel rakes with its claws",
+  "subtitles.mmorpg.oursigel.inspire": "Oursigel draws a deep breath",
+  "subtitles.mmorpg.oursigel.souffle": "Oursigel roars a blizzard",
+  "subtitles.mmorpg.oursigel.gratte": "Oursigel scrapes the ice",
+  "subtitles.mmorpg.oursigel.rafale": "Oursigel flings icicles",
+  "subtitles.mmorpg.oursigel.eclat": "An icicle shatters",
+  "subtitles.mmorpg.oursigel.grognement": "Oursigel growls",
+  "subtitles.mmorpg.oursigel.pas": "Heavy paws crush the snow",
+  "subtitles.mmorpg.oursigel.cri": "Oursigel grunts in pain",
+  "subtitles.mmorpg.oursigel.mort": "Oursigel collapses",
+  "subtitles.mmorpg.oursigel.ambiance": "Oursigel sniffs"
 }
