@@ -1,0 +1,167 @@
+{
+ "secteur": "F6",
+ "x": [
+  0,
+  499
+ ],
+ "z": [
+  0,
+  499
+ ],
+ "tuile": "r.0.0.mca",
+ "maisons": 19,
+ "lieux": [
+  [
+   "Place de Riverwatch",
+   300,
+   69,
+   250
+  ],
+  [
+   "Tour de guet",
+   370,
+   62,
+   228
+  ],
+  [
+   "Chapelle",
+   262,
+   65,
+   196
+  ],
+  [
+   "Moulin",
+   206,
+   72,
+   272
+  ],
+  [
+   "Tour en ruine",
+   176,
+   74,
+   440
+  ],
+  [
+   "Autel du carrefour",
+   130,
+   73,
+   104
+  ],
+  [
+   "Champ 1",
+   228,
+   67,
+   198
+  ],
+  [
+   "Champ 2",
+   214,
+   70,
+   246
+  ],
+  [
+   "Champ 3",
+   236,
+   68,
+   330
+  ],
+  [
+   "Champ 4",
+   338,
+   64,
+   352
+  ],
+  [
+   "Champ 5",
+   205,
+   70,
+   300
+  ]
+ ],
+ "pnj_reserves": [
+  [
+   "Marchand (place)",
+   292,
+   70,
+   240
+  ],
+  [
+   "Aubergiste",
+   318,
+   79,
+   230
+  ],
+  [
+   "Garde de la tour",
+   366,
+   63,
+   238
+  ],
+  [
+   "Passeur du pont",
+   376,
+   68,
+   270
+  ],
+  [
+   "Pretresse (chapelle)",
+   262,
+   66,
+   204
+  ],
+  [
+   "Fermier",
+   236,
+   68,
+   310
+  ],
+  [
+   "Panneau de quetes",
+   308,
+   70,
+   258
+  ]
+ ],
+ "etats_de_blocs": 239,
+ "blocs_mmorpg": [
+  "mmorpg:bois_ancien",
+  "mmorpg:chaise_aeloria",
+  "mmorpg:colonne_marbre",
+  "mmorpg:cristal_arcane",
+  "mmorpg:cristal_azur",
+  "mmorpg:dalle_runique",
+  "mmorpg:jarre_ancienne",
+  "mmorpg:marbre",
+  "mmorpg:marbre_dore",
+  "mmorpg:marbre_poli",
+  "mmorpg:marbre_stairs",
+  "mmorpg:or_ouvrage",
+  "mmorpg:pierre_azur",
+  "mmorpg:pierre_solaire",
+  "mmorpg:pot_decore",
+  "mmorpg:table_aeloria",
+  "mmorpg:tuile_azur",
+  "mmorpg:tuile_azur_slab",
+  "mmorpg:tuile_azur_stairs",
+  "mmorpg:tuile_pourpre",
+  "mmorpg:tuile_pourpre_slab",
+  "mmorpg:tuile_pourpre_stairs",
+  "mmorpg:tuile_sylve",
+  "mmorpg:tuile_sylve_stairs"
+ ],
+ "connexions_corrigees": 1743,
+ "blocs_verifies": true,
+ "temps_terrain_s": 30.5,
+ "temps_construction_s": 2.1,
+ "temps_total_s": 34.1,
+ "taille_region_mo": 4.01,
+ "hauteur_sol": [
+  55,
+  82
+ ],
+ "spawn": [
+  300,
+  70,
+  262
+ ]
+}
