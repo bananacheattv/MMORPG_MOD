@@ -6,8 +6,8 @@ reels, sable reel, et une couche d'« ame » (gemissements fantomes reels, tres 
 """
 import numpy as np
 
-from engine import (add, body, cut, doubler, env, glide, hit, hp, layer, lowshelf, lp, peak, region, sat, scatter, seg,
-                    semis, speed, src, swell, transient, write)  # noqa: F401
+from engine import (add, body, cut, doubler, env, glide, hit, hp, layer, lowshelf, lp, peak, region, sat, scatter, secs, seg,
+                    reverse, semis, speed, src, swell, transient, tremolo, write)  # noqa: F401
 
 CREA = '80-cc0-creature-sfx/*/'
 CREA2 = '80-cc0-creture-sfx-2/*/'
@@ -272,4 +272,279 @@ def scorpios(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'chacalos': chacalos, 'desert': commun, 'sablarcos': sablarcos, 'scorpios': scorpios}
+# ------------------------------------------------------------------------------------------------ Vautros (vautour volant)
+
+def vflap(i, st=-2.0):
+    """Battement d'aile reel (grandes ailes), sec et plumeux."""
+    return semis(hit('dragon-flap-0/*dragonflap.wav', i, maxlen=0.5, delta=0.08), st)
+
+
+def screech(i, st=0.0):
+    """Cri de rapace / charognard reel (vautour, corbeau) passe dans la cage d'os."""
+    x = [src('vulture-imitation/*vulture-1.wav'), src('crow-caw/*crow_caw.wav'), src('crow/*crow.ogg')][i % 3]
+    return hollow(semis(x, st), 700)
+
+
+def vautros(rng):
+    m = 'vautros'
+    # battement (4) : un coup d'aile lourd, plumes et os
+    for v in range(4):
+        x = layer((0, vflap(v * 2, -3 + v * 0.5), 0), (0.02, cut(semis(src('bones-rattle/*%d.ogg' % v), 2), 0, 0.06), -14))
+        write(m, f'battement{v + 1}', x, 'detail')
+
+    # appel (1,3 s) : long cri qui monte puis s'effondre, souffle d'ame dessous
+    x = layer((0, glide(screech(0, -2), 0.92, 1.05), 0), (0.55, glide(screech(1, -4), 1.05, 0.8), -2), (0.1, env(soul(2, 1.2, 8), 0.1, 0.4, 0.7), -9))
+    write(m, 'appel', x, 'voix')
+
+    # plongeon (1 s) : l'air siffle de plus en plus fort, ailes plaquees qui vibrent
+    dive = glide(hp(region('air-whoosh/*whoosh2_0.wav', 0.6, 1.2), 300), 0.8, 1.3, 1.4)
+    flutter = scatter(rng, 0.6, [hp(vflap(k, 4), 600) for k in range(6)], 16, -12, start=0.3)
+    write(m, 'plongeon', layer((0, swell(dive, 0.85), 0), (0, flutter, 0)), 'attaque')
+
+    # serres (0,5 s) : choc lourd, griffes qui raclent, claquement d'os
+    x = layer((0, lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), -1), 1500), 100, 4), 0), (0, cut(src('deep-bone-crackbreak-sfx/*Deep Break 8.wav'), 0, 0.3), -4),
+              (0.02, cut(semis(src('50-rpg-sound-effects/*drawKnife2.ogg'), -3), 0, 0.3), -8), (0.05, rattle(rng, 0.2, 30, -8), 0))
+    write(m, 'serres', x, 'attaque')
+
+    # plumes (0,8 s) : grand battement qui claque puis volee de plumes qui sifflent
+    big = semis(hit('large-wings-flap/*wings_flap_large.flac', 0, maxlen=0.6), 0)
+    whist = layer(*[(0.12 + k * rng.uniform(0.05, 0.08), hp(speed(src('rpg-sound-pack/*/swing%s.wav' % ('', '2', '3')[k % 3]), 1.4), 1200), -4 - k) for k in range(5)])
+    write(m, 'plumes', layer((0, big, 0), (0, whist, 0)), 'attaque')
+
+    # tempete (2 s) : vent qui enfle et tourne, sable qui crepite
+    wind = region('wind-whoosh-loop/*wind woosh loop.ogg', 0.5, 2.1)
+    wind = tremolo(swell(wind, 0.9), 2.2, 0.35, rng)
+    grit = env(hp(region(SAND, 2.0, 2.0), 2500), 0.4, 0.8, 0.6)
+    write(m, 'tempete', layer((0, wind, 0), (0.1, grit, -8), (0.3, env(lp(region('short-wind-sound/*.wav', 0.2, 1.7), 3000), 0.3, 0.6, 0.6), -6)), 'attaque', wet_db=-7)
+
+    # cri (2) : croassement rauque bref
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, cut(screech(1 + v, -3), 0, 0.6, 0.003, 0.2), 0), (0.03, rattle(rng, 0.25, 20, -9), 0)), 'voix')
+
+    # impact (2) : coup de bec / de serre (choc sec + os)
+    for v in range(2):
+        x = layer((0, cut(seg('37-hitspunches/hit.mp3', 14 + v * 4), 0, 0.25), 0), (0, cut(semis(src('bones-rattle/*%d.ogg' % (4 + v)), 1), 0, 0.08), -4))
+        write(m, f'impact{v + 1}', x, 'impact')
+
+    # mort (2 s) : cri qui s'etrangle, chute (sifflement), fracas d'os au sol
+    fall = glide(hp(region('air-whoosh/*whoosh2_0.wav', 2.5, 0.7), 400), 1.2, 0.8)
+    crash = layer((0, src('skeletonsfxshortpack/*skeleton2sfx_0.wav'), 0), (0, lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), -2), 1200), 90, 5), -3),
+                  (0.03, sand_step(12), -4))
+    x = layer((0, env(glide(screech(0, -3), 1.0, 0.7), 0.01, 0.3, 0.5), 0), (0.35, env(fall, 0.05, 0.3, 0.3), -6), (0.85, crash, 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : cri lointain et quelques battements
+    for v in range(2):
+        x = layer((0.1, lp(cut(screech(v, -2 - v), 0, 0.6), 3500), -4), (0.65, vflap(v + 3, -3), -2), (1.1, vflap(v + 6, -3.5), -4))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Embaumos (pretre embaumeur)
+
+def wrap(rng, i, dur=None, st=0.0):
+    """Bandelettes : tissu reel qui claque et frotte."""
+    x = semis(src('50-rpg-sound-effects/*cloth%d.ogg' % (1 + i % 4)), st)
+    return x if dur is None else cut(x, 0, dur)
+
+
+def chant(rng, dur, st=-3.0):
+    """Psalmodie : voix d'ombre reelles enchainees, graves et doublees (choeur discret)."""
+    out, t = np.zeros(1), 0.0
+    k = 0
+    while t < dur - 0.3:
+        v = env(hp(shade(5 + k * 2, st + rng.uniform(-1, 1)), 120), 0.06, 0.3, 0.4)
+        out = add(out, (t, v[:int(0.8 * 44100)], -rng.uniform(0, 3)))
+        t += min(secs(v), 0.76) * rng.uniform(0.45, 0.6)              # syllabes qui se chevauchent : psalmodie continue
+        k += 1
+    return doubler(out, rng, voices=2, cents=22, spread_ms=25, gain_db=-6)
+
+
+def embaumos(rng):
+    m = 'embaumos'
+    # crosse (2) : coup de crosse (bois lourd + os)
+    for v in range(2):
+        x = layer((0, swish(rng, 8 + v), -6), (0.18, cut(src(SFX2_ + 'sfx100v2_wood_hit_0%d.ogg' % (2 + v)), 0, 0.35), 0),
+                  (0.18, lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), 1), 1500), 100, 3), -6), (0.2, rattle(rng, 0.25, 20, -10), 0))
+        write(m, f'crosse{v + 1}', x, 'attaque')
+
+    # bandelettes (0,7 s) : les bandes fouettent l'air et claquent
+    x = layer((0, wrap(rng, 0, 0.3), -4), (0.18, hp(speed(src('swishes-sound-pack/*swish-3.wav'), 0.95), 300), -2), (0.25, wrap(rng, 3, 0.4, 2), 0))
+    write(m, 'bandelettes', x, 'attaque')
+
+    # entrave (0,8 s) : les bandes s'enroulent et serrent, os qui craquent, souffle d'ame
+    x = layer((0, wrap(rng, 1, 0.6, -2), 0), (0.15, wrap(rng, 2, 0.5, -3), -3), (0.1, rattle(rng, 0.35, 26, -8), 0),
+              (0.05, env(hp(shade(3, 2), 300), 0.05, 0.2, 0.4), -10))
+    write(m, 'entrave', x, 'attaque')
+
+    # jarre (0,6 s) : la jarre maudite est lancee (souffle) et le liquide clapote dedans
+    slosh = cut(semis(src('40-cc0-water-splash-slime-sfx/*/slime_09.ogg'), -4), 0, 0.4)
+    write(m, 'jarre', layer((0, swish(rng, 11, 0.75), 0), (0.05, slosh, -8), (0.0, cut(src('100-cc0-sfx/*/pot_01.ogg'), 0, 0.2), -12)), 'attaque')
+
+    # eclat (1,2 s) : la jarre eclate (terre cuite), la malediction s'echappe en un souffle grave
+    shatter = layer((0, src(BFH_ + 'bfh1_breaking_03.ogg'), 0), (0.01, cut(src('100-cc0-sfx/*/dishes_02.ogg'), 0, 0.6), -4),
+                    (0.02, semis(src('40-cc0-water-splash-slime-sfx/*/splash_10.ogg'), -3), -8))
+    curse = env(lp(shade(13, -4), 3000), 0.08, 0.3, 0.6)
+    write(m, 'eclat', layer((0, shatter, 0), (0.1, curse, -5), (0.15, env(soul(4, 0.9, 3), 0.1, 0.2, 0.5), -10)), 'impact')
+
+    # rituel (2,2 s) : psalmodie grave qui monte, puis le souffle du sort part
+    x = layer((0, swell(chant(rng, 2.0), 1.4), 0), (1.15, hp(speed(src('swishes-sound-pack/*swish-13.wav'), 0.55), 250), -4),
+              (1.2, env(soul(0, 0.9, 5), 0.05, 0.3, 0.5), -8))
+    write(m, 'rituel', x, 'charge', wet_db=-7)
+
+    # soin (1,4 s) : souffle d'ame bienfaisant (voix aigues douces) et sable qui s'ecoule
+    x = layer((0, env(soul(3, 1.3, 10), 0.2, 0.6, 0.6), 0), (0.1, env(hp(shade(10, 4), 600), 0.15, 0.4, 0.6), -6),
+              (0.2, env(hp(region(SAND, 3.0, 1.2), 2000), 0.3, 0.4, 0.5), -12))
+    write(m, 'soin', x, 'charge')
+
+    # pas (4) : pied bande qui frotte le sable
+    for v in range(4):
+        x = layer((0, sand_step(v * 3 + 3), 0), (0.01, wrap(rng, v, 0.25, 2), -10))
+        write(m, f'pas{v + 1}', x, 'pas', room=None)
+
+    # cri (2) : rale etouffe sous les bandelettes
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, lp(cut(shade(2 + v * 4, -2), 0, 0.7, 0.005, 0.25), 2800), 0), (0.03, wrap(rng, v + 1, 0.3), -9)), 'voix')
+
+    # mort (2,4 s) : long gemissement qui s'eteint, les bandes retombent, le corps s'effondre
+    x = layer((0, env(glide(lp(shade(9, -3), 3000), 1.0, 0.75), 0.02, 0.8, 1.0), 0), (0.4, wrap(rng, 3, None, -3), -6),
+              (1.1, src('skeletonsfxshortpack/*skeleton2sfx_0.wav'), -5), (1.15, sand_step(10), -5), (0.3, env(soul(1, 1.8, 6), 0.1, 0.6, 1.0), -9))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : murmure de priere et bandes qui frottent
+    for v in range(2):
+        x = layer((0, lp(chant(rng, 1.8, -5), 2500), -4), (0.5, wrap(rng, v, 0.4, -2), -10))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+def swish(rng, i, rate=1.0):
+    return hp(speed(src('swishes-sound-pack/*swish-%d.wav' % (1 + i % 13)), rate), 150)
+
+
+BFH_ = '75-cc0-breaking-falling-hit-sfx/*/'
+
+# ------------------------------------------------------------------------------------------------ Pharaos (boss, roi momifie)
+
+ROAR = 'cc0-deep-monster-roar/monster_roar.wav'
+METAL = '100-cc0-sfx/*/'
+
+
+def royal_roar(rng, dur, st=-2.0, start=0.1):
+    """Rugissement royal : vrai rugissement grave dans une cage d'os creuse, double, avec un souffle d'ame dessus."""
+    r = cut(semis(region(ROAR, start, dur + 0.4), st), 0, dur, 0.01, dur * 0.45)
+    r = doubler(hollow(r, 300), rng, voices=2, cents=25, spread_ms=20, gain_db=-5)
+    return layer((0, r, 0), (0.05, env(soul(2, dur * 0.9, 3), 0.1, dur * 0.3, dur * 0.5), -9))
+
+
+def heavy_thud(st=-4.0):
+    return lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), st), 1100), 80, 6)
+
+
+def sand_burst(rng, dur=0.8, g=0.0):
+    grains = env(hp(region(SAND, rng.uniform(1.0, 4.0), dur), 400), 0.005, dur * 0.2, dur * 0.7)
+    return layer((0, grains, g), (0.02, lp(cut(src(BFH_ + 'bfh1_rock_falling_05.ogg'), 0, dur), 2500), g - 8))
+
+
+def gong_rise(dur):
+    """Gong frappe a l'envers (montee) : charge royale."""
+    g = reverse(cut(semis(src(METAL + 'gong_01.ogg'), -5), 0, dur, 0.002, 0.3))
+    return env(g, 0.2, dur, 0.02)
+
+
+def pharaos(rng):
+    from engine import reverse  # noqa: F401
+    m = 'pharaos'
+    # rugissement (2,6 s) : reveil du roi, rugissement royal + os qui claquent + coup sourd
+    x = layer((0, royal_roar(rng, 2.3), 0), (0, heavy_thud(-5), -4), (0.1, rattle(rng, 1.2, 24, -10, accel=0.5), 0),
+              (0.0, env(semis(src(METAL + 'gong_02.ogg'), -7), 0.005, 0.4, 1.4), -14))
+    write(m, 'rugissement', x, 'voix', wet_db=-7)
+
+    # khopesh (2) : la lame courbe tranche (souffle lourd + acier) avec un sillage d'ame
+    for v in range(2):
+        blade = cut(src(SWORD_ + 'sword.%d.ogg' % (3 + v * 4)), 0, 0.5)
+        ring = env(semis(src(RPG + 'metal-ringing.wav'), -3 + v), 0.002, 0.05, 0.5)
+        x = layer((0, swish(rng, 6 + v, 0.75), 0), (0.0, blade, -3), (0.02, ring, -16), (0.05, env(soul(v, 0.6, 9), 0.05, 0.1, 0.4), -12),
+                  (0.08, sand_burst(rng, 0.35), -12))
+        write(m, f'khopesh{v + 1}', x, 'attaque')
+
+    # choc (1,5 s) : le roi frappe le sol, le desert tremble
+    x = layer((0, heavy_thud(-6), 0), (0, src('deep-bone-crackbreak-sfx/*Deep Break 4.wav'), -6), (0.01, src(BFH_ + 'bfh1_rock_hit_01.ogg'), -6),
+              (0.02, sand_burst(rng, 1.1), -2), (0.05, rattle(rng, 0.6, 22, -10, accel=0.4), 0),
+              (0.03, env(lp(semis(src(BFH_ + 'bfh1_rock_falling_04.ogg'), -9), 300), 0.05, 0.3, 0.8), -3))
+    write(m, 'choc', x, 'impact', wet_db=-7)
+
+    # tourbillon (1 s) : un tour de lame (joue 3 fois de suite) : souffle circulaire, sable souleve
+    x = layer((0, glide(swish(rng, 9, 0.7), 0.95, 1.1), 0), (0.25, swish(rng, 4, 0.8), -3), (0.05, sand_burst(rng, 0.8), -8),
+              (0.1, env(lp(region('wind-whoosh-loop/*wind woosh loop.ogg', 1.0, 0.8), 3000), 0.15, 0.2, 0.4), -10))
+    write(m, 'tourbillon', x, 'attaque')
+
+    # cranes (1,4 s) : l'ankh se charge de gemissements, puis trois cranes hurlants partent (0,5 / 0,65 / 0,8 s)
+    charge = swell(layer((0, soul(3, 0.6, 5), 0), (0, hp(cut(shade(8, 3), 0, 0.6), 300), -4)), 0.5)
+    shots = [(0.5 + 0.15 * k, layer((0, hp(speed(src(RPG + 'swing%s.wav' % ('', '2', '3')[k]), 0.8), 300), 0),
+                                    (0, env(glide(soul(k + 1, 0.6, 8), 1.0, 1.15), 0.01, 0.1, 0.45), -4)), -2 * k) for k in range(3)]
+    write(m, 'cranes', layer((0, charge, -4), *shots, (0.5, rattle(rng, 0.3, 24, -12), 0)), 'attaque')
+
+    # explosion (1 s) : le crane eclate (os fracasse + souffle d'ame qui s'echappe)
+    x = layer((0, src('deep-bone-crackbreak-sfx/*Deep Break 6.wav'), -2), (0, cut(src(BFH_ + 'bfh1_breaking_03.ogg'), 0, 0.5), -4),
+              (0.01, rattle(rng, 0.4, 30, -6, accel=0.3), 0), (0.03, env(glide(lp(soul(4, 0.8, 4), 4000), 1.0, 0.8), 0.01, 0.15, 0.6), -6),
+              (0.02, sand_burst(rng, 0.5), -10))
+    write(m, 'explosion', x, 'impact')
+
+    # sables (2,2 s) : le sol se liquefie : sable qui s'ecoule et aspire, grondement, glouglous etouffes
+    flow = layer(*[(0.15 * k, env(lp(region(SAND, rng.uniform(1.0, 5.0), 0.7), 3500), 0.1, 0.2, 0.4), -3 - k % 3) for k in range(10)])
+    rumble = env(lowshelf(lp(semis(src(BFH_ + 'bfh1_rock_falling_05.ogg'), -12), 250), 70, 6), 0.1, 0.8, 1.0)
+    gulp = layer(*[(0.4 + 0.35 * k, lp(semis(src('25-cc0-mud-sfx/*/mud_0%d.ogg' % (1 + k % 3)), -9), 700), -8) for k in range(4)])
+    write(m, 'sables', env(layer((0, flow, 0), (0, rumble, -2), (0, gulp, 0)), 0.01, 1.4, 0.7), 'ambiance', wet_db=-8)
+
+    # obelisques (0,9 s) : un pic d'os jaillit du sol (pierre qui eclate, os qui craque, sable projete)
+    x = layer((0, cut(src(BFH_ + 'bfh1_rock_breaking_02.ogg'), 0, 0.5), 0), (0.0, cut(semis(src('deep-bone-crackbreak-sfx/*Deep Break 2.wav'), 2), 0, 0.5), -4),
+              (0.01, sand_burst(rng, 0.6), -4), (0.03, rattle(rng, 0.25, 30, -10), 0))
+    write(m, 'obelisques', x, 'impact')
+
+    # reveil (2,6 s) : psalmodie royale qui monte, a 1,3 s les morts sortent du sable (eruption, os, gong)
+    x = layer((0, swell(chant(rng, 1.5, -6), 1.2), 0), (0, gong_rise(1.3), -6), (1.3, heavy_thud(-5), -3), (1.3, sand_burst(rng, 1.2), 0),
+              (1.32, rattle(rng, 1.0, 26, -6, accel=0.5), 0), (1.3, env(semis(src(METAL + 'gong_02.ogg'), -6), 0.002, 0.3, 1.0), -10))
+    write(m, 'reveil', x, 'charge', wet_db=-6)
+
+    # jugement (2,8 s) : le soleil d'ame se charge (choeur, gong qui monte, cloche), a 1,2 s il se dechaine
+    choir = doubler(swell(chant(rng, 1.4, -2), 1.1), rng, voices=2, cents=30, spread_ms=30, gain_db=-4)
+    x = layer((0, choir, 0), (0, gong_rise(1.2), -3), (0.0, env(semis(src(METAL + 'bell_03.ogg'), -5), 0.3, 0.6, 0.6), -12),
+              (1.15, hp(speed(src('swishes-sound-pack/*swish-13.wav'), 0.5), 200), -3), (1.2, env(semis(src(METAL + 'bell_01.ogg'), -3), 0.002, 0.3, 1.2), -6),
+              (1.2, env(soul(0, 1.4, 6), 0.02, 0.4, 0.9), -6))
+    write(m, 'jugement', x, 'charge', wet_db=-5)
+
+    # rayon (2) : la colonne de lumiere s'abat (claquement, cloche, souffle d'ame, sable brule)
+    for v in range(2):
+        crack = cut(hp(src(SFX2_ + 'sfx100v2_thunder_01.ogg'), 300), 0, 0.35, 0.001, 0.15)
+        x = layer((0, crack, -2), (0, env(semis(src(METAL + 'bell_0%d.ogg' % (1 + 2 * v)), 2), 0.002, 0.15, 0.8), -6),
+                  (0.01, env(soul(v + 2, 0.9, 10), 0.01, 0.2, 0.6), -6), (0.02, sand_burst(rng, 0.6), -6), (0.0, heavy_thud(-2), -8))
+        write(m, f'rayon{v + 1}', x, 'impact')
+
+    # pas (4) : pas lourds du roi (pied bande sur le sable, cliquetis d'or et d'os)
+    for v in range(4):
+        x = layer((0, heavy_thud(-3 - v * 0.5), -4), (0, sand_step(v * 2 + 1), 0), (0.02, cut(semis(src('80-cc0-rpg-sfx/*item_coins_0%d.ogg' % (1 + v % 3)), -2), 0, 0.15), -16),
+                  (0.01, wrap(rng, v, 0.2, -3), -12))
+        write(m, f'pas{v + 1}', x, 'pas', room=None)
+
+    # cri (2) : rugissement bref de douleur
+    for v in range(2):
+        r = hollow(cut(semis(src(CREA2 + 'roar_0%d.ogg' % (4 + v)), -3), 0, 0.85, 0.005, 0.3), 320)
+        write(m, f'cri{v + 1}', layer((0, r, 0), (0.02, rattle(rng, 0.3, 24, -12), 0)), 'voix')
+
+    # mort (3,2 s) : long rugissement qui s'eteint, choeur d'ames qui s'echappe, le roi s'effondre en os et sable
+    x = layer((0, env(glide(royal_roar(rng, 1.8, -3, 0.3), 1.0, 0.8), 0.01, 0.6, 1.2), 0), (0.4, env(chant(rng, 2.0, 2), 0.3, 0.8, 1.0), -10),
+              (0.5, env(soul(1, 2.2, 5), 0.2, 0.8, 1.2), -8), (1.1, src('skeletonsfxshortpack/*skeleton2sfx_0.wav'), -3),
+              (1.1, heavy_thud(-6), -4), (1.15, rattle(rng, 1.0, 22, -6, accel=0.3), 0), (1.6, sand_burst(rng, 1.4), -4),
+              (1.12, cut(semis(src(METAL + 'metal_04.ogg'), -3), 0, 0.6), -12))
+    write(m, 'mort', x[:int(3.4 * 44100)], 'mort', wet_db=-6)
+
+    # ambiance (2) : murmure de priere royale, sable qui s'ecoule, or qui tinte
+    for v in range(2):
+        x = layer((0, lp(chant(rng, 2.0, -6 + v), 2500), -3), (0.4, env(hp(region(SAND, 2.0 + v, 1.4), 1500), 0.4, 0.4, 0.6), -14),
+                  (1.2, cut(src('80-cc0-rpg-sfx/*item_coins_0%d.ogg' % (2 + v)), 0, 0.3), -18))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+SWORD_ = '20-sword-sound-effects-attacks-and-clashes/*/'
+
+
+MOBS = {'chacalos': chacalos, 'desert': commun, 'sablarcos': sablarcos, 'scorpios': scorpios, 'vautros': vautros, 'embaumos': embaumos, 'pharaos': pharaos}

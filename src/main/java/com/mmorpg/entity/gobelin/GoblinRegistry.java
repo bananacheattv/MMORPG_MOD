@@ -121,12 +121,32 @@ public final class GoblinRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_AMBIENT = sound("gobelin_artificier.ambiance");
     public static final DeferredItem<SpawnEggItem> ARTIFICIER_EGG = ITEMS.registerItem("gobelin_artificier_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ARTIFICIER.get())));
 
+    // ---------------------------------------------------------------------------------------------- Chef de guerre gobelin (boss)
+    public static final DeferredHolder<EntityType<?>, EntityType<GobelinChefDeGuerreEntity>> CHEF =
+            ENTITIES.registerEntityType("gobelin_chef_de_guerre", GobelinChefDeGuerreEntity::new, MobCategory.MONSTER, b -> b.sized(1.5F, 2.5F).clientTrackingRange(24).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_ROAR = sound("gobelin_chef_de_guerre.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_AXE = sound("gobelin_chef_de_guerre.hache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_IMPACT = sound("gobelin_chef_de_guerre.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_SLAM = sound("gobelin_chef_de_guerre.fracas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_ERUPT = sound("gobelin_chef_de_guerre.eruption");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_CHARGE = sound("gobelin_chef_de_guerre.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_HORN = sound("gobelin_chef_de_guerre.cor");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_BARRAGE = sound("gobelin_chef_de_guerre.bombardement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_WHISTLE = sound("gobelin_chef_de_guerre.sifflement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_LEAP = sound("gobelin_chef_de_guerre.bond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_LAND = sound("gobelin_chef_de_guerre.atterrissage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_HURT = sound("gobelin_chef_de_guerre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_DEATH = sound("gobelin_chef_de_guerre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHEF_AMBIENT = sound("gobelin_chef_de_guerre.ambiance");
+    public static final DeferredItem<SpawnEggItem> CHEF_EGG = ITEMS.registerItem("gobelin_chef_de_guerre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CHEF.get())));
+
     static {
         ModEntities.SPAWNABLE.put("gobelin_cogneur", COGNEUR);
         ModEntities.SPAWNABLE.put("gobelin_surineur", SURINEUR);
         ModEntities.SPAWNABLE.put("gobelin_archer", ARCHER);
         ModEntities.SPAWNABLE.put("gobelin_chaman", CHAMAN);
         ModEntities.SPAWNABLE.put("gobelin_artificier", ARTIFICIER);
+        ModEntities.SPAWNABLE.put("gobelin_chef_de_guerre", CHEF);
     }
 
     private GoblinRegistry() {
@@ -181,6 +201,12 @@ public final class GoblinRegistry {
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .add(Attributes.ARMOR, 2)
                 .build());
+        event.put(CHEF.get(), com.mmorpg.entity.boss.RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2400)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.STEP_HEIGHT, 1.2)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -190,6 +216,7 @@ public final class GoblinRegistry {
             event.accept(ARCHER_EGG.get());
             event.accept(CHAMAN_EGG.get());
             event.accept(ARTIFICIER_EGG.get());
+            event.accept(CHEF_EGG.get());
         }
     }
 }

@@ -84,6 +84,22 @@ MOBS = {
         'mort': [(0.0, 'embaumos/mort', 0.9)],
         'mort_ticks': 42,
     },
+    'pharaos': {
+        'attaques': {
+            2: [(2.0, 'pharaos/rugissement', 1.0)],
+            3: [(0.55, 'pharaos/khopesh1', 1.0)],
+            4: [(0.6, 'pharaos/tourbillon', 1.0), (0.6, 'pharaos/khopesh2', 0.6)],
+            5: [(0.0, 'pharaos/cranes', 1.0), (1.6, 'pharaos/explosion', 0.9), (1.9, 'pharaos/explosion', 0.7)],
+            6: [(0.8, 'pharaos/choc', 1.0), (0.8, 'pharaos/sables', 0.9)],
+            7: [(0.85, 'pharaos/choc', 1.0), (0.95, 'pharaos/obelisques', 0.8), (1.3, 'pharaos/obelisques', 0.7), (1.7, 'pharaos/obelisques', 0.6)],
+            8: [(0.0, 'pharaos/reveil', 1.0)],
+            9: [(0.0, 'pharaos/jugement', 1.0), (2.5, 'pharaos/rayon1', 0.9), (2.75, 'pharaos/rayon2', 0.8), (3.0, 'pharaos/rayon1', 0.7)],
+        },
+        'debut': [(0.2, 'pharaos/ambiance1', 0.6)],
+        'degats': [(0.0, 'pharaos/cri1', 0.9)],
+        'mort': [(0.0, 'pharaos/mort', 1.0)],
+        'mort_ticks': 55,
+    },
 }
 
 
@@ -102,9 +118,9 @@ def main(key, out, log):
     events = []
     with open(log, encoding='utf-8', errors='replace') as f:
         for line in f:
-            m = re.search(r'\[DESSND\] (\d+) (attaque (\d+)|mort)', line)
+            m = re.search(r'\[DESSND\] (\d+) (attaque (\d+)|mort|degats)', line)
             if m:
-                events.append((int(m.group(1)), int(m.group(3)) if m.group(3) else -1))
+                events.append((int(m.group(1)), int(m.group(3)) if m.group(3) else -2 if m.group(2) == 'degats' else -1))
     shots = os.path.join(RACINE, 'docs', 'screens', f'desert_{key}')
     frames = sorted(glob.glob(os.path.join(shots, f'showcase_{key}_f*.png')))
     if not frames:
@@ -124,9 +140,12 @@ def main(key, out, log):
             track[i:i + n] += x[:n]
 
     attacks = 0
+    hurt = None
     for tick, anim in events:
         t = (tick - FIRST_FRAME_TICK) / 20.0
-        if anim >= 0:
+        if anim == -2:
+            hurt = t
+        elif anim >= 0:
             attacks += 1
             for off, name, vol in cfg['attaques'].get(anim, []):
                 put(t + off, name, vol)
@@ -134,7 +153,8 @@ def main(key, out, log):
             for off, name, vol in cfg['mort']:
                 put(t + off, name, vol)
             put(t + cfg['mort_ticks'] / 20.0, 'desert/effondrement', 1.0)
-    hurt = (START + attacks * GAP - FIRST_FRAME_TICK) / 20.0
+    if hurt is None:
+        hurt = (START + attacks * GAP - FIRST_FRAME_TICK) / 20.0
     for off, name, vol in cfg['degats']:
         put(hurt + off, name, vol)
     for off, name, vol in cfg['debut']:

@@ -37,12 +37,20 @@ PAGES = [
     # gobelins, armes, arcs
     'goblins-sound-pack', 'goblin-cackle', 'goblin-scream', 'goblin-death', 'goblin-breathing', '20-sword-sound-effects-attacks-and-clashes',
     '3-melee-sounds', '80-cc0-rpg-sfx', '50-rpg-sound-effects', 'rpg-sound-pack', 'archers-shooting', 'arrow-hit-twang', 'bow-arrow-shot',
-    'fleshy-fight-sounds', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
+    'fleshy-fight-sounds',
+    # electricite, orage, rapaces
+    'electric-buzz', 'electricity-game-sound-pack', 'electricity-sound-effects-0', 'force-field-electric-hum', 'sfx-circuit-breaker',
+    'thunder', 'thunder-very-close-rain-01', 'rain-long-thunder', 'bald-eagle-screams', 'osprey-sound', 'crow-caw', 'crow', 'vulture-imitation', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
+    # famille de feu (flammes, lave, roche, rires, corbeaux, reptiles, molosses)
+    'fireplace-sound-loop', 'fire-crackling', 'catching-fire', 'flare-ignition', 'fire-staff-sound-effects', 'fireball-1',
+    'chunky-explosion', 'explosion-0', 'muffled-distant-explosion', 'bubble-sound-effects', 'sand-spell', 'alien-sounds-0',
+    'breaking-rock', 'cave-in', 'moving-boulder', 'evil-laugh', 'sinister-laugh', 'evil-laughter', 'crows-singing',
+    't-rex-calls', 'small-dino-raspy-calls', 'big-scary-troll-sounds', 'retro-monster-roar', 'dog-sounds', 'dog-barking-mono',
+    'bear-growls', 'gorilla-sounds',
     # famille des glaces (neige, glace, vent, cerf, yeti, ours, rapaces)
     '4-dry-snow-steps', '41-snow-shoe-steps', '9-wet-snow-steps', 'walking-on-snow-sound', 'freeze-spell-0', 'ice-breakingshattering',
     'ice-spells', '25-sounds-from-avalanche-minigame', 'mild-wind-background-noise', 'space-winds', 'low-rumbling', 'horse-trotting',
-    'camel-groan', 'bear-growls', 'gorilla-sounds', 'big-scary-troll-sounds', 'small-dino-raspy-calls', 'birdcricketfrog-and-mosquito-sounds',
-    'crow-caw', 'bat-screeches',
+    'camel-groan', 'birdcricketfrog-and-mosquito-sounds', 'bat-screeches',
 ]
 SECTION = '## Sons des monstres'
 

@@ -38,7 +38,6 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Monster Sound Effects Pack** — Ogrebane — <https://opengameart.org/content/monster-sound-effects-pack>
 - **Monster Sound Effects 2** — Ogrebane — <https://opengameart.org/content/monster-sound-effects-2>
 - **Monster Sound Pack, Volume 1** — Ogrebane — <https://opengameart.org/content/monster-sound-pack-volume-1>
-- **CC0 Deep Monster Roar** — trazzz123 — <https://opengameart.org/content/cc0-deep-monster-roar>
 - **16 Monster Growls** — StarNinjas — <https://opengameart.org/content/16-monster-growls>
 - **Dog Growl** — bonebrah — <https://opengameart.org/content/dog-growl>
 - **Dog Snarl Grunt Grumble** — qubodup — <https://opengameart.org/content/dog-snarl-grunt-grumble>
@@ -72,19 +71,47 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Water Splash and sand footsteps** — Peludo — <https://opengameart.org/content/water-splash-and-sand-footsteps>
 - **Fantozzi's Footsteps (Grass/Sand & Stone)** — qubodup — <https://opengameart.org/content/fantozzis-footsteps-grasssand-stone>
 - **Different steps on wood, stone, leaves, gravel and mud** — TinyWorlds — <https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud>
-- **Swishes Sound Pack** — artisticdude — <https://opengameart.org/content/swishes-sound-pack>
-- **Air whoosh** — pyranostudios — <https://opengameart.org/content/air-whoosh>
 - **Goblins Sound Pack** — artisticdude — <https://opengameart.org/content/goblins-sound-pack>
-- **20 Sword Sound Effects (Attacks and Clashes)** — StarNinjas — <https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes>
 - **3 Melee sounds** — remaxim — <https://opengameart.org/content/3-melee-sounds>
-- **80 CC0 RPG SFX** — rubberduck — <https://opengameart.org/content/80-cc0-rpg-sfx>
-- **50 RPG sound effects** — Kenney — <https://opengameart.org/content/50-rpg-sound-effects>
-- **RPG Sound Pack** — artisticdude — <https://opengameart.org/content/rpg-sound-pack>
+- **Electric Buzz** — themightyglider — <https://opengameart.org/content/electric-buzz>
+- **Electricity Game Sound Pack** — faxcorp — <https://opengameart.org/content/electricity-game-sound-pack>
+- **Electricity Sound Effects** — BMacZero — <https://opengameart.org/content/electricity-sound-effects-0>
+- **SFX - Circuit breaker** — CleytonKauffman — <https://opengameart.org/content/sfx-circuit-breaker>
+- **Rain + Long Thunder** — WuxiaScrub — <https://opengameart.org/content/rain-long-thunder>
+- **Crow caw** — zeroisnotnull — <https://opengameart.org/content/crow-caw>
+- **Crow** — fvcalderan — <https://opengameart.org/content/crow>
+- **Vulture Imitation** — AntumDeluge — <https://opengameart.org/content/vulture-imitation>
 - **Medieval sound effects - Weapon Textures** — MedicineStorm — <https://opengameart.org/content/medieval-sound-effects-weapon-textures>
 - **Short wind sound** — remaxim — <https://opengameart.org/content/short-wind-sound>
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
-- **100 CC0 SFX** — rubberduck — <https://opengameart.org/content/100-cc0-sfx>
 - **100 CC0 SFX #2** — rubberduck — <https://opengameart.org/content/100-cc0-sfx-2>
+- **Fireplace Sound loop** — PagDev — <https://opengameart.org/content/fireplace-sound-loop>
+- **Fire Crackling** — AntumDeluge — <https://opengameart.org/content/fire-crackling>
+- **Catching fire** — themightyglider — <https://opengameart.org/content/catching-fire>
+- **Flare ignition** — qubodup — <https://opengameart.org/content/flare-ignition>
+- **Fire Staff Sound Effects** — LEGIT Audio — <https://opengameart.org/content/fire-staff-sound-effects>
+- **Fireball** — diligentcircle — <https://opengameart.org/content/fireball-1>
+- **Chunky Explosion** — Joth — <https://opengameart.org/content/chunky-explosion>
+- **Explosion** — TinyWorlds — <https://opengameart.org/content/explosion-0>
+- **Muffled Distant Explosion** — NenadSimic — <https://opengameart.org/content/muffled-distant-explosion>
+- **Bubble Sound Effects** — BMacZero — <https://opengameart.org/content/bubble-sound-effects>
+- **Sand spell** — qubodup — <https://opengameart.org/content/sand-spell>
+- **Alien Sounds** — EZduzziteh — <https://opengameart.org/content/alien-sounds-0>
+- **Breaking Rock** — themightyglider — <https://opengameart.org/content/breaking-rock>
+- **Cave In** — StarNinjas — <https://opengameart.org/content/cave-in>
+- **Moving Boulder** — themightyglider — <https://opengameart.org/content/moving-boulder>
+- **Evil Laugh** — AntumDeluge — <https://opengameart.org/content/evil-laugh>
+- **Sinister Laugh** — WeaponGuy — <https://opengameart.org/content/sinister-laugh>
+- **Evil laughter** — qubodup — <https://opengameart.org/content/evil-laughter>
+- **Crows singing** — IgnasD — <https://opengameart.org/content/crows-singing>
+- **T-rex Calls** — CaveboyTup — <https://opengameart.org/content/t-rex-calls>
+- **Small Dino Raspy Calls** — CaveboyTup — <https://opengameart.org/content/small-dino-raspy-calls>
+- **Big scary troll sounds** — Darsycho — <https://opengameart.org/content/big-scary-troll-sounds>
+- **Retro Monster Roar** — greg300 — <https://opengameart.org/content/retro-monster-roar>
+- **Dog sounds** — pauliuw — <https://opengameart.org/content/dog-sounds>
+- **Dog barking mono** — HaelDB — <https://opengameart.org/content/dog-barking-mono>
+- **Bear Growls** — AntumDeluge — <https://opengameart.org/content/bear-growls>
+- **Gorilla Sounds** — AntumDeluge — <https://opengameart.org/content/gorilla-sounds>
 - **4 dry snow steps** — qubodup — <https://opengameart.org/content/4-dry-snow-steps>
 - **41 snow shoe steps** — qubodup — <https://opengameart.org/content/41-snow-shoe-steps>
 - **9 wet snow steps** — qubodup — <https://opengameart.org/content/9-wet-snow-steps>
@@ -98,10 +125,5 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Low Rumbling** — Musheran — <https://opengameart.org/content/low-rumbling>
 - **Horse Trotting** — EZduzziteh — <https://opengameart.org/content/horse-trotting>
 - **Camel Groan** — AntumDeluge — <https://opengameart.org/content/camel-groan>
-- **Bear Growls** — AntumDeluge — <https://opengameart.org/content/bear-growls>
-- **Gorilla Sounds** — AntumDeluge — <https://opengameart.org/content/gorilla-sounds>
-- **Big scary troll sounds** — Darsycho — <https://opengameart.org/content/big-scary-troll-sounds>
-- **Small Dino Raspy Calls** — CaveboyTup — <https://opengameart.org/content/small-dino-raspy-calls>
 - **Bird,cricket,frog and mosquito sounds** — Aj_ — <https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds>
-- **Crow caw** — zeroisnotnull — <https://opengameart.org/content/crow-caw>
 - **Bat Screeches** — AntumDeluge — <https://opengameart.org/content/bat-screeches>
