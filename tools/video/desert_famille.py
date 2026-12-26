@@ -72,6 +72,18 @@ MOBS = {
         'mort': [(0.0, 'vautros/mort', 0.9)],
         'mort_ticks': 40,
     },
+    'embaumos': {
+        'attaques': {
+            2: [(0.23, 'embaumos/crosse1', 1.0)],
+            3: [(0.55, 'embaumos/bandelettes', 1.0), (0.95, 'embaumos/entrave', 0.8)],
+            4: [(0.7, 'embaumos/jarre', 0.9), (1.3, 'embaumos/eclat', 1.0)],
+            5: [(0.0, 'embaumos/rituel', 1.0), (1.2, 'embaumos/soin', 1.0)],
+        },
+        'debut': [(0.3, 'embaumos/ambiance1', 0.6)],
+        'degats': [(0.0, 'embaumos/cri1', 0.9)],
+        'mort': [(0.0, 'embaumos/mort', 0.9)],
+        'mort_ticks': 42,
+    },
 }
 
 

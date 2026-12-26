@@ -48,7 +48,28 @@ final class ExtendedSkills {
                     }
                 }
             }
-            case "impact_vampirique", "jugement", "souffle_draconique", "implosion" -> {
+            case "impact_vampirique", "jugement" -> {
+                // Un tour complet arme tendue (animation SPIN_SLASH / SPIN_SLAM) : l'arc suit la lame, les coups tombent a la fin du tour.
+                boolean judge = s.id.equals("jugement");
+                int color = data.playerClass.color;
+                Fx.attach(level, FxKind.SPIN_ARC, p, Math.max(2.0, s.radius * 0.7), judge ? 0xFFD040 : 0xD02030, judge ? 9 : 8);
+                final double dmg = damage;
+                Scheduler.later(level, judge ? 9 : 7, () -> {
+                    if (!p.isAlive() || p.level() != level) return;
+                    Vec3 center = p.position();
+                    int hits = 0;
+                    for (LivingEntity e : SkillHelper.enemiesInRadius(p, center, s.radius)) {
+                        double amount = judge ? data.stats.get(Stat.DEF) * s.scaled(rank) : dmg;
+                        if (!RpgCombat.playerHit(p, e, amount, magic)) continue;
+                        hits++;
+                    }
+                    if (!judge && hits > 0) RpgPlayers.healPercent(p, .03 * Math.min(5, hits));
+                    Fx.spawn(level, judge ? FxKind.SHOCKWAVE : FxKind.RING, center, s.radius, color, 20);
+                    if (judge) Fx.spawn(level, FxKind.CRACKS, center, s.radius * 0.8, 0xFFC040, 26);
+                    level.sendParticles(ParticleTypes.SWEEP_ATTACK, center.x, center.y + 1, center.z, 5, s.radius * 0.4, 0.1, s.radius * 0.4, 0);
+                });
+            }
+            case "souffle_draconique", "implosion" -> {
                 Vec3 center = s.id.equals("implosion") ? SkillHelper.targetPoint(p, 20) : p.position();
                 var targets = s.id.equals("souffle_draconique") ? SkillHelper.enemiesInCone(p, s.radius, 40)
                         : SkillHelper.enemiesInRadius(p, center, s.radius);

@@ -208,6 +208,50 @@ public final class DesertParticles {
         }
     }
 
+    /** Poussiere maudite : derive lentement en montant, se dilate et s'effiloche (4 images). */
+    public static final class CurseDust extends SingleQuadParticle {
+        private final SpriteSet sprites;
+        private final float size0;
+
+        CurseDust(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites) {
+            super(level, x, y, z, xa, ya, za, sprites.first());
+            this.sprites = sprites;
+            this.xd = xa;
+            this.yd = ya + 0.01;
+            this.zd = za;
+            this.gravity = -0.003F;
+            this.friction = 0.9F;
+            this.hasPhysics = false;
+            this.lifetime = 22 + this.random.nextInt(18);
+            this.size0 = this.quadSize = 0.12F + this.random.nextFloat() * 0.12F;
+            this.roll = this.oRoll = this.random.nextFloat() * Mth.TWO_PI;
+            this.setSpriteFromAge(sprites);
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            this.setSpriteFromAge(sprites);
+            float t = (float) this.age / this.lifetime;
+            this.quadSize = size0 * (1.0F + 1.3F * t);
+            this.alpha = t > 0.6F ? (1.0F - t) / 0.4F : 1.0F;
+            this.oRoll = this.roll;
+            this.roll += 0.03F;
+        }
+
+        @Override
+        public SingleQuadParticle.Layer getLayer() {
+            return SingleQuadParticle.Layer.TRANSLUCENT;
+        }
+    }
+
+    public record CurseDustProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+        @Override
+        public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {
+            return new CurseDust(l, x, y, z, xa, ya, za, sprites);
+        }
+    }
+
     public record VenomDropProvider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(SimpleParticleType o, ClientLevel l, double x, double y, double z, double xa, double ya, double za, RandomSource r) {

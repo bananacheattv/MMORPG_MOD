@@ -27,6 +27,8 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
     private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
     private static final Identifier SOUL_ARROW = MMORPG.id("textures/entity/sablarcos/fleche_ame.png");
     private static final Identifier FEATHER = MMORPG.id("textures/entity/vautros/plume.png");
+    private static final Identifier BANDAGE = MMORPG.id("textures/entity/embaumos/bandelette.png");
+    private static final Identifier JAR = MMORPG.id("textures/entity/embaumos/jarre.png");
     private static final Identifier VENOM = MMORPG.id("textures/entity/scorpios/goutte.png");
     private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM_LIGHT = 0xB4F59A, VENOM_DARK = 0x2F9A48;
 
@@ -64,6 +66,23 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
+        if (s.kind == BoneShotEntity.JAR) {                     // vase canope qui tournoie, halo d'ame
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F, 0, FxDraw.col(SOUL, 0.35F)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(JAR), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F, s.ageInTicks * 0.45F, 0xFFFFFFFF));
+            super.submit(s, ps, out, camera);
+            return;
+        }
+        if (s.kind == BoneShotEntity.BANDAGE) {                 // ruban de lin oriente, ondulant
+            float len = 1.4F, w = 0.16F;
+            Vector3f tip = new Vector3f(s.dir).mul(len * 0.5F), tail = new Vector3f(s.dir).mul(-len * 0.5F);
+            Vector3f up = Math.abs(s.dir.y) > 0.95F ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0);
+            float wav = (float) Math.sin(s.ageInTicks * 1.3F) * 0.5F;
+            Vector3f side1 = new Vector3f(s.dir).cross(up).normalize().mul(w), side2 = new Vector3f(s.dir).cross(side1).normalize().mul(w * (0.6F + wav));
+            out.submitCustomGeometry(ps, FxDraw.translucent(BANDAGE), (p, b) -> arrow(b, p, tip, tail, side1, side2, 0xFFFFFFFF));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.3F, 0, FxDraw.col(SOUL, 0.5F)));
+            super.submit(s, ps, out, camera);
+            return;
+        }
         if (s.kind == BoneShotEntity.VENOM) {
             venom(s, ps, out, cam);
             super.submit(s, ps, out, camera);

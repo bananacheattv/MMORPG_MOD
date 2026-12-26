@@ -468,7 +468,83 @@ def vautros():
                                         (0.9, rattle(rng, 0.3, 25, gain=0.3, lo=1200, hi=2200))), rng, wet=0.35)
 
 
-ALL = {'commun': commun, 'chacalos': chacalos, 'sablarcos': sablarcos, 'scorpios': scorpios, 'vautros': vautros}
+# ------------------------------------------------------------------------------------------------ Embaumos
+def cloth(rng, dur, gain=1.0, f0=800, f1=3000):
+    """Lin qui claque / se deroule : bruit filtre en rafales rapides."""
+    n = int(dur * SR)
+    t = t_(dur)
+    flutter = 0.5 + 0.5 * np.sin(2 * np.pi * (18 + 10 * t / dur) * t) ** 2
+    return bp(rng.standard_normal(n), f0, f1) * flutter * np.sin(np.pi * t / dur) * gain
+
+
+def chant(rng, dur, notes, gain=1.0):
+    """Psalmodie d'ame : voix fantome sur une suite de notes graves (bourdon + melisme)."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    seg = dur / len(notes)
+    for i, f in enumerate(notes):
+        g = shape(ghost(rng, seg * 1.15, f, f * 1.02, voices=5, gain=1.0, breath=0.25, vib=4, formant=(500, 1200)), 0.05, seg * 0.4)
+        j = int(i * seg * SR)
+        out[j:j + len(g)] += g[:n - j]
+    drone = np.sin(2 * np.pi * notes[0] / 2 * t_(dur)) * 0.25 * np.sin(np.pi * t_(dur) / dur)
+    return (out + drone) * gain
+
+
+def embaumos():
+    rng = np.random.default_rng(53)
+    m = 'embaumos'
+    for v in range(2):
+        d = 0.6
+        n = int(d * SR)
+        save(m, f'crosse{v + 1}', mix(n, (0, whoosh(rng, 0.3, 500, 1800, 0.8)), (0.22, clack(rng, rng.uniform(500, 700), 1.0, dry=False)),
+                                      (0.22, thump(rng, 90, 0.2, 0.6)), (0.25, sand(rng, 0.25, 0.4))), rng, wet=0.12)
+    d = 0.7
+    n = int(d * SR)
+    save(m, 'bandelettes', mix(n, (0, cloth(rng, 0.25, 0.6)), (0.2, cloth(rng, 0.45, 1.0, 1200, 5000)), (0.2, whistle(rng, 0.4, 1600, 900, 0.3))), rng, wet=0.12)
+    d = 0.8
+    n = int(d * SR)
+    save(m, 'entrave', mix(n, (0, cloth(rng, 0.5, 0.9, 600, 2500)), (0.1, rattle(rng, 0.3, 40, gain=0.3)),
+                           (0.05, shape(ghost(rng, 0.6, 250, 220, voices=3, gain=0.4, breath=0.4), 0.05, 0.3))), rng, wet=0.15)
+    d = 0.6
+    n = int(d * SR)
+    save(m, 'jarre', mix(n, (0, whoosh(rng, 0.5, 700, 300, 0.7)), (0, gurgle(rng, 0.4, 15, 200, 500, 0.3))), rng, wet=0.12)
+    d = 1.2
+    n = int(d * SR)
+    t = t_(1.0)
+    shards = [(rng.uniform(0, 0.08), clack(rng, rng.uniform(2500, 4500), rng.uniform(0.3, 0.8), dry=True)) for _ in range(10)]
+    hiss = bp(rng.standard_normal(int(1.0 * SR)), 300, 1500) * np.exp(-t * 2.5) * 0.6
+    save(m, 'eclat', mix(n, (0, thump(rng, 140, 0.15, 0.6)), *shards, (0.05, hiss),
+                         (0.1, shape(ghost(rng, 0.9, 200, 140, voices=4, gain=0.5, breath=0.5), 0.05, 0.5))), rng, wet=0.2)
+    d = 2.2
+    n = int(d * SR)
+    save(m, 'rituel', mix(n, (0, chant(rng, 2.0, [146, 165, 146, 196, 175, 220], 0.8)), (1.1, whoosh(rng, 0.6, 300, 2500, 0.5))), rng, wet=0.35)
+    d = 1.4
+    n = int(d * SR)
+    t = t_(1.2)
+    shimmer = sum(np.sin(2 * np.pi * f * t) for f in (660, 880, 990, 1320)) * np.exp(-t * 2.2) * 0.15
+    save(m, 'soin', mix(n, (0, shimmer), (0, shape(ghost(rng, 1.2, 440, 660, voices=5, gain=0.6, breath=0.2), 0.05, 0.6)),
+                        (0.2, rattle(rng, 0.6, 30, 60, gain=0.35, lo=1200, hi=2600))), rng, wet=0.4)
+    for v in range(4):
+        d = 0.25
+        n = int(d * SR)
+        save(m, f'pas{v + 1}', mix(n, (0, clack(rng, rng.uniform(1000, 1500), 0.35, dry=True)), (0.0, cloth(rng, 0.2, 0.4, 400, 1800)),
+                                   (0.0, sand(rng, 0.15, 0.3))), rng, wet=0.05)
+    for v in range(2):
+        d = 0.7
+        n = int(d * SR)
+        save(m, f'cri{v + 1}', mix(n, (0, shape(ghost(rng, 0.6, rng.uniform(260, 300), rng.uniform(180, 200), voices=4, gain=0.8, breath=0.45), 0.01, 0.3)),
+                                   (0, rattle(rng, 0.3, 40, gain=0.4))), rng, wet=0.18)
+    d = 2.4
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, shape(ghost(rng, 1.8, 280, 110, voices=5, gain=0.8, breath=0.45, vib=3), 0.02, 1.0)), (0.3, cloth(rng, 0.8, 0.5, 400, 1500)),
+                        (0.6, rattle(rng, 0.6, 35, 6, gain=0.5)), (1.3, thump(rng, 70, 0.3, 0.7)), (1.35, rattle(rng, 0.7, 30, 5, gain=0.5))), rng, wet=0.3)
+    for v in range(2):
+        d = 2.0
+        n = int(d * SR)
+        save(m, f'ambiance{v + 1}', mix(n, (0, chant(rng, 1.6, [130 + 10 * v, 146, 130 + 10 * v], 0.35)), (1.2, cloth(rng, 0.5, 0.3))), rng, wet=0.35)
+
+
+ALL = {'commun': commun, 'chacalos': chacalos, 'sablarcos': sablarcos, 'scorpios': scorpios, 'vautros': vautros, 'embaumos': embaumos}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(ALL)):

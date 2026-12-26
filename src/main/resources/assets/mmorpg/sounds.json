@@ -1641,5 +1641,111 @@
         "name": "mmorpg:vautros/ambiance2"
       }
     ]
+  },
+  "embaumos.crosse": {
+    "subtitle": "subtitles.mmorpg.embaumos.crosse",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/crosse1"
+      },
+      {
+        "name": "mmorpg:embaumos/crosse2"
+      }
+    ]
+  },
+  "embaumos.bandelettes": {
+    "subtitle": "subtitles.mmorpg.embaumos.bandelettes",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/bandelettes"
+      }
+    ]
+  },
+  "embaumos.entrave": {
+    "subtitle": "subtitles.mmorpg.embaumos.entrave",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/entrave"
+      }
+    ]
+  },
+  "embaumos.jarre": {
+    "subtitle": "subtitles.mmorpg.embaumos.jarre",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/jarre"
+      }
+    ]
+  },
+  "embaumos.eclat": {
+    "subtitle": "subtitles.mmorpg.embaumos.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/eclat"
+      }
+    ]
+  },
+  "embaumos.rituel": {
+    "subtitle": "subtitles.mmorpg.embaumos.rituel",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/rituel"
+      }
+    ]
+  },
+  "embaumos.soin": {
+    "subtitle": "subtitles.mmorpg.embaumos.soin",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/soin"
+      }
+    ]
+  },
+  "embaumos.pas": {
+    "subtitle": "subtitles.mmorpg.embaumos.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/pas1"
+      },
+      {
+        "name": "mmorpg:embaumos/pas2"
+      },
+      {
+        "name": "mmorpg:embaumos/pas3"
+      },
+      {
+        "name": "mmorpg:embaumos/pas4"
+      }
+    ]
+  },
+  "embaumos.cri": {
+    "subtitle": "subtitles.mmorpg.embaumos.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/cri1"
+      },
+      {
+        "name": "mmorpg:embaumos/cri2"
+      }
+    ]
+  },
+  "embaumos.mort": {
+    "subtitle": "subtitles.mmorpg.embaumos.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/mort"
+      }
+    ]
+  },
+  "embaumos.ambiance": {
+    "subtitle": "subtitles.mmorpg.embaumos.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/ambiance1"
+      },
+      {
+        "name": "mmorpg:embaumos/ambiance2"
+      }
+    ]
   }
 }

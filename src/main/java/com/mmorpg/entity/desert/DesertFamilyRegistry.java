@@ -46,6 +46,8 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENOM_DROP = PARTICLES.register("desert_venin", () -> new SimpleParticleType(false));
     /** Bulle de venin qui gonfle et eclate (flaque). */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENOM_BUBBLE = PARTICLES.register("desert_bulle", () -> new SimpleParticleType(false));
+    /** Poussiere maudite (vase canope) qui se dilate et s'effiloche. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> CURSE_DUST = PARTICLES.register("desert_poussiere", () -> new SimpleParticleType(false));
     /** Le squelette d'un mob de la famille s'effondre en os. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_BONES_COLLAPSE = sound("desert.effondrement");
 
@@ -110,11 +112,28 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_AMBIENT = sound("vautros.ambiance");
     public static final DeferredItem<SpawnEggItem> VAUTROS_EGG = ITEMS.registerItem("vautros_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VAUTROS.get())));
 
+    // ---------------------------------------------------------------------------------------------- Embaumos
+    public static final DeferredHolder<EntityType<?>, EntityType<EmbaumosEntity>> EMBAUMOS =
+            ENTITIES.registerEntityType("embaumos", EmbaumosEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 2.0F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_HOOK = sound("embaumos.crosse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_BANDAGE = sound("embaumos.bandelettes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_BIND = sound("embaumos.entrave");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_JAR = sound("embaumos.jarre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_SHATTER = sound("embaumos.eclat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_RITUAL = sound("embaumos.rituel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_HEAL = sound("embaumos.soin");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_STEP = sound("embaumos.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_HURT = sound("embaumos.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_DEATH = sound("embaumos.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_AMBIENT = sound("embaumos.ambiance");
+    public static final DeferredItem<SpawnEggItem> EMBAUMOS_EGG = ITEMS.registerItem("embaumos_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EMBAUMOS.get())));
+
     static {
         ModEntities.SPAWNABLE.put("chacalos", CHACALOS);
         ModEntities.SPAWNABLE.put("sablarcos", SABLARCOS);
         ModEntities.SPAWNABLE.put("scorpios", SCORPIOS);
         ModEntities.SPAWNABLE.put("vautros", VAUTROS);
+        ModEntities.SPAWNABLE.put("embaumos", EMBAUMOS);
     }
 
     private DesertFamilyRegistry() {
@@ -161,6 +180,12 @@ public final class DesertFamilyRegistry {
                 .add(Attributes.FLYING_SPEED, 0.4)
                 .add(Attributes.FOLLOW_RANGE, 32)
                 .build());
+        event.put(EMBAUMOS.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 55)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.2)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -169,6 +194,7 @@ public final class DesertFamilyRegistry {
             event.accept(SABLARCOS_EGG.get());
             event.accept(SCORPIOS_EGG.get());
             event.accept(VAUTROS_EGG.get());
+            event.accept(EMBAUMOS_EGG.get());
         }
     }
 }
