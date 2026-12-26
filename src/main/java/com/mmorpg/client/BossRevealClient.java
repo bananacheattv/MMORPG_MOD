@@ -22,14 +22,14 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
- * Cinematique d'apparition d'un boss invoque a l'autel d'un donjon : la camera tourne autour de l'autel pendant le rituel
- * (cristaux, feu d'ames), puis s'approche quand le boss surgit et leve les yeux vers lui, avant de rendre la main au joueur.
+ * Cinematique d'apparition d'un boss de donjon : la camera tourne autour du centre de la salle pendant que le sol tremble
+ * (poussiere, eclats du sol), puis s'approche quand le boss surgit et leve les yeux vers lui, avant de rendre la main au joueur.
  * Pilotee a chaque image avec le temps reel ; le HUD est masque, les bandes de cinema encadrent la scene, ESPACE la saute.
  */
 @EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
 public final class BossRevealClient {
     public static final Identifier LAYER = MMORPG.id("boss_reveal");
-    /** Instant (secondes) ou le boss surgit : le rituel de l'autel dure 3 s. */
+    /** Instant (secondes) ou le boss surgit : le sol tremble d'abord 3 s. */
     private static final float RITUAL = 3.0F;
     private static final float OUTRO = 0.7F;
 
@@ -101,7 +101,7 @@ public final class BossRevealClient {
         }
         float a = Mth.clamp(t / RITUAL, 0F, 1F);
         float b = Mth.clamp((t - RITUAL) / Math.max(0.5F, duration - RITUAL - OUTRO), 0F, 1F);
-        // rituel : large plan qui tourne ; apparition : la camera s'approche et leve les yeux
+        // tremblement : large plan qui tourne ; apparition : la camera s'approche et leve les yeux
         double radius = t < RITUAL ? Mth.lerp(Ease.IN_OUT_CUBIC.apply(a), 13.5F, 9.5F) : Mth.lerp(Ease.IN_OUT_CUBIC.apply(b), 9.5F, 6.8F);
         double height = t < RITUAL ? Mth.lerp(Ease.IN_OUT_CUBIC.apply(a), 5.2F, 3.4F) : Mth.lerp(Ease.IN_OUT_CUBIC.apply(b), 3.4F, 1.6F);
         double az = azimuth0 + Math.toRadians(95) * Ease.IN_OUT_CUBIC.apply(Mth.clamp(t / (duration - OUTRO), 0F, 1F));
@@ -109,7 +109,7 @@ public final class BossRevealClient {
         Vec3 target = center.add(0, Mth.lerp(Ease.IN_OUT_CUBIC.apply(b), 0.6F, 2.6F), 0);
         Vec3 pos = center.add(Math.cos(az) * radius + Math.sin(t * 70F) * shake, height + Math.sin(t * 53F) * shake, Math.sin(az) * radius + Math.cos(t * 61F) * shake);
         // la camera ne traverse jamais un mur : elle s'arrete devant
-        // (le trace part de 3,5 blocs du centre : l'autel lui-meme est plein, on ne veut pas coller la camera contre lui)
+        // (le trace part de 3,5 blocs du centre : le boss occupe le centre, on ne veut pas coller la camera contre lui)
         Vec3 dir = pos.subtract(target).normalize();
         Vec3 from = target.add(dir.scale(3.5));
         var hit = mc.level.clip(new ClipContext(from, pos, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, camera));

@@ -39,7 +39,8 @@ function check(id, o) {
   for (let i = 0; i < GA.length; i++) if (GA[i] === 1) { const y = Math.floor(i / (GD * GW)) + GY0, z = Math.floor((i % (GD * GW)) / GW) + GZ0, x = i % GW + GX0; for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const j = I(x + a, y + b, z + c); if (b === 1 && GF[i] & 8 || GF[i] & 4) continue; if (j < 0 || GA[j] === 0) { leak++; lk = [x, y, z]; } } }
   if (leak) err.push(`fuite : ${leak} cases ouvertes sur le vide (ex. ${lk})`);
   const gates = META.trials.filter(t => t.g).map(t => t.g), boss = META.boss && META.boss.g;
-  if (META.altar && !/autel_invocation/.test(PAL[GA[I(...META.altar)]])) err.push('l\'autel du boss a ete efface');
+  // pas d'autel : le boss surgit au centre de la salle, qui doit rester degage (7 x 7 sur 10 de haut)
+  if (META.altar) { const [ax, ay, az] = META.altar; const busy = []; for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) for (let y = 0; y < 10; y++) if (K[GA[I(ax + x, ay + y, az + z)]] !== 0) busy.push(nm(PAL[GA[I(ax + x, ay + y, az + z)]]) + '@' + [x, y, z]); if (busy.length) err.push(`centre de la salle du boss encombre (${busy.length}) : ${busy.slice(0, 4)}`); }
   // chaque herse remplit bien son passage (un passage oublie resterait un mur plein une fois l'epreuve reussie)
   for (const [g, gb, t] of META.trials.filter(q => q.g).map(q => [q.g, q.gb, q.t]).concat(boss ? [[boss, META.boss.gb, 'grande porte']] : [])) {
     let holes = 0;
@@ -92,7 +93,7 @@ function check(id, o) {
   if (boss) { const before = flood(starts, gates.filter((g, i) => i >= 0)); if (near(before, META.altar, 1)) err.push('l\'antre du boss est accessible sans ouvrir la grande porte'); open.push(boss); }
   else err.push('pas de grande porte');
   seen = flood(starts, open);
-  if (!META.altar || !near(seen, META.altar, 2)) err.push('autel inaccessible');
+  if (!META.altar || !near(seen, META.altar, 2)) err.push('centre de la salle du boss inaccessible');
   for (const c of META.chests) if (!near(seen, c, 2)) err.push('coffre inaccessible ' + c);
   for (const t of META.trials) for (const p of (t.x.spawn || [])) if (!near(seen, p, 0, 1)) err.push(`apparition hors sol : ${t.t} ${p}`);
   // aucune epreuve contournable : herse i fermee, toutes les autres ouvertes -> la suite doit rester fermee ou mener a une autre epreuve

@@ -19,7 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 
-/** Invocation des boss sur un Autel d'Invocation (ou par commande). */
+/** Apparition des boss : au centre de leur salle dans un donjon, sur un Autel d'Invocation ailleurs, ou par commande. */
 public final class BossManager {
     private BossManager() {
     }
@@ -60,6 +60,33 @@ public final class BossManager {
         }
         Scheduler.later(level, 60, () -> spawnBoss(level, type, key, altar.above(), summoner.getName().getString(), lvl));
         com.mmorpg.block.AltarBlock.activate(level, altar, 120);      // runes allumees, cristaux en rotation
+        return true;
+    }
+
+    /**
+     * Apparition naturelle dans l'antre d'un donjon, sans autel : le sol tremble et se souleve au centre de la salle, puis le boss surgit.
+     *
+     * @param center case libre au centre de la salle (hauteur des pieds)
+     */
+    public static boolean emerge(ServerLevel level, BlockPos center, String key, int lvl) {
+        EntityType<? extends Mob> type = typeFor(key);
+        if (type == null || !level.getEntitiesOfClass(RpgBoss.class, new AABB(center).inflate(48)).isEmpty()) return false;
+        com.mmorpg.dungeon.BossReveal.play(level, center);
+        var floor = level.getBlockState(center.below());
+        var dust = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, floor.isAir() ? net.minecraft.world.level.block.Blocks.STONE.defaultBlockState() : floor);
+        for (int t = 0; t < 60; t += 3) {
+            final int tt = t;
+            Scheduler.later(level, t, () -> {
+                double reach = 0.8 + tt * 0.06;                                      // la zone soulevee s'elargit jusqu'a l'apparition
+                var rnd = level.getRandom();
+                for (int i = 0; i < 6 + tt / 4; i++) {
+                    double a = rnd.nextDouble() * Math.PI * 2, r = Math.sqrt(rnd.nextDouble()) * reach;
+                    level.sendParticles(dust, center.getX() + 0.5 + Math.cos(a) * r, center.getY() + 0.1, center.getZ() + 0.5 + Math.sin(a) * r, 2, 0.1, 0.05 + tt * 0.004, 0.1, 0.12);
+                }
+                if (tt % 15 == 0) level.playSound(null, center, com.mmorpg.registry.ModSounds.BOOM.get(), SoundSource.HOSTILE, 0.35F + tt * 0.012F, 0.55F + tt * 0.004F);
+            });
+        }
+        Scheduler.later(level, 60, () -> spawnBoss(level, type, key, center, "", lvl));
         return true;
     }
 
@@ -113,7 +140,7 @@ public final class BossManager {
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(boss) < 96 * 96) {
                 Net.toPlayer(p, new Payloads.Notify(Payloads.Notify.BOSS, name.toUpperCase(java.util.Locale.ROOT),
-                        "Niveau " + lvl + " — invoqué par " + summonerName, 0xFF4040));
+                        "Niveau " + lvl + (summonerName.isEmpty() ? "" : " — invoqué par " + summonerName), 0xFF4040));
             }
         }
         return boss;
