@@ -1,0 +1,29 @@
+# -*- coding: utf-8 -*-
+"""Regenere les sons des monstres a partir des enregistrements reels (CC0) de tools/_sfx_cache.
+
+usage : python tools/fetch_mob_sfx_sources.py        (une fois : telecharge la banque)
+        python tools/mob_sfx/build.py [mob ...]       (sans argument : tous)
+Sorties : OGG Vorbis mono 44,1 kHz dans assets/mmorpg/sounds/<mob>/ (memes noms que sounds.json)."""
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import acide  # noqa: E402
+import desert  # noqa: E402
+import gobelin  # noqa: E402
+
+MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS}
+
+
+def main(names):
+    for name in names or MOBS:
+        if name not in MOBS:
+            raise SystemExit(f'mob inconnu : {name} (connus : {", ".join(MOBS)})')
+        MOBS[name](np.random.default_rng(sum(map(ord, name))))  # graine fixe : regeneration identique
+        print('sons ecrits :', name)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
