@@ -217,4 +217,72 @@ def gobelin_chaman(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman}
+# ------------------------------------------------------------------------------------------------ Gobelin artificier
+
+EXPLO = '100-cc0-sfx/*/explosion.ogg'
+STEAM = 'steam-release-sounds/steam_hisses/steam hisses - Marker #%d.wav'
+
+
+def fuse(rng, dur):
+    """Meche qui crepite : vrai chuintement de vapeur serre dans l'aigu + etincelles (arcs reels transposes vers le haut)."""
+    hiss = tremolo(hp(cut(src(STEAM % 1), 0.1, dur), 3000), 23, 0.35, rng)
+    sparks = scatter(rng, dur, [hp(cut(zap(k, 9), 0, 0.06, 0.001, 0.03), 2500) for k in range(4)], 18, -10)
+    return layer((0, hiss, 0), (0, sparks, 0), (0, hp(cut(crackle(dur), 0, dur), 2000), -12))
+
+
+def blast(rng, big=True):
+    """Explosion : vraie detonation enregistree, grave sous la couche de souffle, eclats et roulement."""
+    st = -4.0 if big else 3.0
+    crack = cut(hp(src(SFX2 + 'sfx100v2_thunder_01.ogg'), 200), 0, 0.6 if big else 0.3, 0.001, 0.15 if big else 0.1)
+    core = layer((0, semis(src(EXPLO), st), 0), (0, crack, -6 if big else -3))
+    if not big:
+        return layer((0, core, 0), (0.02, pebbles(rng, 0.35, 12, -14), 0), (0.0, cut(semis(src(ELEC + 'deathboom.wav'), 4), 0, 0.4, 0.001, 0.2), -10))
+    low = env(lowshelf(lp(semis(src(ELEC + 'deathboom.wav'), -5), 900), 80, 6), 0.001, 0.3, 1.0)
+    roll = cut(region('rain-long-thunder/*rain-thunder.ogg', 22.6, 1.4), 0, 1.3, 0.05, 0.7)
+    debris = layer((0, src(BFH + 'bfh1_rock_falling_04.ogg'), 0), (0.2, pebbles(rng, 0.8, 10, -8), 0))
+    return layer((0, core, 0), (0, low, -3), (0.06, lp(roll, 1500), -6), (0.05, debris, -8))
+
+
+def gobelin_artificier(rng):
+    m = 'gobelin_artificier'
+    # meche (1,1 s) : on allume la meche, elle crepite
+    lite = cut(src('80-cc0-rpg-sfx/*spell_fire_01.ogg'), 0, 0.35, 0.002, 0.2)
+    write(m, 'meche', layer((0, lite, -6), (0.05, fuse(rng, 1.0), 0)), 'detail')
+
+    # lancer (2) : souffle d'effort, la bombe part en tournoyant (meche qui siffle en s'eloignant)
+    for v in range(2):
+        tail = env(fuse(rng, 0.5), 0.01, 0.05, 0.4)
+        x = layer((0, cut(gob(6 + v * 4, 1), 0, 0.45, 0.003, 0.15), -2), (0.12, swish(3 + v * 5, 0.85), -3), (0.18, glide(tail, 1.0, 0.85), -12))
+        write(m, f'lancer{v + 1}', x, 'attaque')
+
+    # explosion (2) : grosse bombe
+    for v in range(2):
+        write(m, f'explosion{v + 1}', blast(rng, True)[:int(1.8 * 44100)], 'impact', wet_db=-6)
+
+    # petard (2) : bombettes de la grappe, claquement sec
+    for v in range(2):
+        write(m, f'petard{v + 1}', semis(blast(rng, False), 1.5 * v)[:int(0.8 * 44100)], 'impact')
+
+    # fiole (0,9 s) : la fiole se brise, le liquide eclabousse et commence a fumer
+    from acide import splash
+    x = layer((0, src(BFH + 'bfh1_glass_breaking_02.ogg'), 0), (0.01, cut(src(SFX2 + 'sfx100v2_glass_03.ogg'), 0, 0.5), -6),
+              (0.02, cut(splash(1), 0, 0.5), -5), (0.25, env(hp(cut(src(STEAM % 3), 0, 0.6), 1500), 0.08, 0.1, 0.4), -12))
+    write(m, 'fiole', x[:int(0.9 * 44100)], 'impact')
+
+    # gaz (1,8 s) : nuage corrosif qui s'etale en chuintant et bouillonne
+    hiss = layer((0, swell(lp(cut(src(STEAM % 4), 0, 0.9), 6000), 0.3), 0), (0.6, env(lp(cut(src(STEAM % 5), 0, 1.2), 5000), 0.3, 0.3, 0.6), -1))
+    bub = env(cut(src('swamp-environment-audio/*bubbling_2.ogg'), 0.3, 1.6), 0.2, 0.6, 0.8)
+    write(m, 'gaz', layer((0, hiss, 0), (0.15, semis(bub, 2), -6)), 'boucle')
+
+    # cri (2), mort (le gobelin tombe et sa derniere bombette eclate), ambiance (ricane et fait tinter ses fioles)
+    for v in range(2):
+        write(m, f'cri{v + 1}', cut(gob(1 + v * 7, 1.5), 0, 0.5, 0.003, 0.15), 'voix')
+    death = env(glide(gob(5, 0.5), 1.0, 0.72), 0.01, 0.4, 0.45)
+    write(m, 'mort', layer((0, death, 0), (0.62, body_thud(0), -6), (0.85, blast(rng, False), -6))[:int(1.5 * 44100)], 'mort')
+    clink = [cut(semis(src('rpg-sound-pack/*/bottle.wav'), s), 0, 0.3) for s in (0, 3)]
+    for v in range(2):
+        x = layer((0, gob(15 if v == 0 else 13, 1.5), 0), (0.35, clink[v], -12), (0.6, cut(fuse(rng, 0.3), 0, 0.3), -18))
+        write(m, f'ambiance{v + 1}', x[:int(1.1 * 44100)], 'ambiance')
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier}
