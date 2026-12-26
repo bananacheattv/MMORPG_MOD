@@ -27,7 +27,8 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
     private static final Identifier HOWL = MMORPG.id("textures/entity/chacalos/onde.png");
     private static final Identifier TARGET = MMORPG.id("textures/entity/sablarcos/cible.png");
     private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
-    private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2;
+    private static final Identifier POOL = MMORPG.id("textures/entity/scorpios/flaque.png");
+    private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM = 0x62D06A;
 
     public static class State extends EntityRenderState {
         int kind, life, seed;
@@ -62,6 +63,7 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == BoneHazardEntity.HOWL) howl(s, ps, out);
         else if (s.kind == BoneHazardEntity.ARROW_RAIN) rain(s, ps, out);
+        else if (s.kind == BoneHazardEntity.VENOM_POOL) pool(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -92,6 +94,21 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
                 BoneShotRenderer.arrow(b, p, tip, tail, s1, s2, FxDraw.colA(0xFFFFFF, fade));
             }
         });
+    }
+
+    /** Flaque de venin : s'etale d'un coup (eclaboussure), ondule lentement, palpite au rythme des pulsations, seche a la fin. */
+    private void pool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius * (0.3F + 0.7F * grow) * (0.85F + 0.15F * fade);
+        float pulse = 0.5F + 0.5F * Mth.cos((t % BoneHazardEntity.POOL_PULSE - 5) / BoneHazardEntity.POOL_PULSE * Mth.TWO_PI);
+        float rot = (s.seed % 7) * 0.9F + t * 0.004F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(POOL), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.8F * fade));
+            FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.7F + 0.04F * Mth.sin(t * 0.2F)), -rot * 1.3F + 1.0F, FxDraw.colA(0xFFFFFF, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.15F, 0, FxDraw.col(VENOM, (0.18F + 0.22F * pulse) * fade)));
     }
 
     private void howl(State s, PoseStack ps, SubmitNodeCollector out) {

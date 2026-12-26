@@ -42,6 +42,10 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SAND_PUFF = PARTICLES.register("desert_sable", () -> new SimpleParticleType(false));
     /** Eclat d'os qui saute, tournoie et rebondit au sol. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BONE_CHIP = PARTICLES.register("desert_eclat_os", () -> new SimpleParticleType(false));
+    /** Goutte de venin d'ame qui tombe et s'ecrase. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENOM_DROP = PARTICLES.register("desert_venin", () -> new SimpleParticleType(false));
+    /** Bulle de venin qui gonfle et eclate (flaque). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENOM_BUBBLE = PARTICLES.register("desert_bulle", () -> new SimpleParticleType(false));
     /** Le squelette d'un mob de la famille s'effondre en os. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_BONES_COLLAPSE = sound("desert.effondrement");
 
@@ -76,9 +80,25 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARCHER_AMBIENT = sound("sablarcos.ambiance");
     public static final DeferredItem<SpawnEggItem> SABLARCOS_EGG = ITEMS.registerItem("sablarcos_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SABLARCOS.get())));
 
+    // ---------------------------------------------------------------------------------------------- Scorpios
+    public static final DeferredHolder<EntityType<?>, EntityType<ScorpiosEntity>> SCORPIOS =
+            ENTITIES.registerEntityType("scorpios", ScorpiosEntity::new, MobCategory.MONSTER, b -> b.sized(1.3F, 0.9F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_CLAWS = sound("scorpios.pinces");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_STING = sound("scorpios.dard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_CHARGE = sound("scorpios.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_SPIT = sound("scorpios.crachat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_POOL = sound("scorpios.flaque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_SPIN = sound("scorpios.tourbillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_STEP = sound("scorpios.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_HURT = sound("scorpios.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_DEATH = sound("scorpios.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_AMBIENT = sound("scorpios.ambiance");
+    public static final DeferredItem<SpawnEggItem> SCORPIOS_EGG = ITEMS.registerItem("scorpios_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SCORPIOS.get())));
+
     static {
         ModEntities.SPAWNABLE.put("chacalos", CHACALOS);
         ModEntities.SPAWNABLE.put("sablarcos", SABLARCOS);
+        ModEntities.SPAWNABLE.put("scorpios", SCORPIOS);
     }
 
     private DesertFamilyRegistry() {
@@ -111,12 +131,21 @@ public final class DesertFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .build());
+        event.put(SCORPIOS.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 70)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 6)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(CHACALOS_EGG.get());
             event.accept(SABLARCOS_EGG.get());
+            event.accept(SCORPIOS_EGG.get());
         }
     }
 }

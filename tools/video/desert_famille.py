@@ -47,6 +47,18 @@ MOBS = {
         'mort': [(0.0, 'sablarcos/mort', 0.9)],
         'mort_ticks': 42,
     },
+    'scorpios': {
+        'attaques': {
+            2: [(0.3, 'scorpios/pinces1', 1.0)],
+            3: [(0.0, 'scorpios/cri1', 0.7), (0.4, 'scorpios/dard', 1.0)],
+            4: [(0.0, 'scorpios/charge', 0.9), (0.8, 'scorpios/crachat', 1.0), (1.3, 'scorpios/flaque', 0.9)],
+            5: [(0.4, 'scorpios/tourbillon', 1.0)],
+        },
+        'debut': [(0.3, 'scorpios/ambiance1', 0.6)],
+        'degats': [(0.0, 'scorpios/cri2', 0.9)],
+        'mort': [(0.0, 'scorpios/mort', 0.9)],
+        'mort_ticks': 40,
+    },
 }
 
 

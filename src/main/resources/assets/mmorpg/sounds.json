@@ -1274,5 +1274,103 @@
         "name": "mmorpg:sablarcos/ambiance2"
       }
     ]
+  },
+  "scorpios.pinces": {
+    "subtitle": "subtitles.mmorpg.scorpios.pinces",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/pinces1"
+      },
+      {
+        "name": "mmorpg:scorpios/pinces2"
+      }
+    ]
+  },
+  "scorpios.dard": {
+    "subtitle": "subtitles.mmorpg.scorpios.dard",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/dard"
+      }
+    ]
+  },
+  "scorpios.charge": {
+    "subtitle": "subtitles.mmorpg.scorpios.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/charge"
+      }
+    ]
+  },
+  "scorpios.crachat": {
+    "subtitle": "subtitles.mmorpg.scorpios.crachat",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/crachat"
+      }
+    ]
+  },
+  "scorpios.flaque": {
+    "subtitle": "subtitles.mmorpg.scorpios.flaque",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/flaque"
+      }
+    ]
+  },
+  "scorpios.tourbillon": {
+    "subtitle": "subtitles.mmorpg.scorpios.tourbillon",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/tourbillon"
+      }
+    ]
+  },
+  "scorpios.pas": {
+    "subtitle": "subtitles.mmorpg.scorpios.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/pas1"
+      },
+      {
+        "name": "mmorpg:scorpios/pas2"
+      },
+      {
+        "name": "mmorpg:scorpios/pas3"
+      },
+      {
+        "name": "mmorpg:scorpios/pas4"
+      }
+    ]
+  },
+  "scorpios.cri": {
+    "subtitle": "subtitles.mmorpg.scorpios.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/cri1"
+      },
+      {
+        "name": "mmorpg:scorpios/cri2"
+      }
+    ]
+  },
+  "scorpios.mort": {
+    "subtitle": "subtitles.mmorpg.scorpios.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/mort"
+      }
+    ]
+  },
+  "scorpios.ambiance": {
+    "subtitle": "subtitles.mmorpg.scorpios.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:scorpios/ambiance1"
+      },
+      {
+        "name": "mmorpg:scorpios/ambiance2"
+      }
+    ]
   }
 }

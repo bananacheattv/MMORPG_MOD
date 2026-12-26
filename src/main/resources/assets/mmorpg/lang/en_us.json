@@ -1084,5 +1084,17 @@
   "subtitles.mmorpg.sablarcos.pas": "Bones tread on sand",
   "subtitles.mmorpg.sablarcos.cri": "Sablarcos hurts",
   "subtitles.mmorpg.sablarcos.mort": "Sablarcos crumbles",
-  "subtitles.mmorpg.sablarcos.ambiance": "Sablarcos rattles"
+  "subtitles.mmorpg.sablarcos.ambiance": "Sablarcos rattles",
+  "entity.mmorpg.scorpios": "Scorpios",
+  "item.mmorpg.scorpios_spawn_egg": "Scorpios Spawn Egg",
+  "subtitles.mmorpg.scorpios.pinces": "Scorpios snaps its claws",
+  "subtitles.mmorpg.scorpios.dard": "Scorpios stings",
+  "subtitles.mmorpg.scorpios.charge": "Scorpios venom gurgles",
+  "subtitles.mmorpg.scorpios.crachat": "Scorpios spits venom",
+  "subtitles.mmorpg.scorpios.flaque": "Venom sizzles",
+  "subtitles.mmorpg.scorpios.tourbillon": "Scorpios spins",
+  "subtitles.mmorpg.scorpios.pas": "Bone legs click",
+  "subtitles.mmorpg.scorpios.cri": "Scorpios hisses",
+  "subtitles.mmorpg.scorpios.mort": "Scorpios curls up",
+  "subtitles.mmorpg.scorpios.ambiance": "Scorpios clicks"
 }
