@@ -1877,5 +1877,146 @@
         "name": "mmorpg:embaumos/ambiance2"
       }
     ]
+  },
+  "pharaos.rugissement": {
+    "subtitle": "subtitles.mmorpg.pharaos.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/rugissement"
+      }
+    ]
+  },
+  "pharaos.khopesh": {
+    "subtitle": "subtitles.mmorpg.pharaos.khopesh",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/khopesh1"
+      },
+      {
+        "name": "mmorpg:pharaos/khopesh2"
+      }
+    ]
+  },
+  "pharaos.choc": {
+    "subtitle": "subtitles.mmorpg.pharaos.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/choc"
+      }
+    ]
+  },
+  "pharaos.tourbillon": {
+    "subtitle": "subtitles.mmorpg.pharaos.tourbillon",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/tourbillon"
+      }
+    ]
+  },
+  "pharaos.cranes": {
+    "subtitle": "subtitles.mmorpg.pharaos.cranes",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/cranes"
+      }
+    ]
+  },
+  "pharaos.explosion": {
+    "subtitle": "subtitles.mmorpg.pharaos.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/explosion"
+      }
+    ]
+  },
+  "pharaos.sables": {
+    "subtitle": "subtitles.mmorpg.pharaos.sables",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/sables"
+      }
+    ]
+  },
+  "pharaos.obelisques": {
+    "subtitle": "subtitles.mmorpg.pharaos.obelisques",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/obelisques"
+      }
+    ]
+  },
+  "pharaos.reveil": {
+    "subtitle": "subtitles.mmorpg.pharaos.reveil",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/reveil"
+      }
+    ]
+  },
+  "pharaos.jugement": {
+    "subtitle": "subtitles.mmorpg.pharaos.jugement",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/jugement"
+      }
+    ]
+  },
+  "pharaos.rayon": {
+    "subtitle": "subtitles.mmorpg.pharaos.rayon",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/rayon1"
+      },
+      {
+        "name": "mmorpg:pharaos/rayon2"
+      }
+    ]
+  },
+  "pharaos.pas": {
+    "subtitle": "subtitles.mmorpg.pharaos.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/pas1"
+      },
+      {
+        "name": "mmorpg:pharaos/pas2"
+      },
+      {
+        "name": "mmorpg:pharaos/pas3"
+      },
+      {
+        "name": "mmorpg:pharaos/pas4"
+      }
+    ]
+  },
+  "pharaos.cri": {
+    "subtitle": "subtitles.mmorpg.pharaos.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/cri1"
+      },
+      {
+        "name": "mmorpg:pharaos/cri2"
+      }
+    ]
+  },
+  "pharaos.mort": {
+    "subtitle": "subtitles.mmorpg.pharaos.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/mort"
+      }
+    ]
+  },
+  "pharaos.ambiance": {
+    "subtitle": "subtitles.mmorpg.pharaos.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/ambiance1"
+      },
+      {
+        "name": "mmorpg:pharaos/ambiance2"
+      }
+    ]
   }
 }

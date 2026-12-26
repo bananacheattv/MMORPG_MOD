@@ -1159,5 +1159,22 @@
   "subtitles.mmorpg.embaumos.pas": "Linen robes drag",
   "subtitles.mmorpg.embaumos.cri": "Embaumos moans",
   "subtitles.mmorpg.embaumos.mort": "Embaumos unravels",
-  "subtitles.mmorpg.embaumos.ambiance": "Embaumos murmurs"
+  "subtitles.mmorpg.embaumos.ambiance": "Embaumos murmurs",
+  "entity.mmorpg.pharaos": "Pharaos, the Sand King",
+  "item.mmorpg.pharaos_spawn_egg": "Pharaos, the Sand King Spawn Egg",
+  "subtitles.mmorpg.pharaos.rugissement": "Pharaos roars",
+  "subtitles.mmorpg.pharaos.khopesh": "A khopesh cleaves the air",
+  "subtitles.mmorpg.pharaos.choc": "The ground shakes",
+  "subtitles.mmorpg.pharaos.tourbillon": "Blades whirl",
+  "subtitles.mmorpg.pharaos.cranes": "Soul skulls wail",
+  "subtitles.mmorpg.pharaos.explosion": "A soul skull bursts",
+  "subtitles.mmorpg.pharaos.sables": "Sands start to churn",
+  "subtitles.mmorpg.pharaos.obelisques": "Bone spikes erupt",
+  "subtitles.mmorpg.pharaos.reveil": "The dead rise",
+  "subtitles.mmorpg.pharaos.jugement": "The soul sun rises",
+  "subtitles.mmorpg.pharaos.rayon": "A soul ray strikes",
+  "subtitles.mmorpg.pharaos.pas": "Heavy footsteps",
+  "subtitles.mmorpg.pharaos.cri": "Pharaos growls",
+  "subtitles.mmorpg.pharaos.mort": "Pharaos crumbles to dust",
+  "subtitles.mmorpg.pharaos.ambiance": "Pharaos whispers a curse"
 }

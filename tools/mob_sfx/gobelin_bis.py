@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sons de la famille des gobelins (suite) : Gobelin artificier (bombes, fioles) et Chef de guerre gobelin (boss).
+"""Sons de la famille des gobelins (suite) : Chef de guerre gobelin (boss).
 
 Meme methode que gobelin.py : vraies voix de gobelin (goblins-sound-pack) et de monstre, explosions, feu, verre, metal et
 terre enregistres (CC0), transposes et superposes. Le chef de guerre a une voix tres grave (gobelin + rugissements de
@@ -13,7 +13,7 @@ FIRE = '80-cc0-rpg-sfx/*spell_fire_0%d.ogg'
 ROAR = '80-cc0-creature-sfx/*/roar_0%d.ogg'
 
 
-def blast(rng, st=0.0, big=True):
+def detonation(rng, st=0.0, big=True):
     """Explosion reelle : detonation, grondement, eboulis."""
     x = layer((0, semis(src('100-cc0-sfx/*/explosion.ogg'), st), 0),
               (0.0, lp(semis(src(SFX2 + 'sfx100v2_thunder_01.ogg'), st - 4), 900), -6 if big else -14),
@@ -25,32 +25,6 @@ def blast(rng, st=0.0, big=True):
 
 def fire(i, st=0.0):
     return semis(src(FIRE % (1 + i % 7)), st)
-
-
-# ------------------------------------------------------------------------------------------------ Gobelin artificier
-
-def gobelin_artificier(rng):
-    m = 'gobelin_artificier'
-    # meche (1,2 s) : la meche grésille (vapeur fine + crepitement de feu)
-    hiss = env(hp(src('steam-release-sounds/*Marker #3.wav'), 2500), 0.02, 0.6, 0.4)
-    write(m, 'meche', layer((0, hiss, -4), (0, cut(fire(4, 4), 0, 1.0), -6)), 'charge')
-    # lancer (2) : effort ricanant + souffle de la bombe qui tournoie
-    for v in range(2):
-        write(m, f'lancer{v + 1}', layer((0, gob(4 + v * 7, 1), -2), (0.12, swish(3 + v * 4, 0.8), 0)), 'attaque')
-    # explosion (2), petard (2) : grosse detonation ; petite explosion seche
-    for v in range(2):
-        write(m, f'explosion{v + 1}', cut(blast(rng, -1.5 * v, True), 0, 2.2, 0.003, 0.8), 'impact', wet_db=-7)
-        write(m, f'petard{v + 1}', cut(hp(blast(rng, 5 + 2 * v, False), 180), 0, 0.6), 'impact')
-    # fiole (verre qui eclate) et gaz (sifflement corrosif + bouillonnement)
-    write(m, 'fiole', layer((0, src(BFH + 'bfh1_glass_breaking_02.ogg'), 0), (0.02, cut(src('100-cc0-sfx/*/glass_03.ogg'), 0, 0.5), -6)), 'impact')
-    gas = env(lp(src('steam-release-sounds/*Marker #1.wav'), 6000), 0.1, 0.6, 0.8)
-    write(m, 'gaz', layer((0, gas, 0), (0.1, cut(src('boiling-water-loops/*', 0), 0, 1.2), -10)), 'detail')
-    for v in range(2):
-        write(m, f'cri{v + 1}', gob(1 + v * 6, 1.5), 'voix')
-    death = env(glide(gob(10, 1), 1.0, 0.75), 0.01, 0.35, 0.45)
-    write(m, 'mort', layer((0, death, 0), (0.55, body_thud(0), -6), (0.6, cut(src('100-cc0-sfx/*/glass_05.ogg'), 0, 0.3), -10)), 'mort')
-    for v in range(2):
-        write(m, f'ambiance{v + 1}', layer((0, gob(13 - v * 5, 2), 0), (0.3, cut(fire(2), 0, 0.4), -16)), 'ambiance')
 
 
 # ------------------------------------------------------------------------------------------------ Chef de guerre gobelin
@@ -101,7 +75,7 @@ def gobelin_chef_de_guerre(rng):
         write(m, f'sifflement{v + 1}', layer((0, w, 0), (0.1, swell(cut(fire(1 + v), 0, 0.9), 0.6), -12)), 'detail')
     # bond / atterrissage
     write(m, 'bond', layer((0, glide(chef_voice(9, -5), 0.95, 1.08), 0), (0.15, heavy_swing(5, 0.45), -4)), 'attaque')
-    boom = layer((0, body_thud(-8), 0), (0, src('deep-bone-crackbreak-sfx/*Deep Break 6.wav'), -5), (0.0, blast(rng, -6, True), -6),
+    boom = layer((0, body_thud(-8), 0), (0, src('deep-bone-crackbreak-sfx/*Deep Break 6.wav'), -5), (0.0, detonation(rng, -6, True), -6),
                  (0.02, env(lp(semis(src(BFH + 'bfh1_rock_falling_04.ogg'), -10), 300), 0.05, 0.4, 0.9), -2))
     write(m, 'atterrissage', cut(boom, 0, 2.0, 0.003, 0.7), 'impact', wet_db=-6)
     # cri (2), mort, ambiance
@@ -115,4 +89,4 @@ def gobelin_chef_de_guerre(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'gobelin_artificier': gobelin_artificier, 'gobelin_chef_de_guerre': gobelin_chef_de_guerre}
+MOBS = {'gobelin_chef_de_guerre': gobelin_chef_de_guerre}

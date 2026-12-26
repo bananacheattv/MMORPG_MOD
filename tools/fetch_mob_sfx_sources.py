@@ -37,7 +37,10 @@ PAGES = [
     # gobelins, armes, arcs
     'goblins-sound-pack', 'goblin-cackle', 'goblin-scream', 'goblin-death', 'goblin-breathing', '20-sword-sound-effects-attacks-and-clashes',
     '3-melee-sounds', '80-cc0-rpg-sfx', '50-rpg-sound-effects', 'rpg-sound-pack', 'archers-shooting', 'arrow-hit-twang', 'bow-arrow-shot',
-    'fleshy-fight-sounds', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
+    'fleshy-fight-sounds',
+    # electricite, orage, rapaces
+    'electric-buzz', 'electricity-game-sound-pack', 'electricity-sound-effects-0', 'force-field-electric-hum', 'sfx-circuit-breaker',
+    'thunder', 'thunder-very-close-rain-01', 'rain-long-thunder', 'bald-eagle-screams', 'osprey-sound', 'crow-caw', 'crow', 'vulture-imitation', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
 ]
 SECTION = '## Sons des monstres'
 
