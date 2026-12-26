@@ -27,7 +27,10 @@ public class EndShotEntity extends ThrowableProjectile {
     public static final int ORB = 0;
     /** Orbe de neant du Necrith : sans gravite, tete chercheuse qui tourne mal (on l'esquive de cote), petit eclat a l'impact. */
     public static final int SEEKER = 1;
-    private static final double[] GRAVITY = {0.006, 0.0};
+    /** Rocher du Golith : lance en cloche, tournoie, se fracasse a l'impact (degats de zone, eclats). */
+    public static final int BOULDER = 2;
+    public static final double BOULDER_GRAVITY = 0.05;
+    private static final double[] GRAVITY = {0.006, 0.0, BOULDER_GRAVITY};
     private @org.jspecify.annotations.Nullable LivingEntity target;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(EndShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
@@ -112,8 +115,28 @@ public class EndShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         if (kind() == ORB) burst(level, result);
+        else if (kind() == BOULDER) shatter(level, result);
         else fizzle(level, result.getLocation());
         this.discard();
+    }
+
+    /** Le rocher se fracasse : degats de zone (hors cible directe, deja touchee), eclats d'obsidienne, poussiere. */
+    private void shatter(ServerLevel level, HitResult result) {
+        Vec3 c = result.getLocation();
+        level.playSound(null, c.x, c.y, c.z, EndFamilyRegistry.SND_GOL_ROCK.get(), SoundSource.HOSTILE, 1.6F, 0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(EndFamilyRegistry.END_DUST.get(), c.x, c.y + 0.3, c.z, 24, 0.8, 0.3, 0.8, 0.06);
+        level.sendParticles(EndFamilyRegistry.OBSIDIAN_CHIP.get(), c.x, c.y + 0.4, c.z, 18, 0.5, 0.3, 0.5, 0.25);
+        level.sendParticles(EndFamilyRegistry.STAR_SPARK.get(), c.x, c.y + 0.5, c.z, 8, 0.6, 0.4, 0.6, 0.1);
+        Entity direct = result instanceof EntityHitResult eh ? eh.getEntity() : null;
+        LivingEntity owner = getOwner() instanceof LivingEntity o ? o : null;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(2.6), e -> e != direct && EndCreature.canHurt(owner, e))) {
+            if (e.distanceToSqr(c) > 2.6 * 2.6) continue;
+            if (owner != null) RpgCombat.mobHit(owner, e, damageMult * 0.6);
+            else e.hurt(this.damageSources().magic(), 3.0F);
+            Vec3 away = e.position().subtract(c).multiply(1, 0, 1);
+            if (away.lengthSqr() > 1.0E-4) e.setDeltaMovement(e.getDeltaMovement().add(away.normalize().scale(0.5)).add(0, 0.25, 0));
+            e.needsSync = true;
+        }
     }
 
     /** L'orbe du Necrith se dissipe : eclat violet et etincelles. */

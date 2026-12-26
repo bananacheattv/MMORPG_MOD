@@ -2941,5 +2941,223 @@
         "name": "mmorpg:serpyre/ambiance2"
       }
     ]
+  },
+  "golith.pas": {
+    "subtitle": "subtitles.mmorpg.golith.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/pas1"
+      },
+      {
+        "name": "mmorpg:golith/pas2"
+      },
+      {
+        "name": "mmorpg:golith/pas3"
+      }
+    ]
+  },
+  "golith.poings": {
+    "subtitle": "subtitles.mmorpg.golith.poings",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/poings1"
+      },
+      {
+        "name": "mmorpg:golith/poings2"
+      }
+    ]
+  },
+  "golith.onde": {
+    "subtitle": "subtitles.mmorpg.golith.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/onde"
+      }
+    ]
+  },
+  "golith.arrache": {
+    "subtitle": "subtitles.mmorpg.golith.arrache",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/arrache"
+      }
+    ]
+  },
+  "golith.lancer": {
+    "subtitle": "subtitles.mmorpg.golith.lancer",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/lancer"
+      }
+    ]
+  },
+  "golith.rocher": {
+    "subtitle": "subtitles.mmorpg.golith.rocher",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/rocher1"
+      },
+      {
+        "name": "mmorpg:golith/rocher2"
+      }
+    ]
+  },
+  "golith.pics": {
+    "subtitle": "subtitles.mmorpg.golith.pics",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/pics1"
+      },
+      {
+        "name": "mmorpg:golith/pics2"
+      }
+    ]
+  },
+  "golith.grondement": {
+    "subtitle": "subtitles.mmorpg.golith.grondement",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/grondement"
+      }
+    ]
+  },
+  "golith.degats": {
+    "subtitle": "subtitles.mmorpg.golith.degats",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/degats1"
+      },
+      {
+        "name": "mmorpg:golith/degats2"
+      }
+    ]
+  },
+  "golith.mort": {
+    "subtitle": "subtitles.mmorpg.golith.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/mort"
+      }
+    ]
+  },
+  "golith.ambiance": {
+    "subtitle": "subtitles.mmorpg.golith.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/ambiance1"
+      },
+      {
+        "name": "mmorpg:golith/ambiance2"
+      }
+    ]
+  },
+  "javelith.javelot": {
+    "subtitle": "subtitles.mmorpg.javelith.javelot",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/javelot1"
+      },
+      {
+        "name": "mmorpg:javelith/javelot2"
+      }
+    ]
+  },
+  "javelith.impact": {
+    "subtitle": "subtitles.mmorpg.javelith.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/impact1"
+      },
+      {
+        "name": "mmorpg:javelith/impact2"
+      }
+    ]
+  },
+  "javelith.eventail": {
+    "subtitle": "subtitles.mmorpg.javelith.eventail",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/eventail"
+      }
+    ]
+  },
+  "javelith.eclat": {
+    "subtitle": "subtitles.mmorpg.javelith.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/eclat1"
+      },
+      {
+        "name": "mmorpg:javelith/eclat2"
+      }
+    ]
+  },
+  "javelith.balise": {
+    "subtitle": "subtitles.mmorpg.javelith.balise",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/balise"
+      }
+    ]
+  },
+  "javelith.saut": {
+    "subtitle": "subtitles.mmorpg.javelith.saut",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/saut"
+      }
+    ]
+  },
+  "javelith.reception": {
+    "subtitle": "subtitles.mmorpg.javelith.reception",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/reception"
+      }
+    ]
+  },
+  "javelith.pas": {
+    "subtitle": "subtitles.mmorpg.javelith.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/pas1"
+      },
+      {
+        "name": "mmorpg:javelith/pas2"
+      },
+      {
+        "name": "mmorpg:javelith/pas3"
+      }
+    ]
+  },
+  "javelith.cri": {
+    "subtitle": "subtitles.mmorpg.javelith.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/cri1"
+      },
+      {
+        "name": "mmorpg:javelith/cri2"
+      }
+    ]
+  },
+  "javelith.mort": {
+    "subtitle": "subtitles.mmorpg.javelith.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/mort"
+      }
+    ]
+  },
+  "javelith.ambiance": {
+    "subtitle": "subtitles.mmorpg.javelith.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/ambiance1"
+      },
+      {
+        "name": "mmorpg:javelith/ambiance2"
+      }
+    ]
   }
 }

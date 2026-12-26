@@ -82,6 +82,26 @@ def void_veins(every=4):
     return d
 
 
+def masonry(size=7, glow_rate=0.18):
+    """Appareil de blocs (golem) : joints sombres en quinconce ; quelques joints laissent passer la lueur du neant."""
+    def d(f):
+        if f.w < size or f.h < size:
+            return
+        for y in range(f.h):
+            row = y // size
+            for x in range(f.w):
+                off = (size // 2) * (row % 2)
+                joint_h = y % size == size - 1
+                joint_v = (x + off) % size == size - 1
+                if joint_h or joint_v:
+                    cell = (row * 31 + (x + off) // size * 17 + len(f.name)) % 100
+                    if cell < glow_rate * 100:
+                        f.px(x, y, P_VIDE[3], glow=True)
+                    else:
+                        f.px(x, y, P_PIERRE[0])
+    return d
+
+
 def scales(f):
     """Ecailles en rangees decalees : arc clair en haut, ombre en bas."""
     if f.w < 3 or f.h < 3:

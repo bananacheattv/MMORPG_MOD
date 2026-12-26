@@ -26,9 +26,12 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
     private static final Identifier RUNES = MMORPG.id("textures/entity/necrith/runes.png");
     private static final Identifier SPIKE = MMORPG.id("textures/entity/necrith/pointe.png");
     private static final Identifier NOVA = MMORPG.id("textures/entity/necrith/nova.png");
+    private static final Identifier PIC = MMORPG.id("textures/entity/golith/pic.png");
+    private static final Identifier WAVE = MMORPG.id("textures/entity/golith/onde.png");
 
     public static class State extends EntityRenderState {
         int kind, life, seed;
+        float yaw;
         float radius, age;
     }
 
@@ -54,6 +57,7 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         s.radius = e.radius();
         s.age = e.tickCount + partial;
         s.seed = e.getId();
+        s.yaw = e.getYRot();
     }
 
     @Override
@@ -61,6 +65,8 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         if (s.kind == EndHazardEntity.VOID_POOL) pool(s, ps, out);
         else if (s.kind == EndHazardEntity.RIFT) rift(s, ps, out);
         else if (s.kind == EndHazardEntity.NOVA) nova(s, ps, out);
+        else if (s.kind == EndHazardEntity.SHOCK) shock(s, ps, out);
+        else if (s.kind == EndHazardEntity.SPIKE_LINE) spikeLine(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -125,5 +131,50 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.07F, 0, s.radius * 0.6F, 0, FxDraw.col(EndShotRenderer.VOID, 0.8F * (1 - k) * fade + 0.1F * fade)));
+    }
+
+    /** Onde de pierre des poings : anneau de poussiere qui file au ras du sol, puis retombe. */
+    private void shock(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, n = EndHazardEntity.SHOCK_TICKS;
+        float k = FxDraw.ease(Mth.clamp(t / n, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / (s.life - n * 0.7F), 0.0F, 1.0F);
+        float r = s.radius * (0.2F + 0.8F * k);
+        out.submitCustomGeometry(ps, FxDraw.translucent(WAVE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, r, s.seed * 0.7F, FxDraw.colA(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.3F * (1 - k) + 0.08F, 0, r * 0.85F, s.seed * 0.7F + 1.3F, FxDraw.colA(0xFFFFFF, 0.5F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, s.radius * 0.5F, 0, FxDraw.col(EndShotRenderer.VOID, 0.5F * (1 - k) * fade)));
+    }
+
+    /** Ligne de pics : chaque pointe jaillit (2 ticks) a son tour le long de la ligne, reste, puis rentre dans le sol. */
+    private void spikeLine(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        java.util.Random rnd = new java.util.Random(s.seed * 17L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(PIC), (p, b) -> {
+            for (int i = 0; i < EndHazardEntity.LINE_COUNT; i++) {
+                float side = (rnd.nextFloat() - 0.5F) * 0.7F, hgt = 1.1F + rnd.nextFloat() * 0.9F + Math.min(i, 6) * 0.05F, w = 0.28F + rnd.nextFloat() * 0.12F;
+                float lean = (rnd.nextFloat() - 0.5F) * 0.5F, rot = rnd.nextFloat() * Mth.PI;
+                float up = t - (i + 1), sink = s.life - 8 - t;
+                float k = up < 0 ? 0 : up < 2 ? FxDraw.ease(up / 2.0F) * 1.1F : up < 3 ? 1.1F - 0.1F * (up - 2) : 1.0F;
+                k *= Mth.clamp(sink / 8.0F + 1.0F, 0.0F, 1.0F);
+                if (k <= 0) continue;
+                float d = (float) (EndHazardEntity.LINE_START + i * EndHazardEntity.LINE_STEP);
+                float x = dx * d - dz * side, z = dz * d + dx * side, h = hgt * k;
+                Vector3f top = new Vector3f(x + -dz * lean * h * 0.3F, h, z + dx * lean * h * 0.3F);
+                for (int j = 0; j < 2; j++) {
+                    float c = Mth.cos(rot + j * Mth.HALF_PI) * w, sn = Mth.sin(rot + j * Mth.HALF_PI) * w;
+                    FxDraw.quad(b, p, new Vector3f(x - c, -0.2F, z - sn), new Vector3f(x + c, -0.2F, z + sn), top, top, 0, 0, 1, 1, 0xFFFFFFFF);
+                }
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            int n = Math.min(EndHazardEntity.LINE_COUNT, (int) t);
+            float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+            for (int i = 0; i < n; i++) {
+                float d = (float) (EndHazardEntity.LINE_START + i * EndHazardEntity.LINE_STEP);
+                FxDraw.ground(b, p, dx * d, 0.05F, dz * d, 0.7F, 0, FxDraw.col(EndShotRenderer.VOID, 0.35F * fade));
+            }
+        });
     }
 }
