@@ -53,7 +53,7 @@ def house_size(seed, big=False):
     return W, D, rng
 
 
-def house(c, cx, ground, cz, rot, seed, roof="azur", big=False, sign=None):
+def house(c, cx, ground, cz, rot, seed, roof="azur", big=False, sign=None, style=None):
     """Maison a colombages. (cx, cz) = centre de la facade, rot = orientation (0 : facade au nord, sens horaire)."""
     W, D, rng = house_size(seed, big)
     floors = 2 if (big or rng.random() < 0.55) else 1
@@ -61,11 +61,12 @@ def house(c, cx, ground, cz, rot, seed, roof="azur", big=False, sign=None):
         floors = 3
     fh = 4                                       # hauteur d'etage
     jetty = floors == 2 and rng.random() < 0.7
-    base = rng.choice(BASES)
-    frame = rng.choice(FRAMES)
-    infill = rng.choice(INFILL)
-    floor_b = rng.choice(FLOORS)
-    rb = ROOFS[roof]
+    st_ = style or {}
+    base = rng.choice(st_.get("base", BASES))
+    frame = rng.choice(st_.get("frame", FRAMES))
+    infill = rng.choice(st_.get("infill", INFILL))
+    floor_b = rng.choice(st_.get("floor", FLOORS))
+    rb = ROOFS.get(roof, roof)            # cle courte (tuiles du mod) ou famille vanilla (prefixe de _stairs/_slab)
     # repere : facade en v = 0 centree sur u = 0
     F = Frame(c, cx, ground, cz, rot)
     u0, u1, v0, v1 = -(W // 2), W // 2, 0, D - 1
@@ -134,7 +135,7 @@ def house(c, cx, ground, cz, rot, seed, roof="azur", big=False, sign=None):
             break
         for u in range(u0 - 1, u1 + 2):
             if vf == vb:
-                F.set(u, y, vf, slab(rb, "bottom"))
+                F.set(u, y, vf, slab(rb + "_slab", "bottom"))
             else:
                 F.set(u, y, vf, st(rb + "_stairs", "south"))
                 F.set(u, y, vb, st(rb + "_stairs", "north"))
@@ -150,8 +151,8 @@ def house(c, cx, ground, cz, rot, seed, roof="azur", big=False, sign=None):
                 F.set(u1, y, (vf + vb) // 2, pane())
         if vb - vf == 1:
             for u in range(u0 - 1, u1 + 2):
-                F.set(u, y + 1, vf, slab(rb, "bottom"))
-                F.set(u, y + 1, vb, slab(rb, "bottom"))
+                F.set(u, y + 1, vf, slab(rb + "_slab", "bottom"))
+                F.set(u, y + 1, vb, slab(rb + "_slab", "bottom"))
             break
     # cheminee
     if rng.random() < 0.75:
