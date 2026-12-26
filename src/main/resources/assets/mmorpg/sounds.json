@@ -1747,5 +1747,130 @@
         "name": "mmorpg:embaumos/ambiance2"
       }
     ]
+  },
+  "djinnar.fouet": {
+    "subtitle": "subtitles.mmorpg.djinnar.fouet",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/fouet1"
+      },
+      {
+        "name": "mmorpg:djinnar/fouet2"
+      }
+    ]
+  },
+  "djinnar.orbes": {
+    "subtitle": "subtitles.mmorpg.djinnar.orbes",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/orbes"
+      }
+    ]
+  },
+  "djinnar.tir": {
+    "subtitle": "subtitles.mmorpg.djinnar.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/tir1"
+      },
+      {
+        "name": "mmorpg:djinnar/tir2"
+      },
+      {
+        "name": "mmorpg:djinnar/tir3"
+      }
+    ]
+  },
+  "djinnar.explosion": {
+    "subtitle": "subtitles.mmorpg.djinnar.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/explosion1"
+      },
+      {
+        "name": "mmorpg:djinnar/explosion2"
+      }
+    ]
+  },
+  "djinnar.colonne": {
+    "subtitle": "subtitles.mmorpg.djinnar.colonne",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/colonne"
+      }
+    ]
+  },
+  "djinnar.eruption": {
+    "subtitle": "subtitles.mmorpg.djinnar.eruption",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/eruption"
+      }
+    ]
+  },
+  "djinnar.mirage": {
+    "subtitle": "subtitles.mmorpg.djinnar.mirage",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/mirage"
+      }
+    ]
+  },
+  "djinnar.retour": {
+    "subtitle": "subtitles.mmorpg.djinnar.retour",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/retour"
+      }
+    ]
+  },
+  "djinnar.rire": {
+    "subtitle": "subtitles.mmorpg.djinnar.rire",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/rire1"
+      },
+      {
+        "name": "mmorpg:djinnar/rire2"
+      }
+    ]
+  },
+  "djinnar.cri": {
+    "subtitle": "subtitles.mmorpg.djinnar.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/cri1"
+      },
+      {
+        "name": "mmorpg:djinnar/cri2"
+      }
+    ]
+  },
+  "djinnar.mort": {
+    "subtitle": "subtitles.mmorpg.djinnar.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/mort"
+      }
+    ]
+  },
+  "djinnar.ambiance": {
+    "subtitle": "subtitles.mmorpg.djinnar.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:djinnar/ambiance1"
+      },
+      {
+        "name": "mmorpg:djinnar/ambiance2"
+      }
+    ]
+  },
+  "feu.extinction": {
+    "subtitle": "subtitles.mmorpg.feu.extinction",
+    "sounds": [
+      {
+        "name": "mmorpg:feu/extinction"
+      }
+    ]
   }
 }

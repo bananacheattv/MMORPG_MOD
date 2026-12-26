@@ -85,3 +85,32 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
 - **100 CC0 SFX** — rubberduck — <https://opengameart.org/content/100-cc0-sfx>
 - **100 CC0 SFX #2** — rubberduck — <https://opengameart.org/content/100-cc0-sfx-2>
+- **Fireplace Sound loop** — PagDev — <https://opengameart.org/content/fireplace-sound-loop>
+- **Fire Crackling** — AntumDeluge — <https://opengameart.org/content/fire-crackling>
+- **Catching fire** — themightyglider — <https://opengameart.org/content/catching-fire>
+- **Flare ignition** — qubodup — <https://opengameart.org/content/flare-ignition>
+- **Fire Staff Sound Effects** — LEGIT Audio — <https://opengameart.org/content/fire-staff-sound-effects>
+- **Fireball** — diligentcircle — <https://opengameart.org/content/fireball-1>
+- **Chunky Explosion** — Joth — <https://opengameart.org/content/chunky-explosion>
+- **Explosion** — TinyWorlds — <https://opengameart.org/content/explosion-0>
+- **Muffled Distant Explosion** — NenadSimic — <https://opengameart.org/content/muffled-distant-explosion>
+- **Bubble Sound Effects** — BMacZero — <https://opengameart.org/content/bubble-sound-effects>
+- **Sand spell** — qubodup — <https://opengameart.org/content/sand-spell>
+- **Alien Sounds** — EZduzziteh — <https://opengameart.org/content/alien-sounds-0>
+- **Breaking Rock** — themightyglider — <https://opengameart.org/content/breaking-rock>
+- **Cave In** — StarNinjas — <https://opengameart.org/content/cave-in>
+- **Moving Boulder** — themightyglider — <https://opengameart.org/content/moving-boulder>
+- **Evil Laugh** — AntumDeluge — <https://opengameart.org/content/evil-laugh>
+- **Sinister Laugh** — WeaponGuy — <https://opengameart.org/content/sinister-laugh>
+- **Evil laughter** — qubodup — <https://opengameart.org/content/evil-laughter>
+- **Crow caw** — zeroisnotnull — <https://opengameart.org/content/crow-caw>
+- **Crows singing** — IgnasD — <https://opengameart.org/content/crows-singing>
+- **Crow** — fvcalderan — <https://opengameart.org/content/crow>
+- **T-rex Calls** — CaveboyTup — <https://opengameart.org/content/t-rex-calls>
+- **Small Dino Raspy Calls** — CaveboyTup — <https://opengameart.org/content/small-dino-raspy-calls>
+- **Big scary troll sounds** — Darsycho — <https://opengameart.org/content/big-scary-troll-sounds>
+- **Retro Monster Roar** — greg300 — <https://opengameart.org/content/retro-monster-roar>
+- **Dog sounds** — pauliuw — <https://opengameart.org/content/dog-sounds>
+- **Dog barking mono** — HaelDB — <https://opengameart.org/content/dog-barking-mono>
+- **Bear Growls** — AntumDeluge — <https://opengameart.org/content/bear-growls>
+- **Gorilla Sounds** — AntumDeluge — <https://opengameart.org/content/gorilla-sounds>

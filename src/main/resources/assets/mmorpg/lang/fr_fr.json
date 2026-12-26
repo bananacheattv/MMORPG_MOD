@@ -1143,5 +1143,20 @@
   "subtitles.mmorpg.embaumos.pas": "Une robe de lin traîne",
   "subtitles.mmorpg.embaumos.cri": "L'Embaumos gémit",
   "subtitles.mmorpg.embaumos.mort": "L'Embaumos se défait",
-  "subtitles.mmorpg.embaumos.ambiance": "L'Embaumos murmure"
+  "subtitles.mmorpg.embaumos.ambiance": "L'Embaumos murmure",
+  "entity.mmorpg.djinnar": "Djinnar",
+  "item.mmorpg.djinnar_spawn_egg": "Œuf d'apparition de Djinnar",
+  "subtitles.mmorpg.djinnar.fouet": "Un fouet de flammes claque",
+  "subtitles.mmorpg.djinnar.orbes": "Le Djinnar invoque des orbes de feu",
+  "subtitles.mmorpg.djinnar.tir": "Une orbe de feu file",
+  "subtitles.mmorpg.djinnar.explosion": "Une orbe de feu explose",
+  "subtitles.mmorpg.djinnar.colonne": "Le sol rougeoie",
+  "subtitles.mmorpg.djinnar.eruption": "Une colonne de feu jaillit",
+  "subtitles.mmorpg.djinnar.mirage": "Le Djinnar se dissipe en fumée",
+  "subtitles.mmorpg.djinnar.retour": "Le Djinnar surgit des flammes",
+  "subtitles.mmorpg.djinnar.rire": "Le Djinnar ricane",
+  "subtitles.mmorpg.djinnar.cri": "Le Djinnar rugit de douleur",
+  "subtitles.mmorpg.djinnar.mort": "Le Djinnar s'éteint",
+  "subtitles.mmorpg.djinnar.ambiance": "Des flammes ronflent",
+  "subtitles.mmorpg.feu.extinction": "Une créature de feu s'éteint"
 }

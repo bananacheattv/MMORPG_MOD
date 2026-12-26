@@ -38,6 +38,12 @@ PAGES = [
     'goblins-sound-pack', 'goblin-cackle', 'goblin-scream', 'goblin-death', 'goblin-breathing', '20-sword-sound-effects-attacks-and-clashes',
     '3-melee-sounds', '80-cc0-rpg-sfx', '50-rpg-sound-effects', 'rpg-sound-pack', 'archers-shooting', 'arrow-hit-twang', 'bow-arrow-shot',
     'fleshy-fight-sounds', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
+    # famille de feu (flammes, lave, roche, rires, corbeaux, reptiles, molosses)
+    'fireplace-sound-loop', 'fire-crackling', 'catching-fire', 'flare-ignition', 'fire-staff-sound-effects', 'fireball-1',
+    'chunky-explosion', 'explosion-0', 'muffled-distant-explosion', 'bubble-sound-effects', 'sand-spell', 'alien-sounds-0',
+    'breaking-rock', 'cave-in', 'moving-boulder', 'evil-laugh', 'sinister-laugh', 'evil-laughter', 'crow-caw', 'crows-singing', 'crow',
+    't-rex-calls', 'small-dino-raspy-calls', 'big-scary-troll-sounds', 'retro-monster-roar', 'dog-sounds', 'dog-barking-mono',
+    'bear-growls', 'gorilla-sounds',
 ]
 SECTION = '## Sons des monstres'
 

@@ -1143,5 +1143,20 @@
   "subtitles.mmorpg.embaumos.pas": "Linen robes drag",
   "subtitles.mmorpg.embaumos.cri": "Embaumos moans",
   "subtitles.mmorpg.embaumos.mort": "Embaumos unravels",
-  "subtitles.mmorpg.embaumos.ambiance": "Embaumos murmurs"
+  "subtitles.mmorpg.embaumos.ambiance": "Embaumos murmurs",
+  "entity.mmorpg.djinnar": "Djinnar",
+  "item.mmorpg.djinnar_spawn_egg": "Djinnar Spawn Egg",
+  "subtitles.mmorpg.djinnar.fouet": "A flame whip cracks",
+  "subtitles.mmorpg.djinnar.orbes": "Djinnar conjures fire orbs",
+  "subtitles.mmorpg.djinnar.tir": "A fire orb flies",
+  "subtitles.mmorpg.djinnar.explosion": "A fire orb bursts",
+  "subtitles.mmorpg.djinnar.colonne": "The ground glows",
+  "subtitles.mmorpg.djinnar.eruption": "A fire pillar erupts",
+  "subtitles.mmorpg.djinnar.mirage": "Djinnar dissolves into smoke",
+  "subtitles.mmorpg.djinnar.retour": "Djinnar reappears",
+  "subtitles.mmorpg.djinnar.rire": "Djinnar laughs",
+  "subtitles.mmorpg.djinnar.cri": "Djinnar roars in pain",
+  "subtitles.mmorpg.djinnar.mort": "Djinnar burns out",
+  "subtitles.mmorpg.djinnar.ambiance": "Flames roar softly",
+  "subtitles.mmorpg.feu.extinction": "A fire creature burns out"
 }

@@ -139,6 +139,7 @@ public final class DevShowcase {
         if(MODE.startsWith("famille_")){DevFamilyShowcase.tick(mc,MODE.substring(8));return;}
         if(MODE.startsWith("gob_")){DevGoblinShowcase.tick(mc,MODE.substring(4));return;}
         if(MODE.startsWith("desert_")){DevDesertShowcase.tick(mc,MODE.substring(7));return;}
+        if(MODE.startsWith("feu_")){DevFireShowcase.tick(mc,MODE.substring(4));return;}
         if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
         if(MODE.equals("tour")){DevTourShowcase.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
