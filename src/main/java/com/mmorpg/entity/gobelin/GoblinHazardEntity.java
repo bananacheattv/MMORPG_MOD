@@ -16,6 +16,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -29,6 +30,8 @@ import java.util.UUID;
  */
 public class GoblinHazardEntity extends Entity {
     public static final int SMOKE = 0;
+    /** Totem de foudre du chaman : foudroie l'ennemi le plus proche chaque seconde, soigne les gobelins. */
+    public static final int TOTEM = 1;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(GoblinHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(GoblinHazardEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(GoblinHazardEntity.class, EntityDataSerializers.INT);
@@ -85,7 +88,38 @@ public class GoblinHazardEntity extends Entity {
                 if (damageMult > 0 && tickCount % 20 == 2) hurt(e, damageMult);
             }
         }
+        if (kind() == TOTEM && tickCount % 20 == 10) totemPulse(level);
         if (tickCount >= life()) this.discard();
+    }
+
+    private void totemPulse(ServerLevel level) {
+        Vec3 top = position().add(0, 1.7, 0);
+        LivingEntity best = null;
+        double bd = Double.MAX_VALUE;
+        for (LivingEntity e : victims(level, radius(), 4.0)) {
+            double d = e.distanceToSqr(this);
+            if (d < bd) {
+                bd = d;
+                best = e;
+            }
+        }
+        if (best != null) {
+            Vec3 c = best.position().add(0, best.getBbHeight() * 0.6, 0);
+            Vec3 mid = top.add(c).scale(0.5).add(0, 0.6, 0);
+            level.addFreshEntity(com.mmorpg.entity.SkillFxEntity.create(level, com.mmorpg.entity.FxKind.CHAIN, top, 0.25, GobelinChamanEntity.ELEC, 4)
+                    .points(List.of(top, mid, c)));
+            level.sendParticles(GoblinRegistry.ZAP.get(), c.x, c.y, c.z, 8, 0.2, 0.3, 0.2, 0.08);
+            hurt(best, damageMult);
+            net.minecraft.sounds.SoundEvent snd = GoblinRegistry.SND_CHA_ZAP.get();
+            float pitch = 0.9F + random.nextFloat() * 0.2F;
+            level.playSound(null, getX(), getY(), getZ(), snd, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, pitch);
+            GoblinCreature.logSound(snd, 1.0F, pitch);
+        }
+        for (GoblinCreature g : level.getEntitiesOfClass(GoblinCreature.class, getBoundingBox().inflate(radius(), 3.0, radius()),
+                g -> g.isAlive() && g.getHealth() < g.getMaxHealth())) {
+            g.heal(3.0F);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, g.getX(), g.getY() + 1.2, g.getZ(), 4, 0.3, 0.4, 0.3, 0.0);
+        }
     }
 
     private List<LivingEntity> victims(ServerLevel level, float r, double height) {

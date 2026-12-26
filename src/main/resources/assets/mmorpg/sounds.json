@@ -246,6 +246,90 @@
       }
     ]
   },
+  "gobelin_chaman.incantation": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.incantation",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/incantation1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/incantation2"
+      }
+    ]
+  },
+  "gobelin_chaman.eclair": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.eclair",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/eclair"
+      }
+    ]
+  },
+  "gobelin_chaman.totem": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.totem",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/totem"
+      }
+    ]
+  },
+  "gobelin_chaman.decharge": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.decharge",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/decharge1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/decharge2"
+      }
+    ]
+  },
+  "gobelin_chaman.orbe": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.orbe",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/orbe"
+      }
+    ]
+  },
+  "gobelin_chaman.explosion": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/explosion"
+      }
+    ]
+  },
+  "gobelin_chaman.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/cri2"
+      }
+    ]
+  },
+  "gobelin_chaman.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/mort"
+      }
+    ]
+  },
+  "gobelin_chaman.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [
