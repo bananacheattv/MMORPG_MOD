@@ -1,4 +1,222 @@
 {
+  "golith.pas": {
+    "subtitle": "subtitles.mmorpg.golith.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/pas1"
+      },
+      {
+        "name": "mmorpg:golith/pas2"
+      },
+      {
+        "name": "mmorpg:golith/pas3"
+      }
+    ]
+  },
+  "golith.poings": {
+    "subtitle": "subtitles.mmorpg.golith.poings",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/poings1"
+      },
+      {
+        "name": "mmorpg:golith/poings2"
+      }
+    ]
+  },
+  "golith.onde": {
+    "subtitle": "subtitles.mmorpg.golith.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/onde"
+      }
+    ]
+  },
+  "golith.arrache": {
+    "subtitle": "subtitles.mmorpg.golith.arrache",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/arrache"
+      }
+    ]
+  },
+  "golith.lancer": {
+    "subtitle": "subtitles.mmorpg.golith.lancer",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/lancer"
+      }
+    ]
+  },
+  "golith.rocher": {
+    "subtitle": "subtitles.mmorpg.golith.rocher",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/rocher1"
+      },
+      {
+        "name": "mmorpg:golith/rocher2"
+      }
+    ]
+  },
+  "golith.pics": {
+    "subtitle": "subtitles.mmorpg.golith.pics",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/pics1"
+      },
+      {
+        "name": "mmorpg:golith/pics2"
+      }
+    ]
+  },
+  "golith.grondement": {
+    "subtitle": "subtitles.mmorpg.golith.grondement",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/grondement"
+      }
+    ]
+  },
+  "golith.degats": {
+    "subtitle": "subtitles.mmorpg.golith.degats",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/degats1"
+      },
+      {
+        "name": "mmorpg:golith/degats2"
+      }
+    ]
+  },
+  "golith.mort": {
+    "subtitle": "subtitles.mmorpg.golith.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/mort"
+      }
+    ]
+  },
+  "golith.ambiance": {
+    "subtitle": "subtitles.mmorpg.golith.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:golith/ambiance1"
+      },
+      {
+        "name": "mmorpg:golith/ambiance2"
+      }
+    ]
+  },
+  "javelith.javelot": {
+    "subtitle": "subtitles.mmorpg.javelith.javelot",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/javelot1"
+      },
+      {
+        "name": "mmorpg:javelith/javelot2"
+      }
+    ]
+  },
+  "javelith.impact": {
+    "subtitle": "subtitles.mmorpg.javelith.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/impact1"
+      },
+      {
+        "name": "mmorpg:javelith/impact2"
+      }
+    ]
+  },
+  "javelith.eventail": {
+    "subtitle": "subtitles.mmorpg.javelith.eventail",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/eventail"
+      }
+    ]
+  },
+  "javelith.eclat": {
+    "subtitle": "subtitles.mmorpg.javelith.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/eclat1"
+      },
+      {
+        "name": "mmorpg:javelith/eclat2"
+      }
+    ]
+  },
+  "javelith.balise": {
+    "subtitle": "subtitles.mmorpg.javelith.balise",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/balise"
+      }
+    ]
+  },
+  "javelith.saut": {
+    "subtitle": "subtitles.mmorpg.javelith.saut",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/saut"
+      }
+    ]
+  },
+  "javelith.reception": {
+    "subtitle": "subtitles.mmorpg.javelith.reception",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/reception"
+      }
+    ]
+  },
+  "javelith.pas": {
+    "subtitle": "subtitles.mmorpg.javelith.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/pas1"
+      },
+      {
+        "name": "mmorpg:javelith/pas2"
+      },
+      {
+        "name": "mmorpg:javelith/pas3"
+      }
+    ]
+  },
+  "javelith.cri": {
+    "subtitle": "subtitles.mmorpg.javelith.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/cri1"
+      },
+      {
+        "name": "mmorpg:javelith/cri2"
+      }
+    ]
+  },
+  "javelith.mort": {
+    "subtitle": "subtitles.mmorpg.javelith.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/mort"
+      }
+    ]
+  },
+  "javelith.ambiance": {
+    "subtitle": "subtitles.mmorpg.javelith.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:javelith/ambiance1"
+      },
+      {
+        "name": "mmorpg:javelith/ambiance2"
+      }
+    ]
+  },
   "dracith.battement": {
     "subtitle": "subtitles.mmorpg.dracith.battement",
     "sounds": [
@@ -2942,221 +3160,224 @@
       }
     ]
   },
-  "golith.pas": {
-    "subtitle": "subtitles.mmorpg.golith.pas",
+  "oursigel.griffes": {
+    "subtitle": "subtitles.mmorpg.oursigel.griffes",
     "sounds": [
       {
-        "name": "mmorpg:golith/pas1"
+        "name": "mmorpg:oursigel/griffes1"
       },
       {
-        "name": "mmorpg:golith/pas2"
+        "name": "mmorpg:oursigel/griffes2"
+      }
+    ]
+  },
+  "oursigel.inspire": {
+    "subtitle": "subtitles.mmorpg.oursigel.inspire",
+    "sounds": [
+      {
+        "name": "mmorpg:oursigel/inspire"
+      }
+    ]
+  },
+  "oursigel.souffle": {
+    "subtitle": "subtitles.mmorpg.oursigel.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:oursigel/souffle"
+      }
+    ]
+  },
+  "oursigel.gratte": {
+    "subtitle": "subtitles.mmorpg.oursigel.gratte",
+    "sounds": [
+      {
+        "name": "mmorpg:oursigel/gratte"
+      }
+    ]
+  },
+  "oursigel.rafale": {
+    "subtitle": "subtitles.mmorpg.oursigel.rafale",
+    "sounds": [
+      {
+        "name": "mmorpg:oursigel/rafale"
+      }
+    ]
+  },
+  "oursigel.eclat": {
+    "subtitle": "subtitles.mmorpg.oursigel.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:oursigel/eclat1"
       },
       {
-        "name": "mmorpg:golith/pas3"
+        "name": "mmorpg:oursigel/eclat2"
       }
     ]
   },
-  "golith.poings": {
-    "subtitle": "subtitles.mmorpg.golith.poings",
+  "oursigel.grognement": {
+    "subtitle": "subtitles.mmorpg.oursigel.grognement",
     "sounds": [
       {
-        "name": "mmorpg:golith/poings1"
+        "name": "mmorpg:oursigel/grognement"
+      }
+    ]
+  },
+  "oursigel.pas": {
+    "subtitle": "subtitles.mmorpg.oursigel.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:oursigel/pas1"
       },
       {
-        "name": "mmorpg:golith/poings2"
-      }
-    ]
-  },
-  "golith.onde": {
-    "subtitle": "subtitles.mmorpg.golith.onde",
-    "sounds": [
-      {
-        "name": "mmorpg:golith/onde"
-      }
-    ]
-  },
-  "golith.arrache": {
-    "subtitle": "subtitles.mmorpg.golith.arrache",
-    "sounds": [
-      {
-        "name": "mmorpg:golith/arrache"
-      }
-    ]
-  },
-  "golith.lancer": {
-    "subtitle": "subtitles.mmorpg.golith.lancer",
-    "sounds": [
-      {
-        "name": "mmorpg:golith/lancer"
-      }
-    ]
-  },
-  "golith.rocher": {
-    "subtitle": "subtitles.mmorpg.golith.rocher",
-    "sounds": [
-      {
-        "name": "mmorpg:golith/rocher1"
+        "name": "mmorpg:oursigel/pas2"
       },
       {
-        "name": "mmorpg:golith/rocher2"
-      }
-    ]
-  },
-  "golith.pics": {
-    "subtitle": "subtitles.mmorpg.golith.pics",
-    "sounds": [
-      {
-        "name": "mmorpg:golith/pics1"
+        "name": "mmorpg:oursigel/pas3"
       },
       {
-        "name": "mmorpg:golith/pics2"
+        "name": "mmorpg:oursigel/pas4"
       }
     ]
   },
-  "golith.grondement": {
-    "subtitle": "subtitles.mmorpg.golith.grondement",
+  "oursigel.cri": {
+    "subtitle": "subtitles.mmorpg.oursigel.cri",
     "sounds": [
       {
-        "name": "mmorpg:golith/grondement"
-      }
-    ]
-  },
-  "golith.degats": {
-    "subtitle": "subtitles.mmorpg.golith.degats",
-    "sounds": [
-      {
-        "name": "mmorpg:golith/degats1"
+        "name": "mmorpg:oursigel/cri1"
       },
       {
-        "name": "mmorpg:golith/degats2"
+        "name": "mmorpg:oursigel/cri2"
       }
     ]
   },
-  "golith.mort": {
-    "subtitle": "subtitles.mmorpg.golith.mort",
+  "oursigel.mort": {
+    "subtitle": "subtitles.mmorpg.oursigel.mort",
     "sounds": [
       {
-        "name": "mmorpg:golith/mort"
+        "name": "mmorpg:oursigel/mort"
       }
     ]
   },
-  "golith.ambiance": {
-    "subtitle": "subtitles.mmorpg.golith.ambiance",
+  "oursigel.ambiance": {
+    "subtitle": "subtitles.mmorpg.oursigel.ambiance",
     "sounds": [
       {
-        "name": "mmorpg:golith/ambiance1"
+        "name": "mmorpg:oursigel/ambiance1"
       },
       {
-        "name": "mmorpg:golith/ambiance2"
+        "name": "mmorpg:oursigel/ambiance2"
       }
     ]
   },
-  "javelith.javelot": {
-    "subtitle": "subtitles.mmorpg.javelith.javelot",
+  "molossard.crocs": {
+    "subtitle": "subtitles.mmorpg.molossard.crocs",
     "sounds": [
       {
-        "name": "mmorpg:javelith/javelot1"
+        "name": "mmorpg:molossard/crocs1"
       },
       {
-        "name": "mmorpg:javelith/javelot2"
+        "name": "mmorpg:molossard/crocs2"
       }
     ]
   },
-  "javelith.impact": {
-    "subtitle": "subtitles.mmorpg.javelith.impact",
+  "molossard.grognement": {
+    "subtitle": "subtitles.mmorpg.molossard.grognement",
     "sounds": [
       {
-        "name": "mmorpg:javelith/impact1"
+        "name": "mmorpg:molossard/grognement1"
       },
       {
-        "name": "mmorpg:javelith/impact2"
+        "name": "mmorpg:molossard/grognement2"
       }
     ]
   },
-  "javelith.eventail": {
-    "subtitle": "subtitles.mmorpg.javelith.eventail",
+  "molossard.aboiement": {
+    "subtitle": "subtitles.mmorpg.molossard.aboiement",
     "sounds": [
       {
-        "name": "mmorpg:javelith/eventail"
-      }
-    ]
-  },
-  "javelith.eclat": {
-    "subtitle": "subtitles.mmorpg.javelith.eclat",
-    "sounds": [
-      {
-        "name": "mmorpg:javelith/eclat1"
+        "name": "mmorpg:molossard/aboiement1"
       },
       {
-        "name": "mmorpg:javelith/eclat2"
+        "name": "mmorpg:molossard/aboiement2"
       }
     ]
   },
-  "javelith.balise": {
-    "subtitle": "subtitles.mmorpg.javelith.balise",
+  "molossard.ruee": {
+    "subtitle": "subtitles.mmorpg.molossard.ruee",
     "sounds": [
       {
-        "name": "mmorpg:javelith/balise"
+        "name": "mmorpg:molossard/ruee"
       }
     ]
   },
-  "javelith.saut": {
-    "subtitle": "subtitles.mmorpg.javelith.saut",
+  "molossard.choc": {
+    "subtitle": "subtitles.mmorpg.molossard.choc",
     "sounds": [
       {
-        "name": "mmorpg:javelith/saut"
+        "name": "mmorpg:molossard/choc"
       }
     ]
   },
-  "javelith.reception": {
-    "subtitle": "subtitles.mmorpg.javelith.reception",
+  "molossard.embrasement": {
+    "subtitle": "subtitles.mmorpg.molossard.embrasement",
     "sounds": [
       {
-        "name": "mmorpg:javelith/reception"
+        "name": "mmorpg:molossard/embrasement"
       }
     ]
   },
-  "javelith.pas": {
-    "subtitle": "subtitles.mmorpg.javelith.pas",
+  "molossard.anneau": {
+    "subtitle": "subtitles.mmorpg.molossard.anneau",
     "sounds": [
       {
-        "name": "mmorpg:javelith/pas1"
+        "name": "mmorpg:molossard/anneau"
+      }
+    ]
+  },
+  "molossard.pas": {
+    "subtitle": "subtitles.mmorpg.molossard.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/pas1"
       },
       {
-        "name": "mmorpg:javelith/pas2"
+        "name": "mmorpg:molossard/pas2"
       },
       {
-        "name": "mmorpg:javelith/pas3"
+        "name": "mmorpg:molossard/pas3"
+      },
+      {
+        "name": "mmorpg:molossard/pas4"
       }
     ]
   },
-  "javelith.cri": {
-    "subtitle": "subtitles.mmorpg.javelith.cri",
+  "molossard.cri": {
+    "subtitle": "subtitles.mmorpg.molossard.cri",
     "sounds": [
       {
-        "name": "mmorpg:javelith/cri1"
+        "name": "mmorpg:molossard/cri1"
       },
       {
-        "name": "mmorpg:javelith/cri2"
+        "name": "mmorpg:molossard/cri2"
       }
     ]
   },
-  "javelith.mort": {
-    "subtitle": "subtitles.mmorpg.javelith.mort",
+  "molossard.mort": {
+    "subtitle": "subtitles.mmorpg.molossard.mort",
     "sounds": [
       {
-        "name": "mmorpg:javelith/mort"
+        "name": "mmorpg:molossard/mort"
       }
     ]
   },
-  "javelith.ambiance": {
-    "subtitle": "subtitles.mmorpg.javelith.ambiance",
+  "molossard.ambiance": {
+    "subtitle": "subtitles.mmorpg.molossard.ambiance",
     "sounds": [
       {
-        "name": "mmorpg:javelith/ambiance1"
+        "name": "mmorpg:molossard/ambiance1"
       },
       {
-        "name": "mmorpg:javelith/ambiance2"
+        "name": "mmorpg:molossard/ambiance2"
       }
     ]
   }

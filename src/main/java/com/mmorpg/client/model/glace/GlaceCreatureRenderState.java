@@ -9,6 +9,9 @@ public class GlaceCreatureRenderState extends LivingEntityRenderState {
     /** 0..1 : montee de l'attaque en cours jusqu'a sa frappe (couche lumineuse plus vive). */
     public float charge;
     public boolean alert;
+    /** Effet propre au mob (ex. intensite du souffle de l'Oursigel), 0 = aucun. */
+    public float fx;
+    public float bodyYaw;
 
     public GlaceCreatureRenderState(int count) {
         anims = new AnimationState[count];

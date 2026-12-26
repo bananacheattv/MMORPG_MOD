@@ -26,7 +26,9 @@ public class FrostShotEntity extends ThrowableProjectile {
     /** Bloc de glace du Yetigel : lourd, en cloche ; se fracasse en eclats (degats de zone) et laisse une plaque de verglas. */
     public static final int BOULDER = 0;
     public static final double BOULDER_GRAVITY = 0.05;
-    private static final double[] GRAVITY = {BOULDER_GRAVITY};
+    /** Glacon de l'Oursigel : rapide et tendu, se brise a l'impact (degats + froid). */
+    public static final int SHARD = 1;
+    private static final double[] GRAVITY = {BOULDER_GRAVITY, 0.012};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FrostShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -77,7 +79,7 @@ public class FrostShotEntity extends ThrowableProjectile {
             GlaceFamilyFx.shotTick(this);
             return;
         }
-        if (++life > 100) this.discard();
+        if (++life > (kind() == SHARD ? 30 : 100)) this.discard();
     }
 
     @Override
@@ -90,6 +92,7 @@ public class FrostShotEntity extends ThrowableProjectile {
         if (!(this.level() instanceof ServerLevel) || !(result.getEntity() instanceof LivingEntity target)) return;
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
+        if (kind() == SHARD) FrostCreature.chill(target, 40, 1, this);
     }
 
     @Override
@@ -97,6 +100,12 @@ public class FrostShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         if (kind() == BOULDER) shatter(level, result);
+        else {
+            Vec3 c = result.getLocation();
+            level.playSound(null, c.x, c.y, c.z, GlaceFamilyRegistry.SND_OURS_SHARD.get(), SoundSource.HOSTILE, 0.8F, 0.9F + random.nextFloat() * 0.3F);
+            level.sendParticles(GlaceFamilyRegistry.ICE_SHARD.get(), c.x, c.y + 0.1, c.z, 6, 0.1, 0.1, 0.1, 0.1);
+            level.sendParticles(GlaceFamilyRegistry.FROST_SPARK.get(), c.x, c.y + 0.1, c.z, 4, 0.15, 0.15, 0.15, 0.03);
+        }
         this.discard();
     }
 

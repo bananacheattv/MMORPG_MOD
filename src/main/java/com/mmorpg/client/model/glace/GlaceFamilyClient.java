@@ -3,6 +3,7 @@ package com.mmorpg.client.model.glace;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.glace.CervigelAnims;
 import com.mmorpg.entity.glace.GlaceFamilyRegistry;
+import com.mmorpg.entity.glace.OursigelAnims;
 import com.mmorpg.entity.glace.YetigelAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,12 +29,16 @@ public final class GlaceFamilyClient {
                 new GlaceCreatureModel(c.bakeLayer(YetigelModel.LAYER), YetigelModel.animations(), YetigelAnims.LENGTH_TICKS,
                         GlaceCreatureModel.Move.WALK, "tete", 0.5F).prop("bloc", YetigelAnims.LANCER, 300.0F, 1060.0F),
                 "yetigel", YetigelAnims.COUNT, 1.0F));
+        event.registerEntityRenderer(GlaceFamilyRegistry.OURSIGEL.get(), c -> new OursigelRenderer(c,
+                new GlaceCreatureModel(c.bakeLayer(OursigelModel.LAYER), OursigelModel.animations(), OursigelAnims.LENGTH_TICKS,
+                        GlaceCreatureModel.Move.WALK, "tete", 0.5F)));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CervigelModel.LAYER, CervigelModel::createBodyLayer);
         event.registerLayerDefinition(YetigelModel.LAYER, YetigelModel::createBodyLayer);
+        event.registerLayerDefinition(OursigelModel.LAYER, OursigelModel::createBodyLayer);
     }
 
     @SubscribeEvent
