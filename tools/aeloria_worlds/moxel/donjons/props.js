@@ -249,3 +249,22 @@ function colossus(x, y, z, f, o) {
     for (const e of [-1, 1]) { Sf(e * 2, y + 9, 0, st(o.stair, e > 0 ? 'west' : 'east')); Sf(e * 2, y + 9, -1, st(o.stair, e > 0 ? 'west' : 'east')); }
   });
 }
+/** Murs d'une salle a ciel ouvert : fn(x, q, z, k) donne le bloc jusqu'a la hauteur h (k = abscisse le long du mur), barriere invisible au-dessus. */
+function skyWall(r, h, fn) {
+  for (let dx = -r.hx - 1; dx <= r.hx + 1; dx++) for (let dz = -r.hz - 1; dz <= r.hz + 1; dz++) {
+    if (footprint(r, dx, dz) || ![-1, 0, 1].some(a => [-1, 0, 1].some(b => footprint(r, dx + a, dz + b)))) continue; const x = r.x + dx, z = r.z + dz;
+    for (let q = 1; q <= r.h; q++) { if (at(x, r.y + q, z) <= AIR) continue; if (q > h) S(x, r.y + q, z, 'barrier'); else P(x, r.y + q, z, fn(x, q, z, Math.abs(dx) > Math.abs(dz) * r.hx / r.hz ? dz : dx)); }
+  }
+}
+/** Toit retrousse a l'orientale, demi-largeurs hx, hz a l'egout ; n rangs ; coins releves. */
+function eaves(x, y, z, hx, hz, n, stair, tip, ridge) {
+  for (let k = 0; k < n; k++) { const a = hx - k, b = hz - k; if (a < 0 || b < 0) break; for (let u = -a; u <= a; u++) for (let w = -b; w <= b; w++) { const ex = Math.abs(u) === a, ez = Math.abs(w) === b; if (!ex && !ez) { if (k === n - 1) Pf(x + u, y + k, z + w, ridge || stair); continue; } if (ex && ez) Pf(x + u, y + k, z + w, sl(stair, 'top')); else Sf(x + u, y + k, z + w, st(stair, ex ? (u > 0 ? 'west' : 'east') : (w > 0 ? 'north' : 'south'))); } }
+  for (const e of [-1, 1]) for (const f of [-1, 1]) { Sf(x + e * hx, y + 1, z + f * hz, sl(stair)); Sf(x + e * (hx + 1), y + 1, z + f * (hz + 1), sl(stair)); Sf(x + e * (hx + 1), y, z + f * (hz + 1), tip); }
+}
+/** Pagode pleine de decor : etages en retrait, poteaux d'angle, claires-voies lumineuses, toits retrousses. */
+function pagoda(x, y, z, r, levels, o) {
+  o = Object.assign({ post: 'stripped_mangrove_log[axis=y]', wall: 'white_terracotta', stair: 'dark_prismarine', light: 'ochre_froglight', grid: 'mangrove_trapdoor', tip: 'lantern[hanging=true]', gold: 'gold_block' }, o || {}); let q = y, R1 = r;
+  for (let l = 0; l < levels; l++) { const h = 4 - (l > 1 ? 1 : 0); for (let v = 0; v < h; v++) for (let a = -R1; a <= R1; a++) for (let b = -R1; b <= R1; b++) { const e = Math.max(Math.abs(a), Math.abs(b)); if (e < R1) continue; const cor = Math.abs(a) === R1 && Math.abs(b) === R1, mid = Math.min(Math.abs(a), Math.abs(b)); Pf(x + a, q + v, z + b, cor ? o.post : v === 1 && mid < R1 && mid % 2 === 0 ? o.light : v === h - 1 ? 'mangrove_planks' : o.wall); if (cor) continue; if (v === 1 && mid % 2 === 0) { const f = Math.abs(a) === R1 ? (a > 0 ? 'east' : 'west') : (b > 0 ? 'south' : 'north'), [vx, vz] = VEC[f]; Sf(x + a + vx, q + v, z + b + vz, `${o.grid}[facing=${f},half=bottom,open=true]`); } }
+    q += h; eaves(x, q, z, R1 + 2, R1 + 2, 3, o.stair, o.tip, o.stair === 'dark_prismarine' ? 'dark_prismarine' : o.gold); q += 2; R1 = Math.max(1, R1 - 1); }
+  for (let v = 0; v < 4; v++) Pf(x, q + 1 + v, z, v % 2 ? o.gold : 'lightning_rod'); return q;
+}
