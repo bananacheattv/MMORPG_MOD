@@ -153,6 +153,15 @@ public final class DefaultMobs {
         drop(archonte, "pierre_amelioration", 1.0, 2, 4);
         archonte.abilities.put("leashRadius", 18.0);
         m.put("nihilarque", archonte);
+        // Geodrax, le Coeur de la Geode : boss de la Mine d'Amethyste (chant de la geode : cristaux resonnants a briser)
+        MobConfig geode = boss(8, 1900, 240, 13, 3.4, 2.4, 0.24, 1.0);
+        geode.displayName = "Géodrax, le Cœur de la Géode";
+        drop(geode, "gemme_brute", 1.0, 2, 4);
+        drop(geode, "cristal_arcanique", 0.5, 1, 2);
+        drop(geode, "piece_or", 1.0, 20, 40);
+        drop(geode, "pierre_amelioration", 1.0, 1, 3);
+        geode.abilities.put("leashRadius", 16.0);
+        m.put("geodrax", geode);
         return m;
     }
 }

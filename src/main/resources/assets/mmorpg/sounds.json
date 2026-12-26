@@ -4579,5 +4579,174 @@
         "name": "mmorpg:nihilarque/ultime"
       }
     ]
+  },
+  "geodrax.eveil": {
+    "subtitle": "subtitles.mmorpg.geodrax.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/eveil"
+      }
+    ]
+  },
+  "geodrax.rugissement": {
+    "subtitle": "subtitles.mmorpg.geodrax.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/rugissement1"
+      },
+      {
+        "name": "mmorpg:geodrax/rugissement2"
+      }
+    ]
+  },
+  "geodrax.griffes": {
+    "subtitle": "subtitles.mmorpg.geodrax.griffes",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/griffes"
+      }
+    ]
+  },
+  "geodrax.queue": {
+    "subtitle": "subtitles.mmorpg.geodrax.queue",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/queue"
+      }
+    ]
+  },
+  "geodrax.eclats": {
+    "subtitle": "subtitles.mmorpg.geodrax.eclats",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/eclats"
+      }
+    ]
+  },
+  "geodrax.eclat_impact": {
+    "subtitle": "subtitles.mmorpg.geodrax.eclat_impact",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/eclat_impact1"
+      },
+      {
+        "name": "mmorpg:geodrax/eclat_impact2"
+      },
+      {
+        "name": "mmorpg:geodrax/eclat_impact3"
+      }
+    ]
+  },
+  "geodrax.stalactite": {
+    "subtitle": "subtitles.mmorpg.geodrax.stalactite",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/stalactite1"
+      },
+      {
+        "name": "mmorpg:geodrax/stalactite2"
+      },
+      {
+        "name": "mmorpg:geodrax/stalactite3"
+      }
+    ]
+  },
+  "geodrax.eruption": {
+    "subtitle": "subtitles.mmorpg.geodrax.eruption",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/eruption"
+      }
+    ]
+  },
+  "geodrax.roulade": {
+    "subtitle": "subtitles.mmorpg.geodrax.roulade",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/roulade"
+      }
+    ]
+  },
+  "geodrax.rebond": {
+    "subtitle": "subtitles.mmorpg.geodrax.rebond",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/rebond1"
+      },
+      {
+        "name": "mmorpg:geodrax/rebond2"
+      }
+    ]
+  },
+  "geodrax.chant": {
+    "subtitle": "subtitles.mmorpg.geodrax.chant",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/chant"
+      }
+    ]
+  },
+  "geodrax.pylone": {
+    "subtitle": "subtitles.mmorpg.geodrax.pylone",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/pylone"
+      }
+    ]
+  },
+  "geodrax.pylone_brise": {
+    "subtitle": "subtitles.mmorpg.geodrax.pylone_brise",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/pylone_brise"
+      }
+    ]
+  },
+  "geodrax.pas": {
+    "subtitle": "subtitles.mmorpg.geodrax.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/pas1"
+      },
+      {
+        "name": "mmorpg:geodrax/pas2"
+      },
+      {
+        "name": "mmorpg:geodrax/pas3"
+      },
+      {
+        "name": "mmorpg:geodrax/pas4"
+      }
+    ]
+  },
+  "geodrax.cri": {
+    "subtitle": "subtitles.mmorpg.geodrax.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/cri1"
+      },
+      {
+        "name": "mmorpg:geodrax/cri2"
+      }
+    ]
+  },
+  "geodrax.mort": {
+    "subtitle": "subtitles.mmorpg.geodrax.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/mort"
+      }
+    ]
+  },
+  "geodrax.ambiance": {
+    "subtitle": "subtitles.mmorpg.geodrax.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:geodrax/ambiance1"
+      },
+      {
+        "name": "mmorpg:geodrax/ambiance2"
+      }
+    ]
   }
 }

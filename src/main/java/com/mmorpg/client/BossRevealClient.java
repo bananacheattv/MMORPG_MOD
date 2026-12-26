@@ -143,7 +143,8 @@ public final class BossRevealClient {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLayer(RenderGuiLayerEvent.Pre event) {
-        if (active && !event.getName().equals(LAYER) && !event.getName().equals(AreaEntryClient.LAYER)) event.setCanceled(true);
+        if (active && !event.getName().equals(LAYER) && !event.getName().equals(AreaEntryClient.LAYER)
+                && !event.getName().equals(com.mmorpg.client.hud.BossTitleCard.LAYER)) event.setCanceled(true);
     }
 
     @SubscribeEvent

@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Habillage des barres de vie des boss (textures/gui/boss_bar/) : pour chaque boss un cadre peint 600 x 116 (le double des
+300 x 58 pixels d'interface de BossBarHud) avec son portrait (rendu de son vrai modele) dans le medaillon, et le remplissage
+de la barre 468 x 26.
+
+Le cadre laisse la fente de la barre transparente (BX = 60, BY = 19, 230 x 13 en interface) : la barre, la trainee de degats et
+les effets sont dessines dessous par le jeu ; les textes (nom, niveau, vie) par-dessus, sur la plaque sombre.
+
+Usage : python art/hud/barres_boss.py [cle ...]   (sans argument : tous)"""
+import importlib
+import math
+import os
+import random
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+ART = os.path.join(ICI, '..')
+OUT = os.path.join(ART, '..', 'src', 'main', 'resources', 'assets', 'mmorpg', 'textures', 'gui', 'boss_bar')
+SS = 4                                   # sur-echantillonnage du dessin (anti-crenelage), le cadre final est a l'echelle 2
+W, H = 600, 116
+BAR = (120, 38, 580, 64)                 # fente de la barre (echelle 2)
+MED = (56, 58, 50)                       # medaillon : centre, rayon exterieur
+FILL_W, FILL_H = 468, 26
+
+
+def hexc(h, a=255):
+    h = h.lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+
+
+# Themes : bord (sombre, moyen, clair, eclat), gemmes, teinte de la plaque, barre (sombre, moyen, clair), ornement, portrait
+THEMES = {
+    'defaut': dict(rim=('#2a1c10', '#7a5524', '#c8963e', '#ffe6a0'), gem='#ff7a3c', plate='#120c10', bar=('#5a0c0c', '#b81e1e', '#ff6a50'),
+                   orn='filigrane', portrait=None),
+    'geodrax': dict(rim=('#1c1719', '#4a3f40', '#857775', '#c9bcb6'), gem='#b57bff', plate='#0f0a16', bar=('#3a0f6a', '#8a3fd8', '#e2c0ff'),
+                    orn='cristaux', portrait=('boss_donjons', 'geodrax', 345, 6, 3.0, (0.36, 0.56, 0.62)), sky='#2a1248'),
+    'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
+                                   bar=('#2e4a0e', '#6aa020', '#c8f070'), orn='rivets',
+                                   portrait=('famille_gobelin', 'gobelin_chef_de_guerre', 340, 4, 8.0, (0.55, 0.2, 0.45)), sky='#1c2a10'),
+    'pharaos': dict(rim=('#2a1e08', '#7a5a18', '#d8a838', '#fff0a0'), gem='#3ad0e0', plate='#120e08', bar=('#5a3a08', '#c08a18', '#ffe070'),
+                    orn='filigrane', portrait=('famille_desert', 'pharaos', 340, 4, 8.0, (0.46, 0.11, 0.5)), sky='#2a2010'),
+    'volcarion': dict(rim=('#140c0a', '#3a2620', '#6a4434', '#ff9a40'), gem='#ff6a12', plate='#120806', bar=('#5a1004', '#d84a0c', '#ffd86a'),
+                      orn='flammes', portrait=('famille_feu', 'volcarion', 340, 4, 5.2, (0.53, 0.16, 0.5)), sky='#3a1006'),
+    'borealis': dict(rim=('#0e1a24', '#3a6078', '#8ac0dc', '#f0fbff'), gem='#7fd8ff', plate='#08101a', bar=('#0c3a5a', '#2e8ac8', '#c8f0ff'),
+                     orn='glace', portrait=('famille_glace', 'borealis', 20, 8, 4.8, (0.68, 0.42, 0.6)), sky='#0c2a40'),
+    'nihilarque': dict(rim=('#0c0612', '#2c1a44', '#5a3a8a', '#e6c0ff'), gem='#d88cff', plate='#0a0610', bar=('#2a0a4a', '#8a2ad0', '#f0c8ff'),
+                       orn='cristaux', portrait=('famille_end', 'nihilarque', 0, 8, 3.2, (0.5, 0.25, 0.55)), sky='#1a0830'),
+    'matriastre': dict(rim=('#10160a', '#34481c', '#6a8a34', '#d8f080'), gem='#a8e83a', plate='#0a0e06', bar=('#2a4a06', '#6aaa14', '#d8ff80'),
+                       orn='gouttes', portrait=('famille_acide', 'matriastre', 340, 4, 5.2, (0.45, 0.3, 0.45)), sky='#1a2a08'),
+}
+
+
+def big():
+    return Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0))
+
+
+def S(v):
+    return int(round(v * SS))
+
+
+def down(im):
+    return im.resize((im.width // SS, im.height // SS), Image.LANCZOS)
+
+
+def lerp(c1, c2, t):
+    return tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(len(c1)))
+
+
+def portrait_image(spec, size):
+    """Rendu du modele du boss (entity_kit), recadre sur la tete, carre size x size ; None si le modele est introuvable."""
+    pkg, key, yaw, pitch, sc, (fx, fy, fs) = spec
+    d = os.path.join(ART, pkg)
+    if not os.path.isdir(d):
+        return None
+    sys.path.insert(0, ART)
+    sys.path.insert(0, d)
+    try:
+        for name in ('style', key):
+            sys.modules.pop(name, None)
+        mod = importlib.import_module(key)
+        import entity_kit as ek
+        m = mod.build()
+        if hasattr(mod, 'animations'):
+            mod.animations(m)
+        tex, emi = ek.build_texture(m)
+        im = ek.render(m, tex, emi, yaw=yaw, pitch=pitch, scale=sc)
+    except Exception as e:                       # modele absent ou incompatible : medaillon sans portrait
+        print(f'  portrait {key} indisponible : {e}')
+        return None
+    finally:
+        sys.path.remove(d)
+        sys.path.remove(ART)
+    side = fs * im.width
+    cx, cy = fx * im.width, fy * im.height
+    box = (int(cx - side / 2), int(cy - side / 2), int(cx + side / 2), int(cy + side / 2))
+    canvas = Image.new('RGBA', (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0))
+    canvas.alpha_composite(im, (-box[0], -box[1]))
+    return canvas.resize((size, size), Image.LANCZOS)
+
+
+def stone_noise(w, h, seed, base, var=18):
+    rnd = np.random.default_rng(seed)
+    n = rnd.normal(0, 1, (h // 4 + 1, w // 4 + 1))
+    n = np.kron(n, np.ones((4, 4)))[:h, :w]
+    n = (n * 0.6 + rnd.normal(0, 1, (h, w)) * 0.4) * var
+    arr = np.zeros((h, w, 4), np.float32)
+    for i in range(3):
+        arr[..., i] = base[i] + n
+    arr[..., 3] = 255
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
+
+
+def frame(key, th):
+    rim = [hexc(c) for c in th['rim']]
+    gem = hexc(th['gem'])
+    plate = hexc(th['plate'])
+    rnd = random.Random(sum(map(ord, key)))
+    im = big()
+    d = ImageDraw.Draw(im)
+    # ---- plaque sombre (sous les textes), degrade et liseres
+    px0, py0, px1, py1 = 78, 6, 594, 104
+    shade = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shade).rounded_rectangle([S(px0 - 2), S(py0 + 4), S(px1 + 4), S(py1 + 6)], radius=S(16), fill=(0, 0, 0, 150))
+    im.alpha_composite(shade.filter(ImageFilter.GaussianBlur(S(4))))
+    grad = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    for y in range(S(py0), S(py1)):
+        t = (y - S(py0)) / (S(py1) - S(py0))
+        c = lerp(lerp(plate, hexc(th.get('sky', '#000000')), 0.35), plate, t)
+        gd.line([(S(px0), y), (S(px1), y)], fill=c[:3] + (236,))
+    mask = Image.new('L', im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([S(px0), S(py0), S(px1), S(py1)], radius=S(14), fill=255)
+    im.paste(grad, (0, 0), mask)
+    band = Image.new('L', im.size, 0)
+    bd = ImageDraw.Draw(band)
+    bd.rounded_rectangle([S(px0), S(py0), S(px1), S(py1)], radius=S(14), fill=255)
+    bd.rounded_rectangle([S(px0 + 5), S(py0 + 5), S(px1 - 5), S(py1 - 5)], radius=S(10), fill=0)
+    im.paste(stone_noise(im.width, im.height, len(key), rim[1], 22 if th['orn'] in ('cristaux', 'rivets') else 8), (0, 0), band)
+    d.rounded_rectangle([S(px0), S(py0), S(px1), S(py1)], radius=S(14), outline=rim[0], width=S(2))
+    d.rounded_rectangle([S(px0 + 1.5), S(py0 + 1.5), S(px1 - 1.5), S(py1 - 1.5)], radius=S(13), outline=rim[2][:3] + (150,), width=S(1))
+    d.rounded_rectangle([S(px0 + 5), S(py0 + 5), S(px1 - 5), S(py1 - 5)], radius=S(10), outline=rim[0], width=S(1))
+    # ---- fente de la barre : chanfrein sombre puis bord clair, interieur transparent
+    x0, y0, x1, y1 = BAR
+    d.rounded_rectangle([S(x0 - 7), S(y0 - 7), S(x1 + 7), S(y1 + 7)], radius=S(8), fill=rim[0])
+    d.rounded_rectangle([S(x0 - 5), S(y0 - 5), S(x1 + 5), S(y1 + 5)], radius=S(6), fill=rim[2])
+    d.rounded_rectangle([S(x0 - 3), S(y0 - 3), S(x1 + 3), S(y1 + 3)], radius=S(4), fill=rim[1])
+    d.rounded_rectangle([S(x0 - 1), S(y0 - 1), S(x1 + 1), S(y1 + 1)], radius=S(2), fill=(8, 6, 10, 255))
+    d.line([(S(x0 - 4), S(y0 - 5)), (S(x1 + 4), S(y0 - 5))], fill=rim[3][:3] + (160,), width=S(1))
+    # embouts de la fente : petits fleurons a gauche et a droite
+    for ex, sgn in ((x0 - 7, -1), (x1 + 7, 1)):
+        cy = (y0 + y1) / 2
+        pts = [(S(ex), S(cy - 9)), (S(ex + 9 * sgn), S(cy)), (S(ex), S(cy + 9))]
+        d.polygon(pts, fill=rim[2], outline=rim[0])
+        d.ellipse([S(ex + 3 * sgn - 2.5), S(cy - 2.5), S(ex + 3 * sgn + 2.5), S(cy + 2.5)], fill=gem)
+    ornament(im, th, rim, gem, rnd)
+    # ---- medaillon (portrait)
+    cx, cy, r = MED
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([S(cx - r - 2), S(cy - r + 3), S(cx + r + 4), S(cy + r + 7)], fill=(0, 0, 0, 170))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(S(4))))
+    d = ImageDraw.Draw(im)
+    d.ellipse([S(cx - r), S(cy - r), S(cx + r), S(cy + r)], fill=rim[0])
+    d.ellipse([S(cx - r + 2), S(cy - r + 2), S(cx + r - 2), S(cy + r - 2)], fill=rim[2])
+    d.ellipse([S(cx - r + 5), S(cy - r + 5), S(cx + r - 5), S(cy + r - 5)], fill=rim[1])
+    ri = r - 9
+    sky = hexc(th.get('sky', '#1a1420'))
+    bg = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    bgd = ImageDraw.Draw(bg)
+    for k in range(S(ri), 0, -1):
+        t = k / S(ri)
+        bgd.ellipse([S(cx) - k, S(cy) - k, S(cx) + k, S(cy) + k], fill=lerp(lerp(sky, (255, 255, 255, 255), 0.18), (6, 4, 8, 255), t ** 1.6))
+    im.alpha_composite(bg)
+    if th.get('portrait'):
+        p = portrait_image(th['portrait'], S(2 * ri + 6))
+        if p is not None:
+            pm = Image.new('L', im.size, 0)
+            ImageDraw.Draw(pm).ellipse([S(cx - ri), S(cy - ri), S(cx + ri), S(cy + ri)], fill=255)
+            layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            layer.alpha_composite(p, (S(cx - ri - 3), S(cy - ri - 3)))
+            clipped = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            clipped.paste(layer, (0, 0), Image.fromarray(np.minimum(np.asarray(pm), np.asarray(layer.split()[3]))))
+            im.alpha_composite(clipped)
+    else:
+        emblem(im, cx, cy, ri, rim, gem)
+    d = ImageDraw.Draw(im)
+    # vignette interieure et reflet
+    vg = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(vg).ellipse([S(cx - ri), S(cy - ri), S(cx + ri), S(cy + ri)], outline=(0, 0, 0, 170), width=S(5))
+    im.alpha_composite(vg.filter(ImageFilter.GaussianBlur(S(2))))
+    d.arc([S(cx - ri + 3), S(cy - ri + 3), S(cx + ri - 3), S(cy + ri - 3)], 200, 300, fill=(255, 255, 255, 70), width=S(2))
+    d.ellipse([S(cx - ri), S(cy - ri), S(cx + ri), S(cy + ri)], outline=rim[0], width=S(2))
+    # gemmes du medaillon (4 points cardinaux)
+    for a in (90, 210, 330):
+        gx, gy = cx + math.cos(math.radians(a)) * (r - 3.5), cy + math.sin(math.radians(a)) * (r - 3.5)
+        gemstone(d, gx, gy, 5.5, gem, rim[0])
+    out = down(im)
+    a = np.asarray(out).copy()
+    a[BAR[1]:BAR[3], BAR[0]:BAR[2], 3] = 0
+    return Image.fromarray(a, 'RGBA')
+
+
+def gemstone(d, x, y, rr, gem, dark):
+    pts = [(S(x), S(y - rr)), (S(x + rr), S(y)), (S(x), S(y + rr)), (S(x - rr), S(y))]
+    d.polygon(pts, fill=gem, outline=dark)
+    light = lerp(gem, (255, 255, 255, 255), 0.6)
+    d.polygon([(S(x), S(y - rr + 1.5)), (S(x + rr * 0.45), S(y - rr * 0.1)), (S(x), S(y)), (S(x - rr * 0.45), S(y - rr * 0.1))], fill=light)
+
+
+def ornament(im, th, rim, gem, rnd):
+    d = ImageDraw.Draw(im)
+    o = th['orn']
+    if o == 'cristaux':
+        # grappes de cristaux qui percent le bord de la plaque (haut droite, bas, extremite droite)
+        # grappe a l'extremite droite (vers le haut et la droite), petites grappes sous la plaque, eclats autour du medaillon
+        for (bx, by, ang, n, size, spread) in ((574, 102, -98, 6, 46, 34), (594, 52, -50, 2, 12, 14), (250, 102, 75, 3, 12, 30),
+                                                (450, 102, 100, 3, 11, 30), (20, 22, -130, 3, 22, 25), (14, 92, 150, 2, 16, 20)):
+            for k in range(n):
+                a = math.radians(ang + (k - (n - 1) / 2) * spread / max(1, n - 1) * 2 + rnd.uniform(-6, 6))
+                ln = size * (1.0 if k == n // 2 else rnd.uniform(0.5, 0.8))
+                prism(d, bx + rnd.uniform(-3, 3), by + rnd.uniform(-2, 2), a, ln, max(2.0, ln * 0.2), gem, rim[0])
+    elif o == 'glace':
+        for (bx, by, ang, n, size) in ((560, 8, -80, 4, 22), (430, 6, -95, 3, 14), (590, 60, -5, 3, 18), (320, 104, 92, 3, 12)):
+            for k in range(n):
+                a = math.radians(ang + rnd.uniform(-25, 25))
+                prism(d, bx + rnd.uniform(-6, 6), by, a, size * rnd.uniform(0.6, 1.0), size * 0.18, gem, rim[0])
+    elif o == 'flammes':
+        for k in range(9):
+            bx = 200 + k * 46 + rnd.uniform(-8, 8)
+            h = rnd.uniform(8, 16)
+            flame(d, bx, 8, h, gem, rim[3])
+        flame(d, 590, 50, 22, gem, rim[3], side=True)
+    elif o == 'rivets':
+        for x in range(110, 590, 34):
+            for y in (12, 98):
+                d.ellipse([S(x - 3), S(y - 3), S(x + 3), S(y + 3)], fill=rim[2], outline=rim[0])
+                d.ellipse([S(x - 1.5), S(y - 2), S(x + 0.5), S(y)], fill=rim[3])
+        for (bx, by, ang) in ((575, 8, -60), (590, 70, 10), (100, 6, -120)):
+            a = math.radians(ang)
+            prism(d, bx, by, a, 18, 5, hexc('#e8dcc0'), rim[0])          # defenses
+    elif o == 'gouttes':
+        for k in range(8):
+            x = 180 + k * 52 + rnd.uniform(-10, 10)
+            ln = rnd.uniform(6, 14)
+            d.rounded_rectangle([S(x - 2.2), S(103), S(x + 2.2), S(103 + ln)], radius=S(2), fill=gem)
+            d.ellipse([S(x - 3.5), S(101 + ln), S(x + 3.5), S(108 + ln)], fill=gem)
+            d.ellipse([S(x - 1.5), S(103 + ln), S(x), S(105 + ln)], fill=(255, 255, 220, 200))
+    else:                                                                  # filigrane dore
+        for x0, x1 in ((96, 330), (360, 586)):
+            for y in (10, 100):
+                d.line([(S(x0), S(y)), (S(x1), S(y))], fill=rim[2][:3] + (150,), width=S(1))
+        for x in (345,):
+            for y in (10, 100):
+                gemstone(d, x, y, 4.5, gem, rim[0])
+        for y in (10, 100):
+            for x in range(110, 586, 40):
+                if abs(x - 345) > 20:
+                    d.ellipse([S(x - 1.5), S(y - 1.5), S(x + 1.5), S(y + 1.5)], fill=rim[3])
+
+
+def prism(d, x, y, a, ln, w, col, dark):
+    """Prisme de cristal pointu partant de (x, y) dans la direction a."""
+    ca, sa = math.cos(a), math.sin(a)
+    nx, ny = -sa, ca
+    tip = (x + ca * ln, y + sa * ln)
+    b1 = (x + nx * w, y + ny * w)
+    b2 = (x - nx * w, y - ny * w)
+    s1 = (x + ca * ln * 0.75 + nx * w, y + sa * ln * 0.75 + ny * w)
+    s2 = (x + ca * ln * 0.75 - nx * w, y + sa * ln * 0.75 - ny * w)
+    light = lerp(col, (255, 255, 255, 255), 0.55)
+    darkc = lerp(col, (0, 0, 0, 255), 0.45)
+    pts = [b1, s1, tip, s2, b2]
+    d.polygon([(S(px), S(py)) for px, py in pts], fill=col, outline=dark)
+    d.polygon([(S(px), S(py)) for px, py in (b1, s1, tip, (x + ca * ln * 0.7, y + sa * ln * 0.7), (x, y))], fill=light)
+    d.polygon([(S(px), S(py)) for px, py in ((x, y), (x + ca * ln * 0.7, y + sa * ln * 0.7), tip, s2, b2)], fill=darkc)
+    d.line([(S(x + ca * ln * 0.2), S(y + sa * ln * 0.2)), (S(tip[0]), S(tip[1]))], fill=(255, 255, 255, 140), width=S(0.6))
+
+
+def flame(d, x, y, h, col, hot, side=False):
+    pts = []
+    for k in range(13):
+        t = k / 12
+        ang = math.pi * t
+        rr = h * (0.35 + 0.65 * math.sin(ang) ** 0.6)
+        if side:
+            pts.append((x + math.sin(ang) * rr, y - h * 0.5 + t * h))
+        else:
+            pts.append((x - h * 0.4 + t * h * 0.8, y - math.sin(ang) * rr * (1.2 if 4 < k < 8 else 0.8)))
+    d.polygon([(S(px), S(py)) for px, py in pts], fill=col)
+    if not side:
+        d.ellipse([S(x - h * 0.18), S(y - h * 0.55), S(x + h * 0.18), S(y)], fill=hot)
+
+
+def emblem(im, cx, cy, r, rim, gem):
+    """Medaillon par defaut : crane cornu stylise."""
+    d = ImageDraw.Draw(im)
+    bone = lerp(rim[3], (255, 255, 255, 255), 0.3)
+    d.polygon([(S(cx - r * 0.55), S(cy - r * 0.25)), (S(cx - r * 0.8), S(cy - r * 0.8)), (S(cx - r * 0.3), S(cy - r * 0.45))], fill=rim[2])
+    d.polygon([(S(cx + r * 0.55), S(cy - r * 0.25)), (S(cx + r * 0.8), S(cy - r * 0.8)), (S(cx + r * 0.3), S(cy - r * 0.45))], fill=rim[2])
+    d.ellipse([S(cx - r * 0.5), S(cy - r * 0.55), S(cx + r * 0.5), S(cy + r * 0.3)], fill=bone)
+    d.rounded_rectangle([S(cx - r * 0.3), S(cy + r * 0.1), S(cx + r * 0.3), S(cy + r * 0.5)], radius=S(3), fill=bone)
+    for sx in (-1, 1):
+        d.ellipse([S(cx + sx * r * 0.22 - r * 0.15), S(cy - r * 0.22), S(cx + sx * r * 0.22 + r * 0.15), S(cy + r * 0.05)], fill=(20, 8, 8, 255))
+        d.ellipse([S(cx + sx * r * 0.22 - r * 0.06), S(cy - r * 0.13), S(cx + sx * r * 0.22 + r * 0.06), S(cy - r * 0.02)], fill=gem)
+    for k in range(-2, 3):
+        d.line([(S(cx + k * r * 0.11), S(cy + r * 0.28)), (S(cx + k * r * 0.11), S(cy + r * 0.48))], fill=(40, 30, 30, 255), width=S(1))
+
+
+def fill(th):
+    """Remplissage 468 x 26 : degrade vertical (reflet en haut, ombre en bas), stries obliques et grain de la matiere."""
+    dark, mid, light = (hexc(c) for c in th['bar'])
+    a = np.zeros((FILL_H, FILL_W, 4), np.float32)
+    rnd = np.random.default_rng(3)
+    for y in range(FILL_H):
+        t = y / (FILL_H - 1)
+        if t < 0.18:
+            c = lerp(light, mid, t / 0.18)
+        elif t < 0.6:
+            c = mid
+        else:
+            c = lerp(mid, dark, (t - 0.6) / 0.4)
+        a[y, :, :3] = c[:3]
+    x = np.arange(FILL_W)[None, :]
+    y = np.arange(FILL_H)[:, None]
+    stripes = ((x + y * 1.2) % 22 < 9).astype(np.float32) * 0.08
+    grain = rnd.normal(0, 0.035, (FILL_H, FILL_W))
+    a[..., :3] *= (1.0 + stripes + grain)[..., None]
+    a[1:3, :, :3] = a[1:3, :, :3] * 0.6 + 255 * 0.4                     # liseret de lumiere
+    a[-2:, :, :3] *= 0.6
+    a[..., 3] = 255
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
+def main(keys):
+    os.makedirs(OUT, exist_ok=True)
+    for key in keys:
+        th = THEMES[key]
+        print(key)
+        frame(key, th).save(os.path.join(OUT, f'{key}_cadre.png'))
+        fill(th).save(os.path.join(OUT, f'{key}_barre.png'))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:] or list(THEMES))

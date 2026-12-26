@@ -41,6 +41,7 @@ public final class ClientEvents {
         event.registerAbove(VanillaGuiLayers.HOTBAR, FishFightClient.LAYER, FishFightClient::render);
         event.registerAboveAll(com.mmorpg.client.MascotDialogClient.LAYER, com.mmorpg.client.MascotDialogClient::render);
         event.registerAboveAll(com.mmorpg.client.BossRevealClient.LAYER, com.mmorpg.client.BossRevealClient::render);
+        event.registerAboveAll(com.mmorpg.client.hud.BossTitleCard.LAYER, com.mmorpg.client.hud.BossTitleCard::render);
         event.registerAboveAll(com.mmorpg.client.LoadingClient.LAYER, com.mmorpg.client.LoadingClient::render);
         event.registerAboveAll(com.mmorpg.client.AreaEntryClient.LAYER, com.mmorpg.client.AreaEntryClient::render);
         event.registerAboveAll(com.mmorpg.client.cinematic.CinematicClient.LAYER, com.mmorpg.client.cinematic.CinematicClient::render);
