@@ -111,4 +111,46 @@ def gobelin_surineur(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur}
+# ------------------------------------------------------------------------------------------------ Gobelin archer
+
+def gobelin_archer(rng):
+    from desert import arrow_fly, arrow_hit, bow_release
+    m = 'gobelin_archer'
+    # bander (0,9 s) : l'arc grince en se tendant, friction de la corde qui monte
+    x = layer((0, swell(semis(src(RPG50 + 'creak2.ogg'), 1), 0.7), 0), (0.05, cut(src(RPG50 + 'handleSmallLeather.ogg'), 0, 0.3), -9),
+              (0.3, gob(14, 2), -12))
+    write(m, 'bander', x, 'charge')
+
+    # tir (2) : claquement de corde + fleche qui siffle en partant
+    for v in range(2):
+        write(m, f'tir{v + 1}', layer((0, bow_release(rng, v), 0), (0.03, arrow_fly(rng, False, 0.55), -6)), 'attaque')
+
+    # impact (2) : la fleche se plante (bois et terre), vibration du fut
+    for v in range(2):
+        x = layer((0, arrow_hit(rng, v + 1), 0), (0.01, env(cut(semis(src('80-cc0-rpg-sfx/*wood_04.ogg'), 3), 0, 0.3), 0.002, 0.04, 0.25), -10))
+        write(m, f'impact{v + 1}', x, 'impact')
+
+    # pluie (1,1 s) : nuee de sifflements qui tombent, puis la grele de fleches
+    whist = layer(*[(k * 0.07, arrow_fly(rng, False, 0.55), -5 - k) for k in range(5)])
+    hail = scatter(rng, 0.45, [arrow_hit(rng, k) for k in range(3)], 16, -6, start=0.55)
+    write(m, 'pluie', layer((0, whist, 0), (0, hail, 0)), 'attaque')
+
+    # saut (0,7 s) : petit cri d'effort + souffle du saut en arriere
+    write(m, 'saut', layer((0, gob(10, 2), 0), (0.05, swish(5, 0.9), -5), (0.0, cut(src(RPG50 + 'cloth2.ogg'), 0, 0.35), -10)), 'attaque')
+
+    # entrave (1,2 s) : la fleche entravante : lacher, givre qui craque et se fige autour de la cible
+    frost = layer((0, src(BFH + 'bfh1_glass_breaking_04.ogg'), 0), (0.05, cut(semis(src('100-cc0-sfx/*/glass_02.ogg'), -3), 0, 0.6), -6))
+    creak = env(semis(src('different-steps-on-wood-stone-leaves-gravel-and-mud/*/stone01.ogg'), -6), 0.002, 0.1, 0.4)
+    write(m, 'entrave', layer((0, bow_release(rng, 1), 0), (0.25, frost, -2), (0.28, creak, -8), (0.3, env(semis(src(RPG + 'metal-ringing.wav'), -5), 0.01, 0.2, 0.6), -16)), 'attaque')
+
+    # cri (2), mort, ambiance
+    for v in range(2):
+        write(m, f'cri{v + 1}', cut(gob(2 + v * 9, 0.5), 0, 0.55, 0.003, 0.15), 'voix')
+    death = env(glide(gob(3, 0), 1.0, 0.75), 0.01, 0.35, 0.45)
+    write(m, 'mort', layer((0, death, 0), (0.55, body_thud(-1), -6), (0.6, cut(src('80-cc0-rpg-sfx/*wood_02.ogg'), 0, 0.25), -8)), 'mort')
+    for v in range(2):
+        x = layer((0, gob(13 if v == 0 else 8, 0.5), 0), (0.35, cut(src(RPG50 + 'creak3.ogg'), 0, 0.3), -14))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer}
