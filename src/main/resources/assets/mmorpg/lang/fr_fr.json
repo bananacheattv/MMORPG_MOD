@@ -1143,5 +1143,22 @@
   "subtitles.mmorpg.embaumos.pas": "Une robe de lin traîne",
   "subtitles.mmorpg.embaumos.cri": "L'Embaumos gémit",
   "subtitles.mmorpg.embaumos.mort": "L'Embaumos se défait",
-  "subtitles.mmorpg.embaumos.ambiance": "L'Embaumos murmure"
+  "subtitles.mmorpg.embaumos.ambiance": "L'Embaumos murmure",
+  "entity.mmorpg.pharaos": "Pharaos, le Roi des Sables",
+  "item.mmorpg.pharaos_spawn_egg": "Œuf d'apparition de Pharaos, le Roi des Sables",
+  "subtitles.mmorpg.pharaos.rugissement": "Pharaos rugit",
+  "subtitles.mmorpg.pharaos.khopesh": "Un khopesh fend l'air",
+  "subtitles.mmorpg.pharaos.choc": "Le sol tremble",
+  "subtitles.mmorpg.pharaos.tourbillon": "Des lames tournoient",
+  "subtitles.mmorpg.pharaos.cranes": "Des crânes d'âme hurlent",
+  "subtitles.mmorpg.pharaos.explosion": "Un crâne d'âme éclate",
+  "subtitles.mmorpg.pharaos.sables": "Les sables se mettent à tourner",
+  "subtitles.mmorpg.pharaos.obelisques": "Des pics d'os jaillissent",
+  "subtitles.mmorpg.pharaos.reveil": "Les morts se lèvent",
+  "subtitles.mmorpg.pharaos.jugement": "Le soleil d'âme se lève",
+  "subtitles.mmorpg.pharaos.rayon": "Un rayon d'âme s'abat",
+  "subtitles.mmorpg.pharaos.pas": "Pas lourds",
+  "subtitles.mmorpg.pharaos.cri": "Pharaos gronde",
+  "subtitles.mmorpg.pharaos.mort": "Pharaos retombe en poussière",
+  "subtitles.mmorpg.pharaos.ambiance": "Pharaos murmure une malédiction"
 }

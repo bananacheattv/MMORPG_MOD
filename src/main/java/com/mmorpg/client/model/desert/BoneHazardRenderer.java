@@ -32,6 +32,9 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
     private static final Identifier GLYPHS = MMORPG.id("textures/entity/embaumos/glyphes.png");
     private static final Identifier CLOUD = MMORPG.id("textures/entity/embaumos/nuage.png");
     private static final Identifier POOL = MMORPG.id("textures/entity/scorpios/flaque.png");
+    private static final Identifier QUICK = MMORPG.id("textures/entity/pharaos/sables.png");
+    private static final Identifier SPIKE = MMORPG.id("textures/entity/pharaos/pic.png");
+    private static final Identifier RAY = MMORPG.id("textures/entity/pharaos/rayon.png");
     private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM = 0x62D06A;
 
     public static class State extends EntityRenderState {
@@ -71,6 +74,9 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
         else if (s.kind == BoneHazardEntity.SANDSTORM) storm(s, ps, out);
         else if (s.kind == BoneHazardEntity.CURSE) curse(s, ps, out);
         else if (s.kind == BoneHazardEntity.RITUAL) ritual(s, ps, out);
+        else if (s.kind == BoneHazardEntity.QUICKSAND) quicksand(s, ps, out);
+        else if (s.kind == BoneHazardEntity.SPIKE) spike(s, ps, out, camera);
+        else if (s.kind == BoneHazardEntity.SUNRAY) sunray(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -182,5 +188,70 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
                 FxDraw.ground(b, p, 0, 0.03F, 0, front * 1.05F, 0, FxDraw.col(SOUL, 0.35F * fade * (1.0F - k))));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
                 FxDraw.cylinder(b, p, 0, 0.0F, 0, front * 0.92F, 0.9F * (1.0F - 0.5F * k), 28, t * 0.05F, FxDraw.col(PALE, 0.5F * fade)));
+    }
+
+    /** Sables mouvants : spirale de sable qui tourne et s'enfonce, deuxieme couche plus lente, ombre au centre. */
+    private void quicksand(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F), r = s.radius * grow;
+        if (r <= 0.01F) return;
+        out.submitCustomGeometry(ps, FxDraw.translucent(QUICK), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F, 0, r, -t * 0.08F, FxDraw.colA(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.04F, 0, r * 0.65F, -t * 0.14F + 1.0F, FxDraw.colA(0xFFFFFF, 0.55F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.1F, 0, FxDraw.col(0xD6A76A, 0.18F * fade)));
+    }
+
+    /** Pic d'os : fissure lumineuse au sol pendant l'annonce, puis le pic (deux quads croises) jaillit, tremble et se retire. */
+    private void spike(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
+        float t = s.age, d = BoneHazardEntity.SPIKE_DELAY, r = s.radius;
+        if (t < d + 4) {
+            float k = Mth.clamp(t / d, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.MARK), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.6F + 0.5F * k), s.seed * 0.7F, FxDraw.col(SOUL, 0.3F + 0.6F * k)));
+        }
+        if (t < d) return;
+        float rise = FxDraw.ease(Mth.clamp((t - d) / 3.0F, 0.0F, 1.0F)), sink = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        float h = 2.2F * rise * (0.2F + 0.8F * sink), w = 0.55F * r;
+        if (h <= 0.02F) return;
+        float lean = ((s.seed * 37) % 20 - 10) * 0.012F, rot = (s.seed % 9) * 0.4F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(SPIKE), (p, b) -> {
+            for (int i = 0; i < 2; i++) {
+                float a = rot + i * Mth.HALF_PI, cx = Mth.cos(a) * w, cz = Mth.sin(a) * w;
+                Vector3f top0 = new Vector3f(-cx + lean, h, -cz), top1 = new Vector3f(cx + lean, h, cz);
+                FxDraw.quad(b, p, new Vector3f(-cx, -0.1F, -cz), new Vector3f(cx, -0.1F, cz), top1, top0, 0, 0, 1, 1, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.2F, 0, FxDraw.col(SOUL, 0.35F * sink)));
+    }
+
+    /** Rayon du jugement : cercle d'ame qui se resserre et s'avive, puis colonne de lumiere qui tombe du ciel et s'elargit. */
+    private void sunray(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = BoneHazardEntity.SUN_DELAY, r = s.radius;
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        if (t < d + 2) {
+            float k = Mth.clamp(t / d, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RUNES), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (1.3F - 0.3F * k), t * 0.05F, FxDraw.col(SOUL, 0.35F + 0.55F * k)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.2F, 0, FxDraw.col(PALE, 0.15F + 0.35F * k)));
+            if (t > d - 6) {                                         // le rayon descend
+                float k2 = (t - (d - 6)) / 6.0F, top = 18.0F, bottom = top * (1.0F - k2);
+                out.submitCustomGeometry(ps, FxDraw.additive(RAY), (p, b) ->
+                        FxDraw.cylinder(b, p, 0, bottom, 0, r * 0.35F, top - bottom, 12, t * 0.2F, FxDraw.col(0xFFFFFF, 0.8F)));
+            }
+            return;
+        }
+        float k = Mth.clamp((t - d) / 4.0F, 0.0F, 1.0F), w = r * (0.25F + 0.35F * FxDraw.ease(k)) * (0.3F + 0.7F * fade);
+        out.submitCustomGeometry(ps, FxDraw.additive(RAY), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, w, 18.0F, 16, t * 0.25F, FxDraw.col(0xFFFFFF, 0.6F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, w * 0.5F, 18.0F, 12, -t * 0.35F, FxDraw.col(PALE, 0.8F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.8F + 0.6F * k), 1.0F * (1.0F - k * 0.5F), 24, t * 0.1F, FxDraw.col(PALE, 0.7F * fade * (1.0F - k * 0.6F))));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.5F, 0, FxDraw.col(SOUL, 0.6F * fade)));
     }
 }

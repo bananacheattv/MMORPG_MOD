@@ -128,12 +128,33 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_EMB_AMBIENT = sound("embaumos.ambiance");
     public static final DeferredItem<SpawnEggItem> EMBAUMOS_EGG = ITEMS.registerItem("embaumos_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EMBAUMOS.get())));
 
+    // ---------------------------------------------------------------------------------------------- Pharaos (boss)
+    public static final DeferredHolder<EntityType<?>, EntityType<PharaosEntity>> PHARAOS =
+            ENTITIES.registerEntityType("pharaos", PharaosEntity::new, MobCategory.MONSTER, b -> b.sized(1.4F, 3.5F).clientTrackingRange(24).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_ROAR = sound("pharaos.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_KHOPESH = sound("pharaos.khopesh");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_SLAM = sound("pharaos.choc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_WHIRL = sound("pharaos.tourbillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_SKULLS = sound("pharaos.cranes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_BURST = sound("pharaos.explosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_SANDS = sound("pharaos.sables");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_SPIKES = sound("pharaos.obelisques");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_RISE = sound("pharaos.reveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_JUDGE = sound("pharaos.jugement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_RAY = sound("pharaos.rayon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_STEP = sound("pharaos.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_HURT = sound("pharaos.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_DEATH = sound("pharaos.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PHA_AMBIENT = sound("pharaos.ambiance");
+    public static final DeferredItem<SpawnEggItem> PHARAOS_EGG = ITEMS.registerItem("pharaos_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(PHARAOS.get())));
+
     static {
         ModEntities.SPAWNABLE.put("chacalos", CHACALOS);
         ModEntities.SPAWNABLE.put("sablarcos", SABLARCOS);
         ModEntities.SPAWNABLE.put("scorpios", SCORPIOS);
         ModEntities.SPAWNABLE.put("vautros", VAUTROS);
         ModEntities.SPAWNABLE.put("embaumos", EMBAUMOS);
+        ModEntities.SPAWNABLE.put("pharaos", PHARAOS);
     }
 
     private DesertFamilyRegistry() {
@@ -186,6 +207,12 @@ public final class DesertFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.2)
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .build());
+        event.put(PHARAOS.get(), com.mmorpg.entity.boss.RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2400)
+                .add(Attributes.MOVEMENT_SPEED, 0.26)
+                .add(Attributes.ARMOR, 10)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -195,6 +222,7 @@ public final class DesertFamilyRegistry {
             event.accept(SCORPIOS_EGG.get());
             event.accept(VAUTROS_EGG.get());
             event.accept(EMBAUMOS_EGG.get());
+            event.accept(PHARAOS_EGG.get());
         }
     }
 }
