@@ -44,6 +44,7 @@ public final class MMORPG {
         com.mmorpg.entity.end.EndFamilyRegistry.register(modBus);
         ModItems.ITEMS.register(modBus);
         com.mmorpg.registry.ModSounds.SOUNDS.register(modBus);
+        com.mmorpg.skill.SkillSounds.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         com.mmorpg.aeloria.AeloriaImport.TICKETS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
