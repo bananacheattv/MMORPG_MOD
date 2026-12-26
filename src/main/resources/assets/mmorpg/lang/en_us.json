@@ -1191,5 +1191,19 @@
   "subtitles.mmorpg.djinnar.cri": "Djinnar roars in pain",
   "subtitles.mmorpg.djinnar.mort": "Djinnar burns out",
   "subtitles.mmorpg.djinnar.ambiance": "Flames roar softly",
-  "subtitles.mmorpg.feu.extinction": "A fire creature burns out"
+  "subtitles.mmorpg.feu.extinction": "A fire creature burns out",
+  "entity.mmorpg.magmasaure": "Magmasaur",
+  "item.mmorpg.magmasaure_spawn_egg": "Magmasaur Spawn Egg",
+  "subtitles.mmorpg.magmasaure.morsure": "Magmasaur bites",
+  "subtitles.mmorpg.magmasaure.queue": "A stone tail sweeps",
+  "subtitles.mmorpg.magmasaure.impact": "A stone club hits",
+  "subtitles.mmorpg.magmasaure.gorge": "Magmasaur's throat bubbles",
+  "subtitles.mmorpg.magmasaure.crachat": "Magmasaur spits lava",
+  "subtitles.mmorpg.magmasaure.flaque": "Lava sizzles",
+  "subtitles.mmorpg.magmasaure.cabre": "Magmasaur rears up",
+  "subtitles.mmorpg.magmasaure.eruption": "The ground erupts",
+  "subtitles.mmorpg.magmasaure.pas": "Heavy footsteps shake the ground",
+  "subtitles.mmorpg.magmasaure.cri": "Magmasaur bellows",
+  "subtitles.mmorpg.magmasaure.mort": "Magmasaur turns to stone",
+  "subtitles.mmorpg.magmasaure.ambiance": "Magmasaur rumbles"
 }

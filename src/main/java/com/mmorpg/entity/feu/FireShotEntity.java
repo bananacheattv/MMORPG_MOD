@@ -24,7 +24,10 @@ import java.util.Deque;
 public class FireShotEntity extends ThrowableProjectile {
     /** Orbe de feu du Djinnar : sans gravite, s'infléchit vers sa cible, explose (petite zone, brulure). */
     public static final int ORB = 0;
-    private static final double[] GRAVITY = {0.0};
+    /** Boule de lave du Magmasaure : tir en cloche, eclabousse a l'impact et laisse une flaque de lave. */
+    public static final int LAVA = 1;
+    public static final double LAVA_GRAVITY = 0.05;
+    private static final double[] GRAVITY = {0.0, LAVA_GRAVITY};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FireShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -78,7 +81,10 @@ public class FireShotEntity extends ThrowableProjectile {
             FireFamilyFx.shotTick(this);
             return;
         }
-        if (++life > 80) burst((ServerLevel) this.level(), position());
+        if (++life > 80) {
+            if (kind() == LAVA) splash((ServerLevel) this.level(), position());
+            else burst((ServerLevel) this.level(), position());
+        }
     }
 
     @Override
@@ -93,7 +99,10 @@ public class FireShotEntity extends ThrowableProjectile {
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if (this.level() instanceof ServerLevel level) burst(level, result.getLocation());
+        if (this.level() instanceof ServerLevel level) {
+            if (kind() == LAVA) splash(level, result.getLocation());
+            else burst(level, result.getLocation());
+        }
     }
 
     /** L'orbe eclate : gerbe de flammes et de braises, petite zone qui brule. */
@@ -110,6 +119,32 @@ public class FireShotEntity extends ThrowableProjectile {
             else e.hurt(this.damageSources().magic(), 3.0F);
             FlameCreature.ignite(e, 3.0F);
         }
+        this.discard();
+    }
+
+    /** La boule de lave s'ecrase : eclaboussure (degats a qui est dessous) puis flaque de lave au sol. */
+    private void splash(ServerLevel level, Vec3 c) {
+        if (isRemoved()) return;
+        Vec3 g = c;
+        for (int i = 0; i < 4 && level.getBlockState(net.minecraft.core.BlockPos.containing(g.x, g.y - 0.1, g.z)).getCollisionShape(level,
+                net.minecraft.core.BlockPos.containing(g.x, g.y - 0.1, g.z)).isEmpty(); i++) g = g.add(0, -1, 0);    // retombe au sol
+        double gy = Math.floor(g.y - 0.05) + 1.0;
+        if (gy > c.y + 0.6) gy = c.y;
+        level.playSound(null, c.x, c.y, c.z, FireFamilyRegistry.SND_MAG_IMPACT.get(), SoundSource.HOSTILE, 1.0F, 1.3F);
+        level.sendParticles(FireFamilyRegistry.FLAME.get(), c.x, gy + 0.3, c.z, 16, 0.5, 0.2, 0.5, 0.08);
+        level.sendParticles(FireFamilyRegistry.EMBER.get(), c.x, gy + 0.2, c.z, 24, 0.4, 0.1, 0.4, 0.3);
+        level.sendParticles(FireFamilyRegistry.SMOKE.get(), c.x, gy + 0.4, c.z, 8, 0.5, 0.2, 0.5, 0.02);
+        Entity owner = getOwner();
+        double r = 1.4;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r, 1.5, r), e -> e.distanceToSqr(c) <= r * r * 1.6 && FlameCreature.canHurt(owner, e))) {
+            if (owner instanceof LivingEntity o && o.isAlive()) RpgCombat.mobHit(o, e, damageMult);
+            else e.hurt(this.damageSources().magic(), 3.0F);
+            FlameCreature.ignite(e, 3.0F);
+        }
+        FireHazardEntity pool = new FireHazardEntity(FireFamilyRegistry.FIRE_HAZARD.get(), level);
+        pool.setup(owner instanceof LivingEntity o ? o : null, FireHazardEntity.LAVA_POOL, 1.9F, FireHazardEntity.LAVA_POOL_TICKS, 0.3);
+        pool.setPos(c.x, gy + 0.02, c.z);
+        level.addFreshEntity(pool);
         this.discard();
     }
 }

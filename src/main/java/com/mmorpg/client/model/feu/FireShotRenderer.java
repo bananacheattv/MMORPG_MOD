@@ -23,6 +23,8 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
     private static final Identifier ORB = MMORPG.id("textures/entity/djinnar/orbe.png");
     private static final int HOT = 0xFFD86A, FIRE = 0xF06A12, DEEP = 0xC83508;
 
+    private static final Identifier LAVA = MMORPG.id("textures/entity/magmasaure/lave.png");
+
     public static class State extends EntityRenderState {
         int kind;
         final Vector3f dir = new Vector3f(0, 0, 1);
@@ -57,6 +59,11 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
+        if (s.kind == FireShotEntity.LAVA) {
+            lava(s, ps, out, cam);
+            super.submit(s, ps, out, camera);
+            return;
+        }
         float t = s.ageInTicks, pulse = 1.0F + 0.1F * (float) Math.sin(t * 1.9F);
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
             FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F * pulse, 0, FxDraw.col(FIRE, 0.55F));
@@ -72,5 +79,20 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
             FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F, -t * 0.5F + 1.0F, FxDraw.col(0xFFFFFF, 0.8F));
         });
         super.submit(s, ps, out, camera);
+    }
+
+    /** Boule de lave : sphere de croute qui roule sur elle-meme, halo rouge, trainee de lave qui goutte et fume. */
+    private void lava(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.ageInTicks;
+        out.submitCustomGeometry(ps, FxDraw.translucent(LAVA), (p, b) -> FxDraw.sphere(b, p, 0, 0, 0, 0.32F, 6, 8, t * 0.3F, FxDraw.col(0xFFFFFF, 1.0F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 1.1F, 0, FxDraw.col(DEEP, 0.55F));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.6F, 0, FxDraw.col(FIRE, 0.5F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, c, 0.4F * k0, 0.4F * k1, 0, 1, FxDraw.col(FIRE, 0.6F * k0), FxDraw.col(DEEP, 0.35F * k1));
+            }
+        });
     }
 }

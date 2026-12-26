@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sons de la famille de feu : extinction commune + Djinnar.
+"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure.
 
 Signature de la famille : vrai feu enregistre (cheminee, torche, baton de feu, boule de feu), souffles d'air graves pour la
 masse des flammes, craquements de braises, et des voix reelles (rires, rugissements) passees dans un « four » : resonance
@@ -138,4 +138,101 @@ def djinnar(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'feu': commun, 'djinnar': djinnar}
+# ------------------------------------------------------------------------------------------------ Magmasaure
+
+TREX = 't-rex-calls/t-rex_calls.mp3'
+TROLL = 'big-scary-troll-sounds/troll-roars.ogg'
+STONE = 'different-steps-on-wood-stone-leaves-gravel-and-mud/*stone01.ogg'
+
+
+def cavern(x, f=140):
+    """Voix de saurien de pierre : poitrine creuse tres grave, grain de roche, aigus ternis."""
+    y = body(x, f, q=3, gain_db=7, harmonics=2)
+    y = lowshelf(lp(y, 3800), 110, 4)
+    return sat(y, 2.2)
+
+
+def rock_hit(rng, i=0):
+    """Choc de pierre : rocher qui tombe + craquement sec."""
+    return layer((0, lowshelf(cut(src('moving-boulder/boulder_drop.ogg', i % 2), 0, 0.6), 90, 5), 0),
+                 (0.005, cut(src('breaking-rock/rock_break.ogg', i % 2), 0, 0.35), -5))
+
+
+def lava_bubbles(rng, dur, g=-6):
+    """Lave qui bouillonne : bulles reelles ralenties (epaisses) + gresillement."""
+    b = lp(speed(region('bubble-sound-effects/bubbles-loop1-amp.wav', rng.uniform(0, 2.5), dur * 0.6), 0.6), 2200)
+    return layer((0, lowshelf(b, 150, 5), g), (0, hp(crackle(rng, dur), 1800), g - 6))
+
+
+def magmasaure(rng):
+    m = 'magmasaure'
+    # morsure (2) : grognement court, machoires de pierre qui claquent, braises
+    for v in range(2):
+        snap = transient(rock_hit(rng, v), 1.4)
+        growl = cavern(semis(cut(seg(TROLL, v * 2), 0, 0.5, 0.005, 0.2), -3))
+        x = layer((0, growl, -3), (0.12, snap, 0), (0.14, ember_pops(rng, 0.35, 14, -11), 0))
+        write(m, f'morsure{v + 1}', x, 'attaque')
+
+    # queue : la massue fend l'air (souffle grave) en pivotant, grondement de pierre qui frotte
+    x = layer((0, whoosh(rng, 0.6, rise=True, hpf=120), 0), (0, lp(cut(src('moving-boulder/move_boulder.ogg'), 0, 0.7), 1500), -6),
+              (0.25, whoosh(rng, 0.4, rise=False, hpf=180), -4))
+    write(m, 'queue', x, 'attaque')
+
+    # impact (2) : la massue frappe (rocher + coup de poing sourd)
+    for v in range(2):
+        x = layer((0, rock_hit(rng, v + 1), 0), (0, lowshelf(cut(seg('37-hitspunches/*', 4 + v * 7), 0, 0.3), 120, 5), -3),
+                  (0.02, cut(src('5-break-crunch-impacts/*'), 0.0, 0.4), -9))
+        write(m, f'impact{v + 1}', x, 'impact')
+
+    # gorge (0,9 s) : la lave monte dans la gorge (bouillonnement qui enfle) + rale grave
+    x = layer((0, swell(lava_bubbles(rng, 1.0, -2), 0.6), 0), (0.1, swell(cavern(semis(cut(seg(TREX, 1), 0, 0.9), -6)), 0.5), -6))
+    write(m, 'gorge', x, 'charge')
+
+    # crachat : expulsion (souffle + toux de roche), la boule part en grondant
+    x = layer((0, cavern(semis(cut(seg(TREX, 0), 0, 0.45, 0.003, 0.2), -2)), -2), (0.02, cut(src('fireball-1/*.wav'), 0.35, 0.8, 0.005, 0.3), -3),
+              (0.04, lowshelf(cut(src('8-wet-squish-slurp-impacts/*'), 0, 0.3), 200, 4), -8), (0.05, whoosh(rng, 0.5), -8))
+    write(m, 'crachat', x, 'attaque')
+
+    # flaque : la lave s'ecrase et gresille (vapeur), bulles epaisses
+    x = layer((0, cut(src('8-wet-squish-slurp-impacts/*', 1), 0, 0.35), -2),
+              (0.02, env(hp(src('steam-release-sounds/steam_hisses/steam hisses - Marker #2.wav'), 1300), 0.01, 0.3, 0.6), -6),
+              (0.05, env(lava_bubbles(rng, 1.2, -3), 0.05, 0.6, 0.5), 0))
+    write(m, 'flaque', x, 'impact')
+
+    # cabre (1,2 s) : il se dresse, long mugissement qui monte, roches qui roulent
+    roar = cavern(env(glide(semis(seg(TREX, 4), -4), 0.9, 1.05), 0.05, 0.9, 0.5))
+    x = layer((0, cut(roar, 0, 1.4), 0), (0.1, lp(cut(src('moving-boulder/move_boulder.ogg'), 0, 1.0), 1200), -10))
+    write(m, 'cabre', x, 'voix')
+
+    # eruption : il retombe, le sol se fend (explosion sourde + eboulement + jets de flammes)
+    x = layer((0, lowshelf(cut(src('muffled-distant-explosion/*.wav'), 0, 1.4), 70, 6), 0), (0, rock_hit(rng, 0), -2),
+              (0.05, lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.1, 1.4), 1400), 90, 4), -4),
+              (0.15, cut(staff(16), 0, 1.1), -6), (0.2, ember_pops(rng, 1.0, 16, -9), 0))
+    write(m, 'eruption', x, 'impact')
+
+    # pas (4) : pas lourds de pierre (grave, sourd), un peu de gravier
+    for v in range(4):
+        thud = lowshelf(lp(semis(cut(seg(STONE, v), 0, 0.3), -9 - v), 1200), 100, 6)
+        x = layer((0, thud, 0), (0.01, cut(src('moving-boulder/boulder_drop.ogg', v % 2), 0, 0.25), -12))
+        write(m, f'pas{v + 1}', x, 'pas', room=None)
+
+    # cri (2) : mugissement de douleur (vrai rugissement ralenti dans la poitrine de pierre)
+    for v in range(2):
+        roar = cavern(semis(cut(seg(TROLL, 1 + v * 2), 0, 0.8, 0.005, 0.25), -5))
+        write(m, f'cri{v + 1}', layer((0, roar, 0), (0.02, ember_pops(rng, 0.4, 10, -12), 0)), 'voix')
+
+    # mort : long mugissement qui retombe, la roche se fige en craquant, vapeur
+    roar = cavern(env(glide(semis(seg(TREX, 6), -5), 1.0, 0.7), 0.01, 1.2, 1.0))
+    x = layer((0, cut(roar, 0, 2.2), 0), (0.9, rock_hit(rng, 1), -5),
+              (1.2, env(hp(src('steam-release-sounds/steam_hisses/steam hisses - Marker #4.wav'), 1200), 0.05, 0.6, 0.8), -10),
+              (1.0, ember_pops(rng, 1.0, 8, -11), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : grondement de gorge et lave qui bouillonne doucement
+    for v in range(2):
+        rumble = cavern(lp(semis(cut(seg('big-scary-troll-sounds/troll-idle-noises.ogg', 2 + v * 3), 0, 1.6), -6), 1800))
+        x = layer((0, env(rumble, 0.1, 0.8, 0.6), 0), (0.2, env(lava_bubbles(rng, 1.4, -8), 0.2, 0.6, 0.6), 0))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure}

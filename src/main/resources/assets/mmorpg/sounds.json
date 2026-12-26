@@ -2143,5 +2143,122 @@
         "name": "mmorpg:feu/extinction"
       }
     ]
+  },
+  "magmasaure.morsure": {
+    "subtitle": "subtitles.mmorpg.magmasaure.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/morsure1"
+      },
+      {
+        "name": "mmorpg:magmasaure/morsure2"
+      }
+    ]
+  },
+  "magmasaure.queue": {
+    "subtitle": "subtitles.mmorpg.magmasaure.queue",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/queue"
+      }
+    ]
+  },
+  "magmasaure.impact": {
+    "subtitle": "subtitles.mmorpg.magmasaure.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/impact1"
+      },
+      {
+        "name": "mmorpg:magmasaure/impact2"
+      }
+    ]
+  },
+  "magmasaure.gorge": {
+    "subtitle": "subtitles.mmorpg.magmasaure.gorge",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/gorge"
+      }
+    ]
+  },
+  "magmasaure.crachat": {
+    "subtitle": "subtitles.mmorpg.magmasaure.crachat",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/crachat"
+      }
+    ]
+  },
+  "magmasaure.flaque": {
+    "subtitle": "subtitles.mmorpg.magmasaure.flaque",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/flaque"
+      }
+    ]
+  },
+  "magmasaure.cabre": {
+    "subtitle": "subtitles.mmorpg.magmasaure.cabre",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/cabre"
+      }
+    ]
+  },
+  "magmasaure.eruption": {
+    "subtitle": "subtitles.mmorpg.magmasaure.eruption",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/eruption"
+      }
+    ]
+  },
+  "magmasaure.pas": {
+    "subtitle": "subtitles.mmorpg.magmasaure.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/pas1"
+      },
+      {
+        "name": "mmorpg:magmasaure/pas2"
+      },
+      {
+        "name": "mmorpg:magmasaure/pas3"
+      },
+      {
+        "name": "mmorpg:magmasaure/pas4"
+      }
+    ]
+  },
+  "magmasaure.cri": {
+    "subtitle": "subtitles.mmorpg.magmasaure.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/cri1"
+      },
+      {
+        "name": "mmorpg:magmasaure/cri2"
+      }
+    ]
+  },
+  "magmasaure.mort": {
+    "subtitle": "subtitles.mmorpg.magmasaure.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/mort"
+      }
+    ]
+  },
+  "magmasaure.ambiance": {
+    "subtitle": "subtitles.mmorpg.magmasaure.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:magmasaure/ambiance1"
+      },
+      {
+        "name": "mmorpg:magmasaure/ambiance2"
+      }
+    ]
   }
 }

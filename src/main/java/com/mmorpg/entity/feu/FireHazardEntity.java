@@ -14,7 +14,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
@@ -29,7 +31,10 @@ import java.util.UUID;
  * </ul>
  */
 public class FireHazardEntity extends Entity {
-    public static final int WHIP = 0, PILLAR = 1;
+    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3;
+    public static final int LAVA_POOL_TICKS = 110;
+    /** Duree de l'onde de choc de l'eruption (de 0 au rayon) ; les geysers jaillissent sur son passage. */
+    public static final int QUAKE_TICKS = 14;
     public static final int WHIP_TICKS = 9;
     public static final int PILLAR_DELAY = 22, PILLAR_TICKS = PILLAR_DELAY + 18;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FireHazardEntity.class, EntityDataSerializers.INT);
@@ -82,6 +87,8 @@ public class FireHazardEntity extends Entity {
         ServerLevel level = (ServerLevel) this.level();
         if (owner == null && ownerId != null && level.getEntity(ownerId) instanceof LivingEntity o) owner = o;
         if (kind() == PILLAR && tickCount == PILLAR_DELAY) erupt(level);
+        if (kind() == LAVA_POOL) pool(level);
+        if (kind() == QUAKE) quake(level);
         if (tickCount >= life()) this.discard();
     }
 
@@ -101,6 +108,46 @@ public class FireHazardEntity extends Entity {
             FlameCreature.ignite(e, 4.0F);
             e.push(0, 0.75, 0);
             e.needsSync = true;
+        }
+    }
+
+    /** Flaque de lave : brule qui reste dedans (toutes les 10 ticks), gresille. */
+    private void pool(ServerLevel level) {
+        if (tickCount == 1 || tickCount % 40 == 0)
+            level.playSound(null, getX(), getY(), getZ(), FireFamilyRegistry.SND_MAG_POOL.get(), SoundSource.HOSTILE, tickCount == 1 ? 1.0F : 0.6F, 0.9F + random.nextFloat() * 0.2F);
+        if (tickCount % 10 != 5 || tickCount > life() - 15) return;
+        for (LivingEntity e : victims(level, radius() * 0.9F, 1.0)) {
+            hurt(e, damageMult);
+            FlameCreature.ignite(e, 2.0F);
+        }
+    }
+
+    private final java.util.Set<Integer> quakeHit = new java.util.HashSet<>();
+
+    /** Onde de choc : un anneau qui s'elargit au sol ; touche une fois qui est au sol sur son passage (sauter l'evite). */
+    public float quakeRadius(float t) {
+        return radius() * Mth.clamp(t / QUAKE_TICKS, 0.0F, 1.0F);
+    }
+
+    private void quake(ServerLevel level) {
+        if (tickCount > QUAKE_TICKS + 1) return;
+        float r1 = quakeRadius(tickCount), r0 = Math.max(0.0F, quakeRadius(tickCount - 1) - 0.6F);
+        for (LivingEntity e : victims(level, r1 + 0.4F, 1.2)) {
+            double d = Math.sqrt(e.distanceToSqr(getX(), e.getY(), getZ()));
+            if (d < r0 || !quakeHit.add(e.getId()) || e.getY() > getY() + 0.7) continue;
+            hurt(e, damageMult);
+            FlameCreature.ignite(e, 2.0F);
+            Vec3 out = new Vec3(e.getX() - getX(), 0, e.getZ() - getZ());
+            out = out.lengthSqr() > 1.0E-4 ? out.normalize() : Vec3.ZERO;
+            e.push(out.x * 0.6, 0.55, out.z * 0.6);
+            e.needsSync = true;
+        }
+        if (tickCount % 3 == 0) {                                // geysers de magma sur le front de l'onde
+            for (int i = 0; i < 6; i++) {
+                double a = (i + (tickCount / 3) * 0.5) * Math.PI / 3;
+                double x = getX() + Math.cos(a) * r1, z = getZ() + Math.sin(a) * r1;
+                level.sendParticles(FireFamilyRegistry.FLAME.get(), x, getY() + 0.4, z, 3, 0.15, 0.4, 0.15, 0.1);
+            }
         }
     }
 

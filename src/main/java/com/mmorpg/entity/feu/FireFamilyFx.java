@@ -33,6 +33,11 @@ public final class FireFamilyFx {
             flame(level, p, 0.25, 0.01, r);
             if (r.nextInt(2) == 0) ember(level, p, 0.3, 0.03, r);
             if (r.nextInt(3) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), p.x, p.y, p.z, 0, 0.02, 0);
+        } else if (s.kind() == FireShotEntity.LAVA) {                // gouttes de lave qui tombent, fumee noire
+            Vec3 p = s.position();
+            level.addParticle(FireFamilyRegistry.FLAME.get(), p.x + (r.nextDouble() - 0.5) * 0.3, p.y - 0.1, p.z + (r.nextDouble() - 0.5) * 0.3, 0, -0.06, 0);
+            if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), p.x, p.y + 0.1, p.z, 0, 0.03, 0);
+            if (r.nextInt(2) == 0) ember(level, p, 0.4, 0.02, r);
         }
     }
 
@@ -41,6 +46,7 @@ public final class FireFamilyFx {
         RandomSource r = h.getRandom();
         int t = h.tickCount;
         float rad = h.radius();
+        hazardMagma(h, level, r, t, rad);
         if (h.kind() == FireHazardEntity.PILLAR) {
             if (t < FireHazardEntity.PILLAR_DELAY) {               // le sol se fend : braises et fumee qui suintent, de plus en plus
                 int n = 1 + t / 8;
@@ -62,6 +68,94 @@ public final class FireFamilyFx {
                         h.getZ() + (r.nextDouble() - 0.5) * rad, 0, 0.04, 0);
             }
         }
+    }
+
+    private static void hazardMagma(FireHazardEntity h, Level level, RandomSource r, int t, float rad) {
+        if (h.kind() == FireHazardEntity.LAVA_POOL) {
+            if (t > h.life() - 20) {                                 // la flaque se fige : fumee
+                if (r.nextInt(3) == 0)
+                    level.addParticle(FireFamilyRegistry.SMOKE.get(), h.getX() + (r.nextDouble() - 0.5) * rad, h.getY() + 0.1, h.getZ() + (r.nextDouble() - 0.5) * rad, 0, 0.02, 0);
+                return;
+            }
+            if (r.nextInt(3) == 0) {                                 // une bulle eclate : braises et petite flamme
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad * 0.8;
+                double x = h.getX() + Math.cos(a) * k, z = h.getZ() + Math.sin(a) * k;
+                for (int i = 0; i < 3; i++) level.addParticle(FireFamilyRegistry.EMBER.get(), x, h.getY() + 0.08, z, (r.nextDouble() - 0.5) * 0.08, 0.08 + r.nextDouble() * 0.06, (r.nextDouble() - 0.5) * 0.08);
+                level.addParticle(FireFamilyRegistry.FLAME.get(), x, h.getY() + 0.15, z, 0, 0.03, 0);
+            }
+            if (r.nextInt(5) == 0)
+                level.addParticle(FireFamilyRegistry.SMOKE.get(), h.getX() + (r.nextDouble() - 0.5) * rad, h.getY() + 0.3, h.getZ() + (r.nextDouble() - 0.5) * rad, 0, 0.03, 0);
+        } else if (h.kind() == FireHazardEntity.QUAKE && t <= FireHazardEntity.QUAKE_TICKS) {
+            float front = h.quakeRadius(t);                          // debris et braises projetes par le front de l'onde
+            for (int i = 0; i < 8; i++) {
+                double a = r.nextDouble() * Math.PI * 2;
+                double x = h.getX() + Math.cos(a) * front, z = h.getZ() + Math.sin(a) * front;
+                level.addParticle(i % 2 == 0 ? FireFamilyRegistry.ASH.get() : FireFamilyRegistry.EMBER.get(), x, h.getY() + 0.1, z,
+                        Math.cos(a) * 0.08, 0.15 + r.nextDouble() * 0.15, Math.sin(a) * 0.08);
+            }
+            if (t % 2 == 0)
+                level.addParticle(FireFamilyRegistry.SMOKE.get(), h.getX() + Math.cos(t) * front, h.getY() + 0.3, h.getZ() + Math.sin(t) * front, 0, 0.04, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Magmasaure
+
+    static void magmasaureTick(MagmasaureEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        if (a == MagmasaureAnims.MORSURE) {
+            float ms = e.animMillis(a);
+            if (ms < 450 && r.nextInt(2) == 0) flame(level, e.muzzle(1.0F), 0.2, 0.02, r);                  // gueule ouverte, brasier
+        } else if (a == MagmasaureAnims.QUEUE) {
+            float ms = e.animMillis(a);
+            if (ms > 450 && ms < 900) {                                                                        // la massue laisse un sillage de braises
+                Vec3 c = e.club(1.0F);
+                double ang = (ms - 450) / 450.0 * Math.PI * 2 + e.yBodyRot * Mth.DEG_TO_RAD;
+                Vec3 p = e.position().add(Math.sin(ang) * 2.6, 0.8, -Math.cos(ang) * 2.6);
+                ember(level, p, 0.4, 0.05, r);
+                ember(level, c, 0.3, 0.05, r);
+            }
+        } else if (a == MagmasaureAnims.CRACHAT) {
+            float ms = e.animMillis(a);
+            if (ms > 250 && ms < 900) {                                                                        // la gorge bouillonne
+                Vec3 t = e.throat(1.0F);
+                if (r.nextInt(2) == 0) ember(level, t, 0.5, 0.04, r);
+                if (ms > 600) flame(level, e.muzzle(1.0F), 0.15, 0.03, r);
+                if (r.nextInt(4) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), t.x, t.y + 0.3, t.z, 0, 0.03, 0);
+            }
+        } else if (a == MagmasaureAnims.ERUPTION) {
+            float ms = e.animMillis(a);
+            if (ms > 200 && ms < 1250) {                                                                       // il se cabre : les cheminees crachent
+                for (int i = 0; i < 4; i++) {
+                    Vec3 v = e.vent(1.0F, i).add(0, 0.2 + ms / 1250.0 * 0.5, 0);
+                    flame(level, v, 0.15, 0.12, r);
+                    if (r.nextInt(2) == 0) ember(level, v, 0.2, 0.18, r);
+                }
+                if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX(), e.getY() + 2.2, e.getZ(), 0, 0.06, 0);
+            }
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(e.alert() ? 3 : 6) == 0) {                                                               // les cheminees fument et crachent des braises
+            Vec3 v = e.vent(1.0F, r.nextInt(4));
+            if (r.nextBoolean()) level.addParticle(FireFamilyRegistry.SMOKE.get(), v.x, v.y + 0.1, v.z, 0, 0.04, 0);
+            else ember(level, v.add(0, 0.1, 0), 0.15, 0.06, r);
+        }
+        if (r.nextInt(10) == 0) level.addParticle(FireFamilyRegistry.FLAME.get(), e.muzzle(1.0F).x, e.muzzle(1.0F).y - 0.1, e.muzzle(1.0F).z, 0, -0.02, 0);  // la gueule bave du magma
+        if (e.walkAnimation.speed() > 0.3F && r.nextInt(3) == 0)                                              // pas lourds : poussiere de cendre
+            level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 2.0, e.getY() + 0.05, e.getZ() + (r.nextDouble() - 0.5) * 2.0, 0, 0.04, 0);
+    }
+
+    static void magmasaureDeath(MagmasaureEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        if (e.deathTime > 6 && r.nextInt(2) == 0)                // le magma refroidit : fumee des fissures et des cheminees
+            level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX() + (r.nextDouble() - 0.5) * 1.6, e.getY() + 0.4 + r.nextDouble() * 0.8,
+                    e.getZ() + (r.nextDouble() - 0.5) * 1.6, 0, 0.04, 0);
+        if (e.deathTime < 20 && r.nextInt(2) == 0) ember(level, e.vent(1.0F, r.nextInt(4)), 0.2, 0.06, r);
+        if (e.deathTime > 14 && r.nextInt(3) == 0)
+            level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 2.0, e.getY() + 0.8 + r.nextDouble() * 0.5,
+                    e.getZ() + (r.nextDouble() - 0.5) * 2.0, 0, 0.01, 0);
     }
 
     // ---------------------------------------------------------------------------------------------- Djinnar

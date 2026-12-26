@@ -19,6 +19,9 @@ public final class DevFireShowcase {
     private static int tick, frame, deathTick = -1;
     private static FlameCreature mob;
     private static TrainingDummyEntity dummy;
+    /** Placement du mob et du mannequin le long de x (-Dmmorpg.feu.mobx / dummyx), pour les mobs de melee. */
+    private static final float MOB_X = Float.parseFloat(System.getProperty("mmorpg.feu.mobx", "3.5"));
+    private static final float DUMMY_X = Float.parseFloat(System.getProperty("mmorpg.feu.dummyx", "-3.0"));
     private static int bx, by, bz;
 
     private DevFireShowcase() {
@@ -93,10 +96,10 @@ public final class DevFireShowcase {
         if (tick == 760) {
             server(mc, level -> {
                 dummy = ModEntities.TRAINING_DUMMY.get().create(level, EntitySpawnReason.COMMAND);
-                dummy.snapTo(bx - 3.0, by, bz + 3.5, 90.0F, 0.0F);
+                dummy.snapTo(bx + DUMMY_X, by, bz + 3.5, 90.0F, 0.0F);
                 level.addFreshEntity(dummy);
                 mob = (FlameCreature) ModEntities.SPAWNABLE.get(key).get().create(level, EntitySpawnReason.COMMAND);
-                mob.snapTo(bx + 3.5, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
+                mob.snapTo(bx + MOB_X, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
                 mob.setNoAi(true);
                 mob.setPersistenceRequired();
                 mob.setYHeadRot(90.0F);
@@ -123,7 +126,7 @@ public final class DevFireShowcase {
             if (k == strike + 6) DevShowcase.shot(mc, key + "_a" + anim + "_3_suite");
             if (k == strike + 20) DevShowcase.shot(mc, key + "_a" + anim + "_4_effet");
             if (k == GAP - 4) server(mc, l -> {
-                mob.snapTo(bx + 3.5, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
+                mob.snapTo(bx + MOB_X, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
                 mob.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
                 mob.setYHeadRot(90.0F);
                 mob.setYBodyRot(90.0F);

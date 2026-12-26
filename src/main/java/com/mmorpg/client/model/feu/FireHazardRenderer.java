@@ -21,12 +21,17 @@ import org.joml.Vector3f;
  *       rouge sombre, puis se dissipe.</li>
  *   <li>Colonne : le sol se fend en etoile de magma de plus en plus vive (l'alerte), puis une colonne de flammes jaillit
  *       (deux parois qui tournent a contresens), et le sol reste calcine un instant.</li>
+ *   <li>Flaque de lave : s'etale en 6 ticks, tourne tres lentement, lueur qui pulse, se couvre de croute et s'eteint.</li>
+ *   <li>Eruption : anneau de magma et de debris qui part du Magmasaure jusqu'a son rayon, sol fendu sous lui, et des
+ *       geysers de lave qui jaillissent derriere le front de l'onde.</li>
  * </ul>
  */
 public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHazardRenderer.State> {
     private static final Identifier WHIP = MMORPG.id("textures/entity/djinnar/fouet.png");
     private static final Identifier CRACKS = MMORPG.id("textures/entity/djinnar/sol_fendu.png");
     private static final Identifier PILLAR = MMORPG.id("textures/entity/djinnar/colonne.png");
+    private static final Identifier POOL = MMORPG.id("textures/entity/magmasaure/flaque.png");
+    private static final Identifier WAVE = MMORPG.id("textures/entity/magmasaure/onde.png");
     private static final int HOT = 0xFFD86A, FIRE = 0xF06A12, DEEP = 0xC83508;
 
     public static class State extends EntityRenderState {
@@ -63,6 +68,8 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == FireHazardEntity.WHIP) whip(s, ps, out);
         else if (s.kind == FireHazardEntity.PILLAR) pillar(s, ps, out);
+        else if (s.kind == FireHazardEntity.LAVA_POOL) pool(s, ps, out);
+        else if (s.kind == FireHazardEntity.QUAKE) quake(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -113,5 +120,56 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
         });
         out.submitCustomGeometry(ps, FxDraw.additive(CRACKS), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.04F, 0, r, (s.seed % 5) * 1.3F, FxDraw.col(DEEP, 0.8F * fade)));
+    }
+
+    private void pool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, r = s.radius;
+        float grow = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+        float rot = (s.seed % 7) * 0.9F + t * 0.004F;
+        float pulse = 0.8F + 0.2F * Mth.sin(t * 0.21F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(POOL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r * grow, rot, FxDraw.col(0xFFFFFF, 0.35F + 0.65F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(POOL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * grow * 0.96F, rot, FxDraw.col(0xFFFFFF, 0.55F * fade * pulse)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, r * grow * 1.6F, 0, FxDraw.col(FIRE, 0.35F * fade * pulse));
+            FxDraw.ground(b, p, 0, 0.6F, 0, r * grow * 1.2F, 0, FxDraw.col(DEEP, 0.12F * fade));
+        });
+    }
+
+    private void quake(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, R = s.radius, n = FireHazardEntity.QUAKE_TICKS;
+        float k = Mth.clamp(t / n, 0.0F, 1.0F), r = R * k;
+        float ringFade = t < n ? 1.0F : Mth.clamp(1.0F - (t - n) / 5.0F, 0.0F, 1.0F);
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        Vector3f c = new Vector3f(0, 0.06F, 0), ex = new Vector3f(1, 0, 0), ez = new Vector3f(0, 0, 1);
+        if (ringFade > 0.01F) {
+            float w = 0.9F + 0.6F * k;
+            out.submitCustomGeometry(ps, FxDraw.additive(WAVE), (p, b) -> {
+                FxDraw.arc(b, p, c, ex, ez, Math.max(0.0F, r - w), r + 0.15F, 0, Mth.TWO_PI, 40, FxDraw.col(0xFFFFFF, ringFade));
+                FxDraw.arc(b, p, c, ex, ez, Math.max(0.0F, r - w * 0.4F), r + 0.25F, 0.3F, Mth.TWO_PI + 0.3F, 40, FxDraw.col(HOT, 0.6F * ringFade));
+            });
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r + 1.0F, 0, FxDraw.col(FIRE, 0.25F * ringFade)));
+        }
+        out.submitCustomGeometry(ps, FxDraw.additive(CRACKS), (p, b) -> {           // le sol fendu sous le Magmasaure
+            FxDraw.ground(b, p, 0, 0.04F, 0, 2.6F * FxDraw.ease(Mth.clamp(t / 3.0F, 0.0F, 1.0F)), (s.seed % 5) * 1.3F, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.045F, 0, R * 0.75F * k, (s.seed % 3) * 2.1F, FxDraw.col(DEEP, 0.5F * fade));
+        });
+        // geysers : jaillissent quand le front de l'onde passe, montent en 2 ticks, retombent en 8
+        int count = 9;
+        out.submitCustomGeometry(ps, FxDraw.additive(PILLAR), (p, b) -> {
+            for (int i = 0; i < count; i++) {
+                float a = i * Mth.TWO_PI / count + (s.seed % 11) * 0.37F, d = R * (0.35F + 0.55F * (((i * 7 + s.seed) % 5) / 4.0F));
+                float born = n * d / R, e = t - born;
+                if (e < 0 || e > 12) continue;
+                float h = (e < 2 ? e / 2.0F : 1.0F - (e - 2) / 10.0F) * (1.6F + 0.8F * ((i * 3 + s.seed) % 4) / 3.0F);
+                float al = e < 9 ? 1.0F : (12 - e) / 3.0F;
+                float x = Mth.cos(a) * d, z = Mth.sin(a) * d;
+                FxDraw.cylinder(b, p, x, 0.0F, z, 0.32F, h, 10, -t * 0.2F + i, FxDraw.col(0xFFFFFF, 0.9F * al));
+                FxDraw.cylinder(b, p, x, 0.0F, z, 0.18F, h * 1.2F, 8, t * 0.25F + i, FxDraw.col(HOT, 0.8F * al));
+            }
+        });
     }
 }

@@ -1191,5 +1191,19 @@
   "subtitles.mmorpg.djinnar.cri": "Le Djinnar rugit de douleur",
   "subtitles.mmorpg.djinnar.mort": "Le Djinnar s'éteint",
   "subtitles.mmorpg.djinnar.ambiance": "Des flammes ronflent",
-  "subtitles.mmorpg.feu.extinction": "Une créature de feu s'éteint"
+  "subtitles.mmorpg.feu.extinction": "Une créature de feu s'éteint",
+  "entity.mmorpg.magmasaure": "Magmasaure",
+  "item.mmorpg.magmasaure_spawn_egg": "Œuf d'apparition de Magmasaure",
+  "subtitles.mmorpg.magmasaure.morsure": "Le Magmasaure mord",
+  "subtitles.mmorpg.magmasaure.queue": "Une queue de pierre balaie",
+  "subtitles.mmorpg.magmasaure.impact": "La massue de pierre frappe",
+  "subtitles.mmorpg.magmasaure.gorge": "La gorge du Magmasaure bouillonne",
+  "subtitles.mmorpg.magmasaure.crachat": "Le Magmasaure crache de la lave",
+  "subtitles.mmorpg.magmasaure.flaque": "La lave grésille",
+  "subtitles.mmorpg.magmasaure.cabre": "Le Magmasaure se cabre",
+  "subtitles.mmorpg.magmasaure.eruption": "Le sol entre en éruption",
+  "subtitles.mmorpg.magmasaure.pas": "Des pas lourds font trembler le sol",
+  "subtitles.mmorpg.magmasaure.cri": "Le Magmasaure mugit",
+  "subtitles.mmorpg.magmasaure.mort": "Le Magmasaure se fige en pierre",
+  "subtitles.mmorpg.magmasaure.ambiance": "Le Magmasaure gronde"
 }
