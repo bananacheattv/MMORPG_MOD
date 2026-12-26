@@ -65,4 +65,5 @@ def pallastre(rng):
         write(m, f'ambiance{v + 1}', layer((0, sn, 0), (0.3, env(take('mud', 783118, 5.0 + v, 1.0, -2), 0.2, 0.3, 0.4), -12)), 'ambiance')
 
 
-MOBS = {'pallastre': pallastre}
+# Pallastre : l'utilisateur prefere la 1re version (acide.py) ; cette recette reste comme exemple, non branchee.
+MOBS = {}
