@@ -117,6 +117,18 @@ public final class DefaultMobs {
         drop(roi, "pierre_amelioration", 1.0, 2, 4);
         roi.abilities.put("leashRadius", 16.0);
         m.put("pharaos", roi);
+        // Volcarion, le Coeur du Volcan : boss de la famille de feu (renforts : Djinnar, Molossard, Serpyre, Corbrase)
+        MobConfig volcan = boss(34, 2600, 340, 21, 4.4, 3.2, 0.22, 1.0);
+        volcan.displayName = "Volcarion, le Cœur du Volcan";
+        drop(volcan, "coeur_infernal", 0.35, 1, 1);
+        drop(volcan, "noyau_flamme", 1.0, 1, 2);
+        drop(volcan, "cendre_ardente", 1.0, 2, 4);
+        drop(volcan, "braise_djinn", 0.6, 1, 2);
+        drop(volcan, "carapace_volcanique", 0.6, 1, 2);
+        drop(volcan, "piece_or", 1.0, 35, 70);
+        drop(volcan, "pierre_amelioration", 1.0, 2, 4);
+        volcan.abilities.put("leashRadius", 16.0);
+        m.put("volcarion", volcan);
         return m;
     }
 }

@@ -1312,5 +1312,21 @@
   "subtitles.mmorpg.molossard.pas": "De lourdes pattes frappent le sol",
   "subtitles.mmorpg.molossard.cri": "Le Molossard glapit",
   "subtitles.mmorpg.molossard.mort": "Le Molossard s'éteint",
-  "subtitles.mmorpg.molossard.ambiance": "Le Molossard halète"
+  "subtitles.mmorpg.molossard.ambiance": "Le Molossard halète",
+  "entity.mmorpg.volcarion": "Volcarion, le Cœur du Volcan",
+  "item.mmorpg.volcarion_spawn_egg": "Œuf d'apparition de Volcarion, le Cœur du Volcan",
+  "subtitles.mmorpg.volcarion.eveil": "Volcarion se réveille",
+  "subtitles.mmorpg.volcarion.rugissement": "Volcarion rugit",
+  "subtitles.mmorpg.volcarion.marteau": "Le marteau de Volcarion s’abat",
+  "subtitles.mmorpg.volcarion.fracas": "Le sol se fend",
+  "subtitles.mmorpg.volcarion.balayage": "Le marteau fauche l’air",
+  "subtitles.mmorpg.volcarion.meteores": "Volcarion appelle les météores",
+  "subtitles.mmorpg.volcarion.meteore": "Un météore s’écrase",
+  "subtitles.mmorpg.volcarion.coulee": "Une coulée de feu file",
+  "subtitles.mmorpg.volcarion.poitrine": "Volcarion se frappe la poitrine",
+  "subtitles.mmorpg.volcarion.cataclysme": "Le cœur du volcan explose",
+  "subtitles.mmorpg.volcarion.pas": "Des pas de titan font trembler le sol",
+  "subtitles.mmorpg.volcarion.cri": "Volcarion gronde de douleur",
+  "subtitles.mmorpg.volcarion.mort": "Volcarion s’effondre et se fige",
+  "subtitles.mmorpg.volcarion.ambiance": "Le volcan gronde"
 }

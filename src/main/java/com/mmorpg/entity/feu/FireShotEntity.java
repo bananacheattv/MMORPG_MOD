@@ -29,7 +29,9 @@ public class FireShotEntity extends ThrowableProjectile {
     public static final double LAVA_GRAVITY = 0.05;
     /** Plume de braise du Corbrase : file presque droit, se plante et brule. */
     public static final int FEATHER = 2;
-    private static final double[] GRAVITY = {0.0, LAVA_GRAVITY, 0.008};
+    /** Meteore de Volcarion : tombe du ciel sur un cercle annonce, explose (grand rayon) et laisse une grande flaque de lave. */
+    public static final int METEOR = 3;
+    private static final double[] GRAVITY = {0.0, LAVA_GRAVITY, 0.008, 0.06};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FireShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -84,7 +86,7 @@ public class FireShotEntity extends ThrowableProjectile {
             return;
         }
         if (++life > 80) {
-            if (kind() == LAVA) splash((ServerLevel) this.level(), position());
+            if (kind() == LAVA || kind() == METEOR) splash((ServerLevel) this.level(), position());
             else if (kind() == FEATHER) discard();
             else burst((ServerLevel) this.level(), position());
         }
@@ -103,7 +105,7 @@ public class FireShotEntity extends ThrowableProjectile {
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (this.level() instanceof ServerLevel level) {
-            if (kind() == LAVA) splash(level, result.getLocation());
+            if (kind() == LAVA || kind() == METEOR) splash(level, result.getLocation());
             else if (kind() == FEATHER) stick(level, result);
             else burst(level, result.getLocation());
         }
@@ -134,19 +136,28 @@ public class FireShotEntity extends ThrowableProjectile {
                 net.minecraft.core.BlockPos.containing(g.x, g.y - 0.1, g.z)).isEmpty(); i++) g = g.add(0, -1, 0);    // retombe au sol
         double gy = Math.floor(g.y - 0.05) + 1.0;
         if (gy > c.y + 0.6) gy = c.y;
-        level.playSound(null, c.x, c.y, c.z, FireFamilyRegistry.SND_MAG_IMPACT.get(), SoundSource.HOSTILE, 1.0F, 1.3F);
-        level.sendParticles(FireFamilyRegistry.FLAME.get(), c.x, gy + 0.3, c.z, 16, 0.5, 0.2, 0.5, 0.08);
-        level.sendParticles(FireFamilyRegistry.EMBER.get(), c.x, gy + 0.2, c.z, 24, 0.4, 0.1, 0.4, 0.3);
-        level.sendParticles(FireFamilyRegistry.SMOKE.get(), c.x, gy + 0.4, c.z, 8, 0.5, 0.2, 0.5, 0.02);
+        boolean big = kind() == METEOR;
+        if (big) {
+            level.playSound(null, c.x, c.y, c.z, FireFamilyRegistry.SND_BOSS_METEOR.get(), SoundSource.HOSTILE, 2.0F, 0.9F + random.nextFloat() * 0.2F);
+            level.sendParticles(FireFamilyRegistry.FLAME.get(), c.x, gy + 0.5, c.z, 40, 1.2, 0.5, 1.2, 0.15);
+            level.sendParticles(FireFamilyRegistry.EMBER.get(), c.x, gy + 0.3, c.z, 50, 0.8, 0.2, 0.8, 0.45);
+            level.sendParticles(FireFamilyRegistry.SMOKE.get(), c.x, gy + 1.0, c.z, 20, 1.0, 0.6, 1.0, 0.04);
+            level.sendParticles(FireFamilyRegistry.ASH.get(), c.x, gy + 0.3, c.z, 20, 1.2, 0.2, 1.2, 0.08);
+        } else {
+            level.playSound(null, c.x, c.y, c.z, FireFamilyRegistry.SND_MAG_IMPACT.get(), SoundSource.HOSTILE, 1.0F, 1.3F);
+            level.sendParticles(FireFamilyRegistry.FLAME.get(), c.x, gy + 0.3, c.z, 16, 0.5, 0.2, 0.5, 0.08);
+            level.sendParticles(FireFamilyRegistry.EMBER.get(), c.x, gy + 0.2, c.z, 24, 0.4, 0.1, 0.4, 0.3);
+            level.sendParticles(FireFamilyRegistry.SMOKE.get(), c.x, gy + 0.4, c.z, 8, 0.5, 0.2, 0.5, 0.02);
+        }
         Entity owner = getOwner();
-        double r = 1.4;
+        double r = big ? 2.6 : 1.4;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r, 1.5, r), e -> e.distanceToSqr(c) <= r * r * 1.6 && FlameCreature.canHurt(owner, e))) {
             if (owner instanceof LivingEntity o && o.isAlive()) RpgCombat.mobHit(o, e, damageMult);
             else e.hurt(this.damageSources().magic(), 3.0F);
             FlameCreature.ignite(e, 3.0F);
         }
         FireHazardEntity pool = new FireHazardEntity(FireFamilyRegistry.FIRE_HAZARD.get(), level);
-        pool.setup(owner instanceof LivingEntity o ? o : null, FireHazardEntity.LAVA_POOL, 1.9F, FireHazardEntity.LAVA_POOL_TICKS, 0.3);
+        pool.setup(owner instanceof LivingEntity o ? o : null, FireHazardEntity.LAVA_POOL, big ? 2.6F : 1.9F, FireHazardEntity.LAVA_POOL_TICKS, big ? 0.25 : 0.3);
         pool.setPos(c.x, gy + 0.02, c.z);
         level.addFreshEntity(pool);
         this.discard();

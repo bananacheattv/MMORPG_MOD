@@ -3162,5 +3162,144 @@
         "name": "mmorpg:molossard/ambiance2"
       }
     ]
+  },
+  "volcarion.eveil": {
+    "subtitle": "subtitles.mmorpg.volcarion.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/eveil"
+      }
+    ]
+  },
+  "volcarion.rugissement": {
+    "subtitle": "subtitles.mmorpg.volcarion.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/rugissement1"
+      },
+      {
+        "name": "mmorpg:volcarion/rugissement2"
+      }
+    ]
+  },
+  "volcarion.marteau": {
+    "subtitle": "subtitles.mmorpg.volcarion.marteau",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/marteau"
+      }
+    ]
+  },
+  "volcarion.fracas": {
+    "subtitle": "subtitles.mmorpg.volcarion.fracas",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/fracas1"
+      },
+      {
+        "name": "mmorpg:volcarion/fracas2"
+      }
+    ]
+  },
+  "volcarion.balayage": {
+    "subtitle": "subtitles.mmorpg.volcarion.balayage",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/balayage"
+      }
+    ]
+  },
+  "volcarion.meteores": {
+    "subtitle": "subtitles.mmorpg.volcarion.meteores",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/meteores"
+      }
+    ]
+  },
+  "volcarion.meteore": {
+    "subtitle": "subtitles.mmorpg.volcarion.meteore",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/meteore1"
+      },
+      {
+        "name": "mmorpg:volcarion/meteore2"
+      },
+      {
+        "name": "mmorpg:volcarion/meteore3"
+      }
+    ]
+  },
+  "volcarion.coulee": {
+    "subtitle": "subtitles.mmorpg.volcarion.coulee",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/coulee"
+      }
+    ]
+  },
+  "volcarion.poitrine": {
+    "subtitle": "subtitles.mmorpg.volcarion.poitrine",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/poitrine"
+      }
+    ]
+  },
+  "volcarion.cataclysme": {
+    "subtitle": "subtitles.mmorpg.volcarion.cataclysme",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/cataclysme"
+      }
+    ]
+  },
+  "volcarion.pas": {
+    "subtitle": "subtitles.mmorpg.volcarion.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/pas1"
+      },
+      {
+        "name": "mmorpg:volcarion/pas2"
+      },
+      {
+        "name": "mmorpg:volcarion/pas3"
+      },
+      {
+        "name": "mmorpg:volcarion/pas4"
+      }
+    ]
+  },
+  "volcarion.cri": {
+    "subtitle": "subtitles.mmorpg.volcarion.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/cri1"
+      },
+      {
+        "name": "mmorpg:volcarion/cri2"
+      }
+    ]
+  },
+  "volcarion.mort": {
+    "subtitle": "subtitles.mmorpg.volcarion.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/mort"
+      }
+    ]
+  },
+  "volcarion.ambiance": {
+    "subtitle": "subtitles.mmorpg.volcarion.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:volcarion/ambiance1"
+      },
+      {
+        "name": "mmorpg:volcarion/ambiance2"
+      }
+    ]
   }
 }

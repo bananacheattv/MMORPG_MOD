@@ -45,6 +45,7 @@ public final class FireFamilyClient {
                 new FireCreatureModel(c.bakeLayer(MolossardModel.LAYER), MolossardModel.animations(), MolossardAnims.LENGTH_TICKS,
                         FireCreatureModel.Move.WALK, "tete", 0.5F),
                 "molossard", MolossardAnims.COUNT, 0.6F, MolossardEntity.RENDER_SCALE));
+        event.registerEntityRenderer(FireFamilyRegistry.VOLCARION.get(), VolcarionRenderer::new);
     }
 
     @SubscribeEvent
@@ -54,6 +55,7 @@ public final class FireFamilyClient {
         event.registerLayerDefinition(CorbraseModel.LAYER, CorbraseModel::createBodyLayer);
         event.registerLayerDefinition(SerpyreModel.LAYER, SerpyreModel::createBodyLayer);
         event.registerLayerDefinition(MolossardModel.LAYER, MolossardModel::createBodyLayer);
+        event.registerLayerDefinition(VolcarionModel.LAYER, VolcarionModel::createBodyLayer);
     }
 
     @SubscribeEvent

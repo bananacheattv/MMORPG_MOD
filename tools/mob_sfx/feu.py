@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase, Serpyre, Molossard.
+"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase, Serpyre, Molossard, boss Volcarion.
 
 Signature de la famille : vrai feu enregistre (cheminee, torche, baton de feu, boule de feu), souffles d'air graves pour la
 masse des flammes, craquements de braises, et des voix reelles (rires, rugissements) passees dans un « four » : resonance
@@ -447,4 +447,103 @@ def molossard(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase, 'serpyre': serpyre, 'molossard': molossard}
+
+# ------------------------------------------------------------------------------------------------ Volcarion (boss)
+
+TROLL = 'big-scary-troll-sounds/troll-roars.ogg'
+TREX = 't-rex-calls/t-rex_calls.mp3'
+
+
+def titan(x, f=110):
+    """Voix de titan de basalte : poitrine immense, grondement de roche, aigus ternis, grain de braise."""
+    y = body(x, f, q=3, gain_db=8, harmonics=2)
+    y = lowshelf(lp(y, 3200), 90, 5)
+    return sat(y, 2.4)
+
+
+def volcarion(rng):
+    m = 'volcarion'
+    # eveil (3 s) : le volcan se rallume (grondement de terre, magma qui bouillonne, flamme qui prend), souffle qui monte
+    x = layer((0, swell(lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas_0.ogg'), 0.0, 1.8), 600), 70, 6), 1.2), 0),
+              (0.4, lava_bubbles(rng, 1.6, -8), 0), (1.2, cut(src('catching-fire/flame.ogg'), 0, 1.0), -4),
+              (1.4, env(roar_fire(1.6, rng, 0.7, 1.1), 0.4, 0.6, 0.6), -3))
+    write(m, 'eveil', x, 'charge')
+
+    # rugissement (2) : rugissement enorme (troll + t-rex ralentis dans une poitrine de pierre) et souffle de feu
+    for v in range(2):
+        r1 = titan(semis(seg(TROLL, 4 * v), -5), 100)
+        r2 = titan(semis(seg(TREX, 3 + v), -4), 130)
+        x = layer((0, r1, 0), (0.05, cut(r2, 0, 2.0), -5), (0.1, env(roar_fire(1.8, rng, 0.8, 1.0), 0.2, 0.8, 0.8), -6),
+                  (0.0, lowshelf(lp(cut(src('muffled-distant-explosion/*.wav'), 0, 1.4), 400), 60, 6), -10))
+        write(m, f'rugissement{v + 1}', x, 'voix')
+
+    # marteau : le marteau se leve (souffle lourd, raclement de pierre, braises)
+    x = layer((0, whoosh(rng, 0.7, rise=True, hpf=120), -2), (0.05, lp(cut(src('moving-boulder/move_boulder.ogg'), 0, 0.6), 1500), -6),
+              (0.1, titan(semis(seg(TROLL, 1), -7), 120), -10), (0.2, ember_pops(rng, 0.5, 12, -12), 0))
+    write(m, 'marteau', x, 'attaque')
+
+    # fracas (2) : impact enorme, le sol se fend (explosion sourde, rocher, eboulement, flammes)
+    for v in range(2):
+        x = layer((0, lowshelf(cut(src('muffled-distant-explosion/*.wav', v), 0, 1.5), 60, 7), 0), (0, rock_hit(rng, v), -1),
+                  (0.03, transient(lowshelf(cut(seg('37-hitspunches/*', 20 + v), 0, 0.3), 80, 6), 1.3), -3),
+                  (0.08, lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.2 + v * 0.5, 1.2), 1400), 90, 4), -5),
+                  (0.1, cut(staff(16), 0, 0.9), -8), (0.15, ember_pops(rng, 0.9, 16, -10), 0))
+        write(m, f'fracas{v + 1}', x, 'impact')
+
+    # balayage : le marteau fend l'air en grand arc (souffle grave qui passe, ronflement de flammes)
+    x = layer((0, whoosh(rng, 0.9, rise=False, hpf=90), 0), (0.05, env(roar_fire(0.9, rng, 1.1, 0.7), 0.1, 0.3, 0.4), -4),
+              (0.3, lp(cut(src('moving-boulder/move_boulder.ogg'), 0.3, 0.5), 1200), -10))
+    write(m, 'balayage', x, 'attaque')
+
+    # meteores : il appelle le ciel (grondement qui monte, sifflement lointain, flammes)
+    x = layer((0, swell(lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas_0.ogg'), 0.3, 1.4), 800), 80, 6), 1.0), -2),
+              (0.2, titan(semis(seg(TREX, 5), -5), 120), -6), (0.6, glide(whoosh(rng, 0.9, rise=True, hpf=400), 0.9, 1.3), -6),
+              (0.8, env(roar_fire(1.0, rng, 0.9, 1.3), 0.3, 0.3, 0.4), -5))
+    write(m, 'meteores', x, 'charge')
+
+    # meteore (3) : sifflement de chute puis explosion de lave (eclats, rocher, gresillement)
+    for v in range(3):
+        fall = glide(whoosh(rng, 0.5, rise=True, hpf=600), 1.3, 0.8)
+        x = layer((0, fall, -6), (0.4, lowshelf(cut(src('explosion-0/explosion.wav'), 0, 1.0), 70, 5), 0), (0.42, rock_hit(rng, v), -4),
+                  (0.45, cut(staff(12 + v), 0, 0.7), -6), (0.5, lava_bubbles(rng, 0.8, -12), 0), (0.5, ember_pops(rng, 0.8, 18, -9), 0))
+        write(m, f'meteore{v + 1}', x, 'impact')
+
+    # coulee : la lave file sous terre (grondement qui avance, bouillonnement, souffles de flammes)
+    x = layer((0, lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.0, 1.6), 900), 80, 5), 0), (0.1, lava_bubbles(rng, 1.4, -6), 0),
+              (0.2, env(roar_fire(1.4, rng, 0.8, 1.2), 0.2, 0.6, 0.6), -4))
+    write(m, 'coulee', x, 'attaque')
+
+    # poitrine : trois coups sourds sur la poitrine de pierre
+    hits = [(0.0 + 0.2 * k, lowshelf(transient(lp(cut(seg('37-hitspunches/*', 10 + k), 0, 0.3), 1800), 1.2), 80, 8), 0) for k in range(4)]
+    write(m, 'poitrine', layer(*hits, (0.0, ember_pops(rng, 0.9, 10, -14), 0)), 'attaque')
+
+    # cataclysme : le coeur explose (double detonation, eboulement, ronflement immense)
+    x = layer((0, lowshelf(cut(src('explosion-0/explosion.wav'), 0, 1.2), 60, 7), 0), (0.05, lowshelf(cut(src('muffled-distant-explosion/*.wav'), 0, 1.8), 50, 6), -2),
+              (0.1, rock_hit(rng, 1), -3), (0.15, cut(staff(16), 0, 1.1), -4), (0.1, env(roar_fire(2.0, rng, 1.2, 0.6), 0.05, 0.8, 1.0), -2),
+              (0.3, ember_pops(rng, 1.5, 18, -9), 0))
+    write(m, 'cataclysme', x, 'impact')
+
+    # pas (4) : pas de titan (sourd, roche, petit eboulis)
+    for v in range(4):
+        thud = lowshelf(lp(semis(cut(seg(STONE, v), 0, 0.35), -12 - v), 900), 70, 8)
+        x = layer((0, thud, 0), (0.01, cut(src('moving-boulder/boulder_drop.ogg', v % 2), 0, 0.35), -8))
+        write(m, f'pas{v + 1}', x, 'pas', room=None)
+
+    # cri (2) : grondement de douleur
+    for v in range(2):
+        write(m, f'cri{v + 1}', titan(cut(semis(seg(TROLL, 2 + v), -3), 0, 0.8), 130), 'voix')
+
+    # mort : long rugissement qui s'eteint, la roche se fige (vapeur, eboulement, braises)
+    x = layer((0, env(glide(titan(semis(seg(TROLL, 4), -4), 110), 1.0, 0.7), 0.01, 0.8, 1.0), 0),
+              (0.9, lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.4, 1.6), 1200), 90, 4), -4),
+              (1.2, env(hp(src(STEAM % 5), 1000), 0.05, 0.8, 1.0), -6), (1.4, ember_pops(rng, 1.2, 8, -12), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : le volcan gronde, magma qui bouillonne
+    for v in range(2):
+        x = layer((0, env(lowshelf(lp(region('big-scary-troll-sounds/troll-idle-noises.ogg', 2.0 + 7 * v, 1.8), 1500), 90, 5), 0.3, 0.8, 0.6), -3),
+                  (0, lava_bubbles(rng, 1.8, -10), 0))
+        write(m, f'ambiance{v + 1}', titan(x, 100) if v else x, 'ambiance')
+
+
+MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase, 'serpyre': serpyre, 'molossard': molossard, 'volcarion': volcarion}
