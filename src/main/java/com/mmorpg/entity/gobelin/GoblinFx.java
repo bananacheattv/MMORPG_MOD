@@ -91,6 +91,8 @@ public final class GoblinFx {
         RandomSource r = s.getRandom();
         if (s.kind() == GoblinShotEntity.DAGGER && r.nextInt(2) == 0)
             s.level().addParticle(GoblinRegistry.SHADOW.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
+        else if (s.isArrow() && r.nextInt(s.kind() == GoblinShotEntity.RAIN ? 4 : 2) == 0)
+            s.level().addParticle(GoblinRegistry.SPARK.get(), s.getX(), s.getY(), s.getZ(), 0, 0, 0);
     }
 
     static void hazardTick(GoblinHazardEntity h) {
@@ -110,6 +112,32 @@ public final class GoblinFx {
                 double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
                 level.addParticle(GoblinRegistry.SHADOW.get(), h.getX() + Math.cos(a) * k, h.getY() + 0.1, h.getZ() + Math.sin(a) * k, 0, 0.02, 0);
             }
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Gobelin archer
+
+    static void archerTick(GobelinArcherEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : -1;
+        boolean drawing = (a == GobelinArcherAnims.TIR && ms > 300 && ms < 690) || (a == GobelinArcherAnims.PLUIE && ms > 350 && ms < 740)
+                || (a == GobelinArcherAnims.PIEGE && ms > 200 && ms < 490);
+        if (drawing) {                                                         // la pointe de cristal se charge
+            Vec3 tip = a == GobelinArcherAnims.PLUIE ? e.bow().add(0, 0.7, 0) : e.bow();
+            for (int i = 0; i < 2; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, d = 0.5 + r.nextDouble() * 0.3;
+                level.addParticle(GoblinRegistry.SPARK.get(), tip.x + Math.cos(ang) * d, tip.y + (r.nextDouble() - 0.5) * 0.6, tip.z + Math.sin(ang) * d,
+                        -Math.cos(ang) * d * 0.12, 0, -Math.sin(ang) * d * 0.12);
+            }
+        } else if (a == GobelinArcherAnims.PIEGE && ms > 100 && ms < 600 && r.nextInt(2) == 0) {
+            level.addParticle(GoblinRegistry.SPARK.get(), e.getX() + (r.nextDouble() - 0.5) * 0.5, e.getY() + 0.3 + r.nextDouble() * 0.8,
+                    e.getZ() + (r.nextDouble() - 0.5) * 0.5, 0, -0.02, 0);
+        }
+        if (e.isAlive() && r.nextInt(14) == 0) {                               // le carquois scintille
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            level.addParticle(GoblinRegistry.SPARK.get(), e.getX() + Mth.sin(yaw) * 0.3, e.getY() + 1.45, e.getZ() - Mth.cos(yaw) * 0.3, 0, 0.01, 0);
         }
     }
 }

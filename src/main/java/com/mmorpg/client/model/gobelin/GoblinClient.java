@@ -2,6 +2,7 @@ package com.mmorpg.client.model.gobelin;
 
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.gobelin.GobelinCogneurAnims;
+import com.mmorpg.entity.gobelin.GobelinArcherAnims;
 import com.mmorpg.entity.gobelin.GobelinSurineurAnims;
 import com.mmorpg.entity.gobelin.GoblinRegistry;
 import net.neoforged.api.distmarker.Dist;
@@ -26,6 +27,10 @@ public final class GoblinClient {
                 new GoblinCreatureModel(c.bakeLayer(GobelinSurineurModel.LAYER), GobelinSurineurModel.animations(), GobelinSurineurAnims.LENGTH_TICKS,
                         GoblinCreatureModel.Move.WALK, "tete", 0.6F),
                 "gobelin_surineur", GobelinSurineurAnims.COUNT, 0.5F, 0.55F));
+        event.registerEntityRenderer(GoblinRegistry.ARCHER.get(), c -> new GoblinCreatureRenderer<>(c,
+                new GoblinCreatureModel(c.bakeLayer(GobelinArcherModel.LAYER), GobelinArcherModel.animations(), GobelinArcherAnims.LENGTH_TICKS,
+                        GoblinCreatureModel.Move.WALK, "tete", 0.6F),
+                "gobelin_archer", GobelinArcherAnims.COUNT, 0.5F, 0.56F));
         event.registerEntityRenderer(GoblinRegistry.SHOT.get(), GoblinShotRenderer::new);
         event.registerEntityRenderer(GoblinRegistry.HAZARD.get(), GoblinHazardRenderer::new);
     }
@@ -34,6 +39,7 @@ public final class GoblinClient {
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GobelinCogneurModel.LAYER, GobelinCogneurModel::createBodyLayer);
         event.registerLayerDefinition(GobelinSurineurModel.LAYER, GobelinSurineurModel::createBodyLayer);
+        event.registerLayerDefinition(GobelinArcherModel.LAYER, GobelinArcherModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -42,5 +48,6 @@ public final class GoblinClient {
         event.registerSpriteSet(GoblinRegistry.EMBER.get(), GoblinParticles.EmberProvider::new);
         event.registerSpriteSet(GoblinRegistry.SHADOW.get(), GoblinParticles.ShadowProvider::new);
         event.registerSpriteSet(GoblinRegistry.SMOKE.get(), GoblinParticles.SmokeProvider::new);
+        event.registerSpriteSet(GoblinRegistry.SPARK.get(), GoblinParticles.ShadowProvider::new);
     }
 }
