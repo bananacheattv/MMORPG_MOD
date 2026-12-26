@@ -34,7 +34,10 @@ public class GoblinShotEntity extends ThrowableProjectile {
     public static final int SNARE = 3;
     /** Fleche tiree vers le ciel (pluie) : purement visuelle, ne touche rien. */
     public static final int FLARE = 4;
-    private static final double[] GRAVITY = {0.012, 0.006, 0.03, 0.008, 0.0};
+    /** Orbe electrique du chaman : lent, poursuit sa cible, eclate en zone. */
+    public static final int ORB = 5;
+    private static final double[] GRAVITY = {0.012, 0.006, 0.03, 0.008, 0.0, 0.0};
+    private @Nullable LivingEntity homing;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(GoblinShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -50,7 +53,12 @@ public class GoblinShotEntity extends ThrowableProjectile {
     }
 
     public boolean isArrow() {
-        return kind() != DAGGER;
+        return kind() >= ARROW && kind() <= FLARE;
+    }
+
+    /** Cible poursuivie (orbe). */
+    public void homing(@Nullable LivingEntity target) {
+        this.homing = target;
     }
 
     public void setup(LivingEntity owner, int kind, double damageMult) {
@@ -87,7 +95,20 @@ public class GoblinShotEntity extends ThrowableProjectile {
             GoblinFx.shotTick(this);
             return;
         }
-        if (++life > (kind() == FLARE ? 14 : 80)) this.discard();
+        if (kind() == ORB) {
+            if (homing != null && homing.isAlive()) {               // virage progressif vers la cible
+                Vec3 v = getDeltaMovement();
+                double speed = Math.max(0.45, v.length());
+                Vec3 want = homing.position().add(0, homing.getBbHeight() * 0.55, 0).subtract(position()).normalize().scale(speed);
+                setDeltaMovement(v.scale(0.86).add(want.scale(0.14)).normalize().scale(speed));
+            }
+            if (life > 90) {
+                burst((ServerLevel) this.level(), position());
+                this.discard();
+                return;
+            }
+        }
+        if (++life > (kind() == FLARE ? 14 : 80) && kind() != ORB) this.discard();
     }
 
     @Override
@@ -97,7 +118,7 @@ public class GoblinShotEntity extends ThrowableProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        if (!(this.level() instanceof ServerLevel) || !(result.getEntity() instanceof LivingEntity target)) return;
+        if (kind() == ORB || !(this.level() instanceof ServerLevel) || !(result.getEntity() instanceof LivingEntity target)) return;
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
         if (kind() == DAGGER) target.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0), this);
@@ -121,6 +142,11 @@ public class GoblinShotEntity extends ThrowableProjectile {
         if (kind() == FLARE) return;
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
+        if (kind() == ORB) {
+            burst(level, result.getLocation());
+            this.discard();
+            return;
+        }
         Vec3 c = result.getLocation();
         SoundEvent snd = isArrow() ? GoblinRegistry.SND_ARC_IMPACT.get() : GoblinRegistry.SND_SUR_IMPACT.get();
         float pitch = 0.9F + random.nextFloat() * 0.3F;
@@ -136,6 +162,21 @@ public class GoblinShotEntity extends ThrowableProjectile {
             if (kind() == RAIN) level.sendParticles(GoblinRegistry.DEBRIS.get(), c.x, c.y + 0.1, c.z, 2, 0.1, 0.02, 0.1, 0.12);
         }
         this.discard();
+    }
+
+    /** Eclatement de l'orbe : petite zone electrique. */
+    private void burst(ServerLevel level, Vec3 c) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.7),
+                e -> e.distanceToSqr(c) <= 1.7 * 1.7 + 1.0 && GoblinCreature.canHurt(getOwner(), e))) {
+            if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, e, damageMult);
+            else e.hurt(this.damageSources().magic(), 3.0F);
+        }
+        level.addFreshEntity(com.mmorpg.entity.SkillFxEntity.create(level, com.mmorpg.entity.FxKind.BURST, c, 1.3, GobelinChamanEntity.ELEC, 10));
+        level.sendParticles(GoblinRegistry.ZAP.get(), c.x, c.y, c.z, 12, 0.3, 0.3, 0.3, 0.12);
+        SoundEvent snd = GoblinRegistry.SND_CHA_BURST.get();
+        float pitch = 0.9F + random.nextFloat() * 0.2F;
+        level.playSound(null, c.x, c.y, c.z, snd, SoundSource.HOSTILE, 1.0F, pitch);
+        GoblinCreature.logSound(snd, 1.0F, pitch);
     }
 
     /** Lance un projectile depuis o vers 'aim' (vitesse speed, ecart angulaire 'spread' en degres autour de Y). */

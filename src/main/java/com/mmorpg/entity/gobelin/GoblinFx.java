@@ -99,6 +99,16 @@ public final class GoblinFx {
         Level level = h.level();
         RandomSource r = h.getRandom();
         float rad = h.radius();
+        if (h.kind() == GoblinHazardEntity.TOTEM) {
+            if (r.nextInt(3) == 0)
+                level.addParticle(GoblinRegistry.ZAP.get(), h.getX() + (r.nextDouble() - 0.5) * 0.5, h.getY() + 1.4 + r.nextDouble() * 0.5,
+                        h.getZ() + (r.nextDouble() - 0.5) * 0.5, 0, 0.01, 0);
+            if (r.nextInt(2) == 0) {
+                double ang = r.nextDouble() * Math.PI * 2;
+                level.addParticle(GoblinRegistry.ZAP.get(), h.getX() + Math.cos(ang) * rad, h.getY() + 0.1, h.getZ() + Math.sin(ang) * rad, 0, 0.02, 0);
+            }
+            return;
+        }
         if (h.kind() == GoblinHazardEntity.SMOKE) {
             float life = h.life(), t = h.tickCount;
             float fade = t > life - 25 ? Math.max(0, (life - t) / 25.0F) : 1.0F;
@@ -138,6 +148,37 @@ public final class GoblinFx {
         if (e.isAlive() && r.nextInt(14) == 0) {                               // le carquois scintille
             float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
             level.addParticle(GoblinRegistry.SPARK.get(), e.getX() + Mth.sin(yaw) * 0.3, e.getY() + 1.45, e.getZ() - Mth.cos(yaw) * 0.3, 0, 0.01, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Gobelin chaman
+
+    static void chamanTick(GobelinChamanEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : -1;
+        if (a == GobelinChamanAnims.ECLAIR && ms > 150 && ms < 750) {          // la foudre s'accumule au-dessus du baton
+            Vec3 tip = e.position().add(0, 3.0, 0);
+            for (int i = 0; i < 3; i++)
+                level.addParticle(GoblinRegistry.ZAP.get(), tip.x + (r.nextDouble() - 0.5) * 1.2, tip.y + (r.nextDouble() - 0.5) * 0.8,
+                        tip.z + (r.nextDouble() - 0.5) * 1.2, 0, 0, 0);
+        } else if (a == GobelinChamanAnims.TOTEM && ms > 200 && ms < 700 && r.nextInt(2) == 0) {
+            Vec3 tip = e.staffTip();
+            level.addParticle(GoblinRegistry.ZAP.get(), tip.x + (r.nextDouble() - 0.5) * 0.5, tip.y, tip.z + (r.nextDouble() - 0.5) * 0.5, 0, 0.02, 0);
+        } else if (a == GobelinChamanAnims.ORBES && ms > 100 && ms < 1200) {   // l'energie tourne autour de la main levee
+            Vec3 c = ms < 700 ? e.position().add(0, 2.3, 0) : e.palm();
+            double ang = ms * 0.02;
+            for (int i = 0; i < 3; i++) {
+                double k = ang + i * Math.PI * 2 / 3;
+                level.addParticle(GoblinRegistry.ZAP.get(), c.x + Math.cos(k) * 0.5, c.y + Math.sin(k * 2) * 0.1, c.z + Math.sin(k) * 0.5, 0, 0, 0);
+            }
+        }
+        if (e.isAlive() && r.nextInt(10) == 0) {                                // le crane du baton crepite
+            Vec3 tip = e.position().add(0, 1.9, 0);
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            level.addParticle(GoblinRegistry.ZAP.get(), tip.x - Mth.cos(yaw) * 0.45 - Mth.sin(yaw) * 0.25, tip.y, tip.z - Mth.sin(yaw) * 0.45 + Mth.cos(yaw) * 0.25,
+                    0, 0.01, 0);
         }
     }
 }

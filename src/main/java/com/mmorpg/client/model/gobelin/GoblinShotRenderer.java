@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -21,10 +22,11 @@ import java.util.List;
 /** Projectiles des gobelins : sprite pixel art face a la camera (qui tournoie pour les dagues), halo et trainee colores. */
 public class GoblinShotRenderer extends EntityRenderer<GoblinShotEntity, GoblinShotRenderer.State> {
     private static final Identifier ARROW = MMORPG.id("textures/entity/gobelin_archer/fleche_tir.png");
-    private static final Identifier[] SPRITE = {MMORPG.id("textures/entity/gobelin_surineur/dague_tir.png"), ARROW, ARROW, ARROW, ARROW};
-    private static final int[] GLOW = {0x9A5CF0, 0x3CE0D0, 0x3CE0D0, 0x7AE8DC, 0x3CE0D0};
-    private static final int[] DEEP = {0x4A1A80, 0x11625E, 0x11625E, 0x1C8F86, 0x11625E};
-    private static final float[] SIZE = {0.34F, 0.34F, 0.3F, 0.4F, 0.34F};
+    private static final Identifier[] SPRITE = {MMORPG.id("textures/entity/gobelin_surineur/dague_tir.png"), ARROW, ARROW, ARROW, ARROW,
+            MMORPG.id("textures/entity/gobelin_chaman/orbe_tir.png")};
+    private static final int[] GLOW = {0x9A5CF0, 0x3CE0D0, 0x3CE0D0, 0x7AE8DC, 0x3CE0D0, 0xFFD84A};
+    private static final int[] DEEP = {0x4A1A80, 0x11625E, 0x11625E, 0x1C8F86, 0x11625E, 0xB07010};
+    private static final float[] SIZE = {0.34F, 0.34F, 0.3F, 0.4F, 0.34F, 0.45F};
     /** Longueur de la fleche dessinee (blocs). */
     private static final float ARROW_LEN = 1.25F;
 
@@ -63,7 +65,7 @@ public class GoblinShotRenderer extends EntityRenderer<GoblinShotEntity, GoblinS
 
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
-        if (s.kind != 0) {
+        if (s.kind >= 1 && s.kind <= 4) {
             submitArrow(s, ps, out, camera);
             return;
         }
@@ -74,6 +76,7 @@ public class GoblinShotRenderer extends EntityRenderer<GoblinShotEntity, GoblinS
         ps.translate(0, 0.1F, 0);
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
             FxDraw.billboard(b, p, cam, 0, 0, 0, size * 1.8F, 0, FxDraw.col(deep, 0.5F));
+            if (s.kind == GoblinShotEntity.ORB) FxDraw.billboard(b, p, cam, 0, 0, 0, size * (1.1F + 0.15F * Mth.sin(s.age * 0.8F)), 0, FxDraw.col(glow, 0.8F));
             for (int i = 1; i < s.trail.size(); i++) {
                 Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
                 float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
