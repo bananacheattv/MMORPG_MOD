@@ -271,11 +271,75 @@ public final class DesertFamilyFx {
                         e.getZ() + (r.nextDouble() - 0.5) * 0.6, 0, 0.03, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Pharaos
+
+    static void pharaosTick(PharaosEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        if (a >= 0) {
+            float ms = e.animMillis(a);
+            if (a == PharaosAnims.CRANES && ms < 900) {                     // l'ankh rougeoie d'ame
+                Vec3 k = e.ankh(1.0F);
+                level.addParticle(DesertFamilyRegistry.SOUL_WISP.get(), k.x + (r.nextDouble() - 0.5) * 0.3, k.y, k.z + (r.nextDouble() - 0.5) * 0.3, 0, 0.03, 0);
+            } else if ((a == PharaosAnims.JUGEMENT || a == PharaosAnims.REVEIL || a == PharaosAnims.EVEIL) && ms < 1800) {
+                Vec3 d = e.sunDisc(1.0F);                                     // le soleil d'ame aspire des flammeches
+                for (int i = 0; i < 2; i++) {
+                    double ang = r.nextDouble() * Math.PI * 2, k = 1.2 + r.nextDouble();
+                    double x = d.x + Math.cos(ang) * k, y = d.y + (r.nextDouble() - 0.5) * 1.2, z = d.z + Math.sin(ang) * k;
+                    level.addParticle(DesertFamilyRegistry.SOUL_WISP.get(), x, y, z, (d.x - x) * 0.08, (d.y - y) * 0.08, (d.z - z) * 0.08);
+                }
+                if (a == PharaosAnims.REVEIL)                                 // le sable se souleve autour de lui
+                    for (int i = 0; i < 2; i++) {
+                        double ang = r.nextDouble() * Math.PI * 2, k = 2 + r.nextDouble() * 4;
+                        level.addParticle(DesertFamilyRegistry.SAND_PUFF.get(), e.getX() + Math.cos(ang) * k, e.getY() + 0.1, e.getZ() + Math.sin(ang) * k,
+                                0, 0.08, 0);
+                    }
+            } else if (a == PharaosAnims.TOURBILLON && ms > 400 && ms < 1250) {
+                for (int i = 0; i < 3; i++) {                                 // sable arrache par la toupie
+                    double ang = r.nextDouble() * Math.PI * 2, k = 1.0 + r.nextDouble() * 2.5;
+                    level.addParticle(DesertFamilyRegistry.SAND_PUFF.get(), e.getX() + Math.cos(ang) * k, e.getY() + 0.2 + r.nextDouble(), e.getZ() + Math.sin(ang) * k,
+                            -Math.sin(ang) * 0.25, 0.04, Math.cos(ang) * 0.25);
+                }
+            }
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(6) == 0) {                                            // braises d'ame du disque et du coeur
+            Vec3 d = r.nextBoolean() ? e.sunDisc(1.0F) : e.heart(1.0F);
+            level.addParticle(DesertFamilyRegistry.SOUL_WISP.get(), d.x + (r.nextDouble() - 0.5) * 0.6, d.y + (r.nextDouble() - 0.5) * 0.6,
+                    d.z + (r.nextDouble() - 0.5) * 0.6, 0, 0.02, 0);
+        }
+        if (e.getDeltaMovement().horizontalDistanceSqr() > 0.003 && e.onGround() && r.nextInt(3) == 0)
+            level.addParticle(DesertFamilyRegistry.SAND_PUFF.get(), e.getX() + (r.nextDouble() - 0.5), e.getY() + 0.05, e.getZ() + (r.nextDouble() - 0.5), 0, 0.01, 0);
+    }
+
+    static void pharaosDeath(PharaosEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        if (e.deathTime > 10) {                                             // le roi retombe en poussiere, l'ame s'echappe
+            for (int i = 0; i < 2; i++)
+                level.addParticle(DesertFamilyRegistry.SAND_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 1.6, e.getY() + r.nextDouble() * 1.5,
+                        e.getZ() + (r.nextDouble() - 0.5) * 1.6, 0, 0.02, 0);
+            if (r.nextInt(2) == 0) {
+                Vec3 c = e.heart(1.0F);
+                level.addParticle(DesertFamilyRegistry.SOUL_WISP.get(), c.x + (r.nextDouble() - 0.5), c.y - 0.8, c.z + (r.nextDouble() - 0.5), 0, 0.08, 0);
+            }
+        }
+        if (e.deathTime == 30)
+            for (int i = 0; i < 16; i++)
+                level.addParticle(DesertFamilyRegistry.BONE_CHIP.get(), e.getX() + (r.nextDouble() - 0.5) * 1.5, e.getY() + 0.5, e.getZ() + (r.nextDouble() - 0.5) * 1.5,
+                        (r.nextDouble() - 0.5) * 0.2, 0.15, (r.nextDouble() - 0.5) * 0.2);
+    }
+
     // ---------------------------------------------------------------------------------------------- projectiles
 
     static void shotTick(BoneShotEntity s) {
         RandomSource r = s.getRandom();
-        if (s.kind() == BoneShotEntity.JAR) {
+        if (s.kind() == BoneShotEntity.SKULL) {
+            for (int i = 0; i < 2; i++)
+                s.level().addParticle(DesertFamilyRegistry.SOUL_WISP.get(), s.getX() + (r.nextDouble() - 0.5) * 0.3, s.getY() + (r.nextDouble() - 0.5) * 0.3,
+                        s.getZ() + (r.nextDouble() - 0.5) * 0.3, 0, 0.02, 0);
+        } else if (s.kind() == BoneShotEntity.JAR) {
             s.level().addParticle(DesertFamilyRegistry.CURSE_DUST.get(), s.getX(), s.getY(), s.getZ(), 0, 0.0, 0);
         } else if (s.kind() == BoneShotEntity.BANDAGE) {
             if (r.nextInt(2) == 0) s.level().addParticle(DesertFamilyRegistry.SOUL_WISP.get(), s.getX(), s.getY(), s.getZ(), 0, 0, 0);
@@ -300,6 +364,37 @@ public final class DesertFamilyFx {
     static void hazardTick(BoneHazardEntity h) {
         Level level = h.level();
         RandomSource r = h.getRandom();
+        if (h.kind() == BoneHazardEntity.QUICKSAND) {
+            if (h.tickCount > h.life() - 10) return;
+            float rad = h.radius() * Math.min(1.0F, h.tickCount / 6.0F);
+            for (int i = 0; i < 2; i++) {                                    // grains qui glissent vers le centre en tournant
+                double ang = r.nextDouble() * Math.PI * 2, k = (0.4 + 0.6 * r.nextDouble()) * rad;
+                level.addParticle(DesertFamilyRegistry.SAND_PUFF.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.05, h.getZ() + Math.sin(ang) * k,
+                        -Math.cos(ang) * 0.06 - Math.sin(ang) * 0.08, 0.0, -Math.sin(ang) * 0.06 + Math.cos(ang) * 0.08);
+            }
+            return;
+        }
+        if (h.kind() == BoneHazardEntity.SPIKE) {
+            if (h.tickCount < BoneHazardEntity.SPIKE_DELAY && r.nextInt(2) == 0)   // le sol tremble et fume
+                level.addParticle(DesertFamilyRegistry.SAND_PUFF.get(), h.getX() + (r.nextDouble() - 0.5) * h.radius(), h.getY() + 0.05,
+                        h.getZ() + (r.nextDouble() - 0.5) * h.radius(), 0, 0.04, 0);
+            return;
+        }
+        if (h.kind() == BoneHazardEntity.SUNRAY) {
+            float rad = h.radius();
+            if (h.tickCount < BoneHazardEntity.SUN_DELAY && r.nextInt(2) == 0) {   // l'ame tombe deja en pluie fine
+                double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(DesertFamilyRegistry.SOUL_WISP.get(), h.getX() + Math.cos(a) * k, h.getY() + 4 + r.nextDouble() * 3, h.getZ() + Math.sin(a) * k,
+                        0, -0.25, 0);
+            } else if (h.tickCount >= BoneHazardEntity.SUN_DELAY && h.tickCount < BoneHazardEntity.SUN_DELAY + 8) {
+                for (int i = 0; i < 3; i++) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    level.addParticle(DesertFamilyRegistry.SOUL_WISP.get(), h.getX() + Math.cos(a) * rad, h.getY() + 0.1, h.getZ() + Math.sin(a) * rad,
+                            Math.cos(a) * 0.1, 0.12, Math.sin(a) * 0.1);
+                }
+            }
+            return;
+        }
         if (h.kind() == BoneHazardEntity.CURSE) {
             if (h.tickCount > h.life() - 12) return;
             float rad = h.radius() * Math.min(1.0F, h.tickCount / 6.0F);

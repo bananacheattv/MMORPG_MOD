@@ -1,0 +1,238 @@
+# -*- coding: utf-8 -*-
+"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure.
+
+Signature de la famille : vrai feu enregistre (cheminee, torche, baton de feu, boule de feu), souffles d'air graves pour la
+masse des flammes, craquements de braises, et des voix reelles (rires, rugissements) passees dans un « four » : resonance
+grave et chaude, aigus ternis, legere saturation. Aucune onde synthetique comme matiere principale.
+"""
+import numpy as np
+
+from engine import (body, cut, env, glide, hp, layer, lowshelf, lp, peak, region, sat, scatter, seg, semis, speed, src, swell,
+                    transient, write)  # noqa: F401
+
+STAFF = 'fire-staff-sound-effects/*Fire_Staff %d-Audio.wav'
+RPGF = '80-cc0-rpg-sfx/*spell_fire_0%d.ogg'
+CREA = '80-cc0-creature-sfx/*/'
+CREA2 = '80-cc0-creture-sfx-2/*/'
+FIREPLACE = 'fireplace-sound-loop/fire.wav'
+
+
+def staff(i):
+    return src(STAFF % i)
+
+
+def crackle(rng, dur, start=None):
+    """Crepitement reel de cheminee (extrait au hasard de la prise longue)."""
+    s = rng.uniform(0.5, 26.0) if start is None else start
+    return region(FIREPLACE, s, dur)
+
+
+def roar_fire(dur, rng, f0=0.8, f1=1.0):
+    """Masse de flammes qui ronfle : souffle d'air grave + crepitement, glisse de hauteur."""
+    w = lowshelf(lp(region('wind-whoosh-loop/*wind woosh loop.ogg', rng.uniform(0, 3), dur), 1800), 150, 5)
+    return layer((0, glide(w, f0, f1), 0), (0, hp(crackle(rng, dur), 900), -8))
+
+
+def oven(x, f=260):
+    """Voix passee dans un four : resonance grave et chaude, aigus ternis, grain."""
+    y = body(x, f, q=4, gain_db=6, harmonics=2)
+    y = lp(y, 5200)
+    y = peak(y, 2400, -4, 1.0)
+    return sat(y, 1.8)
+
+
+def whoosh(rng, dur=0.5, rise=False, hpf=250):
+    w = hp(region('air-whoosh/*whoosh2_0.wav', rng.uniform(0.3, 3.0), dur), hpf)
+    w = glide(w, 0.85, 1.2) if rise else glide(w, 1.2, 0.8)
+    return env(w, 0.01, dur * 0.25, dur * 0.65)
+
+
+def ember_pops(rng, dur, rate=10, g=-10):
+    """Braises qui eclatent : petits craquements secs tires du crepitement."""
+    pops = [cut(hp(crackle(rng, 0.08), 1500), 0, 0.06, 0.001, 0.03) for _ in range(8)]
+    return scatter(rng, dur, pops, rate, g)
+
+
+# ------------------------------------------------------------------------------------------------ commun
+
+def commun(rng):
+    # extinction : la flamme s'etouffe dans un souffle grave, braises qui crepitent, cendres qui retombent (sable fin)
+    puff = env(lowshelf(lp(semis(src('catching-fire/flame.ogg'), -6), 1200), 120, 4), 0.01, 0.1, 0.4)
+    hiss = env(hp(src('steam-release-sounds/steam_hisses/steam hisses - Marker #2.wav'), 1500), 0.01, 0.2, 0.6)
+    x = layer((0, puff, 0), (0.05, hiss, -9), (0.1, ember_pops(rng, 0.8, 14, -8), 0),
+              (0.25, env(lp(src('sand-spell/sand-spell.flac'), 3500), 0.05, 0.3, 0.5), -12))
+    write('feu', 'extinction', x, 'mort')
+
+
+# ------------------------------------------------------------------------------------------------ Djinnar
+
+def djinnar(rng):
+    m = 'djinnar'
+    # fouet (2) : sifflement qui monte, claquement sec de la flamme (fouet), gerbe de braises
+    for v in range(2):
+        crack = transient(cut(staff(7 if v == 0 else 11), 0, 0.5), 1.3)
+        x = layer((0, whoosh(rng, 0.35, rise=True, hpf=400), -4), (0.18, crack, 0), (0.2, cut(src(RPGF % (6 if v == 0 else 2)), 0, 0.6), -5),
+                  (0.22, ember_pops(rng, 0.4, 16, -10), 0))
+        write(m, f'fouet{v + 1}', x, 'attaque')
+
+    # orbes (1,1 s) : trois allumages de flamme qui tournent (montee), le feu ronfle
+    x = layer((0, swell(roar_fire(1.1, rng, 0.7, 1.05), 0.8), -4), (0.05, cut(src('catching-fire/flame.ogg'), 0, 0.45), -3),
+              (0.3, semis(cut(src('catching-fire/flame.ogg'), 0, 0.45), 2), -4), (0.55, semis(cut(src('catching-fire/flame.ogg'), 0, 0.45), 4), -5),
+              (0.1, swell(cut(staff(10), 0, 1.0), 0.6), -6))
+    write(m, 'orbes', x, 'charge')
+
+    # tir (3) : la boule de feu part (souffle + flamme qui file)
+    for v in range(3):
+        fb = cut(src('fireball-1/*.wav'), 0.35, 0.9, 0.005, 0.3)
+        x = layer((0, semis(fb, -1 + v), 0), (0, cut(src(RPGF % (1 + v)), 0, 0.7), -5), (0.02, whoosh(rng, 0.45), -9))
+        write(m, f'tir{v + 1}', x, 'attaque')
+
+    # explosion (2) : deflagration courte, souffle de flammes, braises
+    for v in range(2):
+        boom = lowshelf(cut(src('explosion-0/explosion.wav' if v == 0 else '100-cc0-sfx/*/explosion.ogg'), 0, 0.8), 90, 4)
+        x = layer((0, boom, 0), (0.01, cut(staff(8 if v == 0 else 6), 0, 0.7), -4), (0.05, ember_pops(rng, 0.6, 14, -9), 0))
+        write(m, f'explosion{v + 1}', x, 'impact')
+
+    # colonne (1,1 s) : le sol se fend (roche qui craque), grondement qui monte, le magma siffle
+    x = layer((0, cut(src('breaking-rock/rock_break.ogg'), 0, 0.4), -2), (0.1, swell(lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.2, 1.0), 900), 90, 5), 0.8), -3),
+              (0.3, swell(hp(src('steam-release-sounds/steam_hisses/steam hisses - Marker #4.wav'), 1200), 0.6), -10),
+              (0.5, ember_pops(rng, 0.6, 18, -9), 0))
+    write(m, 'colonne', x, 'charge')
+
+    # eruption (1,2 s) : jaillissement massif de flammes (souffle grave + feu), roche projetee
+    x = layer((0, cut(staff(16), 0, 1.2), 0), (0, lowshelf(cut(src('explosion-0/explosion.wav'), 0, 0.6), 80, 5), -4),
+              (0.02, env(roar_fire(1.1, rng, 1.15, 0.8), 0.01, 0.3, 0.7), -2), (0.1, cut(src('moving-boulder/boulder_drop.ogg'), 0, 0.6), -10),
+              (0.15, ember_pops(rng, 0.9, 16, -8), 0))
+    write(m, 'eruption', x, 'impact')
+
+    # mirage (0,8 s) : aspiration (souffle inverse qui monte) et la flamme se referme sur elle-meme
+    suck = env(glide(hp(region('air-whoosh/*whoosh2_0.wav', 1.0, 0.7), 300), 0.8, 1.4), 0.3, 0.2, 0.15)
+    x = layer((0, suck, -2), (0.05, semis(cut(staff(9), 0, 0.7), 3), -5),
+              (0.55, env(lp(semis(src('catching-fire/flame.ogg'), -4), 1500), 0.005, 0.05, 0.2), -4))
+    write(m, 'mirage', x, 'attaque')
+
+    # retour (0,7 s) : la flamme s'embrase d'un coup (allumage de torche) + souffle
+    x = layer((0, cut(src('flare-ignition/ignition.flac'), 0.3, 0.8), 0), (0, cut(src('catching-fire/flame.ogg'), 0, 0.45), -3),
+              (0.02, whoosh(rng, 0.5, rise=False, hpf=200), -6))
+    write(m, 'retour', x, 'attaque')
+
+    # rire (2) : rire grave de djinn passe dans le four, flammes en fond
+    for v, (p, st) in enumerate((('evil-laugh/laugh-evil-1.ogg', -3), ('sinister-laugh/evil_laugh3-filtered.ogg', -4))):
+        voice = oven(cut(semis(seg(p, 0), st), 0, 1.6, 0.005, 0.3))
+        write(m, f'rire{v + 1}', layer((0, voice, 0), (0, env(roar_fire(1.4, rng), 0.1, 0.6, 0.6), -12)), 'voix')
+
+    # cri (2) : rugissement de douleur grave (voix reelle dans le four) + flamme qui vacille
+    for v, c in enumerate(('roar_02', 'hurt_04')):
+        roar = oven(semis(cut(src(CREA + c + '.ogg'), 0, 0.7, 0.005, 0.25), -4))
+        write(m, f'cri{v + 1}', layer((0, roar, 0), (0.02, cut(staff(6), 0, 0.5), -10)), 'voix')
+
+    # mort : long rugissement qui s'etouffe, la flamme se meurt dans un souffle, braises
+    roar = oven(env(glide(semis(src(CREA2 + 'die_03.ogg'), -5), 1.0, 0.75), 0.01, 0.6, 0.8))
+    x = layer((0, roar, 0), (0.3, env(roar_fire(1.6, rng, 1.0, 0.6), 0.05, 0.4, 1.1), -6), (0.6, ember_pops(rng, 1.0, 10, -10), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : flammes qui ronflent doucement, souffle grave du djinn
+    for v in range(2):
+        x = layer((0, env(roar_fire(1.6, rng, 0.75 + 0.1 * v, 0.8), 0.3, 0.6, 0.6), 0),
+                  (0.4, oven(lp(semis(src(CREA + 'breath.ogg'), -5 - v), 2500)), -6))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Magmasaure
+
+TREX = 't-rex-calls/t-rex_calls.mp3'
+TROLL = 'big-scary-troll-sounds/troll-roars.ogg'
+STONE = 'different-steps-on-wood-stone-leaves-gravel-and-mud/*stone01.ogg'
+
+
+def cavern(x, f=140):
+    """Voix de saurien de pierre : poitrine creuse tres grave, grain de roche, aigus ternis."""
+    y = body(x, f, q=3, gain_db=7, harmonics=2)
+    y = lowshelf(lp(y, 3800), 110, 4)
+    return sat(y, 2.2)
+
+
+def rock_hit(rng, i=0):
+    """Choc de pierre : rocher qui tombe + craquement sec."""
+    return layer((0, lowshelf(cut(src('moving-boulder/boulder_drop.ogg', i % 2), 0, 0.6), 90, 5), 0),
+                 (0.005, cut(src('breaking-rock/rock_break.ogg', i % 2), 0, 0.35), -5))
+
+
+def lava_bubbles(rng, dur, g=-6):
+    """Lave qui bouillonne : bulles reelles ralenties (epaisses) + gresillement."""
+    b = lp(speed(region('bubble-sound-effects/bubbles-loop1-amp.wav', rng.uniform(0, 2.5), dur * 0.6), 0.6), 2200)
+    return layer((0, lowshelf(b, 150, 5), g), (0, hp(crackle(rng, dur), 1800), g - 6))
+
+
+def magmasaure(rng):
+    m = 'magmasaure'
+    # morsure (2) : grognement court, machoires de pierre qui claquent, braises
+    for v in range(2):
+        snap = transient(rock_hit(rng, v), 1.4)
+        growl = cavern(semis(cut(seg(TROLL, v * 2), 0, 0.5, 0.005, 0.2), -3))
+        x = layer((0, growl, -3), (0.12, snap, 0), (0.14, ember_pops(rng, 0.35, 14, -11), 0))
+        write(m, f'morsure{v + 1}', x, 'attaque')
+
+    # queue : la massue fend l'air (souffle grave) en pivotant, grondement de pierre qui frotte
+    x = layer((0, whoosh(rng, 0.6, rise=True, hpf=120), 0), (0, lp(cut(src('moving-boulder/move_boulder.ogg'), 0, 0.7), 1500), -6),
+              (0.25, whoosh(rng, 0.4, rise=False, hpf=180), -4))
+    write(m, 'queue', x, 'attaque')
+
+    # impact (2) : la massue frappe (rocher + coup de poing sourd)
+    for v in range(2):
+        x = layer((0, rock_hit(rng, v + 1), 0), (0, lowshelf(cut(seg('37-hitspunches/*', 4 + v * 7), 0, 0.3), 120, 5), -3),
+                  (0.02, cut(src('5-break-crunch-impacts/*'), 0.0, 0.4), -9))
+        write(m, f'impact{v + 1}', x, 'impact')
+
+    # gorge (0,9 s) : la lave monte dans la gorge (bouillonnement qui enfle) + rale grave
+    x = layer((0, swell(lava_bubbles(rng, 1.0, -2), 0.6), 0), (0.1, swell(cavern(semis(cut(seg(TREX, 1), 0, 0.9), -6)), 0.5), -6))
+    write(m, 'gorge', x, 'charge')
+
+    # crachat : expulsion (souffle + toux de roche), la boule part en grondant
+    x = layer((0, cavern(semis(cut(seg(TREX, 0), 0, 0.45, 0.003, 0.2), -2)), -2), (0.02, cut(src('fireball-1/*.wav'), 0.35, 0.8, 0.005, 0.3), -3),
+              (0.04, lowshelf(cut(src('8-wet-squish-slurp-impacts/*'), 0, 0.3), 200, 4), -8), (0.05, whoosh(rng, 0.5), -8))
+    write(m, 'crachat', x, 'attaque')
+
+    # flaque : la lave s'ecrase et gresille (vapeur), bulles epaisses
+    x = layer((0, cut(src('8-wet-squish-slurp-impacts/*', 1), 0, 0.35), -2),
+              (0.02, env(hp(src('steam-release-sounds/steam_hisses/steam hisses - Marker #2.wav'), 1300), 0.01, 0.3, 0.6), -6),
+              (0.05, env(lava_bubbles(rng, 1.2, -3), 0.05, 0.6, 0.5), 0))
+    write(m, 'flaque', x, 'impact')
+
+    # cabre (1,2 s) : il se dresse, long mugissement qui monte, roches qui roulent
+    roar = cavern(env(glide(semis(seg(TREX, 4), -4), 0.9, 1.05), 0.05, 0.9, 0.5))
+    x = layer((0, cut(roar, 0, 1.4), 0), (0.1, lp(cut(src('moving-boulder/move_boulder.ogg'), 0, 1.0), 1200), -10))
+    write(m, 'cabre', x, 'voix')
+
+    # eruption : il retombe, le sol se fend (explosion sourde + eboulement + jets de flammes)
+    x = layer((0, lowshelf(cut(src('muffled-distant-explosion/*.wav'), 0, 1.4), 70, 6), 0), (0, rock_hit(rng, 0), -2),
+              (0.05, lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.1, 1.4), 1400), 90, 4), -4),
+              (0.15, cut(staff(16), 0, 1.1), -6), (0.2, ember_pops(rng, 1.0, 16, -9), 0))
+    write(m, 'eruption', x, 'impact')
+
+    # pas (4) : pas lourds de pierre (grave, sourd), un peu de gravier
+    for v in range(4):
+        thud = lowshelf(lp(semis(cut(seg(STONE, v), 0, 0.3), -9 - v), 1200), 100, 6)
+        x = layer((0, thud, 0), (0.01, cut(src('moving-boulder/boulder_drop.ogg', v % 2), 0, 0.25), -12))
+        write(m, f'pas{v + 1}', x, 'pas', room=None)
+
+    # cri (2) : mugissement de douleur (vrai rugissement ralenti dans la poitrine de pierre)
+    for v in range(2):
+        roar = cavern(semis(cut(seg(TROLL, 1 + v * 2), 0, 0.8, 0.005, 0.25), -5))
+        write(m, f'cri{v + 1}', layer((0, roar, 0), (0.02, ember_pops(rng, 0.4, 10, -12), 0)), 'voix')
+
+    # mort : long mugissement qui retombe, la roche se fige en craquant, vapeur
+    roar = cavern(env(glide(semis(seg(TREX, 6), -5), 1.0, 0.7), 0.01, 1.2, 1.0))
+    x = layer((0, cut(roar, 0, 2.2), 0), (0.9, rock_hit(rng, 1), -5),
+              (1.2, env(hp(src('steam-release-sounds/steam_hisses/steam hisses - Marker #4.wav'), 1200), 0.05, 0.6, 0.8), -10),
+              (1.0, ember_pops(rng, 1.0, 8, -11), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : grondement de gorge et lave qui bouillonne doucement
+    for v in range(2):
+        rumble = cavern(lp(semis(cut(seg('big-scary-troll-sounds/troll-idle-noises.ogg', 2 + v * 3), 0, 1.6), -6), 1800))
+        x = layer((0, env(rumble, 0.1, 0.8, 0.6), 0), (0.2, env(lava_bubbles(rng, 1.4, -8), 0.2, 0.6, 0.6), 0))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure}

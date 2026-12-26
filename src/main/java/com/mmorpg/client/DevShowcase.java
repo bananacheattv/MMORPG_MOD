@@ -139,6 +139,8 @@ public final class DevShowcase {
         if(MODE.startsWith("famille_")){DevFamilyShowcase.tick(mc,MODE.substring(8));return;}
         if(MODE.startsWith("gob_")){DevGoblinShowcase.tick(mc,MODE.substring(4));return;}
         if(MODE.startsWith("desert_")){DevDesertShowcase.tick(mc,MODE.substring(7));return;}
+        if(MODE.startsWith("feu_")){DevFireShowcase.tick(mc,MODE.substring(4));return;}
+        if(MODE.startsWith("glace_")){DevGlaceShowcase.tick(mc,MODE.substring(6));return;}
         if(MODE.startsWith("end_")){DevEndShowcase.tick(mc,MODE.substring(4));return;}
         if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
         if(MODE.equals("tour")){DevTourShowcase.tick(mc);return;}
@@ -1605,6 +1607,10 @@ public final class DevShowcase {
         }
         if (MODE.equals("parasols")) {
             DevSkinShowcase.parasols(mc);
+            return;
+        }
+        if (MODE.equals("lot4") || MODE.equals("lot4_montes")) {
+            DevSkinShowcase.lot4(mc, MODE.equals("lot4_montes"));
             return;
         }
         if (MODE.equals("lot3")) {

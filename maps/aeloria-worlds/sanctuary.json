@@ -1,0 +1,197 @@
+{
+ "monde": "Aeloria Sanctuary",
+ "x": [
+  -250,
+  249
+ ],
+ "z": [
+  -250,
+  249
+ ],
+ "spawn": [
+  0,
+  71,
+  40
+ ],
+ "pnj": [
+  {
+   "role": "Souverain d'Aeloria (salle du trone)",
+   "x": 0,
+   "y": 83,
+   "z": -187
+  },
+  {
+   "role": "Garde du chatelet",
+   "x": 4,
+   "y": 83,
+   "z": -80
+  },
+  {
+   "role": "Banque (suggestion)",
+   "x": 30,
+   "y": 71,
+   "z": -30
+  },
+  {
+   "role": "Hotel des ventes (suggestion)",
+   "x": -30,
+   "y": 71,
+   "z": -30
+  },
+  {
+   "role": "Maitre de la guilde",
+   "x": -140,
+   "y": 71,
+   "z": -33
+  },
+  {
+   "role": "Tableau des quetes",
+   "x": -140,
+   "y": 71,
+   "z": -10
+  },
+  {
+   "role": "Instructeur d'entrainement",
+   "x": -140,
+   "y": 71,
+   "z": 45
+  },
+  {
+   "role": "Gardien du sanctuaire (autel)",
+   "x": 0,
+   "y": 72,
+   "z": 135
+  },
+  {
+   "role": "Crieur de la grande place",
+   "x": 6,
+   "y": 71,
+   "z": 20
+  },
+  {
+   "role": "Capitaine de la caserne",
+   "x": 160,
+   "y": 71,
+   "z": -167
+  },
+  {
+   "role": "Orateur de l'amphitheatre",
+   "x": -160,
+   "y": 72,
+   "z": -113
+  },
+  {
+   "role": "Jardinier",
+   "x": 160,
+   "y": 72,
+   "z": 144
+  },
+  {
+   "role": "Marchand de la halle 1",
+   "x": 132,
+   "y": 71,
+   "z": 3
+  },
+  {
+   "role": "Marchand de la halle 2",
+   "x": 140,
+   "y": 71,
+   "z": 3
+  },
+  {
+   "role": "Marchand de la halle 3",
+   "x": 148,
+   "y": 71,
+   "z": 3
+  },
+  {
+   "role": "Marchand de la halle 4",
+   "x": 132,
+   "y": 71,
+   "z": 8
+  },
+  {
+   "role": "Marchand de la halle 5",
+   "x": 148,
+   "y": 71,
+   "z": 8
+  },
+  {
+   "role": "Passeur du portail Goblin Territory",
+   "x": -53,
+   "y": 71,
+   "z": 110
+  },
+  {
+   "role": "Passeur du portail Ignis",
+   "x": -60,
+   "y": 71,
+   "z": 150
+  },
+  {
+   "role": "Passeur du portail Cinder Rift",
+   "x": -39,
+   "y": 71,
+   "z": 187
+  },
+  {
+   "role": "Passeur du portail The Void",
+   "x": 39,
+   "y": 71,
+   "z": 187
+  },
+  {
+   "role": "Passeur du portail Acid Wastes",
+   "x": 60,
+   "y": 71,
+   "z": 150
+  },
+  {
+   "role": "Passeur du portail Starting Lands",
+   "x": 53,
+   "y": 71,
+   "z": 110
+  },
+  {
+   "role": "Passeur du portail Crown Pass",
+   "x": 0,
+   "y": 71,
+   "z": 201
+  }
+ ],
+ "etats_de_blocs": 290,
+ "blocs_mmorpg": [
+  "mmorpg:bois_ancien",
+  "mmorpg:chaise_aeloria",
+  "mmorpg:colonne_marbre",
+  "mmorpg:cristal_arcane",
+  "mmorpg:cristal_azur",
+  "mmorpg:dalle_runique",
+  "mmorpg:jarre_ancienne",
+  "mmorpg:marbre",
+  "mmorpg:marbre_dore",
+  "mmorpg:marbre_poli",
+  "mmorpg:marbre_poli_slab",
+  "mmorpg:or_ouvrage",
+  "mmorpg:or_ouvrage_stairs",
+  "mmorpg:panneau_quetes",
+  "mmorpg:pierre_azur",
+  "mmorpg:pierre_solaire",
+  "mmorpg:pot_decore",
+  "mmorpg:roche_celeste",
+  "mmorpg:table_aeloria",
+  "mmorpg:tuile_azur",
+  "mmorpg:tuile_azur_slab",
+  "mmorpg:tuile_azur_stairs",
+  "mmorpg:tuile_ecarlate",
+  "mmorpg:tuile_ecarlate_slab",
+  "mmorpg:tuile_ecarlate_stairs",
+  "mmorpg:tuile_pourpre",
+  "mmorpg:tuile_pourpre_slab",
+  "mmorpg:tuile_pourpre_stairs",
+  "mmorpg:tuile_sylve",
+  "mmorpg:tuile_sylve_stairs"
+ ],
+ "temps_s": 10.9,
+ "taille_mo": 16.03
+}
