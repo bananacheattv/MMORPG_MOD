@@ -127,3 +127,9 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Camel Groan** — AntumDeluge — <https://opengameart.org/content/camel-groan>
 - **Bird,cricket,frog and mosquito sounds** — Aj_ — <https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds>
 - **Bat Screeches** — AntumDeluge — <https://opengameart.org/content/bat-screeches>
+- **3 dark magic spells** — qubodup — <https://opengameart.org/content/3-dark-magic-spells>
+- **Energy Drain** — qubodup — <https://opengameart.org/content/energy-drain>
+- **Teleport Spell** — Ogrebane — <https://opengameart.org/content/teleport-spell>
+- **4 Space / Portal Sounds** — Écrivain — <https://opengameart.org/content/4-space-portal-sounds>
+- **Portal sound** — IgnasD — <https://opengameart.org/content/portal-sound>
+- **Rumbling Sound Effects** — bretbernhoft — <https://opengameart.org/content/rumbling-sound-effects>

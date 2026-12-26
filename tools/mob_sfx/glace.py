@@ -197,3 +197,75 @@ def lowshelf_boost(x):
 
 
 MOBS = {'glace': commun, 'cervigel': cervigel, 'yetigel': yetigel}
+
+
+# ------------------------------------------------------------------------------------------------ Oursigel
+
+def bear(i, st=0.0, start=0.0, dur=None):
+    x = semis(src('bear-growls/bear_0%d.ogg' % (1 + i % 2)), st)
+    return cut(x, start, dur if dur else 9.0, 0.01, 0.15)
+
+
+def oursigel(rng):
+    m = 'oursigel'
+    # griffes (2) : patte qui fend l'air, griffes qui labourent (raclement + tintement de givre)
+    for v in range(2):
+        sw = hp(speed(src('swishes-sound-pack/*swish-%d.wav' % (2 + v * 5)), 0.75), 200)
+        rake = cut(semis(src('medieval-sound-effects-weapon-textures/*', 3 + v), -4), 0, 0.25, 0.002, 0.15)
+        x = layer((0, sw, -2), (0.08, rake, -4), (0.09, transient(cut(seg('37-hitspunches/hit.mp3', 8 + v * 4), 0, 0.2), 1.1), -4),
+                  (0.1, scatter(rng, 0.2, tinkles(rng, 6), 24, -14), 0), (0.0, bear(v, 2, 0.1, 0.4), -10))
+        write(m, f'griffes{v + 1}', x, 'attaque')
+
+    # inspire : longue inspiration rauque, l'air froid siffle
+    br = reverse(cut(semis(src('ghost-breath/*'), -4), 0, 0.9, 0.05, 0.3))
+    x = layer((0, br, 0), (0.1, env(hp(gust(60.0, 0.8, 6000), 900), 0.4, 0.2, 0.2), -6), (0.0, bear(0, -6, 0.0, 0.8), -14))
+    write(m, 'inspire', x, 'detail')
+
+    # souffle : rugissement grave d'ours + troll, porte par une tempete de neige
+    roar = layer((0, bear(0, -3), 0), (0.25, bear(1, -4), -2), (0.05, troll(1, 0.2, 1.3, -6), -6))
+    x = layer((0, roar, 0), (0.0, doubler(bear(0, -5), rng, voices=2, cents=20, gain_db=-9), 0),
+              (0.0, env(lp(region(WIND, 3.0, 1.2), 4500), 0.1, 0.6, 0.5), -2), (0.1, frost(1.1, -3), -6),
+              (0.2, scatter(rng, 0.9, tinkles(rng, 8), 14, -16), 0))
+    write(m, 'souffle', x, 'voix')
+
+    # gratte : griffes qui raclent la glace deux fois
+    x = layer((0, reverse(cut(ice_break(7), 0, 0.2)), -4), (0.0, cut(snow_step(4), 0, 0.2), -2), (0.14, cut(snow_step(5), 0, 0.2), -2),
+              (0.16, cut(ice_break(8), 0, 0.25), -6))
+    write(m, 'gratte', x, 'detail')
+
+    # rafale : balayage puissant, gerbe de glacons qui sifflent
+    sw = lp(speed(src('swishes-sound-pack/*swish-4.wav'), 0.6), 3000)
+    whist = [hp(cut(speed(src('swishes-sound-pack/*swish-%d.wav' % k), 1.4), 0, 0.3), 1500) for k in (1, 3, 5, 8, 10)]
+    x = layer((0, bear(1, -1, 0.0, 0.5), -4), (0.05, sw, 0), (0.1, scatter(rng, 0.25, whist, 22, -8), 0), (0.08, cut(ice_break(9), 0, 0.3), -8))
+    write(m, 'rafale', x, 'attaque')
+
+    # eclat (2) : un glacon se brise
+    for v in range(2):
+        x = layer((0, cut(ice_break(v + 4), 0, 0.35), 0), (0.0, scatter(rng, 0.25, tinkles(rng, 5), 30, -8), 0))
+        write(m, f'eclat{v + 1}', x, 'impact')
+
+    # grognement : menace sourde
+    write(m, 'grognement', layer((0, bear(1, -4, 0.0, 1.0), 0), (0.0, doubler(bear(1, -6, 0.0, 1.0), rng, gain_db=-10), 0)), 'voix')
+
+    # pas (4) : pattes lourdes et larges dans la neige
+    for v in range(4):
+        x = layer((0, snow_step(v * 2 + 1), 0), (0.0, lp(cut(seg('37-hitspunches/hit.mp3', 24 + v), 0, 0.15), 400), -9))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # cri (2) : grognement de douleur
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, bear(v, 1 + v, 0.0, 0.6), 0), (0.0, cut(snow_step(v), 0, 0.15), -12)), 'voix')
+
+    # mort : long rale grave, chute lourde, le givre crepite
+    x = layer((0, glide(bear(0, -2), 1.0, 0.75), 0), (0.25, glide(bear(1, -4), 1.0, 0.7), -4), (1.1, heavy_thud(1, 1.1), -4),
+              (1.1, cut(snow_step(3), 0, 0.25), -4), (1.3, scatter(rng, 1.0, tinkles(rng), 8, -14), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : reniflements dans la neige
+    for v in range(2):
+        sn = [cut(semis(src('ghost-breath/*'), 6 + k), 0.1 * k, 0.15, 0.005, 0.08) for k in range(3)]
+        x = layer((0, scatter(rng, 0.6, sn, 6, -2), 0), (0.5, bear(v, -3, 0.5, 0.5), -12))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['oursigel'] = oursigel

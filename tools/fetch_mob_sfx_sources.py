@@ -51,6 +51,11 @@ PAGES = [
     '4-dry-snow-steps', '41-snow-shoe-steps', '9-wet-snow-steps', 'walking-on-snow-sound', 'freeze-spell-0', 'ice-breakingshattering',
     'ice-spells', '25-sounds-from-avalanche-minigame', 'mild-wind-background-noise', 'space-winds', 'low-rumbling', 'horse-trotting',
     'camel-groan', 'birdcricketfrog-and-mosquito-sounds', 'bat-screeches',
+    # famille de l'End : magie du neant, portails, cristaux, roche
+    '3-dark-magic-spells', '8-magic-attacks', 'magic-sfx-sample', 'energy-drain', 'fire-evil-spell', 'teleport-spell', '4-space-portal-sounds',
+    'portal-sound', 'crystal-voices', 'magic-smite', 'magic-missiles', 'big-monster-moan', 'space-creature-sfx-pack', 'rumbling-sound-effects',
+    'earth-element-magic-spell', 'torch-fire-spell', 'synthesized-fire-sound-effect', 'shimmer-glitter-magic', 'explosions-4', 'scary-echoey-horn-esque-sound', 'time-magic',
+    'gravity-inverter', 'dreamscape-drone', '4-atmospheric-ghostly-loops', 'spell-4-fire', 'wall-impact',
 ]
 SECTION = '## Sons des monstres'
 
