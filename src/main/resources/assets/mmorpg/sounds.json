@@ -417,6 +417,136 @@
       }
     ]
   },
+  "gobelin_chef_de_guerre.rugissement": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/rugissement"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.hache": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.hache",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/hache1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/hache2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.impact": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/impact1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/impact2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.fracas": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.fracas",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/fracas"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.eruption": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.eruption",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/eruption1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/eruption2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.charge": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/charge"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.cor": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.cor",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/cor"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.bombardement": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.bombardement",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/bombardement"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.sifflement": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.sifflement",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/sifflement1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/sifflement2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.bond": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/bond"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.atterrissage": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.atterrissage",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/atterrissage"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/cri2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/mort"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [
