@@ -1107,5 +1107,17 @@
   "subtitles.mmorpg.scorpios.pas": "Bone legs click",
   "subtitles.mmorpg.scorpios.cri": "Scorpios hisses",
   "subtitles.mmorpg.scorpios.mort": "Scorpios curls up",
-  "subtitles.mmorpg.scorpios.ambiance": "Scorpios clicks"
+  "subtitles.mmorpg.scorpios.ambiance": "Scorpios clicks",
+  "entity.mmorpg.vautros": "Vautros",
+  "item.mmorpg.vautros_spawn_egg": "Vautros Spawn Egg",
+  "subtitles.mmorpg.vautros.battement": "Bone wings flap",
+  "subtitles.mmorpg.vautros.cri": "Vautros screeches",
+  "subtitles.mmorpg.vautros.appel": "Vautros calls the wind",
+  "subtitles.mmorpg.vautros.plongeon": "Vautros dives",
+  "subtitles.mmorpg.vautros.serres": "Talons strike",
+  "subtitles.mmorpg.vautros.plumes": "Vautros flings feathers",
+  "subtitles.mmorpg.vautros.impact": "A bone feather sticks",
+  "subtitles.mmorpg.vautros.tempete": "A sandstorm rises",
+  "subtitles.mmorpg.vautros.mort": "Vautros crashes",
+  "subtitles.mmorpg.vautros.ambiance": "Vautros creaks"
 }

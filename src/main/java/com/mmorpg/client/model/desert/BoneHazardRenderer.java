@@ -27,6 +27,8 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
     private static final Identifier HOWL = MMORPG.id("textures/entity/chacalos/onde.png");
     private static final Identifier TARGET = MMORPG.id("textures/entity/sablarcos/cible.png");
     private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
+    private static final Identifier WALL = MMORPG.id("textures/entity/vautros/paroi.png");
+    private static final Identifier SPIRAL = MMORPG.id("textures/entity/vautros/spirale.png");
     private static final Identifier POOL = MMORPG.id("textures/entity/scorpios/flaque.png");
     private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM = 0x62D06A;
 
@@ -64,6 +66,7 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
         if (s.kind == BoneHazardEntity.HOWL) howl(s, ps, out);
         else if (s.kind == BoneHazardEntity.ARROW_RAIN) rain(s, ps, out);
         else if (s.kind == BoneHazardEntity.VENOM_POOL) pool(s, ps, out);
+        else if (s.kind == BoneHazardEntity.SANDSTORM) storm(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -109,6 +112,25 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.15F, 0, FxDraw.col(VENOM, (0.18F + 0.22F * pulse) * fade)));
+    }
+
+    /** Tempete de sable : spirale au sol qui tourne vite, deux parois de sable en rotation inverse, lueur au pied. */
+    private void storm(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / BoneHazardEntity.STORM_GROW, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float r = s.radius * grow, a = grow * fade;
+        if (a <= 0.01F) return;
+        out.submitCustomGeometry(ps, FxDraw.translucent(SPIRAL), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.05F, -t * 0.25F, FxDraw.colA(0xFFFFFF, 0.85F * a));
+            FxDraw.ground(b, p, 0, 0.05F, 0, r * 0.6F, -t * 0.4F + 1.3F, FxDraw.colA(0xFFFFFF, 0.6F * a));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(WALL), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.85F, 2.6F * grow, 24, t * 0.09F, FxDraw.colA(0xFFF0D8, 0.75F * a));
+            FxDraw.cylinder(b, p, 0, 0.4F, 0, r * 0.55F, 3.6F * grow, 20, -t * 0.13F + 0.5F, FxDraw.colA(0xFFE8C8, 0.6F * a));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 1.0F, 1.2F * grow, 28, t * 0.06F + 0.25F, FxDraw.colA(0xFFFFFF, 0.5F * a));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.2F, 0, FxDraw.col(0xD6A76A, 0.25F * a)));
     }
 
     private void howl(State s, PoseStack ps, SubmitNodeCollector out) {

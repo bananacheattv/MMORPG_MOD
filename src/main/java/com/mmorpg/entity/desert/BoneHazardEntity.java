@@ -34,10 +34,13 @@ import java.util.UUID;
  *       puis une pluie de fleches d'os s'abat ({@link #RAIN_HIT}) : degats et lenteur dans le cercle, il faut en sortir.</li>
  *   <li>{@link #VENOM_POOL} : flaque du crachat du Scorpios ; toutes les {@link #POOL_PULSE} ticks, petits degats, poison et
  *       lenteur a qui se tient dedans, pendant {@link #POOL_TICKS} ticks.</li>
+ *   <li>{@link #SANDSTORM} : tempete de sable du Vautros ; aspire et fait tourner vers le centre, use et aveugle toutes
+ *       les 10 ticks, pendant {@link #STORM_TICKS} ticks.</li>
  * </ul>
  */
 public class BoneHazardEntity extends Entity {
-    public static final int HOWL = 0, ARROW_RAIN = 1, VENOM_POOL = 2;
+    public static final int HOWL = 0, ARROW_RAIN = 1, VENOM_POOL = 2, SANDSTORM = 3;
+    public static final int STORM_TICKS = 80, STORM_GROW = 8;
     public static final int POOL_TICKS = 110, POOL_PULSE = 10;
     public static final int HOWL_TICKS = 16;
     public static final int RAIN_DELAY = 20, RAIN_FALL = 5, RAIN_HIT = RAIN_DELAY + RAIN_FALL;
@@ -100,6 +103,7 @@ public class BoneHazardEntity extends Entity {
         if (kind() == HOWL && tickCount <= HOWL_TICKS + 1) howl(level);
         else if (kind() == ARROW_RAIN && tickCount == RAIN_HIT) rain(level);
         else if (kind() == VENOM_POOL && tickCount % POOL_PULSE == 5 && tickCount < life() - 10) venom(level);
+        else if (kind() == SANDSTORM && tickCount > STORM_GROW / 2 && tickCount < life() - 8) storm(level);
         if (tickCount >= life()) this.discard();
     }
 
@@ -134,6 +138,28 @@ public class BoneHazardEntity extends Entity {
         for (LivingEntity e : victims(level, r, 2.5)) {
             hurt(e, damageMult);
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);
+        }
+    }
+
+    /** Tempete : aspire vers le centre a chaque tick ; toutes les 10 ticks, use et aveugle. */
+    private void storm(ServerLevel level) {
+        float r = radius();
+        boolean pulse = tickCount % 10 == 0;
+        if (tickCount % 20 == 5)
+            level.playSound(null, getX(), getY(), getZ(), DesertFamilyRegistry.SND_VULT_STORM.get(), net.minecraft.sounds.SoundSource.HOSTILE, 0.6F, 1.1F);
+        for (LivingEntity e : victims(level, r, 4.0)) {
+            Vec3 in = position().subtract(e.position()).multiply(1, 0, 1);
+            double d = in.length();
+            if (d > 0.3) {
+                Vec3 tangent = new Vec3(-in.z, 0, in.x).normalize().scale(0.035);
+                Vec3 pull = in.normalize().scale(0.05 + 0.03 * (1 - d / r));
+                e.push(pull.x + tangent.x, e.getY() < getY() + 1.2 ? 0.012 : 0.0, pull.z + tangent.z);
+                e.needsSync = true;
+            }
+            if (pulse) {
+                hurt(e, damageMult);
+                e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0), this);
+            }
         }
     }
 
