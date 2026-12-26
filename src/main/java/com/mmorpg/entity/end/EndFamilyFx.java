@@ -125,6 +125,45 @@ public final class EndFamilyFx {
         }
     }
 
+    // ---------------------------------------------------------------------------------------------- Golith
+
+    static void golithTick(GolithEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : 0;
+        if (a == GolithAnims.POINGS && ms > 250 && ms < 700) {             // poings leves : le coeur se charge, gravier qui tombe
+            Vec3 c = e.core(1.0F);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.6), c.y + s(r, 0.6), c.z + s(r, 0.6), 0, 0.02, 0);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.END_DUST.get(), e.getX() + s(r, 1.2), e.getY() + 3.0, e.getZ() + s(r, 1.2), 0, -0.04, 0);
+        } else if (a == GolithAnims.PICS && ms > 300 && ms < 950) {        // poing arme : neant qui monte le long du bras
+            Vec3 p = e.punch(1.0F).add(0, 1.4 - (ms - 300) / 650.0 * 1.2, 0);
+            level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), p.x + s(r, 0.4), p.y + s(r, 0.4), p.z + s(r, 0.4), 0, 0.01, 0);
+        } else if (a == GolithAnims.ROCHER && ms > 450 && ms < 1150) {     // le rocher arrache perd de la terre
+            Vec3 h = ms < 900 ? e.position().add(e.forward(1.0F).scale(1.1)).add(0, 0.4 + (ms - 450) / 450.0 * 2.6, 0) : e.rockHold(1.0F);
+            level.addParticle(EndFamilyRegistry.END_DUST.get(), h.x + s(r, 0.7), h.y - 0.4, h.z + s(r, 0.7), 0, -0.05, 0);
+            if (r.nextInt(3) == 0) level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), h.x + s(r, 0.5), h.y - 0.5, h.z + s(r, 0.5), 0, -0.05, 0);
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(6) == 0) {                                            // lueur du coeur a travers la grille
+            Vec3 c = e.core(1.0F).add(e.forward(1.0F).scale(0.3));
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.3), c.y + s(r, 0.3), c.z + s(r, 0.3), 0, 0.02, 0);
+        }
+        if (r.nextInt(10) == 0)                                             // cristaux du dos
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 1.4), e.getY() + 2.4 + r.nextDouble() * 0.6, e.getZ() + s(r, 1.4), 0, 0.01, 0);
+        if (e.getDeltaMovement().horizontalDistanceSqr() > 0.001 && r.nextInt(3) == 0)
+            level.addParticle(EndFamilyRegistry.END_DUST.get(), e.getX() + s(r, 1.2), e.getY() + 0.1, e.getZ() + s(r, 1.2), 0, 0.01, 0);
+    }
+
+    static void golithDeath(GolithEntity e) {
+        RandomSource r = e.getRandom();
+        if (e.deathTime > 6 && r.nextInt(2) == 0) {
+            Vec3 c = e.core(1.0F);
+            e.level().addParticle(EndFamilyRegistry.END_DUST.get(), e.getX() + s(r, 1.6), e.getY() + r.nextDouble() * 1.4, e.getZ() + s(r, 1.6), 0, 0.02, 0);
+            e.level().addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.6), e.getY() + 0.4, c.z + s(r, 0.6), 0, 0.06, 0);
+        }
+    }
+
     // ---------------------------------------------------------------------------------------------- tirs
 
     static void shotTick(EndShotEntity s) {
@@ -133,6 +172,9 @@ public final class EndFamilyFx {
         if (s.kind() == EndShotEntity.ORB) {
             level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), s.getX() + s(r, 0.15), s.getY() + s(r, 0.15), s.getZ() + s(r, 0.15), 0, 0.005, 0);
             if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX() + s(r, 0.5), s.getY() + s(r, 0.5), s.getZ() + s(r, 0.5), 0, 0, 0);
+        } else if (s.kind() == EndShotEntity.BOULDER) {
+            level.addParticle(EndFamilyRegistry.END_DUST.get(), s.getX() + s(r, 0.5), s.getY() + s(r, 0.5), s.getZ() + s(r, 0.5), 0, -0.02, 0);
+            if (r.nextInt(3) == 0) level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), s.getX(), s.getY() - 0.3, s.getZ(), s(r, 0.05), -0.05, s(r, 0.05));
         } else if (s.kind() == EndShotEntity.SEEKER) {
             level.addParticle(EndFamilyRegistry.VOID_WISP.get(), s.getX() + s(r, 0.1), s.getY() + s(r, 0.1), s.getZ() + s(r, 0.1), 0, 0.01, 0);
             if (r.nextInt(3) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX() + s(r, 0.3), s.getY() + s(r, 0.3), s.getZ() + s(r, 0.3), 0, 0, 0);
@@ -171,6 +213,19 @@ public final class EndFamilyFx {
                 double ang = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
                 level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.3, h.getZ() + Math.sin(ang) * k, 0, 0.06, 0);
             }
+        } else if (h.kind() == EndHazardEntity.SHOCK && h.tickCount <= EndHazardEntity.SHOCK_TICKS + 2) {
+            float rad = h.radius() * Math.min(1.0F, h.tickCount / (float) EndHazardEntity.SHOCK_TICKS);
+            for (int i = 0; i < 10; i++) {
+                double ang = r.nextDouble() * Math.PI * 2;
+                level.addParticle(i % 4 == 0 ? EndFamilyRegistry.OBSIDIAN_CHIP.get() : EndFamilyRegistry.END_DUST.get(),
+                        h.getX() + Math.cos(ang) * rad, h.getY() + 0.15, h.getZ() + Math.sin(ang) * rad, Math.cos(ang) * 0.08, 0.06, Math.sin(ang) * 0.08);
+            }
+        } else if (h.kind() == EndHazardEntity.SPIKE_LINE && h.tickCount <= EndHazardEntity.LINE_COUNT) {
+            Vec3 p = h.linePoint(h.tickCount - 1);                          // chaque pointe qui jaillit souleve la pierre
+            for (int i = 0; i < 4; i++)
+                level.addParticle(EndFamilyRegistry.END_DUST.get(), p.x + s(r, 0.8), p.y + 0.1, p.z + s(r, 0.8), s(r, 0.06), 0.05, s(r, 0.06));
+            level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), p.x, p.y + 0.3, p.z, s(r, 0.15), 0.2, s(r, 0.15));
+            level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), p.x, p.y + 0.4, p.z, 0, 0.05, 0);
         } else if (h.kind() == EndHazardEntity.NOVA && h.tickCount <= EndHazardEntity.NOVA_TICKS) {
             float rad = h.radius() * h.tickCount / EndHazardEntity.NOVA_TICKS;
             for (int i = 0; i < 8; i++) {

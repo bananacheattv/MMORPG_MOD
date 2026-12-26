@@ -34,6 +34,13 @@ public class EndHazardEntity extends Entity {
     public static final int RIFT = 1;
     /** Nova du Necrith : anneau de neant qui s'etend jusqu'au rayon en {@link #NOVA_TICKS} ticks (degats et recul au passage). */
     public static final int NOVA = 2;
+    /** Onde de choc des poings du Golith : anneau de pierre qui s'etend en {@link #SHOCK_TICKS} ticks (degats, projete en l'air). */
+    public static final int SHOCK = 3;
+    /** Ligne de pics du Golith : pointes d'obsidienne qui jaillissent une a une le long de sa direction (yRot), une tous les
+     *  {@link #LINE_STEP} blocs par tick, sur {@link #LINE_COUNT} pointes. */
+    public static final int SPIKE_LINE = 4;
+    public static final int SHOCK_TICKS = 6, LINE_COUNT = 15, LINE_TICKS = 40;
+    public static final double LINE_STEP = 0.75, LINE_START = 0.6;
     public static final int POOL_TICKS = 100, POOL_PULSE = 10;
     public static final int RIFT_DELAY = 18, RIFT_TICKS = 44, NOVA_TICKS = 10;
     private final java.util.Set<UUID> struck = new java.util.HashSet<>();
@@ -95,6 +102,8 @@ public class EndHazardEntity extends Entity {
             if (tickCount == RIFT_DELAY) rift(level);
         }
         if (kind() == NOVA && tickCount <= NOVA_TICKS) nova(level);
+        if (kind() == SHOCK && tickCount <= SHOCK_TICKS) shock(level);
+        if (kind() == SPIKE_LINE && tickCount <= LINE_COUNT) spikeLine(level, tickCount - 1);
         if (tickCount >= life()) this.discard();
     }
 
@@ -107,6 +116,39 @@ public class EndHazardEntity extends Entity {
             hurt(e, damageMult);
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 4), this);
             e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0, 0.2).add(0, 0.55, 0));
+            e.needsSync = true;
+        }
+    }
+
+    /** Position (monde) de la i-eme pointe de la ligne. */
+    public net.minecraft.world.phys.Vec3 linePoint(int i) {
+        float yaw = getYRot() * net.minecraft.util.Mth.DEG_TO_RAD;
+        double d = LINE_START + i * LINE_STEP;
+        return new net.minecraft.world.phys.Vec3(getX() - net.minecraft.util.Mth.sin(yaw) * d, getY(), getZ() + net.minecraft.util.Mth.cos(yaw) * d);
+    }
+
+    private void spikeLine(ServerLevel level, int i) {
+        net.minecraft.world.phys.Vec3 p = linePoint(i);
+        if (i % 3 == 0) level.playSound(null, p.x, p.y, p.z, EndFamilyRegistry.SND_GOL_SPIKES.get(), SoundSource.HOSTILE, 1.0F, 0.9F + random.nextFloat() * 0.2F);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(p.x - 0.9, p.y - 0.5, p.z - 0.9, p.x + 0.9, p.y + 2.0, p.z + 0.9),
+                e -> EndCreature.canHurt(owner, e))) {
+            if (!struck.add(e.getUUID())) continue;
+            hurt(e, damageMult);
+            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 2), this);
+            e.setDeltaMovement(e.getDeltaMovement().multiply(0.3, 0, 0.3).add(0, 0.6, 0));
+            e.needsSync = true;
+        }
+    }
+
+    /** L'onde de pierre grandit : touche une fois chaque victime, la projette en l'air et vers l'exterieur. */
+    private void shock(ServerLevel level) {
+        float r = radius() * tickCount / SHOCK_TICKS;
+        for (LivingEntity e : victims(level, r, 1.6)) {
+            if (!struck.add(e.getUUID())) continue;
+            hurt(e, damageMult);
+            net.minecraft.world.phys.Vec3 away = e.position().subtract(position()).multiply(1, 0, 1);
+            away = away.lengthSqr() < 1.0E-4 ? new net.minecraft.world.phys.Vec3(1, 0, 0) : away.normalize();
+            e.setDeltaMovement(e.getDeltaMovement().add(away.scale(0.6)).add(0, 0.5, 0));
             e.needsSync = true;
         }
     }

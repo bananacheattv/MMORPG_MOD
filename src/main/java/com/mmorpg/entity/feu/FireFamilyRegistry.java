@@ -113,11 +113,28 @@ public final class FireFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_AMBIENT = sound("serpyre.ambiance");
     public static final DeferredItem<SpawnEggItem> SERPYRE_EGG = ITEMS.registerItem("serpyre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SERPYRE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Molossard
+    public static final DeferredHolder<EntityType<?>, EntityType<MolossardEntity>> MOLOSSARD =
+            ENTITIES.registerEntityType("molossard", MolossardEntity::new, MobCategory.MONSTER, b -> b.sized(1.3F, 1.5F).clientTrackingRange(16).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_BITE = sound("molossard.crocs");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_GROWL = sound("molossard.grognement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_BARK = sound("molossard.aboiement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_RUSH = sound("molossard.ruee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_RAM = sound("molossard.choc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_BLAZE = sound("molossard.embrasement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_RING = sound("molossard.anneau");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_STEP = sound("molossard.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_HURT = sound("molossard.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_DEATH = sound("molossard.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_AMBIENT = sound("molossard.ambiance");
+    public static final DeferredItem<SpawnEggItem> MOLOSSARD_EGG = ITEMS.registerItem("molossard_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MOLOSSARD.get())));
+
     static {
         ModEntities.SPAWNABLE.put("djinnar", DJINNAR);
         ModEntities.SPAWNABLE.put("magmasaure", MAGMASAURE);
         ModEntities.SPAWNABLE.put("corbrase", CORBRASE);
         ModEntities.SPAWNABLE.put("serpyre", SERPYRE);
+        ModEntities.SPAWNABLE.put("molossard", MOLOSSARD);
     }
 
     private FireFamilyRegistry() {
@@ -157,6 +174,13 @@ public final class FireFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .build());
+        event.put(MOLOSSARD.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 55)
+                .add(Attributes.MOVEMENT_SPEED, 0.32)
+                .add(Attributes.ARMOR, 3)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .build());
         event.put(CORBRASE.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 22)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
@@ -171,6 +195,7 @@ public final class FireFamilyRegistry {
             event.accept(MAGMASAURE_EGG.get());
             event.accept(CORBRASE_EGG.get());
             event.accept(SERPYRE_EGG.get());
+            event.accept(MOLOSSARD_EGG.get());
         }
     }
 }

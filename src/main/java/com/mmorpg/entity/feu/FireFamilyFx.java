@@ -155,6 +155,48 @@ public final class FireFamilyFx {
             level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 1.5, e.getY() + 0.4, e.getZ() + (r.nextDouble() - 0.5) * 1.5, 0, 0.02, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Molossard
+
+    static void molossardTick(MolossardEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        boolean blaze = e.blazing();
+        for (int i = 0; i < 3; i++)                                                        // la criniere brule toujours, plus fort embrasee
+            if (blaze || r.nextInt(3) == 0) flame(level, e.mane(1.0F, i), blaze ? 0.25 : 0.12, blaze ? 0.06 : 0.02, r);
+        if (r.nextInt(blaze ? 1 : 4) == 0) flame(level, e.tail(1.0F), 0.1, 0.02, r);
+        if (blaze) {
+            ember(level, e.position().add(0, 0.6, 0), 0.6, 0.05, r);
+            if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.FLAME.get(), e.getX() + (r.nextDouble() - 0.5) * 1.6, e.getY() + 0.05,
+                    e.getZ() + (r.nextDouble() - 0.5) * 1.6, 0, 0.05, 0);                  // l'aura roussit le sol autour de lui
+        }
+        if (a == MolossardAnims.CROCS) {
+            float ms = e.animMillis(a);
+            if (ms < 700 && r.nextInt(2) == 0) ember(level, e.mouth(1.0F), 0.12, 0.02, r);
+        } else if (a == MolossardAnims.RUEE) {
+            float ms = e.animMillis(a);
+            if (ms < 550 && r.nextInt(2) == 0)                                              // il gratte le sol : terre et cendres
+                level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() - Mth.sin(e.yBodyRot * Mth.DEG_TO_RAD + Mth.PI) * 0.6, e.getY() + 0.1,
+                        e.getZ() + Mth.cos(e.yBodyRot * Mth.DEG_TO_RAD + Mth.PI) * 0.6, 0, 0.1, 0);
+            else if (ms >= 550 && ms < 1350) {                                              // charge : trainee de feu derriere lui
+                for (int i = 0; i < 3; i++) flame(level, e.position().add(0, 0.3 + r.nextDouble() * 0.6, 0), 0.4, 0.01, r);
+                level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX(), e.getY() + 0.5, e.getZ(), 0, 0.03, 0);
+            }
+        } else if (a == MolossardAnims.EMBRASEMENT) {
+            float ms = e.animMillis(a);
+            if (ms > 300 && ms < 950) for (int i = 0; i < 3; i++) flame(level, e.mane(1.0F, i), 0.3, 0.08, r);
+        }
+    }
+
+    static void molossardDeath(MolossardEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        if (e.deathTime < 20 && r.nextInt(2) == 0) flame(level, e.mane(1.0F, r.nextInt(3)), 0.1, 0.01, r);
+        if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX() + (r.nextDouble() - 0.5), e.getY() + 0.5, e.getZ() + (r.nextDouble() - 0.5), 0, 0.04, 0);
+        if (e.deathTime > 16 && r.nextInt(2) == 0)
+            level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 1.3, e.getY() + 0.3, e.getZ() + (r.nextDouble() - 0.5) * 1.3, 0, 0.02, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- Corbrase
 
     static void corbraseTick(CorbraseEntity e) {

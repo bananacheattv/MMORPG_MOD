@@ -6,6 +6,8 @@ import com.mmorpg.entity.feu.CorbraseAnims;
 import com.mmorpg.entity.feu.CorbraseEntity;
 import com.mmorpg.entity.feu.MagmasaureAnims;
 import com.mmorpg.entity.feu.SerpyreAnims;
+import com.mmorpg.entity.feu.MolossardAnims;
+import com.mmorpg.entity.feu.MolossardEntity;
 import com.mmorpg.entity.feu.MagmasaureEntity;
 import com.mmorpg.entity.feu.FireFamilyRegistry;
 import net.neoforged.api.distmarker.Dist;
@@ -39,6 +41,10 @@ public final class FireFamilyClient {
         event.registerEntityRenderer(FireFamilyRegistry.SERPYRE.get(), c -> new SerpyreRenderer(c,
                 new FireCreatureModel(c.bakeLayer(SerpyreModel.LAYER), SerpyreModel.animations(), SerpyreAnims.LENGTH_TICKS,
                         FireCreatureModel.Move.WALK, "tete", 0.5F)));
+        event.registerEntityRenderer(FireFamilyRegistry.MOLOSSARD.get(), c -> new FireCreatureRenderer<>(c,
+                new FireCreatureModel(c.bakeLayer(MolossardModel.LAYER), MolossardModel.animations(), MolossardAnims.LENGTH_TICKS,
+                        FireCreatureModel.Move.WALK, "tete", 0.5F),
+                "molossard", MolossardAnims.COUNT, 0.6F, MolossardEntity.RENDER_SCALE));
     }
 
     @SubscribeEvent
@@ -47,6 +53,7 @@ public final class FireFamilyClient {
         event.registerLayerDefinition(MagmasaureModel.LAYER, MagmasaureModel::createBodyLayer);
         event.registerLayerDefinition(CorbraseModel.LAYER, CorbraseModel::createBodyLayer);
         event.registerLayerDefinition(SerpyreModel.LAYER, SerpyreModel::createBodyLayer);
+        event.registerLayerDefinition(MolossardModel.LAYER, MolossardModel::createBodyLayer);
     }
 
     @SubscribeEvent

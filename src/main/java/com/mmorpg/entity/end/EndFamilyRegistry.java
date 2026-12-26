@@ -82,9 +82,26 @@ public final class EndFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_AMBIENT = sound("necrith.ambiance");
     public static final DeferredItem<SpawnEggItem> NECRITH_EGG = ITEMS.registerItem("necrith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(NECRITH.get())));
 
+    // ---------------------------------------------------------------------------------------------- Golith
+    public static final DeferredHolder<EntityType<?>, EntityType<GolithEntity>> GOLITH =
+            ENTITIES.registerEntityType("golith", GolithEntity::new, MobCategory.MONSTER, b -> b.sized(1.6F, 2.7F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_STEP = sound("golith.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_FISTS = sound("golith.poings");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_WAVE = sound("golith.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_TEAR = sound("golith.arrache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_THROW = sound("golith.lancer");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_ROCK = sound("golith.rocher");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_SPIKES = sound("golith.pics");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_RUMBLE = sound("golith.grondement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_HURT = sound("golith.degats");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_DEATH = sound("golith.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_AMBIENT = sound("golith.ambiance");
+    public static final DeferredItem<SpawnEggItem> GOLITH_EGG = ITEMS.registerItem("golith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(GOLITH.get())));
+
     static {
         ModEntities.SPAWNABLE.put("dracith", DRACITH);
         ModEntities.SPAWNABLE.put("necrith", NECRITH);
+        ModEntities.SPAWNABLE.put("golith", GOLITH);
     }
 
     private EndFamilyRegistry() {
@@ -100,6 +117,7 @@ public final class EndFamilyRegistry {
         PARTICLES.register(bus);
         ITEMS.register(bus);
         bus.addListener(EndFamilyRegistry::attributes);
+        bus.addListener(EndFamilyRegistry::golithAttributes);
         bus.addListener(EndFamilyRegistry::creativeTab);
     }
 
@@ -118,10 +136,21 @@ public final class EndFamilyRegistry {
                 .build());
     }
 
+    private static void golithAttributes(EntityAttributeCreationEvent event) {
+        event.put(GOLITH.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 110)
+                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
+                .add(Attributes.ARMOR, 6)
+                .build());
+    }
+
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(DRACITH_EGG.get());
             event.accept(NECRITH_EGG.get());
+            event.accept(GOLITH_EGG.get());
         }
     }
 }

@@ -72,6 +72,7 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
         else if (s.kind == FireHazardEntity.LAVA_POOL) pool(s, ps, out);
         else if (s.kind == FireHazardEntity.QUAKE) quake(s, ps, out);
         else if (s.kind == FireHazardEntity.TRAIL) trail(s, ps, out);
+        else if (s.kind == FireHazardEntity.RING) ring(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -188,5 +189,29 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
                 FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.3F, 0, FxDraw.col(FIRE, 0.45F * fade)));
         out.submitCustomGeometry(ps, FxDraw.translucent(CRACKS), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.03F, 0, r, (s.seed % 7) * 0.9F, FxDraw.col(0x302018, 0.6F * Math.max(fade, 0.3F))));
+    }
+
+    /** Embrasement : un mur de flammes qui part du Molossard en anneau, haut au depart puis plus bas en s'elargissant,
+     *  et laisse un cercle de sol calcine et rougeoyant qui s'eteint. */
+    private void ring(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, R = s.radius, n = FireHazardEntity.RING_TICKS;
+        float k = FxDraw.ease(Mth.clamp(t / n, 0.0F, 1.0F)), r = Math.max(0.3F, R * k);
+        float wall = t < n ? 1.0F : Mth.clamp(1.0F - (t - n) / 4.0F, 0.0F, 1.0F);
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        if (wall > 0.01F) {
+            float h = (2.0F - 1.0F * k) * (0.6F + 0.4F * wall);
+            out.submitCustomGeometry(ps, FxDraw.additive(LOW_FLAMES), (p, b) -> {
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r, h, 36, -t * 0.12F + s.seed * 0.3F, FxDraw.col(0xFFFFFF, 0.95F * wall));
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.93F, h * 0.7F, 32, t * 0.15F + s.seed, FxDraw.col(HOT, 0.8F * wall));
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 1.05F, h * 1.25F, 36, t * 0.09F, FxDraw.col(FIRE, 0.5F * wall));
+            });
+        }
+        Vector3f c = new Vector3f(0, 0.05F, 0), ex = new Vector3f(1, 0, 0), ez = new Vector3f(0, 0, 1);
+        out.submitCustomGeometry(ps, FxDraw.additive(WAVE), (p, b) ->
+                FxDraw.arc(b, p, c, ex, ez, Math.max(0.0F, r - 0.9F), r + 0.1F, 0, Mth.TWO_PI, 40, FxDraw.col(HOT, 0.7F * wall)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r + 0.8F, 0, FxDraw.col(FIRE, 0.35F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(CRACKS), (p, b) ->                  // sol fendu sous lui seulement
+                FxDraw.ground(b, p, 0, 0.03F, 0, 1.8F, (s.seed % 7) * 0.9F, FxDraw.col(0xFFFFFF, 0.7F * fade)));
     }
 }

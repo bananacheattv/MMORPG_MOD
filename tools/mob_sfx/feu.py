@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase, Serpyre.
+"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase, Serpyre, Molossard.
 
 Signature de la famille : vrai feu enregistre (cheminee, torche, baton de feu, boule de feu), souffles d'air graves pour la
 masse des flammes, craquements de braises, et des voix reelles (rires, rugissements) passees dans un « four » : resonance
@@ -378,4 +378,73 @@ def serpyre(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase, 'serpyre': serpyre}
+
+# ------------------------------------------------------------------------------------------------ Molossard
+
+DOGS = 'dog-sounds/montage*'
+BARK = 'dog-barking-mono/dog_barking_mono.wav'
+
+
+def molossard(rng):
+    m = 'molossard'
+    # crocs (2) : grondement court, claquement de machoires, braises de la gueule
+    for v in range(2):
+        snap = transient(hp(cut(seg('37-hitspunches/*', 3 + v * 9), 0, 0.18), 600), 1.5)
+        x = layer((0, oven(cut(src('dog-snarl-grunt-grumble/*'), 0.1 + v * 0.6, 0.45), 300), -3), (0.12, snap, 0),
+                  (0.13, cut(staff(5 + v), 0, 0.3), -10), (0.14, ember_pops(rng, 0.3, 14, -12), 0))
+        write(m, f'crocs{v + 1}', x, 'attaque')
+
+    # grognement (2) : vrai grognement de chien, plus grave, passe dans le four
+    for v in range(2):
+        g = oven(semis(src('dog-growl/*', v), -3 - v), 220)
+        x = layer((0, g, 0), (0.05, lowshelf(lp(semis(src('bear-growls/*bear_0*', v), -2), 1500), 120, 3), -9))
+        write(m, f'grognement{v + 1}', x, 'voix')
+
+    # aboiement (2) : aboiement reel, un peu plus grave, chaleur et souffle de flammes
+    for v in range(2):
+        b = oven(semis(hit(BARK, v * 2, maxlen=0.5), -3), 320)
+        write(m, f'aboiement{v + 1}', layer((0, b, 0), (0.02, env(roar_fire(0.5, rng, 1.0, 0.8), 0.01, 0.1, 0.3), -9)), 'voix')
+
+    # ruee : aboiement, grattement de pattes, puis la charge (souffle qui monte, flammes)
+    x = layer((0, oven(semis(hit(BARK, 1, maxlen=0.45), -4), 300), -2), (0.25, env(lp(region('fantozzis-footsteps-grasssand-stone/*', 1.0, 0.3), 2500), 0.01, 0.1, 0.15), -6),
+              (0.35, whoosh(rng, 0.7, rise=True, hpf=300), -3), (0.4, env(roar_fire(0.8, rng, 0.9, 1.3), 0.05, 0.4, 0.35), -4))
+    write(m, 'ruee', x, 'attaque')
+
+    # choc : gros impact sourd (coup + rocher), flammes qui eclatent
+    x = layer((0, transient(lowshelf(cut(seg('37-hitspunches/*', 20), 0, 0.3), 90, 6), 1.3), 0), (0.01, cut(src('moving-boulder/boulder_drop.ogg'), 0, 0.4), -6),
+              (0.02, cut(staff(12), 0, 0.6), -6), (0.05, ember_pops(rng, 0.5, 16, -10), 0))
+    write(m, 'choc', x, 'impact')
+
+    # embrasement : la criniere s'embrase (flamme qui prend), rugissement de chien enorme
+    howl = oven(semis(seg(DOGS, 12), -5), 200)
+    x = layer((0, cut(src('catching-fire/flame.ogg'), 0, 0.8), -2), (0.05, env(roar_fire(1.3, rng, 0.8, 1.2), 0.1, 0.6, 0.5), -3), (0.1, howl, -4))
+    write(m, 'embrasement', x, 'charge')
+
+    # anneau : le mur de flammes part de lui (grosse bouffee, ronflement qui s'eloigne)
+    x = layer((0, lowshelf(cut(src('explosion-0/explosion.wav'), 0, 0.5), 80, 4), -6), (0, cut(staff(16), 0, 1.0), -2),
+              (0.02, whoosh(rng, 0.9, rise=False, hpf=200), -2), (0.05, env(roar_fire(1.2, rng, 1.3, 0.7), 0.02, 0.4, 0.7), -2),
+              (0.2, ember_pops(rng, 0.9, 16, -10), 0))
+    write(m, 'anneau', x, 'impact')
+
+    # pas (4) : pattes lourdes et griffes sur la pierre
+    for v in range(4):
+        st = lowshelf(lp(hit('fantozzis-footsteps-grasssand-stone/*', v * 3, maxlen=0.25), 3000), 120, 3)
+        write(m, f'pas{v + 1}', semis(st, -3 + v % 2), 'pas', room=None)
+
+    # cri (2) : glapissement de douleur (vrai jappement de chien, un peu plus grave)
+    for v in range(2):
+        y = oven(cut(seg(DOGS, 31 + v * 3), 0, 0.55), 340)
+        write(m, f'cri{v + 1}', semis(y, -2), 'voix')
+
+    # mort : long gemissement qui descend, la flamme s'etouffe, braises
+    x = layer((0, env(glide(oven(seg(DOGS, 32), 300), 1.0, 0.75), 0.01, 0.5, 0.5), 0), (0.5, env(lp(semis(src('catching-fire/flame.ogg'), -6), 1200), 0.05, 0.3, 0.6), -6),
+              (0.8, ember_pops(rng, 0.8, 8, -12), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : grondement sourd et braises de la criniere
+    for v in range(2):
+        x = layer((0, env(oven(semis(src('dog-growl/*', v + 1), -6), 200), 0.1, 0.2, 0.3), -4), (0, env(roar_fire(1.2, rng, 0.7, 0.8), 0.3, 0.4, 0.5), -6))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase, 'serpyre': serpyre, 'molossard': molossard}
