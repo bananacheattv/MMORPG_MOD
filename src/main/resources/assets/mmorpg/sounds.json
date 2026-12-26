@@ -4474,5 +4474,110 @@
         "name": "mmorpg:borealis/ambiance2"
       }
     ]
+  },
+  "nihilarque.rayon": {
+    "subtitle": "subtitles.mmorpg.nihilarque.rayon",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/rayon"
+      }
+    ]
+  },
+  "nihilarque.meteores": {
+    "subtitle": "subtitles.mmorpg.nihilarque.meteores",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/meteores"
+      }
+    ]
+  },
+  "nihilarque.impact_etoile": {
+    "subtitle": "subtitles.mmorpg.nihilarque.impact_etoile",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/impact_etoile1"
+      },
+      {
+        "name": "mmorpg:nihilarque/impact_etoile2"
+      }
+    ]
+  },
+  "nihilarque.egide": {
+    "subtitle": "subtitles.mmorpg.nihilarque.egide",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/egide"
+      }
+    ]
+  },
+  "nihilarque.egide_coup": {
+    "subtitle": "subtitles.mmorpg.nihilarque.egide_coup",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/egide_coup1"
+      },
+      {
+        "name": "mmorpg:nihilarque/egide_coup2"
+      }
+    ]
+  },
+  "nihilarque.ancre": {
+    "subtitle": "subtitles.mmorpg.nihilarque.ancre",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/ancre"
+      }
+    ]
+  },
+  "nihilarque.ancre_brisee": {
+    "subtitle": "subtitles.mmorpg.nihilarque.ancre_brisee",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/ancre_brisee"
+      }
+    ]
+  },
+  "nihilarque.effondrement": {
+    "subtitle": "subtitles.mmorpg.nihilarque.effondrement",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/effondrement"
+      }
+    ]
+  },
+  "nihilarque.coeur": {
+    "subtitle": "subtitles.mmorpg.nihilarque.coeur",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/coeur1"
+      },
+      {
+        "name": "mmorpg:nihilarque/coeur2"
+      }
+    ]
+  },
+  "nihilarque.cataclysme": {
+    "subtitle": "subtitles.mmorpg.nihilarque.cataclysme",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/cataclysme"
+      }
+    ]
+  },
+  "nihilarque.transformation": {
+    "subtitle": "subtitles.mmorpg.nihilarque.transformation",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/transformation"
+      }
+    ]
+  },
+  "nihilarque.ultime": {
+    "subtitle": "subtitles.mmorpg.nihilarque.ultime",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/ultime"
+      }
+    ]
   }
 }

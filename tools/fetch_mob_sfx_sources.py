@@ -109,13 +109,16 @@ def fetch(cache):
 def write_credits(credits):
     path = os.path.join(ROOT, 'CREDITS_SONS.md')
     text = open(path, encoding='utf-8').read() if os.path.exists(path) else '# Sources des effets sonores\n'
-    text = text.split('\n' + SECTION)[0].rstrip('\n') + '\n\n'
+    text, _, after = text.partition('\n' + SECTION)
+    m = re.search(r'\n## ', after)                      # sections suivantes (ex. prises Freesound) : gardees
+    tail = after[m.start():] if m else ''
+    text = text.rstrip('\n') + '\n\n'
     text += (SECTION + '\n\nLes sons des monstres (`sounds/<monstre>/`) et des competences (`sounds/competence/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, '
              'filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d\'OpenGameArt.org. Aucune attribution n\'est exigee.\n\n')
     for title, author, url in credits:
         text += f'- **{title}** — {author} — <{url}>\n'
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
+        f.write(text + tail)
     print('credits ecrits :', path)
 
 

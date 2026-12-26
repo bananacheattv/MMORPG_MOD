@@ -10,7 +10,7 @@
   "subtitles.mmorpg.nihilarque.appel": "The Archon summons its servants",
   "subtitles.mmorpg.nihilarque.singularite": "A singularity pulls everything",
   "subtitles.mmorpg.nihilarque.implosion": "The singularity explodes",
-  "subtitles.mmorpg.nihilarque.flottement": "The Archon's robe ripples",
+  "subtitles.mmorpg.nihilarque.flottement": "The Archon's vortex rumbles",
   "subtitles.mmorpg.nihilarque.cri": "The Archon growls in pain",
   "subtitles.mmorpg.nihilarque.mort": "The Void Archon breaks apart",
   "subtitles.mmorpg.nihilarque.ambiance": "The Archon whispers into the void",
@@ -1471,5 +1471,18 @@
   "subtitles.mmorpg.borealis.pas": "Colossal steps shake the ice",
   "subtitles.mmorpg.borealis.cri": "Borealis rumbles in pain",
   "subtitles.mmorpg.borealis.mort": "Borealis collapses",
-  "subtitles.mmorpg.borealis.ambiance": "Borealis snorts"
+  "subtitles.mmorpg.borealis.ambiance": "Borealis snorts",
+  "subtitles.mmorpg.nihilarque.rayon": "The third eye fires a void beam",
+  "subtitles.mmorpg.nihilarque.meteores": "Stars fall from the sky",
+  "subtitles.mmorpg.nihilarque.impact_etoile": "A star crashes down",
+  "subtitles.mmorpg.nihilarque.egide": "A void aegis surrounds it",
+  "subtitles.mmorpg.nihilarque.egide_coup": "The aegis absorbs the blow",
+  "subtitles.mmorpg.nihilarque.ancre": "An anchor crystal rises",
+  "subtitles.mmorpg.nihilarque.ancre_brisee": "An anchor crystal shatters",
+  "subtitles.mmorpg.nihilarque.effondrement": "The Archon collapses, heart exposed",
+  "subtitles.mmorpg.nihilarque.coeur": "The Void heart is struck",
+  "subtitles.mmorpg.nihilarque.cataclysme": "The cataclysm unleashes",
+  "subtitles.mmorpg.nihilarque.transformation": "The Archon reveals its final form",
+  "subtitles.mmorpg.nihilarque.ultime": "The stellar collapse strikes",
+  "entity.mmorpg.nihilarque_point_faible": "Void Anchor Crystal"
 }

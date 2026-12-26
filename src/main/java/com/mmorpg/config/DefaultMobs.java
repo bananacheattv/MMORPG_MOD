@@ -141,8 +141,8 @@ public final class DefaultMobs {
         drop(mammouth, "pierre_amelioration", 1.0, 2, 4);
         mammouth.abilities.put("leashRadius", 16.0);
         m.put("borealis", mammouth);
-        // Nihilarque, l'Archonte du Neant : boss de la famille de l'End (renforts : Dracith, Necrith, Golith, Javelith, Fendith)
-        MobConfig archonte = boss(36, 2800, 360, 22, 4.6, 3.3, 0.23, 1.0);
+        // Nihilarque, l'Archonte du Neant : boss FINAL de la famille de l'End (egides, cristaux d'ancrage, coeur expose, derniere forme) (renforts : Dracith, Necrith, Golith, Javelith, Fendith)
+        MobConfig archonte = boss(40, 4000, 400, 24, 5.0, 3.6, 0.23, 1.0);
         archonte.displayName = "Nihilarque, l'Archonte du Néant";
         drop(archonte, "coeur_etoile", 0.35, 1, 1);
         drop(archonte, "essence_neant", 1.0, 2, 4);
@@ -151,7 +151,7 @@ public final class DefaultMobs {
         drop(archonte, "eclat_astral", 0.6, 1, 2);
         drop(archonte, "piece_or", 1.0, 40, 80);
         drop(archonte, "pierre_amelioration", 1.0, 2, 4);
-        archonte.abilities.put("leashRadius", 16.0);
+        archonte.abilities.put("leashRadius", 18.0);
         m.put("nihilarque", archonte);
         return m;
     }

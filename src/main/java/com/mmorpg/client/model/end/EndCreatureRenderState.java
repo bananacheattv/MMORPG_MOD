@@ -9,6 +9,8 @@ public class EndCreatureRenderState extends LivingEntityRenderState {
     /** 0..1 : montee de l'attaque en cours jusqu'a sa frappe (couche lumineuse plus vive). */
     public float charge;
     public boolean alert;
+    /** Nihilarque : derniere forme (ailes), egide levee (couche d'energie). */
+    public boolean alt, shield;
 
     public EndCreatureRenderState(int count) {
         anims = new AnimationState[count];
