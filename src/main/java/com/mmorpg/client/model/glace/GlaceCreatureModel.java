@@ -22,6 +22,9 @@ public class GlaceCreatureModel extends EntityModel<GlaceCreatureRenderState> {
     private final Move move;
     private final @Nullable ModelPart head;
     private final float headFollow;
+    private @Nullable ModelPart prop;
+    private int propAnim = -1;
+    private float propFrom, propTo;
 
     public GlaceCreatureModel(ModelPart root, AnimationDefinition[] defs, int[] lengthTicks, Move move, String headPart, float headFollow) {
         super(root, RenderTypes::entityCutout);
@@ -33,10 +36,23 @@ public class GlaceCreatureModel extends EntityModel<GlaceCreatureRenderState> {
         this.headFollow = headFollow;
     }
 
+    /** Accessoire (os) visible seulement pendant l'attaque anim, entre from et to millisecondes (ex. bloc de glace tenu). */
+    public GlaceCreatureModel prop(String part, int anim, float fromMs, float toMs) {
+        this.prop = this.root().createPartLookup().apply(part);
+        this.propAnim = anim;
+        this.propFrom = fromMs;
+        this.propTo = toMs;
+        return this;
+    }
+
     @Override
     public void setupAnim(GlaceCreatureRenderState s) {
         super.setupAnim(s);
         int death = anims.length - 1;
+        if (prop != null) {
+            float ms = s.anims[propAnim].isStarted() ? s.anims[propAnim].getTimeInMillis(s.ageInTicks) : -1.0F;
+            prop.visible = s.deathTime <= 0.0F && ms >= propFrom && ms <= propTo;
+        }
         if (s.deathTime > 0.0F) {
             anims[death].apply((long) Math.min(s.deathTime * 50.0F, lengthTicks[death] * 50.0F - 1.0F), 1.0F);
             return;

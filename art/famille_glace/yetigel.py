@@ -51,19 +51,19 @@ def build():
     m.cube(co, 'bassin', (-11, 22, -5), (22, 12, 14), FOURRURE, deco={'sides': [fur(), fringe(3)]})
     to = m.bone('torse', (0, 33, 2), co, rot=(-24, 0, 0))
     m.cube(to, 'poitrail', (-15, 33, -9), (30, 28, 20), FOURRURE, deco={'sides': [fur()], 'up': [frost_top]})
-    m.cube(to, 'ventre', (-10, 34, -10), (20, 14, 2), PEAU)
+    m.cube(to, 'ventre', (-7, 40, -10), (14, 11, 2), PEAU)
     m.cube(to, 'bosse', (-12, 55, -4), (24, 10, 14), FOURRURE_DOS, deco={'sides': [fur(), fringe(2)], 'up': [frost_top]})
     cr = m.bone('cristaux', (0, 62, 3), to)
     for i, (x, z, w, h, rx, rz) in enumerate(((-13, -6, 4, 10, -10, 28), (-7, 0, 3, 8, 14, 10), (-2, -4, 4, 12, -6, 0), (4, 1, 3, 8, 16, -12),
                                               (9, -6, 4, 10, -12, -26), (-1, 6, 3, 7, 30, 4))):
         m.cube(cr, f'cristal_{i}', (x, 62, z), (w, h, w), GLACE, deco={'*': [crystal]}, rot=(rx, 0, rz), origin=(x + w / 2, 62, z + w / 2))
-    te = m.bone('tete', (0, 60, -8), to, rot=(20, 0, 0))
-    m.cube(te, 'crane', (-7, 58, -18), (14, 13, 12), FOURRURE, deco={'sides': [fur(), fringe(2)], 'up': [frost_top]})
-    m.cube(te, 'face', (-5.5, 59, -19), (11, 8, 1), PEAU, deco={'north': [VISAGE]})
-    m.cube(te, 'arcade', (-6, 66, -19.5), (12, 2, 2), FOURRURE_SOMBRE)
-    ma = m.bone('machoire', (0, 60, -12), te)
-    m.cube(ma, 'machoire_cube', (-5, 55, -19), (10, 5, 8), PEAU, deco={'north': [CROCS]})
-    m.cube(ma, 'barbe', (-6, 52, -18), (12, 4, 7), FOURRURE, deco={'sides': [fringe(2)]})
+    te = m.bone('tete', (0, 66, -10), to, rot=(20, 0, 0))
+    m.cube(te, 'crane', (-7, 64, -20), (14, 13, 12), FOURRURE, deco={'sides': [fur(), fringe(2)], 'up': [frost_top]})
+    m.cube(te, 'face', (-5.5, 65, -21), (11, 8, 1), PEAU, deco={'north': [VISAGE]})
+    m.cube(te, 'arcade', (-6, 72, -21.5), (12, 2, 2), FOURRURE_SOMBRE)
+    ma = m.bone('machoire', (0, 66, -14), te)
+    m.cube(ma, 'machoire_cube', (-5, 61, -21), (10, 5, 8), PEAU, deco={'north': [CROCS]})
+    m.cube(ma, 'barbe', (-6, 58, -20), (12, 4, 7), FOURRURE, deco={'sides': [fringe(2)]})
     for side, sx in (('droit', 1), ('gauche', -1)):
         x0 = 15 * sx
         b = m.bone(f'bras_{side}', (x0 + 2 * sx, 56, 0), to, rot=(14, 0, 6 * sx))
@@ -79,9 +79,9 @@ def build():
         m.cube(mn, f'main_{side}e_poing' if sx > 0 else 'main_gauche_poing', (x0 + 2 * sx - 6, 6, -6), (12, 10, 12), PEAU, share='poing', mirror=sx < 0)
         m.cube(mn, f'main_{side}e_griffes' if sx > 0 else 'main_gauche_griffes', (x0 + 2 * sx - 5, 4, -7), (10, 2, 3), GLACE, deco={'*': [frost_tip]}, share='griffes_main')
     # bloc de glace tenu au-dessus de la tete pendant le lancer (visible seulement dans cette attaque)
-    bl = m.bone('bloc', (0, 82, -6), to)
-    m.cube(bl, 'bloc_cube', (-9, 74, -14), (18, 16, 16), GLACE, deco={'*': [crystal]})
-    m.cube(bl, 'bloc_neige', (-9.5, 88, -14.5), (19, 3, 17), NEIGE, deco={'up': [frost_top]})
+    bl = m.bone('bloc', (0, 88, -6), to)
+    m.cube(bl, 'bloc_cube', (-9, 80, -14), (18, 16, 16), GLACE, deco={'*': [crystal]})
+    m.cube(bl, 'bloc_neige', (-9.5, 94, -14.5), (19, 3, 17), NEIGE, deco={'up': [frost_top]})
     for side, sx in (('droite', 1), ('gauche', -1)):
         x = 6.5 * sx
         nm = 'droit' if sx > 0 else 'gauche'
@@ -103,8 +103,11 @@ def animations(m):
     L = 'linear'
     HAUT = ['torse', 'tete', 'machoire'] + BRAS + AVBRAS + MAINS
     TOUT = ['corps'] + HAUT + list(JAMBES)
-    bras = lambda r, l: {'bras_droit': r[0], 'avant_bras_droit': r[1], 'main_droite': r[2],
-                         'bras_gauche': l[0], 'avant_bras_gauche': l[1], 'main_gauche': l[2]}
+    # bras(...) : valeurs ecrites « +X = vers l'arriere » pour les bras (inversees ici vers la convention du kit, ou +X leve
+    # un bras pendant vers l'avant)
+    fl = lambda v: (-v[0], v[1], v[2])
+    bras = lambda r, l: {'bras_droit': fl(r[0]), 'avant_bras_droit': fl(r[1]), 'main_droite': fl(r[2]),
+                         'bras_gauche': fl(l[0]), 'avant_bras_gauche': fl(l[1]), 'main_gauche': fl(l[2])}
 
     # --- repos (4 s) : respiration lourde (le torse se souleve), regarde autour, se gratte l'epaule, les poings au sol
     a = m.anim('repos', 4.0, 'loop')
@@ -123,7 +126,7 @@ def animations(m):
         ph = i / 8
         s, c = math.sin(2 * math.pi * ph), math.cos(2 * math.pi * ph)
         fr = M(ek.legs((22 * s, -20 * max(0.0, -c) - 4, -10 * s), (-22 * s, -20 * max(0.0, c) - 4, 10 * s), names=JAMBES),
-               bras(((-26 * s, 0, 0), (8 * s, 0, 0), (0, 0, 0)), ((26 * s, 0, 0), (-8 * s, 0, 0), (0, 0, 0))),
+               bras(((26 * s, 0, 0), (-8 * s, 0, 0), (0, 0, 0)), ((-26 * s, 0, 0), (8 * s, 0, 0), (0, 0, 0))),
                {'torse': (2 * math.sin(4 * math.pi * ph), 8 * s, 4 * s), 'corps': (0, -5 * s, 0), 'tete': (0, -6 * s, -3 * s)})
         frames.append((ph, fr, 'catmullrom'))
     P(a, frames, bones=TOUT)
@@ -182,10 +185,10 @@ def animations(m):
     a = m.anim('mort', 2.2, 'hold')
     chancelle = M({'torse': (16, 0, 12), 'tete': (-20, 0, 10), 'machoire': (24, 0, 0)},
                   bras(((-20, 0, 40), (-10, 0, 0), (0, 0, 0)), ((-30, 0, -50), (-10, 0, 0), (0, 0, 0))))
-    genoux = M({'torse': (-10, 0, 0), 'tete': (20, 0, 0), 'machoire': (20, 0, 0)}, ek.legs((-80, 110, -30), (-80, 110, -30), names=JAMBES),
+    genoux = M({'torse': (-10, 0, 0), 'tete': (20, 0, 0), 'machoire': (20, 0, 0)}, ek.legs((10, -95, 5), (10, -95, 5), names=JAMBES),
                bras(((-10, 0, -10), (-10, 0, 0), (0, 0, 0)), ((-10, 0, 10), (-10, 0, 0), (0, 0, 0))))
-    face = M({'torse': (-70, 0, 0), 'tete': (30, 0, 10), 'machoire': (10, 0, 0)}, ek.legs((-80, 110, -30), (-70, 90, -20), names=JAMBES),
-             bras(((-90, 0, -40), (0, 0, 0), (0, 0, 0)), ((-80, 0, 50), (-10, 0, 0), (0, 0, 0))))
+    face = M({'torse': (-70, 0, 0), 'tete': (30, 0, 10), 'machoire': (10, 0, 0)}, ek.legs((-55, -15, 0), (-45, -25, 0), names=JAMBES),
+             bras(((-40, 0, -35), (-10, 0, 0), (0, 0, 0)), ((-30, 0, 40), (-20, 0, 0), (0, 0, 0))))
     P(a, [(0, {}), (0.4, chancelle), (0.9, genoux), (1.4, face, L), (1.55, M(face, {'torse': (6, 0, 0)})), (1.7, face), (2.2, face)], bones=TOUT)
-    P(a, [(0, {}), (0.4, {'corps': (2, 0, 0)}), (0.9, {'corps': (0, -16, 0)}), (1.4, {'corps': (0, -18, -6)}, L), (2.2, {'corps': (0, -18, -6)})],
+    P(a, [(0, {}), (0.4, {'corps': (2, 0, 0)}), (0.9, {'corps': (0, -11, 0)}), (1.4, {'corps': (0, -19, -8)}, L), (2.2, {'corps': (0, -19, -8)})],
       'position', bones=['corps'])

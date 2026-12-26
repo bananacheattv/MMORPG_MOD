@@ -26,7 +26,8 @@ import org.joml.Vector3f;
 public class FrostHazardRenderer extends EntityRenderer<FrostHazardEntity, FrostHazardRenderer.State> {
     private static final Identifier SPIKE = MMORPG.id("textures/entity/cervigel/pic.png");
     private static final Identifier CRACK = MMORPG.id("textures/entity/cervigel/fissure.png");
-    private static final int FROST = 0x6CC6EC;
+    private static final Identifier PATCH = MMORPG.id("textures/entity/yetigel/verglas.png");
+    private static final int FROST = 0x6CC6EC, PALE = 0xD8F4FF;
 
     public static class State extends EntityRenderState {
         int kind, life, seed;
@@ -61,7 +62,43 @@ public class FrostHazardRenderer extends EntityRenderer<FrostHazardEntity, Frost
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == FrostHazardEntity.SPIKE_LINE) spikes(s, ps, out);
+        else if (s.kind == FrostHazardEntity.ICE_PATCH) patch(s, ps, out);
+        else if (s.kind == FrostHazardEntity.FROST_RING) ring(s, ps, out);
         super.submit(s, ps, out, camera);
+    }
+
+    /** Plaque de verglas : disque de glace translucide qui se forme d'un coup, reflets qui glissent, fond et disparait. */
+    private void patch(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(t / 4.0F), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float rot = (s.seed % 16) * 0.39F, h = s.radius * grow;
+        out.submitCustomGeometry(ps, FxDraw.translucent(PATCH), (p, b) -> FxDraw.ground(b, p, 0, 0.02F, 0, h, rot, FxDraw.colA(0xFFFFFF, 0.85F * fade)));
+        float shine = 0.25F + 0.15F * Mth.sin(t * 0.15F);
+        out.submitCustomGeometry(ps, FxDraw.additive(PATCH), (p, b) -> FxDraw.ground(b, p, 0, 0.03F, 0, h, rot, FxDraw.col(0xFFFFFF, shine * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, h * 1.2F, 0,
+                FxDraw.col(FROST, (0.35F + 0.4F * Mth.clamp(1.0F - t / 8.0F, 0.0F, 1.0F)) * fade)));
+    }
+
+    /** Onde de givre : anneau lumineux qui s'elargit au sol, couronne de cristaux sur le front, fissure au centre. */
+    private void ring(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, r = FrostHazardEntity.ringRadius(s.radius, t);
+        float k = 1.0F - Mth.clamp((t - FrostHazardEntity.RING_TICKS) / 8.0F, 0.0F, 1.0F);
+        float fadeAll = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(CRACK), (p, b) -> FxDraw.ground(b, p, 0, 0.03F, 0, 2.4F, (s.seed % 8) * 0.7F, FxDraw.col(0xFFFFFF, fadeAll)));
+        if (k <= 0.0F) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {          // front lumineux de l'onde
+            Vector3f c = new Vector3f(0, 0.05F, 0), e1 = new Vector3f(1, 0, 0), e2 = new Vector3f(0, 0, 1);
+            FxDraw.arc(b, p, c, e1, e2, Math.max(0.0F, r - 0.45F), r + 0.45F, 0, Mth.TWO_PI, 48, FxDraw.col(FROST, 0.8F * k));
+            FxDraw.arc(b, p, new Vector3f(0, 0.06F, 0), e1, e2, Math.max(0.0F, r - 0.2F), r + 0.2F, 0, Mth.TWO_PI, 48, FxDraw.col(PALE, 0.7F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SPIKE), (p, b) -> {
+            int n = Math.max(6, (int) (r * Mth.TWO_PI / 0.55F));
+            RandomSource rnd = RandomSource.create(s.seed * 71L);
+            for (int i = 0; i < n; i++) {
+                float a = Mth.TWO_PI * i / n + rnd.nextFloat() * 0.1F;
+                float hh = (0.45F + rnd.nextFloat() * 0.35F) * k;
+                spike(b, p, Mth.cos(a) * r, Mth.sin(a) * r, hh, 0.14F, rnd.nextFloat() * Mth.TWO_PI, Mth.cos(a) * 0.35F, Mth.sin(a) * 0.35F, 0.9F * k);
+            }
+        });
     }
 
     private void spikes(State s, PoseStack ps, SubmitNodeCollector out) {

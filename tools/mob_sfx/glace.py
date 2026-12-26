@@ -113,9 +113,87 @@ def cervigel(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Yetigel
+
+def gorilla(name, st=0.0, start=0.0, dur=None):
+    x = semis(src('gorilla-sounds/gorilla_%s.ogg' % name), st)
+    return cut(x, start, dur if dur else 9.0, 0.01, 0.2)
+
+
+def troll(i, start, dur, st=0.0):
+    x = src('big-scary-troll-sounds/troll-roars*.ogg', i)
+    return cut(semis(x, st), start, dur, 0.02, min(0.3, dur * 0.4))
+
+
+def heavy_thud(i, gain=1.5):
+    return layer((0, transient(cut(seg('37-hitspunches/hit.mp3', 2 + i * 6), 0, 0.35), gain), 0),
+                 (0.0, lowshelf_boost(cut(src('5-break-crunch-impacts/*', i), 0, 0.4)), -3),
+                 (0.01, lp(cut(src('low-rumbling/*176033.mp3'), 1.0 + i, 0.7, 0.005, 0.4), 300), -2))
+
+
+def yetigel(rng):
+    m = 'yetigel'
+    # poings (2) : deux enormes poings qui s'abattent dans la neige tassee (coup sourd, neige qui gicle, glace qui craque)
+    for v in range(2):
+        x = layer((0, heavy_thud(v), 0), (0.0, cut(snow_step(v + 3), 0, 0.25), -2), (0.02, cut(ice_break(v + 1), 0, 0.35), -9),
+                  (0.04, scatter(rng, 0.3, tinkles(rng), 14, -16), 0))
+        write(m, f'poings{v + 1}', x, 'impact')
+
+    # arrache : les mains plongent dans la neige, la glace craque puis cede d'un coup
+    x = layer((0, cut(snow_step(5), 0, 0.25), 0), (0.08, cut(snow_step(6), 0, 0.25), -3), (0.18, reverse(cut(ice_break(5), 0, 0.35)), -6),
+              (0.5, cut(ice_break(6), 0, 0.5), -2), (0.5, gorilla('grunt', -2, 0.2, 0.5), -6))
+    write(m, 'arrache', x, 'attaque')
+
+    # lancer : han d'effort et masse qui fend l'air
+    sw = lp(speed(src('swishes-sound-pack/*swish-4.wav'), 0.55), 2500)
+    x = layer((0, gorilla('snarl_02', -3, 0.0, 0.6), 0), (0.08, sw, -2), (0.1, gust(40.0, 0.7, 1800), -10))
+    write(m, 'lancer', x, 'attaque')
+
+    # fracas (2) : le bloc se fracasse au sol (gros bris de glace + cascade d'eclats + neige)
+    for v in range(2):
+        x = layer((0, ice_break(v + 2), 0), (0.0, heavy_thud(v + 2, 1.2), -5), (0.05, scatter(rng, 0.6, tinkles(rng, 10), 22, -10, accel=0.4), 0),
+                  (0.0, cut(snow_step(v), 0, 0.2), -6))
+        write(m, f'fracas{v + 1}', x, 'impact')
+
+    # bond : appel d'air et neige projetee au decollage
+    x = layer((0, cut(snow_step(7), 0, 0.25), 0), (0.02, heavy_thud(1, 1.0), -8), (0.05, lp(speed(src('air-whoosh/whoosh2_0.wav'), 0.7), 3000), -2),
+              (0.0, gorilla('snarl_04', -4, 0.0, 0.5), -5))
+    write(m, 'bond', x, 'attaque')
+
+    # onde : le sol gele tremble (grondement grave, glace qui craque en anneau)
+    x = layer((0, lp(cut(src('low-rumbling/*176033.mp3'), 5.0, 1.4, 0.005, 0.8), 500), 0),
+              (0.0, heavy_thud(0, 1.3), -3), (0.1, scatter(rng, 0.9, [cut(ice_break(k), 0, 0.3) for k in range(4)], 6, -9), 0),
+              (0.05, frost(1.0, -6), -10))
+    write(m, 'onde', x, 'impact')
+
+    # rugissement : gorille + troll graves, poitrail qui resonne
+    x = layer((0, gorilla('roar', -3), 0), (0.03, troll(0, 0.3, 1.4, -4), -6), (0.0, doubler(gorilla('roar', -5), rng, voices=2, cents=20, gain_db=-9), 0),
+              (0.2, gust(50.0, 1.2, 1500), -14))
+    write(m, 'rugissement', x, 'voix')
+
+    # pas (4) : pas lourds qui ecrasent la neige
+    for v in range(4):
+        x = layer((0, snow_step(v * 2), 0), (0.0, lp(cut(seg('37-hitspunches/hit.mp3', 20 + v), 0, 0.2), 500), -6))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # cri (2) : grognement de douleur bref
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, gorilla('snarl_0%d' % (1 + v * 2), -2, 0.0, 0.7), 0), (0.0, cut(snow_step(v), 0, 0.15), -12)), 'voix')
+
+    # mort : long rale qui s'eteint, chute lourde dans la neige, le givre crepite
+    x = layer((0, glide(gorilla('grunt', -3, 0.0, 2.0), 1.0, 0.8), 0), (1.3, heavy_thud(3, 1.2), -3), (1.3, cut(snow_step(2), 0, 0.25), -4),
+              (1.5, scatter(rng, 1.0, tinkles(rng), 8, -14), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : grommellement de gorge, souffle
+    for v in range(2):
+        x = layer((0, gorilla('grunt', -2 - v, 0.5 + v * 1.2, 1.1), 0), (0.0, cut(semis(src('ghost-breath/*'), -2), 0, 0.8), -10))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
 def lowshelf_boost(x):
     from engine import lowshelf
     return lowshelf(x, 160, 5)
 
 
-MOBS = {'glace': commun, 'cervigel': cervigel}
+MOBS = {'glace': commun, 'cervigel': cervigel, 'yetigel': yetigel}
