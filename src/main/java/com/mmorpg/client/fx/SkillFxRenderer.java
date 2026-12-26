@@ -26,6 +26,8 @@ public class SkillFxRenderer extends EntityRenderer<SkillFxEntity, SkillFxRender
         FxKind kind = FxKind.RING;
         int color, life, seed;
         float radius, yaw, age, followHeight;
+        /** Lacet du corps suivi (degres), anim de vrille comprise ; NaN si aucune entite vivante n'est suivie. */
+        float bodyYaw = Float.NaN;
         Vector3f off = new Vector3f();
         final List<Vector3f> points = new ArrayList<>();
         final List<Vector3f> history = new ArrayList<>();
@@ -59,7 +61,12 @@ public class SkillFxRenderer extends EntityRenderer<SkillFxEntity, SkillFxRender
         s.followHeight = 1.8f;
         s.history.clear();
         s.points.clear();
+        s.bodyYaw = Float.NaN;
         Entity f = e.followId() >= 0 ? e.level().getEntity(e.followId()) : null;
+        if (f instanceof net.minecraft.world.entity.LivingEntity le) {
+            float spin = CastAnimations.yawOffset(le.getId());
+            if (!Float.isNaN(spin)) s.bodyYaw = Mth.rotLerp(partial, le.yBodyRotO, le.yBodyRot) + spin;
+        }
         if (f != null) {
             Vec3 fp = f.getPosition(partial);
             s.off.set((float) (fp.x - s.x), (float) (fp.y - s.y), (float) (fp.z - s.z));
@@ -95,9 +102,47 @@ public class SkillFxRenderer extends EntityRenderer<SkillFxEntity, SkillFxRender
             case TRAIL -> trail(s, poseStack, out, t, cam);
             case SHIELD -> shield(s, poseStack, out, t);
             case STORM -> storm(s, poseStack, out, t, cam);
+            case SPIN_ARC -> spinArc(s, poseStack, out, t, cam);
         }
         poseStack.popPose();
         super.submit(s, poseStack, out, camera);
+    }
+
+    /**
+     * Trainee de lame en vrille : la tete de l'arc suit la lame du lanceur (lacet du corps + rotation de l'animation),
+     * la trainee s'efface sur ~300 degres derriere elle ; etincelles au bout de la lame et anneau au sol.
+     */
+    private void spinArc(State s, PoseStack ps, SubmitNodeCollector out, float t, Quaternionf cam) {
+        float a = fadeInOut(s, t, 1.5f, 0.25f);
+        // lame tendue a droite et un peu devant : direction = avant + 60 degres vers la droite
+        // le corps tourne vers la gauche (lacet decroissant) : la trainee reste du cote des angles croissants
+        float head = Float.isNaN(s.bodyYaw) ? -s.age * 1.75f : (s.bodyYaw + 150f) * Mth.DEG_TO_RAD;
+        float span = 5.2f * Math.min(1, s.age / 3f);
+        Vector3f e1 = new Vector3f(1, 0, 0), e2 = new Vector3f(0, 0, 1);
+        Vector3f c1 = new Vector3f(0, 1.05f, 0), c2 = new Vector3f(0, 0.75f, 0);
+        int chunks = 8;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) -> {
+            for (int i = 0; i < chunks; i++) {
+                float k0 = (float) i / chunks, k1 = (float) (i + 1) / chunks;
+                float a0 = head + span * (1 - k0), a1 = head + span * (1 - k1);
+                float al = a * k1 * k1;
+                FxDraw.arc(b, p, c1, e1, e2, s.radius - 1.1f, s.radius, a0, a1, 6, FxDraw.col(s.color, al));
+                FxDraw.arc(b, p, c1, e1, e2, s.radius - 0.45f, s.radius + 0.12f, a0, a1, 6, FxDraw.col(0xFFFFFF, al * 0.75f));
+                FxDraw.arc(b, p, c2, e1, e2, s.radius - 0.9f, s.radius - 0.2f, a0 + 0.35f, a1 + 0.35f, 6, FxDraw.col(s.color, al * 0.45f));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float tx = Mth.cos(head) * s.radius, tz = Mth.sin(head) * s.radius;
+            FxDraw.billboard(b, p, cam, tx, 1.05f, tz, 0.7f, s.age, FxDraw.col(0xFFFFFF, a * 0.9f));
+            FxDraw.billboard(b, p, cam, tx, 1.05f, tz, 1.3f, -s.age, FxDraw.col(s.color, a * 0.7f));
+            RandomSource r = RandomSource.create(s.seed * 31L + (long) s.age);
+            for (int i = 0; i < 6; i++) {
+                float ang = head + r.nextFloat() * 1.6f, rr = s.radius * (0.7f + r.nextFloat() * 0.4f);
+                FxDraw.billboard(b, p, cam, Mth.cos(ang) * rr, 0.7f + r.nextFloat() * 0.7f, Mth.sin(ang) * rr, 0.12f + r.nextFloat() * 0.12f, 0,
+                        FxDraw.col(i % 2 == 0 ? 0xFFF2C0 : s.color, a));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.06f, 0, s.radius * (0.9f + 0.15f * t), head, FxDraw.col(s.color, a * 0.45f)));
     }
 
     /** Apparition rapide puis disparition sur la fin. */
