@@ -33,6 +33,9 @@ public final class GlaceFamilyRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<FrostHazardEntity>> FROST_HAZARD =
             ENTITIES.registerEntityType("zone_glace", FrostHazardEntity::new, MobCategory.MISC,
                     b -> b.sized(1.0F, 0.25F).clientTrackingRange(16).updateInterval(10).fireImmune().noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostShotEntity>> FROST_SHOT =
+            ENTITIES.registerEntityType("tir_glace", FrostShotEntity::new, MobCategory.MISC,
+                    b -> b.sized(0.7F, 0.7F).clientTrackingRange(16).updateInterval(1).noSave());
     /** Flocon qui tombe en tournoyant et se pose. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLAKE = PARTICLES.register("glace_flocon", () -> new SimpleParticleType(false));
     /** Bouffee de neige poudreuse qui s'etale et retombe. */
@@ -62,8 +65,25 @@ public final class GlaceFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CERF_AMBIENT = sound("cervigel.ambiance");
     public static final DeferredItem<SpawnEggItem> CERVIGEL_EGG = ITEMS.registerItem("cervigel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CERVIGEL.get())));
 
+    // ---------------------------------------------------------------------------------------------- Yetigel
+    public static final DeferredHolder<EntityType<?>, EntityType<YetigelEntity>> YETIGEL =
+            ENTITIES.registerEntityType("yetigel", YetigelEntity::new, MobCategory.MONSTER, b -> b.sized(1.5F, 2.6F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_POUND = sound("yetigel.poings");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_RIP = sound("yetigel.arrache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_THROW = sound("yetigel.lancer");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_SMASH = sound("yetigel.fracas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_LEAP = sound("yetigel.bond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_QUAKE = sound("yetigel.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_ROAR = sound("yetigel.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_STEP = sound("yetigel.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_HURT = sound("yetigel.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_DEATH = sound("yetigel.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YETI_AMBIENT = sound("yetigel.ambiance");
+    public static final DeferredItem<SpawnEggItem> YETIGEL_EGG = ITEMS.registerItem("yetigel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(YETIGEL.get())));
+
     static {
         ModEntities.SPAWNABLE.put("cervigel", CERVIGEL);
+        ModEntities.SPAWNABLE.put("yetigel", YETIGEL);
     }
 
     private GlaceFamilyRegistry() {
@@ -90,11 +110,19 @@ public final class GlaceFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(YETIGEL.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 110)
+                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(CERVIGEL_EGG.get());
+            event.accept(YETIGEL_EGG.get());
         }
     }
 }

@@ -86,6 +86,11 @@ public abstract class FrostCreature extends RpgMonster {
         return anims[anim].getTimeInMillis(this.tickCount);
     }
 
+    /** Vitrine : distance au mannequin a laquelle jouer l'attaque anim. */
+    public double showcaseDistance(int anim) {
+        return 6.5;
+    }
+
     public boolean busy() {
         return attack >= 0;
     }
