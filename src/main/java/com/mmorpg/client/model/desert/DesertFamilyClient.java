@@ -43,6 +43,7 @@ public final class DesertFamilyClient {
                 new DesertCreatureModel(c.bakeLayer(EmbaumosModel.LAYER), EmbaumosModel.animations(), EmbaumosAnims.LENGTH_TICKS,
                         DesertCreatureModel.Move.WALK, "tete", 0.5F),
                 "embaumos", EmbaumosAnims.COUNT, 0.45F));
+        event.registerEntityRenderer(DesertFamilyRegistry.PHARAOS.get(), PharaosRenderer::new);
     }
 
     @SubscribeEvent
@@ -52,6 +53,7 @@ public final class DesertFamilyClient {
         event.registerLayerDefinition(ScorpiosModel.LAYER, ScorpiosModel::createBodyLayer);
         event.registerLayerDefinition(VautrosModel.LAYER, VautrosModel::createBodyLayer);
         event.registerLayerDefinition(EmbaumosModel.LAYER, EmbaumosModel::createBodyLayer);
+        event.registerLayerDefinition(PharaosModel.LAYER, PharaosModel::createBodyLayer);
     }
 
     @SubscribeEvent

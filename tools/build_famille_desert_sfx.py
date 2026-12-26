@@ -544,7 +544,86 @@ def embaumos():
         save(m, f'ambiance{v + 1}', mix(n, (0, chant(rng, 1.6, [130 + 10 * v, 146, 130 + 10 * v], 0.35)), (1.2, cloth(rng, 0.5, 0.3))), rng, wet=0.35)
 
 
-ALL = {'commun': commun, 'chacalos': chacalos, 'sablarcos': sablarcos, 'scorpios': scorpios, 'vautros': vautros, 'embaumos': embaumos}
+# ------------------------------------------------------------------------------------------------ Pharaos (boss)
+def royal_roar(rng, dur, f0, f1, gain=1.0):
+    """Rugissement du roi : grondement grave rauque + choeur fantome + souffle de sable."""
+    g = growl(rng, dur, f0, f1, formants=((250, 500), (700, 1100)), gain=1.0, rough=0.7)
+    choir = shape(ghost(rng, dur, f0 * 2.2, f1 * 2.0, voices=6, gain=0.6, breath=0.4, vib=3, formant=(400, 1100)), 0.05, dur * 0.4)
+    return (g + choir + 0.3 * sand(rng, dur, 0.6, 300, 3000)) * gain
+
+
+def pharaos():
+    rng = np.random.default_rng(71)
+    m = 'pharaos'
+    d = 2.6
+    n = int(d * SR)
+    save(m, 'rugissement', mix(n, (0, royal_roar(rng, 2.0, 70, 55, 1.0)), (0.1, rattle(rng, 1.2, 30, 10, gain=0.5)), (0.0, thump(rng, 50, 0.5, 0.7))), rng, wet=0.35)
+    for v in range(2):
+        d = 0.8
+        n = int(d * SR)
+        ring = sum(np.sin(2 * np.pi * f * t_(0.6)) for f in (1250 + 90 * v, 2010, 3320)) * np.exp(-t_(0.6) * 7) * 0.12
+        save(m, f'khopesh{v + 1}', mix(n, (0, whoosh(rng, 0.4, 300, 2600, 1.0)), (0.24, ring), (0.22, clack(rng, 900, 0.5, dry=False)),
+                                         (0.25, sand(rng, 0.3, 0.3))), rng, wet=0.15)
+    d = 1.3
+    n = int(d * SR)
+    save(m, 'choc', mix(n, (0, thump(rng, 45, 0.6, 1.0)), (0, thump(rng, 90, 0.3, 0.6)), (0.02, sand(rng, 0.9, 0.8, 200, 4000)),
+                        (0.05, rattle(rng, 0.6, 30, 5, gain=0.4))), rng, wet=0.3)
+    d = 1.6
+    n = int(d * SR)
+    save(m, 'tourbillon', mix(n, *[(0.15 * k, whoosh(rng, 0.35, 500, 2200, 0.8)) for k in range(8)], (0, sand(rng, 1.4, 0.6, 400, 5000))), rng, wet=0.2)
+    d = 1.4
+    n = int(d * SR)
+    save(m, 'cranes', mix(n, *[(0.15 * k, shape(ghost(rng, 0.9, 700 + 80 * k, 400, voices=3, gain=0.6, breath=0.5), 0.02, 0.4)) for k in range(3)],
+                          (0, whistle(rng, 1.0, 1800, 900, 0.3))), rng, wet=0.3)
+    d = 1.0
+    n = int(d * SR)
+    save(m, 'explosion', mix(n, (0, thump(rng, 110, 0.25, 0.8)), (0, whoosh(rng, 0.5, 3000, 400, 0.8)), (0.02, rattle(rng, 0.4, 40, 10, gain=0.5)),
+                             (0.05, shape(ghost(rng, 0.6, 600, 200, voices=3, gain=0.4, breath=0.6), 0.01, 0.3))), rng, wet=0.25)
+    d = 2.0
+    n = int(d * SR)
+    save(m, 'sables', mix(n, (0, sand(rng, 1.9, 1.0, 150, 2500, grain=120)), (0, lp(rng.standard_normal(int(1.9 * SR)), 180) * 0.6 * np.sin(np.pi * t_(1.9) / 1.9)),
+                          (0.3, gurgle(rng, 1.2, 8, 120, 300, 0.3))), rng, wet=0.25)
+    d = 0.8
+    n = int(d * SR)
+    save(m, 'obelisques', mix(n, (0, thump(rng, 70, 0.3, 0.8)), (0.02, clack(rng, 600, 0.9, dry=False)), (0.03, rattle(rng, 0.3, 50, 10, gain=0.6)),
+                              (0.0, sand(rng, 0.5, 0.6, 300, 4000))), rng, wet=0.2)
+    d = 2.4
+    n = int(d * SR)
+    save(m, 'reveil', mix(n, (0, chant(rng, 2.0, [110, 98, 110, 131], 0.8)), (1.2, sand(rng, 1.0, 0.8, 200, 3000)), (1.3, rattle(rng, 1.0, 40, 15, gain=0.6)),
+                          (1.3, thump(rng, 55, 0.4, 0.6))), rng, wet=0.35)
+    d = 2.6
+    n = int(d * SR)
+    t = t_(2.4)
+    swell = sum(np.sin(2 * np.pi * f * t) for f in (220, 330, 440, 660)) * np.minimum(1, t / 1.2) * np.exp(-np.maximum(0, t - 1.3) * 3) * 0.12
+    save(m, 'jugement', mix(n, (0, swell), (0, chant(rng, 2.2, [147, 196, 220, 294], 0.6)), (1.15, whoosh(rng, 0.8, 400, 4000, 0.6))), rng, wet=0.45)
+    for v in range(2):
+        d = 1.2
+        n = int(d * SR)
+        t = t_(1.0)
+        zap = sum(np.sin(2 * np.pi * f * t) for f in (880 + 60 * v, 1320, 1760)) * np.exp(-t * 4) * 0.15
+        save(m, f'rayon{v + 1}', mix(n, (0, whoosh(rng, 0.3, 4000, 600, 0.7)), (0.25, thump(rng, 80, 0.3, 0.8)), (0.25, zap),
+                                     (0.25, sand(rng, 0.5, 0.5))), rng, wet=0.3)
+    for v in range(4):
+        d = 0.35
+        n = int(d * SR)
+        save(m, f'pas{v + 1}', mix(n, (0, thump(rng, rng.uniform(60, 80), 0.2, 0.8)), (0.0, clack(rng, rng.uniform(700, 1000), 0.4, dry=True)),
+                                   (0.0, sand(rng, 0.25, 0.5))), rng, wet=0.08)
+    for v in range(2):
+        d = 0.9
+        n = int(d * SR)
+        save(m, f'cri{v + 1}', mix(n, (0, royal_roar(rng, 0.7, 95 + 10 * v, 70, 0.8)), (0, rattle(rng, 0.3, 40, gain=0.4))), rng, wet=0.2)
+    d = 3.2
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, royal_roar(rng, 1.6, 80, 40, 0.9)), (0.4, shape(ghost(rng, 2.2, 400, 120, voices=6, gain=0.6, breath=0.5, vib=3), 0.05, 1.2)),
+                        (1.0, thump(rng, 60, 0.4, 0.7)), (1.1, rattle(rng, 1.0, 35, 5, gain=0.5)), (1.6, sand(rng, 1.4, 0.8, 200, 3000))), rng, wet=0.35)
+    for v in range(2):
+        d = 2.4
+        n = int(d * SR)
+        save(m, f'ambiance{v + 1}', mix(n, (0, chant(rng, 2.0, [98 + 8 * v, 110, 98 + 8 * v], 0.4)), (0.5, sand(rng, 1.4, 0.25, 200, 2000))), rng, wet=0.4)
+
+
+ALL = {'commun': commun, 'chacalos': chacalos, 'sablarcos': sablarcos, 'scorpios': scorpios, 'vautros': vautros, 'embaumos': embaumos,
+       'pharaos': pharaos}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(ALL)):
