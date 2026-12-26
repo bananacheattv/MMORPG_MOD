@@ -80,6 +80,14 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **80 CC0 RPG SFX** — rubberduck — <https://opengameart.org/content/80-cc0-rpg-sfx>
 - **50 RPG sound effects** — Kenney — <https://opengameart.org/content/50-rpg-sound-effects>
 - **RPG Sound Pack** — artisticdude — <https://opengameart.org/content/rpg-sound-pack>
+- **Electric Buzz** — themightyglider — <https://opengameart.org/content/electric-buzz>
+- **Electricity Game Sound Pack** — faxcorp — <https://opengameart.org/content/electricity-game-sound-pack>
+- **Electricity Sound Effects** — BMacZero — <https://opengameart.org/content/electricity-sound-effects-0>
+- **SFX - Circuit breaker** — CleytonKauffman — <https://opengameart.org/content/sfx-circuit-breaker>
+- **Rain + Long Thunder** — WuxiaScrub — <https://opengameart.org/content/rain-long-thunder>
+- **Crow caw** — zeroisnotnull — <https://opengameart.org/content/crow-caw>
+- **Crow** — fvcalderan — <https://opengameart.org/content/crow>
+- **Vulture Imitation** — AntumDeluge — <https://opengameart.org/content/vulture-imitation>
 - **Medieval sound effects - Weapon Textures** — MedicineStorm — <https://opengameart.org/content/medieval-sound-effects-weapon-textures>
 - **Short wind sound** — remaxim — <https://opengameart.org/content/short-wind-sound>
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
