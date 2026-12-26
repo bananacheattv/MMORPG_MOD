@@ -1232,5 +1232,18 @@
   "subtitles.mmorpg.magmasaure.pas": "Heavy footsteps shake the ground",
   "subtitles.mmorpg.magmasaure.cri": "Magmasaur bellows",
   "subtitles.mmorpg.magmasaure.mort": "Magmasaur turns to stone",
-  "subtitles.mmorpg.magmasaure.ambiance": "Magmasaur rumbles"
+  "subtitles.mmorpg.magmasaure.ambiance": "Magmasaur rumbles",
+  "entity.mmorpg.corbrase": "Embercrow",
+  "item.mmorpg.corbrase_spawn_egg": "Embercrow Spawn Egg",
+  "subtitles.mmorpg.corbrase.battement": "Sooty wings flap",
+  "subtitles.mmorpg.corbrase.croa": "Embercrow caws",
+  "subtitles.mmorpg.corbrase.pique": "Embercrow dives",
+  "subtitles.mmorpg.corbrase.bec": "A beak strikes",
+  "subtitles.mmorpg.corbrase.plumes": "Embercrow flings ember feathers",
+  "subtitles.mmorpg.corbrase.impact": "An ember feather sticks",
+  "subtitles.mmorpg.corbrase.embrasement": "Embercrow bursts into flame",
+  "subtitles.mmorpg.corbrase.comete": "A fire comet streaks",
+  "subtitles.mmorpg.corbrase.cri": "Embercrow shrieks",
+  "subtitles.mmorpg.corbrase.mort": "Embercrow falls in ashes",
+  "subtitles.mmorpg.corbrase.ambiance": "Embercrow chatters"
 }

@@ -1232,5 +1232,18 @@
   "subtitles.mmorpg.magmasaure.pas": "Des pas lourds font trembler le sol",
   "subtitles.mmorpg.magmasaure.cri": "Le Magmasaure mugit",
   "subtitles.mmorpg.magmasaure.mort": "Le Magmasaure se fige en pierre",
-  "subtitles.mmorpg.magmasaure.ambiance": "Le Magmasaure gronde"
+  "subtitles.mmorpg.magmasaure.ambiance": "Le Magmasaure gronde",
+  "entity.mmorpg.corbrase": "Corbrase",
+  "item.mmorpg.corbrase_spawn_egg": "Œuf d'apparition de Corbrase",
+  "subtitles.mmorpg.corbrase.battement": "Des ailes de suie battent",
+  "subtitles.mmorpg.corbrase.croa": "Le Corbrase croasse",
+  "subtitles.mmorpg.corbrase.pique": "Le Corbrase fond sur sa proie",
+  "subtitles.mmorpg.corbrase.bec": "Un bec frappe",
+  "subtitles.mmorpg.corbrase.plumes": "Le Corbrase projette des plumes de braise",
+  "subtitles.mmorpg.corbrase.impact": "Une plume de braise se plante",
+  "subtitles.mmorpg.corbrase.embrasement": "Le Corbrase s'embrase",
+  "subtitles.mmorpg.corbrase.comete": "Une comète de feu file",
+  "subtitles.mmorpg.corbrase.cri": "Le Corbrase glapit",
+  "subtitles.mmorpg.corbrase.mort": "Le Corbrase s'abat en cendres",
+  "subtitles.mmorpg.corbrase.ambiance": "Le Corbrase jacasse"
 }

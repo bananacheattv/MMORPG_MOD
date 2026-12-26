@@ -33,6 +33,8 @@ public final class FireFamilyFx {
             flame(level, p, 0.25, 0.01, r);
             if (r.nextInt(2) == 0) ember(level, p, 0.3, 0.03, r);
             if (r.nextInt(3) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), p.x, p.y, p.z, 0, 0.02, 0);
+        } else if (s.kind() == FireShotEntity.FEATHER) {
+            if (r.nextInt(2) == 0) ember(level, s.position(), 0.15, 0.0, r);
         } else if (s.kind() == FireShotEntity.LAVA) {                // gouttes de lave qui tombent, fumee noire
             Vec3 p = s.position();
             level.addParticle(FireFamilyRegistry.FLAME.get(), p.x + (r.nextDouble() - 0.5) * 0.3, p.y - 0.1, p.z + (r.nextDouble() - 0.5) * 0.3, 0, -0.06, 0);
@@ -96,6 +98,42 @@ public final class FireFamilyFx {
             if (t % 2 == 0)
                 level.addParticle(FireFamilyRegistry.SMOKE.get(), h.getX() + Math.cos(t) * front, h.getY() + 0.3, h.getZ() + Math.sin(t) * front, 0, 0.04, 0);
         }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Corbrase
+
+    static void corbraseTick(CorbraseEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        if (e.comet()) {                                                       // tout le corps flambe, longue queue de feu
+            Vec3 p = e.chest(1.0F);
+            for (int i = 0; i < 3; i++) flame(level, p, 0.5, 0.02, r);
+            ember(level, p, 0.6, 0.03, r);
+            Vec3 v = e.getDeltaMovement();
+            if (v.lengthSqr() > 0.1) {
+                for (int i = 1; i <= 3; i++) flame(level, p.subtract(v.scale(i * 0.35)), 0.3, 0.0, r);
+                level.addParticle(FireFamilyRegistry.SMOKE.get(), p.x - v.x, p.y - v.y, p.z - v.z, 0, 0.02, 0);
+            }
+        } else if (a == CorbraseAnims.PLUMES) {
+            float ms = e.animMillis(a);
+            if (ms > 200 && ms < 560 && r.nextInt(2) == 0) ember(level, e.chest(1.0F), 0.3, 0.02, r);     // le coeur s'avive
+        } else if (a == CorbraseAnims.PIQUE) {
+            float ms = e.animMillis(a);
+            if (ms > 500 && ms < 900) flame(level, e.beak(1.0F), 0.1, 0.0, r);                              // bec brulant en piquant
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(3) == 0) ember(level, e.wingTip(1.0F, r.nextBoolean()), 0.15, -0.01, r);              // les remiges perdent des braises
+        if (r.nextInt(10) == 0) level.addParticle(FireFamilyRegistry.ASH.get(), e.getX(), e.getY() + 0.2, e.getZ(), 0, -0.02, 0);
+    }
+
+    static void corbraseDeath(CorbraseEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX(), e.getY() + 0.3, e.getZ(), 0, 0.03, 0);
+        if (e.deathTime > 12 && r.nextInt(2) == 0)                                                            // il tombe en cendres
+            level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 0.8, e.getY() + 0.3, e.getZ() + (r.nextDouble() - 0.5) * 0.8, 0, 0.02, 0);
+        if (e.deathTime < 16 && r.nextInt(3) == 0) ember(level, e.chest(1.0F), 0.2, 0.04, r);
     }
 
     // ---------------------------------------------------------------------------------------------- Magmasaure

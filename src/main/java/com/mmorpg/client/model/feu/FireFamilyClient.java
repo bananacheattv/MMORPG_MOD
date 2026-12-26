@@ -2,6 +2,8 @@ package com.mmorpg.client.model.feu;
 
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.feu.DjinnarAnims;
+import com.mmorpg.entity.feu.CorbraseAnims;
+import com.mmorpg.entity.feu.CorbraseEntity;
 import com.mmorpg.entity.feu.MagmasaureAnims;
 import com.mmorpg.entity.feu.MagmasaureEntity;
 import com.mmorpg.entity.feu.FireFamilyRegistry;
@@ -29,12 +31,17 @@ public final class FireFamilyClient {
                 new FireCreatureModel(c.bakeLayer(MagmasaureModel.LAYER), MagmasaureModel.animations(), MagmasaureAnims.LENGTH_TICKS,
                         FireCreatureModel.Move.WALK, "tete", 0.4F),
                 "magmasaure", MagmasaureAnims.COUNT, 1.5F, MagmasaureEntity.RENDER_SCALE));
+        event.registerEntityRenderer(FireFamilyRegistry.CORBRASE.get(), c -> new FireCreatureRenderer<>(c,
+                new FireCreatureModel(c.bakeLayer(CorbraseModel.LAYER), CorbraseModel.animations(), CorbraseAnims.LENGTH_TICKS,
+                        FireCreatureModel.Move.ALERT, "tete", 0.5F),
+                "corbrase", CorbraseAnims.COUNT, 0.4F, CorbraseEntity.RENDER_SCALE));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DjinnarModel.LAYER, DjinnarModel::createBodyLayer);
         event.registerLayerDefinition(MagmasaureModel.LAYER, MagmasaureModel::createBodyLayer);
+        event.registerLayerDefinition(CorbraseModel.LAYER, CorbraseModel::createBodyLayer);
     }
 
     @SubscribeEvent

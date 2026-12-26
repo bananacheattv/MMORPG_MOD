@@ -31,7 +31,9 @@ import java.util.UUID;
  * </ul>
  */
 public class FireHazardEntity extends Entity {
-    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3;
+    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3, TRAIL = 4;
+    /** Trainee de feu laissee au sol par la comete du Corbrase. */
+    public static final int TRAIL_TICKS = 60;
     public static final int LAVA_POOL_TICKS = 110;
     /** Duree de l'onde de choc de l'eruption (de 0 au rayon) ; les geysers jaillissent sur son passage. */
     public static final int QUAKE_TICKS = 14;
@@ -89,6 +91,12 @@ public class FireHazardEntity extends Entity {
         if (kind() == PILLAR && tickCount == PILLAR_DELAY) erupt(level);
         if (kind() == LAVA_POOL) pool(level);
         if (kind() == QUAKE) quake(level);
+        if (kind() == TRAIL && tickCount % 10 == 4 && tickCount < life() - 10) {
+            for (LivingEntity e : victims(level, radius(), 1.2)) {
+                hurt(e, damageMult);
+                FlameCreature.ignite(e, 2.0F);
+            }
+        }
         if (tickCount >= life()) this.discard();
     }
 

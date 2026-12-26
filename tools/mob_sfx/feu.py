@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure.
+"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase.
 
 Signature de la famille : vrai feu enregistre (cheminee, torche, baton de feu, boule de feu), souffles d'air graves pour la
 masse des flammes, craquements de braises, et des voix reelles (rires, rugissements) passees dans un « four » : resonance
@@ -7,7 +7,7 @@ grave et chaude, aigus ternis, legere saturation. Aucune onde synthetique comme 
 """
 import numpy as np
 
-from engine import (body, cut, env, glide, hp, layer, lowshelf, lp, peak, region, sat, scatter, seg, semis, speed, src, swell,
+from engine import (body, cut, env, glide, hit, hp, layer, lowshelf, lp, peak, region, sat, scatter, seg, semis, speed, src, swell,
                     transient, write)  # noqa: F401
 
 STAFF = 'fire-staff-sound-effects/*Fire_Staff %d-Audio.wav'
@@ -235,4 +235,77 @@ def magmasaure(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure}
+# ------------------------------------------------------------------------------------------------ Corbrase
+
+CAWS = ('crow-caw/crow_caw.wav', 'crow/crow.ogg', 'crow/crow_0.ogg')
+
+
+def ember_voice(x):
+    """Voix de corbeau rauque et brulee : grain sature, medium un peu creuse, souffle de braise."""
+    y = sat(peak(hp(x, 300), 1800, 3, 1.2), 2.4)
+    return lp(y, 7000)
+
+
+def cflap(i, st=4.0):
+    """Battement d'aile vif (plus petit qu'un vautour : remonte)."""
+    return hp(semis(hit('dragon-flap-0/*dragonflap.wav', i, maxlen=0.4, delta=0.08), st), 250)
+
+
+def corbrase(rng):
+    m = 'corbrase'
+    for v in range(4):
+        x = layer((0, cflap(v * 2, 3 + v * 0.7), 0), (0.01, ember_pops(rng, 0.15, 12, -16), 0))
+        write(m, f'battement{v + 1}', x, 'detail')
+
+    # croa (3) : vrais croassements, rendus rauques
+    for v, c in enumerate(CAWS):
+        write(m, f'croa{v + 1}', layer((0, ember_voice(semis(src(c), -1 - v * 0.5)), 0)), 'voix')
+
+    # pique : croassement bref, ailes repliees qui sifflent en descendant
+    dive = glide(hp(region('air-whoosh/*whoosh2_0.wav', 0.6, 0.6), 500), 1.3, 0.8)
+    x = layer((0, ember_voice(cut(src(CAWS[0]), 0, 0.3)), -3), (0.1, env(dive, 0.05, 0.3, 0.25), 0))
+    write(m, 'pique', x, 'attaque')
+
+    # bec (2) : coup de bec sec (claquement) + braises
+    for v in range(2):
+        snap = transient(hp(cut(seg('37-hitspunches/*', 2 + v * 9), 0, 0.15), 900), 1.5)
+        x = layer((0, snap, 0), (0.005, cut(staff(7 + v * 4), 0, 0.3), -9), (0.02, ember_pops(rng, 0.25, 18, -10), 0))
+        write(m, f'bec{v + 1}', x, 'impact')
+
+    # plumes : claquement d'ailes puis trois plumes qui sifflent en s'embrasant
+    big = cflap(0, 1.0)
+    whist = layer(*[(0.08 + k * 0.05, hp(speed(src('rpg-sound-pack/*/swing%s.wav' % ('', '2', '3')[k % 3]), 1.6), 1400), -4 - k) for k in range(3)])
+    x = layer((0, big, 0), (0, whist, 0), (0.06, cut(src(RPGF % 3), 0, 0.5), -8))
+    write(m, 'plumes', x, 'attaque')
+
+    # impact (2) : la plume se plante et gresille
+    for v in range(2):
+        x = layer((0, transient(cut(src(RPGF % (4 + v)), 0, 0.35), 1.2), -2), (0.02, ember_pops(rng, 0.3, 16, -9), 0))
+        write(m, f'impact{v + 1}', x, 'impact')
+
+    # embrasement : cri aigu et le corbeau prend feu d'un coup (torche)
+    x = layer((0, ember_voice(semis(src(CAWS[1]), 1)), -2), (0.1, cut(src('flare-ignition/ignition.flac'), 0.3, 0.8), 0),
+              (0.12, cut(src('catching-fire/flame.ogg'), 0, 0.5), -3))
+    write(m, 'embrasement', x, 'charge')
+
+    # comete : la boule de feu file (souffle de flammes rapide qui passe)
+    x = layer((0, cut(src('fireball-1/*.wav'), 0.3, 0.9, 0.005, 0.3), 0), (0, env(roar_fire(0.8, rng, 1.2, 0.9), 0.02, 0.3, 0.45), -3),
+              (0.02, whoosh(rng, 0.6, rise=False, hpf=300), -4))
+    write(m, 'comete', x, 'attaque')
+
+    # cri (2) : croassement de douleur (plus aigu, etrangle)
+    for v in range(2):
+        write(m, f'cri{v + 1}', ember_voice(semis(cut(src(CAWS[v + 1]), 0, 0.4), 3 + v)), 'voix')
+
+    # mort : dernier croassement qui retombe, ailes qui battent mal, s'eteint en souffle
+    x = layer((0, ember_voice(glide(semis(src(CAWS[0]), 0), 1.0, 0.75)), 0), (0.2, scatter(rng, 0.4, [cflap(k, 6) for k in range(3)], 8, -6), 0),
+              (0.5, cut(src('catching-fire/flame.ogg'), 0, 0.5), -10), (0.6, ember_pops(rng, 0.6, 10, -12), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : jacassement de corbeaux (prise reelle) et braises
+    for v in range(2):
+        chat = ember_voice(semis(region('crows-singing/Crows.ogg', 1.0 + v * 4.0, 1.4), -1))
+        write(m, f'ambiance{v + 1}', layer((0, env(chat, 0.02, 1.0, 0.3), 0), (0, ember_pops(rng, 1.3, 6, -16), 0)), 'ambiance')
+
+
+MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase}

@@ -27,7 +27,9 @@ public class FireShotEntity extends ThrowableProjectile {
     /** Boule de lave du Magmasaure : tir en cloche, eclabousse a l'impact et laisse une flaque de lave. */
     public static final int LAVA = 1;
     public static final double LAVA_GRAVITY = 0.05;
-    private static final double[] GRAVITY = {0.0, LAVA_GRAVITY};
+    /** Plume de braise du Corbrase : file presque droit, se plante et brule. */
+    public static final int FEATHER = 2;
+    private static final double[] GRAVITY = {0.0, LAVA_GRAVITY, 0.008};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FireShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -83,6 +85,7 @@ public class FireShotEntity extends ThrowableProjectile {
         }
         if (++life > 80) {
             if (kind() == LAVA) splash((ServerLevel) this.level(), position());
+            else if (kind() == FEATHER) discard();
             else burst((ServerLevel) this.level(), position());
         }
     }
@@ -101,6 +104,7 @@ public class FireShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (this.level() instanceof ServerLevel level) {
             if (kind() == LAVA) splash(level, result.getLocation());
+            else if (kind() == FEATHER) stick(level, result);
             else burst(level, result.getLocation());
         }
     }
@@ -145,6 +149,21 @@ public class FireShotEntity extends ThrowableProjectile {
         pool.setup(owner instanceof LivingEntity o ? o : null, FireHazardEntity.LAVA_POOL, 1.9F, FireHazardEntity.LAVA_POOL_TICKS, 0.3);
         pool.setPos(c.x, gy + 0.02, c.z);
         level.addFreshEntity(pool);
+        this.discard();
+    }
+
+    /** La plume se plante : la cible touchee brule, une gerbe de braises au point d'impact. */
+    private void stick(ServerLevel level, HitResult result) {
+        if (isRemoved()) return;
+        Vec3 c = result.getLocation();
+        level.playSound(null, c.x, c.y, c.z, FireFamilyRegistry.SND_CROW_FEATHER_HIT.get(), SoundSource.HOSTILE, 0.9F, 0.9F + random.nextFloat() * 0.25F);
+        level.sendParticles(FireFamilyRegistry.EMBER.get(), c.x, c.y, c.z, 8, 0.1, 0.1, 0.1, 0.12);
+        level.sendParticles(FireFamilyRegistry.FLAME.get(), c.x, c.y, c.z, 3, 0.1, 0.1, 0.1, 0.02);
+        if (result instanceof EntityHitResult eh && eh.getEntity() instanceof LivingEntity e && FlameCreature.canHurt(getOwner(), e)) {
+            if (getOwner() instanceof LivingEntity o && o.isAlive()) RpgCombat.mobHit(o, e, damageMult);
+            else e.hurt(this.damageSources().magic(), 2.0F);
+            FlameCreature.ignite(e, 2.0F);
+        }
         this.discard();
     }
 }
