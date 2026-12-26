@@ -129,12 +129,32 @@ public final class FireFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOUND_AMBIENT = sound("molossard.ambiance");
     public static final DeferredItem<SpawnEggItem> MOLOSSARD_EGG = ITEMS.registerItem("molossard_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MOLOSSARD.get())));
 
+    // ---------------------------------------------------------------------------------------------- Volcarion (boss)
+    public static final DeferredHolder<EntityType<?>, EntityType<VolcarionEntity>> VOLCARION =
+            ENTITIES.registerEntityType("volcarion", VolcarionEntity::new, MobCategory.MONSTER, b -> b.sized(2.4F, 4.6F).clientTrackingRange(24).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_WAKE = sound("volcarion.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_ROAR = sound("volcarion.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_HAMMER = sound("volcarion.marteau");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_CRASH = sound("volcarion.fracas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_SWEEP = sound("volcarion.balayage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_METEORS = sound("volcarion.meteores");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_METEOR = sound("volcarion.meteore");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_FLOW = sound("volcarion.coulee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_CHEST = sound("volcarion.poitrine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_CATACLYSM = sound("volcarion.cataclysme");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_STEP = sound("volcarion.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_HURT = sound("volcarion.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_DEATH = sound("volcarion.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOSS_AMBIENT = sound("volcarion.ambiance");
+    public static final DeferredItem<SpawnEggItem> VOLCARION_EGG = ITEMS.registerItem("volcarion_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VOLCARION.get())));
+
     static {
         ModEntities.SPAWNABLE.put("djinnar", DJINNAR);
         ModEntities.SPAWNABLE.put("magmasaure", MAGMASAURE);
         ModEntities.SPAWNABLE.put("corbrase", CORBRASE);
         ModEntities.SPAWNABLE.put("serpyre", SERPYRE);
         ModEntities.SPAWNABLE.put("molossard", MOLOSSARD);
+        ModEntities.SPAWNABLE.put("volcarion", VOLCARION);
     }
 
     private FireFamilyRegistry() {
@@ -181,6 +201,13 @@ public final class FireFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .build());
+        event.put(VOLCARION.get(), com.mmorpg.entity.boss.RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2600)
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.ARMOR, 10)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
         event.put(CORBRASE.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 22)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
@@ -196,6 +223,7 @@ public final class FireFamilyRegistry {
             event.accept(CORBRASE_EGG.get());
             event.accept(SERPYRE_EGG.get());
             event.accept(MOLOSSARD_EGG.get());
+            event.accept(VOLCARION_EGG.get());
         }
     }
 }

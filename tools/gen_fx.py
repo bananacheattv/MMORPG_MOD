@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Textures des effets visuels des competences (assets/mmorpg/textures/fx/).
 
+PERIME : remplace par tools/gen_fx_hd.py (textures HD). Ne pas relancer, il ecraserait les textures HD.
+
 Les effets lumineux sont dessines en blanc (la couleur vient des sommets) avec un rendu additif :
 le noir/transparent ne s'affiche pas, le blanc brille. Les textures 'shard' et 'rock' sont colorees.
 """

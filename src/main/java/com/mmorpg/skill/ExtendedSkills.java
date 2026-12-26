@@ -66,7 +66,6 @@ final class ExtendedSkills {
                     if (!judge && hits > 0) RpgPlayers.healPercent(p, .03 * Math.min(5, hits));
                     Fx.spawn(level, judge ? FxKind.SHOCKWAVE : FxKind.RING, center, s.radius, color, 20);
                     if (judge) Fx.spawn(level, FxKind.CRACKS, center, s.radius * 0.8, 0xFFC040, 26);
-                    level.sendParticles(ParticleTypes.SWEEP_ATTACK, center.x, center.y + 1, center.z, 5, s.radius * 0.4, 0.1, s.radius * 0.4, 0);
                 });
             }
             case "souffle_draconique", "implosion" -> {

@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -83,11 +82,11 @@ public class SpellProjectileRenderer extends EntityRenderer<SpellProjectile, Spe
 
     private static void lightningOrb(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
         orb(s, ps, out, cam, 0xA8D8FF, 0xFFFFFF, 0.6f, 0x6090FF);
-        out.submitCustomGeometry(ps, RenderTypes.lightning(), (p, b) -> {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BEAM), (p, b) -> {
             RandomSource r = RandomSource.create(s.seed * 13L + (int) s.age);
             for (int i = 0; i < 3; i++) {
                 Vector3f end = new Vector3f(r.nextFloat() - 0.5f, r.nextFloat() - 0.5f, r.nextFloat() - 0.5f).normalize().mul(0.7f);
-                FxDraw.bolt(b, p, cam, new Vector3f(), end, r.nextLong(), 0.05f, FxDraw.col(0x80C0FF, 0.9f), FxDraw.col(0xFFFFFF, 1));
+                FxDraw.bolt(b, p, cam, new Vector3f(), end, r.nextLong(), 0.1f, FxDraw.col(0x80C0FF, 0.9f), FxDraw.col(0xFFFFFF, 1));
             }
         });
     }

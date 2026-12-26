@@ -26,12 +26,15 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
     private static final Identifier RUNES = MMORPG.id("textures/entity/necrith/runes.png");
     private static final Identifier SPIKE = MMORPG.id("textures/entity/necrith/pointe.png");
     private static final Identifier NOVA = MMORPG.id("textures/entity/necrith/nova.png");
+    private static final Identifier BEACON = MMORPG.id("textures/entity/javelith/balise.png");
+    private static final Identifier SLASH = MMORPG.id("textures/entity/fendith/taillade.png");
+    private static final Identifier VORTEX = MMORPG.id("textures/entity/fendith/vortex.png");
     private static final Identifier PIC = MMORPG.id("textures/entity/golith/pic.png");
     private static final Identifier WAVE = MMORPG.id("textures/entity/golith/onde.png");
 
     public static class State extends EntityRenderState {
         int kind, life, seed;
-        float yaw;
+        float yaw, pitch;
         float radius, age;
     }
 
@@ -58,6 +61,7 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         s.age = e.tickCount + partial;
         s.seed = e.getId();
         s.yaw = e.getYRot();
+        s.pitch = e.getXRot();
     }
 
     @Override
@@ -66,6 +70,9 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         else if (s.kind == EndHazardEntity.RIFT) rift(s, ps, out);
         else if (s.kind == EndHazardEntity.NOVA) nova(s, ps, out);
         else if (s.kind == EndHazardEntity.SHOCK) shock(s, ps, out);
+        else if (s.kind == EndHazardEntity.BEACON) beacon(s, ps, out);
+        else if (s.kind == EndHazardEntity.SLASH) slash(s, ps, out);
+        else if (s.kind == EndHazardEntity.VORTEX) vortex(s, ps, out);
         else if (s.kind == EndHazardEntity.SPIKE_LINE) spikeLine(s, ps, out);
         super.submit(s, ps, out, camera);
     }
@@ -176,5 +183,49 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
                 FxDraw.ground(b, p, dx * d, 0.05F, dz * d, 0.7F, 0, FxDraw.col(EndShotRenderer.VOID, 0.35F * fade));
             }
         });
+    }
+
+    /** Balise : javelot fiche dans le sol (incline selon sa chute), cercle a fleches qui tourne et palpite. */
+    private void beacon(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+        float yaw = s.yaw * Mth.DEG_TO_RAD, pitch = Mth.clamp(s.pitch, 35.0F, 85.0F) * Mth.DEG_TO_RAD;
+        Vector3f dir = new Vector3f(-Mth.sin(yaw) * Mth.cos(pitch), -Mth.sin(pitch), Mth.cos(yaw) * Mth.cos(pitch));
+        if (fade > 0.05F) EndShotRenderer.drawJavelin(ps, out, dir, -0.45F, 1.5F, 0.16F);
+        float pulse = 0.75F + 0.25F * Mth.sin(t * 0.6F);
+        out.submitCustomGeometry(ps, FxDraw.additive(BEACON), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * open, t * 0.08F, FxDraw.col(0xFFFFFF, pulse * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.3F * open, 0, FxDraw.col(EndShotRenderer.VOID, 0.35F * fade)));
+    }
+
+    /**
+     * Taillade : croissant de neant devant le Fendith, dans un plan incline de pitch degres autour de sa direction ; il se
+     * deploie d'un bout a l'autre en 2 ticks puis s'efface en s'elargissant.
+     */
+    private void slash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD, roll = s.pitch * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        Vector3f side = new Vector3f(Mth.cos(yaw), 0, Mth.sin(yaw));
+        Vector3f e2 = new Vector3f(side).mul(Mth.cos(roll)).add(0, Mth.sin(roll), 0);
+        float sweep = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / (s.life - 2.0F), 0.0F, 1.0F);
+        boolean rev = s.radius < 0;
+        float r = Math.abs(s.radius) * (1.0F + 0.12F * (1 - fade));
+        float span = 1.5F, a0 = rev ? span : -span, a1 = a0 + (rev ? -2 * span : 2 * span) * sweep;
+        float lo = Math.min(a0, a1), hi = Math.max(a0, a1);
+        if (hi - lo < 0.05F) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(SLASH), (p, b) ->
+                FxDraw.arc(b, p, new Vector3f(0, 0, 0), fwd, e2, r * 0.45F, r, lo, hi, 14, FxDraw.col(0xFFFFFF, fade)));
+    }
+
+    /** Vortex : deux couches de spirale qui tournent vite en sens contraire, halo violet. */
+    private void vortex(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 3.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float r = s.radius * open;
+        out.submitCustomGeometry(ps, FxDraw.additive(VORTEX), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.08F, 0, r, -t * 0.9F, FxDraw.col(0xFFFFFF, fade));
+            FxDraw.ground(b, p, 0, 1.0F, 0, r * 0.85F, -t * 1.2F + 1.0F, FxDraw.col(0xFFFFFF, 0.6F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.09F, 0, r * 1.2F, 0, FxDraw.col(EndShotRenderer.VOID, 0.35F * fade)));
     }
 }

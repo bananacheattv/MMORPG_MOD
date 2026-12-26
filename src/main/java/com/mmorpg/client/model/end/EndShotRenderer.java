@@ -22,6 +22,8 @@ import java.util.List;
 public class EndShotRenderer extends EntityRenderer<EndShotEntity, EndShotRenderer.State> {
     private static final Identifier ORB = MMORPG.id("textures/entity/dracith/boule.png");
     private static final Identifier ROCK = MMORPG.id("textures/entity/golith/rocher.png");
+    private static final Identifier JAVELIN = MMORPG.id("textures/entity/javelith/javelot.png");
+    private static final Identifier SHARD = MMORPG.id("textures/entity/javelith/eclat.png");
     private static final Identifier SEEKER = MMORPG.id("textures/entity/necrith/orbe.png");
     static final int VOID = 0xB04EE6, PALE = 0xF6DCFF, DEEP = 0x4F0E78;
 
@@ -62,6 +64,8 @@ public class EndShotRenderer extends EntityRenderer<EndShotEntity, EndShotRender
         if (s.kind == EndShotEntity.ORB) orb(s, ps, out, cam);
         else if (s.kind == EndShotEntity.SEEKER) seeker(s, ps, out, cam);
         else if (s.kind == EndShotEntity.BOULDER) boulder(s, ps, out);
+        else if (s.kind == EndShotEntity.JAVELIN || s.kind == EndShotEntity.BEACON) javelin(s, ps, out, cam);
+        else if (s.kind == EndShotEntity.SHARD) shard(s, ps, out, cam);
         super.submit(s, ps, out, camera);
     }
 
@@ -117,5 +121,47 @@ public class EndShotRenderer extends EntityRenderer<EndShotEntity, EndShotRender
             }
         });
         ps.popPose();
+    }
+
+    /** Javelot (et balise) : deux quads croises le long de la course, pointe devant ; trainee de neant derriere. */
+    private void javelin(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        drawJavelin(ps, out, s.dir, 0.0F, 1.5F, 0.16F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, s.dir.x * 0.75F, s.dir.y * 0.75F, s.dir.z * 0.75F, 0.35F, 0, FxDraw.col(PALE, 0.8F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, c, 0.12F * k0, 0.12F * k1, 0, 1, FxDraw.col(VOID, 0.5F * k0), FxDraw.col(DEEP, 0.3F * k1));
+            }
+        });
+    }
+
+    /** Javelot de longueur len centre sur offset le long de dir (pointe vers +dir). */
+    static void drawJavelin(PoseStack ps, SubmitNodeCollector out, Vector3f dir, float offset, float len, float w) {
+        Vector3f d = new Vector3f(dir).normalize();
+        Vector3f side = new Vector3f(d).cross(0, 1, 0);
+        if (side.lengthSquared() < 1.0E-4F) side.set(1, 0, 0);
+        side.normalize();
+        Vector3f up = new Vector3f(side).cross(d).normalize();
+        Vector3f tip = new Vector3f(d).mul(offset + len / 2), tail = new Vector3f(d).mul(offset - len / 2);
+        out.submitCustomGeometry(ps, FxDraw.translucent(JAVELIN), (p, b) -> {
+            for (Vector3f n : new Vector3f[]{side, up}) {
+                Vector3f o = new Vector3f(n).mul(w);
+                FxDraw.quad(b, p, new Vector3f(tail).sub(o), new Vector3f(tail).add(o), new Vector3f(tip).add(o), new Vector3f(tip).sub(o), 0, 0, 1, 1, 0xFFFFFFFF);
+            }
+        });
+    }
+
+    /** Eclat de cristal : losange qui tourne, halo. */
+    private void shard(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.45F, 0, FxDraw.col(VOID, 0.6F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, c, 0.1F * k0, 0.1F * k1, 0, 1, FxDraw.col(PALE, 0.4F * k0), FxDraw.col(VOID, 0.2F * k1));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SHARD), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.28F, s.ageInTicks * 0.6F, 0xFFFFFFFF));
     }
 }
