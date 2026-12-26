@@ -181,6 +181,7 @@ def build(c, T, h, w):
                 base = int(round(np.median(hs)))
                 houses.house(c, fx, base, fz, rot, seed, roof=rng.choice(roofs))
                 lots.add(*fp)
+                garden(c, fx, fz, rot, W, D, g, seed + 7)
                 report["maisons"] += 1
     # ---------------- lanternes le long des rues
     for pts, width in STREETS:
@@ -198,6 +199,17 @@ def build(c, T, h, w):
                     if gg is not None and c.is_air(px, gg + 1, pz) and not wet(px, pz) and lots.free(px, pz, px, pz, 0):
                         houses.lamp_post(c, px, gg, pz)
                         break
+    # ---------------- moulin, ruine, autel de carrefour
+    for name, (x, z, fn, r) in {"Moulin": (206, 272, windmill, 7), "Tour en ruine": (176, 440, ruined_tower, 12),
+                                "Autel du carrefour": (130, 104, shrine, 3)}.items():
+        if lots.free(x - r, z - r, x + r, z + r, 2):
+            gg = g(x, z)
+            if fn is shrine:
+                fn(c, x, gg, z)
+            else:
+                fn(c, x, gg, z, 31)
+            lots.add(x - r, z - r, x + r, z + r)
+            report["lieux"].append((name, x, gg, z))
     # ---------------- quais
     houses.dock(c, 374, 282, 386, 290, int(w[286 - c.z0, 380 - c.x0]) + 1 if w[286 - c.z0, 380 - c.x0] > -900 else g(380, 286) + 1)
     # ---------------- champs autour du village
@@ -285,34 +297,174 @@ def chapel(c, cx, ground, cz):
 
 
 def bridge(c, ends, w, h):
-    """Pont de pierre en dos d'ane avec parapets et lanternes."""
+    """Pont de pierre en dos d'ane : rampes posees sur les berges, arches et piles dans l'eau, parapets, lanternes."""
     (x1, z1), (x2, z2) = ends
-    L = x2 - x1
-    wl = max(int(w[z1 - c.z0, x] ) for x in range(x1, x2 + 1) if 0 <= x - c.x0 < c.n)
-    gl = max(int(h[z1 - c.z0, x1 - c.x0]), int(h[z1 - c.z0, x2 - c.x0 - 1]) if x2 - c.x0 - 1 < c.n else 0)
-    base = max(wl + 3, gl)
-    for i, x in enumerate(range(x1, x2 + 1)):
-        t = i / max(1, L)
-        y = base + round(3 * math.sin(math.pi * t))
+    row = z1 - c.z0
+    def gl(x):
+        return int(h[row, x - c.x0])
+    wet = [x for x in range(x1, x2 + 1) if w[row, x - c.x0] >= h[row, x - c.x0]]
+    if not wet:
+        return
+    a, b = wet[0] - 3, wet[-1] + 3                  # culees sur la terre ferme
+    wl = max(int(w[row, x - c.x0]) for x in wet)
+    top = max(wl + 4, gl(a) + 1, gl(b) + 1)
+    span = b - a
+    # rampes d'acces : de la route (sol) jusqu'au tablier
+    ramp_a = max(1, (top - gl(a)) * 3)
+    ramp_b = max(1, (top - gl(b)) * 3)
+    xs = range(a - ramp_a, b + ramp_b + 1)
+    for x in xs:
+        half = False
+        if x < a:
+            fy = gl(a - ramp_a) + (top - gl(a - ramp_a)) * (x - (a - ramp_a)) / ramp_a
+            y, half = int(fy), (fy - int(fy)) >= 0.5
+        elif x > b:
+            fy = top - (top - gl(b + ramp_b)) * (x - b) / ramp_b
+            y, half = int(fy), (fy - int(fy)) >= 0.5
+        else:
+            t = (x - a) / max(1, span)
+            y = top + round(2 * math.sin(math.pi * t))
         for dz in range(-3, 4):
             z = z1 + dz
             edge = abs(dz) == 3
-            c.set(x, y, z, "minecraft:stone_bricks" if not edge else "minecraft:mossy_stone_bricks")
-            c.set(x, y - 1, z, "minecraft:stone_brick_stairs[facing=north,half=top,shape=straight,waterlogged=false]" if dz == -3 else
-                  "minecraft:stone_brick_stairs[facing=south,half=top,shape=straight,waterlogged=false]" if dz == 3 else "minecraft:stone_bricks")
-            for yy in range(y + 1, y + 4):
+            ground = gl(x) if 0 <= x - c.x0 < c.n else y
+            for yy in range(min(ground, y) + 1, y):      # remblai sous les rampes
+                if x < a or x > b:
+                    c.set(x, yy, z, "minecraft:stone_bricks")
+            c.set(x, y, z, "minecraft:polished_andesite" if dz == 0 else ("minecraft:mossy_stone_bricks" if edge else "minecraft:stone_bricks"))
+            for yy in range(y + 1, y + 5):
                 if not edge:
                     c.set(x, yy, z, "minecraft:air")
+            if half and not edge:
+                c.set(x, y + 1, z, "minecraft:stone_brick_slab[type=bottom,waterlogged=false]")
             if edge:
                 c.set(x, y + 1, z, "minecraft:stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
-            elif dz == 0 or abs(dz) == 1:
-                c.set(x, y, z, "minecraft:polished_andesite" if dz == 0 else "minecraft:stone_bricks")
-        if i % 11 == 0:
-            for dz in (-3, 3):
-                c.set(x, y + 1, z1 + dz, "minecraft:stone_bricks")
-                c.set(x, y + 2, z1 + dz, houses.lantern(False))
-        if i % 17 == 8:   # piles
-            for dz in range(-3, 4):
-                for yy in range(y - 12, y - 1):
-                    if c.get(x, yy, z1 + dz).startswith(("minecraft:water", "minecraft:air", "minecraft:sand", "minecraft:gravel", "minecraft:clay")):
-                        c.set(x, yy, z1 + dz, "minecraft:stone_bricks")
+        if a <= x <= b:
+            for dz in (-3, 3):     # arcs sous le tablier
+                c.set(x, y - 1, z1 + dz, f"minecraft:stone_brick_stairs[facing={'north' if dz < 0 else 'south'},half=top,shape=straight,waterlogged=false]")
+            if (x - a) % 8 == 0:   # piles
+                for dz in range(-3, 4):
+                    for yy in range(int(h[row, x - c.x0]) - 1, y):
+                        c.set(x, yy, z1 + dz, "minecraft:stone_bricks" if abs(dz) < 3 else "minecraft:mossy_stone_bricks")
+                for dz in (-3, 3):
+                    c.set(x, y + 1, z1 + dz, "minecraft:stone_bricks")
+                    c.set(x, y + 2, z1 + dz, houses.lantern(False))
+
+
+def windmill(c, cx, ground, cz, seed):
+    """Moulin a vent : base en pierre, corps en bois, toit vert, quatre ailes toilees face a l'est."""
+    rng = random.Random(seed)
+    for y in range(-4, 16):
+        R = 4.4 if y < 9 else 3.6
+        for dx in range(-5, 6):
+            for dz in range(-5, 6):
+                d = math.hypot(dx, dz)
+                if d <= R:
+                    if d > R - 1.0 or y <= 0:
+                        if y < 9:
+                            b = rng.choice(["minecraft:cobblestone", "minecraft:stone_bricks", "minecraft:mossy_cobblestone"])
+                        else:
+                            b = "minecraft:spruce_planks" if (dx + dz) % 4 else "mmorpg:bois_ancien"
+                        c.set(cx + dx, ground + y, cz + dz, b)
+                    else:
+                        c.set(cx + dx, ground + y, cz + dz, "minecraft:air")
+    for y in (5, 12):
+        c.set(cx + 4, ground + y, cz, houses.pane())
+        c.set(cx - 4, ground + y, cz, houses.pane())
+    c.set(cx, ground + 1, cz - 4, houses.door("north", "lower"))
+    c.set(cx, ground + 2, cz - 4, houses.door("north", "upper"))
+    for k in range(6):
+        rr = 4.6 - k * 0.8
+        for dx in range(-5, 6):
+            for dz in range(-5, 6):
+                d = math.hypot(dx, dz)
+                if rr - 1.1 < d <= rr:
+                    c.set(cx + dx, ground + 16 + k, cz + dz, "mmorpg:tuile_sylve")
+    hub = (cx + 5, ground + 13, cz)
+    c.set(*hub, "mmorpg:bois_ancien")
+    c.set(cx + 4, ground + 13, cz, "minecraft:spruce_log[axis=x]")
+    for ang in (45, 135, 225, 315):
+        ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        for s in range(1, 11):
+            y, z = hub[1] + round(sa * s), hub[2] + round(ca * s)
+            c.set(hub[0], y, z, "minecraft:spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]")
+            if s >= 3:
+                for o in (1, 2):
+                    yy, zz = y + round(ca * o), z - round(sa * o)
+                    if c.is_air(hub[0], yy, zz):
+                        c.set(hub[0], yy, zz, "minecraft:white_wool")
+
+
+def ruined_tower(c, cx, ground, cz, seed):
+    """Tour en ruine sur une butte : murs effondres, gravats, lierre, cristal eteint."""
+    rng = random.Random(seed)
+    R = 5
+    for y in range(-3, 18):
+        for dx in range(-R - 1, R + 2):
+            for dz in range(-R - 1, R + 2):
+                d = math.hypot(dx, dz)
+                if R - 1.2 < d <= R + 0.3:
+                    ang = math.atan2(dz, dx)
+                    broken = 4 + 12 * (0.5 + 0.5 * math.sin(ang * 2 + seed)) + rng.random() * 3
+                    if y < broken:
+                        b = rng.choice(["minecraft:stone_bricks", "minecraft:mossy_stone_bricks", "minecraft:cracked_stone_bricks",
+                                        "minecraft:mossy_stone_bricks", "minecraft:andesite"])
+                        c.set(cx + dx, ground + y, cz + dz, b)
+                elif d <= R - 1.2 and y >= 1:
+                    c.set(cx + dx, ground + y, cz + dz, "minecraft:air")
+    for _ in range(40):
+        a = rng.random() * math.tau
+        rr = R + 1 + rng.random() * 5
+        x, z = cx + round(math.cos(a) * rr), cz + round(math.sin(a) * rr)
+        c.set(x, ground + 1, z, rng.choice(["minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:stone_brick_slab[type=bottom,waterlogged=false]",
+                                            "minecraft:cracked_stone_bricks"]))
+    c.set(cx, ground + 1, cz, "minecraft:chiseled_stone_bricks")
+    c.set(cx, ground + 2, cz, "mmorpg:cristal_arcane")
+    for y in range(2, 8):
+        if rng.random() < 0.7:
+            c.set(cx - R + 1, ground + y, cz, "minecraft:vine[east=false,north=false,south=false,up=false,west=true]")
+
+
+def shrine(c, cx, ground, cz):
+    """Petit autel de carrefour : socle de pierre, cristal azur, lanternes, fleurs."""
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            c.set(cx + dx, ground, cz + dz, "minecraft:stone_bricks" if max(abs(dx), abs(dz)) < 2 else "minecraft:mossy_stone_bricks")
+    c.set(cx, ground + 1, cz, "minecraft:chiseled_stone_bricks")
+    c.set(cx, ground + 2, cz, "mmorpg:pierre_azur")
+    c.set(cx, ground + 3, cz, "mmorpg:cristal_azur")
+    for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+        c.set(cx + dx, ground + 1, cz + dz, "minecraft:stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
+        c.set(cx + dx, ground + 2, cz + dz, houses.lantern(False))
+    for dx, dz, f in ((-1, 0, "minecraft:cornflower"), (1, 0, "minecraft:azure_bluet"), (0, 1, "minecraft:lily_of_the_valley")):
+        c.set(cx + dx, ground + 1, cz + dz, f)
+
+
+def garden(c, fx, fz, rot, W, D, g, seed):
+    """Potager clos derriere une maison."""
+    from gen.build import Frame
+    rng = random.Random(seed)
+    F = Frame(c, fx, 0, fz, rot)
+    gw = W // 2
+    for u in range(-gw, gw + 1):
+        for v in range(D + 1, D + 6):
+            x, z = F.xz(u, v)
+            gg = g(x, z)
+            if gg is None:
+                return
+            edge = abs(u) == gw or v == D + 5
+            for y in range(gg + 1, gg + 4):
+                if not c.is_air(x, y, z) and not c.get(x, y, z).startswith(("minecraft:short_grass", "minecraft:tall_grass", "minecraft:poppy")):
+                    break
+            else:
+                if edge:
+                    c.set(x, gg + 1, z, "minecraft:oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]")
+                elif (u + v) % 3 == 0:
+                    c.set(x, gg, z, "minecraft:farmland[moisture=7]")
+                    c.set(x, gg + 1, z, rng.choice(["minecraft:carrots[age=7]", "minecraft:beetroots[age=3]", "minecraft:potatoes[age=7]"]))
+                elif rng.random() < 0.25:
+                    c.set(x, gg + 1, z, rng.choice(["minecraft:rose_bush[half=lower]", "minecraft:composter[level=4]", "minecraft:peony[half=lower]",
+                                                    "minecraft:hay_block[axis=y]", "minecraft:barrel[facing=up,open=false]"]))
+                    top = c.get(x, gg + 1, z)
+                    if "half=lower" in top:
+                        c.set(x, gg + 2, z, top.replace("lower", "upper"))

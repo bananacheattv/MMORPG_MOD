@@ -77,66 +77,96 @@ FLOWERS = ["minecraft:poppy", "minecraft:dandelion", "minecraft:oxeye_daisy", "m
            "minecraft:azure_bluet", "minecraft:allium", "minecraft:lily_of_the_valley"]
 
 
+def boulder(c, x, y, z, rng):
+    r = rng.choice((1, 1, 2, 2, 3))
+    mats = ["minecraft:stone", "minecraft:andesite", "minecraft:mossy_cobblestone", "minecraft:cobblestone", "minecraft:tuff"]
+    for dx in range(-r, r + 1):
+        for dy in range(-1, r + 1):
+            for dz in range(-r, r + 1):
+                if (dx * dx + (dy * 1.4) ** 2 + dz * dz) <= r * r + 0.5 and rng.random() > 0.1:
+                    c.set(x + dx, y + dy, z + dz, rng.choice(mats))
+
+
+def fallen_log(c, x, y, z, rng, wood="oak"):
+    L = rng.randint(4, 7)
+    axis = rng.choice("xz")
+    for i in range(L):
+        xx, zz = (x + i, z) if axis == "x" else (x, z + i)
+        if c.is_air(xx, y, zz):
+            c.set(xx, y, zz, f"minecraft:{wood}_log[axis={axis}]")
+            if rng.random() < 0.3 and c.is_air(xx, y + 1, zz):
+                c.set(xx, y + 1, zz, rng.choice(["minecraft:moss_carpet", "minecraft:brown_mushroom", "minecraft:red_mushroom"]))
+
+
 def scatter(c, T, h, w, forbid, region_key="START", seed=5):
-    """Forets et herbes selon le bruit ; forbid : masque [z, x] des zones construites/routes."""
+    """Bosquets, prairies fleuries, rochers, souches ; forbid : masque [z, x] des zones construites/routes."""
     from gen.terrain import KEYS
     n = c.n
     X, Z = T.crop(T.X), T.crop(T.Z)
     reg = T.crop(T.region)
     slope = np.maximum(np.abs(np.gradient(T.crop(T.height), axis=0)), np.abs(np.gradient(T.crop(T.height), axis=1)))
-    dens = fbm(X, Z, 260, 3, seed) * 2.1 + 0.15 * fbm(X, Z, 50, 2, seed + 1)
+    forest = np.clip(fbm(X, Z, 260, 3, seed) * 2.1, -1, 1)
+    grove = np.clip(fbm(X, Z, 70, 2, seed + 40) * 2.1, -1, 1)
     r = rand01(X.astype(np.int64), Z.astype(np.int64), seed + 9)
     r2 = rand01(X.astype(np.int64), Z.astype(np.int64), seed + 19)
-    dry = (w <= h) & ~forbid & (slope < 1.5)
+    dry = (w <= h) & ~forbid & (slope < 1.6)
     start = (reg == KEYS.index("START")) & dry
     acid = (reg == KEYS.index("ACID")) & dry
-    # arbres (grille jitter 1 sur ~ densite)
-    p_tree = np.clip((dens - 0.05) * 0.06, 0, 0.05) + 0.0012
+    woods = np.clip((forest - 0.05) / 0.3, 0, 1)
+    p_tree = 0.0007 + woods * 0.045 + np.clip(grove - 0.55, 0, 1) * 0.06
     trees = start & (r < p_tree)
-    zs, xs = np.nonzero(trees)
-    for lz, lx in zip(zs, xs):
+    for lz, lx in zip(*np.nonzero(trees)):
         x, z, y = c.x0 + int(lx), c.z0 + int(lz), int(h[lz, lx]) + 1
         rng = random.Random(x * 73856093 ^ z * 19349663)
-        if not c.is_air(x, y, z):
+        if not c.is_air(x, y, z) or not c.is_air(x + 1, y + 2, z) or not c.is_air(x - 1, y + 2, z):
             continue
         kind = r2[lz, lx]
-        if dens[lz, lx] > 0.55 and kind < 0.35:
-            oak(c, x, y, z, rng, "dark_oak" if kind < 0.1 else "oak", big=True)
-        elif kind < 0.55:
+        deep = woods[lz, lx] > 0.6
+        if deep and kind < 0.25:
+            oak(c, x, y, z, rng, "dark_oak" if kind < 0.08 else "oak", big=True)
+        elif kind < 0.5:
             oak(c, x, y, z, rng)
-        elif kind < 0.85:
+        elif kind < 0.8:
             birch(c, x, y, z, rng)
         else:
             spruce(c, x, y, z, rng)
         c.set(x, y - 1, z, "minecraft:dirt")
-    acid_trees = acid & (r < 0.004)
-    for lz, lx in zip(*np.nonzero(acid_trees)):
+    for lz, lx in zip(*np.nonzero(acid & (r < 0.004))):
         x, z, y = c.x0 + int(lx), c.z0 + int(lz), int(h[lz, lx]) + 1
         rng = random.Random(x * 7 ^ z * 13)
         oak(c, x, y, z, rng, "mangrove" if rng.random() < 0.5 else "dark_oak")
-    # buissons, herbes, fleurs
-    b = start & (r > 0.995) & (dens > -0.2)
-    for lz, lx in zip(*np.nonzero(b)):
+    # rochers, souches, buissons
+    for lz, lx in zip(*np.nonzero(start & (r > 0.9993))):
+        x, z, y = c.x0 + int(lx), c.z0 + int(lz), int(h[lz, lx])
+        boulder(c, x, y, z, random.Random(x * 31 + z))
+    for lz, lx in zip(*np.nonzero(start & (r2 < 0.0012) & (woods > 0.3))):
+        x, z, y = c.x0 + int(lx), c.z0 + int(lz), int(h[lz, lx]) + 1
+        fallen_log(c, x, y, z, random.Random(x ^ z * 7), "oak" if (x + z) % 3 else "birch")
+    for lz, lx in zip(*np.nonzero(start & (r > 0.9965) & (r <= 0.9993) & ((woods > 0.2) | (r2 > 0.6)))):
         x, z, y = c.x0 + int(lx), c.z0 + int(lz), int(h[lz, lx]) + 1
         if c.is_air(x, y, z):
-            bush(c, x, y, z, random.Random(x ^ z * 31))
-    grass = (start | acid) & (r > 0.45) & (r < 0.80)
-    flowers = start & (r2 > 0.965) & (fbm(X, Z, 70, 2, seed + 3) > 0.05)
-    tall = start & (r > 0.80) & (r < 0.86)
-    for mask, kind in ((grass, "g"), (flowers, "f"), (tall, "t")):
-        for lz, lx in zip(*np.nonzero(mask)):
-            x, z, y = c.x0 + int(lx), c.z0 + int(lz), int(h[lz, lx]) + 1
-            if not c.is_air(x, y, z):
-                continue
-            under = c.get(x, y - 1, z)
-            if not under.startswith(("minecraft:grass_block", "minecraft:moss_block", "minecraft:podzol", "minecraft:coarse_dirt")):
-                continue
-            if under.startswith("minecraft:coarse_dirt") and kind != "g":
-                continue
-            if kind == "g":
-                c.set(x, y, z, "minecraft:short_grass")
-            elif kind == "f":
-                c.set(x, y, z, FLOWERS[int(r[lz, lx] * 1000) % len(FLOWERS)])
-            elif c.is_air(x, y + 1, z):
-                c.set(x, y, z, "minecraft:tall_grass[half=lower]")
-                c.set(x, y + 1, z, "minecraft:tall_grass[half=upper]")
+            bush(c, x, y, z, random.Random(x ^ z * 31), "oak" if (x * z) % 4 else "azalea")
+    # sous-bois et prairies
+    flower_patch = fbm(X, Z, 28, 2, seed + 3)
+    ftype = (np.clip(fbm(X, Z, 55, 1, seed + 4) * 2.1 + 1, 0, 1.999) / 2 * len(FLOWERS)).astype(int)
+    for lz, lx in zip(*np.nonzero(start | acid)):
+        x, z = c.x0 + int(lx), c.z0 + int(lz)
+        y = int(h[lz, lx]) + 1
+        if not c.is_air(x, y, z):
+            continue
+        under = c.get(x, y - 1, z)
+        if not under.startswith(("minecraft:grass_block", "minecraft:moss_block", "minecraft:podzol")):
+            continue
+        rv, rv2 = r[lz, lx], r2[lz, lx]
+        wd = woods[lz, lx]
+        if wd > 0.4 and rv2 > 0.9:
+            c.set(x, y, z, "minecraft:fern" if rv2 < 0.97 else ("minecraft:brown_mushroom" if rv2 < 0.985 else "minecraft:sweet_berry_bush[age=3]"))
+        elif flower_patch[lz, lx] > 0.18 and rv2 > 0.82 and wd < 0.3:
+            c.set(x, y, z, FLOWERS[ftype[lz, lx]])
+        elif rv2 > 0.985:
+            c.set(x, y, z, FLOWERS[int(rv * 997) % len(FLOWERS)])
+        elif 0.4 < rv < 0.78:
+            c.set(x, y, z, "minecraft:short_grass")
+        elif 0.78 <= rv < 0.84 and c.is_air(x, y + 1, z):
+            c.set(x, y, z, "minecraft:tall_grass[half=lower]")
+            c.set(x, y + 1, z, "minecraft:tall_grass[half=upper]")

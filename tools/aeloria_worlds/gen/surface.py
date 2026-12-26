@@ -49,9 +49,11 @@ def lay(canvas, T):
     # details de surface
     rnd = rand01(X.astype(np.int64), Z.astype(np.int64), 77)
     start = reg == KEYS.index("START")
-    patch = fbm(X, Z, 40, 2, 78)
-    top[start & (patch > 0.28) & (slope < 1.2) & (w <= h)] = P("minecraft:coarse_dirt")
-    top[start & (patch < -0.33) & (slope < 1.2) & (w <= h)] = P("minecraft:podzol[snowy=false]")
+    patch = fbm(X, Z, 16, 2, 78)
+    forest = fbm(X, Z, 260, 3, 5) * 2.1
+    top[start & (patch > 0.4) & (rnd < 0.55) & (slope < 1.2) & (w <= h)] = P("minecraft:coarse_dirt")
+    top[start & (forest > 0.3) & (rnd < 0.3) & (w <= h)] = P("minecraft:podzol[snowy=false]")
+    top[start & (forest > 0.3) & (rnd > 0.93) & (w <= h)] = P("minecraft:moss_block")
     top[river & (rnd < 0.25)] = P("minecraft:sand")
     top[river & (rnd > 0.85)] = P("minecraft:clay")
     bank = (~river) & (np.abs(h - np.where(T.crop(T.water) > -900, w, -999)) <= 1) & (w > -900)

@@ -44,7 +44,7 @@ def main(world):
     # zones interdites a la vegetation : lots, routes, Aetherfall (chantier de la ville principale)
     forbid = T.crop(T.road_mask).copy()
     for x1, z1, x2, z2 in lots.rects:
-        forbid[max(0, z1 - 2 - z0):max(0, z2 + 3 - z0), max(0, x1 - 2 - x0):max(0, x2 + 3 - x0)] = True
+        forbid[max(0, z1 - 6 - z0):max(0, z2 + 7 - z0), max(0, x1 - 6 - x0):max(0, x2 + 7 - x0)] = True
     X, Z = T.crop(T.X), T.crop(T.Z)
     forbid |= np.hypot(X, Z) < 150
     vegetation.scatter(c, T, h, w, forbid)
