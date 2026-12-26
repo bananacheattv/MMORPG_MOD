@@ -49,7 +49,7 @@ public final class FireFamilyFx {
         int t = h.tickCount;
         float rad = h.radius();
         hazardMagma(h, level, r, t, rad);
-        if (h.kind() == FireHazardEntity.PILLAR) {
+        if (h.kind() == FireHazardEntity.PILLAR || h.kind() == FireHazardEntity.EMERGE) {
             if (t < FireHazardEntity.PILLAR_DELAY) {               // le sol se fend : braises et fumee qui suintent, de plus en plus
                 int n = 1 + t / 8;
                 for (int i = 0; i < n; i++) {
@@ -98,6 +98,61 @@ public final class FireFamilyFx {
             if (t % 2 == 0)
                 level.addParticle(FireFamilyRegistry.SMOKE.get(), h.getX() + Math.cos(t) * front, h.getY() + 0.3, h.getZ() + Math.sin(t) * front, 0, 0.04, 0);
         }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Serpyre
+
+    static void serpyreTick(SerpyreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 f = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        if (a == SerpyreAnims.SOUFFLE) {
+            float ms = e.animMillis(a);
+            Vec3 m = e.mouth(1.0F);
+            if (ms > 250 && ms < 600) {                                                   // la gorge s'embrase
+                ember(level, m.add(f.scale(-0.3)).add(0, -0.3, 0), 0.3, 0.02, r);
+            } else if (ms >= 600 && ms < 1600) {                                          // le jet : flammes projetees en cone
+                for (int i = 0; i < 6; i++) {
+                    double sp = 0.35 + r.nextDouble() * 0.25;
+                    Vec3 d = f.yRot((float) ((r.nextDouble() - 0.5) * 0.5)).add(0, -0.12 + (r.nextDouble() - 0.5) * 0.15, 0).normalize().scale(sp);
+                    level.addParticle(FireFamilyRegistry.FLAME.get(), m.x, m.y, m.z, d.x, d.y, d.z);
+                }
+                Vec3 d = f.scale(0.5).add(0, 0.02, 0);
+                level.addParticle(FireFamilyRegistry.EMBER.get(), m.x, m.y, m.z, d.x + (r.nextDouble() - 0.5) * 0.2, d.y, d.z + (r.nextDouble() - 0.5) * 0.2);
+                if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), m.x + f.x * 3, m.y + 0.4, m.z + f.z * 3, 0, 0.04, 0);
+            }
+        } else if (a == SerpyreAnims.MORSURE) {
+            float ms = e.animMillis(a);
+            if (ms < 550 && r.nextInt(2) == 0) flame(level, e.mouth(1.0F), 0.1, 0.01, r);
+        } else if (a == SerpyreAnims.FOUIR) {
+            float ms = e.animMillis(a);
+            if (ms > 400 && ms < 1000)                                                     // il s'enfonce : terre et cendres
+                for (int i = 0; i < 3; i++) level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 1.2, e.getY() + 0.1,
+                        e.getZ() + (r.nextDouble() - 0.5) * 1.2, 0, 0.12, 0);
+            if (ms > 2050 && ms < 2400) {                                                  // il jaillit : gerbe de feu
+                flame(level, e.position().add(0, 0.3 + r.nextDouble() * 1.5, 0), 0.8, 0.15, r);
+                ember(level, e.position().add(0, 0.5, 0), 1.0, 0.25, r);
+            }
+        }
+        if (!e.isAlive() || e.burrowed()) return;
+        if (r.nextInt(4) == 0) ember(level, e.position().add(0, 0.45, 0).add(f.scale(-0.4 - r.nextDouble() * 2.0)), 0.3, 0.04, r);   // crete de braises
+        if (r.nextInt(5) == 0) ember(level, e.tailTip(1.0F), 0.15, 0.03, r);
+        if (r.nextInt(8) == 0) {                                                           // langue de flamme
+            Vec3 m = e.mouth(1.0F);
+            level.addParticle(FireFamilyRegistry.FLAME.get(), m.x + f.x * 0.3, m.y - 0.05, m.z + f.z * 0.3, f.x * 0.02, 0, f.z * 0.02);
+        }
+    }
+
+    static void serpyreDeath(SerpyreEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 f = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX() - f.x * r.nextDouble() * 2, e.getY() + 0.3, e.getZ() - f.z * r.nextDouble() * 2, 0, 0.04, 0);
+        if (e.deathTime > 14 && r.nextInt(2) == 0)
+            level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 1.5, e.getY() + 0.4, e.getZ() + (r.nextDouble() - 0.5) * 1.5, 0, 0.02, 0);
     }
 
     // ---------------------------------------------------------------------------------------------- Corbrase

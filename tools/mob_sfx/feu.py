@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase.
+"""Sons de la famille de feu : extinction commune, Djinnar, Magmasaure, Corbrase, Serpyre.
 
 Signature de la famille : vrai feu enregistre (cheminee, torche, baton de feu, boule de feu), souffles d'air graves pour la
 masse des flammes, craquements de braises, et des voix reelles (rires, rugissements) passees dans un « four » : resonance
@@ -308,4 +308,74 @@ def corbrase(rng):
         write(m, f'ambiance{v + 1}', layer((0, env(chat, 0.02, 1.0, 0.3), 0), (0, ember_pops(rng, 1.3, 6, -16), 0)), 'ambiance')
 
 
-MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase}
+# ------------------------------------------------------------------------------------------------ Serpyre
+
+HISS = 'alien-sounds-0/alien_hiss.mp3'
+STEAM = 'steam-release-sounds/steam_hisses/steam hisses - Marker #%d.wav'
+
+
+def hiss(rng, st=0.0, dur=0.9):
+    """Sifflement de serpent : vrai sifflement (souffle aigu) + vapeur, un peu de crepitement."""
+    h = cut(semis(src(HISS), st), 0, dur, 0.01, 0.25)
+    return layer((0, hp(h, 1200), 0), (0.02, env(hp(region(STEAM % 3, rng.uniform(0, 0.4), dur), 2500), 0.05, dur * 0.4, dur * 0.4), -9),
+                 (0, ember_pops(rng, dur, 8, -16), 0))
+
+
+def serpyre(rng):
+    m = 'serpyre'
+    for v in range(2):
+        write(m, f'sifflement{v + 1}', hiss(rng, v * 1.5 - 1, 0.8 + 0.2 * v), 'voix')
+
+    # capuchon : le capuchon de flammes se deploie (flamme qui s'embrase en eventail) + sifflement court
+    x = layer((0, cut(src('catching-fire/flame.ogg'), 0, 0.6), 0), (0.03, whoosh(rng, 0.4, rise=True, hpf=500), -6), (0.05, hiss(rng, 1, 0.5), -5))
+    write(m, 'capuchon', x, 'charge')
+
+    # morsure (2) : detente qui siffle, claquement de machoires, braises
+    for v in range(2):
+        snap = transient(hp(cut(seg('37-hitspunches/*', 6 + v * 8), 0, 0.2), 500), 1.4)
+        x = layer((0, whoosh(rng, 0.25, rise=True, hpf=600), -6), (0.12, snap, 0), (0.13, cut(staff(7 + v), 0, 0.35), -8),
+                  (0.14, ember_pops(rng, 0.3, 16, -11), 0))
+        write(m, f'morsure{v + 1}', x, 'attaque')
+
+    # souffle (1,1 s) : jet de flammes continu (ronflement + lance-flammes du baton de feu)
+    x = layer((0, cut(staff(16), 0, 1.1), 0), (0, env(roar_fire(1.1, rng, 1.25, 1.0), 0.03, 0.7, 0.35), -2),
+              (0.05, hp(cut(region(STEAM % 1, 0.0, 1.0), 0, 1.0), 1800), -10), (0.2, ember_pops(rng, 0.9, 14, -10), 0))
+    write(m, 'souffle', x, 'attaque')
+
+    # fouir : la terre s'ouvre (roche qui craque, eboulement) et le serpent s'y enfonce en sifflant
+    x = layer((0, cut(src('breaking-rock/rock_break.ogg'), 0, 0.4), -2), (0.05, lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas.ogg'), 0.2, 0.9), 1500), 90, 4), -4),
+              (0.0, hiss(rng, -2, 0.5), -6), (0.3, env(lp(region('water-splash-and-sand-footsteps/*sand_footsteps_0.mp3', 1.0, 0.5), 3000), 0.02, 0.2, 0.25), -6))
+    write(m, 'fouir', x, 'attaque')
+
+    # grondement (1 s) : sous la cible, le sol gronde et le magma siffle (l'alerte)
+    x = layer((0, swell(lowshelf(lp(cut(src('cave-in/cave_in_-_starninjas_0.ogg'), 0.0, 1.0), 700), 80, 6), 0.7), 0),
+              (0.4, swell(hp(src(STEAM % 4), 1500), 0.5), -12), (0.5, ember_pops(rng, 0.5, 12, -12), 0))
+    write(m, 'grondement', x, 'charge')
+
+    # jaillir : il creve le sol (explosion sourde, roche projetee, flammes) et siffle
+    x = layer((0, lowshelf(cut(src('explosion-0/explosion.wav'), 0, 0.7), 80, 5), -2), (0, cut(src('moving-boulder/boulder_drop.ogg'), 0, 0.5), -5),
+              (0.03, cut(staff(16), 0, 0.9), -5), (0.15, hiss(rng, 1, 0.6), -3), (0.1, ember_pops(rng, 0.8, 16, -9), 0))
+    write(m, 'jaillir', x, 'impact')
+
+    # rampe (4) : ecailles qui glissent sur la pierre et le sable
+    for v in range(4):
+        sl = lp(hp(region('water-splash-and-sand-footsteps/*sand_footsteps_0.mp3', 0.4 + v * 1.1, 0.35), 400), 4000)
+        write(m, f'rampe{v + 1}', env(semis(sl, -3 + v), 0.06, 0.12, 0.15), 'pas', room=None)
+
+    # cri (2) : crissement de douleur (rugissement aigu passe dans le sifflement)
+    for v in range(2):
+        cr = sat(hp(semis(cut(src('retro-monster-roar/Skeleton Roar.mp3'), 0.1 + v * 0.3, 0.6, 0.005, 0.2), 5 + v * 2), 400), 2.0)
+        write(m, f'cri{v + 1}', layer((0, cr, 0), (0.05, hiss(rng, 2, 0.4), -6)), 'voix')
+
+    # mort : long sifflement qui s'eteint en vapeur, corps qui s'affaisse, braises
+    x = layer((0, env(glide(hiss(rng, 0, 1.6), 1.0, 0.7), 0.01, 0.8, 0.8), 0), (0.4, env(hp(src(STEAM % 5), 1200), 0.05, 0.6, 0.8), -6),
+              (0.7, lp(cut(src('moving-boulder/move_boulder.ogg'), 0, 0.6), 1200), -10), (0.8, ember_pops(rng, 1.0, 8, -12), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : souffle grave de braise et sifflement lointain
+    for v in range(2):
+        x = layer((0, env(roar_fire(1.5, rng, 0.7 + 0.1 * v, 0.75), 0.3, 0.6, 0.6), -2), (0.5, hiss(rng, -3 - v, 0.6), -10))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'feu': commun, 'djinnar': djinnar, 'magmasaure': magmasaure, 'corbrase': corbrase, 'serpyre': serpyre}

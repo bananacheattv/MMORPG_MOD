@@ -1,0 +1,184 @@
+package com.mmorpg.entity.end;
+
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Effets de particules de la famille de l'End calcules chez le client (aucun trafic reseau).
+ * N'utilise que {@link Level#addParticle}, disponible des deux cotes.
+ */
+public final class EndFamilyFx {
+    private EndFamilyFx() {
+    }
+
+    private static double s(RandomSource r, double k) {
+        return (r.nextDouble() - 0.5) * k;
+    }
+
+    // ---------------------------------------------------------------------------------------------- Dracith
+
+    static void dracithTick(DracithEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        if (a == DracithAnims.SOUFFLE) {
+            float ms = e.animMillis(a);
+            Vec3 m = e.mouth(1.0F);
+            if (ms < 720) {                                   // le neant monte dans la gorge : flammeches aspirees vers la gueule
+                for (int i = 0; i < 2; i++) {
+                    Vec3 from = m.add(s(r, 2.4), s(r, 1.6), s(r, 2.4));
+                    Vec3 v = m.subtract(from).scale(0.14);
+                    level.addParticle(EndFamilyRegistry.VOID_WISP.get(), from.x, from.y, from.z, v.x, v.y, v.z);
+                }
+                if (ms > 350 && r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), m.x + s(r, 0.3), m.y + s(r, 0.3), m.z + s(r, 0.3), 0, 0, 0);
+            } else if (ms < 1420) {                           // le jet : flammes de neant qui roulent le long du cone
+                Vec3 dir = e.breathDir(1.0F);
+                for (int i = 0; i < 9; i++) {
+                    double sp = 0.35 + r.nextDouble() * 0.38;
+                    Vec3 v = dir.add(s(r, 0.35), s(r, 0.25), s(r, 0.35)).normalize().scale(sp);
+                    level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), m.x, m.y, m.z, v.x, v.y, v.z);
+                }
+                if (r.nextInt(2) == 0) {
+                    Vec3 v = dir.scale(0.5);
+                    level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), m.x, m.y, m.z, v.x + s(r, 0.2), v.y + s(r, 0.2), v.z + s(r, 0.2));
+                }
+            }
+        } else if (a == DracithAnims.BOULE) {
+            float ms = e.animMillis(a);
+            Vec3 m = e.mouth(1.0F);
+            if (ms > 150 && ms < 680) {                       // la boule se forme dans la gueule
+                Vec3 from = m.add(s(r, 1.4), s(r, 1.0), s(r, 1.4));
+                Vec3 v = m.subtract(from).scale(0.18);
+                level.addParticle(EndFamilyRegistry.VOID_WISP.get(), from.x, from.y, from.z, v.x, v.y, v.z);
+                if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), m.x, m.y, m.z, s(r, 0.02), 0.01, s(r, 0.02));
+            }
+        } else if (a == DracithAnims.RUEE) {
+            float ms = e.animMillis(a);
+            if (ms > 430 && ms < 980) {                       // vrille : sillage de neant et d'etoiles
+                for (int i = 0; i < 3; i++)
+                    level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 0.7), e.getY() + 0.45 + s(r, 0.5), e.getZ() + s(r, 0.7), 0, 0.01, 0);
+                level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 1.4), e.getY() + 0.5 + s(r, 0.6), e.getZ() + s(r, 1.4), 0, 0, 0);
+            }
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(e.alert() ? 4 : 9) == 0) {              // fumerolles de neant aux naseaux
+            Vec3 m = e.mouth(1.0F);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), m.x + s(r, 0.15), m.y + 0.05, m.z + s(r, 0.15), 0, 0.02, 0);
+        }
+        if (r.nextInt(6) == 0)                                // poussiere d'etoiles qui tombe des ailes
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 2.0), e.getY() + 0.55, e.getZ() + s(r, 1.0), 0, -0.02, 0);
+    }
+
+    static void dracithDeath(DracithEntity e) {
+        RandomSource r = e.getRandom();
+        if (e.deathTime > 6 && r.nextInt(2) == 0) {           // le neant s'echappe du coeur
+            Vec3 c = e.core(1.0F);
+            e.level().addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.5), c.y - 0.3, c.z + s(r, 0.5), 0, 0.06, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Necrith
+
+    static void necrithTick(NecrithEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : 0;
+        if (a == NecrithAnims.RAFALE && ms > 200 && ms < 1400) {          // le cristal se charge, puis crache les orbes
+            Vec3 t = e.staffTip(1.0F, ms > 700);
+            Vec3 from = t.add(s(r, 1.2), s(r, 1.2), s(r, 1.2));
+            Vec3 v = t.subtract(from).scale(0.16);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), from.x, from.y, from.z, v.x, v.y, v.z);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), t.x + s(r, 0.25), t.y + s(r, 0.25), t.z + s(r, 0.25), 0, 0, 0);
+        } else if (a == NecrithAnims.FAILLE && ms < 1000) {               // baton leve : le neant tourne autour du cristal
+            Vec3 t = e.staffTip(1.0F, false).add(0, 0.5, 0);
+            double ang = ms * 0.012 + r.nextDouble() * 0.6;
+            for (int i = 0; i < 2; i++) {
+                double k = ang + i * Math.PI;
+                level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), t.x + Math.cos(k) * 0.55, t.y + s(r, 0.2), t.z + Math.sin(k) * 0.55, 0, 0.01, 0);
+            }
+        } else if (a == NecrithAnims.CLIGNEMENT && ms > 150 && ms < 600) { // le corps s'effiloche en flammeches
+            for (int i = 0; i < 3; i++)
+                level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 0.8), e.getY() + r.nextDouble() * 2.0, e.getZ() + s(r, 0.8), s(r, 0.08), 0.05, s(r, 0.08));
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(3) == 0)                                              // robe : le neant traine sous elle (il flotte)
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 0.7), e.getY() + 0.1, e.getZ() + s(r, 0.7), 0, 0.012, 0);
+        if (r.nextInt(5) == 0) {                                            // lueur du cristal et du coeur
+            Vec3 t = e.staffTip(1.0F, false);
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), t.x + s(r, 0.2), t.y + s(r, 0.2), t.z + s(r, 0.2), 0, 0.01, 0);
+        }
+        if (r.nextInt(8) == 0) {
+            Vec3 c = e.core(1.0F);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.2), c.y, c.z + s(r, 0.2), 0, 0.02, 0);
+        }
+    }
+
+    static void necrithDeath(NecrithEntity e) {
+        RandomSource r = e.getRandom();
+        if (e.deathTime > 4) {                                              // la robe retombe vide, le neant s'echappe
+            Vec3 c = e.core(1.0F);
+            e.level().addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.6), e.getY() + 0.2 + r.nextDouble() * 0.8, c.z + s(r, 0.6), 0, 0.07, 0);
+            if (r.nextInt(2) == 0) e.level().addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 0.8), c.y + s(r, 0.8), c.z + s(r, 0.8), 0, 0.03, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- tirs
+
+    static void shotTick(EndShotEntity s) {
+        RandomSource r = s.getRandom();
+        Level level = s.level();
+        if (s.kind() == EndShotEntity.ORB) {
+            level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), s.getX() + s(r, 0.15), s.getY() + s(r, 0.15), s.getZ() + s(r, 0.15), 0, 0.005, 0);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX() + s(r, 0.5), s.getY() + s(r, 0.5), s.getZ() + s(r, 0.5), 0, 0, 0);
+        } else if (s.kind() == EndShotEntity.SEEKER) {
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), s.getX() + s(r, 0.1), s.getY() + s(r, 0.1), s.getZ() + s(r, 0.1), 0, 0.01, 0);
+            if (r.nextInt(3) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX() + s(r, 0.3), s.getY() + s(r, 0.3), s.getZ() + s(r, 0.3), 0, 0, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- zones
+
+    static void hazardTick(EndHazardEntity h) {
+        Level level = h.level();
+        RandomSource r = h.getRandom();
+        if (h.kind() == EndHazardEntity.VOID_POOL) {
+            if (h.tickCount > h.life() - 12) return;
+            float rad = h.radius() * Math.min(1.0F, h.tickCount / 5.0F);
+            double ang = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.1, h.getZ() + Math.sin(ang) * k, 0, 0.03, 0);
+            if (r.nextInt(3) == 0) {
+                ang = r.nextDouble() * Math.PI * 2;
+                k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.15 + r.nextDouble() * 0.6,
+                        h.getZ() + Math.sin(ang) * k, 0, 0.01, 0);
+            }
+            if (r.nextInt(5) == 0) {
+                ang = r.nextDouble() * Math.PI * 2;
+                k = Math.sqrt(r.nextDouble()) * rad * 0.7;
+                level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.15, h.getZ() + Math.sin(ang) * k,
+                        Mth.cos((float) ang) * 0.01, 0.01, Mth.sin((float) ang) * 0.01);
+            }
+        } else if (h.kind() == EndHazardEntity.RIFT) {
+            float rad = h.radius();
+            if (h.tickCount < EndHazardEntity.RIFT_DELAY) {                 // runes : flammeches qui courent sur le cercle
+                double ang = r.nextDouble() * Math.PI * 2;
+                level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.getX() + Math.cos(ang) * rad, h.getY() + 0.05, h.getZ() + Math.sin(ang) * rad, 0, 0.02, 0);
+                if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), h.getX() + s(r, rad), h.getY() + 0.1, h.getZ() + s(r, rad), 0, 0.03, 0);
+            } else if (h.tickCount < EndHazardEntity.RIFT_DELAY + 14) {     // pointes dehors : neant qui fuse
+                double ang = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.3, h.getZ() + Math.sin(ang) * k, 0, 0.06, 0);
+            }
+        } else if (h.kind() == EndHazardEntity.NOVA && h.tickCount <= EndHazardEntity.NOVA_TICKS) {
+            float rad = h.radius() * h.tickCount / EndHazardEntity.NOVA_TICKS;
+            for (int i = 0; i < 8; i++) {
+                double ang = r.nextDouble() * Math.PI * 2;
+                level.addParticle(i % 3 == 0 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.VOID_FLAME.get(),
+                        h.getX() + Math.cos(ang) * rad, h.getY() + 0.2 + r.nextDouble() * 0.4, h.getZ() + Math.sin(ang) * rad,
+                        Math.cos(ang) * 0.05, 0.01, Math.sin(ang) * 0.05);
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+package com.mmorpg.client.model.end;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.end.DracithAnims;
+import com.mmorpg.entity.end.EndFamilyRegistry;
+import com.mmorpg.entity.end.NecrithAnims;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+
+/** Enregistrements client de la famille de l'End : rendus, couches de modele, particules. */
+@EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
+public final class EndFamilyClient {
+    private EndFamilyClient() {
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(EndFamilyRegistry.END_HAZARD.get(), EndHazardRenderer::new);
+        event.registerEntityRenderer(EndFamilyRegistry.END_SHOT.get(), EndShotRenderer::new);
+        event.registerEntityRenderer(EndFamilyRegistry.DRACITH.get(), c -> new EndCreatureRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(DracithModel.LAYER), DracithModel.animations(), DracithAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "dracith", DracithAnims.COUNT, 0.6F));
+        event.registerEntityRenderer(EndFamilyRegistry.NECRITH.get(), c -> new EndCreatureRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(NecrithModel.LAYER), NecrithModel.animations(), NecrithAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "necrith", NecrithAnims.COUNT, 0.5F));
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(DracithModel.LAYER, DracithModel::createBodyLayer);
+        event.registerLayerDefinition(NecrithModel.LAYER, NecrithModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(EndFamilyRegistry.VOID_WISP.get(), EndParticles.VoidWispProvider::new);
+        event.registerSpriteSet(EndFamilyRegistry.OBSIDIAN_CHIP.get(), EndParticles.ObsidianChipProvider::new);
+        event.registerSpriteSet(EndFamilyRegistry.END_DUST.get(), EndParticles.EndDustProvider::new);
+        event.registerSpriteSet(EndFamilyRegistry.STAR_SPARK.get(), EndParticles.StarSparkProvider::new);
+        event.registerSpriteSet(EndFamilyRegistry.VOID_FLAME.get(), EndParticles.VoidFlameProvider::new);
+    }
+}

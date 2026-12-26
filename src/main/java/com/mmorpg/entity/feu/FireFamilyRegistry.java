@@ -97,10 +97,27 @@ public final class FireFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_AMBIENT = sound("corbrase.ambiance");
     public static final DeferredItem<SpawnEggItem> CORBRASE_EGG = ITEMS.registerItem("corbrase_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CORBRASE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Serpyre
+    public static final DeferredHolder<EntityType<?>, EntityType<SerpyreEntity>> SERPYRE =
+            ENTITIES.registerEntityType("serpyre", SerpyreEntity::new, MobCategory.MONSTER, b -> b.sized(1.3F, 1.5F).clientTrackingRange(16).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_HISS = sound("serpyre.sifflement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_HOOD = sound("serpyre.capuchon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_BITE = sound("serpyre.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_BREATH = sound("serpyre.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_DIG = sound("serpyre.fouir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_RUMBLE = sound("serpyre.grondement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_EMERGE = sound("serpyre.jaillir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_SLITHER = sound("serpyre.rampe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_HURT = sound("serpyre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_DEATH = sound("serpyre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SNAKE_AMBIENT = sound("serpyre.ambiance");
+    public static final DeferredItem<SpawnEggItem> SERPYRE_EGG = ITEMS.registerItem("serpyre_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SERPYRE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("djinnar", DJINNAR);
         ModEntities.SPAWNABLE.put("magmasaure", MAGMASAURE);
         ModEntities.SPAWNABLE.put("corbrase", CORBRASE);
+        ModEntities.SPAWNABLE.put("serpyre", SERPYRE);
     }
 
     private FireFamilyRegistry() {
@@ -133,6 +150,13 @@ public final class FireFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .build());
+        event.put(SERPYRE.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 70)
+                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.ARMOR, 4)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .build());
         event.put(CORBRASE.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 22)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
@@ -146,6 +170,7 @@ public final class FireFamilyRegistry {
             event.accept(DJINNAR_EGG.get());
             event.accept(MAGMASAURE_EGG.get());
             event.accept(CORBRASE_EGG.get());
+            event.accept(SERPYRE_EGG.get());
         }
     }
 }
