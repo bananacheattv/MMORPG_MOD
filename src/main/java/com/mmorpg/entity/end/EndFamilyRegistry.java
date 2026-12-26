@@ -1,0 +1,156 @@
+package com.mmorpg.entity.end;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.RpgMonster;
+import com.mmorpg.registry.ModEntities;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Famille de l'End (obsidienne etoilee, pierre de l'End, purpur, cristaux de chorus, energie du neant) : entites, projectiles,
+ * zones au sol, sons, particules et oeufs. MMORPG appelle {@link #register(IEventBus)}.
+ */
+public final class EndFamilyRegistry {
+    public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MMORPG.MODID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MMORPG.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MMORPG.MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MMORPG.MODID);
+
+    // ---------------------------------------------------------------------------------------------- commun
+    public static final DeferredHolder<EntityType<?>, EntityType<EndHazardEntity>> END_HAZARD =
+            ENTITIES.registerEntityType("zone_end", EndHazardEntity::new, MobCategory.MISC,
+                    b -> b.sized(1.0F, 0.25F).clientTrackingRange(16).updateInterval(10).fireImmune().noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<EndShotEntity>> END_SHOT =
+            ENTITIES.registerEntityType("tir_end", EndShotEntity::new, MobCategory.MISC,
+                    b -> b.sized(0.4F, 0.4F).clientTrackingRange(16).updateInterval(1).noSave());
+    /** Flammeche de neant violette qui monte en ondulant et s'eteint. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VOID_WISP = PARTICLES.register("end_neant", () -> new SimpleParticleType(false));
+    /** Eclat d'obsidienne qui saute, tournoie et rebondit au sol. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> OBSIDIAN_CHIP = PARTICLES.register("end_eclat", () -> new SimpleParticleType(false));
+    /** Poussiere de pierre de l'End qui s'etale et retombe. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> END_DUST = PARTICLES.register("end_poussiere", () -> new SimpleParticleType(false));
+    /** Etincelle d'etoile qui scintille (croix lumineuse) et s'eteint sur place. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> STAR_SPARK = PARTICLES.register("end_etincelle", () -> new SimpleParticleType(false));
+    /** Grosse flamme de neant (souffle) : enfle, roule et se dissipe. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VOID_FLAME = PARTICLES.register("end_flamme", () -> new SimpleParticleType(false));
+    /** Le corps d'un mob de la famille se brise et son neant se dissipe. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VOID_COLLAPSE = sound("end.dissipation");
+
+    // ---------------------------------------------------------------------------------------------- Dracith
+    public static final DeferredHolder<EntityType<?>, EntityType<DracithEntity>> DRACITH =
+            ENTITIES.registerEntityType("dracith", DracithEntity::new, MobCategory.MONSTER, b -> b.sized(1.1F, 0.9F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_FLAP = sound("dracith.battement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_HURT = sound("dracith.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_INHALE = sound("dracith.inspire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_BREATH = sound("dracith.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_ORB = sound("dracith.boule");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_BURST = sound("dracith.eclat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_POOL = sound("dracith.nappe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_DASH = sound("dracith.ruee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_BITE = sound("dracith.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_DEATH = sound("dracith.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRAC_AMBIENT = sound("dracith.ambiance");
+    public static final DeferredItem<SpawnEggItem> DRACITH_EGG = ITEMS.registerItem("dracith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(DRACITH.get())));
+
+    // ---------------------------------------------------------------------------------------------- Necrith
+    public static final DeferredHolder<EntityType<?>, EntityType<NecrithEntity>> NECRITH =
+            ENTITIES.registerEntityType("necrith", NecrithEntity::new, MobCategory.MONSTER, b -> b.sized(0.8F, 2.2F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_ORB = sound("necrith.orbe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_IMPACT = sound("necrith.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_CHANT = sound("necrith.incantation");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_RIFT = sound("necrith.faille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_SPIKES = sound("necrith.pointes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_VANISH = sound("necrith.disparition");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_APPEAR = sound("necrith.apparition");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_NOVA = sound("necrith.nova");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_DRIFT = sound("necrith.flottement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_HURT = sound("necrith.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_DEATH = sound("necrith.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_NEC_AMBIENT = sound("necrith.ambiance");
+    public static final DeferredItem<SpawnEggItem> NECRITH_EGG = ITEMS.registerItem("necrith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(NECRITH.get())));
+
+    // ---------------------------------------------------------------------------------------------- Golith
+    public static final DeferredHolder<EntityType<?>, EntityType<GolithEntity>> GOLITH =
+            ENTITIES.registerEntityType("golith", GolithEntity::new, MobCategory.MONSTER, b -> b.sized(1.6F, 2.7F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_STEP = sound("golith.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_FISTS = sound("golith.poings");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_WAVE = sound("golith.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_TEAR = sound("golith.arrache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_THROW = sound("golith.lancer");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_ROCK = sound("golith.rocher");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_SPIKES = sound("golith.pics");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_RUMBLE = sound("golith.grondement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_HURT = sound("golith.degats");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_DEATH = sound("golith.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_AMBIENT = sound("golith.ambiance");
+    public static final DeferredItem<SpawnEggItem> GOLITH_EGG = ITEMS.registerItem("golith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(GOLITH.get())));
+
+    static {
+        ModEntities.SPAWNABLE.put("dracith", DRACITH);
+        ModEntities.SPAWNABLE.put("necrith", NECRITH);
+        ModEntities.SPAWNABLE.put("golith", GOLITH);
+    }
+
+    private EndFamilyRegistry() {
+    }
+
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(MMORPG.id(name)));
+    }
+
+    public static void register(IEventBus bus) {
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
+        PARTICLES.register(bus);
+        ITEMS.register(bus);
+        bus.addListener(EndFamilyRegistry::attributes);
+        bus.addListener(EndFamilyRegistry::golithAttributes);
+        bus.addListener(EndFamilyRegistry::creativeTab);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(DRACITH.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 55)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.FLYING_SPEED, 0.45)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .build());
+        event.put(NECRITH.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 48)
+                .add(Attributes.MOVEMENT_SPEED, 0.26)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                .build());
+    }
+
+    private static void golithAttributes(EntityAttributeCreationEvent event) {
+        event.put(GOLITH.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 110)
+                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
+                .add(Attributes.ARMOR, 6)
+                .build());
+    }
+
+    private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(DRACITH_EGG.get());
+            event.accept(NECRITH_EGG.get());
+            event.accept(GOLITH_EGG.get());
+        }
+    }
+}
