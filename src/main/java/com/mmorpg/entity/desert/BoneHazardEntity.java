@@ -37,6 +37,12 @@ import java.util.UUID;
  *   <li>{@link #CURSE} : nuage de poussiere maudite du vase canope de l'Embaumos ; fletrissure et faiblesse toutes les
  *       10 ticks a qui y reste, pendant {@link #CURSE_TICKS} ticks.</li>
  *   <li>{@link #RITUAL} : cercle de glyphes du rituel de l'Embaumos (visuel ; le soin est applique par l'Embaumos).</li>
+ *   <li>{@link #QUICKSAND} : sables mouvants de Pharaos ; aspire doucement vers le centre et englue (lenteur forte), use toutes
+ *       les 10 ticks, pendant {@link #QUICK_TICKS} ticks.</li>
+ *   <li>{@link #SPIKE} : pic d'os des obelisques de Pharaos ; le sol se fissure pendant {@link #SPIKE_DELAY} ticks puis le pic
+ *       jaillit : degats et projection en l'air a qui est dessus.</li>
+ *   <li>{@link #SUNRAY} : rayon du jugement de Pharaos ; cercle annonce pendant {@link #SUN_DELAY} ticks puis colonne de lumiere
+ *       d'ame : gros degats et faiblesse dans le cercle.</li>
  *   <li>{@link #SANDSTORM} : tempete de sable du Vautros ; aspire et fait tourner vers le centre, use et aveugle toutes
  *       les 10 ticks, pendant {@link #STORM_TICKS} ticks.</li>
  * </ul>
@@ -46,6 +52,7 @@ public class BoneHazardEntity extends Entity {
     public static final int STORM_TICKS = 80, STORM_GROW = 8;
     public static final int CURSE = 4, CURSE_TICKS = 90, RITUAL = 5, RITUAL_TICKS = 44, RITUAL_FLARE = 24;
     public static final int POOL_TICKS = 110, POOL_PULSE = 10;
+    public static final int QUICKSAND = 6, QUICK_TICKS = 120, SPIKE = 7, SPIKE_DELAY = 14, SPIKE_TICKS = 34, SUNRAY = 8, SUN_DELAY = 26, SUN_TICKS = 42;
     public static final int HOWL_TICKS = 16;
     public static final int RAIN_DELAY = 20, RAIN_FALL = 5, RAIN_HIT = RAIN_DELAY + RAIN_FALL;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(BoneHazardEntity.class, EntityDataSerializers.INT);
@@ -109,6 +116,9 @@ public class BoneHazardEntity extends Entity {
         else if (kind() == VENOM_POOL && tickCount % POOL_PULSE == 5 && tickCount < life() - 10) venom(level);
         else if (kind() == SANDSTORM && tickCount > STORM_GROW / 2 && tickCount < life() - 8) storm(level);
         else if (kind() == CURSE && tickCount % 10 == 4 && tickCount < life() - 10) curse(level);
+        else if (kind() == QUICKSAND && tickCount > 4 && tickCount < life() - 8) quicksand(level);
+        else if (kind() == SPIKE && tickCount == SPIKE_DELAY) spike(level);
+        else if (kind() == SUNRAY && tickCount == SUN_DELAY) sunray(level);
         if (tickCount >= life()) this.discard();
     }
 
@@ -165,6 +175,51 @@ public class BoneHazardEntity extends Entity {
                 hurt(e, damageMult);
                 e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0), this);
             }
+        }
+    }
+
+    /** Sables mouvants : aspire doucement, englue ; toutes les 10 ticks, use. */
+    private void quicksand(ServerLevel level) {
+        float r = radius();
+        boolean pulse = tickCount % 10 == 0;
+        if (tickCount % 30 == 6)
+            level.playSound(null, getX(), getY(), getZ(), DesertFamilyRegistry.SND_PHA_SANDS.get(), net.minecraft.sounds.SoundSource.HOSTILE, 0.5F, 0.8F);
+        for (LivingEntity e : victims(level, r, 2.0)) {
+            Vec3 in = position().subtract(e.position()).multiply(1, 0, 1);
+            if (in.length() > 0.3) {
+                Vec3 pull = in.normalize().scale(0.03);
+                e.push(pull.x, 0, pull.z);
+                e.needsSync = true;
+            }
+            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 15, 3), this);
+            if (pulse) hurt(e, damageMult);
+        }
+    }
+
+    /** Le pic d'os jaillit : degats et projection en l'air. */
+    private void spike(ServerLevel level) {
+        level.playSound(null, getX(), getY(), getZ(), DesertFamilyRegistry.SND_PHA_SPIKES.get(), net.minecraft.sounds.SoundSource.HOSTILE, 0.9F,
+                0.85F + random.nextFloat() * 0.3F);
+        level.sendParticles(DesertFamilyRegistry.SAND_PUFF.get(), getX(), getY() + 0.1, getZ(), 8, 0.4, 0.05, 0.4, 0.05);
+        level.sendParticles(DesertFamilyRegistry.BONE_CHIP.get(), getX(), getY() + 0.3, getZ(), 6, 0.2, 0.3, 0.2, 0.12);
+        for (LivingEntity e : victims(level, radius(), 2.5)) {
+            hurt(e, damageMult);
+            if (com.mmorpg.combat.CrowdControl.allow(e)) {
+                e.push(0, 0.75, 0);
+                e.needsSync = true;
+            }
+        }
+    }
+
+    /** Le rayon du soleil d'ame s'abat. */
+    private void sunray(ServerLevel level) {
+        level.playSound(null, getX(), getY(), getZ(), DesertFamilyRegistry.SND_PHA_RAY.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.3F,
+                0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(DesertFamilyRegistry.SOUL_WISP.get(), getX(), getY() + 0.2, getZ(), 30, radius() * 0.4, 0.2, radius() * 0.4, 0.08);
+        level.sendParticles(DesertFamilyRegistry.SAND_PUFF.get(), getX(), getY() + 0.1, getZ(), 12, radius() * 0.5, 0.05, radius() * 0.5, 0.05);
+        for (LivingEntity e : victims(level, radius(), 4.0)) {
+            hurt(e, damageMult);
+            e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0), this);
         }
     }
 

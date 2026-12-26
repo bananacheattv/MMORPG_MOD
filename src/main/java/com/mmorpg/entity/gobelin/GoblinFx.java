@@ -227,4 +227,50 @@ public final class GoblinFx {
                     0, 0.02, 0);
         }
     }
+
+    // ---------------------------------------------------------------------------------------------- Chef de guerre (boss)
+
+    static void chefTick(GobelinChefDeGuerreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : -1;
+        Vec3 axe = e.axe(1.0F);
+        if (e.isAlive() && r.nextInt(a >= 0 ? 2 : 8) == 0)                     // les runes de la hache rougeoient
+            level.addParticle(GoblinRegistry.EMBER.get(), axe.x + (r.nextDouble() - 0.5) * 0.4, axe.y + (r.nextDouble() - 0.5) * 0.4,
+                    axe.z + (r.nextDouble() - 0.5) * 0.4, 0, 0.03, 0);
+        if ((a == GobelinChefDeGuerreAnims.FRACAS && ms < 850) || (a == GobelinChefDeGuerreAnims.EVEIL && ms > 500 && ms < 1600)
+                || (a == GobelinChefDeGuerreAnims.BOMBARDEMENT && ms < 950)) {          // hache levee : flammes au-dessus de la tete
+            Vec3 top = e.position().add(0, 3.0, 0);
+            for (int i = 0; i < 2; i++)
+                level.addParticle(ParticleTypes.FLAME, top.x + (r.nextDouble() - 0.5) * 0.8, top.y + r.nextDouble() * 0.6,
+                        top.z + (r.nextDouble() - 0.5) * 0.8, 0, 0.02, 0);
+        } else if (a == GobelinChefDeGuerreAnims.HACHE && ms > 450 && ms < 800) {   // arc de braises du balayage
+            double ang = e.yBodyRot * Mth.DEG_TO_RAD + Math.PI / 2 + (ms - 450) / 350.0 * 2.4 - 1.2;
+            for (int i = 0; i < 4; i++) {
+                double k = ang - i * 0.12;
+                level.addParticle(GoblinRegistry.EMBER.get(), e.getX() + Math.cos(k) * 2.4, e.getY() + 1.1, e.getZ() + Math.sin(k) * 2.4, 0, 0.01, 0);
+            }
+        } else if (a == GobelinChefDeGuerreAnims.COR && ms > 900 && ms < 1650) {   // souffle du cor : anneaux de fumee devant lui
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            double d = 0.9 + r.nextDouble() * 1.2;
+            level.addParticle(ParticleTypes.POOF, e.getX() - Mth.sin(yaw) * d, e.getY() + 2.1, e.getZ() + Mth.cos(yaw) * d,
+                    -Mth.sin(yaw) * 0.15, 0.02, Mth.cos(yaw) * 0.15);
+        } else if (a == GobelinChefDeGuerreAnims.BOND && ms > 400 && ms < 950) {    // traine de feu pendant le saut
+            level.addParticle(ParticleTypes.FLAME, e.getX() + (r.nextDouble() - 0.5) * 0.8, e.getY() + 1.0 + r.nextDouble(), e.getZ() + (r.nextDouble() - 0.5) * 0.8,
+                    0, -0.03, 0);
+        }
+        if (e.isAlive() && r.nextInt(6) == 0)                                  // souffle chaud : braises au ras des pieds
+            level.addParticle(GoblinRegistry.EMBER.get(), e.getX() + (r.nextDouble() - 0.5) * 1.2, e.getY() + 0.1, e.getZ() + (r.nextDouble() - 0.5) * 1.2,
+                    0, 0.02, 0);
+    }
+
+    static void chefDeath(GobelinChefDeGuerreEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int n = e.deathTime > 30 ? 3 : 1;
+        for (int i = 0; i < n; i++)
+            level.addParticle(e.deathTime > 30 ? ParticleTypes.LARGE_SMOKE : GoblinRegistry.EMBER.get(), e.getX() + (r.nextDouble() - 0.5) * 2.0,
+                    e.getY() + 0.2 + r.nextDouble() * 1.0, e.getZ() + (r.nextDouble() - 0.5) * 2.0, 0, 0.04, 0);
+    }
 }

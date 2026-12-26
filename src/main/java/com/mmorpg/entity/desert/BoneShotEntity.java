@@ -40,7 +40,10 @@ public class BoneShotEntity extends ThrowableProjectile {
     public static final int BANDAGE = 5;
     /** Vase canope de l'Embaumos : en cloche, eclate en nuage maudit ({@link BoneHazardEntity#CURSE}). */
     public static final int JAR = 6;
-    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY, 0.008, 0.0, VENOM_GRAVITY};
+    /** Crane d'ame de Pharaos : vole droit en traquant mollement sa cible, eclate en petite explosion d'ame. */
+    public static final int SKULL = 7;
+    public static final double SKULL_SPEED = 0.42, SKULL_RADIUS = 1.8;
+    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY, 0.008, 0.0, VENOM_GRAVITY, 0.0};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(BoneShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -82,11 +85,24 @@ public class BoneShotEntity extends ThrowableProjectile {
         super.tick();
         if (this.level().isClientSide()) {
             trail.addFirst(this.position());
-            while (trail.size() > (kind() == SOUL_ARROW ? 8 : 5)) trail.removeLast();
+            while (trail.size() > (kind() == SOUL_ARROW || kind() == SKULL ? 8 : 5)) trail.removeLast();
             DesertFamilyFx.shotTick(this);
             return;
         }
-        if (++life > (kind() == VOLLEY ? 14 : 70)) this.discard();
+        if (kind() == SKULL) {
+            if (life > 6 && getOwner() instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null && m.getTarget().isAlive()) {
+                Vec3 to = m.getTarget().position().add(0, m.getTarget().getBbHeight() * 0.5, 0).subtract(position());
+                Vec3 v = getDeltaMovement().normalize().lerp(to.normalize(), 0.06).normalize().scale(SKULL_SPEED);
+                setDeltaMovement(v);
+                needsSync = true;
+            }
+            if (life >= 90) {
+                burst((ServerLevel) this.level(), position());
+                this.discard();
+                return;
+            }
+        }
+        if (++life > (kind() == VOLLEY ? 14 : kind() == SKULL ? 91 : 70)) this.discard();
     }
 
     @Override
@@ -98,6 +114,7 @@ public class BoneShotEntity extends ThrowableProjectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         if (!(this.level() instanceof ServerLevel level) || !(result.getEntity() instanceof LivingEntity target)) return;
+        if (kind() == SKULL) return;                               // l'explosion (onHit) inflige les degats
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
         Vec3 c = result.getLocation();
@@ -129,6 +146,11 @@ public class BoneShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 c = result.getLocation();
+        if (kind() == SKULL) {
+            burst(level, c);
+            this.discard();
+            return;
+        }
         if (kind() == JAR) {
             shatter(level, result);
             this.discard();
@@ -176,5 +198,18 @@ public class BoneShotEntity extends ThrowableProjectile {
         h.setup(getOwner() instanceof LivingEntity o ? o : null, BoneHazardEntity.VENOM_POOL, 1.9F, BoneHazardEntity.POOL_TICKS, 0.25);
         h.setPos(c.x, y + 0.02, c.z);
         level.addFreshEntity(h);
+    }
+
+    /** Le crane eclate : degats d'ame et lenteur dans un petit rayon, gerbe de flammeches et d'eclats. */
+    private void burst(ServerLevel level, Vec3 c) {
+        level.playSound(null, c.x, c.y, c.z, DesertFamilyRegistry.SND_PHA_BURST.get(), SoundSource.HOSTILE, 1.4F, 0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(DesertFamilyRegistry.SOUL_WISP.get(), c.x, c.y, c.z, 24, 0.3, 0.3, 0.3, 0.12);
+        level.sendParticles(DesertFamilyRegistry.BONE_CHIP.get(), c.x, c.y, c.z, 8, 0.1, 0.1, 0.1, 0.15);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(SKULL_RADIUS),
+                e -> e.distanceToSqr(c) <= SKULL_RADIUS * SKULL_RADIUS + 1 && BoneCreature.canHurt(getOwner(), e))) {
+            if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, e, damageMult);
+            else e.hurt(this.damageSources().magic(), 4.0F);
+            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);
+        }
     }
 }

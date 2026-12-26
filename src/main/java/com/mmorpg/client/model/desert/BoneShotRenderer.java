@@ -30,6 +30,7 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
     private static final Identifier BANDAGE = MMORPG.id("textures/entity/embaumos/bandelette.png");
     private static final Identifier JAR = MMORPG.id("textures/entity/embaumos/jarre.png");
     private static final Identifier VENOM = MMORPG.id("textures/entity/scorpios/goutte.png");
+    private static final Identifier SKULL = MMORPG.id("textures/entity/pharaos/crane.png");
     private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM_LIGHT = 0xB4F59A, VENOM_DARK = 0x2F9A48;
 
     public static class State extends EntityRenderState {
@@ -66,6 +67,23 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
+        if (s.kind == BoneShotEntity.SKULL) {                   // crane d'ame : face au joueur, halo palpitant, longue trainee
+            float pulse = 1.0F + 0.12F * (float) Math.sin(s.ageInTicks * 0.9F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 1.0F * pulse, 0, FxDraw.col(SOUL, 0.9F));
+                for (int i = 1; i < s.trail.size(); i++) {
+                    Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                    float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                    FxDraw.ribbon(b, p, cam, a, c, 0.35F * k0, 0.35F * k1, 0, 1, FxDraw.col(PALE, 0.6F * k0), FxDraw.col(SOUL, 0.4F * k1));
+                }
+            });
+            out.submitCustomGeometry(ps, FxDraw.translucent(SKULL), (p, b) ->
+                    FxDraw.billboard(b, p, cam, 0, 0, 0, 0.42F * pulse, (float) Math.sin(s.ageInTicks * 0.3F) * 0.25F, 0xFFFFFFFF));
+            out.submitCustomGeometry(ps, FxDraw.additive(SKULL), (p, b) ->
+                    FxDraw.billboard(b, p, cam, 0, 0, 0, 0.42F * pulse, (float) Math.sin(s.ageInTicks * 0.3F) * 0.25F, FxDraw.col(0xFFFFFF, 0.35F)));
+            super.submit(s, ps, out, camera);
+            return;
+        }
         if (s.kind == BoneShotEntity.JAR) {                     // vase canope qui tournoie, halo d'ame
             out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F, 0, FxDraw.col(SOUL, 0.35F)));
             out.submitCustomGeometry(ps, FxDraw.translucent(JAR), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F, s.ageInTicks * 0.45F, 0xFFFFFFFF));

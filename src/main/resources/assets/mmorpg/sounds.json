@@ -417,6 +417,136 @@
       }
     ]
   },
+  "gobelin_chef_de_guerre.rugissement": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/rugissement"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.hache": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.hache",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/hache1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/hache2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.impact": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/impact1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/impact2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.fracas": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.fracas",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/fracas"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.eruption": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.eruption",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/eruption1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/eruption2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.charge": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/charge"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.cor": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.cor",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/cor"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.bombardement": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.bombardement",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/bombardement"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.sifflement": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.sifflement",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/sifflement1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/sifflement2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.bond": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/bond"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.atterrissage": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.atterrissage",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/atterrissage"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/cri2"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/mort"
+      }
+    ]
+  },
+  "gobelin_chef_de_guerre.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_chef_de_guerre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_chef_de_guerre/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [
@@ -1745,6 +1875,147 @@
       },
       {
         "name": "mmorpg:embaumos/ambiance2"
+      }
+    ]
+  },
+  "pharaos.rugissement": {
+    "subtitle": "subtitles.mmorpg.pharaos.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/rugissement"
+      }
+    ]
+  },
+  "pharaos.khopesh": {
+    "subtitle": "subtitles.mmorpg.pharaos.khopesh",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/khopesh1"
+      },
+      {
+        "name": "mmorpg:pharaos/khopesh2"
+      }
+    ]
+  },
+  "pharaos.choc": {
+    "subtitle": "subtitles.mmorpg.pharaos.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/choc"
+      }
+    ]
+  },
+  "pharaos.tourbillon": {
+    "subtitle": "subtitles.mmorpg.pharaos.tourbillon",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/tourbillon"
+      }
+    ]
+  },
+  "pharaos.cranes": {
+    "subtitle": "subtitles.mmorpg.pharaos.cranes",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/cranes"
+      }
+    ]
+  },
+  "pharaos.explosion": {
+    "subtitle": "subtitles.mmorpg.pharaos.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/explosion"
+      }
+    ]
+  },
+  "pharaos.sables": {
+    "subtitle": "subtitles.mmorpg.pharaos.sables",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/sables"
+      }
+    ]
+  },
+  "pharaos.obelisques": {
+    "subtitle": "subtitles.mmorpg.pharaos.obelisques",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/obelisques"
+      }
+    ]
+  },
+  "pharaos.reveil": {
+    "subtitle": "subtitles.mmorpg.pharaos.reveil",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/reveil"
+      }
+    ]
+  },
+  "pharaos.jugement": {
+    "subtitle": "subtitles.mmorpg.pharaos.jugement",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/jugement"
+      }
+    ]
+  },
+  "pharaos.rayon": {
+    "subtitle": "subtitles.mmorpg.pharaos.rayon",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/rayon1"
+      },
+      {
+        "name": "mmorpg:pharaos/rayon2"
+      }
+    ]
+  },
+  "pharaos.pas": {
+    "subtitle": "subtitles.mmorpg.pharaos.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/pas1"
+      },
+      {
+        "name": "mmorpg:pharaos/pas2"
+      },
+      {
+        "name": "mmorpg:pharaos/pas3"
+      },
+      {
+        "name": "mmorpg:pharaos/pas4"
+      }
+    ]
+  },
+  "pharaos.cri": {
+    "subtitle": "subtitles.mmorpg.pharaos.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/cri1"
+      },
+      {
+        "name": "mmorpg:pharaos/cri2"
+      }
+    ]
+  },
+  "pharaos.mort": {
+    "subtitle": "subtitles.mmorpg.pharaos.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/mort"
+      }
+    ]
+  },
+  "pharaos.ambiance": {
+    "subtitle": "subtitles.mmorpg.pharaos.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:pharaos/ambiance1"
+      },
+      {
+        "name": "mmorpg:pharaos/ambiance2"
       }
     ]
   },
