@@ -15,11 +15,11 @@ import java.util.Map;
 
 /**
  * Prises de vue des donjons en jeu (-Pshowcase=donjons -Dmmorpg.donjons=&lt;fichier&gt;) : chaque ligne « donjon nom x y z lacet tangage
- * [champ] » (coordonnees du plan) construit au besoin l'exemplaire, place la camera puis capture. « cmd ... » lance une commande serveur
+ * [champ [ticks]] » (coordonnees du plan) construit au besoin l'exemplaire, place la camera puis capture (moins de 10 ticks : image d'un travelling, camera deplacee sans attendre). « cmd ... » lance une commande serveur
  * et « ecran carte » ouvre la carte. Outil de developpement, jamais en jeu.
  */
 public final class DevDonjonShowcase {
-    private record Shot(String dungeon, String name, double x, double y, double z, float yaw, float pitch, int fov) {
+    private record Shot(String dungeon, String name, double x, double y, double z, float yaw, float pitch, int fov, int ticks) {
     }
 
     private static final int START = 420, SETTLE = Integer.getInteger("mmorpg.donjons.settle", 90);
@@ -40,7 +40,7 @@ public final class DevDonjonShowcase {
             for (String line : Files.readAllLines(Path.of(System.getProperty("mmorpg.donjons", "")), StandardCharsets.UTF_8)) {
                 String[] p = line.strip().split("\\s+");
                 if (p.length < 7 || p[0].startsWith("#")) continue;
-                SHOTS.add(new Shot(p[0], p[1], Double.parseDouble(p[2]), Double.parseDouble(p[3]), Double.parseDouble(p[4]), Float.parseFloat(p[5]), Float.parseFloat(p[6]), p.length > 7 ? Integer.parseInt(p[7]) : 80));
+                SHOTS.add(new Shot(p[0], p[1], Double.parseDouble(p[2]), Double.parseDouble(p[3]), Double.parseDouble(p[4]), Float.parseFloat(p[5]), Float.parseFloat(p[6]), p.length > 7 ? Integer.parseInt(p[7]) : 80, p.length > 8 ? Integer.parseInt(p[8]) : SETTLE));
             }
         } catch (Exception e) {
             com.mmorpg.MMORPG.LOGGER.error("[DONJONS] fichier de vues illisible", e);
@@ -99,9 +99,13 @@ public final class DevDonjonShowcase {
         }
         if (at.isEmpty()) return;
         index++;
-        wait = SETTLE;
+        wait = s.ticks;
         String[] o = at.split(",");
         mc.options.fov().set(s.fov);
+        if (s.ticks < 10) {
+            mc.player.snapTo(Integer.parseInt(o[0]) + s.x, Integer.parseInt(o[1]) - 1 + s.y, Integer.parseInt(o[2]) + s.z, s.yaw, s.pitch);
+            return;
+        }
         scmd(mc, String.format(Locale.ROOT, "execute in mmorpg:donjons run tp @a %.2f %.2f %.2f %.1f %.1f", Integer.parseInt(o[0]) + s.x, Integer.parseInt(o[1]) - 1 + s.y, Integer.parseInt(o[2]) + s.z, s.yaw, s.pitch));
     }
 }

@@ -17,7 +17,7 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/ambient_light_color": "#2c2a40",
+    "minecraft:visual/ambient_light_color": "#403e5c",
     "minecraft:visual/block_light_tint": "#c8e8ff",
     "minecraft:visual/fog_color": "#0c0a18",
     "minecraft:visual/fog_start_distance": 20,
@@ -41,7 +41,13 @@
         "sound": "minecraft:ambient.soul_sand_valley.additions",
         "tick_chance": 0.008
       }
-    }
+    },
+    "minecraft:visual/sun_angle": 180,
+    "minecraft:visual/moon_angle": 180,
+    "minecraft:visual/star_brightness": 0,
+    "minecraft:visual/cloud_color": "#00ffffff",
+    "minecraft:visual/sky_light_color": "#ffffff",
+    "minecraft:visual/sky_light_factor": 1
   },
   "carvers": [],
   "downfall": 0.5,

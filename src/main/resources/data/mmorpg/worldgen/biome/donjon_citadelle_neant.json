@@ -41,7 +41,13 @@
         "sound": "minecraft:ambient.warped_forest.additions",
         "tick_chance": 0.008
       }
-    }
+    },
+    "minecraft:visual/sun_angle": 180,
+    "minecraft:visual/moon_angle": 180,
+    "minecraft:visual/star_brightness": 1,
+    "minecraft:visual/cloud_color": "#00ffffff",
+    "minecraft:visual/sky_light_color": "#e8d8ff",
+    "minecraft:visual/sky_light_factor": 1
   },
   "carvers": [],
   "downfall": 0.5,

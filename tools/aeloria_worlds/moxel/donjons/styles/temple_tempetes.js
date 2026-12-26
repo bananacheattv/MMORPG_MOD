@@ -25,7 +25,7 @@ pont(0, 127, 0, 131, 14); const ecl = ile('Autel des Éclairs', 0, 14, 144, 12);
 hall(0, 157, 0, 168, 14, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Porte du Cyclone' });
 const oei = room({ name: 'L\'Œil du Cyclone', kind: 'boss', x: 0, y: 14, z: 192, shape: 'cyl', r: 23, h: 36, sky: true, style: CIEL, floor: flStar(LA, CX, flRings(['polished_tuff', 'tuff_bricks', 'polished_deepslate'], CX, 3), 8, 9) });
 shell(); arena(oei, { deep: 'barrier' }); ambiance(6, 11); spawnAt(0, 1, -2, 0);
-mood({ ambient: '#4a5468', tint: '#d8f0ff', fog: '#7484a8', start: 50, end: 150, sky: '#5a6c9c', water: '#4a80c0', particle: ['rain', 0.004], sound: 'basalt_deltas' });
+mood({ ciel: { clouds: '#d8707a98', light: '#dce4ff', factor: 0.9 }, ambient: '#4a5468', tint: '#d8f0ff', fog: '#7484a8', start: 50, end: 150, sky: '#5a6c9c', water: '#4a80c0', particle: ['rain', 0.004], sound: 'basalt_deltas' });
 for (const r of [ent, car, gir, pri, par, ven, ecl, oei]) { skyWall(r, 0, () => 'barrier'); dessous(r, r === oei ? 26 : r === car ? 22 : 16); }
 for (const [x1, z1, x2, z2, y] of PONTS) { const ax = x1 === x2; for (let t = 0; t <= (ax ? z2 - z1 : Math.abs(x2 - x1)); t++) for (const e of [-1, 1]) { const x = ax ? x1 + e * 2 : Math.min(x1, x2) + t, z = ax ? z1 + t : z1 + e * 2; S(x, y, z, 'tuff_bricks'); S(x, y + 1, z, t % 4 === 0 ? 'tuff_brick_wall' : ax ? 'iron_chain[axis=z]' : 'iron_chain[axis=x]'); for (let q = 2; q <= 14; q++) if (at(x, y + q, z) > AIR) S(x, y + q, z, 'barrier'); if (t % 4 === 0) { P(ax ? x - e : x, y - 1, ax ? z : z - e, CX); } } }
 // murets et vegetation des iles

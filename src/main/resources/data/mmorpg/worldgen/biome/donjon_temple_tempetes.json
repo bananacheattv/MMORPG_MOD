@@ -41,7 +41,13 @@
         "sound": "minecraft:ambient.basalt_deltas.additions",
         "tick_chance": 0.008
       }
-    }
+    },
+    "minecraft:visual/sun_angle": 180,
+    "minecraft:visual/moon_angle": 180,
+    "minecraft:visual/star_brightness": 0,
+    "minecraft:visual/cloud_color": "#d8707a98",
+    "minecraft:visual/sky_light_color": "#dce4ff",
+    "minecraft:visual/sky_light_factor": 0.9
   },
   "carvers": [],
   "downfall": 0.5,

@@ -38,7 +38,7 @@ hall(0, 140, 0, 146, 0);
 const tre = room({ name: 'Reliquaire', kind: 'tresor', x: 0, z: 154, shape: 'oct', r: 8, h: 7, roof: 'dome', rise: 5 });
 const n1 = pit(-45, 52, -23, 78, 0, -8, 'water', 5);
 shell(); arena(ant); ambiance(5, 9); spawnAt(0, 1, 2, 0);
-mood({ ambient: '#2c2a40', tint: '#c8e8ff', fog: '#0c0a18', start: 20, end: 130, water: '#2a4a8a', particle: ['white_ash', 0.004], sound: 'soul_sand_valley' });
+mood({ ambient: '#403e5c', tint: '#c8e8ff', fog: '#0c0a18', start: 20, end: 130, water: '#2a4a8a', particle: ['white_ash', 0.004], sound: 'soul_sand_valley' });
 
 // ---------------------------------------------------------------- narthex
 for (const [a, b] of [[-5, 2], [5, 2], [-5, 10], [5, 10]]) column(a, 1, b, { r: 0 });

@@ -29,7 +29,7 @@ const par = room({ name: 'Jardin des Cristaux', x: 0, y: 10, z: 172, shape: 'cyl
 hall(0, 188, 0, 198, 10, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Parvis de la Fin' });
 const tro = room({ name: 'Trône de l\'Archonte', kind: 'boss', x: 0, y: 10, z: 218, shape: 'oct', r: 19, h: 24, roof: 'point', rise: 14, pilasters: 8, floor: flStar(AM, 'purple_terracotta', flRings(['obsidian', NO, EB], 'obsidian', 3), 8, 10) });
 shell(); arena(tro, { deep: 'obsidian' }); ambiance(6, 10); spawnAt(0, 1, -2, 0);
-mood({ ambient: '#4c3e5e', tint: '#f0d8ff', fog: '#150b22', start: 45, end: 140, sky: '#120820', water: '#7030a0', particle: ['portal', 0.006], sound: 'warped_forest' });
+mood({ ciel: { stars: 1, light: '#e8d8ff' }, ambient: '#4c3e5e', tint: '#f0d8ff', fog: '#150b22', start: 45, end: 140, sky: '#120820', water: '#7030a0', particle: ['portal', 0.006], sound: 'warped_forest' });
 skyWall(ent, 0, () => 'barrier'); skyWall(par, 0, () => 'barrier'); dessous(ent, 18); dessous(par, 20);
 // ---------------------------------------------------------------- decor hors les murs : etoiles, iles, pylones, tourelles
 for (let k = 0; k < 900; k++) { const x = -68 + Math.floor(hash(k, 1, 1, 80) * 137), y = -38 + Math.floor(hash(k, 2, 1, 80) * 106), z = -14 + Math.floor(hash(k, 3, 1, 80) * 252); if (at(x, y, z) === VOID && (Math.abs(x) > 40 || y > 40 || y < -20)) S(x, y, z, k % 5 === 0 ? 'sea_lantern' : k % 3 ? PF : 'end_rod[facing=up]'); }

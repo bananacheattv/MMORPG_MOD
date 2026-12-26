@@ -1,5 +1,5 @@
 {
-  "type": "mmorpg:hub",
+  "type": "mmorpg:donjons",
   "generator": {
     "type": "minecraft:flat",
     "settings": {

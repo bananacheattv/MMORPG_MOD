@@ -27,7 +27,7 @@ const vei = room({ name: 'Crypte du Veilleur', x: 0, z: 159, hx: 15, hz: 13, h: 
 hall(0, 173, 0, 184, 0, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Seuil Interdit' });
 const coe = room({ name: 'Le Cœur du Silence', kind: 'boss', x: 0, z: 207, shape: 'cyl', r: 22, h: 20, roof: 'dome', rise: 12, pilasters: 10, floor: (dx, dz, r, x, z) => { const d = Math.hypot(dx, dz), a = Math.atan2(dz, dx); return d < 17 && Math.abs(Math.sin(a * 4 + d * 0.35)) < 0.16 ? LU : vnoise(x, z, 5, 3) < 0.4 ? SK : Math.floor(d / 3) % 2 ? 'polished_deepslate' : 'deepslate_tiles'; } });
 shell(); arena(coe, { deep: 'deepslate' }); ambiance(5, 9); spawnAt(0, 1, -3, 0);
-mood({ ambient: '#46707c', tint: '#b8fff4', fog: '#0a2a36', start: 16, end: 105, water: '#0a5a6a', particle: ['sculk_soul', 0.0012], sound: 'soul_sand_valley' });
+mood({ ambient: '#5c8a96', tint: '#b8fff4', fog: '#0a2a36', start: 16, end: 105, water: '#0a5a6a', particle: ['sculk_soul', 0.0012], sound: 'soul_sand_valley' });
 // ---------------------------------------------------------------- descente
 excro(-7, 1, 6, 3); excro(7, 1, 1, 2); lamp(-3, 1, 9); lamp(3, 1, 9); lamp(-4, 1, -2); for (const [x, z] of [[-6, -2], [6, 8]]) Sf(x, 1, z, 'skeleton_skull[rotation=3]');
 // ---------------------------------------------------------------- cite : avenue, tours, ponts, portail mort

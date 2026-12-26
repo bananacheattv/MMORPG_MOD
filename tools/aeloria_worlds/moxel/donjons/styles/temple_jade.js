@@ -31,7 +31,7 @@ const toi = room({ name: 'Les Toits au-dessus des Nuages', x: 0, y: 6, z: 128, h
 hall(0, 151, 0, 164, 6, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Porte du Mandat Céleste' });
 const pal = room({ name: 'Palais de l\'Empereur de Jade', kind: 'boss', x: 0, y: 6, z: 187, hx: 23, hz: 22, h: 16, roof: 'gable', rise: 12, axis: 'x', floor: flStar(JA, 'gold_block', flTiles('polished_deepslate', 'deepslate_tiles', JA, 3), 8, 9) });
 shell(); arena(pal, { deep: 'stone_bricks' }); ambiance(6, 11); spawnAt(0, 1, -5, 0);
-mood({ ambient: '#4a4640', tint: '#ffe0a8', fog: '#e8c8b8', start: 34, end: 130, sky: '#8fc4d8', water: '#4fc8b0', particle: ['cherry_leaves', 0.0018], sound: 'cave' });
+mood({ ciel: { sun: 300, clouds: '#b0ffffff' }, ambient: '#4a4640', tint: '#ffe0a8', fog: '#e8c8b8', start: 34, end: 130, sky: '#8fc4d8', water: '#4fc8b0', particle: ['cherry_leaves', 0.0018], sound: 'cave' });
 for (const [r, h] of [[ent, 7], [cour, 8], [sec, 6], [bam, 6], [ter, 6], [toi, 6]]) { skyWall(r, h, enceinte(h)); cap(r, h); }
 // ---------------------------------------------------------------- porte
 torii(0, 1, -2, 5, 8); torii(0, 1, 5, 5, 8); torii(0, 1, 12, 5, 8); mirror([8], (x) => { cerisier(x, 1, 9, 6, 4); lampion(x, 1, 2); lampion(x, 1, -5); }); mirror([4], (x) => { for (const z of [-5, 2, 9]) lampion(x, 1, z); }); sprinkle(ent, [['pink_petals[flower_amount=4]', 0.12], ['short_grass', 0.1]], (a, b) => Math.abs(a) <= 3);

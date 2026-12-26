@@ -26,7 +26,7 @@ hall(0, 113, 0, 121, 10, { hw: 2 });
 hall(0, 148, 0, 158, 10, { hw: 5, h: 10, rise: 4, name: 'Arche des Saisons' });
 const som = room({ name: 'Couronne du Jardin', kind: 'boss', x: 0, y: 10, z: 180, shape: 'cyl', r: 21, h: 30, sky: true, floor: flStar('moss_block', 'smooth_quartz', flRings(['grass_block', 'polished_diorite', 'grass_block', 'moss_block'], 'smooth_quartz', 4), 8, 8) });
 shell(); arena(som, { deep: 'calcite' }); ambiance(6, 11); spawnAt(0, 1, -1, 0);
-mood({ ambient: '#4a4a40', tint: '#fff0c8', fog: '#f0c8a0', start: 30, end: 130, sky: '#f2a878', water: '#3fc0b8', particle: ['cherry_leaves', 0.0016], sound: 'cave' });
+mood({ ciel: { sun: 68, clouds: '#a0ffd8d0', light: '#ffe8d8' }, ambient: '#4a4a40', tint: '#fff0c8', fog: '#f0c8a0', start: 30, end: 130, sky: '#f2a878', water: '#3fc0b8', particle: ['cherry_leaves', 0.0016], sound: 'cave' });
 
 // murs des jardins : balustrades et arcades au lieu de parois nues
 const wallTop = (r, y, o) => { for (let dx = -r.hx - 1; dx <= r.hx + 1; dx++) for (let dz = -r.hz - 1; dz <= r.hz + 1; dz++) { if (footprint(r, dx, dz) || ![-1, 0, 1].some(a => [-1, 0, 1].some(b => footprint(r, dx + a, dz + b)))) continue; const x = r.x + dx, z = r.z + dz; for (let q = 1; q <= r.h; q++) { const v = r.y + q; if (at(x, v, z) <= AIR) continue; if (q > o.h) S(x, v, z, 'barrier'); else if (q === o.h) P(x, v, z, 'smooth_quartz'); else if (q > 2 && (dx + dz) % 6 !== 0 && q < o.h - 1) P(x, v, z, HEDGE); else P(x, v, z, (dx + dz) % 6 === 0 ? 'quartz_pillar[axis=y]' : OLD); } } };

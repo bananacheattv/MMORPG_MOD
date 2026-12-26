@@ -39,6 +39,7 @@ function check(id, o) {
   for (let i = 0; i < GA.length; i++) if (GA[i] === 1) { const y = Math.floor(i / (GD * GW)) + GY0, z = Math.floor((i % (GD * GW)) / GW) + GZ0, x = i % GW + GX0; for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const j = I(x + a, y + b, z + c); if (b === 1 && GF[i] & 8 || GF[i] & 4) continue; if (j < 0 || GA[j] === 0) { leak++; lk = [x, y, z]; } } }
   if (leak) err.push(`fuite : ${leak} cases ouvertes sur le vide (ex. ${lk})`);
   const gates = META.trials.filter(t => t.g).map(t => t.g), boss = META.boss && META.boss.g;
+  if (META.altar && !/autel_invocation/.test(PAL[GA[I(...META.altar)]])) err.push('l\'autel du boss a ete efface');
   // chaque herse remplit bien son passage (un passage oublie resterait un mur plein une fois l'epreuve reussie)
   for (const [g, gb, t] of META.trials.filter(q => q.g).map(q => [q.g, q.gb, q.t]).concat(boss ? [[boss, META.boss.gb, 'grande porte']] : [])) {
     let holes = 0;
@@ -197,6 +198,9 @@ function biome(id, m) {
   };
   if (m.particle) at['minecraft:visual/ambient_particles'] = { argument: [{ particle: { type: 'minecraft:' + m.particle[0] }, probability: m.particle[1] }], modifier: 'append' };
   if (m.sound) at['minecraft:audio/ambient_sounds'] = m.sound === 'cave' ? { mood: { block_search_extent: 8, offset: 2.0, sound: 'minecraft:ambient.cave', tick_delay: 6000 } } : { loop: `minecraft:ambient.${m.sound}.loop`, additions: { sound: `minecraft:ambient.${m.sound}.additions`, tick_chance: 0.008 } };
+  // ciel : l'heure est figee dans cette dimension, chaque donjon choisit son soleil (0 : zenith), ses etoiles et ses nuages
+  const c = Object.assign({ sun: 180, moon: 180, stars: 0, clouds: '#00ffffff', light: '#ffffff', factor: 1 }, m.ciel || {}), V = 'minecraft:visual/';
+  Object.assign(at, { [V + 'sun_angle']: c.sun, [V + 'moon_angle']: c.moon, [V + 'star_brightness']: c.stars, [V + 'cloud_color']: c.clouds, [V + 'sky_light_color']: c.light, [V + 'sky_light_factor']: c.factor });
   const dir = path.join(OUT, '../worldgen/biome'); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, `donjon_${id}.json`), JSON.stringify({ attributes: at, carvers: [], downfall: 0.5, effects: { water_color: m.water }, features: [], has_precipitation: false, temperature: 0.5 }, null, 2) + '\n');
 }

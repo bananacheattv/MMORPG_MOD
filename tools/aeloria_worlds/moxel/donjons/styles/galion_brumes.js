@@ -18,7 +18,7 @@ tunnel([[0, 0, 122], [0, 0, 128]], 4, 7); const pha = room({ name: 'Phare Englou
 hall(0, 153, 0, 164, 0, { hw: 5, h: 10, rise: 3, name: 'Vannes de la Fosse', style: { main: 'dark_prismarine 60%, prismarine_bricks 40%' } });
 const fos = room({ name: 'Fosse du Capitaine Noyé', kind: 'boss', x: 0, z: 186, shape: 'cyl', r: 21, h: 11, roof: 'dome', rise: 13, style: { main: 'dark_prismarine 40%, prismarine_bricks 25%, stone 20%, tuff 15%', stair: 'dark_prismarine', rib: 'dark_oak_log[axis=y]', cornice: true }, floor: flRings(['dark_prismarine', 'prismarine_bricks', 'sand 60%, gravel 40%', 'dark_prismarine'], 'prismarine_bricks', 3) });
 shell(); arena(fos, { deep: 'dark_prismarine' }); ambiance(5, 9); spawnAt(0, 1, 0, 0);
-mood({ ambient: '#2a3644', tint: '#ffdca8', fog: '#3a5262', start: 10, end: 95, sky: '#3a5262', water: '#2f6f7a', particle: ['white_ash', 0.006], sound: 'cave' });
+mood({ ambient: '#40546a', tint: '#ffdca8', fog: '#3a5262', start: 10, end: 95, sky: '#3a5262', water: '#2f6f7a', particle: ['white_ash', 0.006], sound: 'cave' });
 
 // ---------------------------------------------------------------- le galion : coque de z = 46 a z = 108, proue au nord (vers l'entree)
 const SX = 4, Z1 = 46, Z2 = 108, KEEL = -7, POOP = 11, BD = 5;       // pont principal a y = 5
@@ -73,7 +73,7 @@ cDefense(pha, gate(0, 0, 155, 'x', { w: 5, h: 5, ...G, reach: 6 }), [0, 5, 140],
 P(-6, 1, 133, 'prismarine_bricks'); P(-6, 2, 133, 'prismarine_bricks'); P(-6, 3, 133, 'prismarine_bricks'); INDICES[2][2] = 133; S(-6, 3, 133, 'gold_block');
 // 8. fosse
 bossDoor(0, 0, 161, 'x', { w: 5, h: 6, block: 'waxed_oxidized_cut_copper', frame: 'dark_prismarine', stair: 'dark_prismarine', key: 'sea_lantern', off: 'black_concrete', on: 'sea_lantern', reach: 6 });
-ribs(-9, 1, 186, 7, 8, 0, 'stripped_dark_oak_wood'); C(-3, 1, 168, 3, 12, 204); ring(0, 186, 17, 8, 0.4, (x, z, a, i) => { if (z > 170) (i % 2 ? column(x, 1, z, { r: 1, m: 'dark_prismarine', stair: 'prismarine_brick', h: 10 }) : brokenColumn(x, 1, z, 5, 'dark_prismarine', 'prismarine_brick')); }); ring(0, 186, 14, 6, 0, (x, z) => brazier(x, 1, z, { soul: true, base: 'dark_prismarine', wall: 'prismarine_wall' }));
+ribs(-9, 1, 186, 7, 8, 0, 'stripped_dark_oak_wood'); C(-3, 1, 168, 3, 12, 204); S(0, 1, 186, 'mmorpg:autel_invocation'); for (const [x, z] of [[-12, 174], [12, 174], [-15, 190], [15, 190], [-6, 201], [6, 201]]) S(x, 0, z, 'sea_lantern'); ring(0, 186, 17, 8, 0.4, (x, z, a, i) => { if (z > 170) (i % 2 ? column(x, 1, z, { r: 1, m: 'dark_prismarine', stair: 'prismarine_brick', h: 10 }) : brokenColumn(x, 1, z, 5, 'dark_prismarine', 'prismarine_brick')); }); ring(0, 186, 14, 6, 0, (x, z) => brazier(x, 1, z, { soul: true, base: 'dark_prismarine', wall: 'prismarine_wall' }));
 for (const e of [-1, 1]) { P(e * 16, 1, 196, 'gold_block'); clutter(e * 14, 1, 198, 10, ['gold_block', 'raw_gold_block', 'barrel[facing=up]']); } chandelier(0, 15, 186, 5, { soul: true, ring: 'dark_oak_fence', hub: 'dark_oak_planks' }); chest(-3, 1, 204, 'north', 2); chest(3, 1, 204, 'north', 1);
 drapes(fos, 0.03, chainFn, 6);
 done();

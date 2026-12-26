@@ -42,7 +42,13 @@
         "sound": "minecraft:ambient.cave",
         "tick_delay": 6000
       }
-    }
+    },
+    "minecraft:visual/sun_angle": 180,
+    "minecraft:visual/moon_angle": 318,
+    "minecraft:visual/star_brightness": 0.9,
+    "minecraft:visual/cloud_color": "#60404878",
+    "minecraft:visual/sky_light_color": "#c8d0ff",
+    "minecraft:visual/sky_light_factor": 0.85
   },
   "carvers": [],
   "downfall": 0.5,

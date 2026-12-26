@@ -28,7 +28,7 @@ hall(16, 115, 22, 115, 26, { hw: 1, h: 4 }); const heu = room({ name: 'Chambre d
 hall(0, 131, 0, 142, 26, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Vestibule de Minuit' });
 const gra = room({ name: 'Le Grand Cadran', kind: 'boss', x: 0, y: 26, z: 164, shape: 'cyl', r: 21, h: 26, roof: 'dome', rise: 12, pilasters: 12 });
 shell(); arena(gra, { deep: BQ }); ambiance(6, 11); spawnAt(0, 1, -4, 0);
-mood({ ambient: '#4a3a34', tint: '#ffd89a', fog: '#1c1a34', start: 34, end: 130, sky: '#1a2048', water: '#4a70b0', particle: ['white_ash', 0.0025], sound: 'cave' });
+mood({ ciel: { moon: 318, stars: 0.9, clouds: '#60404878', light: '#c8d0ff', factor: 0.85 }, ambient: '#4a3a34', tint: '#ffd89a', fog: '#1c1a34', start: 34, end: 130, sky: '#1a2048', water: '#4a70b0', particle: ['white_ash', 0.0025], sound: 'cave' });
 skyWall(ent, 12, (x, q, z, k) => q === 12 ? 'dark_oak_planks' : q === 1 ? FE : Math.abs(k) % 5 === 0 ? WO : q === 6 ? 'stripped_spruce_log[axis=x]' : q > 7 && q < 11 && Math.abs(k) % 5 > 1 && Math.abs(k) % 5 < 4 ? 'yellow_stained_glass' : q > 6 ? 'white_terracotta' : BQ); // maisons a colombages
 // ---------------------------------------------------------------- parvis : la tour et son cadran
 for (let x = -13; x <= 13; x++) for (let q = 1; q <= 52; q++) { if (Math.abs(x) <= 2 && q <= 6) continue; const u = Math.abs(x), cor = u >= 11; for (let z = 18; z <= 19; z++) if (u <= 13 && (z === 19 || cor || q % 13 === 0)) P(x, q, z, q % 13 === 0 ? CU : cor ? (q % 2 ? FE : BQ) : u === 6 && q % 13 > 3 && q % 13 < 10 && (q < 20 || q > 44) ? 'yellow_stained_glass' : BQ); } for (let k = 0; k <= 9; k++) for (let x = -13 + k; x <= 13 - k; x++) P(x, 53 + k, 19, k === 9 || Math.abs(x) === 13 - k ? CU : 'waxed_oxidized_cut_copper');

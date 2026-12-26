@@ -31,7 +31,7 @@ hall(0, 158, 0, 168, 14, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Porte d\'
 const pha = room({ name: 'Chambre du Pharaon', kind: 'boss', x: 0, y: 14, z: 189, hx: 20, hz: 20, h: 12, roof: 'step', rise: 18, floor: flStar('gold_block', 'lapis_block', flRings(['smooth_sandstone', 'cut_sandstone', 'smooth_red_sandstone'], 'cut_sandstone', 3), 8, 7) });
 const tre = room({ name: 'Trésor des Dynasties', kind: 'tresor', x: 0, y: 14, z: 216, hx: 8, hz: 4, h: 6 }); hall(0, 210, 0, 212, 14, { hw: 1 });
 shell(); arena(pha); ambiance(6, 11); spawnAt(0, 1, -4, 0);
-mood({ ambient: '#4a3c28', tint: '#ffd890', fog: '#e8b878', start: 30, end: 150, sky: '#e89a50', water: '#3aa0a8', particle: ['white_ash', 0.003], sound: 'cave' });
+mood({ ciel: { sun: 48, light: '#fff0d8' }, ambient: '#4a3c28', tint: '#ffd890', fog: '#e8b878', start: 30, end: 150, sky: '#e89a50', water: '#3aa0a8', particle: ['white_ash', 0.003], sound: 'cave' });
 
 // ---------------------------------------------------------------- parvis : facade de la pyramide, colosses, obelisques, dunes
 for (let dx = -23; dx <= 23; dx++) for (let dz = -19; dz <= 19; dz++) { const x = dx, z = 10 + dz; if (footprint(par, dx, dz) || !DIR4.some(([a, b]) => footprint(par, dx + a, dz + b))) continue; for (let q = 1; q <= 44; q++) if (at(x, q, z) > AIR) { if (z === 29) { const w = 24 - Math.floor(q * 0.55); if (Math.abs(x) > w || q > 38) S(x, q, z, 'barrier'); else P(x, q, z, q % 4 === 0 ? 'cut_sandstone' : SS); } else if (q > 7 + 3 * vnoise(x, z, 7, 4)) S(x, q, z, 'barrier'); else P(x, q, z, 'sand 60%, sandstone 40%'); } }

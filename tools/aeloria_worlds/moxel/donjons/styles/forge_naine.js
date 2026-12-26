@@ -27,7 +27,7 @@ hall(0, 138, 0, 150, 0, { hw: 6, h: 12, rise: 0, roof: 'flat', name: 'Porte des 
 const coe = room({ name: 'Cœur de la Montagne', kind: 'boss', x: 0, z: 173, shape: 'oct', r: 22, h: 16, roof: 'dome', rise: 14, pilasters: 8, floor: flStar(CO, 'polished_blackstone', flRings(['polished_deepslate', 'polished_blackstone_bricks', 'polished_deepslate', 'magma_block 12%, polished_blackstone_bricks 88%'], 'polished_blackstone', 3), 8, 10) });
 hall(0, 196, 0, 200, 0, { hw: 1 }); const tre = room({ name: 'Chambre Forte', kind: 'tresor', x: 0, z: 208, hx: 9, hz: 7, h: 7, roof: 'step', rise: 2 });
 shell(); arena(coe); ambiance(5, 10); spawnAt(0, 1, -5, 0);
-mood({ ambient: '#4c3a30', tint: '#ffb870', fog: '#2a140a', start: 24, end: 140, water: '#3f6ea0', particle: ['ash', 0.004], sound: 'basalt_deltas' });
+mood({ ambient: '#604a3c', tint: '#ffb870', fog: '#2a140a', start: 24, end: 140, water: '#3f6ea0', particle: ['ash', 0.004], sound: 'basalt_deltas' });
 
 // ---------------------------------------------------------------- entree
 mirror([7], (x) => { dwarf(x, 1, 10, 'north'); bigPillar(x, 1, 0); }); for (let a = -10; a <= 10; a++) for (let q = 1; q <= 18; q++) if (free(a, q, 18) && Math.abs(a) > 2 + (q > 7 ? -3 : 0)) P(a, q, 18, q % 5 === 3 ? CO : BL); F(-2, 0, -8, 2, 0, 18, 'red_terracotta'); for (let z = -8; z <= 18; z++) { S(-3, 0, z, CO); S(3, 0, z, CO); } hangLantern(0, 11, 5); hangLantern(0, 11, -3);
