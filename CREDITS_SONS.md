@@ -476,3 +476,18 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Hissing Sound.wav » par Yin_Yang_Jake007 : https://freesound.org/people/Yin_Yang_Jake007/sounds/406089/
 - « Crunching Celery.mp3 » par Yin_Yang_Jake007 : https://freesound.org/people/Yin_Yang_Jake007/sounds/435357/
 - « bee beat.wav » par zedkah : https://freesound.org/people/zedkah/sounds/134813/
+- « Breaking Glass 2 » par Bricklover : https://freesound.org/people/Bricklover/sounds/560767/
+- « Breaking-Glass.wav » par wjl : https://freesound.org/people/wjl/sounds/267889/
+- « Carving Stone » par qubodup : https://freesound.org/people/qubodup/sounds/743232/
+- « FX - Swoosh - Low Pitch » par bolkmar : https://freesound.org/people/bolkmar/sounds/475135/
+- « Hard Glass Break 2 » par ElevatorFan2020 : https://freesound.org/people/ElevatorFan2020/sounds/861043/
+- « Heavy Footsteps on a Squeaky Floor » par deleted_user_7146007 : https://freesound.org/people/deleted_user_7146007/sounds/383731/
+- « Hippopotamus Sounds » par cmp1 : https://freesound.org/people/cmp1/sounds/759858/
+- « Pickaxe2 » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/760566/
+- « RockSlide21 » par falcospizaetus : https://freesound.org/people/falcospizaetus/sounds/489646/
+- « Short Grind Sound » par qubodup : https://freesound.org/people/qubodup/sounds/743257/
+- « Sing bowl ring » par Tpkmusic : https://freesound.org/people/Tpkmusic/sounds/841989/
+- « Singing Bowl - Soft Stick Meditative Hit » par Rimych : https://freesound.org/people/Rimych/sounds/616335/
+- « Stein Aufschlag mit langem Decay 10.wav » par mbezzola : https://freesound.org/people/mbezzola/sounds/105287/
+- « Zombie gargles » par Breviceps : https://freesound.org/people/Breviceps/sounds/445983/
+- « poujade_eva_2020_2021_RoarOfLion(son2).wav » par iut_Paris8 : https://freesound.org/people/iut_Paris8/sounds/567803/

@@ -60,6 +60,13 @@ public abstract class RpgBoss extends RpgMonster {
     private static final int EVENT_START = -20;
     private static final int EVENT_STOP = -60;
     private static final EntityDataAccessor<Boolean> ALT_MODE = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.BOOLEAN);
+    /** Attaque en cours pour la barre de boss : (numero de lancement << 8) | (indice de l'attaque + 1), 0 = aucune. */
+    private static final EntityDataAccessor<Integer> CAST = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.INT);
+    /** Etats affiches par la barre de boss : 1 = protege (invulnerable), 2 = enrage. */
+    private static final EntityDataAccessor<Byte> BAR_FLAGS = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.BYTE);
+    private int castSeq;
+    /** Client : attaque annoncee par la barre de boss (indice de {@link #moves()}, -1 = aucune) et tick local de son debut. */
+    public int clientCastIndex = -1, clientCastStart;
 
     /**
      * Animations d'un boss (tableaux des classes generees XxxAnims) et role de certaines d'entre elles (-1 si absente) :
@@ -116,6 +123,47 @@ public abstract class RpgBoss extends RpgMonster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ALT_MODE, false);
+        builder.define(CAST, 0);
+        builder.define(BAR_FLAGS, (byte) 0);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        if (CAST.equals(accessor) && this.level().isClientSide()) {
+            int v = this.entityData.get(CAST);
+            clientCastIndex = (v & 0xFF) - 1;
+            clientCastStart = this.tickCount;
+        }
+    }
+
+    /** Nom affiche par la barre de boss pendant une attaque (null : l'attaque n'est pas annoncee). */
+    public @Nullable String moveLabel(String id) {
+        return null;
+    }
+
+    /** Duree d'annonce d'une attaque (ticks) : jusqu'a l'impact de son animation. */
+    public int castTicks(int index) {
+        List<Move> list = moves();
+        AnimSet a = animSet();
+        if (index < 0 || index >= list.size()) return 20;
+        int anim = list.get(index).anim();
+        return a != null && anim >= 0 && anim < a.strikes().length ? Math.max(10, a.strikes()[anim]) : 20;
+    }
+
+    /** Vrai si la barre doit montrer le boss protege (invulnerable, egide, carapace...). */
+    public boolean barShielded() {
+        return (this.entityData.get(BAR_FLAGS) & 1) != 0;
+    }
+
+    public boolean barEnraged() {
+        return (this.entityData.get(BAR_FLAGS) & 2) != 0;
+    }
+
+    /** Montre (ou retire) la protection du boss sur sa barre de vie. */
+    protected void setBarShield(boolean on) {
+        byte f = this.entityData.get(BAR_FLAGS);
+        this.entityData.set(BAR_FLAGS, (byte) (on ? f | 1 : f & ~1));
     }
 
     /** Mode alternatif (ex. furie du Roi gobelin) : change les animations de repos et de marche. */
@@ -331,6 +379,7 @@ public abstract class RpgBoss extends RpgMonster {
             if (a != null && a.spawn() >= 0) {
                 playAnim(a.spawn());
                 immobile(a.lengths()[a.spawn()]);
+                onSpawnAnim(level);
             }
         }
         // cible persistante : on garde la cible tant qu'elle est valide, sinon le joueur le plus proche (sans ligne de vue exigee)
@@ -370,6 +419,21 @@ public abstract class RpgBoss extends RpgMonster {
             this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
             return;
         }
+        updatePhase(level);
+        if (this.tickCount % 10 == 0) {
+            boolean enraged = fury.combatStart >= 0 && this.tickCount - fury.combatStart > BossFury.ENRAGE_AFTER;
+            byte f = this.entityData.get(BAR_FLAGS);
+            if (((f & 2) != 0) != enraged) this.entityData.set(BAR_FLAGS, (byte) (enraged ? f | 2 : f & ~2));
+        }
+        if (this.getTarget() != null && this.getTarget().isAlive()) {
+            BossFury.tick(this, level, phase, fury);
+            bossTick(level);
+            if (!busy()) pickMove(level);
+        }
+    }
+
+    /** Phase selon la vie (monotone, sauvegardee) ; annonce et mecaniques de phase a chaque passage. */
+    protected void updatePhase(ServerLevel level) {
         float frac = hpFraction();
         int newPhase = frac > 0.75f ? 1 : frac > 0.5f ? 2 : frac > 0.25f ? 3 : 4;
         MobData saved = this.getExistingDataOrNull(ModAttachments.MOB);
@@ -384,11 +448,10 @@ public abstract class RpgBoss extends RpgMonster {
             }
             onPhaseChange(level, phase);
         }
-        if (this.getTarget() != null && this.getTarget().isAlive()) {
-            BossFury.tick(this, level, phase, fury);
-            bossTick(level);
-            if (!busy()) pickMove(level);
-        }
+    }
+
+    /** L'animation d'apparition vient de commencer (sons, effets de l'entree en scene). */
+    protected void onSpawnAnim(ServerLevel level) {
     }
 
     /** Mecaniques permanentes du boss (auras, reactions) ; ses attaques sont declarees dans {@link #defineMoves}. */
@@ -466,6 +529,8 @@ public abstract class RpgBoss extends RpgMonster {
         if (moveReady == null) moveReady = new long[moves().size()];
         moveReady[index] = this.tickCount + (long) Math.max(20, ability(m.id() + "Cooldown", m.cooldown()) * mult);
         lastMove = m.id();
+        castSeq = (castSeq + 1) & 0xFFFF;
+        this.entityData.set(CAST, (castSeq << 8) | (index + 1));
         MOVE_LOG.merge(mobKey() + "/" + m.id(), 1, Integer::sum);
         this.getNavigation().stop();
         freeMove = false;

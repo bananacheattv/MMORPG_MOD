@@ -1,0 +1,134 @@
+package com.mmorpg.entity.donjon;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.boss.RpgBoss;
+import com.mmorpg.registry.ModEntities;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Boss des donjons (un boss par donjon, chacun son modele, ses sons et ses effets) : entites, zones et tirs communs,
+ * points faibles, particules teintees, sons et oeufs. MMORPG appelle {@link #register(IEventBus)}.
+ */
+public final class DungeonBossRegistry {
+    public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MMORPG.MODID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MMORPG.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MMORPG.MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MMORPG.MODID);
+
+    // ---------------------------------------------------------------------------------------------- commun
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonHazardEntity>> HAZARD =
+            ENTITIES.registerEntityType("zone_boss_donjon", DungeonHazardEntity::new, MobCategory.MISC,
+                    b -> b.sized(1.0F, 0.25F).clientTrackingRange(16).updateInterval(10).fireImmune().noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonShotEntity>> SHOT =
+            ENTITIES.registerEntityType("tir_boss_donjon", DungeonShotEntity::new, MobCategory.MISC,
+                    b -> b.sized(0.45F, 0.45F).clientTrackingRange(16).updateInterval(1).noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT =
+            ENTITIES.registerEntityType("point_faible_donjon", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 2.6F).clientTrackingRange(16).fireImmune().noSave());
+    /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
+    /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> GLINT = colored("donjon_lueur");
+    /** Poussiere qui s'etale et retombe ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> DUST = colored("donjon_poussiere");
+    /** Etincelle en croix qui scintille sur place ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SPARK = colored("donjon_etincelle");
+
+    // ---------------------------------------------------------------------------------------------- Geodrax (Mine d'Amethyste)
+    public static final DeferredHolder<EntityType<?>, EntityType<GeodraxEntity>> GEODRAX =
+            ENTITIES.registerEntityType("geodrax", GeodraxEntity::new, MobCategory.MONSTER, b -> b.sized(3.4F, 3.3F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_WAKE = sound("geodrax.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_ROAR = sound("geodrax.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_CLAWS = sound("geodrax.griffes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_TAIL = sound("geodrax.queue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_SHARDS = sound("geodrax.eclats");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_SHARD_HIT = sound("geodrax.eclat_impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_STALACTITE = sound("geodrax.stalactite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_ERUPTION = sound("geodrax.eruption");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_ROLL = sound("geodrax.roulade");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_BOUNCE = sound("geodrax.rebond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_SONG = sound("geodrax.chant");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_PYLON = sound("geodrax.pylone");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_PYLON_BREAK = sound("geodrax.pylone_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_STEP = sound("geodrax.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_HURT = sound("geodrax.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_DEATH = sound("geodrax.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_AMBIENT = sound("geodrax.ambiance");
+    public static final DeferredItem<SpawnEggItem> GEODRAX_EGG = ITEMS.registerItem("geodrax_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(GEODRAX.get())));
+
+    static {
+        ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
+    }
+
+    private DungeonBossRegistry() {
+    }
+
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(MMORPG.id(name)));
+    }
+
+    private static DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> colored(String name) {
+        return PARTICLES.register(name, () -> new ParticleType<ColorParticleOption>(false) {
+            @Override
+            public MapCodec<ColorParticleOption> codec() {
+                return ColorParticleOption.codec(this);
+            }
+
+            @Override
+            public StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
+                return ColorParticleOption.streamCodec(this);
+            }
+        });
+    }
+
+    /** Particule teintee (rgb sans alpha). */
+    public static ColorParticleOption p(DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> type, int rgb) {
+        return ColorParticleOption.create(type.get(), 0xFF000000 | rgb);
+    }
+
+    public static void register(IEventBus bus) {
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
+        PARTICLES.register(bus);
+        ITEMS.register(bus);
+        bus.addListener(DungeonBossRegistry::attributes);
+        bus.addListener(DungeonBossRegistry::creativeTab);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(GEODRAX.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1400)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.ARMOR, 10)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 9)
+                .build());
+        event.put(WEAK_POINT.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+    }
+
+    private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(GEODRAX_EGG.get());
+        }
+    }
+}

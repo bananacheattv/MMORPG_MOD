@@ -134,6 +134,13 @@ QUERIES = {
     'end3_whale': ('whale', 6, 20), 'end3_crystal': ('crystal glass', 6, 8), 'end3_wine_glass': ('wine glass rub', 6, 10),
     'end3_metal_resonance': ('metal resonance', 6, 15), 'end3_spear': ('spear throw', 6, 6), 'end3_sword_swing': ('sword swing', 8, 5),
     'end3_suction': ('air suction', 6, 6), 'end3_glass_shatter': ('glass shatter', 6, 6), 'end3_whoosh_deep': ('deep whoosh', 6, 6),
+    # Geodrax (boss de la Mine d'Amethyste) : bete de roche a dos de geode qui chante
+    'geo_singing_bowl': ('singing bowl', 6, 30), 'geo_wine_glass': ('wine glass rub', 5, 25), 'geo_crystal_hit': ('crystal hit', 6, 10),
+    'geo_glass_break': ('glass break', 6, 8), 'geo_rock_impact': ('rock impact', 6, 8), 'geo_rockslide': ('rockslide', 5, 20),
+    'geo_cave_rumble': ('cave rumble', 5, 30), 'geo_stone_grind': ('stone grinding', 5, 15), 'geo_bear_roar': ('bear roar', 6, 15),
+    'geo_lion_roar': ('lion roar', 6, 15), 'geo_hippo': ('hippo', 4, 20), 'geo_heavy_steps': ('heavy footsteps', 5, 15),
+    'geo_boulder_roll': ('boulder rolling', 5, 20), 'geo_whoosh_heavy': ('heavy whoosh', 6, 5), 'geo_debris': ('rock debris falling', 5, 12),
+    'geo_rock_drop': ('large rock drop', 5, 10),
 }
 
 

@@ -182,7 +182,7 @@ public final class HudLayout {
     public static final Element GROUPE = mod("groupe", "Membres du groupe", (sw, sh) -> MmoHud.partySize(), (sw, sh, w, h) -> new int[]{4, MmoHud.defaultPartyY()});
     public static final Element AELORIA = mod("aeloria", "Tableau Aeloria", (sw, sh) -> new int[]{153, 44}, (sw, sh, w, h) -> new int[]{sw - w - 4, 4});
     public static final Element QUETES = mod("quetes", "Suivi des quêtes", (sw, sh) -> MmoHud.questSize(), (sw, sh, w, h) -> new int[]{sw - w - 4, 52});
-    public static final Element BOSS = mod("boss", "Barre de boss", (sw, sh) -> new int[]{272, 34},
+    public static final Element BOSS = mod("boss", "Barre de boss", (sw, sh) -> new int[]{BossBarHud.W, BossBarHud.H},
             (sw, sh, w, h) -> new int[]{sw >= 2 * 186 + w ? (sw - w) / 2 : 180, 4});
     public static final Element SORTS = mod("sorts", "Barre de sorts", (sw, sh) -> new int[]{136, 26}, (sw, sh, w, h) ->
             sw / 2 + 96 + w <= sw - 2 ? new int[]{sw / 2 + 96, sh - 25} : new int[]{sw / 2 - w / 2, sh - 73});

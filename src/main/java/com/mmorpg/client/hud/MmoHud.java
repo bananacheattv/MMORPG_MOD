@@ -128,6 +128,12 @@ public final class MmoHud {
             if (d < 26 * 26 && mc.player.hasLineOfSight(le)) VISIBLE.add(le);
         }
         boss = bestBoss;
+        if (bestBoss != null && bestBoss.tickCount < 100 && bestDist < 48 * 48) {          // le boss vient de surgir : carton d'apparition
+            MobData md = bestBoss.getExistingDataOrNull(ModAttachments.MOB);
+            String key = bestBoss instanceof RpgMob rm ? rm.mobKey() : "";
+            String name = bestBoss instanceof RpgMob rm ? BestiaryScreen.displayName(rm.mobKey()) : bestBoss.getName().getString();
+            if (md != null) BossTitleCard.trigger(bestBoss.getUUID(), key, name, md.level);
+        }
     }
 
     // ================================================================== rendu
@@ -563,26 +569,11 @@ public final class MmoHud {
         LivingEntity b = boss;
         MobData md = b != null && b.isAlive() ? b.getExistingDataOrNull(ModAttachments.MOB) : null;
         if (md == null) {
-            if (HudLayout.editing) drawBoss(g, "Roi gobelin", 0.8f, "8 000 / 10 000", "Niveau 15  •  Phase 1");
+            if (HudLayout.editing) BossBarHud.preview(g);
             return;
         }
         String name = b instanceof RpgMob rm ? BestiaryScreen.displayName(rm.mobKey()) : b.getName().getString();
-        drawBoss(g, name, md.hpFraction(), Ui.fmt(md.hp) + " / " + Ui.fmt(md.maxHp), "Niveau " + md.level + "  •  Phase " + Math.max(1, md.phase));
-    }
-
-    private static void drawBoss(GuiGraphicsExtractor g, String name, float frac, String hpText, String sub) {
-        int w = 260;
-        int x = 6;
-        int y = 2;
-        Font f = font();
-        Ui.rounded(g,x-6,y-2,w+12,32,7,0xB52A163B);
-        Ui.border(g, x - 6, y - 2, w + 12, 32, 0xFF8A2A1A);
-        Ui.diamond(g, x - 6, y + 14, 4, 0xFFC03020);
-        Ui.diamond(g, x + w + 5, y + 14, 4, 0xFFC03020);
-        String title = "☠ " + name.toUpperCase(java.util.Locale.ROOT) + " ☠";
-        g.centeredText(f, Component.literal(title), x + w / 2, y + 1, 0xFFFF6A50);
-        Ui.bar(g, x, y + 12, w, 10, frac, 0xFFD02020, 0xFF5A0808, hpText);
-        g.centeredText(f, Component.literal(sub), x + w / 2, y + 24, 0xFFE0A090);
+        BossBarHud.render(g, b, md, name);
     }
 
     /** Infobulle de compétence en attente (affichée par l'écran de curseur libre). */
@@ -769,7 +760,7 @@ public final class MmoHud {
         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         if (ClientConfig.SHOW_NAMEPLATES.get()) {
             for (LivingEntity e : VISIBLE) {
-                if (!e.isAlive() || e == boss) continue;
+                if (!e.isAlive() || e == boss || e instanceof com.mmorpg.entity.donjon.DungeonWeakPoint) continue;   // points faibles : leur lueur dit ou ils en sont
                 MobData md = e.getExistingDataOrNull(ModAttachments.MOB);
                 if (md == null) continue;
                 Vec3 pos = e.getPosition(partial).add(0, e.getBbHeight() + 0.55, 0);
