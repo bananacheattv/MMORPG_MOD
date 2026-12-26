@@ -115,7 +115,10 @@ public final class DevGlaceShowcase {
         if (i < attacks) {
             int anim = 2 + i, strike = mob.strikeTick(anim);
             if (k == 0) {
-                server(mc, l -> mob.startAttack(anim, dummy));
+                server(mc, l -> {
+                    mob.snapTo(bx - 3.0 + mob.showcaseDistance(anim), by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
+                    mob.startAttack(anim, dummy);
+                });
                 com.mmorpg.MMORPG.LOGGER.info("[GLASND] {} attaque {}", tick, anim);
             }
             if (k == Math.max(2, strike - 4)) DevShowcase.shot(mc, key + "_a" + anim + "_1_montee");

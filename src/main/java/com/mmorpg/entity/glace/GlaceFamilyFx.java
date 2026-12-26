@@ -88,11 +88,105 @@ public final class GlaceFamilyFx {
         }
     }
 
+    // ---------------------------------------------------------------------------------------------- Yetigel
+
+    static void yetigelTick(YetigelEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+        if (a == YetigelAnims.LANCER) {
+            float ms = e.animMillis(a);
+            if (ms > 450 && ms < 1050) {                      // le bloc tenu perd de la neige et scintille
+                Vec3 b = e.heldBlock(1.0F);
+                level.addParticle(GlaceFamilyRegistry.FLAKE.get(), b.x + (r.nextDouble() - 0.5) * 0.8, b.y - 0.3, b.z + (r.nextDouble() - 0.5) * 0.8, 0, -0.03, 0);
+                if (r.nextInt(2) == 0)
+                    level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), b.x + (r.nextDouble() - 0.5) * 0.9, b.y + (r.nextDouble() - 0.5) * 0.7,
+                            b.z + (r.nextDouble() - 0.5) * 0.9, 0, 0.01, 0);
+            }
+            if (ms > 700 && ms < 1100 && r.nextInt(2) == 0) breath(e, e.mouth(1.0F).add(0, 0.3, 0), 1.6);
+        } else if (a == YetigelAnims.BOND) {
+            float ms = e.animMillis(a);
+            if (ms < 700) {                                   // accroupi : le givre afflue vers les cristaux, souffle rageur
+                Vec3 c = e.crystals(1.0F);
+                double ang = r.nextDouble() * Math.PI * 2, k = 1.2 + r.nextDouble() * 0.6;
+                Vec3 from = c.add(Math.cos(ang) * k, (r.nextDouble() - 0.5) * 1.0, Math.sin(ang) * k);
+                Vec3 v = c.subtract(from).scale(0.12);
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), from.x, from.y, from.z, v.x, v.y, v.z);
+                if (r.nextInt(2) == 0) breath(e, e.mouth(1.0F).add(0, -0.4, 0), 1.3);
+            } else if (e.leaping()) {                         // en vol : trainee de neige et de givre
+                for (int i = 0; i < 2; i++)
+                    level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 1.0, e.getY() + 0.3 + r.nextDouble() * 1.6,
+                            e.getZ() + (r.nextDouble() - 0.5) * 1.0, 0, -0.02, 0);
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), e.getX() + (r.nextDouble() - 0.5) * 1.2, e.getY() + 1.0 + r.nextDouble() * 1.5,
+                        e.getZ() + (r.nextDouble() - 0.5) * 1.2, 0, 0, 0);
+            }
+        } else if (a == YetigelAnims.MARTELEMENT) {
+            float ms = e.animMillis(a);
+            if (ms > 250 && ms < 500) {                       // les poings joints se chargent de givre
+                Vec3 f = e.ahead(1.0F, 0.3, 3.6 - (ms - 250) / 250.0 * 2.4);
+                for (int i = 0; i < 2; i++)
+                    level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), f.x + (r.nextDouble() - 0.5) * 0.6, f.y + (r.nextDouble() - 0.5) * 0.4,
+                            f.z + (r.nextDouble() - 0.5) * 0.6, 0, 0, 0);
+            }
+        }
+        if (!e.isAlive()) return;
+        if (e.getDeltaMovement().horizontalDistanceSqr() > 0.003 && e.onGround() && r.nextInt(3) == 0)
+            level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 1.0, e.getY() + 0.05,
+                    e.getZ() + (r.nextDouble() - 0.5) * 1.0, 0, 0.02, 0);
+        if (a < 0 && e.tickCount % 60 < 8 && e.tickCount % 2 == 0) breath(e, e.mouth(1.0F), 1.0);       // respiration visible
+        if (r.nextInt(e.alert() ? 4 : 10) == 0) {                                                       // les cristaux scintillent
+            Vec3 c = e.crystals(1.0F);
+            level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), c.x + (r.nextDouble() - 0.5) * 1.2, c.y + r.nextDouble() * 0.5,
+                    c.z + (r.nextDouble() - 0.5) * 1.2, 0, 0.01, 0);
+        }
+        if (r.nextInt(14) == 0)                                                                         // la fourrure perd de la neige
+            level.addParticle(GlaceFamilyRegistry.FLAKE.get(), e.getX() + (r.nextDouble() - 0.5) * 1.2, e.getY() + 1.5 + r.nextDouble(),
+                    e.getZ() + (r.nextDouble() - 0.5) * 1.2, 0, -0.02, 0);
+    }
+
+    // ---------------------------------------------------------------------------------------------- projectiles
+
+    static void shotTick(FrostShotEntity s) {
+        Level level = s.level();
+        RandomSource r = s.getRandom();
+        if (s.kind() == FrostShotEntity.BOULDER) {
+            level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), s.getX() + (r.nextDouble() - 0.5) * 0.4, s.getY() + 0.3, s.getZ() + (r.nextDouble() - 0.5) * 0.4,
+                    0, 0.0, 0);
+            if (r.nextInt(2) == 0)
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), s.getX() + (r.nextDouble() - 0.5) * 0.6, s.getY() + 0.3 + (r.nextDouble() - 0.5) * 0.6,
+                        s.getZ() + (r.nextDouble() - 0.5) * 0.6, 0, 0, 0);
+            if (r.nextInt(4) == 0)
+                level.addParticle(GlaceFamilyRegistry.ICE_SHARD.get(), s.getX(), s.getY() + 0.3, s.getZ(), (r.nextDouble() - 0.5) * 0.1, -0.05, (r.nextDouble() - 0.5) * 0.1);
+        }
+    }
+
     // ---------------------------------------------------------------------------------------------- zones
 
     static void hazardTick(FrostHazardEntity h) {
         Level level = h.level();
         RandomSource r = h.getRandom();
+        if (h.kind() == FrostHazardEntity.ICE_PATCH) {
+            if (r.nextInt(3) == 0) {                                                             // le verglas scintille
+                double ang = r.nextDouble() * Math.PI * 2, d = Math.sqrt(r.nextDouble()) * h.radius() * 0.9;
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), h.getX() + Math.cos(ang) * d, h.getY() + 0.08, h.getZ() + Math.sin(ang) * d, 0, 0.01, 0);
+            }
+            return;
+        }
+        if (h.kind() == FrostHazardEntity.FROST_RING) {
+            if (h.tickCount > FrostHazardEntity.RING_TICKS) return;
+            float rad = FrostHazardEntity.ringRadius(h.radius(), h.tickCount);
+            int n = 6 + (int) (rad * 3);
+            for (int i = 0; i < n; i++) {                                                        // le front de l'onde souleve la neige
+                double ang = r.nextDouble() * Math.PI * 2, cx = Math.cos(ang), cz = Math.sin(ang);
+                level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), h.getX() + cx * rad, h.getY() + 0.1, h.getZ() + cz * rad,
+                        cx * 0.08, 0.05 + r.nextDouble() * 0.06, cz * 0.08);
+                if (i % 3 == 0)
+                    level.addParticle(GlaceFamilyRegistry.ICE_SHARD.get(), h.getX() + cx * rad, h.getY() + 0.2, h.getZ() + cz * rad,
+                            cx * 0.05, 0.12 + r.nextDouble() * 0.1, cz * 0.05);
+            }
+            return;
+        }
         if (h.kind() == FrostHazardEntity.SPIKE_LINE) {
             int n = FrostHazardEntity.spikeCount(h.radius());
             for (int i = 0; i < n; i++) {

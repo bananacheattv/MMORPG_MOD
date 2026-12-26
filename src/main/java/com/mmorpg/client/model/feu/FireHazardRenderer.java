@@ -32,6 +32,7 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
     private static final Identifier PILLAR = MMORPG.id("textures/entity/djinnar/colonne.png");
     private static final Identifier POOL = MMORPG.id("textures/entity/magmasaure/flaque.png");
     private static final Identifier WAVE = MMORPG.id("textures/entity/magmasaure/onde.png");
+    private static final Identifier LOW_FLAMES = MMORPG.id("textures/entity/corbrase/flammeche.png");
     private static final int HOT = 0xFFD86A, FIRE = 0xF06A12, DEEP = 0xC83508;
 
     public static class State extends EntityRenderState {
@@ -67,9 +68,10 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == FireHazardEntity.WHIP) whip(s, ps, out);
-        else if (s.kind == FireHazardEntity.PILLAR) pillar(s, ps, out);
+        else if (s.kind == FireHazardEntity.PILLAR || s.kind == FireHazardEntity.EMERGE) pillar(s, ps, out);
         else if (s.kind == FireHazardEntity.LAVA_POOL) pool(s, ps, out);
         else if (s.kind == FireHazardEntity.QUAKE) quake(s, ps, out);
+        else if (s.kind == FireHazardEntity.TRAIL) trail(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -108,7 +110,7 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
         if (t < d) return;
         float e = t - d, rise = FxDraw.ease(Mth.clamp(e / 3.0F, 0.0F, 1.0F));
         float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
-        float h = 5.0F * rise * (0.7F + 0.3F * fade);
+        float h = (s.kind == FireHazardEntity.EMERGE ? 2.2F : 5.0F) * rise * (0.7F + 0.3F * fade);
         out.submitCustomGeometry(ps, FxDraw.additive(PILLAR), (p, b) -> {
             FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.75F, h, 20, -t * 0.12F, FxDraw.col(0xFFFFFF, 0.95F * fade));
             FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.45F, h * 1.15F, 16, t * 0.18F + 0.5F, FxDraw.col(HOT, 0.8F * fade));
@@ -171,5 +173,20 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
                 FxDraw.cylinder(b, p, x, 0.0F, z, 0.18F, h * 1.2F, 8, t * 0.25F + i, FxDraw.col(HOT, 0.8F * al));
             }
         });
+    }
+
+    /** Trainee de la comete : sol calcine et rougeoyant, petites flammes basses qui montent vite puis baissent. */
+    private void trail(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, r = s.radius;
+        float rise = FxDraw.ease(Mth.clamp(t / 3.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 15.0F, 0.0F, 1.0F);
+        float h = (0.9F - 0.4F * Mth.clamp(t / s.life, 0.0F, 1.0F)) * rise * (0.4F + 0.6F * fade);
+        out.submitCustomGeometry(ps, FxDraw.additive(LOW_FLAMES), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.7F, h, 10, -t * 0.07F + s.seed * 0.3F, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.4F, h * 1.3F, 8, t * 0.1F + s.seed * 0.7F, FxDraw.col(HOT, 0.7F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.3F, 0, FxDraw.col(FIRE, 0.45F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(CRACKS), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r, (s.seed % 7) * 0.9F, FxDraw.col(0x302018, 0.6F * Math.max(fade, 0.3F))));
     }
 }

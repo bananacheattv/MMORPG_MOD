@@ -30,10 +30,15 @@ import java.util.UUID;
  *       sur {@link #radius()} blocs, a raison d'un bloc tous les {@link #SPIKE_STEP} ticks ; {@link #SPIKE_DELAY} ticks apres le
  *       passage de la fissure, un faisceau de pics de glace jaillit (degats, projection en l'air, froid), reste dresse
  *       {@link #SPIKE_STAND} ticks puis se brise. On l'evite en sortant de la ligne quand la fissure arrive.</li>
+ *   <li>{@link #ICE_PATCH} : plaque de verglas laissee par le bloc de glace du Yetigel ; ralentit et glace ceux qui s'y tiennent.</li>
+ *   <li>{@link #FROST_RING} : onde de givre du bond du Yetigel ; un anneau de glace s'elargit au sol jusqu'a {@link #radius()} en
+ *       {@link #RING_TICKS} ticks et frappe une fois ceux qu'il traverse en etant au sol : on l'evite en sautant au bon moment.</li>
  * </ul>
  */
 public class FrostHazardEntity extends Entity {
     public static final int SPIKE_LINE = 0;
+    public static final int ICE_PATCH = 1, FROST_RING = 2;
+    public static final int PATCH_TICKS = 120, RING_TICKS = 16;
     public static final int SPIKE_STEP = 2, SPIKE_DELAY = 8, SPIKE_STAND = 26, SPIKE_BREAK = 8;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FrostHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(FrostHazardEntity.class, EntityDataSerializers.FLOAT);
@@ -81,6 +86,11 @@ public class FrostHazardEntity extends Entity {
         return this.entityData.get(DIR);
     }
 
+    /** Rayon de l'onde de givre a l'instant t (ticks). */
+    public static float ringRadius(float max, float t) {
+        return max * Mth.clamp(t / RING_TICKS, 0.0F, 1.0F);
+    }
+
     public static int spikeCount(float length) {
         return Math.max(1, (int) length);
     }
@@ -115,6 +125,8 @@ public class FrostHazardEntity extends Entity {
         ServerLevel level = (ServerLevel) this.level();
         if (owner == null && ownerId != null && level.getEntity(ownerId) instanceof LivingEntity o) owner = o;
         if (kind() == SPIKE_LINE) spikes(level);
+        else if (kind() == ICE_PATCH) patch(level);
+        else if (kind() == FROST_RING) ring(level);
         if (tickCount >= life()) this.discard();
     }
 
@@ -137,6 +149,30 @@ public class FrostHazardEntity extends Entity {
                 e.needsSync = true;
                 FrostCreature.chill(e, 60, 1, this);
             }
+        }
+    }
+
+    private void patch(ServerLevel level) {
+        if (tickCount % 10 != 0) return;
+        for (LivingEntity e : victims(level, position(), radius(), 1.0)) {
+            FrostCreature.chill(e, 25, 1, this);
+            if (tickCount % 20 == 0 && hit.add(e.getId() * 31 + tickCount)) hurt(e, damageMult);
+        }
+    }
+
+    private void ring(ServerLevel level) {
+        if (tickCount > RING_TICKS) return;
+        float r = ringRadius(radius(), tickCount), prev = ringRadius(radius(), tickCount - 1);
+        Vec3 c = position();
+        for (LivingEntity e : victims(level, c, r + 0.6F, 1.2)) {
+            double d = Math.sqrt(e.distanceToSqr(c.x, e.getY(), c.z));
+            if (d < prev - 0.6 || e.getY() - c.y > 0.45 || !hit.add(e.getId())) continue;    // en l'air : l'onde passe dessous
+            hurt(e, damageMult);
+            Vec3 out = new Vec3(e.getX() - c.x, 0, e.getZ() - c.z);
+            out = out.lengthSqr() > 1.0E-4 ? out.normalize().scale(0.5) : Vec3.ZERO;
+            e.push(out.x, 0.4, out.z);
+            e.needsSync = true;
+            FrostCreature.freeze(e, 30, this);
         }
     }
 

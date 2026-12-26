@@ -23,6 +23,7 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
     private static final Identifier ORB = MMORPG.id("textures/entity/djinnar/orbe.png");
     private static final int HOT = 0xFFD86A, FIRE = 0xF06A12, DEEP = 0xC83508;
 
+    private static final Identifier FEATHER = MMORPG.id("textures/entity/corbrase/plume.png");
     private static final Identifier LAVA = MMORPG.id("textures/entity/magmasaure/lave.png");
 
     public static class State extends EntityRenderState {
@@ -59,6 +60,11 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         Quaternionf cam = camera.orientation;
+        if (s.kind == FireShotEntity.FEATHER) {
+            feather(s, ps, out, cam);
+            super.submit(s, ps, out, camera);
+            return;
+        }
         if (s.kind == FireShotEntity.LAVA) {
             lava(s, ps, out, cam);
             super.submit(s, ps, out, camera);
@@ -92,6 +98,21 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
                 Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
                 float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
                 FxDraw.ribbon(b, p, cam, a, c, 0.4F * k0, 0.4F * k1, 0, 1, FxDraw.col(FIRE, 0.6F * k0), FxDraw.col(DEEP, 0.35F * k1));
+            }
+        });
+    }
+
+    /** Plume de braise : ruban oriente le long du vol (pointe devant), lueur et courte trainee de braise. */
+    private void feather(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        Vector3f tip = new Vector3f(s.dir).mul(0.32F), tail = new Vector3f(s.dir).mul(-0.32F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FEATHER), (p, b) ->
+                FxDraw.ribbon(b, p, cam, tip, tail, 0.16F, 0.16F, 0, 1, FxDraw.col(0xFFFFFF, 1.0F), FxDraw.col(0xFFFFFF, 1.0F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.35F, 0, FxDraw.col(FIRE, 0.6F));
+            for (int i = 1; i < Math.min(5, s.trail.size()); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / 5.0F, k1 = 1.0F - i / 5.0F;
+                FxDraw.ribbon(b, p, cam, a, c, 0.12F * k0, 0.12F * k1, 0, 1, FxDraw.col(HOT, 0.5F * k0), FxDraw.col(DEEP, 0.3F * k1));
             }
         });
     }

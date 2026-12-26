@@ -2717,5 +2717,229 @@
         "name": "mmorpg:magmasaure/ambiance2"
       }
     ]
+  },
+  "corbrase.battement": {
+    "subtitle": "subtitles.mmorpg.corbrase.battement",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/battement1"
+      },
+      {
+        "name": "mmorpg:corbrase/battement2"
+      },
+      {
+        "name": "mmorpg:corbrase/battement3"
+      },
+      {
+        "name": "mmorpg:corbrase/battement4"
+      }
+    ]
+  },
+  "corbrase.croa": {
+    "subtitle": "subtitles.mmorpg.corbrase.croa",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/croa1"
+      },
+      {
+        "name": "mmorpg:corbrase/croa2"
+      },
+      {
+        "name": "mmorpg:corbrase/croa3"
+      }
+    ]
+  },
+  "corbrase.pique": {
+    "subtitle": "subtitles.mmorpg.corbrase.pique",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/pique"
+      }
+    ]
+  },
+  "corbrase.bec": {
+    "subtitle": "subtitles.mmorpg.corbrase.bec",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/bec1"
+      },
+      {
+        "name": "mmorpg:corbrase/bec2"
+      }
+    ]
+  },
+  "corbrase.plumes": {
+    "subtitle": "subtitles.mmorpg.corbrase.plumes",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/plumes"
+      }
+    ]
+  },
+  "corbrase.impact": {
+    "subtitle": "subtitles.mmorpg.corbrase.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/impact1"
+      },
+      {
+        "name": "mmorpg:corbrase/impact2"
+      }
+    ]
+  },
+  "corbrase.embrasement": {
+    "subtitle": "subtitles.mmorpg.corbrase.embrasement",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/embrasement"
+      }
+    ]
+  },
+  "corbrase.comete": {
+    "subtitle": "subtitles.mmorpg.corbrase.comete",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/comete"
+      }
+    ]
+  },
+  "corbrase.cri": {
+    "subtitle": "subtitles.mmorpg.corbrase.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/cri1"
+      },
+      {
+        "name": "mmorpg:corbrase/cri2"
+      }
+    ]
+  },
+  "corbrase.mort": {
+    "subtitle": "subtitles.mmorpg.corbrase.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/mort"
+      }
+    ]
+  },
+  "corbrase.ambiance": {
+    "subtitle": "subtitles.mmorpg.corbrase.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:corbrase/ambiance1"
+      },
+      {
+        "name": "mmorpg:corbrase/ambiance2"
+      }
+    ]
+  },
+  "serpyre.sifflement": {
+    "subtitle": "subtitles.mmorpg.serpyre.sifflement",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/sifflement1"
+      },
+      {
+        "name": "mmorpg:serpyre/sifflement2"
+      }
+    ]
+  },
+  "serpyre.capuchon": {
+    "subtitle": "subtitles.mmorpg.serpyre.capuchon",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/capuchon"
+      }
+    ]
+  },
+  "serpyre.morsure": {
+    "subtitle": "subtitles.mmorpg.serpyre.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/morsure1"
+      },
+      {
+        "name": "mmorpg:serpyre/morsure2"
+      }
+    ]
+  },
+  "serpyre.souffle": {
+    "subtitle": "subtitles.mmorpg.serpyre.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/souffle"
+      }
+    ]
+  },
+  "serpyre.fouir": {
+    "subtitle": "subtitles.mmorpg.serpyre.fouir",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/fouir"
+      }
+    ]
+  },
+  "serpyre.grondement": {
+    "subtitle": "subtitles.mmorpg.serpyre.grondement",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/grondement"
+      }
+    ]
+  },
+  "serpyre.jaillir": {
+    "subtitle": "subtitles.mmorpg.serpyre.jaillir",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/jaillir"
+      }
+    ]
+  },
+  "serpyre.rampe": {
+    "subtitle": "subtitles.mmorpg.serpyre.rampe",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/rampe1"
+      },
+      {
+        "name": "mmorpg:serpyre/rampe2"
+      },
+      {
+        "name": "mmorpg:serpyre/rampe3"
+      },
+      {
+        "name": "mmorpg:serpyre/rampe4"
+      }
+    ]
+  },
+  "serpyre.cri": {
+    "subtitle": "subtitles.mmorpg.serpyre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/cri1"
+      },
+      {
+        "name": "mmorpg:serpyre/cri2"
+      }
+    ]
+  },
+  "serpyre.mort": {
+    "subtitle": "subtitles.mmorpg.serpyre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/mort"
+      }
+    ]
+  },
+  "serpyre.ambiance": {
+    "subtitle": "subtitles.mmorpg.serpyre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/ambiance1"
+      },
+      {
+        "name": "mmorpg:serpyre/ambiance2"
+      }
+    ]
   }
 }
