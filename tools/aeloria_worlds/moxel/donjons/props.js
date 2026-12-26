@@ -268,3 +268,17 @@ function pagoda(x, y, z, r, levels, o) {
     q += h; eaves(x, q, z, R1 + 2, R1 + 2, 3, o.stair, o.tip, o.stair === 'dark_prismarine' ? 'dark_prismarine' : o.gold); q += 2; R1 = Math.max(1, R1 - 1); }
   for (let v = 0; v < 4; v++) Pf(x, q + 1 + v, z, v % 2 ? o.gold : 'lightning_rod'); return q;
 }
+/** Aquarium encastre : vitre au ras du mur en (x, y, z), tournee vers f ; w = demi-largeur, h hauteur, d profondeur d'eau ; coraux et lumieres au fond. */
+function aquarium(x, y, z, f, w, h, d, o) {
+  o = Object.assign({ glass: 'light_blue_stained_glass', back: 'prismarine 60%, dark_prismarine 40%', frame: 'prismarine_bricks' }, o || {}); const [vx, vz] = VEC[f], sx = vz !== 0 ? 1 : 0, sz = vx !== 0 ? 1 : 0;
+  const c = ['tube_coral_block', 'brain_coral_block', 'bubble_coral_block', 'fire_coral_block', 'horn_coral_block'];
+  for (let a = -w - 1; a <= w + 1; a++) for (let q = -1; q <= h; q++) for (let k = 0; k <= d + 1; k++) {
+    const px = x + sx * a + vx * k, pz = z + sz * a + vz * k, e = Math.abs(a) > w || q < 0 || q === h || k === d + 1, u = hash(px, y + q, pz, 61);
+    if (k === 0) { if (e) P(px, y + q, pz, o.frame); else S(px, y + q, pz, o.glass); continue; }
+    if (e) { P(px, y + q, pz, (k === d + 1 && u < 0.06) || (q === h && u < 0.3) ? 'sea_lantern' : k === d + 1 && u < 0.3 ? c[Math.floor(u * 50) % 5] : o.back); continue; }
+    if (q === 0) { P(px, y, pz, u < 0.3 ? c[Math.floor(u * 100) % 5] : u < 0.36 ? 'sea_lantern' : 'sand'); continue; }
+    const g = hash(px, 7, pz, 62); if (g < 0.16 && q < 1 + g * 6 * h) S(px, y + q, pz, q + 1 >= 1 + g * 6 * h || q === h - 1 ? 'kelp[age=25]' : 'kelp_plant'); else if (q === 1 && g < 0.4) S(px, y + q, pz, ['tube_coral', 'brain_coral', 'bubble_coral', 'fire_coral', 'horn_coral', 'sea_pickle'][Math.floor(g * 40) % 6] + (Math.floor(g * 40) % 6 === 5 ? '[pickles=3,waterlogged=true]' : '[waterlogged=true]')); else S(px, y + q, pz, 'water');
+  }
+}
+/** Livre geant ouvert, flottant, d'axe x : w = demi-envergure, l longueur. */
+function bigBook(x, y, z, w, l, cover, o) { for (let a = -w; a <= w; a++) for (let b = 0; b < l; b++) { const q = a === 0 ? 0 : Math.abs(a) === 1 ? 1 : 1 + (Math.abs(a) > w - 1 ? 0 : 0); Pf(x + a, y + q - 1, z + b, cover); if (a) P(x + a, y + q, z + b, hash(x + a, y, z + b, 63) < 0.12 ? 'light_gray_concrete' : 'white_concrete'); } }

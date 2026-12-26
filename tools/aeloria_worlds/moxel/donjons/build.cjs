@@ -10,7 +10,7 @@ const LIB = src('../lib.js') + '\n' + src('kit.js') + '\n' + src('props.js') + '
 const ids = args.length ? args : fs.readdirSync(path.join(__dirname, 'styles')).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort();
 
 // ---------------------------------------------------------------- nature des blocs (deplacement du joueur)
-const THIN = /^(air|light|.*torch|.*carpet|.*vines?(_plant)?|.*banner|.*button|.*pressure_plate|.*rail|.*candle|glow_lichen|cobweb|.*sign|.*sapling|.*fungus|.*roots|short_grass|tall_grass|fern|large_fern|.*tulip|poppy|dandelion|.*orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|torchflower|.*_mushroom|sculk_vein|ladder|redstone_wire|tripwire.*|lever|seagrass|kelp.*|dead_bush|bush|firefly_bush|leaf_litter|wildflowers|pink_petals|closed_eyeblossom|open_eyeblossom|spore_blossom|hanging_roots|nether_sprouts|weeping_vines.*|twisting_vines.*|sugar_cane|.*_coral|.*_coral_fan|.*bud|amethyst_cluster|soul_fire|fire|pale_hanging_moss|resin_clump|small_dripleaf|big_dripleaf_stem|water|bubble_column|lava|peony|rose_bush|lilac|sunflower|.*skull|.*_head|flower_pot|potted_.*|end_rod|.*chain|.*lantern|lily_pad|pointed_dripstone|.*trapdoor|.*campfire|cocoa|moss_carpet|mmorpg:(guirlande|glycine|lierre).*)$/;
+const THIN = /^(air|light|.*torch|.*carpet|.*vines?(_plant)?|.*banner|.*button|.*pressure_plate|.*rail|.*candle|glow_lichen|cobweb|.*sign|.*sapling|.*fungus|.*roots|short_grass|tall_grass|fern|large_fern|.*tulip|poppy|dandelion|.*orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|torchflower|.*_mushroom|sculk_vein|ladder|redstone_wire|tripwire.*|lever|seagrass|kelp.*|dead_bush|bush|firefly_bush|leaf_litter|wildflowers|pink_petals|closed_eyeblossom|open_eyeblossom|spore_blossom|hanging_roots|nether_sprouts|weeping_vines.*|twisting_vines.*|sugar_cane|.*_coral|.*_coral_fan|.*bud|amethyst_cluster|soul_fire|fire|pale_hanging_moss|resin_clump|small_dripleaf|big_dripleaf_stem|water|bubble_column|lava|peony|rose_bush|lilac|sunflower|.*skull|.*_head|flower_pot|potted_.*|end_rod|.*chain|(?!sea_lantern|jack_o_lantern).*lantern|lily_pad|pointed_dripstone|.*trapdoor|.*campfire|cocoa|moss_carpet|mmorpg:(guirlande|glycine|lierre).*)$/;
 const TALL = /(_wall$|_fence$|_fence_gate$|iron_bars|copper_bars|_pane$)/;
 const nm = (b) => b.split('[')[0];
 function kinds(pal) { return pal.map((b) => { const n = nm(b); if (n === 'void') return 2; if (n === 'water') return 4; if (n === 'lava') return 5; if (THIN.test(n)) return 0; if (TALL.test(n)) return 3; return 1; }); }     // 0 libre 1 plein 2 vide 3 haut (barriere) 4 eau 5 lave
@@ -51,6 +51,7 @@ function check(id, o) {
     for (const s of starts) { let [x, y, z] = s; for (let d = 0; d < 6 && !stand(x, y, z); d++) y--; if (stand(x, y, z)) push(x, y, z, null); }
     while (q.length) {
       const [x, y, z] = q.pop(), me = x + ',' + y + ',' + z;
+      if (climb(x, y - 1, z) && stand(x, y - 1, z)) push(x, y - 1, z, me);
       if (climb(x, y, z)) { if (stand(x, y + 1, z)) push(x, y + 1, z, me); if (stand(x, y - 1, z)) push(x, y - 1, z, me); }
       for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         if (stand(x + a, y, z + b)) push(x + a, y, z + b, me);
@@ -60,7 +61,7 @@ function check(id, o) {
       const c = crs.find(t => has(t.b, x, y, z));
       if (c) for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) {
         const d = Math.hypot(Math.max(0, Math.abs(a) - 1), Math.max(0, Math.abs(b) - 1)); if ((!a && !b) || d > 3.7) continue;          // vide entre les bords
-        for (let e = -4; e <= 1; e++) { if (e > 0 && d > 2.9) continue; if (!stand(x + a, y + e, z + b)) continue; let ok = true; const n = Math.max(Math.abs(a), Math.abs(b)); for (let s = 0; s <= n && ok; s++) { const px = Math.round(x + a * s / n), pz = Math.round(z + b * s / n), by = s === n ? y + e : y; for (let h = Math.max(0, e > 0 ? 1 : 0); h <= 2 && ok; h++) if (!(s === n && h > 1) && !fr(px, by + h, pz) && !(s === n && h === 2)) ok = false; } if (ok) push(x + a, y + e, z + b, me); }
+        for (let e = -4; e <= 1; e++) { if (e > 0 && d > 2.9) continue; if (!stand(x + a, y + e, z + b)) continue; let ok = true; for (let h = y + e + 2; h <= y + 1 && ok; h++) if (!fr(x + a, h, z + b)) ok = false; const n = Math.max(Math.abs(a), Math.abs(b)); for (let s = 0; s <= n && ok; s++) { const px = Math.round(x + a * s / n), pz = Math.round(z + b * s / n), by = s === n ? y + e : y; for (let h = Math.max(0, e > 0 ? 1 : 0); h <= 2 && ok; h++) if (!(s === n && h > 1) && !fr(px, by + h, pz) && !(s === n && h === 2)) ok = false; } if (ok) push(x + a, y + e, z + b, me); }
       }
     }
     return seen;
@@ -73,7 +74,7 @@ function check(id, o) {
     seen = flood(starts, open); let adv = false;
     for (const t of META.trials) { if (done.has(t)) continue; let ok = near(seen, t.p, 3); if (ok && t.k === 'course') { const e = t.x.end; ok = false; for (let x = e[0]; x <= e[3] && !ok; x++) for (let y = e[1]; y <= e[4] && !ok; y++) for (let z = e[2]; z <= e[5] && !ok; z++) ok = seen.has(x + ',' + y + ',' + z); if (!ok && pass > 30) err.push('parcours infranchissable : ' + t.t); }
       if (t.k === 'portails') {          // on entre a pied dans la premiere chambre ; les suivantes s'ouvrent par teleportation
-        let base = 0; ok = true; t.x.per.forEach((n, i) => { const from = i ? flood([t.x.at[i].slice(0, 3)], open) : seen; for (let k = 0; k < n && ok; k++) if (!near(from, t.pads[base + k], 0, 1)) ok = false; base += n; });
+        let base = 0; ok = true; t.x.per.forEach((n, i) => { const from = i ? flood([t.x.at[i].slice(0, 3)], open) : seen; for (let k = 0; k < n && ok; k++) if (!near(from, t.pads[base + k], 0, 1)) { ok = false; if (process.env.NR) console.log('arche hors d\'atteinte', t.pads[base + k], from.size); } base += n; });
         if (ok) { t.x.at.slice(1).forEach(a => starts.push(a.slice(0, 3))); starts.push(t.x.goal.slice(0, 3)); }
       }
       if (ok && t.pads && !/dalles|sentier|lumieres|portails/.test(t.k)) for (let i = 0; i < t.pads.length; i++) if (!near(seen, t.pads[i], 4, 7)) { ok = false; break; }
@@ -94,6 +95,7 @@ function check(id, o) {
   const back = new Map(); flood(starts, open, back);
   { const ok = new Set(), q = [...seen.keys()].slice(0, 1); q.forEach(k => ok.add(k)); while (q.length) for (const f of back.get(q.pop()) || []) if (!ok.has(f)) { ok.add(f); q.push(f); }
     const safe = META.trials.filter(t => t.k === 'course' || t.k === 'sentier' || t.k === 'portails'); let n = 0, ex = null; for (const k of seen.keys()) if (!ok.has(k)) { const [x, y, z] = k.split(',').map(Number); if (safe.some(t => x >= t.b[0] && x <= t.b[3] && z >= t.b[2] && z <= t.b[5] && (t.k === 'portails' ? !META.rooms.some(m => m.k !== 'portails' && has(m.b, x, y, z)) : t.k === 'course' || y < t.x.fall + 3))) continue; n++; ex = ex || k; }
+    if (process.env.NR) { const L = [...seen.keys()].filter(k => !ok.has(k)).map(k => k.split(',').map(Number)); const g = {}; for (const [x, y, z] of L) { const u = `${Math.floor(x / 10) * 10},${y},${Math.floor(z / 10) * 10}`; g[u] = (g[u] || 0) + 1; } console.log(g); }
     if (n > 3) err.push(`sans retour : ${n} cases (ex. ${ex})`); }
   err.push(...puzzles(META));
   // rien au-dessous de l'antre (le terrain du boss creuse), limites de l'exemplaire
