@@ -17,8 +17,8 @@
   {
    "role": "Souverain d'Aeloria (salle du trone)",
    "x": 0,
-   "y": 83,
-   "z": -187
+   "y": 86,
+   "z": -186
   },
   {
    "role": "Garde du chatelet",
@@ -48,7 +48,7 @@
    "role": "Tableau des quetes",
    "x": -140,
    "y": 71,
-   "z": -10
+   "z": -8
   },
   {
    "role": "Instructeur d'entrainement",
@@ -59,13 +59,13 @@
   {
    "role": "Gardien du sanctuaire (autel)",
    "x": 0,
-   "y": 72,
-   "z": 135
+   "y": 73,
+   "z": 132
   },
   {
    "role": "Crieur de la grande place",
    "x": 6,
-   "y": 71,
+   "y": 73,
    "z": 20
   },
   {
@@ -77,14 +77,14 @@
   {
    "role": "Orateur de l'amphitheatre",
    "x": -160,
-   "y": 72,
+   "y": 74,
    "z": -113
   },
   {
    "role": "Jardinier",
    "x": 160,
-   "y": 72,
-   "z": 144
+   "y": 71,
+   "z": 136
   },
   {
    "role": "Marchand de la halle 1",
@@ -159,39 +159,8 @@
    "z": 201
   }
  ],
- "etats_de_blocs": 290,
- "blocs_mmorpg": [
-  "mmorpg:bois_ancien",
-  "mmorpg:chaise_aeloria",
-  "mmorpg:colonne_marbre",
-  "mmorpg:cristal_arcane",
-  "mmorpg:cristal_azur",
-  "mmorpg:dalle_runique",
-  "mmorpg:jarre_ancienne",
-  "mmorpg:marbre",
-  "mmorpg:marbre_dore",
-  "mmorpg:marbre_poli",
-  "mmorpg:marbre_poli_slab",
-  "mmorpg:or_ouvrage",
-  "mmorpg:or_ouvrage_stairs",
-  "mmorpg:panneau_quetes",
-  "mmorpg:pierre_azur",
-  "mmorpg:pierre_solaire",
-  "mmorpg:pot_decore",
-  "mmorpg:roche_celeste",
-  "mmorpg:table_aeloria",
-  "mmorpg:tuile_azur",
-  "mmorpg:tuile_azur_slab",
-  "mmorpg:tuile_azur_stairs",
-  "mmorpg:tuile_ecarlate",
-  "mmorpg:tuile_ecarlate_slab",
-  "mmorpg:tuile_ecarlate_stairs",
-  "mmorpg:tuile_pourpre",
-  "mmorpg:tuile_pourpre_slab",
-  "mmorpg:tuile_pourpre_stairs",
-  "mmorpg:tuile_sylve",
-  "mmorpg:tuile_sylve_stairs"
- ],
- "temps_s": 10.9,
- "taille_mo": 16.03
+ "etats_de_blocs": 446,
+ "blocs_mmorpg": [],
+ "temps_s": 12.2,
+ "taille_mo": 16.04
 }
