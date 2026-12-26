@@ -2710,5 +2710,117 @@
         "name": "mmorpg:serpyre/ambiance2"
       }
     ]
+  },
+  "molossard.crocs": {
+    "subtitle": "subtitles.mmorpg.molossard.crocs",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/crocs1"
+      },
+      {
+        "name": "mmorpg:molossard/crocs2"
+      }
+    ]
+  },
+  "molossard.grognement": {
+    "subtitle": "subtitles.mmorpg.molossard.grognement",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/grognement1"
+      },
+      {
+        "name": "mmorpg:molossard/grognement2"
+      }
+    ]
+  },
+  "molossard.aboiement": {
+    "subtitle": "subtitles.mmorpg.molossard.aboiement",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/aboiement1"
+      },
+      {
+        "name": "mmorpg:molossard/aboiement2"
+      }
+    ]
+  },
+  "molossard.ruee": {
+    "subtitle": "subtitles.mmorpg.molossard.ruee",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/ruee"
+      }
+    ]
+  },
+  "molossard.choc": {
+    "subtitle": "subtitles.mmorpg.molossard.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/choc"
+      }
+    ]
+  },
+  "molossard.embrasement": {
+    "subtitle": "subtitles.mmorpg.molossard.embrasement",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/embrasement"
+      }
+    ]
+  },
+  "molossard.anneau": {
+    "subtitle": "subtitles.mmorpg.molossard.anneau",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/anneau"
+      }
+    ]
+  },
+  "molossard.pas": {
+    "subtitle": "subtitles.mmorpg.molossard.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/pas1"
+      },
+      {
+        "name": "mmorpg:molossard/pas2"
+      },
+      {
+        "name": "mmorpg:molossard/pas3"
+      },
+      {
+        "name": "mmorpg:molossard/pas4"
+      }
+    ]
+  },
+  "molossard.cri": {
+    "subtitle": "subtitles.mmorpg.molossard.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/cri1"
+      },
+      {
+        "name": "mmorpg:molossard/cri2"
+      }
+    ]
+  },
+  "molossard.mort": {
+    "subtitle": "subtitles.mmorpg.molossard.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/mort"
+      }
+    ]
+  },
+  "molossard.ambiance": {
+    "subtitle": "subtitles.mmorpg.molossard.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:molossard/ambiance1"
+      },
+      {
+        "name": "mmorpg:molossard/ambiance2"
+      }
+    ]
   }
 }

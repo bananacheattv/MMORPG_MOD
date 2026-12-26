@@ -1258,5 +1258,18 @@
   "subtitles.mmorpg.serpyre.rampe": "Des écailles glissent",
   "subtitles.mmorpg.serpyre.cri": "Le Serpyre crisse de douleur",
   "subtitles.mmorpg.serpyre.mort": "Le Serpyre s'éteint",
-  "subtitles.mmorpg.serpyre.ambiance": "Le Serpyre gronde doucement"
+  "subtitles.mmorpg.serpyre.ambiance": "Le Serpyre gronde doucement",
+  "entity.mmorpg.molossard": "Molossard",
+  "item.mmorpg.molossard_spawn_egg": "Œuf d'apparition de Molossard",
+  "subtitles.mmorpg.molossard.crocs": "Le Molossard mord",
+  "subtitles.mmorpg.molossard.grognement": "Le Molossard gronde",
+  "subtitles.mmorpg.molossard.aboiement": "Le Molossard aboie",
+  "subtitles.mmorpg.molossard.ruee": "Le Molossard charge",
+  "subtitles.mmorpg.molossard.choc": "Le Molossard percute",
+  "subtitles.mmorpg.molossard.embrasement": "La crinière du Molossard s'embrase",
+  "subtitles.mmorpg.molossard.anneau": "Un anneau de feu se propage",
+  "subtitles.mmorpg.molossard.pas": "De lourdes pattes frappent le sol",
+  "subtitles.mmorpg.molossard.cri": "Le Molossard glapit",
+  "subtitles.mmorpg.molossard.mort": "Le Molossard s'éteint",
+  "subtitles.mmorpg.molossard.ambiance": "Le Molossard halète"
 }

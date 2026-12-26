@@ -31,7 +31,9 @@ import java.util.UUID;
  * </ul>
  */
 public class FireHazardEntity extends Entity {
-    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3, TRAIL = 4, EMERGE = 5;
+    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3, TRAIL = 4, EMERGE = 5, RING = 6;
+    /** Mur de flammes de l'embrasement du Molossard : part de lui en anneau jusqu'a son rayon. */
+    public static final int RING_TICKS = 12;
     /** Trainee de feu laissee au sol par la comete du Corbrase. */
     public static final int TRAIL_TICKS = 60;
     public static final int LAVA_POOL_TICKS = 110;
@@ -91,6 +93,7 @@ public class FireHazardEntity extends Entity {
         if ((kind() == PILLAR || kind() == EMERGE) && tickCount == PILLAR_DELAY) erupt(level);
         if (kind() == LAVA_POOL) pool(level);
         if (kind() == QUAKE) quake(level);
+        if (kind() == RING) ring(level);
         if (kind() == TRAIL && tickCount % 10 == 4 && tickCount < life() - 10) {
             for (LivingEntity e : victims(level, radius(), 1.2)) {
                 hurt(e, damageMult);
@@ -156,6 +159,32 @@ public class FireHazardEntity extends Entity {
                 double a = (i + (tickCount / 3) * 0.5) * Math.PI / 3;
                 double x = getX() + Math.cos(a) * r1, z = getZ() + Math.sin(a) * r1;
                 level.sendParticles(FireFamilyRegistry.FLAME.get(), x, getY() + 0.4, z, 3, 0.15, 0.4, 0.15, 0.1);
+            }
+        }
+    }
+
+    public float ringRadius(float t) {
+        return radius() * Mth.clamp(t / RING_TICKS, 0.0F, 1.0F);
+    }
+
+    /** Mur de flammes : touche une fois qui est sur son passage (on ne le saute pas, il faut etre deja hors du rayon). */
+    private void ring(ServerLevel level) {
+        if (tickCount > RING_TICKS + 1) return;
+        float r1 = ringRadius(tickCount), r0 = Math.max(0.0F, ringRadius(tickCount - 1) - 0.6F);
+        for (LivingEntity e : victims(level, r1 + 0.4F, 2.2)) {
+            double d = Math.sqrt(e.distanceToSqr(getX(), e.getY(), getZ()));
+            if (d < r0 || !quakeHit.add(e.getId())) continue;
+            hurt(e, damageMult);
+            FlameCreature.ignite(e, 3.0F);
+            Vec3 out = new Vec3(e.getX() - getX(), 0, e.getZ() - getZ());
+            out = out.lengthSqr() > 1.0E-4 ? out.normalize() : Vec3.ZERO;
+            e.push(out.x * 0.5, 0.3, out.z * 0.5);
+            e.needsSync = true;
+        }
+        if (tickCount % 2 == 0) {
+            for (int i = 0; i < 10; i++) {
+                double a = (i + tickCount * 0.25) * Math.PI / 5;
+                level.sendParticles(FireFamilyRegistry.FLAME.get(), getX() + Math.cos(a) * r1, getY() + 0.5, getZ() + Math.sin(a) * r1, 2, 0.15, 0.3, 0.15, 0.06);
             }
         }
     }

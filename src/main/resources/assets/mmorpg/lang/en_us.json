@@ -1258,5 +1258,18 @@
   "subtitles.mmorpg.serpyre.rampe": "Scales slither",
   "subtitles.mmorpg.serpyre.cri": "Pyresnake shrieks",
   "subtitles.mmorpg.serpyre.mort": "Pyresnake burns out",
-  "subtitles.mmorpg.serpyre.ambiance": "Pyresnake rumbles"
+  "subtitles.mmorpg.serpyre.ambiance": "Pyresnake rumbles",
+  "entity.mmorpg.molossard": "Blazehound",
+  "item.mmorpg.molossard_spawn_egg": "Blazehound Spawn Egg",
+  "subtitles.mmorpg.molossard.crocs": "Blazehound bites",
+  "subtitles.mmorpg.molossard.grognement": "Blazehound growls",
+  "subtitles.mmorpg.molossard.aboiement": "Blazehound barks",
+  "subtitles.mmorpg.molossard.ruee": "Blazehound charges",
+  "subtitles.mmorpg.molossard.choc": "Blazehound rams",
+  "subtitles.mmorpg.molossard.embrasement": "Blazehound's mane flares",
+  "subtitles.mmorpg.molossard.anneau": "A ring of fire spreads",
+  "subtitles.mmorpg.molossard.pas": "Heavy paws pound",
+  "subtitles.mmorpg.molossard.cri": "Blazehound yelps",
+  "subtitles.mmorpg.molossard.mort": "Blazehound burns out",
+  "subtitles.mmorpg.molossard.ambiance": "Blazehound pants"
 }
