@@ -1,0 +1,137 @@
+package com.mmorpg.dungeon;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.world.DungeonBuilder.DungeonType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Controle automatique des donjons (./gradlew runServer -PdonjonChecks[=id,id]) : chaque donjon est construit pour de vrai, chaque epreuve
+ * jouee avec de vrais gestes sur plusieurs tirages et aux trois difficultes, puis l'exemplaire est remis a neuf et compare a son plan.
+ */
+@EventBusSubscriber(modid = MMORPG.MODID)
+public final class DevDonjonChecks {
+    private static final int DRAWS = 12;
+
+    private DevDonjonChecks() {
+    }
+
+    private static void check(boolean ok, String what) {
+        if (!ok) throw new AssertionError(what);
+    }
+
+    @SubscribeEvent
+    public static void run(ServerStartedEvent event) {
+        String only = System.getProperty("mmorpg.checkDonjons", "");
+        if (only.isEmpty()) return;
+        var server = event.getServer();
+        ServerLevel level = server.getLevel(InstanceManager.DIM);
+        List<String> bad = new ArrayList<>();
+        TrialManager.instant = true;
+        try {
+            for (DungeonType t : DungeonType.values()) {
+                if (!only.equals("tous") && !List.of(only.split(",")).contains(t.id)) continue;
+                try {
+                    dungeon(level, t);
+                } catch (Throwable e) {
+                    bad.add(t.id + " : " + e.getMessage());
+                    MMORPG.LOGGER.error("[DONJONS] {} ECHEC", t.id, e);
+                }
+            }
+        } finally {
+            TrialManager.instant = false;
+            InstanceManager.debugForgetAll(server);
+        }
+        MMORPG.LOGGER.info(bad.isEmpty() ? "[DONJONS] TOUT PASS" : "[DONJONS] ECHECS : " + bad);
+        server.halt(false);
+    }
+
+    private static void dungeon(ServerLevel level, DungeonType t) {
+        var server = level.getServer();
+        Blueprint bp = Blueprint.of(t);
+        var p = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Donjons"));
+        for (int diff = 0; diff < 3; diff++) {
+            String pool = InstanceManager.pool(t, diff);
+            long t0 = System.nanoTime();
+            var slot = InstanceManager.allocate(server, pool, p.getUUID().toString());
+            long built = (System.nanoTime() - t0) / 1_000_000;
+            check(slot != null && slot.ready, "exemplaire construit");
+            String group = InstanceManager.group(pool, slot);
+            var trials = TrialData.get(server).inGroup(group);
+            check(trials.size() == bp.meta.trials.size(), "epreuves enregistrees " + trials.size() + " sur " + bp.meta.trials.size() + ", groupe " + group + ", connues : " + TrialData.get(server).all().stream().map(TrialData.Trial::id).toList());
+            int same = compare(level, slot, bp);
+            if (diff == 0) MMORPG.LOGGER.info("[DONJONS] {} construit en {} ms, {} blocs differents du plan (raccords), {} epreuves, {} salles", t.id, built, same, trials.size(), bp.meta.rooms.size());
+            for (var e : bp.meta.chests) {
+                check(level.getBlockEntity(Blueprint.at(slot.origin(), e.getAsJsonArray())) instanceof ChestBlockEntity c && !c.isEmpty(), "coffre vide en " + e);
+            }
+            check(bp.meta.runes.length == 3, "trois runes");
+            // chaque epreuve, plusieurs tirages : la solution calculee doit toujours gagner
+            for (var trial : trials) {
+                for (int n = 0; n < (diff == 0 ? DRAWS : 4); n++) {
+                    TrialData.get(server).markUndone(trial.id());
+                    var spec = TrialManager.spec(trial);
+                    check(spec != null, "plan de " + trial.kind());
+                    var live = Enigmes.create(level, trial, spec, t, 1000L * n + 17);
+                    if (live == null) break;                                              // les combats et parcours n'ont qu'un tirage
+                    live.arm();
+                    live.solve(p);
+                    check(live.over, trial.kind() + " « " + trial.title() + " » tirage " + n + " non resolu");
+                }
+                TrialData.get(server).markUndone(trial.id());
+            }
+            StyledDungeon.Job again = StyledDungeon.prepare(level, slot.origin(), t, diff);
+            for (int i = 0; i < again.size(); i++) again.run(i);
+            // la partie complete, dans l'ordre du plan
+            p.setPos(slot.x + 0.5, slot.y, slot.z + 0.5);
+            var meta = bp.meta;
+            for (var trial : TrialData.get(server).inGroup(group)) {
+                boolean ambush = trial.kind().equals(TrialData.AMBUSH);
+                if (!ambush && trial.gate().size() == 6) check(!level.getBlockState(gate(trial)).isAir(), "herse fermee avant " + trial.title());
+                boolean ok = TrialManager.debugSolve(level, trial.id(), p);
+                check(ok, trial.kind() + " « " + trial.title() + " » non reussie");
+                if (!ambush && trial.gate().size() == 6) check(level.getBlockState(gate(trial)).isAir(), "herse levee apres " + trial.title());
+            }
+            BlockPos door = Blueprint.at(slot.origin(), meta.boss.g);
+            check(level.getBlockState(door).isAir(), "grande porte ouverte");
+            for (int[] lamp : meta.seals) check(level.getBlockState(Blueprint.at(slot.origin(), lamp)) == Blueprint.state(meta.boss.on), "lampes allumees");
+            for (int i = 0; i < 3; i++) check(DungeonSecrets.touch(p, level, slot, Blueprint.at(slot.origin(), meta.runes[i])), "rune " + i);
+            // remise a neuf : on retrouve exactement l'exemplaire du debut
+            InstanceManager.release(server, pool, slot.owner);
+            slot.owner = "";
+            InstanceManager.resetSlot(server, slot);
+            var next = InstanceManager.allocate(server, pool, UUID.randomUUID().toString());
+            check(next == slot && slot.ready, "exemplaire reutilise");
+            int now = compare(level, slot, bp);
+            check(now == same, "remise a neuf : " + now + " blocs differents au lieu de " + same);
+            check(TrialData.get(server).inGroup(group).stream().noneMatch(TrialData.Trial::done), "epreuves rearmees");
+            check(!level.getBlockState(door).isAir(), "grande porte refermee");
+            slot.owner = "";
+        }
+        MMORPG.LOGGER.info("[DONJONS] {} PASS", t.id);
+    }
+
+    private static BlockPos gate(TrialData.Trial t) {
+        return new BlockPos(t.gate().get(0), t.gate().get(1), t.gate().get(2));
+    }
+
+    /** Nombre de blocs du monde qui different du plan (murets et escaliers raccordes compris). */
+    private static int compare(ServerLevel level, InstanceData.Slot slot, Blueprint bp) {
+        short[] cells = bp.cells();
+        int n = 0, i = 0;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < bp.w; x++) for (int z = 0; z < bp.d; z++) for (int y = 0; y < bp.h; y++, i++) {
+            if (cells[i] == 0) continue;
+            if (level.getBlockState(p.set(slot.x + bp.x0 + x, slot.y - 1 + bp.y0 + y, slot.z + bp.z0 + z)) != bp.palette[cells[i]]) n++;
+        }
+        return n;
+    }
+}

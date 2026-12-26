@@ -30,6 +30,8 @@ public class InstanceData extends SavedData {
         /** Faux tant que le donjon n'est pas entierement construit (construction en cours ou interrompue). */
         public boolean ready = true;
         public long variantSeed;
+        /** Empreinte du plan ({@link Blueprint#stamp}) avec lequel l'exemplaire a ete construit : un autre plan oblige a reconstruire. */
+        public int geom;
 
         public Slot(String pool, int index, int x, int y, int z, String owner, long lastBusy, boolean ready) {
             this(pool, index, x, y, z, owner, lastBusy);
@@ -55,8 +57,18 @@ public class InstanceData extends SavedData {
                 Codec.STRING.optionalFieldOf("owner", "").forGetter(s -> s.owner),
                 Codec.LONG.optionalFieldOf("lastBusy", 0L).forGetter(s -> s.lastBusy),
                 Codec.BOOL.optionalFieldOf("ready", true).forGetter(s -> s.ready),
-                Codec.LONG.optionalFieldOf("variantSeed", 0L).forGetter(s -> s.variantSeed)
-        ).apply(i, (pool, index, x, y, z, owner, lastBusy, ready, seed) -> {var slot=new Slot(pool,index,x,y,z,owner,lastBusy,ready);slot.variantSeed=seed;return slot;}));
+                Codec.LONG.optionalFieldOf("variantSeed", 0L).forGetter(s -> s.variantSeed),
+                Codec.INT.optionalFieldOf("geom", 0).forGetter(s -> s.geom)
+        ).apply(i, (pool, index, x, y, z, owner, lastBusy, ready, seed, geom) -> {var slot=new Slot(pool,index,x,y,z,owner,lastBusy,ready);slot.variantSeed=seed;slot.geom=geom;return slot;}));
+
+        /** Ce point du monde est-il dans l'emprise reservee a cet exemplaire ? */
+        public boolean contains(double px, double pz) {
+            return Math.abs(px - x) < InstanceManager.HALF_X && pz > z - 32 && pz < z + InstanceManager.MAX_Z;
+        }
+
+        public net.minecraft.core.BlockPos origin() {
+            return new net.minecraft.core.BlockPos(x, y, z);
+        }
     }
 
     private static final Codec<InstanceData> CODEC = RecordCodecBuilder.create(i -> i.group(

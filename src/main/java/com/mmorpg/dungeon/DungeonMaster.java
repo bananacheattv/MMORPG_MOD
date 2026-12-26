@@ -46,8 +46,8 @@ public final class DungeonMaster {
             e.putString("id", t.id);
             e.putString("label", t.label);
             e.putInt("level", t.level);
-            e.putString("lore", StyledDungeon.loreOf(t));
-            e.putInt("color", StyledDungeon.colorOf(t));
+            e.putString("lore", t.lore);
+            e.putInt("color", t.color);
             for (int d = 0; d < 3; d++) {
                 e.putInt("need" + d, requiredLevel(t, d));
                 e.putString("variant"+d,DungeonVariants.description(choices.get(InstanceManager.pool(t,d))));

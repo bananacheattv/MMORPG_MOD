@@ -37,9 +37,12 @@ public final class InstanceManager {
     /** Nombre maximal d'exemplaires construits pour un meme donjon et une meme difficulte. */
     public static final int MAX_PER_POOL = 40;
     public static final int RELEASE_TICKS = 20 * 60 * 3;
-    /** Les exemplaires sont alignes en x (un par reservation) et les types/difficultes empiles en z ; au-dela de 9000 : l'ancien plan, plus court, est oublie. */
-    static final int Z_BASE = 10000;
+    /** Les exemplaires sont alignes en x (un par reservation) et les types/difficultes empiles en z ; en deca de Z_BASE : les anciens donjons, oublies. */
+    static final int Z_BASE = 60000;
     static final int Z_STEP = 600;
+    private static final int X_STEP = 240;
+    /** Emprise reservee a un exemplaire autour de son origine : demi-largeur en x, profondeur en z (32 blocs avant l'origine). */
+    static final int HALF_X = 112, MAX_Z = 280;
     private static final DungeonType[] TYPES = DungeonType.values();
 
     private InstanceManager() {
@@ -64,7 +67,8 @@ public final class InstanceManager {
     /** Exemplaires dont le modele a change alors qu'ils etaient occupes : reconstruits a leur prochaine reservation. */
     static final java.util.Set<String> STALE = new java.util.HashSet<>();
     private static StyledDungeon.Job job(ServerLevel level, Slot s) {
-        BlockPos at = new BlockPos(s.x, s.y, s.z);
+        BlockPos at = s.origin();
+        s.geom = Blueprint.of(typeOf(s.pool)).stamp;
         return isSetupSlot(s) ? StyledDungeon.prepareSetup(level, at, typeOf(s.pool)) : StyledDungeon.prepare(level, at, typeOf(s.pool), difficultyOf(s.pool));
     }
     public static boolean validPool(String pool) {
@@ -112,7 +116,6 @@ public final class InstanceManager {
         final Slot slot;
         final StyledDungeon.Job job;
         int next;
-        long nextAt;
         long worstNanos;
 
         Build(Slot slot, StyledDungeon.Job job) {
@@ -137,8 +140,6 @@ public final class InstanceManager {
     private static final List<Transition> TRANSITIONS = new java.util.ArrayList<>();
     /** Duree minimale de l'ecran de chargement (ticks) : meme un exemplaire deja pret laisse le temps de lire. */
     private static final int MIN_LOADING_TICKS = 70;
-    /** Une etape de construction tous les 2 ticks : le serveur ne se fige jamais. */
-    private static final int STEP_INTERVAL = 2;
 
     private static String slotKey(Slot s) {
         return s.pool + "#" + s.index;
@@ -175,8 +176,8 @@ public final class InstanceManager {
         }
         DungeonType t = typeOf(pool);
         String title = t.label + (setup ? " (setup admin)" : difficultyOf(pool) == 1 ? " (héroïque)" : difficultyOf(pool) >= 2 ? " (mythique)" : "");
-        String lore = StyledDungeon.loreOf(t)+" · "+DungeonVariants.description(slot.variantSeed);
-        int color = StyledDungeon.colorOf(t);
+        String lore = t.lore + " · " + DungeonVariants.description(slot.variantSeed);
+        int color = t.color;
         long at = server.overworld().getGameTime() + MIN_LOADING_TICKS;
         for (ServerPlayer m : groupEntry && !setup ? PartyManager.onlineMembers(player) : java.util.List.of(player)) {
             if (!setup && RpgPlayers.get(m).level < com.mmorpg.dungeon.DungeonMaster.requiredLevel(typeOf(pool), difficultyOf(pool))) continue;
@@ -206,11 +207,10 @@ public final class InstanceManager {
         if (BUILDS.isEmpty() && TRANSITIONS.isEmpty()) return;
         long now = server.overworld().getGameTime();
         long deadline = System.nanoTime() + Math.clamp(com.mmorpg.network.NetworkConfig.current.dungeonBuildBudgetMs, 1, 25) * 1_000_000L;
-        for (String key : new java.util.ArrayList<>(BUILDS.keySet())) {
-            if (System.nanoTime() >= deadline) break;
+        // autant d'etapes que le budget du tick le permet, a tour de role entre les groupes : le serveur ne se fige jamais
+        while (!BUILDS.isEmpty() && System.nanoTime() < deadline) {
+            String key = BUILDS.keySet().iterator().next();
             Build b = BUILDS.get(key);
-            if (now < b.nextAt) continue;
-            b.nextAt = now + STEP_INTERVAL;
             long t0 = System.nanoTime();
             try {
                 b.job.run(b.next++);
@@ -285,8 +285,7 @@ public final class InstanceManager {
                 s.variantSeed= DungeonVariants.preview(server,pool,owner);
                 s.lastBusy = server.getTickCount();
                 data.dirty();
-                if (s.ready && STALE.remove(slotKey(s))) s.ready = false;      // le modele a change : on reconstruit
-                if (s.ready) resetSlot(server, s);
+                if (s.ready) resetSlot(server, s);                              // remis a neuf derriere l'ecran de chargement
                 return s;
             }
         }
@@ -296,7 +295,7 @@ public final class InstanceManager {
         for (int i = 0; i < TYPES.length; i++) {
             if (TYPES[i] == t) poolIndex = difficultyOf(pool) == SETUP ? TYPES.length * 3 + i : i * 3 + difficultyOf(pool);
         }
-        Slot s = new Slot(pool, slots.size(), 200 + slots.size() * 120, 101, Z_BASE + poolIndex * Z_STEP, owner, server.getTickCount(), false);
+        Slot s = new Slot(pool, slots.size(), 200 + slots.size() * X_STEP, 101, Z_BASE + poolIndex * Z_STEP, owner, server.getTickCount(), false);
         s.variantSeed= DungeonVariants.preview(server,pool,owner);
         data.slots.add(s);
         data.dirty();
@@ -345,12 +344,18 @@ public final class InstanceManager {
             if (s.x != k[0] || s.z != k[1] || s.owner.isEmpty()) continue;
             p.stopRiding();
             com.mmorpg.server.LoadingShield.grant(p);
-            p.teleportTo(level, s.x + 0.5, s.y, s.z + Theme.HALL_Z - 6 + 0.5, Set.<Relative>of(), 0F, 4F, true);
+            arrive(p, level, s);
             s.lastBusy = server.getTickCount();
             InstanceData.get(server).dirty();
             return true;
         }
         return false;
+    }
+
+    private static void arrive(ServerPlayer p, ServerLevel level, Slot s) {
+        int[] at = Blueprint.of(typeOf(s.pool)).meta.spawn;
+        BlockPos b = Blueprint.at(s.origin(), at);
+        p.teleportTo(level, b.getX() + 0.5, b.getY(), b.getZ() + 0.5, Set.<Relative>of(), at.length > 3 ? at[3] : 0F, 2F, true);
     }
 
     static void teleportIn(ServerPlayer p, Slot slot) {
@@ -359,7 +364,7 @@ public final class InstanceManager {
         p.stopRiding();
         com.mmorpg.zone.ZoneManager.forgetAnnouncements(p.getUUID());           // nouvelle partie : l'annonce d'entree se rejoue une fois
         com.mmorpg.server.LoadingShield.grant(p);
-        p.teleportTo(level, slot.x + 0.5, slot.y, slot.z + Theme.HALL_Z - 6 + 0.5, Set.<Relative>of(), 0F, 4F, true);
+        arrive(p, level, slot);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1, p.getZ(), 50, 0.4, 0.9, 0.4, 0.1);
         slot.lastBusy = level.getServer().getTickCount();
         InstanceData.get(level.getServer()).dirty();
@@ -394,11 +399,8 @@ public final class InstanceManager {
                 s.variantSeed= DungeonVariants.preview(server,pool,owner);
                 s.lastBusy = server.getTickCount();
                 data.dirty();
-                if (s.ready) DungeonManager.reset(server, group(pool, s));
-                else {
-                    DungeonBuilder.buildDungeon(server.getLevel(DIM), new BlockPos(s.x, s.y, s.z), typeOf(pool), difficultyOf(pool));
-                    s.ready = true;
-                }
+                if (s.ready) resetSlot(server, s);
+                finishNow(server, s);
                 return s;
             }
         }
@@ -408,16 +410,25 @@ public final class InstanceManager {
         DungeonType t = typeOf(pool);
         int poolIndex = 0;
         for (int i = 0; i < TYPES.length; i++) {
-            if (TYPES[i] == t) poolIndex = i * 3 + difficultyOf(pool);
+            if (TYPES[i] == t) poolIndex = difficultyOf(pool) == SETUP ? TYPES.length * 3 + i : i * 3 + difficultyOf(pool);
         }
-        Slot s = new Slot(pool, slots.size(), 200 + slots.size() * 120, 101, Z_BASE + poolIndex * Z_STEP, owner, server.getTickCount());
+        Slot s = new Slot(pool, slots.size(), 200 + slots.size() * X_STEP, 101, Z_BASE + poolIndex * Z_STEP, owner, server.getTickCount(), false);
         s.variantSeed= DungeonVariants.preview(server,pool,owner);
         data.slots.add(s);
         data.dirty();
-        DungeonBuilder.buildDungeon(level, new BlockPos(s.x, s.y, s.z), t, difficultyOf(pool));
-        s.ready = true;
+        finishNow(server, s);
         MMORPG.LOGGER.info("[MMORPG] Donjon {} : exemplaire {} construit en ({}, {})", pool, s.index, s.x, s.z);
         return s;
+    }
+
+    /** Construit (ou remet a neuf) un exemplaire d'un seul coup. */
+    static void finishNow(MinecraftServer server, Slot s) {
+        if (s.ready) return;
+        BUILDS.remove(slotKey(s));
+        StyledDungeon.Job job = job(server.getLevel(DIM), s);
+        for (int i = 0; i < job.size(); i++) job.run(i);
+        s.ready = true;
+        InstanceData.get(server).dirty();
     }
 
     /** Identifiant du groupe d'epreuves d'un exemplaire (voir StyledDungeon). */
@@ -436,7 +447,7 @@ public final class InstanceManager {
             if (s.owner.isEmpty() || isSetupSlot(s)) continue;
             boolean occupied = false;
             for (ServerPlayer p : level.players()) {
-                if (!p.isSpectator() && Math.abs(p.getX() - s.x) < 40 && p.getZ() > s.z - 6 && p.getZ() < s.z + Layout.LENGTH + 6) {
+                if (!p.isSpectator() && s.contains(p.getX(), p.getZ())) {
                     occupied = true;
                     break;
                 }
@@ -460,13 +471,23 @@ public final class InstanceManager {
     public static @Nullable Slot slotAt(MinecraftServer server, ServerLevel level, double x, double z) {
         if (!level.dimension().equals(DIM)) return null;
         for (Slot s : InstanceData.get(server).slots) {
-            if (Math.abs(x - s.x) < 40 && z > s.z - 6 && z < s.z + Layout.LENGTH + 6) return s;
+            if (s.contains(x, z)) return s;
         }
         return null;
     }
 
+    /** Dans la salle d'entree (zone sure) ? */
+    public static boolean inHall(Slot s, net.minecraft.world.phys.Vec3 at) {
+        for (var r : Blueprint.of(typeOf(s.pool)).meta.rooms) {
+            if (!r.k.equals("entree")) continue;
+            double x = at.x - s.x, y = at.y - s.y + 1, z = at.z - s.z;
+            if (x >= r.b[0] && x < r.b[3] + 1 && y >= r.b[1] && y < r.b[4] + 2 && z >= r.b[2] && z < r.b[5] + 1) return true;
+        }
+        return false;
+    }
+
     private static net.minecraft.world.phys.AABB areaOf(Slot s) {
-        return new net.minecraft.world.phys.AABB(s.x - 40, s.y - 20, s.z - 6, s.x + 40, s.y + 80, s.z + Layout.LENGTH + 6);
+        return new net.minecraft.world.phys.AABB(s.x - HALF_X, s.y - 90, s.z - 32, s.x + HALF_X, s.y + 200, s.z + MAX_Z);
     }
 
     /**
@@ -483,7 +504,7 @@ public final class InstanceManager {
         }
         java.util.function.Predicate<ServerPlayer> inside = p -> p.level() == level && p.isAlive() && (slot != null
                 ? areaOf(slot).contains(p.position())
-                : Math.abs(p.getX() - hall.x) < 40 && p.getZ() > hall.z - 6 && p.getZ() < hall.z + Layout.LENGTH);
+                : Math.abs(p.getX() - bossX) < HALF_X && Math.abs(p.getZ() - bossZ) < MAX_Z);
         for (ServerPlayer p : level.players()) {
             if (inside.test(p)) {
                 com.mmorpg.achievement.Achievements.add(p, com.mmorpg.achievement.Achievement.DUNGEONS, 1);
@@ -567,22 +588,19 @@ public final class InstanceManager {
         p.sendOverlayMessage(Component.literal("Vous êtes de retour à l'entrée du donjon.").withColor(0x80E0A0));
     }
 
-    /** Remet un exemplaire libre a neuf : epreuves, herses, monstres, objets au sol et coffres. */
+    /**
+     * Remet un exemplaire a neuf : expedition oubliee, epreuves et monstres retires. Les blocs (herses, dalles, coffres...) sont remis en
+     * place par la construction, qui ne pose que les differences : l'exemplaire n'est plus « pret » jusqu'a la prochaine entree.
+     */
     static void resetSlot(MinecraftServer server, Slot s) {
         ServerLevel level = server.getLevel(DIM);
         if (level == null || !s.ready) return;
         DungeonRun.cleanup(server, s);
-        if (STALE.remove(slotKey(s))) {                       // modele modifie pendant l'occupation : reconstruction a la prochaine reservation
-            clearEntities(level, s);
-            s.ready = false;
-            InstanceData.get(server).dirty();
-            return;
-        }
-        DungeonManager.reset(server, group(s.pool, s));
+        STALE.remove(slotKey(s));
+        DungeonManager.forget(server, group(s.pool, s));
         clearEntities(level, s);
-        DungeonType t = typeOf(s.pool);
-        StyledDungeon.refill(level, new BlockPos(s.x, s.y, s.z), t, difficultyOf(s.pool));
-        if (!isSetupSlot(s)) DungeonVariants.decorate(level,new BlockPos(s.x,s.y,s.z),s.variantSeed);
+        s.ready = false;
+        InstanceData.get(server).dirty();
     }
 
     private static void clearEntities(ServerLevel level, Slot s) {
@@ -594,7 +612,7 @@ public final class InstanceManager {
         for (var e : level.getEntitiesOfClass(com.mmorpg.entity.NpcEntity.class, box, n -> n.role() == com.mmorpg.entity.NpcEntity.Role.SORTIE)) e.discard();
     }
 
-    /** Au demarrage : les exemplaires de l'ancien plan (plus court) sont oublies, avec leurs epreuves et leurs zones. */
+    /** Au demarrage : les exemplaires des anciens donjons ou d'un plan modifie sont oublies ou reconstruits a la prochaine entree. */
     @net.neoforged.bus.api.SubscribeEvent
     public static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
         if (!com.mmorpg.network.NetworkConfig.hosts(com.mmorpg.network.NetworkConfig.Role.DUNGEONS)) return;
@@ -604,6 +622,10 @@ public final class InstanceManager {
         for (DungeonType t : TYPES) {
             com.mmorpg.zone.ZoneData.get(server).removeOverlapping(DIM, t.id + "_", -1_000_000, -1_000_000, 1_000_000, Z_BASE - 1000);
         }
+        var data = InstanceData.get(server);
+        data.slots.removeIf(slot -> slot.z < Z_BASE || !validPool(slot.pool));
+        for (Slot slot : data.slots) if (slot.ready && !isSetupSlot(slot) && slot.geom != Blueprint.of(typeOf(slot.pool)).stamp) resetSlot(server, slot);
+        data.dirty();
         // Tick counters restart at zero; keep the normal reconnect grace period after a restart.
         for (Slot slot : InstanceData.get(server).slots) slot.lastBusy = server.getTickCount();
     }
@@ -622,7 +644,7 @@ public final class InstanceManager {
         MinecraftServer server = p.level().getServer();
         String mine = ownerKey(p);
         for (Slot s : InstanceData.get(server).slots) {
-            if (Math.abs(p.getX() - s.x) < 40 && p.getZ() > s.z - 6 && p.getZ() < s.z + Layout.LENGTH + 6) {
+            if (s.contains(p.getX(), p.getZ())) {
                 if (s.owner.equals(mine) && s.ready) { DungeonRun.rejoin(p, s); return; }
                 break;
             }

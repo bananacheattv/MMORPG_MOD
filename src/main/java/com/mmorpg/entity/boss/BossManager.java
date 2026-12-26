@@ -33,6 +33,11 @@ public final class BossManager {
     }
 
     public static boolean summon(ServerLevel level, BlockPos altar, String key, ServerPlayer summoner) {
+        return summon(level, altar, key, summoner, 0);
+    }
+
+    /** @param lvl niveau du boss, ou 0 pour celui de sa fiche */
+    public static boolean summon(ServerLevel level, BlockPos altar, String key, ServerPlayer summoner, int lvl) {
         EntityType<? extends Mob> type = typeFor(key);
         MobConfig cfg = ConfigManager.mob(key);
         if (type == null || cfg == null) return false;
@@ -53,7 +58,7 @@ public final class BossManager {
                 }
             });
         }
-        Scheduler.later(level, 60, () -> spawnBoss(level, type, key, altar.above(), summoner.getName().getString()));
+        Scheduler.later(level, 60, () -> spawnBoss(level, type, key, altar.above(), summoner.getName().getString(), lvl));
         com.mmorpg.block.AltarBlock.activate(level, altar, 120);      // runes allumees, cristaux en rotation
         return true;
     }
@@ -86,6 +91,10 @@ public final class BossManager {
     }
 
     public static Mob spawnBoss(ServerLevel level, EntityType<? extends Mob> type, String key, BlockPos pos, String summonerName) {
+        return spawnBoss(level, type, key, pos, summonerName, 0);
+    }
+
+    private static Mob spawnBoss(ServerLevel level, EntityType<? extends Mob> type, String key, BlockPos pos, String summonerName, int wanted) {
         Mob boss = type.create(level, EntitySpawnReason.MOB_SUMMONED);
         if (boss == null) return null;
         var spot = freeSpot(level, pos, boss.getBbWidth(), boss.getBbHeight());
@@ -93,17 +102,18 @@ public final class BossManager {
         boss.snapTo(spot.x, spot.y, spot.z, 0, 0);
         boss.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.MOB_SUMMONED, null);
         MobConfig cfg = ConfigManager.mob(key);
-        MobLevels.forceLevel(boss, key, cfg.minLevel);
+        int lvl = wanted > 0 ? wanted : cfg.minLevel;
+        MobLevels.forceLevel(boss, key, lvl);
         level.addFreshEntity(boss);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, boss.getX(), boss.getY() + 1, boss.getZ(), 1, 0, 0, 0, 0);
         level.playSound(null, pos, com.mmorpg.registry.ModSounds.BOOM.get(), SoundSource.HOSTILE, 2f, 1.0f);
         level.playSound(null, pos, com.mmorpg.registry.ModSounds.GROWL.get(), SoundSource.HOSTILE, 2f, 1.0f);
         String name = cfg.displayName.isEmpty() ? boss.getName().getString() : cfg.displayName;
-        if (com.mmorpg.dungeon.ArenaEvents.begin(level, boss, name, cfg.minLevel, summonerName)) return boss;      // annonce cinematique dans l'antre d'un donjon
+        if (com.mmorpg.dungeon.ArenaEvents.begin(level, boss, name, lvl, summonerName)) return boss;      // annonce cinematique dans l'antre d'un donjon
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(boss) < 96 * 96) {
                 Net.toPlayer(p, new Payloads.Notify(Payloads.Notify.BOSS, name.toUpperCase(java.util.Locale.ROOT),
-                        "Niveau " + cfg.minLevel + " — invoqué par " + summonerName, 0xFF4040));
+                        "Niveau " + lvl + " — invoqué par " + summonerName, 0xFF4040));
             }
         }
         return boss;

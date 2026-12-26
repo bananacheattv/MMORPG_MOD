@@ -195,12 +195,12 @@ public final class ZoneManager {
         return "";
     }
 
-    /** Piste d'ambiance d'une zone : le nom du donjon (« boss » dans son antre), ou vide hors d'un donjon. */
+    /** Piste d'ambiance d'une zone : celle du donjon (« boss » dans son antre), ou vide hors d'un donjon. */
     private static String musicOf(ZoneData.Zone z) {
         if (visit(z) == null) return "";
         if (z.boss()) return "boss";
         for (com.mmorpg.world.DungeonBuilder.DungeonType t : com.mmorpg.world.DungeonBuilder.DungeonType.values()) {
-            if (z.id().startsWith(t.id + "_")) return t.id;
+            if (z.id().startsWith(t.id + "_")) return t.music;
         }
         return "";
     }
