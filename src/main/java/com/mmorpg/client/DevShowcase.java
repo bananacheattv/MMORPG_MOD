@@ -138,6 +138,7 @@ public final class DevShowcase {
         if(MODE.equals("pallastre")){DevPallastreShowcase.tick(mc);return;}
         if(MODE.startsWith("famille_")){DevFamilyShowcase.tick(mc,MODE.substring(8));return;}
         if(MODE.startsWith("desert_")){DevDesertShowcase.tick(mc,MODE.substring(7));return;}
+        if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}
         if(MODE.equals("chat_canaux")){DevChatVisual.tick(mc);return;}
