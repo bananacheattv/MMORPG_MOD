@@ -213,6 +213,52 @@ public final class GlaceFamilyFx {
         }
     }
 
+    // ---------------------------------------------------------------------------------------------- Hermigel
+
+    static void hermigelTick(HermigelEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int at = e.ambushTick();
+        if (e.hidden()) {
+            if (at < HermigelEntity.LOCK) {                   // sillon de neige qui file sous la surface
+                for (int i = 0; i < 2; i++)
+                    level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 0.5, e.getY() + 0.05,
+                            e.getZ() + (r.nextDouble() - 0.5) * 0.5, (r.nextDouble() - 0.5) * 0.04, 0.06 + r.nextDouble() * 0.04, (r.nextDouble() - 0.5) * 0.04);
+                if (r.nextInt(2) == 0)
+                    level.addParticle(GlaceFamilyRegistry.ICE_SHARD.get(), e.getX(), e.getY() + 0.1, e.getZ(), (r.nextDouble() - 0.5) * 0.1, 0.12, (r.nextDouble() - 0.5) * 0.1);
+            } else {                                          // la neige frissonne en cercle : elle va surgir
+                for (int i = 0; i < 4; i++) {
+                    double ang = r.nextDouble() * Math.PI * 2, d = 0.3 + r.nextDouble() * 1.2;
+                    level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + Math.cos(ang) * d, e.getY() + 0.05, e.getZ() + Math.sin(ang) * d,
+                            0, 0.05 + r.nextDouble() * 0.05, 0);
+                }
+                double ang = r.nextDouble() * Math.PI * 2;
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), e.getX() + Math.cos(ang) * 1.3, e.getY() + 0.1, e.getZ() + Math.sin(ang) * 1.3, 0, 0.03, 0);
+            }
+            return;
+        }
+        if (e.spinning()) {                                   // vrille : helice de givre autour du corps
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            double fx = -Mth.sin(yaw), fz = Mth.cos(yaw), t = e.tickCount * 1.6;
+            for (int k = 0; k < 2; k++) {
+                double a = t + k * Math.PI;
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), e.getX() + fz * Math.cos(a) * 0.45, e.getY() + 0.4 + Math.sin(a) * 0.45,
+                        e.getZ() - fx * Math.cos(a) * 0.45, 0, 0, 0);
+            }
+            level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX(), e.getY() + 0.4, e.getZ(), 0, 0, 0);
+        }
+        if (!e.isAlive()) return;
+        if (e.getDeltaMovement().horizontalDistanceSqr() > 0.004 && e.onGround() && r.nextInt(3) == 0)
+            level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 0.5, e.getY() + 0.05,
+                    e.getZ() + (r.nextDouble() - 0.5) * 0.5, 0, 0.02, 0);
+        if (r.nextInt(e.alert() ? 3 : 7) == 0) {                                                       // la queue de cristal scintille
+            Vec3 c = e.tailTip(1.0F);
+            level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), c.x + (r.nextDouble() - 0.5) * 0.3, c.y + (r.nextDouble() - 0.5) * 0.3,
+                    c.z + (r.nextDouble() - 0.5) * 0.3, 0, 0.01, 0);
+        }
+        if (e.clientAttack() < 0 && e.tickCount % 45 < 6 && e.tickCount % 2 == 0) breath(e, e.mouth(1.0F), 0.6);
+    }
+
     // ---------------------------------------------------------------------------------------------- projectiles
 
     static void shotTick(FrostShotEntity s) {

@@ -65,6 +65,11 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
             super.submit(s, ps, out, camera);
             return;
         }
+        if (s.kind == FireShotEntity.METEOR) {
+            meteor(s, ps, out, cam);
+            super.submit(s, ps, out, camera);
+            return;
+        }
         if (s.kind == FireShotEntity.LAVA) {
             lava(s, ps, out, cam);
             super.submit(s, ps, out, camera);
@@ -88,6 +93,18 @@ public class FireShotRenderer extends EntityRenderer<FireShotEntity, FireShotRen
     }
 
     /** Boule de lave : sphere de croute qui roule sur elle-meme, halo rouge, trainee de lave qui goutte et fume. */
+    /** Meteore : grosse boule de lave en fusion, halo, et une colonne de flammes qui la suit vers le haut. */
+    private void meteor(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.ageInTicks;
+        out.submitCustomGeometry(ps, FxDraw.translucent(LAVA), (p, b) -> FxDraw.sphere(b, p, 0, 0, 0, 0.85F, 8, 10, t * 0.4F, FxDraw.col(0xFFFFFF, 1.0F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 3.0F, t * 0.1F, FxDraw.col(DEEP, 0.6F));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 1.8F, -t * 0.15F, FxDraw.col(FIRE, 0.6F));
+            for (int i = 1; i <= 6; i++)
+                FxDraw.billboard(b, p, cam, 0, 0.75F * i, 0, 1.7F - 0.2F * i, t * 0.2F + i, FxDraw.col(i < 3 ? FIRE : DEEP, 0.5F - 0.06F * i));
+        });
+    }
+
     private void lava(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
         float t = s.ageInTicks;
         out.submitCustomGeometry(ps, FxDraw.translucent(LAVA), (p, b) -> FxDraw.sphere(b, p, 0, 0, 0, 0.32F, 6, 8, t * 0.3F, FxDraw.col(0xFFFFFF, 1.0F)));

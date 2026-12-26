@@ -35,6 +35,11 @@ public final class FireFamilyFx {
             if (r.nextInt(3) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), p.x, p.y, p.z, 0, 0.02, 0);
         } else if (s.kind() == FireShotEntity.FEATHER) {
             if (r.nextInt(2) == 0) ember(level, s.position(), 0.15, 0.0, r);
+        } else if (s.kind() == FireShotEntity.METEOR) {              // longue trainee de feu et de fumee noire
+            Vec3 p = s.position();
+            for (int i = 0; i < 3; i++) flame(level, p.add(0, 0.5 + r.nextDouble() * 2.0, 0), 0.6, 0.02, r);
+            level.addParticle(FireFamilyRegistry.SMOKE.get(), p.x + (r.nextDouble() - 0.5), p.y + 2.5, p.z + (r.nextDouble() - 0.5), 0, 0.02, 0);
+            ember(level, p, 0.8, 0.05, r);
         } else if (s.kind() == FireShotEntity.LAVA) {                // gouttes de lave qui tombent, fumee noire
             Vec3 p = s.position();
             level.addParticle(FireFamilyRegistry.FLAME.get(), p.x + (r.nextDouble() - 0.5) * 0.3, p.y - 0.1, p.z + (r.nextDouble() - 0.5) * 0.3, 0, -0.06, 0);
@@ -195,6 +200,51 @@ public final class FireFamilyFx {
         if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX() + (r.nextDouble() - 0.5), e.getY() + 0.5, e.getZ() + (r.nextDouble() - 0.5), 0, 0.04, 0);
         if (e.deathTime > 16 && r.nextInt(2) == 0)
             level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 1.3, e.getY() + 0.3, e.getZ() + (r.nextDouble() - 0.5) * 1.3, 0, 0.02, 0);
+    }
+
+    // ---------------------------------------------------------------------------------------------- Volcarion
+
+    static void volcarionTick(VolcarionEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : 0;
+        boolean asleep = a == VolcarionAnims.EVEIL && ms < 1400;
+        if (!asleep) {
+            if (r.nextInt(2) == 0) flame(level, e.crown(1.0F), 0.25, 0.06, r);               // couronne de flammes
+            for (int s = -1; s <= 1; s += 2) if (r.nextInt(3) == 0) flame(level, e.shoulder(1.0F, s), 0.15, 0.1, r);   // volcans des epaules
+            if (r.nextInt(3) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.chimney(1.0F, r.nextInt(3)).x, e.chimney(1.0F, 0).y + 0.3,
+                    e.chimney(1.0F, r.nextInt(3)).z, 0, 0.06, 0);                                // cheminees qui fument
+            if (r.nextInt(4) == 0) ember(level, e.heart(1.0F), 0.2, 0.02, r);
+        } else if (r.nextInt(3) == 0) {
+            level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX() + (r.nextDouble() - 0.5) * 2, e.getY() + 1.5, e.getZ() + (r.nextDouble() - 0.5) * 2, 0, 0.03, 0);
+        }
+        boolean charging = (a == VolcarionAnims.METEORES && ms > 400 && ms < 1100) || (a == VolcarionAnims.CATACLYSME && ms > 600 && ms < 1600)
+                || (a == VolcarionAnims.EVEIL && ms > 1800 && ms < 2600) || (a == VolcarionAnims.APPEL && ms > 1300 && ms < 2000);
+        if (charging) {                                                                         // le coeur et les volcans crachent
+            Vec3 h = e.heart(1.0F);
+            for (int i = 0; i < 2; i++) flame(level, h, 0.35, 0.05, r);
+            ember(level, h, 0.5, 0.1, r);
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 v = e.shoulder(1.0F, s);
+                level.addParticle(FireFamilyRegistry.FLAME.get(), v.x, v.y + 0.2, v.z, (r.nextDouble() - 0.5) * 0.1, 0.3 + r.nextDouble() * 0.2, (r.nextDouble() - 0.5) * 0.1);
+                ember(level, v.add(0, 0.5, 0), 0.3, 0.25, r);
+            }
+            for (int i = 0; i < 3; i++) {
+                Vec3 c = e.chimney(1.0F, i);
+                if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.FLAME.get(), c.x, c.y + 0.2, c.z, 0, 0.25, 0);
+            }
+        }
+    }
+
+    static void volcarionDeath(VolcarionEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        if (e.deathTime < 30 && r.nextInt(2) == 0) flame(level, e.heart(1.0F), 0.4, 0.04, r);
+        if (r.nextInt(2) == 0) level.addParticle(FireFamilyRegistry.SMOKE.get(), e.getX() + (r.nextDouble() - 0.5) * 2.5, e.getY() + 1.0 + r.nextDouble(),
+                e.getZ() + (r.nextDouble() - 0.5) * 2.5, 0, 0.05, 0);
+        if (e.deathTime > 25 && r.nextInt(2) == 0)
+            level.addParticle(FireFamilyRegistry.ASH.get(), e.getX() + (r.nextDouble() - 0.5) * 3, e.getY() + 0.5, e.getZ() + (r.nextDouble() - 0.5) * 3, 0, 0.02, 0);
     }
 
     // ---------------------------------------------------------------------------------------------- Corbrase
