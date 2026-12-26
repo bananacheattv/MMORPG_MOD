@@ -26,6 +26,7 @@ import java.util.List;
 public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRenderer.State> {
     private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
     private static final Identifier SOUL_ARROW = MMORPG.id("textures/entity/sablarcos/fleche_ame.png");
+    private static final Identifier FEATHER = MMORPG.id("textures/entity/vautros/plume.png");
     private static final Identifier VENOM = MMORPG.id("textures/entity/scorpios/goutte.png");
     private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM_LIGHT = 0xB4F59A, VENOM_DARK = 0x2F9A48;
 
@@ -83,7 +84,8 @@ public class BoneShotRenderer extends EntityRenderer<BoneShotEntity, BoneShotRen
             }
         });
         if (soul) out.submitCustomGeometry(ps, FxDraw.additive(SOUL_ARROW), (p, b) -> arrow(b, p, tip, tail, side1, side2, FxDraw.col(0xFFFFFF, 1.0F)));
-        else out.submitCustomGeometry(ps, FxDraw.translucent(ARROW), (p, b) -> arrow(b, p, tip, tail, side1, side2, 0xFFFFFFFF));
+        else out.submitCustomGeometry(ps, FxDraw.translucent(s.kind == BoneShotEntity.FEATHER ? FEATHER : ARROW),
+                (p, b) -> arrow(b, p, tip, tail, side1, side2, 0xFFFFFFFF));
         super.submit(s, ps, out, camera);
     }
 

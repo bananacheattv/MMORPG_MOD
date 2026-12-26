@@ -95,10 +95,26 @@ public final class DesertFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCORP_AMBIENT = sound("scorpios.ambiance");
     public static final DeferredItem<SpawnEggItem> SCORPIOS_EGG = ITEMS.registerItem("scorpios_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SCORPIOS.get())));
 
+    // ---------------------------------------------------------------------------------------------- Vautros
+    public static final DeferredHolder<EntityType<?>, EntityType<VautrosEntity>> VAUTROS =
+            ENTITIES.registerEntityType("vautros", VautrosEntity::new, MobCategory.MONSTER, b -> b.sized(1.2F, 1.0F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_FLAP = sound("vautros.battement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_HURT = sound("vautros.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_CALL = sound("vautros.appel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_DIVE = sound("vautros.plongeon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_TALONS = sound("vautros.serres");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_FEATHERS = sound("vautros.plumes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_IMPACT = sound("vautros.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_STORM = sound("vautros.tempete");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_DEATH = sound("vautros.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VULT_AMBIENT = sound("vautros.ambiance");
+    public static final DeferredItem<SpawnEggItem> VAUTROS_EGG = ITEMS.registerItem("vautros_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VAUTROS.get())));
+
     static {
         ModEntities.SPAWNABLE.put("chacalos", CHACALOS);
         ModEntities.SPAWNABLE.put("sablarcos", SABLARCOS);
         ModEntities.SPAWNABLE.put("scorpios", SCORPIOS);
+        ModEntities.SPAWNABLE.put("vautros", VAUTROS);
     }
 
     private DesertFamilyRegistry() {
@@ -139,6 +155,12 @@ public final class DesertFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 24)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(VAUTROS.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 45)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.FLYING_SPEED, 0.4)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -146,6 +168,7 @@ public final class DesertFamilyRegistry {
             event.accept(CHACALOS_EGG.get());
             event.accept(SABLARCOS_EGG.get());
             event.accept(SCORPIOS_EGG.get());
+            event.accept(VAUTROS_EGG.get());
         }
     }
 }

@@ -34,7 +34,9 @@ public class BoneShotEntity extends ThrowableProjectile {
     /** Glob de venin du Scorpios : tir en cloche, eclate en flaque toxique ({@link BoneHazardEntity#VENOM_POOL}). */
     public static final int VENOM = 3;
     public static final double VENOM_GRAVITY = 0.04;
-    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY};
+    /** Plume d'os du Vautros : rapide, legere chute. */
+    public static final int FEATHER = 4;
+    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY, 0.008};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(BoneShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -121,7 +123,8 @@ public class BoneShotEntity extends ThrowableProjectile {
             this.discard();
             return;
         }
-        level.playSound(null, c.x, c.y, c.z, DesertFamilyRegistry.SND_ARCHER_IMPACT.get(), SoundSource.HOSTILE, kind() == SOUL_ARROW ? 1.2F : 0.8F,
+        level.playSound(null, c.x, c.y, c.z, (kind() == FEATHER ? DesertFamilyRegistry.SND_VULT_IMPACT : DesertFamilyRegistry.SND_ARCHER_IMPACT).get(),
+                SoundSource.HOSTILE, kind() == SOUL_ARROW ? 1.2F : 0.8F,
                 0.9F + random.nextFloat() * 0.3F);
         level.sendParticles(DesertFamilyRegistry.BONE_CHIP.get(), c.x, c.y + 0.05, c.z, kind() == SOUL_ARROW ? 6 : 3, 0.05, 0.05, 0.05, 0.08);
         if (result instanceof BlockHitResult)

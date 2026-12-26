@@ -59,6 +59,19 @@ MOBS = {
         'mort': [(0.0, 'scorpios/mort', 0.9)],
         'mort_ticks': 40,
     },
+    'vautros': {
+        'attaques': {
+            2: [(0.0, 'vautros/cri1', 0.8), (0.2, 'vautros/battement1', 0.7), (0.55, 'vautros/plongeon', 1.0), (0.9, 'vautros/serres', 1.0),
+                (1.2, 'vautros/battement2', 0.7)],
+            3: [(0.1, 'vautros/battement3', 0.8), (0.45, 'vautros/plumes', 1.0), (0.95, 'vautros/impact1', 0.7)],
+            4: [(0.1, 'vautros/appel', 1.0), (0.4, 'vautros/battement1', 0.8), (0.7, 'vautros/battement2', 0.8), (0.9, 'vautros/tempete', 1.0),
+                (1.0, 'vautros/battement4', 0.8)],
+        },
+        'debut': [(0.0, 'vautros/battement1', 0.5), (0.9, 'vautros/battement2', 0.5), (1.6, 'vautros/ambiance1', 0.6)],
+        'degats': [(0.0, 'vautros/cri2', 0.9)],
+        'mort': [(0.0, 'vautros/mort', 0.9)],
+        'mort_ticks': 40,
+    },
 }
 
 

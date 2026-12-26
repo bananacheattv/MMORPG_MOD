@@ -1085,5 +1085,17 @@
   "subtitles.mmorpg.scorpios.pas": "Des pattes d'os cliquettent",
   "subtitles.mmorpg.scorpios.cri": "Le Scorpios siffle",
   "subtitles.mmorpg.scorpios.mort": "Le Scorpios se recroqueville",
-  "subtitles.mmorpg.scorpios.ambiance": "Le Scorpios cliquette"
+  "subtitles.mmorpg.scorpios.ambiance": "Le Scorpios cliquette",
+  "entity.mmorpg.vautros": "Vautros",
+  "item.mmorpg.vautros_spawn_egg": "Œuf d'apparition de Vautros",
+  "subtitles.mmorpg.vautros.battement": "Des ailes d'os battent",
+  "subtitles.mmorpg.vautros.cri": "Le Vautros glatit",
+  "subtitles.mmorpg.vautros.appel": "Le Vautros hurle au vent",
+  "subtitles.mmorpg.vautros.plongeon": "Le Vautros pique",
+  "subtitles.mmorpg.vautros.serres": "Des serres frappent",
+  "subtitles.mmorpg.vautros.plumes": "Le Vautros projette ses plumes",
+  "subtitles.mmorpg.vautros.impact": "Une plume d'os se plante",
+  "subtitles.mmorpg.vautros.tempete": "Une tempête de sable se lève",
+  "subtitles.mmorpg.vautros.mort": "Le Vautros s'abat",
+  "subtitles.mmorpg.vautros.ambiance": "Le Vautros grince"
 }
