@@ -84,6 +84,18 @@ QUERIES = {
     'acide2_alligator': ('alligator hiss', 6, 15), 'acide2_camel': ('camel growl', 6, 15), 'acide2_walrus': ('walrus', 4, 20),
     'acide2_big_wings': ('large wings flapping', 6, 15), 'acide2_blade_swoosh': ('blade swoosh', 6, 5), 'acide2_body_fall': ('body fall', 6, 6),
     'acide2_egg_squish': ('egg squish', 6, 8), 'acide2_heavy_impact': ('heavy impact ground', 6, 8),
+    # ---- 3e passe : complements famille desert
+    'desert2_bow_shot': ('bow shot', 8, 6), 'desert2_bow_draw': ('bow draw', 6, 8), 'desert2_arrow_fly': ('arrow flyby', 6, 6),
+    'desert2_arrow_thud': ('arrow hit', 8, 5), 'desert2_wood_creak': ('wood creak', 6, 10), 'desert2_breath_rasp': ('raspy breathing', 6, 15),
+    'desert2_monster_breath': ('monster breathing', 6, 15), 'desert2_wind_howl': ('wind howling', 6, 30), 'desert2_sand_wind': ('desert wind', 6, 30),
+    'desert2_claws': ('claws clicking', 6, 10), 'desert2_eagle': ('eagle screech', 6, 15), 'desert2_hawk': ('hawk screech', 6, 15),
+    'desert2_wing_flap': ('wing flap', 8, 6), 'desert2_cloth_whoosh': ('cloth whoosh', 6, 5), 'desert2_ceramic': ('ceramic break', 6, 6),
+    'desert2_whisper': ('whisper', 6, 10), 'desert2_groan': ('groan', 8, 8), 'desert2_stone_slide': ('stone slide', 6, 10),
+    'desert2_stone_grind': ('stone grinding', 6, 15), 'desert2_rock_impact': ('rock impact', 6, 8), 'desert2_sword_clash': ('sword clash', 6, 5),
+    'desert2_metal_scrape': ('metal scrape', 6, 8), 'desert2_fire_whoosh': ('fire whoosh', 6, 6), 'desert2_bone_snap': ('bone snap', 6, 5),
+    'desert3_death_whistle': ('death whistle', 6, 10), 'desert3_sand_slide': ('sand avalanche', 6, 20), 'desert3_camel': ('camel', 6, 15),
+    'desert3_lion_growl': ('lion growl', 6, 10), 'desert3_thunder_crack': ('thunder crack', 6, 10), 'desert3_gong_hit': ('gong hit', 6, 15),
+    'desert3_sand_steps': ('footsteps sand', 8, 15), 'desert3_fire_burst': ('fire burst', 6, 6), 'desert3_death_rattle': ('death rattle', 6, 10),
 }
 
 
