@@ -24,8 +24,8 @@ public final class DevEndShowcase {
     private static int bx, by, bz;
     /** Boss de la famille : vu en spectateur (sinon ses zones tuent la camera), chaque attaque a tour de role. */
     private static final String BOSS = "nihilarque";
-    private static final String[] BOSS_MOVES = {"fauchage", "orbes", "failles", "pics", "appel", "singularite"};
-    private static final int[] BOSS_ANIMS = {3, 4, 5, 6, 7, 8};
+    private static final String[] BOSS_MOVES = {"fauchage", "orbes", "failles", "pics", "rayon", "appel", "singularite", "meteores"};
+    private static final int[] BOSS_ANIMS = {3, 4, 5, 6, 9, 7, 8, 10};
     private static final int BOSS_GAP = 90, BOSS_START = START + 70;
     private static com.mmorpg.entity.end.NihilarqueEntity boss;
 
@@ -88,8 +88,9 @@ public final class DevEndShowcase {
             scmd(mc, "time set " + System.getProperty("mmorpg.end.time", "5000"));
             scmd(mc, "weather clear");
             scmd(mc, "gamerule doDaylightCycle false");
-            scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:smooth_stone", bx - 12, by - 1, bz - 10, bx + 12, by - 1, bz + 16));
-            scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:air", bx - 12, by, bz - 10, bx + 12, by + 10, bz + 16));
+            int w = BOSS.equals(key) ? 20 : 12;
+            scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:smooth_stone", bx - w, by - 1, bz - 10, bx + w, by - 1, bz + 16 + (w - 12)));
+            scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:air", bx - w, by, bz - 10, bx + w, by + 10 + 2 * (w - 12), bz + 16 + (w - 12)));
         }
         if (tick == 720) {
             float h = Float.parseFloat(System.getProperty("mmorpg.end.camy", "1.5"));
@@ -159,25 +160,38 @@ public final class DevEndShowcase {
     }
 
     private static void placeBoss() {
-        boss.snapTo(bx + MOB_X, by, bz + 7.5, 90.0F, 0.0F);
+        boss.snapTo(bx + MOB_X, by, bz + 9.5, 180.0F, 0.0F);
         boss.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-        boss.setYHeadRot(90.0F);
-        boss.setYBodyRot(90.0F);
+        boss.setYHeadRot(180.0F);
+        boss.setYBodyRot(180.0F);
         boss.setTarget(dummy);
     }
 
-    /** Boss : apparition, chaque attaque a tour de role (90 ticks), un coup recu, puis la mort. Journal [ENDSND]. */
+    /** Coup porte par le joueur de la vitrine (spectateur) : sert a briser les cristaux et frapper le coeur. */
+    private static void strike(ServerLevel l, net.minecraft.world.entity.LivingEntity target) {
+        var srv = l.getServer();
+        var pl = srv.getPlayerList().getPlayers().isEmpty() ? null : srv.getPlayerList().getPlayers().get(0);
+        if (pl != null && target.isAlive()) target.hurtServer(l, l.damageSources().playerAttack(pl), 5.0F);
+    }
+
+    private static final String[] BOSS_SHOTS = {"montee", "frappe", "suite", "effet"};
+
+    /**
+     * Boss final : apparition, les attaques a tour de role, puis le combat a mecaniques : egide (invulnerable, cristaux
+     * d'ancrage brises un par un), effondrement et coups au coeur, releve, transformation en derniere forme, effondrement
+     * stellaire, puis la mort. Journal [ENDSND] ; captures a chaque etape.
+     */
     private static void boss(Minecraft mc, String key) {
         if (tick == 760) {
             server(mc, level -> {
                 dummy = ModEntities.TRAINING_DUMMY.get().create(level, EntitySpawnReason.COMMAND);
-                dummy.snapTo(bx - 4.5, by, bz + 7.5, 90.0F, 0.0F);
+                dummy.snapTo(bx + MOB_X, by, bz + 1.5, 180.0F, 0.0F);
                 level.addFreshEntity(dummy);
                 boss = (com.mmorpg.entity.end.NihilarqueEntity) ModEntities.SPAWNABLE.get(key).get().create(level, EntitySpawnReason.COMMAND);
                 boss.setNoAi(true);
                 placeBoss();
                 level.addFreshEntity(boss);
-                com.mmorpg.server.MobLevels.forceLevel(boss, key, 36);
+                com.mmorpg.server.MobLevels.forceLevel(boss, key, 40);
                 boss.setTarget(dummy);
                 com.mmorpg.MMORPG.LOGGER.info("[ENDF] {} base {} {} {}", key, bx, by, bz);
             });
@@ -189,11 +203,12 @@ public final class DevEndShowcase {
         }
         if (tick == START) {
             server(mc, l -> boss.intro());
-            com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} attaque 2", tick);
+            com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} eveil", tick);
         }
         if (tick == START + 20) DevShowcase.shot(mc, key + "_eveil_1");
         if (tick == START + 42) DevShowcase.shot(mc, key + "_eveil_2");
         int rel = tick - BOSS_START, i = rel / BOSS_GAP, k = rel % BOSS_GAP;
+        int mech = BOSS_START + BOSS_MOVES.length * BOSS_GAP;          // debut des mecaniques
         if (rel >= 0 && i < BOSS_MOVES.length) {
             String id = BOSS_MOVES[i];
             if (k == 0) {
@@ -201,36 +216,94 @@ public final class DevEndShowcase {
                     placeBoss();
                     boss.forceMove(l, id);
                 });
-                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} attaque {}", tick, BOSS_ANIMS[i]);
+                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} attaque {}", tick, id);
             }
             if (k == 36 && id.equals("appel"))                  // renforts figes pour la vitrine
                 server(mc, l -> l.getEntitiesOfClass(EndCreature.class, boss.getBoundingBox().inflate(40)).forEach(c -> c.setNoAi(true)));
+            if (k == 80 && id.equals("appel"))
+                server(mc, l -> l.getEntitiesOfClass(EndCreature.class, boss.getBoundingBox().inflate(40)).forEach(c -> c.discard()));
             int strike = com.mmorpg.entity.end.NihilarqueAnims.STRIKE_TICKS[BOSS_ANIMS[i]];
-            if (k == Math.max(2, strike - 4)) DevShowcase.shot(mc, key + "_" + id + "_1_montee");
-            if (k == strike + 2) DevShowcase.shot(mc, key + "_" + id + "_2_frappe");
-            if (k == strike + 14) DevShowcase.shot(mc, key + "_" + id + "_3_suite");
-            if (k == strike + 32) DevShowcase.shot(mc, key + "_" + id + "_4_effet");
-        } else if (rel >= 0 && i == BOSS_MOVES.length && k < 40) {
-            if (k == 0) {
-                server(mc, l -> boss.hurtServer(l, l.damageSources().generic(), 1.0F));
-                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} degats", tick);
-            }
-            if (k == 3) DevShowcase.shot(mc, key + "_degats");
-        } else if (rel >= 0 && deathTick < 0) {
-            deathTick = tick;
+            int[] at = {Math.max(2, strike - 4), strike + 2, strike + 14, strike + 32};
+            for (int s = 0; s < 4; s++) if (k == at[s]) DevShowcase.shot(mc, key + "_" + id + "_" + (s + 1) + "_" + BOSS_SHOTS[s]);
+        }
+        int m = tick - mech;
+        if (m == 0) {
             server(mc, l -> {
-                boss.kill(l);
-                l.getEntitiesOfClass(EndCreature.class, boss.getBoundingBox().inflate(40)).forEach(c -> c.discard());
+                placeBoss();
+                boss.startAegis(l);
             });
-            com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} mort", tick);
+            com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} egide", tick);
+        }
+        if (m == 40) DevShowcase.shot(mc, key + "_egide_1");
+        if (m == 100) DevShowcase.shot(mc, key + "_egide_2_cristaux");
+        if (m >= 110 && m < 260 && (m - 110) % 8 == 0) server(mc, l -> {             // on brise les cristaux un par un
+            var list = l.getEntitiesOfClass(com.mmorpg.entity.end.NihilarqueWeakPoint.class, boss.getBoundingBox().inflate(30),
+                    w -> w.kind() == com.mmorpg.entity.end.NihilarqueWeakPoint.ANCHOR && !w.broken());
+            if (!list.isEmpty()) strike(l, list.get(0));
+        });
+        if (m == 150) DevShowcase.shot(mc, key + "_egide_3_bris");
+        if (boss.mode() == com.mmorpg.entity.end.NihilarqueEntity.COLLAPSE) {
+            if (collapseTick < 0) {
+                collapseTick = tick;
+                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} effondrement", tick);
+            }
+            int c = tick - collapseTick;
+            if (c == 30) DevShowcase.shot(mc, key + "_effondrement_1");
+            if (c == 70) DevShowcase.shot(mc, key + "_effondrement_2_coeur");
+            if (c >= 40 && c < 180 && c % 10 == 0) server(mc, l -> {
+                var hearts = l.getEntitiesOfClass(com.mmorpg.entity.end.NihilarqueWeakPoint.class, boss.getBoundingBox().inflate(10),
+                        w -> w.kind() == com.mmorpg.entity.end.NihilarqueWeakPoint.HEART);
+                if (!hearts.isEmpty()) strike(l, hearts.get(0));
+            });
+        }
+        if (collapseTick > 0 && riseTick < 0 && boss.mode() == com.mmorpg.entity.end.NihilarqueEntity.RISING) {
+            riseTick = tick;
+            com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} releve", tick);
+        }
+        if (riseTick > 0) {
+            int r = tick - riseTick;
+            if (r == 30) DevShowcase.shot(mc, key + "_releve");
+            if (r == 44) {
+                server(mc, l -> boss.forceFinalForm(l));
+                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} transformation", tick);
+            }
+            if (r == 44 + 30) DevShowcase.shot(mc, key + "_transformation_1");
+            if (r == 44 + 52) DevShowcase.shot(mc, key + "_transformation_2");
+            if (r == 44 + 72) DevShowcase.shot(mc, key + "_forme_ultime");
+            if (r == 130) {
+                server(mc, l -> {
+                    placeBoss();
+                    boss.forceMove(l, "ultime");
+                });
+                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} ultime", tick);
+            }
+            if (r == 130 + 30) DevShowcase.shot(mc, key + "_ultime_1");
+            if (r == 130 + 54) DevShowcase.shot(mc, key + "_ultime_2");
+            if (r == 130 + 64) DevShowcase.shot(mc, key + "_ultime_3");
+            if (r == 240) {
+                server(mc, l -> boss.forceMove(l, "rayon"));
+                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} attaque rayon", tick);
+            }
+            if (r == 270) DevShowcase.shot(mc, key + "_rayon_forme_ultime");
+            if (r == 320 && deathTick < 0) {
+                deathTick = tick;
+                server(mc, l -> {
+                    boss.kill(l);
+                    l.getEntitiesOfClass(EndCreature.class, boss.getBoundingBox().inflate(40)).forEach(c -> c.discard());
+                });
+                com.mmorpg.MMORPG.LOGGER.info("[ENDSND] {} mort", tick);
+            }
         }
         if (deathTick > 0) {
             int d = tick - deathTick;
             if (d == 20) DevShowcase.shot(mc, key + "_mort_1");
             if (d == 45) DevShowcase.shot(mc, key + "_mort_2");
             if (d == 70) DevShowcase.shot(mc, key + "_mort_3");
-            if (d == 80) DevShowcase.stop(mc);
+            if (d == 90) DevShowcase.stop(mc);
         }
+        if (tick > mech + 1400 && deathTick < 0) DevShowcase.stop(mc);     // garde-fou
         if (FRAMES) DevShowcase.shot(mc, String.format("%s_f%04d", key, frame++));
     }
+
+    private static int collapseTick = -1, riseTick = -1;
 }

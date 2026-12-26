@@ -130,7 +130,7 @@ public final class EndFamilyRegistry {
 
     // ---------------------------------------------------------------------------------------------- Nihilarque (boss)
     public static final DeferredHolder<EntityType<?>, EntityType<NihilarqueEntity>> NIHILARQUE =
-            ENTITIES.registerEntityType("nihilarque", NihilarqueEntity::new, MobCategory.MONSTER, b -> b.sized(2.2F, 4.4F).clientTrackingRange(24));
+            ENTITIES.registerEntityType("nihilarque", NihilarqueEntity::new, MobCategory.MONSTER, b -> b.sized(3.6F, 9.2F).clientTrackingRange(32));
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_WAKE = sound("nihilarque.eveil");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_ROAR = sound("nihilarque.rugissement");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_SWEEP = sound("nihilarque.fauchage");
@@ -144,6 +144,21 @@ public final class EndFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_HURT = sound("nihilarque.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_DEATH = sound("nihilarque.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_AMBIENT = sound("nihilarque.ambiance");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_BEAM = sound("nihilarque.rayon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_METEORS = sound("nihilarque.meteores");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_STAR = sound("nihilarque.impact_etoile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_AEGIS = sound("nihilarque.egide");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_AEGIS_HIT = sound("nihilarque.egide_coup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_ANCHOR = sound("nihilarque.ancre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_ANCHOR_BREAK = sound("nihilarque.ancre_brisee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_COLLAPSE = sound("nihilarque.effondrement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_HEART = sound("nihilarque.coeur");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_CATACLYSM = sound("nihilarque.cataclysme");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_TRANSFORM = sound("nihilarque.transformation");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_ULTIMATE = sound("nihilarque.ultime");
+    /** Points faibles du Nihilarque : cristaux d'ancrage de l'egide et coeur expose. */
+    public static final DeferredHolder<EntityType<?>, EntityType<NihilarqueWeakPoint>> WEAK_POINT =
+            ENTITIES.registerEntityType("nihilarque_point_faible", NihilarqueWeakPoint::new, MobCategory.MISC, b -> b.sized(1.6F, 3.6F).clientTrackingRange(24));
     public static final DeferredItem<SpawnEggItem> NIHILARQUE_EGG = ITEMS.registerItem("nihilarque_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(NIHILARQUE.get())));
 
     static {
@@ -208,6 +223,7 @@ public final class EndFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(WEAK_POINT.get(), NihilarqueWeakPoint.createAttributes().build());
         event.put(FENDITH.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 60)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)

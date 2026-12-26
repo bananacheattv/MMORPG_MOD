@@ -235,30 +235,77 @@ public final class EndFamilyFx {
         int a = e.clientAttack();
         float ms = a >= 0 ? e.animMillis(a) : 0;
         Vec3 h = e.heart(1.0F);
-        if (r.nextInt(3) == 0)                                              // brume de neant sous la robe
-            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.0), e.getY() + 0.2, e.getZ() + s(r, 1.0), 0, 0.02, 0);
-        if (r.nextInt(5) == 0) {                                            // couronne qui fume
-            Vec3 c = e.crown(1.0F);
-            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 0.4), c.y, c.z + s(r, 0.4), 0, 0.04, 0);
+        int mode = e.mode();
+        for (int i = 0; i < 2; i++) {                                       // le tourbillon de neant aspire la brume
+            double ang = r.nextDouble() * Math.PI * 2, d = 1.0 + r.nextDouble() * 1.5;
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + Math.cos(ang) * d, e.getY() + 0.2 + r.nextDouble() * 1.5, e.getZ() + Math.sin(ang) * d,
+                    -Math.sin(ang) * 0.08 - Math.cos(ang) * 0.03, 0.03, Math.cos(ang) * 0.08 - Math.sin(ang) * 0.03);
         }
-        if (a == NihilarqueAnims.ORBES && ms < 900) {                       // l'orbe se forme dans la main gauche
-            Vec3 o = e.leftHand(1.0F);
-            for (int i = 0; i < 2; i++) {
-                double dx = s(r, 1.2), dy = s(r, 1.2), dz = s(r, 1.2);
+        if (r.nextInt(3) == 0) {                                            // couronne et halo qui fument d'etoiles
+            Vec3 c = e.crown(1.0F);
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 1.2), c.y, c.z + s(r, 1.2), 0, 0.05, 0);
+            Vec3 o = e.halo(1.0F);
+            double ang = r.nextDouble() * Math.PI * 2;
+            level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), o.x + Math.cos(ang) * 2.9, o.y + Math.sin(ang) * 2.9, o.z, 0, 0.01, 0);
+        }
+        if (e.finalForm() && r.nextInt(2) == 0)                            // derniere forme : poussiere d'etoiles qui tombe des ailes
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 6.0), e.getY() + 5 + r.nextDouble() * 4, e.getZ() + s(r, 6.0), 0, -0.04, 0);
+        if (mode == NihilarqueEntity.AEGIS) {                               // l'egide : sphere de neant qui tourne autour de lui
+            for (int i = 0; i < 4; i++) {
+                double th = r.nextDouble() * Math.PI * 2, ph = Math.acos(2 * r.nextDouble() - 1), R = 6.2;
+                double px = e.getX() + R * Math.sin(ph) * Math.cos(th), py = e.getY() + 4.5 + R * Math.cos(ph), pz = e.getZ() + R * Math.sin(ph) * Math.sin(th);
+                level.addParticle(i == 0 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.VOID_WISP.get(), px, py, pz,
+                        -Math.sin(th) * 0.05, 0, Math.cos(th) * 0.05);
+            }
+        } else if (mode == NihilarqueEntity.COLLAPSE) {                     // le coeur a nu : il bat, aspire la lumiere, appelle les coups
+            double pulse = (e.tickCount % 20) / 20.0;
+            for (int i = 0; i < 3; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, d = 0.8 + r.nextDouble() * 1.6;
+                double px = h.x + Math.cos(ang) * d, py = h.y + s(r, 1.6), pz = h.z + Math.sin(ang) * d;
+                level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), px, py, pz, (h.x - px) * 0.15, (h.y - py) * 0.15, (h.z - pz) * 0.15);
+            }
+            if (pulse < 0.1) for (int i = 0; i < 10; i++)
+                level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), h.x, h.y, h.z, s(r, 0.5), s(r, 0.5), s(r, 0.5));
+            for (int k = 0; k < 2; k++) {                                   // anneau de visee autour du coeur
+                double ang = (e.tickCount * 0.25 + k * Math.PI);
+                level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), h.x + Math.cos(ang) * 1.1, h.y + Math.sin(ang) * 1.1, h.z, 0, 0, 0);
+            }
+        }
+        if (a == NihilarqueAnims.ORBES && ms < 900) {                       // deux orbes se forment dans les mains basses
+            for (int side = -1; side <= 1; side += 2) {
+                Vec3 o = e.lowHand(1.0F, side);
+                double dx = s(r, 1.6), dy = s(r, 1.6), dz = s(r, 1.6);
                 level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), o.x + dx, o.y + dy, o.z + dz, -dx * 0.12, -dy * 0.12, -dz * 0.12);
             }
         } else if (a == NihilarqueAnims.FAILLES && ms > 300 && ms < 1000) { // fils de neant entre les mains levees
-            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.x + s(r, 1.4), h.y + 1.2 + r.nextDouble(), h.z + s(r, 1.4), 0, 0.06, 0);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.x + s(r, 2.4), h.y + 2.0 + r.nextDouble() * 2, h.z + s(r, 2.4), 0, 0.08, 0);
         } else if (a == NihilarqueAnims.SINGULARITE && ms > 400 && ms < 2200) { // tout converge vers le coeur
-            for (int i = 0; i < 4; i++) {
-                double ang = r.nextDouble() * Math.PI * 2, d = 3 + r.nextDouble() * 6;
-                double px = h.x + Math.cos(ang) * d, py = e.getY() + 0.3 + r.nextDouble() * 3.5, pz = h.z + Math.sin(ang) * d;
+            for (int i = 0; i < 6; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, d = 4 + r.nextDouble() * 8;
+                double px = h.x + Math.cos(ang) * d, py = e.getY() + 0.3 + r.nextDouble() * 6, pz = h.z + Math.sin(ang) * d;
                 level.addParticle(i == 0 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.VOID_FLAME.get(), px, py, pz,
                         (h.x - px) * 0.12, (h.y - py) * 0.12, (h.z - pz) * 0.12);
             }
+        } else if (a == NihilarqueAnims.RAYON && ms < 1000) {               // le troisieme oeil se charge
+            Vec3 o = e.eye(1.0F);
+            for (int i = 0; i < 2; i++) {
+                double dx = s(r, 2.0), dy = s(r, 2.0), dz = s(r, 2.0);
+                level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), o.x + dx, o.y + dy, o.z + dz, -dx * 0.15, -dy * 0.15, -dz * 0.15);
+            }
+        } else if (a == NihilarqueAnims.METEORES && ms > 600 && ms < 1500) { // le halo s'embrase, des etoiles montent au ciel
+            Vec3 o = e.halo(1.0F);
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), o.x + s(r, 6), o.y + s(r, 6), o.z + s(r, 2), 0, 0.5, 0);
+        } else if ((a == NihilarqueAnims.ULTIME && ms < 2600) || (a == NihilarqueAnims.TRANSFORMATION && ms < 2400)) {
+            for (int i = 0; i < 5; i++) {                                   // l'arene entiere se vide vers lui
+                double ang = r.nextDouble() * Math.PI * 2, d = 6 + r.nextDouble() * 12;
+                double px = e.getX() + Math.cos(ang) * d, py = e.getY() + 0.3 + r.nextDouble() * 2, pz = e.getZ() + Math.sin(ang) * d;
+                Vec3 to = a == NihilarqueAnims.ULTIME ? e.crown(1.0F).add(0, 2, 0) : h;
+                level.addParticle(i < 2 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.VOID_FLAME.get(), px, py, pz,
+                        (to.x - px) * 0.06, (to.y - py) * 0.06, (to.z - pz) * 0.06);
+            }
         } else if (a == NihilarqueAnims.APPEL && ms > 1300 && ms < 1800) {
             Vec3 c = e.crown(1.0F);
-            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 0.6), c.y + 0.5, c.z + s(r, 0.6), s(r, 0.1), 0.3, s(r, 0.1));
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 1.0), c.y + 0.5, c.z + s(r, 1.0), s(r, 0.1), 0.4, s(r, 0.1));
         }
     }
 
@@ -267,13 +314,31 @@ public final class EndFamilyFx {
         Level level = e.level();
         if (e.deathTime == 10) {                                            // la couronne vole en eclats
             Vec3 c = e.crown(1.0F);
-            for (int i = 0; i < 24; i++)
-                level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), c.x, c.y, c.z, s(r, 0.5), 0.2 + r.nextDouble() * 0.3, s(r, 0.5));
+            for (int i = 0; i < 40; i++)
+                level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), c.x, c.y, c.z, s(r, 0.8), 0.2 + r.nextDouble() * 0.4, s(r, 0.8));
         }
+        if (e.deathTime > 20 && e.deathTime < 45) {                         // le coeur se vide
+            Vec3 h = e.heart(1.0F);
+            for (int i = 0; i < 3; i++) level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), h.x, h.y, h.z, s(r, 0.6), s(r, 0.6), s(r, 0.6));
+        }
+        for (int i = 0; i < 2; i++)
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 4.0), e.getY() + 0.3 + r.nextDouble() * 4, e.getZ() + s(r, 4.0), 0, 0.08, 0);
+        if (e.deathTime > 30)
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 4.0), e.getY() + 0.2, e.getZ() + s(r, 4.0), 0, 0.2, 0);
+    }
+
+    static void weakPointTick(NihilarqueWeakPoint w) {
+        Level level = w.level();
+        RandomSource r = w.getRandom();
+        if (w.kind() == NihilarqueWeakPoint.HEART) return;                   // le coeur : effets portes par le boss
+        if (w.broken()) return;
+        float f = w.damageFraction();
         if (r.nextInt(2) == 0)
-            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.6), e.getY() + 0.3 + r.nextDouble() * 1.5, e.getZ() + s(r, 1.6), 0, 0.06, 0);
-        if (e.deathTime > 30 && r.nextInt(2) == 0)
-            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 1.4), e.getY() + 0.2, e.getZ() + s(r, 1.4), 0, 0.12, 0);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), w.getX() + s(r, 1.2), w.getY() + 0.4, w.getZ() + s(r, 1.2), 0, 0.05, 0);
+        if (r.nextFloat() < 0.2F + f)
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), w.getX() + s(r, 0.8), w.getY() + 1.4 + r.nextDouble() * 2.2, w.getZ() + s(r, 0.8), 0, 0.02, 0);
+        if (f > 0.5F && r.nextInt(3) == 0)                                  // fissure : il crache des eclats
+            level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), w.getX(), w.getY() + 2.0, w.getZ(), s(r, 0.2), 0.1, s(r, 0.2));
     }
 
     // ---------------------------------------------------------------------------------------------- tirs

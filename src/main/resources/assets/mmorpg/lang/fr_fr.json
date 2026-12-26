@@ -10,7 +10,7 @@
   "subtitles.mmorpg.nihilarque.appel": "L'Archonte appelle ses serviteurs",
   "subtitles.mmorpg.nihilarque.singularite": "Une singularité aspire tout",
   "subtitles.mmorpg.nihilarque.implosion": "La singularité explose",
-  "subtitles.mmorpg.nihilarque.flottement": "La robe de l'Archonte ondule",
+  "subtitles.mmorpg.nihilarque.flottement": "Le tourbillon de l'Archonte gronde",
   "subtitles.mmorpg.nihilarque.cri": "L'Archonte gronde de douleur",
   "subtitles.mmorpg.nihilarque.mort": "L'Archonte du Néant se disloque",
   "subtitles.mmorpg.nihilarque.ambiance": "L'Archonte murmure dans le vide",
@@ -1471,5 +1471,18 @@
   "subtitles.mmorpg.borealis.pas": "Des pas colossaux font trembler la glace",
   "subtitles.mmorpg.borealis.cri": "Boréalis gronde de douleur",
   "subtitles.mmorpg.borealis.mort": "Boréalis s’effondre",
-  "subtitles.mmorpg.borealis.ambiance": "Boréalis souffle bruyamment"
+  "subtitles.mmorpg.borealis.ambiance": "Boréalis souffle bruyamment",
+  "subtitles.mmorpg.nihilarque.rayon": "Le troisième œil lance un rayon de néant",
+  "subtitles.mmorpg.nihilarque.meteores": "Des étoiles tombent du ciel",
+  "subtitles.mmorpg.nihilarque.impact_etoile": "Une étoile s'écrase",
+  "subtitles.mmorpg.nihilarque.egide": "Une égide de néant l'enveloppe",
+  "subtitles.mmorpg.nihilarque.egide_coup": "L'égide absorbe le coup",
+  "subtitles.mmorpg.nihilarque.ancre": "Un cristal d'ancrage s'élève",
+  "subtitles.mmorpg.nihilarque.ancre_brisee": "Un cristal d'ancrage se brise",
+  "subtitles.mmorpg.nihilarque.effondrement": "L'Archonte s'effondre, le cœur à nu",
+  "subtitles.mmorpg.nihilarque.coeur": "Le cœur du Néant est touché",
+  "subtitles.mmorpg.nihilarque.cataclysme": "Le cataclysme déferle",
+  "subtitles.mmorpg.nihilarque.transformation": "L'Archonte révèle sa forme ultime",
+  "subtitles.mmorpg.nihilarque.ultime": "L'effondrement stellaire s'abat",
+  "entity.mmorpg.nihilarque_point_faible": "Cristal d'ancrage du Néant"
 }

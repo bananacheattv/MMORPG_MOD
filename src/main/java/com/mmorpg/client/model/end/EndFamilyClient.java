@@ -44,6 +44,7 @@ public final class EndFamilyClient {
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "fendith", FendithAnims.COUNT, 0.5F));
         event.registerEntityRenderer(EndFamilyRegistry.NIHILARQUE.get(), NihilarqueRenderer::new);
+        event.registerEntityRenderer(EndFamilyRegistry.WEAK_POINT.get(), NihilarqueWeakPointRenderer::new);
     }
 
     @SubscribeEvent
@@ -54,6 +55,7 @@ public final class EndFamilyClient {
         event.registerLayerDefinition(JavelithModel.LAYER, JavelithModel::createBodyLayer);
         event.registerLayerDefinition(FendithModel.LAYER, FendithModel::createBodyLayer);
         event.registerLayerDefinition(NihilarqueModel.LAYER, NihilarqueModel::createBodyLayer);
+        event.registerLayerDefinition(AncreNeantModel.LAYER, AncreNeantModel::createBodyLayer);
     }
 
     @SubscribeEvent
