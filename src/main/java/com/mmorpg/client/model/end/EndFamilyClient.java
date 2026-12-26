@@ -3,7 +3,9 @@ package com.mmorpg.client.model.end;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.end.DracithAnims;
 import com.mmorpg.entity.end.EndFamilyRegistry;
+import com.mmorpg.entity.end.FendithAnims;
 import com.mmorpg.entity.end.GolithAnims;
+import com.mmorpg.entity.end.JavelithAnims;
 import com.mmorpg.entity.end.NecrithAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,6 +35,14 @@ public final class EndFamilyClient {
                 new EndCreatureModel(c.bakeLayer(GolithModel.LAYER), GolithModel.animations(), GolithAnims.LENGTH_TICKS,
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
                 "golith", GolithAnims.COUNT, 1.1F));
+        event.registerEntityRenderer(EndFamilyRegistry.JAVELITH.get(), c -> new EndCreatureRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(JavelithModel.LAYER), JavelithModel.animations(), JavelithAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "javelith", JavelithAnims.COUNT, 0.5F));
+        event.registerEntityRenderer(EndFamilyRegistry.FENDITH.get(), c -> new EndCreatureRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(FendithModel.LAYER), FendithModel.animations(), FendithAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "fendith", FendithAnims.COUNT, 0.5F));
     }
 
     @SubscribeEvent
@@ -40,6 +50,8 @@ public final class EndFamilyClient {
         event.registerLayerDefinition(DracithModel.LAYER, DracithModel::createBodyLayer);
         event.registerLayerDefinition(NecrithModel.LAYER, NecrithModel::createBodyLayer);
         event.registerLayerDefinition(GolithModel.LAYER, GolithModel::createBodyLayer);
+        event.registerLayerDefinition(JavelithModel.LAYER, JavelithModel::createBodyLayer);
+        event.registerLayerDefinition(FendithModel.LAYER, FendithModel::createBodyLayer);
     }
 
     @SubscribeEvent

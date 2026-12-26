@@ -1338,5 +1338,16 @@
   "subtitles.mmorpg.molossard.pas": "Heavy paws pound",
   "subtitles.mmorpg.molossard.cri": "Blazehound yelps",
   "subtitles.mmorpg.molossard.mort": "Blazehound burns out",
-  "subtitles.mmorpg.molossard.ambiance": "Blazehound pants"
+  "subtitles.mmorpg.molossard.ambiance": "Blazehound pants",
+  "entity.mmorpg.fendith": "Fendith",
+  "item.mmorpg.fendith_spawn_egg": "Fendith Spawn Egg",
+  "subtitles.mmorpg.fendith.taillade": "A void blade slashes",
+  "subtitles.mmorpg.fendith.touche": "A blade hits",
+  "subtitles.mmorpg.fendith.disparition": "Fendith vanishes",
+  "subtitles.mmorpg.fendith.estoc": "Fendith thrusts",
+  "subtitles.mmorpg.fendith.tourbillon": "A whirl of blades",
+  "subtitles.mmorpg.fendith.pas": "Light steps",
+  "subtitles.mmorpg.fendith.cri": "Fendith hisses",
+  "subtitles.mmorpg.fendith.mort": "Fendith collapses",
+  "subtitles.mmorpg.fendith.ambiance": "Blades ring"
 }

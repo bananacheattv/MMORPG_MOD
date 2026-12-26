@@ -164,6 +164,69 @@ public final class EndFamilyFx {
         }
     }
 
+    // ---------------------------------------------------------------------------------------------- Javelith
+
+    static void javelithTick(JavelithEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : 0;
+        if (a == JavelithAnims.JAVELOT && ms > 300 && ms < 800) {          // le javelot se charge au-dessus de l'epaule
+            Vec3 h = e.throwHand(1.0F).add(0, 0.3, 0);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.x + s(r, 0.5), h.y + s(r, 0.5), h.z + s(r, 0.5), 0, 0.02, 0);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), h.x + s(r, 0.3), h.y + s(r, 0.3), h.z + s(r, 0.3), 0, 0, 0);
+        } else if (a == JavelithAnims.EVENTAIL && ms > 250 && ms < 900) {   // les eclats se forment entre les bras croises
+            Vec3 c = e.chest(1.0F);
+            Vec3 from = c.add(s(r, 1.4), s(r, 1.0), s(r, 1.4));
+            Vec3 v = c.subtract(from).scale(0.18);
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), from.x, from.y, from.z, v.x, v.y, v.z);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.3), c.y + s(r, 0.3), c.z + s(r, 0.3), 0, 0.01, 0);
+        } else if (a == JavelithAnims.BALISE && ms > 1100 && ms < 1400) {   // il s'evapore
+            for (int i = 0; i < 3; i++)
+                level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 0.7), e.getY() + r.nextDouble() * 2.0, e.getZ() + s(r, 0.7), 0, 0.06, 0);
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(7) == 0) {                                            // fente du heaume et gemme de poitrine
+            Vec3 c = e.chest(1.0F);
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), c.x + s(r, 0.2), c.y + 0.6, c.z + s(r, 0.2), 0, 0.02, 0);
+        }
+    }
+
+    static void javelithDeath(JavelithEntity e) {
+        RandomSource r = e.getRandom();
+        if (e.deathTime > 6 && r.nextInt(2) == 0)
+            e.level().addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.0), e.getY() + 0.3 + r.nextDouble() * 0.5, e.getZ() + s(r, 1.0), 0, 0.05, 0);
+    }
+
+    // ---------------------------------------------------------------------------------------------- Fendith
+
+    static void fendithTick(FendithEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : 0;
+        if (a == FendithAnims.ESTOC && ms > 350 && ms < 560) {               // il s'evanouit en flammeches
+            for (int i = 0; i < 3; i++)
+                level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 0.7), e.getY() + r.nextDouble() * 1.8, e.getZ() + s(r, 0.7), 0, 0.05, 0);
+        } else if (a == FendithAnims.ESTOC && ms > 600 && ms < 900) {        // la lame se charge le long du flanc
+            Vec3 t = e.position().add(e.forward(1.0F).scale(-0.4)).add(0, 1.0, 0);
+            level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), t.x + s(r, 0.3), t.y + s(r, 0.3), t.z + s(r, 0.3), 0, 0.01, 0);
+        } else if (a == FendithAnims.TOURBILLON && ms > 800 && ms < 1400) {  // etincelles arrachees au bout des lames
+            double ang = r.nextDouble() * Math.PI * 2;
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + Math.cos(ang) * 1.6, e.getY() + 1.1, e.getZ() + Math.sin(ang) * 1.6,
+                    -Math.sin(ang) * 0.2, 0.02, Math.cos(ang) * 0.2);
+        }
+        if (!e.isAlive()) return;
+        if (r.nextInt(6) == 0)                                              // fil des lames
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.2), e.getY() + 0.7 + s(r, 0.4), e.getZ() + s(r, 1.2), 0, 0.015, 0);
+    }
+
+    static void fendithDeath(FendithEntity e) {
+        RandomSource r = e.getRandom();
+        if (e.deathTime > 6 && r.nextInt(2) == 0)
+            e.level().addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.0), e.getY() + 0.3 + r.nextDouble() * 0.5, e.getZ() + s(r, 1.0), 0, 0.05, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- tirs
 
     static void shotTick(EndShotEntity s) {
@@ -175,6 +238,11 @@ public final class EndFamilyFx {
         } else if (s.kind() == EndShotEntity.BOULDER) {
             level.addParticle(EndFamilyRegistry.END_DUST.get(), s.getX() + s(r, 0.5), s.getY() + s(r, 0.5), s.getZ() + s(r, 0.5), 0, -0.02, 0);
             if (r.nextInt(3) == 0) level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), s.getX(), s.getY() - 0.3, s.getZ(), s(r, 0.05), -0.05, s(r, 0.05));
+        } else if (s.kind() == EndShotEntity.JAVELIN || s.kind() == EndShotEntity.BEACON) {
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), s.getX() + s(r, 0.1), s.getY() + s(r, 0.1), s.getZ() + s(r, 0.1), 0, 0.005, 0);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX() + s(r, 0.2), s.getY() + s(r, 0.2), s.getZ() + s(r, 0.2), 0, 0, 0);
+        } else if (s.kind() == EndShotEntity.SHARD) {
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX(), s.getY(), s.getZ(), 0, 0, 0);
         } else if (s.kind() == EndShotEntity.SEEKER) {
             level.addParticle(EndFamilyRegistry.VOID_WISP.get(), s.getX() + s(r, 0.1), s.getY() + s(r, 0.1), s.getZ() + s(r, 0.1), 0, 0.01, 0);
             if (r.nextInt(3) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), s.getX() + s(r, 0.3), s.getY() + s(r, 0.3), s.getZ() + s(r, 0.3), 0, 0, 0);
@@ -226,6 +294,16 @@ public final class EndFamilyFx {
                 level.addParticle(EndFamilyRegistry.END_DUST.get(), p.x + s(r, 0.8), p.y + 0.1, p.z + s(r, 0.8), s(r, 0.06), 0.05, s(r, 0.06));
             level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), p.x, p.y + 0.3, p.z, s(r, 0.15), 0.2, s(r, 0.15));
             level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), p.x, p.y + 0.4, p.z, 0, 0.05, 0);
+        } else if (h.kind() == EndHazardEntity.VORTEX && h.tickCount < EndHazardEntity.VORTEX_TICKS) {
+            for (int i = 0; i < 5; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, k = 0.4 + r.nextDouble() * h.radius();
+                level.addParticle(i == 0 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.VOID_WISP.get(), h.getX() + Math.cos(ang) * k,
+                        h.getY() + 0.2 + r.nextDouble() * 1.4, h.getZ() + Math.sin(ang) * k, -Math.sin(ang) * 0.15, 0.02, Math.cos(ang) * 0.15);
+            }
+        } else if (h.kind() == EndHazardEntity.BEACON && h.tickCount < h.life() - 6) {
+            double ang = r.nextDouble() * Math.PI * 2;
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.getX() + Math.cos(ang) * h.radius(), h.getY() + 0.05, h.getZ() + Math.sin(ang) * h.radius(), 0, 0.03, 0);
+            if (r.nextInt(2) == 0) level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), h.getX() + s(r, 0.3), h.getY() + 0.3 + r.nextDouble() * 1.4, h.getZ() + s(r, 0.3), 0, 0.04, 0);
         } else if (h.kind() == EndHazardEntity.NOVA && h.tickCount <= EndHazardEntity.NOVA_TICKS) {
             float rad = h.radius() * h.tickCount / EndHazardEntity.NOVA_TICKS;
             for (int i = 0; i < 8; i++) {

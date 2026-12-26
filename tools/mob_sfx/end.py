@@ -268,3 +268,117 @@ def golith(rng):
 
 
 MOBS['golith'] = golith
+
+
+# ------------------------------------------------------------------------------------------------ Javelith
+
+RPGP = 'rpg-sound-pack/rpg_sound_pack/RPG Sound Pack/%s.wav'
+KEN = '50-rpg-sound-effects/RPGsounds_Kenney/OGG/%s.ogg'
+SWISH = 'swishes-sound-pack/*swish-%d.wav'
+
+
+def javelith(rng):
+    m = 'javelith'
+    # javelot (2) : lancer : sifflement tendu (deux swishs reels accelerees), cliquetis d'armure, souffle de neant
+    for v in range(2):
+        w = cut(hp(speed(src(SWISH % (3 + v * 4)), 1.25), 300), 0, 0.45, 0.003, 0.2)
+        arm = cut(src(RPGP % 'inventory/chainmail1'), 0, 0.3, 0.003, 0.1)
+        x = layer((0, w, 0), (0, arm, -10), (0.05, glide(cristal(neant(0.5, 6, False, v)), 1.0, 1.3), -9))
+        write(m, f'javelot{v + 1}', x, 'attaque')
+    # impact (2) : le javelot se plante : coup sec de lame, eclat de verre sombre
+    for v in range(2):
+        x = layer((0, transient(cut(src('20-sword-sound-effects-attacks-and-clashes/*sword.%d.ogg' % (3 + v * 3)), 0, 0.35), 1.4), 0),
+                  (0, cut(roche('rock_hit_01', 3 + v), 0, 0.25), -6), (0.01, cristal(cut(semis(src('100-cc0-sfx/*/glass_0%d.ogg' % (3 + v)), 3), 0, 0.3)), -10))
+        write(m, f'impact{v + 1}', x, 'impact')
+    # eventail : les eclats fusent : balayage d'air large, gerbe de cristal qui tinte
+    sweep = cut(hp(speed(src(SWISH % 11), 0.9), 200), 0, 0.6, 0.005, 0.25)
+    gems = scatter(rng, 0.35, [cristal(cut(semis(src(RPG + 'item_gem_0%d.ogg' % k), 5), 0, 0.15), 3400) for k in (1, 2, 3, 4)], 16, -6)
+    write(m, 'eventail', layer((0, sweep, 0), (0.02, gems, 0), (0, cristal(neant(0.5, 4, False, 1)), -10)), 'attaque')
+    # eclat (2) : un eclat se brise : verre fin aigu
+    for v in range(2):
+        g = cut(semis(src('100-cc0-sfx/*/glass_0%d.ogg' % (2 + v * 2)), 7 + v), 0, 0.3)
+        write(m, f'eclat{v + 1}', layer((0, cristal(g, 3800), 0), (0, cut(neant(0.25, 8, False, v), 0, 0.25), -12)), 'detail')
+    # balise : lancer en cloche : swish lent qui monte, ronronnement de neant
+    w = cut(glide(hp(src(SWISH % 6), 200), 0.8, 1.15), 0, 0.6, 0.01, 0.25)
+    write(m, 'balise', layer((0, w, 0), (0.05, glide(neant(0.7, 0, False, 2), 0.9, 1.2), -6)), 'attaque')
+    # saut : teleportation : sort de teleportation reel a l'envers puis a l'endroit
+    x = layer((0, cut(reverse(src(TELEPORT)), 0, 0.35, 0.01, 0.05), 0), (0.3, cut(semis(src(TELEPORT), 2), 0, 0.4, 0.003, 0.2), -2))
+    write(m, 'saut', x, 'attaque')
+    # reception : retombe accroupi en frappant le sol : coup sourd, armure, souffle de neant
+    x = layer((0, transient(lowshelf(cut(roche('rock_hit_01', -5), 0, 0.4), 100, 5), 1.4), 0), (0, cut(src(RPGP % 'inventory/armor-light'), 0, 0.4), -6),
+              (0, lp(neant(0.8, -6, False, 0), 2200), -6))
+    write(m, 'reception', x, 'impact')
+    # pas (3) : pas en armure legere : pas reels + cotte qui tinte
+    for v in range(3):
+        st = cut(src(KEN % ('footstep0%d' % (2 + v * 2))), 0, 0.3)
+        mail = cut(src(RPGP % 'inventory/chainmail1'), 0.05 * v, 0.2, 0.005, 0.1)
+        write(m, f'pas{v + 1}', layer((0, st, 0), (0.01, mail, -12)), 'pas')
+    # cri (2) : grognement etouffe par le heaume (resonance metallique)
+    for v in range(2):
+        g = cut(src('zombie-skeleton-monster-voice-effects/*/*/humanYell%d.wav' % (2 + v * 2)), 0, 0.6, 0.005, 0.2)
+        write(m, f'cri{v + 1}', body(lp(g, 3500), 700, q=7, gain_db=6, harmonics=3), 'voix')
+    # mort : rale dans le heaume, armure qui tombe, le neant s'echappe
+    death = body(lp(cut(src('zombie-skeleton-monster-voice-effects/*/*/humanDeath1.wav'), 0, 1.2, 0.01, 0.4), 3500), 700, q=7, gain_db=5)
+    x = layer((0, death, 0), (0.8, cut(src(RPGP % 'inventory/armor-light'), 0, 0.5), -2), (1.0, cut(roche('rock_hit_01', -3), 0, 0.3), -6),
+              (0.5, lp(neant(1.0, -6, False, 1), 2200), -8))
+    write(m, 'mort', x, 'mort')
+    # ambiance (2) : souffle lent sous le heaume, cliquetis d'armure
+    for v in range(2):
+        br = body(lp(cut(src('ghost-breath/ghostbreath.flac'), 0.4 * v, 1.0, 0.1, 0.4), 2500), 650, q=6, gain_db=5, harmonics=2)
+        x = layer((0, br, 0), (0.5, cut(src(RPGP % 'inventory/chainmail1'), 0, 0.3), -12))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['javelith'] = javelith
+
+
+# ------------------------------------------------------------------------------------------------ Fendith
+
+SWORD = '20-sword-sound-effects-attacks-and-clashes/*sword.%d.ogg'
+CLASH = '20-sword-sound-effects-attacks-and-clashes/*sword_clash.%d.ogg'
+
+
+def fendith(rng):
+    m = 'fendith'
+    # taillade (3) : lame qui fend l'air : vrais coups d'epee, sifflement aigu, fil de neant qui chante
+    for v in range(3):
+        sw = cut(src(SWORD % (1 + v * 3)), 0, 0.45, 0.003, 0.2)
+        wh = cut(hp(speed(src(SWISH % (2 + v * 3)), 1.15), 400), 0, 0.35, 0.003, 0.15)
+        x = layer((0, sw, 0), (0, wh, -4), (0.02, cristal(neant(0.35, 7 + v, False, v), 3600), -12))
+        write(m, f'taillade{v + 1}', x, 'attaque')
+    # touche (2) : la lame mord : choc de lame reel, coup sourd
+    for v in range(2):
+        x = layer((0, cut(src(CLASH % (2 + v * 4)), 0, 0.4, 0.002, 0.2), -2), (0, transient(cut(seg('37-hitspunches/hit.mp3', 12 + v * 5), 0, 0.2), 1.3), 0))
+        write(m, f'touche{v + 1}', x, 'impact')
+    # disparition : s'evanouit : teleportation reelle a l'envers, courte
+    write(m, 'disparition', layer((0, cut(reverse(semis(src(TELEPORT), 3)), 0, 0.4, 0.01, 0.1), 0),
+                                  (0.3, cut(semis(src(TELEPORT), 5), 0, 0.3, 0.003, 0.15), -4)), 'attaque')
+    # estoc : fente : lame qui perce (choc + glissement metallique), souffle de neant qui jaillit
+    x = layer((0, cut(src(SWORD % 8), 0, 0.5, 0.002, 0.2), 0), (0.02, cut(src(CLASH % 9), 0.05, 0.4, 0.002, 0.2), -6),
+              (0, glide(cristal(neant(0.5, 3, False, 2)), 1.0, 1.4), -8))
+    write(m, 'estoc', x, 'attaque')
+    # tourbillon : deux tours de lames : sifflements qui se repetent en accelerant, vent de neant
+    whirl = np.zeros(1)
+    for k, t in enumerate((0.0, 0.16, 0.3, 0.42, 0.53, 0.63)):
+        w = cut(hp(speed(src(SWISH % (1 + k % 5)), 1.2 + 0.05 * k), 300), 0, 0.3, 0.003, 0.12)
+        whirl = layer((0, whirl, 0), (t, w, -2 - k * 0.3))
+    x = layer((0.15, whirl, 0), (0, swell(lp(neant(1.0, -2, True, 3), 2600), 0.4), -8))
+    write(m, 'tourbillon', x, 'attaque')
+    # pas (3) : pas legers et rapides
+    for v in range(3):
+        write(m, f'pas{v + 1}', semis(cut(src(KEN % ('footstep0%d' % (1 + v * 2))), 0, 0.25), 2), 'pas')
+    # cri (2) : sifflement rauque derriere le masque
+    for v in range(2):
+        g = cut(src('zombie-skeleton-monster-voice-effects/*/*/zombieYell%d.wav' % (6 + v * 2)), 0, 0.5, 0.005, 0.2)
+        write(m, f'cri{v + 1}', body(hp(semis(g, 4), 250), 1200, q=6, gain_db=4, harmonics=2), 'voix')
+    # mort : rale, lames qui tombent au sol, neant qui s'echappe
+    death = body(cut(semis(src('zombie-skeleton-monster-voice-effects/*/*/zombieDeath3.wav'), 3), 0, 1.0, 0.01, 0.4), 1100, q=6, gain_db=4)
+    x = layer((0, death, 0), (0.7, cut(src(CLASH % 3), 0, 0.4), -6), (0.85, cut(src(CLASH % 5), 0, 0.4), -8), (0.4, lp(neant(1.0, -6, False, 0), 2200), -8))
+    write(m, 'mort', x, 'mort')
+    # ambiance (2) : lames qui tintent l'une contre l'autre, souffle bref
+    for v in range(2):
+        x = layer((0, cut(semis(src(CLASH % (7 + v)), 3), 0, 0.5), -6), (0.2, cut(lp(src('ghost-breath/ghostbreath.flac'), 3000), 0.5, 0.7, 0.1, 0.3), -4))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['fendith'] = fendith

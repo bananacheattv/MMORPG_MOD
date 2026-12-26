@@ -3380,5 +3380,98 @@
         "name": "mmorpg:molossard/ambiance2"
       }
     ]
+  },
+  "fendith.taillade": {
+    "subtitle": "subtitles.mmorpg.fendith.taillade",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/taillade1"
+      },
+      {
+        "name": "mmorpg:fendith/taillade2"
+      },
+      {
+        "name": "mmorpg:fendith/taillade3"
+      }
+    ]
+  },
+  "fendith.touche": {
+    "subtitle": "subtitles.mmorpg.fendith.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/touche1"
+      },
+      {
+        "name": "mmorpg:fendith/touche2"
+      }
+    ]
+  },
+  "fendith.disparition": {
+    "subtitle": "subtitles.mmorpg.fendith.disparition",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/disparition"
+      }
+    ]
+  },
+  "fendith.estoc": {
+    "subtitle": "subtitles.mmorpg.fendith.estoc",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/estoc"
+      }
+    ]
+  },
+  "fendith.tourbillon": {
+    "subtitle": "subtitles.mmorpg.fendith.tourbillon",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/tourbillon"
+      }
+    ]
+  },
+  "fendith.pas": {
+    "subtitle": "subtitles.mmorpg.fendith.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/pas1"
+      },
+      {
+        "name": "mmorpg:fendith/pas2"
+      },
+      {
+        "name": "mmorpg:fendith/pas3"
+      }
+    ]
+  },
+  "fendith.cri": {
+    "subtitle": "subtitles.mmorpg.fendith.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/cri1"
+      },
+      {
+        "name": "mmorpg:fendith/cri2"
+      }
+    ]
+  },
+  "fendith.mort": {
+    "subtitle": "subtitles.mmorpg.fendith.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/mort"
+      }
+    ]
+  },
+  "fendith.ambiance": {
+    "subtitle": "subtitles.mmorpg.fendith.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:fendith/ambiance1"
+      },
+      {
+        "name": "mmorpg:fendith/ambiance2"
+      }
+    ]
   }
 }

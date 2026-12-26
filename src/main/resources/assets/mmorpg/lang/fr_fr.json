@@ -1338,5 +1338,16 @@
   "subtitles.mmorpg.molossard.pas": "De lourdes pattes frappent le sol",
   "subtitles.mmorpg.molossard.cri": "Le Molossard glapit",
   "subtitles.mmorpg.molossard.mort": "Le Molossard s'éteint",
-  "subtitles.mmorpg.molossard.ambiance": "Le Molossard halète"
+  "subtitles.mmorpg.molossard.ambiance": "Le Molossard halète",
+  "entity.mmorpg.fendith": "Fendith",
+  "item.mmorpg.fendith_spawn_egg": "Œuf d'apparition de Fendith",
+  "subtitles.mmorpg.fendith.taillade": "Une lame de néant tranche",
+  "subtitles.mmorpg.fendith.touche": "Une lame frappe",
+  "subtitles.mmorpg.fendith.disparition": "Le Fendith disparaît",
+  "subtitles.mmorpg.fendith.estoc": "Le Fendith transperce",
+  "subtitles.mmorpg.fendith.tourbillon": "Un tourbillon de lames",
+  "subtitles.mmorpg.fendith.pas": "Des pas légers",
+  "subtitles.mmorpg.fendith.cri": "Le Fendith siffle",
+  "subtitles.mmorpg.fendith.mort": "Le Fendith s'effondre",
+  "subtitles.mmorpg.fendith.ambiance": "Des lames tintent"
 }

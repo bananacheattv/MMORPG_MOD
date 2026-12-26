@@ -98,10 +98,42 @@ public final class EndFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOL_AMBIENT = sound("golith.ambiance");
     public static final DeferredItem<SpawnEggItem> GOLITH_EGG = ITEMS.registerItem("golith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(GOLITH.get())));
 
+    // ---------------------------------------------------------------------------------------------- Javelith
+    public static final DeferredHolder<EntityType<?>, EntityType<JavelithEntity>> JAVELITH =
+            ENTITIES.registerEntityType("javelith", JavelithEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 2.2F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_THROW = sound("javelith.javelot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_IMPACT = sound("javelith.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_FAN = sound("javelith.eventail");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_SHARD = sound("javelith.eclat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_BEACON = sound("javelith.balise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_BLINK = sound("javelith.saut");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_LAND = sound("javelith.reception");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_STEP = sound("javelith.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_HURT = sound("javelith.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_DEATH = sound("javelith.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAV_AMBIENT = sound("javelith.ambiance");
+    public static final DeferredItem<SpawnEggItem> JAVELITH_EGG = ITEMS.registerItem("javelith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(JAVELITH.get())));
+
+    // ---------------------------------------------------------------------------------------------- Fendith
+    public static final DeferredHolder<EntityType<?>, EntityType<FendithEntity>> FENDITH =
+            ENTITIES.registerEntityType("fendith", FendithEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 2.0F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_SLASH = sound("fendith.taillade");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_HIT = sound("fendith.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_VANISH = sound("fendith.disparition");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_THRUST = sound("fendith.estoc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_SPIN = sound("fendith.tourbillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_STEP = sound("fendith.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_HURT = sound("fendith.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_DEATH = sound("fendith.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_AMBIENT = sound("fendith.ambiance");
+    public static final DeferredItem<SpawnEggItem> FENDITH_EGG = ITEMS.registerItem("fendith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(FENDITH.get())));
+
     static {
         ModEntities.SPAWNABLE.put("dracith", DRACITH);
         ModEntities.SPAWNABLE.put("necrith", NECRITH);
         ModEntities.SPAWNABLE.put("golith", GOLITH);
+        ModEntities.SPAWNABLE.put("javelith", JAVELITH);
+        ModEntities.SPAWNABLE.put("fendith", FENDITH);
     }
 
     private EndFamilyRegistry() {
@@ -144,6 +176,18 @@ public final class EndFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
                 .add(Attributes.ARMOR, 6)
                 .build());
+        event.put(JAVELITH.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 50)
+                .add(Attributes.MOVEMENT_SPEED, 0.29)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .add(Attributes.ARMOR, 4)
+                .build());
+        event.put(FENDITH.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 60)
+                .add(Attributes.MOVEMENT_SPEED, 0.33)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .add(Attributes.ARMOR, 4)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -151,6 +195,8 @@ public final class EndFamilyRegistry {
             event.accept(DRACITH_EGG.get());
             event.accept(NECRITH_EGG.get());
             event.accept(GOLITH_EGG.get());
+            event.accept(JAVELITH_EGG.get());
+            event.accept(FENDITH_EGG.get());
         }
     }
 }

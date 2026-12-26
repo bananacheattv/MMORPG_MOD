@@ -30,7 +30,14 @@ public class EndShotEntity extends ThrowableProjectile {
     /** Rocher du Golith : lance en cloche, tournoie, se fracasse a l'impact (degats de zone, eclats). */
     public static final int BOULDER = 2;
     public static final double BOULDER_GRAVITY = 0.05;
-    private static final double[] GRAVITY = {0.006, 0.0, BOULDER_GRAVITY};
+    /** Javelot du Javelith : rapide et tendu, oriente selon sa course ; petit eclat de neant a l'impact. */
+    public static final int JAVELIN = 3;
+    /** Eclat de cristal (eventail du Javelith) : rapide, courte portee, se brise. */
+    public static final int SHARD = 4;
+    /** Javelot-balise du Javelith : lobe, se plante dans le sol ({@link EndHazardEntity#BEACON}). */
+    public static final int BEACON = 5;
+    public static final double JAVELIN_GRAVITY = 0.012, BEACON_GRAVITY = 0.05;
+    private static final double[] GRAVITY = {0.006, 0.0, BOULDER_GRAVITY, JAVELIN_GRAVITY, 0.0, BEACON_GRAVITY};
     private @org.jspecify.annotations.Nullable LivingEntity target;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(EndShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
@@ -81,6 +88,11 @@ public class EndShotEntity extends ThrowableProjectile {
             EndFamilyFx.shotTick(this);
             return;
         }
+        if (kind() == SHARD && life > 13) {
+            fizzle((ServerLevel) level(), position());
+            this.discard();
+            return;
+        }
         if (kind() == SEEKER) {
             if (target != null && target.isAlive() && life > 4 && life < 70) {
                 Vec3 v = getDeltaMovement();
@@ -116,8 +128,36 @@ public class EndShotEntity extends ThrowableProjectile {
         if (!(this.level() instanceof ServerLevel level)) return;
         if (kind() == ORB) burst(level, result);
         else if (kind() == BOULDER) shatter(level, result);
+        else if (kind() == JAVELIN) pierce(level, result);
+        else if (kind() == SHARD) fizzle(level, result.getLocation());
+        else if (kind() == BEACON) plant(level, result);
         else fizzle(level, result.getLocation());
         this.discard();
+    }
+
+    /** Le javelot frappe : eclat de neant, eclats d'obsidienne. */
+    private void pierce(ServerLevel level, HitResult result) {
+        Vec3 c = result.getLocation();
+        level.playSound(null, c.x, c.y, c.z, EndFamilyRegistry.SND_JAV_IMPACT.get(), SoundSource.HOSTILE, 1.2F, 0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(EndFamilyRegistry.VOID_FLAME.get(), c.x, c.y, c.z, 6, 0.15, 0.15, 0.15, 0.05);
+        level.sendParticles(EndFamilyRegistry.STAR_SPARK.get(), c.x, c.y, c.z, 8, 0.2, 0.2, 0.2, 0.15);
+        level.sendParticles(EndFamilyRegistry.OBSIDIAN_CHIP.get(), c.x, c.y, c.z, 4, 0.1, 0.1, 0.1, 0.15);
+    }
+
+    /** La balise se plante au sol (sous l'impact) : javelot fiche dans un cercle de runes. */
+    private void plant(ServerLevel level, HitResult result) {
+        Vec3 c = result.getLocation();
+        BlockHitResult down = level.clip(new ClipContext(c.add(0, 0.5, 0), c.add(0, -6.0, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        double y = down.getType() == HitResult.Type.BLOCK ? down.getLocation().y : c.y;
+        level.playSound(null, c.x, y, c.z, EndFamilyRegistry.SND_JAV_IMPACT.get(), SoundSource.HOSTILE, 1.2F, 0.8F);
+        level.sendParticles(EndFamilyRegistry.END_DUST.get(), c.x, y + 0.1, c.z, 8, 0.3, 0.05, 0.3, 0.03);
+        Vec3 v = getDeltaMovement();
+        EndHazardEntity h = new EndHazardEntity(EndFamilyRegistry.END_HAZARD.get(), level);
+        h.setup(getOwner() instanceof LivingEntity o ? o : null, EndHazardEntity.BEACON, 1.3F, EndHazardEntity.BEACON_TICKS, 0.0);
+        h.setPos(c.x, y + 0.02, c.z);
+        h.setYRot((float) (Math.atan2(v.z, v.x) * 180.0 / Math.PI) - 90.0F);
+        h.setXRot((float) (Math.atan2(-v.y, Math.sqrt(v.x * v.x + v.z * v.z)) * 180.0 / Math.PI));
+        level.addFreshEntity(h);
     }
 
     /** Le rocher se fracasse : degats de zone (hors cible directe, deja touchee), eclats d'obsidienne, poussiere. */
@@ -141,7 +181,8 @@ public class EndShotEntity extends ThrowableProjectile {
 
     /** L'orbe du Necrith se dissipe : eclat violet et etincelles. */
     private void fizzle(ServerLevel level, Vec3 c) {
-        level.playSound(null, c.x, c.y, c.z, EndFamilyRegistry.SND_NEC_IMPACT.get(), SoundSource.HOSTILE, 1.1F, 0.9F + random.nextFloat() * 0.2F);
+        level.playSound(null, c.x, c.y, c.z, (kind() == SHARD ? EndFamilyRegistry.SND_JAV_SHARD : EndFamilyRegistry.SND_NEC_IMPACT).get(), SoundSource.HOSTILE,
+                kind() == SHARD ? 0.8F : 1.1F, 0.9F + random.nextFloat() * 0.2F);
         level.sendParticles(EndFamilyRegistry.VOID_WISP.get(), c.x, c.y, c.z, 10, 0.2, 0.2, 0.2, 0.06);
         level.sendParticles(EndFamilyRegistry.STAR_SPARK.get(), c.x, c.y, c.z, 8, 0.3, 0.3, 0.3, 0.12);
     }
