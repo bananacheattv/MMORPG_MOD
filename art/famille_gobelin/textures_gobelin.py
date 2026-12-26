@@ -306,7 +306,73 @@ def gobelin_chaman():
     oeuf('gobelin_chaman', FOUDRE[3], [(9, 3), (8, 4), (7, 5), (8, 5), (9, 5), (8, 6), (7, 7), (6, 8), (7, 8), (5, 9)])
 
 
-TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman}
+ALCHI = [(30, 74, 8), (46, 116, 16), (74, 168, 28), (126, 224, 58), (184, 255, 122), (234, 255, 208)]
+GAZ = [(28, 52, 12), (40, 74, 18), (56, 100, 26), (78, 130, 36), (104, 160, 50)]
+
+
+def bombe_tir():
+    """Bombe 16 x 16 : boule de fonte noire avec reflet, anneau de fer et meche allumee."""
+    im = img(16, 16)
+    p = im.load()
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 9.0)
+            if d < 5.6:
+                hl = math.hypot(x - 5.5, y - 7.0)
+                c = (70, 70, 80) if hl < 1.3 else (44, 44, 52) if hl < 2.8 else (24, 24, 30) if d < 4.6 else (14, 14, 18)
+                p[x, y] = c + (255,)
+    for x in range(6, 10):
+        p[x, 3] = (110, 112, 120, 255)
+        p[x, 4] = (80, 82, 90, 255)
+    for (x, y, c) in ((8, 2, (200, 160, 110)), (9, 1, (255, 192, 74)), (10, 0, (255, 240, 176)), (9, 0, (255, 138, 26))):
+        p[x, y] = c + (255,)
+    save(im, ENTITE, 'gobelin_artificier', 'bombe_tir.png')
+
+
+def fiole_tir():
+    """Fiole 16 x 16 : verre bombe rempli de liquide vert lumineux, col et bouchon de liege."""
+    im = img(16, 16)
+    p = im.load()
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 10.0)
+            if d < 4.6:
+                c = ALCHI[5] if math.hypot(x - 6, y - 8.5) < 1.2 else ALCHI[3] if y > 8 else (170, 220, 200)
+                p[x, y] = c + (255 if y > 8 else 150,)
+    for y in range(3, 6):
+        for x in range(6, 10):
+            p[x, y] = (190, 230, 210, 170)
+    for x in range(6, 10):
+        p[x, 2] = (120, 80, 46, 255)
+        p[x, 1] = (150, 104, 60, 255)
+    save(im, ENTITE, 'gobelin_artificier', 'fiole_tir.png')
+
+
+def gaz():
+    """4 volutes de gaz 16 x 16 : boules vert alchimique, bord doux."""
+    rnd = random.Random(19)
+    for k in range(4):
+        im = img(16, 16)
+        p = im.load()
+        blobs = [(rnd.uniform(5, 11), rnd.uniform(5, 11), rnd.uniform(3, 5.5)) for _ in range(4)]
+        for y in range(16):
+            for x in range(16):
+                v = max(1 - math.hypot(x - bx, y - by) / br for bx, by, br in blobs)
+                if v > 0:
+                    light = 0.5 + 0.5 * ((8 - x) + (8 - y)) / 16
+                    idx = int(min(4, max(0, v * 3 + light * 1.5 + rnd.uniform(-0.3, 0.3))))
+                    p[x, y] = GAZ[idx] + (int(230 * min(1.0, v * 2.2)),)
+        save(im, PART, f'gaz_{k}.png')
+
+
+def gobelin_artificier():
+    bombe_tir()
+    fiole_tir()
+    gaz()
+    oeuf('gobelin_artificier', ALCHI[3], [(7, 4), (8, 5), (9, 4), (6, 6), (7, 7), (8, 7), (9, 7), (10, 6), (8, 8)])
+
+
+TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or TOUT):

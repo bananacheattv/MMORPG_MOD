@@ -330,6 +330,93 @@
       }
     ]
   },
+  "gobelin_artificier.meche": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.meche",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/meche"
+      }
+    ]
+  },
+  "gobelin_artificier.lancer": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.lancer",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/lancer1"
+      },
+      {
+        "name": "mmorpg:gobelin_artificier/lancer2"
+      }
+    ]
+  },
+  "gobelin_artificier.explosion": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/explosion1"
+      },
+      {
+        "name": "mmorpg:gobelin_artificier/explosion2"
+      }
+    ]
+  },
+  "gobelin_artificier.petard": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.petard",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/petard1"
+      },
+      {
+        "name": "mmorpg:gobelin_artificier/petard2"
+      }
+    ]
+  },
+  "gobelin_artificier.fiole": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.fiole",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/fiole"
+      }
+    ]
+  },
+  "gobelin_artificier.gaz": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.gaz",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/gaz"
+      }
+    ]
+  },
+  "gobelin_artificier.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_artificier/cri2"
+      }
+    ]
+  },
+  "gobelin_artificier.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/mort"
+      }
+    ]
+  },
+  "gobelin_artificier.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_artificier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_artificier/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_artificier/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [

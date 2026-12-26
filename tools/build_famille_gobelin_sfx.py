@@ -279,7 +279,59 @@ def gobelin_chaman():
         save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.3)
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman}
+def boom(rng, dur, big=True):
+    """Explosion : claquement, souffle grave, debris qui retombent."""
+    n = int(dur * SR)
+    crack = bp(rng.standard_normal(n), 300, 6000) * env(n, 0.0005, 0.06) * (2.0 if big else 1.2)
+    body = lp(rng.standard_normal(n), 220 if big else 500) * env(n, 0.002, dur * (0.45 if big else 0.25)) * (3.0 if big else 1.5)
+    x = crack + body + thud(rng, 45 if big else 90, dur, 1.0 if big else 0.5)
+    if big:
+        x = x + mix(n, (0.25, rubble(rng, dur - 0.3, 18, 0.35)))
+    return x
+
+
+def gobelin_artificier():
+    rng = np.random.default_rng(59)
+    m = 'gobelin_artificier'
+    # meche : gresillement continu
+    d = 0.9
+    n = int(d * SR)
+    sizzle = hp(rng.standard_normal(n), 3500) * (0.6 + 0.4 * (rng.random(n // 300 + 1) < 0.6).repeat(300)[:n]) * env(n, 0.03, 0.6) * 0.5
+    save(m, 'meche', sizzle, rng, wet=0.08)
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        save(m, f'lancer{v + 1}', mix(n, (0, whoosh(rng, 0.4, 400, 2200, 0.9, 0.35)), (0, voice(rng, 0.2, rng.uniform(400, 460), 520, 0.5, nasal=1.2))), rng)
+    for v in range(2):
+        save(m, f'explosion{v + 1}', boom(rng, 1.6, True), rng, wet=0.35)
+    for v in range(2):
+        save(m, f'petard{v + 1}', boom(rng, 0.6, False), rng, wet=0.2)
+    # fiole : verre qui se brise (tintements aigus) + eclaboussure
+    d = 0.7
+    n = int(d * SR)
+    glass = sum(np.sin(2 * np.pi * rng.uniform(2500, 6000) * t_(d)) * env(n, 0.0005, rng.uniform(0.03, 0.12)) for _ in range(6)) * 0.25
+    splash = bp(rng.standard_normal(n), 500, 3000) * env(n, 0.002, 0.15) * 0.8
+    save(m, 'fiole', glass + splash, rng, wet=0.2)
+    # gaz : sifflement qui s'etale + bulles
+    d = 1.6
+    n = int(d * SR)
+    hiss = bp(rng.standard_normal(n), 2000, 8000) * env(n, 0.05, 1.0) * 0.6
+    bubbles = sum(mix(n, (rng.uniform(0, 1.3), np.sin(2 * np.pi * np.geomspace(rng.uniform(300, 600), 900, int(0.06 * SR)) * t_(0.06)) * env(int(0.06 * SR), 0.002, 0.02)))
+                  for _ in range(10)) * 0.4
+    save(m, 'gaz', hiss + bubbles, rng, wet=0.25)
+    for v in range(2):
+        save(m, f'cri{v + 1}', voice(rng, 0.3, rng.uniform(420, 480), rng.uniform(280, 320), 1.0, rough=0.9, nasal=1.15), rng)
+    d = 1.3
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, voice(rng, 0.8, 440, 160, 1.0, rough=1.0, nasal=1.15)), (0.85, boom(rng, 0.45, False) * 0.5)), rng)
+    for v in range(2):
+        d = 0.9
+        n = int(d * SR)
+        x = cackle(rng, 0.7, 400, 11.0, 0.7) if v == 0 else cackle(rng, 0.5, 340, 8.0, 0.6)
+        save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.25)
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or MOBS):

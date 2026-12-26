@@ -32,6 +32,8 @@ public class GoblinHazardEntity extends Entity {
     public static final int SMOKE = 0;
     /** Totem de foudre du chaman : foudroie l'ennemi le plus proche chaque seconde, soigne les gobelins. */
     public static final int TOTEM = 1;
+    /** Gaz corrosif de l'artificier : empoisonne et ralentit, ronge un peu chaque seconde. */
+    public static final int GAS = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(GoblinHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(GoblinHazardEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(GoblinHazardEntity.class, EntityDataSerializers.INT);
@@ -89,6 +91,13 @@ public class GoblinHazardEntity extends Entity {
             }
         }
         if (kind() == TOTEM && tickCount % 20 == 10) totemPulse(level);
+        if (kind() == GAS && tickCount % 10 == 3) {
+            for (LivingEntity e : victims(level, radius(), 2.5)) {
+                e.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1), this);
+                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 0), this);
+                if (tickCount % 20 == 3) hurt(e, damageMult);
+            }
+        }
         if (tickCount >= life()) this.discard();
     }
 

@@ -93,12 +93,34 @@ public final class GoblinFx {
             s.level().addParticle(GoblinRegistry.SHADOW.get(), s.getX(), s.getY() + 0.1, s.getZ(), 0, 0, 0);
         else if (s.isArrow() && r.nextInt(s.kind() == GoblinShotEntity.RAIN ? 4 : 2) == 0)
             s.level().addParticle(GoblinRegistry.SPARK.get(), s.getX(), s.getY(), s.getZ(), 0, 0, 0);
+        else if (s.isBomb()) {
+            if (s.kind() == GoblinShotEntity.FLASK) s.level().addParticle(GoblinRegistry.SPARK.get(), s.getX(), s.getY(), s.getZ(), 0, 0, 0);
+            else {
+                s.level().addParticle(GoblinRegistry.EMBER.get(), s.getX(), s.getY() + 0.3, s.getZ(), 0, 0.02, 0);
+                if (r.nextInt(2) == 0) s.level().addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, s.getX(), s.getY() + 0.3, s.getZ(), 0, 0.01, 0);
+            }
+        }
     }
 
     static void hazardTick(GoblinHazardEntity h) {
         Level level = h.level();
         RandomSource r = h.getRandom();
         float rad = h.radius();
+        if (h.kind() == GoblinHazardEntity.GAS) {
+            float life = h.life(), t = h.tickCount;
+            float fade = t > life - 25 ? Math.max(0, (life - t) / 25.0F) : 1.0F;
+            int n = (int) (3 * fade + r.nextFloat());
+            for (int i = 0; i < n; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(GoblinRegistry.GAS.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.15 + r.nextDouble() * 1.2,
+                        h.getZ() + Math.sin(ang) * k, -Math.sin(ang) * 0.012, 0.008, Math.cos(ang) * 0.012);
+            }
+            if (r.nextInt(3) == 0) {
+                double ang = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                level.addParticle(GoblinRegistry.SPARK.get(), h.getX() + Math.cos(ang) * k, h.getY() + 0.1, h.getZ() + Math.sin(ang) * k, 0, 0.03, 0);
+            }
+            return;
+        }
         if (h.kind() == GoblinHazardEntity.TOTEM) {
             if (r.nextInt(3) == 0)
                 level.addParticle(GoblinRegistry.ZAP.get(), h.getX() + (r.nextDouble() - 0.5) * 0.5, h.getY() + 1.4 + r.nextDouble() * 0.5,
@@ -179,6 +201,30 @@ public final class GoblinFx {
             float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
             level.addParticle(GoblinRegistry.ZAP.get(), tip.x - Mth.cos(yaw) * 0.45 - Mth.sin(yaw) * 0.25, tip.y, tip.z - Mth.sin(yaw) * 0.45 + Mth.cos(yaw) * 0.25,
                     0, 0.01, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Gobelin artificier
+
+    static void artificierTick(GobelinArtificierEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : -1;
+        boolean lit = (a == GobelinArtificierAnims.BOMBE && ms < 600) || (a == GobelinArtificierAnims.GRAPPE && ms < 800);
+        if (lit || (e.isAlive() && a < 0 && r.nextInt(6) == 0)) {             // la meche de la bombe tenue crepite
+            Vec3 h = a == GobelinArtificierAnims.GRAPPE ? e.position().add(0, 2.4, 0) : e.bombHand().add(0, 0.25, 0);
+            level.addParticle(GoblinRegistry.EMBER.get(), h.x, h.y, h.z, (r.nextDouble() - 0.5) * 0.04, 0.04, (r.nextDouble() - 0.5) * 0.04);
+            if (lit && r.nextInt(3) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, h.x, h.y + 0.1, h.z, 0, 0.02, 0);
+        }
+        if (a == GobelinArtificierAnims.FIOLE && ms < 450 && r.nextInt(2) == 0) {   // la fiole bouillonne
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            level.addParticle(GoblinRegistry.SPARK.get(), e.getX() + Mth.cos(yaw) * 0.35, e.getY() + 1.0, e.getZ() + Mth.sin(yaw) * 0.35, 0, 0.03, 0);
+        }
+        if (e.isAlive() && r.nextInt(20) == 0) {                                // le tonnelet fume
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, e.getX() + Mth.sin(yaw) * 0.35, e.getY() + 1.3, e.getZ() - Mth.cos(yaw) * 0.35,
+                    0, 0.02, 0);
         }
     }
 }

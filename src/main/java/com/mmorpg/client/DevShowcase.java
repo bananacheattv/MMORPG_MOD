@@ -140,6 +140,7 @@ public final class DevShowcase {
         if(MODE.startsWith("gob_")){DevGoblinShowcase.tick(mc,MODE.substring(4));return;}
         if(MODE.startsWith("desert_")){DevDesertShowcase.tick(mc,MODE.substring(7));return;}
         if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
+        if(MODE.equals("tour")){DevTourShowcase.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}
         if(MODE.equals("chat_canaux")){DevChatVisual.tick(mc);return;}
