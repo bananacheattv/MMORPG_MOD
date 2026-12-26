@@ -30,6 +30,7 @@ public final class BossFury {
 
     /** Renforts par boss (cle du boss -> monstres). */
     private static final Map<String, List<String>> ADDS = Map.of("matriastre", List.of("scolastre", "bourdastre", "ailestre"),
+            "gobelin_chef_de_guerre", List.of("gobelin_cogneur", "gobelin_surineur", "gobelin_archer", "gobelin_chaman", "gobelin_artificier"),
             "pharaos", List.of("chacalos", "sablarcos", "scorpios", "embaumos"));
     private static final List<String> GUARDIAN_ADDS = List.of();
 

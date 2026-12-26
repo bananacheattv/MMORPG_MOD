@@ -96,6 +96,16 @@ public final class DefaultMobs {
         drop(mere, "pierre_amelioration", 1.0, 2, 4);
         mere.abilities.put("leashRadius", 16.0);
         m.put("matriastre", mere);
+        // Chef de guerre gobelin : boss de la famille des gobelins (renforts : cogneur, surineur, archer, chaman, artificier)
+        MobConfig chef = boss(28, 2400, 300, 20, 4.2, 3.0, 0.24, 1.0);
+        chef.displayName = "Gorbag, Chef de guerre gobelin";
+        drop(chef, "couronne_roi_gobelin", 0.35, 1, 1);
+        drop(chef, "ferraille_gobeline", 1.0, 3, 6);
+        drop(chef, "oreille_gobelin", 1.0, 2, 4);
+        drop(chef, "piece_or", 1.0, 30, 60);
+        drop(chef, "pierre_amelioration", 1.0, 2, 4);
+        chef.abilities.put("leashRadius", 16.0);
+        m.put("gobelin_chef_de_guerre", chef);
         // Pharaos, le Roi des Sables : boss de la famille des squelettes du desert (renforts : Chacalos, Sablarcos, Scorpios, Embaumos)
         MobConfig roi = boss(32, 2400, 320, 19, 4.2, 3.0, 0.22, 1.0);
         roi.displayName = "Pharaos, le Roi des Sables";
