@@ -4230,5 +4230,136 @@
         "name": "mmorpg:harfangel/ambiance2"
       }
     ]
+  },
+  "borealis.eveil": {
+    "subtitle": "subtitles.mmorpg.borealis.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/eveil"
+      }
+    ]
+  },
+  "borealis.barrissement": {
+    "subtitle": "subtitles.mmorpg.borealis.barrissement",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/barrissement1"
+      },
+      {
+        "name": "mmorpg:borealis/barrissement2"
+      }
+    ]
+  },
+  "borealis.defenses": {
+    "subtitle": "subtitles.mmorpg.borealis.defenses",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/defenses"
+      }
+    ]
+  },
+  "borealis.fracas": {
+    "subtitle": "subtitles.mmorpg.borealis.fracas",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/fracas1"
+      },
+      {
+        "name": "mmorpg:borealis/fracas2"
+      }
+    ]
+  },
+  "borealis.souffle": {
+    "subtitle": "subtitles.mmorpg.borealis.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/souffle"
+      }
+    ]
+  },
+  "borealis.charge": {
+    "subtitle": "subtitles.mmorpg.borealis.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/charge"
+      }
+    ]
+  },
+  "borealis.grele": {
+    "subtitle": "subtitles.mmorpg.borealis.grele",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/grele"
+      }
+    ]
+  },
+  "borealis.bloc": {
+    "subtitle": "subtitles.mmorpg.borealis.bloc",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/bloc1"
+      },
+      {
+        "name": "mmorpg:borealis/bloc2"
+      },
+      {
+        "name": "mmorpg:borealis/bloc3"
+      }
+    ]
+  },
+  "borealis.hiver": {
+    "subtitle": "subtitles.mmorpg.borealis.hiver",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/hiver"
+      }
+    ]
+  },
+  "borealis.pas": {
+    "subtitle": "subtitles.mmorpg.borealis.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/pas1"
+      },
+      {
+        "name": "mmorpg:borealis/pas2"
+      },
+      {
+        "name": "mmorpg:borealis/pas3"
+      },
+      {
+        "name": "mmorpg:borealis/pas4"
+      }
+    ]
+  },
+  "borealis.cri": {
+    "subtitle": "subtitles.mmorpg.borealis.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/cri1"
+      },
+      {
+        "name": "mmorpg:borealis/cri2"
+      }
+    ]
+  },
+  "borealis.mort": {
+    "subtitle": "subtitles.mmorpg.borealis.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/mort"
+      }
+    ]
+  },
+  "borealis.ambiance": {
+    "subtitle": "subtitles.mmorpg.borealis.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:borealis/ambiance1"
+      },
+      {
+        "name": "mmorpg:borealis/ambiance2"
+      }
+    ]
   }
 }

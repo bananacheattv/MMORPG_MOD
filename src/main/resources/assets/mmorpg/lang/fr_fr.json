@@ -1441,5 +1441,20 @@
   "subtitles.mmorpg.harfangel.gel": "Quelque chose est pris dans la glace",
   "subtitles.mmorpg.harfangel.cri": "Le Harfangel crie",
   "subtitles.mmorpg.harfangel.mort": "Le Harfangel s'abat",
-  "subtitles.mmorpg.harfangel.ambiance": "Le Harfangel hulule doucement"
+  "subtitles.mmorpg.harfangel.ambiance": "Le Harfangel hulule doucement",
+  "entity.mmorpg.borealis": "Boréalis, le Mammouth des Glaces",
+  "item.mmorpg.borealis_spawn_egg": "Œuf d'apparition de Boréalis, le Mammouth des Glaces",
+  "subtitles.mmorpg.borealis.eveil": "Boréalis se réveille",
+  "subtitles.mmorpg.borealis.barrissement": "Boréalis barrit",
+  "subtitles.mmorpg.borealis.defenses": "Les défenses de Boréalis fauchent",
+  "subtitles.mmorpg.borealis.fracas": "Le sol gelé se fend",
+  "subtitles.mmorpg.borealis.souffle": "Un souffle glacé déferle",
+  "subtitles.mmorpg.borealis.charge": "Boréalis charge",
+  "subtitles.mmorpg.borealis.grele": "Les cristaux de Boréalis crépitent",
+  "subtitles.mmorpg.borealis.bloc": "Un bloc de glace s’écrase",
+  "subtitles.mmorpg.borealis.hiver": "L’hiver éternel s’abat",
+  "subtitles.mmorpg.borealis.pas": "Des pas colossaux font trembler la glace",
+  "subtitles.mmorpg.borealis.cri": "Boréalis gronde de douleur",
+  "subtitles.mmorpg.borealis.mort": "Boréalis s’effondre",
+  "subtitles.mmorpg.borealis.ambiance": "Boréalis souffle bruyamment"
 }

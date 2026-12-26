@@ -24,7 +24,7 @@ public final class GlaceFamilyFx {
     }
 
     /** Mort : le givre gagne le corps (paillettes qui montent), puis il eclate (gere par le serveur). */
-    static void deathFrost(FrostCreature e, double height) {
+    static void deathFrost(net.minecraft.world.entity.LivingEntity e, double height) {
         RandomSource r = e.getRandom();
         if (r.nextInt(2) == 0) {
             double w = e.getBbWidth() * 0.6;
@@ -298,6 +298,49 @@ public final class GlaceFamilyFx {
             Vec3 w = e.wingTip(1.0F, r.nextBoolean());
             level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), w.x + (r.nextDouble() - 0.5) * 0.4, w.y + (r.nextDouble() - 0.5) * 0.4,
                     w.z + (r.nextDouble() - 0.5) * 0.4, 0, -0.01, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Borealis (boss)
+
+    public static void borealisTick(BorealisEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        Vec3 c = e.crystals(1.0F);
+        if (r.nextInt(a >= 0 ? 1 : 4) == 0)                                                            // les cristaux du dos scintillent
+            level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), c.x + (r.nextDouble() - 0.5) * 1.6, c.y + r.nextDouble() * 1.2,
+                    c.z + (r.nextDouble() - 0.5) * 1.6, 0, 0.02, 0);
+        if (r.nextInt(6) == 0) level.addParticle(GlaceFamilyRegistry.FLAKE.get(), c.x + (r.nextDouble() - 0.5) * 3, c.y + 1.5, c.z + (r.nextDouble() - 0.5) * 3, 0, -0.02, 0);
+        if (a < 0 && e.tickCount % 60 < 10 && e.tickCount % 2 == 0) {                                   // souffle froid par la trompe
+            Vec3 t = e.trunk(1.0F).add(0, -0.9, 0);
+            level.addParticle(GlaceFamilyRegistry.FROST_BREATH.get(), t.x, t.y, t.z, (r.nextDouble() - 0.5) * 0.04, -0.02, (r.nextDouble() - 0.5) * 0.04);
+        }
+        if (a == BorealisAnims.HIVER || a == BorealisAnims.GRELE || a == BorealisAnims.EVEIL) {         // le givre converge vers les cristaux
+            double ang = r.nextDouble() * Math.PI * 2, d = 2.0 + r.nextDouble() * 1.5;
+            double px = c.x + Math.cos(ang) * d, py = c.y + (r.nextDouble() - 0.5) * 2.0, pz = c.z + Math.sin(ang) * d;
+            level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), px, py, pz, (c.x - px) * 0.1, (c.y - py) * 0.1, (c.z - pz) * 0.1);
+        }
+        if (e.charging()) {                                                                             // la neige gicle sous les pattes
+            float yaw = e.yBodyRot * Mth.DEG_TO_RAD;
+            for (int i = 0; i < 4; i++)
+                level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 2.4, e.getY() + 0.1, e.getZ() + (r.nextDouble() - 0.5) * 2.4,
+                        Mth.sin(yaw) * 0.15, 0.08 + r.nextDouble() * 0.06, -Mth.cos(yaw) * 0.15);
+            for (int side = -1; side <= 1; side += 2) {
+                Vec3 t = e.tusk(1.0F, side);
+                level.addParticle(GlaceFamilyRegistry.FROST_SPARK.get(), t.x, t.y, t.z, 0, 0, 0);
+            }
+        }
+        if (e.getDeltaMovement().horizontalDistanceSqr() > 0.002 && e.onGround() && r.nextInt(2) == 0)
+            level.addParticle(GlaceFamilyRegistry.SNOW_PUFF.get(), e.getX() + (r.nextDouble() - 0.5) * 2.2, e.getY() + 0.05, e.getZ() + (r.nextDouble() - 0.5) * 2.2, 0, 0.03, 0);
+    }
+
+    public static void borealisDeath(BorealisEntity e) {
+        RandomSource r = e.getRandom();
+        deathFrost(e, 3.0);
+        if (e.deathTime > 40 && r.nextInt(2) == 0) {                                                    // le colosse se change en glace et s'effrite
+            e.level().addParticle(GlaceFamilyRegistry.ICE_SHARD.get(), e.getX() + (r.nextDouble() - 0.5) * 3, e.getY() + 0.5 + r.nextDouble() * 1.5,
+                    e.getZ() + (r.nextDouble() - 0.5) * 3, (r.nextDouble() - 0.5) * 0.1, 0.08, (r.nextDouble() - 0.5) * 0.1);
         }
     }
 

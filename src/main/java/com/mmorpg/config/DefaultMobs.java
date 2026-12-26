@@ -129,6 +129,18 @@ public final class DefaultMobs {
         drop(volcan, "pierre_amelioration", 1.0, 2, 4);
         volcan.abilities.put("leashRadius", 16.0);
         m.put("volcarion", volcan);
+        // Borealis, le Mammouth des Glaces : boss de la famille des glaces (renforts : Cervigel, Yetigel, Oursigel, Hermigel, Harfangel)
+        MobConfig mammouth = boss(30, 2500, 320, 20, 4.4, 3.4, 0.22, 1.0);
+        mammouth.displayName = "Boréalis, le Mammouth des Glaces";
+        drop(mammouth, "ecaille_boreale", 0.35, 1, 1);
+        drop(mammouth, "noyau_glace", 1.0, 1, 2);
+        drop(mammouth, "eclat_givre", 1.0, 2, 4);
+        drop(mammouth, "carapace_givree", 0.6, 1, 2);
+        drop(mammouth, "plume_harpie", 0.6, 1, 2);
+        drop(mammouth, "piece_or", 1.0, 35, 70);
+        drop(mammouth, "pierre_amelioration", 1.0, 2, 4);
+        mammouth.abilities.put("leashRadius", 16.0);
+        m.put("borealis", mammouth);
         return m;
     }
 }

@@ -414,3 +414,87 @@ def harfangel(rng):
 
 
 MOBS['harfangel'] = harfangel
+
+
+# ------------------------------------------------------------------------------------------------ Borealis (boss)
+
+TREX = 't-rex-calls/t-rex_calls.mp3'
+
+
+def trumpet(rng, i=0, dur=1.2, st=0.0):
+    """Barrissement : cri de rapace reel (imitation de vautour) descendu et nasalise, double d'un appel de grand reptile
+    pour la masse, epaissi (colosse) ; attaque cuivree, fin qui retombe."""
+    nasal = hp(lp(semis(src('vulture-imitation/vulture-1.wav'), -6 + st), 4200), 350)
+    nasal = cut(glide(nasal, 1.0, 0.85), 0.05 + 0.15 * i, dur, 0.02, dur * 0.35)
+    mass = cut(semis(seg(TREX, 2 + i), -3 + st), 0, dur, 0.03, dur * 0.4)
+    return doubler(layer((0, nasal, 0), (0.0, mass, -5), (0.0, lp(troll(i, 0.2, dur, -2 + st), 900), -9)), rng, voices=3, cents=22, gain_db=-4)
+
+
+def borealis(rng):
+    m = 'borealis'
+    # eveil : la glace craque autour du colosse, souffle profond, puis le barrissement
+    x = layer((0, cut(ice_break(1), 0, 0.8), -2), (0.2, scatter(rng, 1.0, tinkles(rng, 10), 12, -12), 0), (0.6, lp(troll(1, 0.0, 1.4, -6), 700), -4),
+              (1.6, trumpet(rng, 0, 1.4, -1), 0), (0.0, lp(region('low-rumbling/*176033.mp3', 2.0, 3.0), 250), -8))
+    write(m, 'eveil', x, 'voix')
+
+    # barrissement (2)
+    for v in range(2):
+        write(m, f'barrissement{v + 1}', layer((0, trumpet(rng, v, 1.3, v * 1.0), 0), (0.0, lp(gust(3.0 + v, 1.0), 1500), -16)), 'voix')
+
+    # defenses : deux defenses de glace qui fendent l'air, choc sourd
+    x = layer((0, lp(speed(src('swishes-sound-pack/*swish-8.wav'), 0.55), 2500), 0), (0.05, lp(speed(src('swishes-sound-pack/*swish-4.wav'), 0.6), 2500), -3),
+              (0.3, heavy_thud(0, 1.2), -4), (0.3, cut(ice_break(5), 0, 0.4), -8))
+    write(m, 'defenses', x, 'attaque')
+
+    # fracas (2) : le sol gele se fend sous le poids
+    for v in range(2):
+        x = layer((0, heavy_thud(v, 1.8), 0), (0.0, cut(ice_break(2 + v * 4), 0, 1.0), -2), (0.05, lp(cut(src('5-break-crunch-impacts/*', 2 + v), 0, 0.6), 1800), -4),
+                  (0.1, scatter(rng, 0.9, tinkles(rng, 10), 16, -10), 0), (0.0, lp(region('low-rumbling/*176033.mp3', 4.0 + v, 1.4), 200), -6))
+        write(m, f'fracas{v + 1}', x, 'impact')
+
+    # souffle : blizzard qui deferle
+    x = layer((0, env(region('wind-whoosh-loop/wind woosh loop.ogg', 0.5, 1.8), 0.1, 0.8, 0.9), 0), (0.0, env(region('short-wind-sound/short wind sound.wav', 1.0, 1.6), 0.05, 0.6, 0.9), -2),
+              (0.1, frost(1.2, -3), -6), (0.2, scatter(rng, 1.2, [lp(cut(snow_step(k), 0, 0.1), 2500) for k in range(8)], 14, -14), 0))
+    write(m, 'souffle', x, 'attaque')
+
+    # charge : galop colossal + rugissement court
+    steps = [heavy_thud(k % 2, 1.1) for k in range(6)]
+    x = layer((0, scatter(rng, 1.2, steps, 5.5, -2, accel=1.4), 0), (0.0, lp(troll(0, 1.0, 0.8, -4), 1200), -4), (0.1, lp(gust(1.0, 1.2), 1200), -10))
+    write(m, 'charge', x, 'attaque')
+
+    # grele : les cristaux crepitent et se detachent
+    x = layer((0, glide(frost(0.9, -4, 1), 0.8, 1.2), 0), (0.3, scatter(rng, 0.7, tinkles(rng, 12), 26, -8, accel=1.6), 0), (0.7, cut(ice_break(9), 0, 0.5), -4))
+    write(m, 'grele', x, 'attaque')
+
+    # bloc (3) : bloc de glace qui s'ecrase
+    for v in range(3):
+        x = layer((0, heavy_thud(v % 2, 1.2), 0), (0.0, cut(ice_break(3 + v * 2), 0, 0.7), -2), (0.05, scatter(rng, 0.5, tinkles(rng, 8), 22, -12), 0))
+        write(m, f'bloc{v + 1}', x, 'impact')
+
+    # hiver : tout le sol se fend en etoile, grondement, vent glace
+    x = layer((0, heavy_thud(0, 2.0), 2), (0.02, heavy_thud(1, 1.6), 0), (0.0, cut(ice_break(0), 0, 1.4), 0), (0.1, cut(ice_break(6), 0, 1.0), -3),
+              (0.1, scatter(rng, 1.6, tinkles(rng, 14), 18, -8), 0), (0.0, lp(region('low-rumbling/*176033.mp3', 6.0, 2.4), 220), -2),
+              (0.3, env(region('wind-whoosh-loop/wind woosh loop.ogg', 2.0, 1.8), 0.2, 0.6, 1.0), -6), (0.2, frost(1.4, -5), -6))
+    write(m, 'hiver', x, 'impact')
+
+    # pas (4) : pas colossal dans la neige tassee
+    for v in range(4):
+        x = layer((0, lp(heavy_thud(v % 2, 0.9), 900), 0), (0.0, lp(cut(snow_step(v), 0, 0.3), 2400), -2))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # cri (2) : grondement de douleur, bref barrissement etouffe
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, lp(troll(v, 2.0 + v, 0.6, -5), 1500), 0), (0.1, lp(trumpet(rng, v, 0.4, -2), 2600), -6)), 'voix')
+
+    # mort : long barrissement qui s'eteint, chute colossale, la glace se fige
+    x = layer((0, glide(trumpet(rng, 1, 1.8, -2), 1.0, 0.7), 0), (1.6, heavy_thud(0, 2.0), 0), (1.65, heavy_thud(1, 1.6), -2), (1.6, cut(ice_break(4), 0, 1.0), -3),
+              (1.8, scatter(rng, 1.5, tinkles(rng, 12), 10, -12), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : souffle bruyant par la trompe, grondement de gorge
+    for v in range(2):
+        x = layer((0, lp(troll(v, 4.0 + v * 1.5, 0.9, -7), 900), 0), (0.3, hp(cut(semis(src('ghost-breath/*'), -4), 0, 0.7), 300), -8))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['borealis'] = borealis

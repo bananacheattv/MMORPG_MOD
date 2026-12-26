@@ -1441,5 +1441,20 @@
   "subtitles.mmorpg.harfangel.gel": "Something is frozen solid",
   "subtitles.mmorpg.harfangel.cri": "Harfangel screeches",
   "subtitles.mmorpg.harfangel.mort": "Harfangel crashes",
-  "subtitles.mmorpg.harfangel.ambiance": "Harfangel hoots softly"
+  "subtitles.mmorpg.harfangel.ambiance": "Harfangel hoots softly",
+  "entity.mmorpg.borealis": "Borealis, the Ice Mammoth",
+  "item.mmorpg.borealis_spawn_egg": "Borealis, the Ice Mammoth Spawn Egg",
+  "subtitles.mmorpg.borealis.eveil": "Borealis awakens",
+  "subtitles.mmorpg.borealis.barrissement": "Borealis trumpets",
+  "subtitles.mmorpg.borealis.defenses": "Borealis's tusks sweep",
+  "subtitles.mmorpg.borealis.fracas": "The frozen ground cracks",
+  "subtitles.mmorpg.borealis.souffle": "An icy blast surges",
+  "subtitles.mmorpg.borealis.charge": "Borealis charges",
+  "subtitles.mmorpg.borealis.grele": "Borealis's crystals crackle",
+  "subtitles.mmorpg.borealis.bloc": "An ice block crashes",
+  "subtitles.mmorpg.borealis.hiver": "Eternal winter falls",
+  "subtitles.mmorpg.borealis.pas": "Colossal steps shake the ice",
+  "subtitles.mmorpg.borealis.cri": "Borealis rumbles in pain",
+  "subtitles.mmorpg.borealis.mort": "Borealis collapses",
+  "subtitles.mmorpg.borealis.ambiance": "Borealis snorts"
 }

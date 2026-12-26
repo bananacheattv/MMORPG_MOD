@@ -38,6 +38,7 @@ public final class GlaceFamilyClient {
                 new GlaceCreatureModel(c.bakeLayer(HermigelModel.LAYER), HermigelModel.animations(), HermigelAnims.LENGTH_TICKS,
                         GlaceCreatureModel.Move.WALK, "tete", 0.6F),
                 "hermigel", HermigelAnims.COUNT, 0.6F, 1.35F));
+        event.registerEntityRenderer(GlaceFamilyRegistry.BOREALIS.get(), BorealisRenderer::new);
         event.registerEntityRenderer(GlaceFamilyRegistry.HARFANGEL.get(), c -> new HarfangelRenderer(c,
                 new GlaceCreatureModel(c.bakeLayer(HarfangelModel.LAYER), HarfangelModel.animations(), HarfangelAnims.LENGTH_TICKS,
                         GlaceCreatureModel.Move.WALK, "tete", 0.4F)));
@@ -50,6 +51,7 @@ public final class GlaceFamilyClient {
         event.registerLayerDefinition(OursigelModel.LAYER, OursigelModel::createBodyLayer);
         event.registerLayerDefinition(HermigelModel.LAYER, HermigelModel::createBodyLayer);
         event.registerLayerDefinition(HarfangelModel.LAYER, HarfangelModel::createBodyLayer);
+        event.registerLayerDefinition(BorealisModel.LAYER, BorealisModel::createBodyLayer);
     }
 
     @SubscribeEvent
