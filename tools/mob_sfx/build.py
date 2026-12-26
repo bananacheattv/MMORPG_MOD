@@ -12,9 +12,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import acide  # noqa: E402
 import desert  # noqa: E402
+import feu  # noqa: E402
 import gobelin  # noqa: E402
+import glace  # noqa: E402
+import gobelin_bis  # noqa: E402
 
-MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS}
+MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS}
 
 
 def main(names):

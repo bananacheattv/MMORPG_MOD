@@ -1,0 +1,40 @@
+package com.mmorpg.client.model.feu;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.feu.DjinnarAnims;
+import com.mmorpg.entity.feu.FireFamilyRegistry;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+
+/** Enregistrements client de la famille de feu : rendus, couches de modele, particules. */
+@EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
+public final class FireFamilyClient {
+    private FireFamilyClient() {
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(FireFamilyRegistry.FIRE_HAZARD.get(), FireHazardRenderer::new);
+        event.registerEntityRenderer(FireFamilyRegistry.FIRE_SHOT.get(), FireShotRenderer::new);
+        event.registerEntityRenderer(FireFamilyRegistry.DJINNAR.get(), c -> new FireCreatureRenderer<>(c,
+                new FireCreatureModel(c.bakeLayer(DjinnarModel.LAYER), DjinnarModel.animations(), DjinnarAnims.LENGTH_TICKS,
+                        FireCreatureModel.Move.WALK, "tete", 0.5F),
+                "djinnar", DjinnarAnims.COUNT, 0.5F));
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(DjinnarModel.LAYER, DjinnarModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(FireFamilyRegistry.EMBER.get(), FireParticles.EmberProvider::new);
+        event.registerSpriteSet(FireFamilyRegistry.FLAME.get(), FireParticles.FlameProvider::new);
+        event.registerSpriteSet(FireFamilyRegistry.SMOKE.get(), FireParticles.SmokeProvider::new);
+        event.registerSpriteSet(FireFamilyRegistry.ASH.get(), FireParticles.AshProvider::new);
+    }
+}

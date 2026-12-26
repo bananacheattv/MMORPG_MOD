@@ -41,6 +41,7 @@ public final class GoblinClient {
                 new GoblinCreatureModel(c.bakeLayer(GobelinArtificierModel.LAYER), GobelinArtificierModel.animations(), GobelinArtificierAnims.LENGTH_TICKS,
                         GoblinCreatureModel.Move.WALK, "tete", 0.6F),
                 "gobelin_artificier", GobelinArtificierAnims.COUNT, 0.52F, 0.57F));
+        event.registerEntityRenderer(GoblinRegistry.CHEF.get(), GobelinChefDeGuerreRenderer::new);
         event.registerEntityRenderer(GoblinRegistry.SHOT.get(), GoblinShotRenderer::new);
         event.registerEntityRenderer(GoblinRegistry.HAZARD.get(), GoblinHazardRenderer::new);
     }
@@ -52,6 +53,7 @@ public final class GoblinClient {
         event.registerLayerDefinition(GobelinArcherModel.LAYER, GobelinArcherModel::createBodyLayer);
         event.registerLayerDefinition(GobelinChamanModel.LAYER, GobelinChamanModel::createBodyLayer);
         event.registerLayerDefinition(GobelinArtificierModel.LAYER, GobelinArtificierModel::createBodyLayer);
+        event.registerLayerDefinition(GobelinChefDeGuerreModel.LAYER, GobelinChefDeGuerreModel::createBodyLayer);
     }
 
     @SubscribeEvent

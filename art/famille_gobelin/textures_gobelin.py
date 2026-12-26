@@ -372,7 +372,14 @@ def gobelin_artificier():
     oeuf('gobelin_artificier', ALCHI[3], [(7, 4), (8, 5), (9, 4), (6, 6), (7, 7), (8, 7), (9, 7), (10, 6), (8, 8)])
 
 
-TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier}
+def gobelin_chef_de_guerre():
+    """Oeuf du chef de guerre : couronne rouge furie."""
+    oeuf('gobelin_chef_de_guerre', (238, 58, 26), [(5, 5), (7, 4), (9, 4), (11, 5), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (11, 6),
+                                                    (6, 7), (7, 7), (8, 7), (9, 7), (10, 7)])
+
+
+TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier,
+        'gobelin_chef_de_guerre': gobelin_chef_de_guerre}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or TOUT):
