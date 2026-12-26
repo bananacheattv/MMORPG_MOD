@@ -47,6 +47,10 @@ PAGES = [
     'breaking-rock', 'cave-in', 'moving-boulder', 'evil-laugh', 'sinister-laugh', 'evil-laughter', 'crows-singing',
     't-rex-calls', 'small-dino-raspy-calls', 'big-scary-troll-sounds', 'retro-monster-roar', 'dog-sounds', 'dog-barking-mono',
     'bear-growls', 'gorilla-sounds',
+    # famille des glaces (neige, glace, vent, cerf, yeti, ours, rapaces)
+    '4-dry-snow-steps', '41-snow-shoe-steps', '9-wet-snow-steps', 'walking-on-snow-sound', 'freeze-spell-0', 'ice-breakingshattering',
+    'ice-spells', '25-sounds-from-avalanche-minigame', 'mild-wind-background-noise', 'space-winds', 'low-rumbling', 'horse-trotting',
+    'camel-groan', 'birdcricketfrog-and-mosquito-sounds', 'bat-screeches',
 ]
 SECTION = '## Sons des monstres'
 

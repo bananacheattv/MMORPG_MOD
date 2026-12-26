@@ -135,6 +135,7 @@ ROUTES = [
 
 # ---------------------------------------------------------------- spawn (monde 1)
 SANCTUARY_MIN, SANCTUARY_MAX = -250, 249
+SANCTUARY_RIM = 34          # ceinture de montagnes qui ferme le spawn (aucun quartier dedans)
 SANCTUARY = [
     # cle, nom, x, z, demi-largeur, demi-profondeur
     ("chateau", "Chateau d'Aeloria (point central)", 0, -150, 75, 65),
@@ -142,16 +143,16 @@ SANCTUARY = [
     ("place", "Grande place principale", 0, 5, 45, 40),
     ("marchand", "Quartier marchand", 140, 5, 65, 55),
     ("guilde", "Guilde des aventuriers", -140, 5, 55, 50),
-    ("portails", "Cercle des portails (7 portails)", 0, 155, 85, 85),
-    ("sanctuaire", "Sanctuaire magique (centre du cercle)", 0, 155, 38, 38),
-    ("residentiel", "Quartier residentiel", -170, 165, 62, 75),
-    ("jardins", "Jardins et fontaines", 170, 165, 62, 75),
-    ("rassemblement", "Amphitheatre de rassemblement", -170, -160, 55, 55),
-    ("caserne", "Caserne et ecuries (decor)", 170, -160, 55, 55),
+    ("portails", "Cercle des portails (7 portails)", 0, 140, 74, 74),
+    ("sanctuaire", "Sanctuaire magique (centre du cercle)", 0, 140, 38, 38),
+    ("residentiel", "Quartier residentiel", -160, 150, 55, 62),
+    ("jardins", "Jardins et fontaines", 160, 150, 55, 62),
+    ("rassemblement", "Amphitheatre de rassemblement", -160, -155, 50, 50),
+    ("caserne", "Caserne et ecuries (decor)", 160, -155, 50, 50),
 ]
 SANCTUARY_NESTED = {("sanctuaire", "portails")}
-# 7 portails sur un cercle de 66 blocs autour du sanctuaire, l'arc nord reste libre pour l'allee de la place.
-PORTALS = [(_r, round(66 * math.sin(math.radians(a))), 155 + round(66 * math.cos(math.radians(a))))
+# 7 portails sur un cercle de 66 blocs autour du sanctuaire (0, 140), l'arc nord reste libre pour l'allee de la place.
+PORTALS = [(_r, round(66 * math.sin(math.radians(a))), 140 + round(66 * math.cos(math.radians(a))))
            for _r, a in zip(["GOBLIN", "IGNIS", "CINDER", "VOID", "ACID", "START", "CROWN"], (-120, -80, -40, 40, 80, 120, 0))]
 PORTAL_NOTE = ("7 portails : zone de depart, Goblin, Acid, Ignis, The Void, Crown Pass (vers Frostheim et Bone Kingdom) "
                "et Cinder Rift (vers Ignis et The Void). Les regions de haut niveau se rejoignent aussi par la route.")
@@ -251,8 +252,9 @@ def validate():
             notes.append(f"frontiere fermee {a}/{b} : pas de contact")
     # spawn
     for key, name, x, z, hx, hz in SANCTUARY:
-        if not (SANCTUARY_MIN <= x - hx and x + hx <= SANCTUARY_MAX and SANCTUARY_MIN <= z - hz and z + hz <= SANCTUARY_MAX):
-            errors.append(f"Sanctuary : {name} sort des 500x500")
+        m = SANCTUARY_RIM
+        if not (SANCTUARY_MIN + m <= x - hx and x + hx <= SANCTUARY_MAX - m and SANCTUARY_MIN + m <= z - hz and z + hz <= SANCTUARY_MAX - m):
+            errors.append(f"Sanctuary : {name} empiete sur la ceinture de montagnes ({m} blocs) ou sort des 500x500")
     for i, a in enumerate(SANCTUARY):
         for b in SANCTUARY[i + 1:]:
             if (a[0], b[0]) in SANCTUARY_NESTED or (b[0], a[0]) in SANCTUARY_NESTED:
