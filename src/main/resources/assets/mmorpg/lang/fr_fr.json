@@ -1299,5 +1299,18 @@
   "subtitles.mmorpg.oursigel.pas": "De lourdes pattes ecrasent la neige",
   "subtitles.mmorpg.oursigel.cri": "L'Oursigel grogne de douleur",
   "subtitles.mmorpg.oursigel.mort": "L'Oursigel s'effondre",
-  "subtitles.mmorpg.oursigel.ambiance": "L'Oursigel renifle"
+  "subtitles.mmorpg.oursigel.ambiance": "L'Oursigel renifle",
+  "entity.mmorpg.hermigel": "Hermigel",
+  "item.mmorpg.hermigel_spawn_egg": "Œuf d'apparition de Hermigel",
+  "subtitles.mmorpg.hermigel.morsure": "L'Hermigel mord",
+  "subtitles.mmorpg.hermigel.plonge": "L'Hermigel plonge dans la neige",
+  "subtitles.mmorpg.hermigel.creuse": "Quelque chose file sous la neige",
+  "subtitles.mmorpg.hermigel.surgit": "L'Hermigel surgit de la neige",
+  "subtitles.mmorpg.hermigel.vrille": "L'Hermigel tournoie",
+  "subtitles.mmorpg.hermigel.entaille": "L'Hermigel entaille",
+  "subtitles.mmorpg.hermigel.feulement": "L'Hermigel feule",
+  "subtitles.mmorpg.hermigel.pas": "De petites pattes trottinent dans la neige",
+  "subtitles.mmorpg.hermigel.cri": "L'Hermigel glapit",
+  "subtitles.mmorpg.hermigel.mort": "L'Hermigel s'effondre",
+  "subtitles.mmorpg.hermigel.ambiance": "L'Hermigel couine"
 }

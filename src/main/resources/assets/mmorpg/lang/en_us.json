@@ -1299,5 +1299,18 @@
   "subtitles.mmorpg.oursigel.pas": "Heavy paws crush the snow",
   "subtitles.mmorpg.oursigel.cri": "Oursigel grunts in pain",
   "subtitles.mmorpg.oursigel.mort": "Oursigel collapses",
-  "subtitles.mmorpg.oursigel.ambiance": "Oursigel sniffs"
+  "subtitles.mmorpg.oursigel.ambiance": "Oursigel sniffs",
+  "entity.mmorpg.hermigel": "Hermigel",
+  "item.mmorpg.hermigel_spawn_egg": "Hermigel Spawn Egg",
+  "subtitles.mmorpg.hermigel.morsure": "Hermigel bites",
+  "subtitles.mmorpg.hermigel.plonge": "Hermigel dives into the snow",
+  "subtitles.mmorpg.hermigel.creuse": "Something burrows under the snow",
+  "subtitles.mmorpg.hermigel.surgit": "Hermigel bursts out of the snow",
+  "subtitles.mmorpg.hermigel.vrille": "Hermigel spins",
+  "subtitles.mmorpg.hermigel.entaille": "Hermigel slashes",
+  "subtitles.mmorpg.hermigel.feulement": "Hermigel hisses",
+  "subtitles.mmorpg.hermigel.pas": "Small paws patter in the snow",
+  "subtitles.mmorpg.hermigel.cri": "Hermigel yelps",
+  "subtitles.mmorpg.hermigel.mort": "Hermigel collapses",
+  "subtitles.mmorpg.hermigel.ambiance": "Hermigel squeaks"
 }

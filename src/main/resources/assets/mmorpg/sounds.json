@@ -3050,5 +3050,114 @@
         "name": "mmorpg:oursigel/ambiance2"
       }
     ]
+  },
+  "hermigel.morsure": {
+    "subtitle": "subtitles.mmorpg.hermigel.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/morsure1"
+      },
+      {
+        "name": "mmorpg:hermigel/morsure2"
+      }
+    ]
+  },
+  "hermigel.plonge": {
+    "subtitle": "subtitles.mmorpg.hermigel.plonge",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/plonge"
+      }
+    ]
+  },
+  "hermigel.creuse": {
+    "subtitle": "subtitles.mmorpg.hermigel.creuse",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/creuse"
+      }
+    ]
+  },
+  "hermigel.surgit": {
+    "subtitle": "subtitles.mmorpg.hermigel.surgit",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/surgit"
+      }
+    ]
+  },
+  "hermigel.vrille": {
+    "subtitle": "subtitles.mmorpg.hermigel.vrille",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/vrille"
+      }
+    ]
+  },
+  "hermigel.entaille": {
+    "subtitle": "subtitles.mmorpg.hermigel.entaille",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/entaille1"
+      },
+      {
+        "name": "mmorpg:hermigel/entaille2"
+      }
+    ]
+  },
+  "hermigel.feulement": {
+    "subtitle": "subtitles.mmorpg.hermigel.feulement",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/feulement"
+      }
+    ]
+  },
+  "hermigel.pas": {
+    "subtitle": "subtitles.mmorpg.hermigel.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/pas1"
+      },
+      {
+        "name": "mmorpg:hermigel/pas2"
+      },
+      {
+        "name": "mmorpg:hermigel/pas3"
+      },
+      {
+        "name": "mmorpg:hermigel/pas4"
+      }
+    ]
+  },
+  "hermigel.cri": {
+    "subtitle": "subtitles.mmorpg.hermigel.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/cri1"
+      },
+      {
+        "name": "mmorpg:hermigel/cri2"
+      }
+    ]
+  },
+  "hermigel.mort": {
+    "subtitle": "subtitles.mmorpg.hermigel.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/mort"
+      }
+    ]
+  },
+  "hermigel.ambiance": {
+    "subtitle": "subtitles.mmorpg.hermigel.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:hermigel/ambiance1"
+      },
+      {
+        "name": "mmorpg:hermigel/ambiance2"
+      }
+    ]
   }
 }

@@ -64,6 +64,7 @@ public class FrostHazardRenderer extends EntityRenderer<FrostHazardEntity, Frost
         if (s.kind == FrostHazardEntity.SPIKE_LINE) spikes(s, ps, out);
         else if (s.kind == FrostHazardEntity.ICE_PATCH) patch(s, ps, out);
         else if (s.kind == FrostHazardEntity.FROST_RING) ring(s, ps, out);
+        else if (s.kind == FrostHazardEntity.ERUPT_MARK) mark(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -76,6 +77,19 @@ public class FrostHazardRenderer extends EntityRenderer<FrostHazardEntity, Frost
         out.submitCustomGeometry(ps, FxDraw.additive(PATCH), (p, b) -> FxDraw.ground(b, p, 0, 0.03F, 0, h, rot, FxDraw.col(0xFFFFFF, shine * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, h * 1.2F, 0,
                 FxDraw.col(FROST, (0.35F + 0.4F * Mth.clamp(1.0F - t / 8.0F, 0.0F, 1.0F)) * fade)));
+    }
+
+    /** Marque d'eruption : craquelures de givre qui s'ouvrent en etoile et palpitent de plus en plus vite. */
+    private void mark(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(t / 6.0F), fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        float pulse = 0.65F + 0.35F * Mth.sin(t * (0.6F + t * 0.08F));
+        out.submitCustomGeometry(ps, FxDraw.additive(CRACK), (p, b) -> {
+            for (int k = 0; k < 3; k++)
+                FxDraw.ground(b, p, 0, 0.03F + k * 0.002F, 0, s.radius * grow * (0.8F + 0.15F * k), k * 1.05F + (s.seed % 5) * 0.3F,
+                        FxDraw.col(0xFFFFFF, pulse * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * 1.3F * grow, 0,
+                FxDraw.col(FROST, 0.5F * pulse * fade)));
     }
 
     /** Onde de givre : anneau lumineux qui s'elargit au sol, couronne de cristaux sur le front, fissure au centre. */
