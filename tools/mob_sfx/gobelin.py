@@ -6,8 +6,8 @@ selon le gabarit (cogneur plus grave et massif, surineur plus aigu et nerveux). 
 """
 import numpy as np  # noqa: F401
 
-from engine import (cut, doubler, env, glide, hp, layer, lowshelf, lp, region, sat, scatter, seg, semis, speed, src, swell,
-                    transient, write)
+from engine import (cut, doubler, env, glide, hp, layer, lowshelf, lp, region, sat, scatter, seg, semis, speed, src, swell,  # noqa: F401
+                    transient, tremolo, write)
 
 GOB = 'goblins-sound-pack/*/'
 RPG = 'rpg-sound-pack/*/'
@@ -153,4 +153,68 @@ def gobelin_archer(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer}
+# ------------------------------------------------------------------------------------------------ Gobelin chaman
+
+ELEC = 'electricity-game-sound-pack/*'
+
+
+def zap(i, st=0.0):
+    """Decharge electrique reelle (arc, etincelle)."""
+    x = [src('electricity-sound-effects-0/*spark.wav'), src(ELEC + 'hit.wav'), src(ELEC + 'shieldhit.wav'), src(ELEC + 'groundhit.wav')][i % 4]
+    return semis(x, st)
+
+
+def crackle(dur, start=0.0):
+    x = src(ELEC + 'crackleelectricityloop.wav')
+    reps = int(dur / max(0.1, len(x) / 44100)) + 1
+    import numpy as _np
+    return cut(_np.tile(x, reps), start, dur, 0.02, 0.05)
+
+
+def thunder(rng, dur=1.7):
+    """Coup de tonnerre reel (orage enregistre) : craquement proche puis roulement."""
+    roll = cut(region('rain-long-thunder/*rain-thunder.ogg', 22.0, dur + 0.3), 0, dur, 0.002, 0.5)
+    crack = src(SFX2 + 'sfx100v2_thunder_01.ogg')
+    return layer((0, hp(crack, 60), 0), (0.05, lowshelf(roll, 120, 4), -3))
+
+
+def gobelin_chaman(rng):
+    m = 'gobelin_chaman'
+    # incantation (2) : psalmodie nasillarde chevrotante + crepitement qui monte dans le baton
+    for v in range(2):
+        chant_ = layer((0, gob(11 + v, -1), 0), (0.25, gob(2 + v * 2, -1.5), -2), (0.55, gob(14, -1), -4))
+        x = layer((0, tremolo(chant_, 6.5, 0.25, rng), 0), (0.2, swell(crackle(0.9), 0.8), -12))
+        write(m, f'incantation{v + 1}', x, 'charge')
+
+    # eclair (1,7 s) : la foudre tombe sur la zone marquee (tonnerre reel + arc electrique)
+    write(m, 'eclair', env(layer((0, zap(1, -2), 0), (0.02, thunder(rng, 1.6), -1)), 0.001, 0.5, 1.2)[:int(1.8 * 44100)], 'impact', wet_db=-6)
+
+    # totem : le totem de bois est plante, puis bourdonnement electrique qui monte
+    hum = swell(lp(region('electric-buzz/*buzz.ogg', 0.0, 1.0), 3000), 0.8)
+    x = layer((0, cut(src('80-cc0-rpg-sfx/*wood_05.ogg'), 0, 0.3), 0), (0, body_thud(-1), -4), (0.1, hum, -10), (0.5, crackle(0.6), -14))
+    write(m, 'totem', x, 'attaque')
+
+    # decharge (2) : arc electrique bref
+    for v in range(2):
+        write(m, f'decharge{v + 1}', layer((0, env(zap(v * 2, 0), 0.001, 0.1, 0.35), 0), (0.01, cut(crackle(0.3), 0, 0.25), -8)), 'impact')
+
+    # orbe : l'orbe part en vrombissant et crepite
+    whirr = glide(lp(region('electric-buzz/*buzz.ogg', 0.2, 0.9), 4000), 0.9, 1.25)
+    write(m, 'orbe', layer((0, env(whirr, 0.02, 0.3, 0.4), 0), (0, cut(crackle(0.7), 0, 0.7), -8), (0, zap(0, 3), -6)), 'attaque')
+
+    # explosion : l'orbe eclate (decharge + souffle)
+    x = layer((0, zap(3, -1), 0), (0, env(lp(semis(src(ELEC + 'deathboom.wav'), -2), 5000), 0.001, 0.15, 0.6), -3), (0.02, cut(crackle(0.5), 0, 0.5), -10))
+    write(m, 'explosion', x[:int(0.95 * 44100)], 'impact')
+
+    # cri (2), mort, ambiance (marmonnements)
+    for v in range(2):
+        write(m, f'cri{v + 1}', cut(gob(5 + v * 3, 0.5), 0, 0.5, 0.003, 0.15), 'voix')
+    death = env(glide(gob(12, 0), 1.0, 0.7), 0.01, 0.4, 0.5)
+    write(m, 'mort', layer((0, death, 0), (0.2, cut(zap(0, -3), 0, 0.2), -10), (0.9, cut(src('80-cc0-rpg-sfx/*wood_01.ogg'), 0, 0.3), -6),
+                           (0.92, body_thud(0), -8)), 'mort')
+    for v in range(2):
+        x = layer((0, lp(tremolo(gob(14 if v == 0 else 4, -1.5), 6, 0.2, rng), 3500), 0), (0.4, cut(crackle(0.4), 0, 0.4), -18))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman}
