@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """Regenere les sons des monstres a partir des enregistrements reels (CC0) de tools/_sfx_cache.
 
-usage : python tools/fetch_mob_sfx_sources.py        (une fois : telecharge la banque)
+usage : python tools/fetch_mob_sfx_sources.py        (une fois : telecharge la banque OpenGameArt)
+        python tools/fetch_freesound_cc0.py           (une fois : prises de terrain Freesound CC0, lent)
         python tools/mob_sfx/build.py [mob ...]       (sans argument : tous)
+        python tools/mob_sfx/ear.py <dossier>         (controle : ce que l'oreille automatique reconnait)
 Sorties : OGG Vorbis mono 44,1 kHz dans assets/mmorpg/sounds/<mob>/ (memes noms que sounds.json)."""
 import os
 import sys
@@ -17,9 +19,9 @@ import feu  # noqa: E402
 import gobelin  # noqa: E402
 import glace  # noqa: E402
 import gobelin_bis  # noqa: E402
-import terrain  # noqa: E402  (2e passe prises de terrain : en dernier, remplace)
+import pro_acide  # noqa: E402  (3e passe niveau pro : remplace)
 
-MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **end.MOBS, **terrain.MOBS}
+MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **end.MOBS, **pro_acide.MOBS}
 
 
 def main(names):

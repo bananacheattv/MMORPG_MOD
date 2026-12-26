@@ -1,13 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Banque de vraies prises de son de terrain CC0 (Freesound) pour les sons des monstres.
+"""Banque de vraies prises de son CC0 (Freesound) pour les sons des monstres.
 
-Pour chaque requete : recherche Freesound filtree sur la licence Creative Commons 0, triee par pertinence,
-verification de la licence sur la page de chaque son, puis telechargement de l'apercu haute qualite (mp3 128 kb/s) dans
-tools/_sfx_cache/freesound/<groupe>/<id>.mp3 (dossier ignore par git). Les auteurs sont ajoutes a CREDITS_SONS.md.
+Pour chaque groupe : recherche Freesound filtree sur la licence Creative Commons 0 (pertinence), licence relue sur chaque
+resultat (« License: Creative Commons 0 »), puis telechargement de l'apercu haute qualite (mp3 128 kb/s) dans
+tools/_sfx_cache/freesound/<groupe>/<id>.mp3 (dossier ignore par git). Seules les prises utilisees par les recettes
+(tools/mob_sfx/*.py) sont creditees dans CREDITS_SONS.md. Les prises sont triees a l'oreille automatique
+(tools/mob_sfx/ear.py) avant montage.
 
-    python tools/fetch_freesound_cc0.py            # toute la liste QUERIES
-    python tools/fetch_freesound_cc0.py pallastre  # seulement les groupes qui commencent par ce prefixe
+    python tools/fetch_freesound_cc0.py              # tous les groupes
+    python tools/fetch_freesound_cc0.py acide_ gob_  # seulement les groupes qui commencent par ces prefixes
+    python tools/fetch_freesound_cc0.py --credits    # recrire seulement les credits
 """
+import glob
 import html
 import json
 import os
@@ -16,51 +20,99 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'tools', '_sfx_cache', 'freesound')
 CREDITS = os.path.join(ROOT, 'CREDITS_SONS.md')
 UA = {'User-Agent': 'Mozilla/5.0 (sfx-fetch)'}
 
-# groupe -> (requete, nombre de sons, duree max en s)
+# groupe -> (requete, nombre de prises, duree max en s)
 QUERIES = {
-    'pallastre_spit': ('spit', 8, 6),
-    'pallastre_spit_mouth': ('spitting mouth', 6, 6),
-    'pallastre_slime': ('slime squelch', 8, 6),
-    'pallastre_goo': ('goo splat', 8, 6),
-    'pallastre_sizzle': ('sizzle', 8, 30),
-    'pallastre_frying': ('frying pan sizzle', 4, 40),
-    'pallastre_mud': ('mud bubbles', 6, 40),
-    'pallastre_gurgle': ('gurgle throat', 8, 10),
-    'pallastre_gargle': ('gargle', 6, 10),
-    'pallastre_growl': ('creature growl wet', 8, 10),
-    'pallastre_groan': ('monster groan', 8, 10),
-    'pallastre_hiss': ('steam hiss', 6, 20),
+    # ---- 1re passe Pallastre (conservee pour les credits)
+    'pallastre_spit': ('spit', 8, 6), 'pallastre_spit_mouth': ('spitting mouth', 6, 6), 'pallastre_slime': ('slime squelch', 8, 6),
+    'pallastre_goo': ('goo splat', 8, 6), 'pallastre_sizzle': ('sizzle', 8, 30), 'pallastre_frying': ('frying pan sizzle', 4, 40),
+    'pallastre_mud': ('mud bubbles', 6, 40), 'pallastre_gurgle': ('gurgle throat', 8, 10), 'pallastre_gargle': ('gargle', 6, 10),
+    'pallastre_growl': ('creature growl wet', 8, 10), 'pallastre_groan': ('monster groan', 8, 10), 'pallastre_hiss': ('steam hiss', 6, 20),
     'pallastre_snore': ('snore', 6, 20),
+    # ---- famille acide
+    'acide_bumblebee': ('bumblebee', 10, 40), 'acide_bee': ('bee buzzing close', 8, 40), 'acide_hornet': ('hornet', 8, 40),
+    'acide_wasp': ('wasp', 6, 40), 'acide_beehive': ('beehive', 4, 60), 'acide_fly_window': ('fly buzzing', 6, 40),
+    'acide_stab': ('knife stab flesh', 8, 8), 'acide_punch': ('punch body impact', 8, 6), 'acide_honey': ('honey', 6, 20),
+    'acide_sticky': ('sticky goo', 6, 20), 'acide_squelch': ('squelch', 10, 10), 'acide_moth': ('moth wings', 6, 30),
+    'acide_bird_wings': ('bird wings flapping', 10, 20), 'acide_pigeon': ('pigeon flying wings', 8, 20),
+    'acide_paper_flutter': ('paper flutter', 6, 15), 'acide_fabric_flap': ('fabric flap', 6, 15), 'acide_sand_pour': ('sand pour', 6, 20),
+    'acide_glass_shards': ('glass shards', 8, 10), 'acide_glass_tinkle': ('glass tinkle', 6, 10), 'acide_swoop': ('swoosh fast', 8, 6),
+    'acide_cicada': ('cicada', 6, 30), 'acide_cricket': ('cricket chirp', 6, 30), 'acide_katydid': ('katydid', 4, 30),
+    'acide_celery': ('celery snap', 8, 10), 'acide_cabbage': ('cabbage', 6, 15), 'acide_vegetable': ('vegetable squish', 6, 15),
+    'acide_leaves': ('leaves rustle', 8, 20), 'acide_plant_creak': ('creak stem', 6, 15), 'acide_seed_pop': ('seed pod pop', 6, 10),
+    'acide_puff': ('air puff', 6, 6), 'acide_roots': ('roots tearing', 6, 15), 'acide_wood_crack': ('wood crack', 8, 10),
+    'acide_ground_crack': ('ground crack', 6, 15), 'acide_hiss_throat': ('creature hiss', 8, 10), 'acide_crab': ('crab walking', 6, 20),
+    'acide_claws': ('claws scratching', 6, 15), 'acide_shell_crack': ('crab shell crack', 6, 10), 'acide_beetle': ('beetle clicking', 6, 20),
+    'acide_cockroach': ('hissing cockroach', 6, 20), 'acide_snake_hiss': ('snake hiss', 8, 10), 'acide_digging': ('digging dirt', 8, 20),
+    'acide_rumble': ('earth rumble', 6, 20), 'acide_bite': ('bite crunch', 8, 6), 'acide_lion': ('lion roar', 8, 15),
+    'acide_tiger': ('tiger growl', 6, 15), 'acide_bear': ('bear roar', 6, 15), 'acide_walrus': ('walrus', 4, 20),
+    'acide_swan_wings': ('large wings flapping', 6, 20), 'acide_sword_swing': ('sword swing', 8, 5), 'acide_scrape': ('bone scrape', 6, 10),
+    'acide_heavy_impact': ('heavy impact ground', 8, 8), 'acide_body_fall': ('body fall', 6, 6), 'acide_egg_crack': ('egg crack', 6, 8),
+    'acide_eagle': ('eagle scream', 6, 10), 'acide_hawk': ('hawk screech', 6, 10),
+    # ---- famille du desert
+    'desert_jackal': ('jackal', 8, 30), 'desert_coyote': ('coyote howl', 8, 30), 'desert_coyote_yip': ('coyote yip', 6, 30),
+    'desert_dog_growl': ('dog growl', 8, 15), 'desert_dog_snarl': ('dog snarl', 8, 15), 'desert_dog_bark': ('dog bark aggressive', 6, 15),
+    'desert_bones': ('bones rattle', 10, 15), 'desert_skeleton': ('skeleton', 8, 15), 'desert_bone_crack': ('bone crack', 8, 8),
+    'desert_sand_steps': ('footsteps sand', 8, 30), 'desert_bow': ('bow string release', 8, 8), 'desert_arrow': ('arrow whoosh', 8, 6),
+    'desert_arrow_hit': ('arrow impact wood', 8, 6), 'desert_bow_creak': ('bow draw creak', 6, 8), 'desert_rasp': ('raspy breath', 6, 15),
+    'desert_scorpion': ('scorpion', 4, 15), 'desert_claw_snap': ('claw snap', 6, 8), 'desert_vulture': ('vulture', 8, 30),
+    'desert_raven': ('raven croak', 6, 20), 'desert_big_wings': ('wings flap', 8, 15), 'desert_feathers': ('feathers', 6, 15),
+    'desert_sandstorm': ('sandstorm', 6, 60), 'desert_cloth_tear': ('cloth tear', 6, 8), 'desert_fabric': ('fabric rustle', 6, 15),
+    'desert_chant': ('monk chanting', 6, 30), 'desert_throat_sing': ('throat singing', 4, 30), 'desert_pottery': ('pottery break', 8, 8),
+    'desert_zombie': ('zombie groan', 8, 15), 'desert_sword_slash': ('sword slash', 8, 5), 'desert_gong': ('gong', 6, 20),
+    'desert_sand_pour': ('sand falling', 6, 30), 'desert_mud_suck': ('mud suction', 6, 15), 'desert_stone_crack': ('stone crack', 6, 10),
+    # ---- famille des gobelins
+    'gob_goblin': ('goblin', 12, 10), 'gob_monkey': ('monkey screech', 8, 15), 'gob_chimp': ('chimpanzee', 6, 20),
+    'gob_pig': ('pig grunt', 6, 15), 'gob_hyena': ('hyena laugh', 4, 20), 'gob_imp_laugh': ('creature laugh', 6, 10),
+    'gob_club': ('wooden club hit', 6, 6), 'gob_heavy_whoosh': ('heavy whoosh', 6, 5), 'gob_ground_slam': ('ground slam', 6, 8),
+    'gob_debris': ('rock debris', 6, 10), 'gob_knife_throw': ('knife throw', 6, 6), 'gob_knife_wood': ('knife stab wood', 6, 6),
+    'gob_knife_slash': ('knife slash', 8, 5), 'gob_smoke': ('smoke bomb', 6, 10), 'gob_dagger_draw': ('dagger draw', 6, 5),
+    'gob_ice_crack': ('ice crack', 6, 10), 'gob_spark': ('electric spark', 8, 10), 'gob_thunder': ('thunder close', 6, 30),
+    'gob_lightning': ('lightning strike', 6, 20), 'gob_arc': ('electric arc', 6, 15), 'gob_explosion': ('explosion', 8, 10),
+    'gob_firecracker': ('firecracker', 8, 10), 'gob_fuse': ('fuse burning', 6, 20), 'gob_bottle_break': ('glass bottle break', 8, 8),
+    'gob_gas_hiss': ('gas leak hiss', 4, 20),
+    # ---- 3e passe : complements famille acide (mille-pattes, reine)
+    'acide2_centipede': ('centipede', 6, 20), 'acide2_insect_hiss': ('insect hiss', 6, 15), 'acide2_crab_click': ('crab claws', 6, 15),
+    'acide2_beetle_click': ('beetle clicking', 6, 15), 'acide2_skitter': ('insect walking', 6, 15), 'acide2_nails': ('fingernails tapping', 6, 15),
+    'acide2_nut_crack': ('nut crack', 6, 8), 'acide2_earthquake': ('earthquake', 6, 25), 'acide2_dirt_hit': ('dirt impact', 6, 8),
+    'acide2_alligator': ('alligator hiss', 6, 15), 'acide2_camel': ('camel growl', 6, 15), 'acide2_walrus': ('walrus', 4, 20),
+    'acide2_big_wings': ('large wings flapping', 6, 15), 'acide2_blade_swoosh': ('blade swoosh', 6, 5), 'acide2_body_fall': ('body fall', 6, 6),
+    'acide2_egg_squish': ('egg squish', 6, 8), 'acide2_heavy_impact': ('heavy impact ground', 6, 8),
 }
 
 
-def get(url, tries=5):
+def get(url, tries=6):
     """Requete polie (pause entre les appels ; attente plus longue si le site limite le debit)."""
     for k in range(tries):
-        time.sleep(1.5)
+        time.sleep(1.0)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 return r.read()
         except Exception as e:
             if k == tries - 1 or getattr(e, 'code', 0) == 404:
                 raise
-            time.sleep(20 * (k + 1) if getattr(e, 'code', 0) in (403, 429) else 3)
+            time.sleep(15 * (k + 1) if getattr(e, 'code', 0) in (403, 429) else 3)
 
 
 def search(q, n, maxdur):
+    """Resultats CC0 (licence relue sur chaque resultat), du plus pertinent au moins pertinent."""
     out, page = [], 1
-    while len(out) < n and page <= 3:
-        url = 'https://freesound.org/search/?' + urllib.parse.urlencode(
-            {'q': q, 'f': 'license:"Creative Commons 0"', 'page': page})
+    while len(out) < n and page <= 2:
+        url = 'https://freesound.org/search/?' + urllib.parse.urlencode({'q': q, 'f': 'license:"Creative Commons 0"', 'page': page})
         h = get(url).decode('utf-8', 'replace')
-        for blk in re.findall(r'<div\s+class="bw-player"(.*?)tabindex', h, re.S):
-            a = dict(re.findall(r'data-([a-z0-9-]+)="([^"]*)"', blk))
+        for blk in h.split('class="bw-search__result"')[1:]:
+            if 'title="License: Creative Commons 0"' not in blk:
+                continue
+            m = re.search(r'<div\s+class="bw-player"(.*?)tabindex', blk, re.S)
+            if not m:
+                continue
+            a = dict(re.findall(r'data-([a-z0-9-]+)="([^"]*)"', m.group(1)))
             if 'mp3' not in a or float(a.get('duration', 99)) > maxdur:
                 continue
             out.append({'id': a['sound-id'], 'user': html.unescape(a['username']), 'title': html.unescape(a.get('title', '')),
@@ -71,51 +123,81 @@ def search(q, n, maxdur):
     return out
 
 
-def licence_cc0(s):
-    """Confirme sur la page du son que la licence est bien CC0."""
-    h = get('https://freesound.org/people/%s/sounds/%s/' % (urllib.parse.quote(s['user']), s['id'])).decode('utf-8', 'replace')
-    return 'publicdomain/zero' in h
+def load_meta():
+    """meta.json + un fichier par groupe (meta.d/), pour que deux telechargements en parallele ne s'ecrasent pas."""
+    p = os.path.join(CACHE, 'meta.json')
+    meta = json.load(open(p)) if os.path.exists(p) else {}
+    for f in sorted(glob.glob(os.path.join(CACHE, 'meta.d', '*.json'))):
+        for k, v in json.load(open(f)).items():
+            meta.setdefault(k, v)
+    return meta
 
 
-def main(prefix=''):
-    meta_p = os.path.join(CACHE, 'meta.json')
+def save_meta(grp, entries):
+    d = os.path.join(CACHE, 'meta.d')
+    os.makedirs(d, exist_ok=True)
+    tmp = os.path.join(d, grp + '.json.part')
+    json.dump(entries, open(tmp, 'w'), indent=1, ensure_ascii=False)
+    os.replace(tmp, os.path.join(d, grp + '.json'))
+
+
+def main(prefixes=()):
     os.makedirs(CACHE, exist_ok=True)
-    meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {}
     for grp, (q, n, maxdur) in QUERIES.items():
-        if not grp.startswith(prefix):
+        if prefixes and not grp.startswith(tuple(prefixes)):
             continue
         d = os.path.join(CACHE, grp)
+        if os.path.isdir(d) and len(os.listdir(d)) >= n:
+            continue                                              # deja fait
         os.makedirs(d, exist_ok=True)
-        got = 0
-        for s in search(q, n, maxdur):
+        try:
+            found = search(q, n, maxdur)
+        except Exception as e:
+            print(grp, 'recherche en echec :', e, flush=True)
+            continue
+
+        def dl(s, d=d):
             f = os.path.join(d, s['id'] + '.mp3')
             if not os.path.exists(f):
+                data = get(s['mp3'])                              # le CDN limite chaque connexion : on en ouvre plusieurs
+                open(f + '.part', 'wb').write(data)
+                os.replace(f + '.part', f)
+            return s
+
+        entries = {}
+        with ThreadPoolExecutor(6) as pool:
+            for fut in [pool.submit(dl, s) for s in found]:
                 try:
-                    if not licence_cc0(s):
-                        print('  licence non CC0, ignore :', s['id'])
-                        continue
-                    data = get(s['mp3'])
+                    s = fut.result()
                 except Exception as e:
-                    print('  echec', s['id'], e)
+                    print('  echec', e, flush=True)
                     continue
-                open(f, 'wb').write(data)
-            meta[s['id']] = {**s, 'group': grp}
-            got += 1
-        print(grp, got, 'sons', flush=True)
-        json.dump(meta, open(meta_p, 'w'), indent=1, ensure_ascii=False)
-    json.dump(meta, open(meta_p, 'w'), indent=1, ensure_ascii=False)
-    write_credits(meta)
+                entries[s['id']] = {**s, 'group': grp}
+        print(grp, len(entries), 'prises', flush=True)
+        save_meta(grp, entries)
 
 
-def write_credits(meta):
+def used_ids(meta):
+    """Prises reellement citees par les recettes (tools/mob_sfx/*.py) : seules celles-ci sont creditees."""
+    here = os.path.join(ROOT, 'tools', 'mob_sfx')
+    text = ''.join(open(os.path.join(here, f), encoding='utf-8').read() for f in os.listdir(here) if f.endswith('.py'))
+    return {i for i in re.findall(r'\b(\d{3,7})\b', text) if i in meta}
+
+
+def write_credits(meta=None):
+    meta = meta if meta is not None else load_meta()
     txt = open(CREDITS, encoding='utf-8').read() if os.path.exists(CREDITS) else ''
     head = '## Prises de terrain Freesound (CC0)'
     txt = txt.split('\n' + head)[0].rstrip() + '\n\n' + head + '\n\n'
-    txt += 'Licence Creative Commons 0 (domaine public), verifiee sur la page de chaque son. Merci aux auteurs :\n\n'
-    for s in sorted(meta.values(), key=lambda s: (s['user'].lower(), int(s['id']))):
-        txt += '- « %s » par %s : https://freesound.org/people/%s/sounds/%s/\n' % (s['title'], s['user'], s['user'], s['id'])
+    txt += 'Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de recherche. Merci aux auteurs :\n\n'
+    ids = used_ids(meta)
+    for s in sorted((meta[i] for i in ids), key=lambda s: (s['user'].lower(), int(s['id']))):
+        txt += '- « %s » par %s : https://freesound.org/people/%s/sounds/%s/\n' % (s['title'], s['user'], urllib.parse.quote(s['user']), s['id'])
     open(CREDITS, 'w', encoding='utf-8').write(txt)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else '')
+    if sys.argv[1:2] == ['--credits']:
+        write_credits()
+    else:
+        main(sys.argv[1:])

@@ -136,71 +136,68 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 
 ## Prises de terrain Freesound (CC0)
 
-Licence Creative Commons 0 (domaine public), verifiee sur la page de chaque son. Merci aux auteurs :
+Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de recherche. Merci aux auteurs :
 
-- « gargle.wav » par 13FPanska_Piskac_Jan : https://freesound.org/people/13FPanska_Piskac_Jan/sounds/378617/
-- « 05 - Snore male.wav » par 14GPanskaMuzatko_Matej : https://freesound.org/people/14GPanskaMuzatko_Matej/sounds/419783/
-- « squishy oobleck goo » par AlaskaRobotics : https://freesound.org/people/AlaskaRobotics/sounds/221089/
-- « BACON FRYING SIZZLE POP.wav » par applauseav : https://freesound.org/people/applauseav/sounds/239639/
-- « Slime 28.wav » par Archos : https://freesound.org/people/Archos/sounds/433839/
-- « Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers » par bassimat : https://freesound.org/people/bassimat/sounds/870180/
-- « THE ABERFAN NIGHTMARE.wav » par beautifuldaymonster1968 : https://freesound.org/people/beautifuldaymonster1968/sounds/661211/
-- « 4_Sizzling meat .MP3 » par bengomori : https://freesound.org/people/bengomori/sounds/381715/
-- « snore.wav » par BOSS MUSIC : https://freesound.org/people/BOSS MUSIC/sounds/121801/
-- « Diarrhea » par Breviceps : https://freesound.org/people/Breviceps/sounds/445997/
-- « Hot Bubbling Mud » par Breviceps : https://freesound.org/people/Breviceps/sounds/456806/
-- « Spitting a watermelon seed » par Breviceps : https://freesound.org/people/Breviceps/sounds/477782/
-- « Gargle Then Spit.wav » par brlproductions : https://freesound.org/people/brlproductions/sounds/171336/
-- « sizzle » par BryanLamSDS : https://freesound.org/people/BryanLamSDS/sounds/798038/
-- « Spit.mp3 » par Caitlin_100 : https://freesound.org/people/Caitlin_100/sounds/365537/
-- « Snoring Cat » par CatPhony : https://freesound.org/people/CatPhony/sounds/844716/
-- « bubbling ground beef.wav » par cognito perceptu : https://freesound.org/people/cognito perceptu/sounds/560945/
+- « Tinkling the glasses.WAV » par 13GPanska_Gorbusinova_Anna : https://freesound.org/people/13GPanska_Gorbusinova_Anna/sounds/377989/
+- « bee flying OWI.wav » par 1skyland : https://freesound.org/people/1skyland/sounds/543163/
+- « pigeons flying wings noise.wav » par 5ro4 : https://freesound.org/people/5ro4/sounds/701283/
+- « Glass_Shards_Impact_05 » par BlondPanda : https://freesound.org/people/BlondPanda/sounds/778608/
+- « Hormonal honeybee » par bongdruidofmammothweedmountain : https://freesound.org/people/bongdruidofmammothweedmountain/sounds/736263/
+- « Bumblebee » par Breviceps : https://freesound.org/people/Breviceps/sounds/466795/
+- « Fly buzzing my head at a lake » par burgersmoke : https://freesound.org/people/burgersmoke/sounds/642010/
+- « Woosh_Low 3 » par CAT-FOX_ALEX : https://freesound.org/people/CAT-FOX_ALEX/sounds/885638/
+- « Shards of glass 2 » par cb9382 : https://freesound.org/people/cb9382/sounds/883996/
 - « gurgle.wav » par conradts : https://freesound.org/people/conradts/sounds/190580/
+- « Monster Hiss » par courtneyeck : https://freesound.org/people/courtneyeck/sounds/673425/
 - « G39-24-Steam Hiss.wav » par craigsmith : https://freesound.org/people/craigsmith/sounds/438641/
-- « Creature Monster Alien Vocal FX.wav » par CVLTIV8R : https://freesound.org/people/CVLTIV8R/sounds/803044/
-- « ChihuahuaSnore » par david76225 : https://freesound.org/people/david76225/sounds/843509/
-- « Crache.wav » par davidou : https://freesound.org/people/davidou/sounds/88459/
-- « sizzling cooking on stove.mp3 » par FartMuffin : https://freesound.org/people/FartMuffin/sounds/575514/
-- « Spit water from mouth 3 » par frenkfurth : https://freesound.org/people/frenkfurth/sounds/771697/
-- « gargling » par FriendComIndustries : https://freesound.org/people/FriendComIndustries/sounds/784056/
+- « pigeons_fly away_ wing flaps_CsG » par csaszi : https://freesound.org/people/csaszi/sounds/528250/
+- « Fast Crawling Bu » par dasrealized : https://freesound.org/people/dasrealized/sounds/266014/
+- « Lotion Squelching » par decadylan : https://freesound.org/people/decadylan/sounds/825806/
+- « Shovel_dirt.wav » par dr19 : https://freesound.org/people/dr19/sounds/353907/
+- « Bee buzzing.wav » par DrDufus : https://freesound.org/people/DrDufus/sounds/462875/
+- « Granola_Bar_Crack.wav » par drewsimko : https://freesound.org/people/drewsimko/sounds/682877/
+- « Hard Glass Break 3 » par ElevatorFan2020 : https://freesound.org/people/ElevatorFan2020/sounds/861044/
+- « LeavesRustlingFast07 » par falcospizaetus : https://freesound.org/people/falcospizaetus/sounds/489941/
+- « Bees buzzing 2 » par fthgurdy : https://freesound.org/people/fthgurdy/sounds/528934/
+- « Bees buzzing 1 » par fthgurdy : https://freesound.org/people/fthgurdy/sounds/528935/
 - « Spit_Good_Quality.mp3 » par Gandalf244442 : https://freesound.org/people/Gandalf244442/sounds/520960/
-- « spitting 20161025.wav » par Gutek : https://freesound.org/people/Gutek/sounds/364979/
-- « Sizzle Mhh.mp3 » par guterton.wav : https://freesound.org/people/guterton.wav/sounds/325366/
-- « Gurgling-Choking » par JadeW40 : https://freesound.org/people/JadeW40/sounds/826999/
-- « Wet Squishy Creature 1_4 » par Joao_Janz : https://freesound.org/people/Joao_Janz/sounds/483813/
+- « swoosh.wav » par Garysguff : https://freesound.org/people/Garysguff/sounds/575836/
+- « waves_2.wav » par jaava73 : https://freesound.org/people/jaava73/sounds/54514/
+- « Cracking wood » par JappeHallunken : https://freesound.org/people/JappeHallunken/sounds/501302/
 - « Water Bubbling or Gargling » par Jofae : https://freesound.org/people/Jofae/sounds/363150/
-- « Gargling water.wav » par johnnytal : https://freesound.org/people/johnnytal/sounds/100880/
+- « Small animal growls » par JoMungus : https://freesound.org/people/JoMungus/sounds/719670/
+- « Leave reed rustle » par JonCon_Library : https://freesound.org/people/JonCon_Library/sounds/483123/
 - « sizzling peppers.m4a » par jtassoni : https://freesound.org/people/jtassoni/sounds/563213/
-- « Sizzle_lighter_strike_flame.mp3 » par KevinT1001 : https://freesound.org/people/KevinT1001/sounds/701441/
-- « gargling water.wav » par Kiyoshiakira : https://freesound.org/people/Kiyoshiakira/sounds/436764/
-- « Compressed Air Pressure Release Valve Loop (Synthetic) » par kkenny101 : https://freesound.org/people/kkenny101/sounds/861613/
-- « groan.mp3 » par Kneeling : https://freesound.org/people/Kneeling/sounds/473525/
-- « spit2.ogg » par Kneeling : https://freesound.org/people/Kneeling/sounds/643871/
-- « Snoring » par Kureganja : https://freesound.org/people/Kureganja/sounds/865766/
-- « WET SLAP NOISE » par MaddieCooper : https://freesound.org/people/MaddieCooper/sounds/811858/
-- « Coffee Maker - Water Pour, Steam Hiss.aif » par MegaPenguin13 : https://freesound.org/people/MegaPenguin13/sounds/118202/
-- « Monster (Groaning) » par moodyfingers : https://freesound.org/people/moodyfingers/sounds/715405/
-- « SFX_SQUELCH_slayer_214.wav » par MrFossy : https://freesound.org/people/MrFossy/sounds/589835/
-- « Sizzling & Popping Bacon.wav » par mricken1 : https://freesound.org/people/mricken1/sounds/382680/
-- « Quit Sizzle Popcorn in Water » par MuteLoops : https://freesound.org/people/MuteLoops/sounds/534598/
-- « Bacon sizzling OWI.wav » par nayahnaidoo : https://freesound.org/people/nayahnaidoo/sounds/656041/
-- « SHORT-SIZZLE-FRY-PAN.wav » par newagesoup : https://freesound.org/people/newagesoup/sounds/351406/
-- « Deep Groan 3.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/345734/
-- « NPX Throat Clearing and Spit 2.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/352407/
+- « monster.wav » par Lantis : https://freesound.org/people/Lantis/sounds/30449/
+- « Demon_Lion_Monster_Growl_Roar » par Manim8 : https://freesound.org/people/Manim8/sounds/469123/
+- « Pigeons flying » par mcmikai : https://freesound.org/people/mcmikai/sounds/532180/
+- « Beast Breath » par NearTheAtmoshphere : https://freesound.org/people/NearTheAtmoshphere/sounds/676477/
+- « forest_cicada_loop.flac » par Nimlos : https://freesound.org/people/Nimlos/sounds/422048/
+- « Huge Slap in the Face » par njjjjjjjjjjjjjjjjjjjjjjjj : https://freesound.org/people/njjjjjjjjjjjjjjjjjjjjjjjj/sounds/564230/
 - « Man drinking coffee, then spits it back » par Noscainum : https://freesound.org/people/Noscainum/sounds/331384/
-- « SZ_Zombies_06.wav » par PaulMorek : https://freesound.org/people/PaulMorek/sounds/196722/
-- « groaning.mp3 » par Philip_Daniels : https://freesound.org/people/Philip_Daniels/sounds/244320/
+- « LION ROAR » par Podcapocalipsis : https://freesound.org/people/Podcapocalipsis/sounds/559600/
 - « Bubbling Mud with Steam » par ProductionNow : https://freesound.org/people/ProductionNow/sounds/352904/
-- « Mudpool Loop with Background Sounds » par qubodup : https://freesound.org/people/qubodup/sounds/783118/
-- « Cartoon Plop » par Qvantor : https://freesound.org/people/Qvantor/sounds/882265/
-- « boiling-water.wav » par radwoc : https://freesound.org/people/radwoc/sounds/256788/
-- « gross monster spitting / belching effect 01 » par rubberduck9999 : https://freesound.org/people/rubberduck9999/sounds/676316/
-- « Spit.wav » par saha213131 : https://freesound.org/people/saha213131/sounds/667113/
-- « ThroatCutGurgle.mp3 » par shelbyshark : https://freesound.org/people/shelbyshark/sounds/476437/
-- « Scary groan from monster » par SkyRaeVoicing : https://freesound.org/people/SkyRaeVoicing/sounds/363589/
-- « Monster Moan Groan Growl.mp3 » par SnowFightStudios : https://freesound.org/people/SnowFightStudios/sounds/643766/
-- « Egg frying in pan » par Squidems : https://freesound.org/people/Squidems/sounds/709951/
-- « SNORE-03_44100 » par stevielematt : https://freesound.org/people/stevielematt/sounds/760036/
-- « Frankenstein groan 01 » par TllDrkStrngr : https://freesound.org/people/TllDrkStrngr/sounds/594010/
-- « Spitting on sink » par vicleb : https://freesound.org/people/vicleb/sounds/712867/
-- « Steam/hiss » par wubitog : https://freesound.org/people/wubitog/sounds/234782/
+- « squelch_3 » par QuantumFellow : https://freesound.org/people/QuantumFellow/sounds/734836/
+- « Puff of Smoke » par qubodup : https://freesound.org/people/qubodup/sounds/714257/
+- « Whoosh Fast Pass-By » par Qvantor : https://freesound.org/people/Qvantor/sounds/877978/
+- « BUMBLEBEE.wav » par Robak1974 : https://freesound.org/people/Robak1974/sounds/512663/
+- « 250831_Gergueil Wasp » par Sadiquecat : https://freesound.org/people/Sadiquecat/sounds/825705/
+- « Ngon Tay Và Sáp Ong » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/456653/
+- « Cricket Chirp » par Sojan : https://freesound.org/people/Sojan/sounds/400663/
+- « rock falls with cracking.mp3 » par SoundCollectah : https://freesound.org/people/SoundCollectah/sounds/157804/
+- « Insects - Madagascar Hissing Cockroach, Several Hisses » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/811205/
+- « 180526 Bee buzzing away, isolated event, TORONTO.flac » par TRP : https://freesound.org/people/TRP/sounds/570986/
+- « 220531 Fly buzzing in window, short, R-07 » par TRP : https://freesound.org/people/TRP/sounds/717567/
+- « Wood Crack 2 » par utsuru : https://freesound.org/people/utsuru/sounds/183452/
+- « 260710- Celery Stalk Snap 1 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862073/
+- « 260710- Celery Stalk Snap 3 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862075/
+- « 260710- Celery Stalk Snap 4 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862076/
+- « 260710- Breaking cucumber - snap and crack 1 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862083/
+- « 260710- Breaking and crushing a cucumber - snap and crack 4 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862085/
+- « sandfall5.wav » par Wagna : https://freesound.org/people/Wagna/sounds/326304/
+- « Roar.wav » par waxsocks : https://freesound.org/people/waxsocks/sounds/410343/
+- « Clawing or Scratching at wood » par Wigglesworth : https://freesound.org/people/Wigglesworth/sounds/830466/
+- « wet_footsteps_outside_05.flac » par wwstudioswastaken : https://freesound.org/people/wwstudioswastaken/sounds/624169/
+- « Hissing Sound.wav » par Yin_Yang_Jake007 : https://freesound.org/people/Yin_Yang_Jake007/sounds/406089/
+- « Crunching Celery.mp3 » par Yin_Yang_Jake007 : https://freesound.org/people/Yin_Yang_Jake007/sounds/435357/
+- « bee beat.wav » par zedkah : https://freesound.org/people/zedkah/sounds/134813/

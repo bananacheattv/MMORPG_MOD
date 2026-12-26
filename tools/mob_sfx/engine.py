@@ -321,30 +321,25 @@ def scatter(rng, dur, sounds, rate, gain_db=0.0, jitter_db=4.0, start=0.0, accel
 
 @functools.lru_cache(maxsize=None)
 def _ir(kind, seed=7):
+    """Reponse d'un lieu : queue diffuse, sombre et sans reflets discrets forts.
+
+    (L'ancienne version ajoutait un reflet du sol a 4 ms a -4 dB : un filtre en peigne qui colorait tout en « sifflet /
+    musique ». Mesure a l'oreille automatique : un vrai bourdon y passait de « Insecte » a « Steam whistle ».)
+    """
     rng = np.random.default_rng(seed)
-    if kind == 'cave':
-        rt, er, damp = 1.1, [(0.011, -6), (0.019, -8), (0.031, -9), (0.047, -11)], 3500
-    elif kind == 'foret':
-        rt, er, damp = 0.45, [(0.006, -5), (0.023, -14), (0.041, -16)], 5000
-    else:                                                        # exterieur : reflet du sol + diffusion courte et sombre
-        rt, er, damp = 0.32, [(0.004, -4), (0.017, -15), (0.029, -18)], 4500
-    n = int(rt * SR * 1.2)
+    rt, pre, damp = {'cave': (1.0, 0.012, 3500), 'foret': (0.45, 0.010, 5000)}.get(kind, (0.28, 0.008, 5000))
+    n = int(rt * SR * 1.3)
     t = np.arange(n) / SR
     tail = rng.standard_normal(n) * np.exp(-6.9 * t / rt)
-    tail = lp(tail, damp) * np.minimum(1, t / 0.012)              # la queue s'installe apres les premiers reflets
-    ir = tail * db(-14)
-    ir[0] = 1.0
-    for d, g in er:
-        ir[int(d * SR)] += db(g) * (1 if rng.random() > 0.5 else -1)
-    return ir
+    tail = lp(tail, damp) * np.minimum(1, t / 0.02)               # la queue s'installe progressivement
+    tail /= np.sqrt(np.sum(tail ** 2)) + 1e-12                    # energie unitaire : wet_db a un sens stable
+    return np.concatenate([np.zeros(int(pre * SR)), tail])
 
 
 def space(x, kind='exterieur', wet_db=-9.0):
-    """Place le son dans un lieu : signal direct + reflets precoces + queue diffuse (pas de « reverb de salle de bain »)."""
-    ir = _ir(kind)
-    wet = fftconvolve(x, ir[1:])
-    out = np.pad(x, (0, len(wet) - len(x))) + wet * db(wet_db)
-    return out
+    """Place le son dans un lieu : signal direct + queue diffuse courte (wet_db -9 = queue a environ -21 dB)."""
+    wet = fftconvolve(x, _ir(kind))
+    return np.pad(x, (0, len(wet) - len(x))) + wet * db(wet_db - 12.0)
 
 
 _METER = pyloudnorm.Meter(SR, block_size=0.200)
