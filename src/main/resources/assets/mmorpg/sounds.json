@@ -2369,5 +2369,413 @@
         "name": "mmorpg:yetigel/ambiance2"
       }
     ]
+  },
+  "competence.souffle1": {
+    "subtitle": "subtitles.mmorpg.competence.souffle1",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/souffle1"
+      }
+    ]
+  },
+  "competence.souffle2": {
+    "subtitle": "subtitles.mmorpg.competence.souffle2",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/souffle2"
+      }
+    ]
+  },
+  "competence.souffle3": {
+    "subtitle": "subtitles.mmorpg.competence.souffle3",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/souffle3"
+      }
+    ]
+  },
+  "competence.souffle_lourd": {
+    "subtitle": "subtitles.mmorpg.competence.souffle_lourd",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/souffle_lourd"
+      }
+    ]
+  },
+  "competence.impact_lame": {
+    "subtitle": "subtitles.mmorpg.competence.impact_lame",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/impact_lame"
+      }
+    ]
+  },
+  "competence.impact_lourd": {
+    "subtitle": "subtitles.mmorpg.competence.impact_lourd",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/impact_lourd"
+      }
+    ]
+  },
+  "competence.vrille": {
+    "subtitle": "subtitles.mmorpg.competence.vrille",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/vrille"
+      }
+    ]
+  },
+  "competence.fracas_sol": {
+    "subtitle": "subtitles.mmorpg.competence.fracas_sol",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/fracas_sol"
+      }
+    ]
+  },
+  "competence.cor_guerre": {
+    "subtitle": "subtitles.mmorpg.competence.cor_guerre",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/cor_guerre"
+      }
+    ]
+  },
+  "competence.rage": {
+    "subtitle": "subtitles.mmorpg.competence.rage",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/rage"
+      }
+    ]
+  },
+  "competence.ruee": {
+    "subtitle": "subtitles.mmorpg.competence.ruee",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/ruee"
+      }
+    ]
+  },
+  "competence.execution": {
+    "subtitle": "subtitles.mmorpg.competence.execution",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/execution"
+      }
+    ]
+  },
+  "competence.souffle_vital": {
+    "subtitle": "subtitles.mmorpg.competence.souffle_vital",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/souffle_vital"
+      }
+    ]
+  },
+  "competence.benediction": {
+    "subtitle": "subtitles.mmorpg.competence.benediction",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/benediction"
+      }
+    ]
+  },
+  "competence.bouclier_choc": {
+    "subtitle": "subtitles.mmorpg.competence.bouclier_choc",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/bouclier_choc"
+      }
+    ]
+  },
+  "competence.bouclier_leve": {
+    "subtitle": "subtitles.mmorpg.competence.bouclier_leve",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/bouclier_leve"
+      }
+    ]
+  },
+  "competence.forteresse": {
+    "subtitle": "subtitles.mmorpg.competence.forteresse",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/forteresse"
+      }
+    ]
+  },
+  "competence.provocation": {
+    "subtitle": "subtitles.mmorpg.competence.provocation",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/provocation"
+      }
+    ]
+  },
+  "competence.aura_sacree": {
+    "subtitle": "subtitles.mmorpg.competence.aura_sacree",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/aura_sacree"
+      }
+    ]
+  },
+  "competence.titan": {
+    "subtitle": "subtitles.mmorpg.competence.titan",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/titan"
+      }
+    ]
+  },
+  "competence.crochet": {
+    "subtitle": "subtitles.mmorpg.competence.crochet",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/crochet"
+      }
+    ]
+  },
+  "competence.fureur_envol": {
+    "subtitle": "subtitles.mmorpg.competence.fureur_envol",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/fureur_envol"
+      }
+    ]
+  },
+  "competence.fureur_impact": {
+    "subtitle": "subtitles.mmorpg.competence.fureur_impact",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/fureur_impact"
+      }
+    ]
+  },
+  "competence.fragilise": {
+    "subtitle": "subtitles.mmorpg.competence.fragilise",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/fragilise"
+      }
+    ]
+  },
+  "competence.vampire": {
+    "subtitle": "subtitles.mmorpg.competence.vampire",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/vampire"
+      }
+    ]
+  },
+  "competence.jugement": {
+    "subtitle": "subtitles.mmorpg.competence.jugement",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/jugement"
+      }
+    ]
+  },
+  "competence.incantation": {
+    "subtitle": "subtitles.mmorpg.competence.incantation",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/incantation"
+      }
+    ]
+  },
+  "competence.feu_lancer": {
+    "subtitle": "subtitles.mmorpg.competence.feu_lancer",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/feu_lancer"
+      }
+    ]
+  },
+  "competence.feu_explosion": {
+    "subtitle": "subtitles.mmorpg.competence.feu_explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/feu_explosion"
+      }
+    ]
+  },
+  "competence.givre_nova": {
+    "subtitle": "subtitles.mmorpg.competence.givre_nova",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/givre_nova"
+      }
+    ]
+  },
+  "competence.givre_lance": {
+    "subtitle": "subtitles.mmorpg.competence.givre_lance",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/givre_lance"
+      }
+    ]
+  },
+  "competence.eclair": {
+    "subtitle": "subtitles.mmorpg.competence.eclair",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/eclair"
+      }
+    ]
+  },
+  "competence.teleport": {
+    "subtitle": "subtitles.mmorpg.competence.teleport",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/teleport"
+      }
+    ]
+  },
+  "competence.mana_bouclier": {
+    "subtitle": "subtitles.mmorpg.competence.mana_bouclier",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/mana_bouclier"
+      }
+    ]
+  },
+  "competence.meteore_appel": {
+    "subtitle": "subtitles.mmorpg.competence.meteore_appel",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/meteore_appel"
+      }
+    ]
+  },
+  "competence.meteore_impact": {
+    "subtitle": "subtitles.mmorpg.competence.meteore_impact",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/meteore_impact"
+      }
+    ]
+  },
+  "competence.souffle_dragon": {
+    "subtitle": "subtitles.mmorpg.competence.souffle_dragon",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/souffle_dragon"
+      }
+    ]
+  },
+  "competence.implosion": {
+    "subtitle": "subtitles.mmorpg.competence.implosion",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/implosion"
+      }
+    ]
+  },
+  "competence.meditation": {
+    "subtitle": "subtitles.mmorpg.competence.meditation",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/meditation"
+      }
+    ]
+  },
+  "competence.invocation": {
+    "subtitle": "subtitles.mmorpg.competence.invocation",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/invocation"
+      }
+    ]
+  },
+  "competence.arc_tension": {
+    "subtitle": "subtitles.mmorpg.competence.arc_tension",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/arc_tension"
+      }
+    ]
+  },
+  "competence.arc_tir": {
+    "subtitle": "subtitles.mmorpg.competence.arc_tir",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/arc_tir"
+      }
+    ]
+  },
+  "competence.fleche_impact": {
+    "subtitle": "subtitles.mmorpg.competence.fleche_impact",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/fleche_impact"
+      }
+    ]
+  },
+  "competence.pluie_fleches": {
+    "subtitle": "subtitles.mmorpg.competence.pluie_fleches",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/pluie_fleches"
+      }
+    ]
+  },
+  "competence.explosion_petite": {
+    "subtitle": "subtitles.mmorpg.competence.explosion_petite",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/explosion_petite"
+      }
+    ]
+  },
+  "competence.tempete": {
+    "subtitle": "subtitles.mmorpg.competence.tempete",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/tempete"
+      }
+    ]
+  },
+  "competence.saut": {
+    "subtitle": "subtitles.mmorpg.competence.saut",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/saut"
+      }
+    ]
+  },
+  "competence.esquive": {
+    "subtitle": "subtitles.mmorpg.competence.esquive",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/esquive"
+      }
+    ]
+  },
+  "competence.pas_leger": {
+    "subtitle": "subtitles.mmorpg.competence.pas_leger",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/pas_leger"
+      }
+    ]
+  },
+  "competence.entrave": {
+    "subtitle": "subtitles.mmorpg.competence.entrave",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/entrave"
+      }
+    ]
+  },
+  "competence.recul": {
+    "subtitle": "subtitles.mmorpg.competence.recul",
+    "sounds": [
+      {
+        "name": "mmorpg:competence/recul"
+      }
+    ]
   }
 }

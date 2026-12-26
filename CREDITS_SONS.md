@@ -31,13 +31,14 @@ Les effets sonores d'Aeloria (`src/main/resources/assets/mmorpg/sounds/sfx/`) so
 
 ## Sons des monstres
 
-Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d'OpenGameArt.org. Aucune attribution n'est exigee.
+Les sons des monstres (`sounds/<monstre>/`) et des competences (`sounds/competence/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d'OpenGameArt.org. Aucune attribution n'est exigee.
 
 - **80 CC0 creature SFX** — rubberduck — <https://opengameart.org/content/80-cc0-creature-sfx>
 - **80 CC0 creture SFX #2** — rubberduck — <https://opengameart.org/content/80-cc0-creture-sfx-2>
 - **Monster Sound Effects Pack** — Ogrebane — <https://opengameart.org/content/monster-sound-effects-pack>
 - **Monster Sound Effects 2** — Ogrebane — <https://opengameart.org/content/monster-sound-effects-2>
 - **Monster Sound Pack, Volume 1** — Ogrebane — <https://opengameart.org/content/monster-sound-pack-volume-1>
+- **CC0 Deep Monster Roar** — trazzz123 — <https://opengameart.org/content/cc0-deep-monster-roar>
 - **16 Monster Growls** — StarNinjas — <https://opengameart.org/content/16-monster-growls>
 - **Dog Growl** — bonebrah — <https://opengameart.org/content/dog-growl>
 - **Dog Snarl Grunt Grumble** — qubodup — <https://opengameart.org/content/dog-snarl-grunt-grumble>
@@ -71,8 +72,14 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Water Splash and sand footsteps** — Peludo — <https://opengameart.org/content/water-splash-and-sand-footsteps>
 - **Fantozzi's Footsteps (Grass/Sand & Stone)** — qubodup — <https://opengameart.org/content/fantozzis-footsteps-grasssand-stone>
 - **Different steps on wood, stone, leaves, gravel and mud** — TinyWorlds — <https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud>
+- **Swishes Sound Pack** — artisticdude — <https://opengameart.org/content/swishes-sound-pack>
+- **Air whoosh** — pyranostudios — <https://opengameart.org/content/air-whoosh>
 - **Goblins Sound Pack** — artisticdude — <https://opengameart.org/content/goblins-sound-pack>
+- **20 Sword Sound Effects (Attacks and Clashes)** — StarNinjas — <https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes>
 - **3 Melee sounds** — remaxim — <https://opengameart.org/content/3-melee-sounds>
+- **80 CC0 RPG SFX** — rubberduck — <https://opengameart.org/content/80-cc0-rpg-sfx>
+- **50 RPG sound effects** — Kenney — <https://opengameart.org/content/50-rpg-sound-effects>
+- **RPG Sound Pack** — artisticdude — <https://opengameart.org/content/rpg-sound-pack>
 - **Electric Buzz** — themightyglider — <https://opengameart.org/content/electric-buzz>
 - **Electricity Game Sound Pack** — faxcorp — <https://opengameart.org/content/electricity-game-sound-pack>
 - **Electricity Sound Effects** — BMacZero — <https://opengameart.org/content/electricity-sound-effects-0>
@@ -84,6 +91,7 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Medieval sound effects - Weapon Textures** — MedicineStorm — <https://opengameart.org/content/medieval-sound-effects-weapon-textures>
 - **Short wind sound** — remaxim — <https://opengameart.org/content/short-wind-sound>
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
+- **100 CC0 SFX** — rubberduck — <https://opengameart.org/content/100-cc0-sfx>
 - **100 CC0 SFX #2** — rubberduck — <https://opengameart.org/content/100-cc0-sfx-2>
 - **Fireplace Sound loop** — PagDev — <https://opengameart.org/content/fireplace-sound-loop>
 - **Fire Crackling** — AntumDeluge — <https://opengameart.org/content/fire-crackling>
@@ -127,3 +135,25 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Camel Groan** — AntumDeluge — <https://opengameart.org/content/camel-groan>
 - **Bird,cricket,frog and mosquito sounds** — Aj_ — <https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds>
 - **Bat Screeches** — AntumDeluge — <https://opengameart.org/content/bat-screeches>
+- **Magic Spell SFX** — JaggedStone — <https://opengameart.org/content/magic-spell-sfx>
+- **Energy Drain** — qubodup — <https://opengameart.org/content/energy-drain>
+- **Teleport Spell** — Ogrebane — <https://opengameart.org/content/teleport-spell>
+- **Cure Magic** — Someoneman — <https://opengameart.org/content/cure-magic>
+- **Flight or spell sound** — pauliuw — <https://opengameart.org/content/flight-or-spell-sound>
+- **Portal sound** — IgnasD — <https://opengameart.org/content/portal-sound>
+- **10 Impact/Shield Blocks** — StarNinjas — <https://opengameart.org/content/10-impactshield-blocks>
+- **War Horns** — Eldritch Grim — <https://opengameart.org/content/war-horns>
+- **Pleasing Bell Sound Effect** — Spring Spring — <https://opengameart.org/content/pleasing-bell-sound-effect>
+- **Wind Chimes** — pmiller — <https://opengameart.org/content/wind-chimes>
+- **grunts of male death and pain** — thebardofblasphemy — <https://opengameart.org/content/grunts-male-death-and-pain>
+- **Jump Landing** — Macro — <https://opengameart.org/content/jump-landing>
+- **Misc SFX Pack** — Timopy — <https://opengameart.org/content/misc-sfx-pack>
+- **Magic Words + Healing Sound Effect** — Spring Spring — <https://opengameart.org/content/magic-words-healing-sound-effect>
+- **Spell sounds** — HaelDB — <https://opengameart.org/content/spell-sounds>
+- **Earth Element Magic Spell** — qubodup — <https://opengameart.org/content/earth-element-magic-spell>
+- **Atmospheric Interaction Sound Pack** — qubodup — <https://opengameart.org/content/atmospheric-interaction-sound-pack>
+- **25 CC0 bang / firework SFX** — rubberduck — <https://opengameart.org/content/25-cc0-bang-firework-sfx>
+- **Fantasy Sound Effects (Tinysized SFX)** — Vehicle — <https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx>
+- **Light Sabre Sounds** — aquinn — <https://opengameart.org/content/light-sabre-sounds>
+- **Synthesized explosion** — qubodup — <https://opengameart.org/content/synthesized-explosion>
+- **Random SFX** — Écrivain — <https://opengameart.org/content/random-sfx>

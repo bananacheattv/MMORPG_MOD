@@ -39,6 +39,9 @@ public class SkillFxEntity extends Entity {
         this.noPhysics = true;
     }
 
+    /** Ticks gardes apres la fin de l'effet pour laisser retomber fumee, poussiere et debris (rendu client). */
+    public static final int LINGER = 24;
+
     public static SkillFxEntity create(ServerLevel level, FxKind kind, Vec3 pos, double radius, int color, int life) {
         SkillFxEntity e = new SkillFxEntity(com.mmorpg.registry.ModEntities.SKILL_FX.get(), level);
         e.setPos(pos.x, pos.y, pos.z);
@@ -138,7 +141,7 @@ public class SkillFxEntity extends Entity {
                 return;
             }
         }
-        if (!this.level().isClientSide() && this.tickCount > life()) this.discard();
+        if (!this.level().isClientSide() && this.tickCount > life() + LINGER) this.discard();
     }
 
     @Override

@@ -40,7 +40,7 @@ public class MountEntity extends Horse {
     private int allyLife;
     private double allyDamage;
     private double allyRange;
-    private int allyCooldown;
+    private int allyCooldown, allyBites;
     public boolean isAllyOf(Player p) { return allyOwner != null && allyOwner.equals(p.getUUID()); }
     public void setupAlly(ServerPlayer owner, double damage, int ticks, double range) {
         allyOwner = owner.getUUID(); allyDamage = damage; allyLife = ticks; allyRange = range;
@@ -68,7 +68,9 @@ public class MountEntity extends Horse {
                 allyCooldown = 20;
                 swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT);
                 com.mmorpg.combat.RpgCombat.playerHit(owner, best, allyDamage, false);
-                playSound(com.mmorpg.registry.ModSounds.GROWL.get(), 1f, 1f);
+                // morsure : choc a chaque coup, rugissement seulement un coup sur trois (sinon il couvre tout)
+                com.mmorpg.skill.SkillSounds.at(sl, best.position().add(0, 1, 0), "impact_lame", 0.7f, 0.85f);
+                if (++allyBites % 3 == 1) playSound(com.mmorpg.registry.ModSounds.GROWL.get(), 0.7f, 0.9f + getRandom().nextFloat() * 0.2f);
             }
         } else if (distanceToSqr(owner) > 16) {
             getNavigation().moveTo(owner, 1.2);

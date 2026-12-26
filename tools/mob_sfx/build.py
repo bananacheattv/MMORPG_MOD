@@ -16,8 +16,9 @@ import feu  # noqa: E402
 import gobelin  # noqa: E402
 import glace  # noqa: E402
 import gobelin_bis  # noqa: E402
+import competences  # noqa: E402
 
-MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS}
+MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **competences.MOBS}
 
 
 def main(names):

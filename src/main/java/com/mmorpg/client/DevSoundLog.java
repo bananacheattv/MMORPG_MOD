@@ -42,7 +42,8 @@ public final class DevSoundLog {
         if (s.getSound() == null) return;
         Camera cam = mc.gameRenderer.mainCamera();
         var c = cam.position();
-        MMORPG.LOGGER.info(String.format(Locale.ROOT, "[SNDLOG] %d %s %.3f %.3f %.2f %.2f %.2f %.1f %s %.2f %.2f %.2f", tick,
+        MMORPG.LOGGER.info(String.format(Locale.ROOT, "[SNDLOG] %d %s %.3f %.3f %.2f %.2f %.2f %.1f %s %.2f %.2f %.2f",
+                DevAnimShowcase.frameIndex() >= 0 ? DevAnimShowcase.frameIndex() : tick,
                 s.getSound().getLocation(), s.getVolume(), s.getPitch(), s.getX(), s.getY(), s.getZ(), range,
                 s.isRelative() ? "rel" : "abs", c.x, c.y, c.z));
     }

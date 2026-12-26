@@ -51,6 +51,11 @@ PAGES = [
     '4-dry-snow-steps', '41-snow-shoe-steps', '9-wet-snow-steps', 'walking-on-snow-sound', 'freeze-spell-0', 'ice-breakingshattering',
     'ice-spells', '25-sounds-from-avalanche-minigame', 'mild-wind-background-noise', 'space-winds', 'low-rumbling', 'horse-trotting',
     'camel-groan', 'birdcricketfrog-and-mosquito-sounds', 'bat-screeches',
+    # competences du joueur (sorts, chocs d'armes, bouclier, soins, teleportation, terre, electricite)
+    'magic-spell-sfx', 'energy-drain', 'teleport-spell', 'cure-magic', 'flight-or-spell-sound', 'portal-sound', '10-impactshield-blocks',
+    'war-horns', 'pleasing-bell-sound-effect', 'wind-chimes', 'grunts-male-death-and-pain', 'jump-landing', 'misc-sfx-pack',
+    'magic-words-healing-sound-effect', 'spell-sounds', 'earth-element-magic-spell', 'atmospheric-interaction-sound-pack',
+    '25-cc0-bang-firework-sfx', 'fantasy-sound-effects-tinysized-sfx', 'light-sabre-sounds', 'synthesized-explosion', 'random-sfx',
 ]
 SECTION = '## Sons des monstres'
 
@@ -100,7 +105,7 @@ def write_credits(credits):
     path = os.path.join(ROOT, 'CREDITS_SONS.md')
     text = open(path, encoding='utf-8').read() if os.path.exists(path) else '# Sources des effets sonores\n'
     text = text.split('\n' + SECTION)[0].rstrip('\n') + '\n\n'
-    text += (SECTION + '\n\nLes sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, '
+    text += (SECTION + '\n\nLes sons des monstres (`sounds/<monstre>/`) et des competences (`sounds/competence/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, '
              'filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d\'OpenGameArt.org. Aucune attribution n\'est exigee.\n\n')
     for title, author, url in credits:
         text += f'- **{title}** — {author} — <{url}>\n'
