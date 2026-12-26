@@ -85,3 +85,11 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
 - **100 CC0 SFX** — rubberduck — <https://opengameart.org/content/100-cc0-sfx>
 - **100 CC0 SFX #2** — rubberduck — <https://opengameart.org/content/100-cc0-sfx-2>
+- **3 dark magic spells** — qubodup — <https://opengameart.org/content/3-dark-magic-spells>
+- **Energy Drain** — qubodup — <https://opengameart.org/content/energy-drain>
+- **Catching fire** — themightyglider — <https://opengameart.org/content/catching-fire>
+- **Fire Crackling** — AntumDeluge — <https://opengameart.org/content/fire-crackling>
+- **Teleport Spell** — Ogrebane — <https://opengameart.org/content/teleport-spell>
+- **4 Space / Portal Sounds** — Écrivain — <https://opengameart.org/content/4-space-portal-sounds>
+- **Portal sound** — IgnasD — <https://opengameart.org/content/portal-sound>
+- **Rumbling Sound Effects** — bretbernhoft — <https://opengameart.org/content/rumbling-sound-effects>

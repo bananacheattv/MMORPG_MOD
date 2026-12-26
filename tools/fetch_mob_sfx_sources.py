@@ -38,6 +38,12 @@ PAGES = [
     'goblins-sound-pack', 'goblin-cackle', 'goblin-scream', 'goblin-death', 'goblin-breathing', '20-sword-sound-effects-attacks-and-clashes',
     '3-melee-sounds', '80-cc0-rpg-sfx', '50-rpg-sound-effects', 'rpg-sound-pack', 'archers-shooting', 'arrow-hit-twang', 'bow-arrow-shot',
     'fleshy-fight-sounds', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
+    # famille de l'End : magie du neant, feu, portails, cristaux, roche
+    '3-dark-magic-spells', '8-magic-attacks', 'magic-sfx-sample', 'energy-drain', 'fire-evil-spell', 'catching-fire', 'fire-crackling',
+    'teleport-spell', '4-space-portal-sounds', 'portal-sound', 'crystal-voices', 'magic-smite', 'magic-missiles', 'big-monster-moan',
+    'space-creature-sfx-pack', 'rumbling-sound-effects', 'earth-element-magic-spell', 'torch-fire-spell', 'synthesized-fire-sound-effect',
+    'shimmer-glitter-magic', 'explosions-4', 'scary-echoey-horn-esque-sound', 'time-magic', 'gravity-inverter', 'dreamscape-drone',
+    '4-atmospheric-ghostly-loops', 'spell-4-fire', 'flare-ignition', 'wall-impact',
 ]
 SECTION = '## Sons des monstres'
 
