@@ -1,6 +1,12 @@
-# Phase 4 : Aeloria Sanctuary (spawn 500 x 500)
+# Aeloria Sanctuary (spawn 500 x 500) — refait avec Moxel (26/12)
 
-Généré par `python tools/aeloria_worlds/sanctuary.py DOSSIER_MONDE` (écrit r.-1.-1, r.0.-1, r.-1.0, r.0.0 de l'overworld, ~11 s).
+Généré par `python tools/aeloria_worlds/sanctuary.py DOSSIER_MONDE` (écrit r.-1.-1, r.0.-1, r.-1.0, r.0.0 de l'overworld, ~15 s).
+
+## Méthode Moxel
+- Chaque zone est un script de construction JS : `tools/aeloria_worlds/moxel/zones/*.js`, avec la bibliothèque commune `moxel/lib.js` (toits, tours, maisons à colombages, arbres, fontaines, matériaux mélangés).
+- Le même script tourne dans Moxel (`run_script`, carte Moxel « aeloria-sanctuary », bibliothèques `aeloria` + `aeloria_fix`) pour l'aperçu, et en local (`node moxel/run.cjs`) pour le monde : tout le hasard est haché par position, donc les blocs sont identiques.
+- `gen/moxel.py` estampille le résultat dans le terrain (cache `.cache_moxel/`). Les exports Moxel (lien moxel.gg) ne sont pas nécessaires.
+- Terrain : cuvette verte, montagnes de bord boisées (plus de terrasses). Château sur un plateau à y 82, grand escalier vers la place (y 70).
 Monde indépendant : X/Z −250..249, bordure 500 centrée (0, 0), spawn (0, 71, 40). Implantation unique : `plan.SANCTUARY` (`python plan.py` → PASS, quartiers hors de la ceinture de montagnes de 34 blocs).
 
 ## Zones
@@ -37,18 +43,18 @@ Les portails ne téléportent pas encore : le bloc `mmorpg:teleporteur` est une 
 
 | Rôle | x | y | z |
 |---|---|---|---|
-| Souverain d'Aeloria (salle du trone) | 0 | 83 | -187 |
+| Souverain d'Aeloria (salle du trone) | 0 | 86 | -186 |
 | Garde du chatelet | 4 | 83 | -80 |
 | Banque (suggestion) | 30 | 71 | -30 |
 | Hotel des ventes (suggestion) | -30 | 71 | -30 |
 | Maitre de la guilde | -140 | 71 | -33 |
-| Tableau des quetes | -140 | 71 | -10 |
+| Tableau des quetes | -140 | 71 | -8 |
 | Instructeur d'entrainement | -140 | 71 | 45 |
-| Gardien du sanctuaire (autel) | 0 | 72 | 135 |
-| Crieur de la grande place | 6 | 71 | 20 |
+| Gardien du sanctuaire (autel) | 0 | 73 | 132 |
+| Crieur de la grande place | 6 | 73 | 20 |
 | Capitaine de la caserne | 160 | 71 | -167 |
-| Orateur de l'amphitheatre | -160 | 72 | -113 |
-| Jardinier | 160 | 72 | 144 |
+| Orateur de l'amphitheatre | -160 | 74 | -113 |
+| Jardinier | 160 | 71 | 136 |
 | Marchand de la halle 1 | 132 | 71 | 3 |
 | Marchand de la halle 2 | 140 | 71 | 3 |
 | Marchand de la halle 3 | 148 | 71 | 3 |
@@ -62,8 +68,8 @@ Les portails ne téléportent pas encore : le bloc `mmorpg:teleporteur` est une 
 | Passeur du portail Starting Lands | 53 | 71 | 110 |
 | Passeur du portail Crown Pass | 0 | 71 | 201 |
 
-## Test
+## Test (26/12, version Moxel)
 
-- Serveur NeoForge 26.3.0.39-beta : 1024 tronçons chargés, 0 erreur de bloc ; 290 états de blocs vérifiés (jar client + mod), 30 blocs mmorpg.
-- Client (Xvfb + Mesa) : 11 captures (project-files mondes/phase4).
+- Serveur NeoForge 26.3.0.39-beta : 1024 tronçons chargés, 0 erreur ; 437 états de blocs vérifiés (jar client), 0 bloc mmorpg.
+- Client (Xvfb + Mesa) : captures dans project-files mondes/moxel_spawn.
 - Aucune créature posée.

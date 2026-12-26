@@ -1,0 +1,21 @@
+{
+ "monde": "The Shattered Realms",
+ "x": [
+  -2500,
+  2499
+ ],
+ "z": [
+  -2500,
+  2499
+ ],
+ "tuiles": 100,
+ "blocs_lieux": 3475382,
+ "blocs_mmorpg": [
+  "mmorpg:cristal_arcane"
+ ],
+ "spawn": [
+  0,
+  74,
+  30
+ ]
+}
