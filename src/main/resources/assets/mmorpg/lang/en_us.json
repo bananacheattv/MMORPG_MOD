@@ -1108,5 +1108,18 @@
   "subtitles.mmorpg.vautros.impact": "A bone feather sticks",
   "subtitles.mmorpg.vautros.tempete": "A sandstorm rises",
   "subtitles.mmorpg.vautros.mort": "Vautros crashes",
-  "subtitles.mmorpg.vautros.ambiance": "Vautros creaks"
+  "subtitles.mmorpg.vautros.ambiance": "Vautros creaks",
+  "entity.mmorpg.embaumos": "Embaumos",
+  "item.mmorpg.embaumos_spawn_egg": "Embaumos Spawn Egg",
+  "subtitles.mmorpg.embaumos.crosse": "Embaumos swings its crook",
+  "subtitles.mmorpg.embaumos.bandelettes": "Bandages lash out",
+  "subtitles.mmorpg.embaumos.entrave": "Bandages bind",
+  "subtitles.mmorpg.embaumos.jarre": "Embaumos throws a canopic jar",
+  "subtitles.mmorpg.embaumos.eclat": "A canopic jar shatters",
+  "subtitles.mmorpg.embaumos.rituel": "Embaumos chants",
+  "subtitles.mmorpg.embaumos.soin": "Bones mend",
+  "subtitles.mmorpg.embaumos.pas": "Linen robes drag",
+  "subtitles.mmorpg.embaumos.cri": "Embaumos moans",
+  "subtitles.mmorpg.embaumos.mort": "Embaumos unravels",
+  "subtitles.mmorpg.embaumos.ambiance": "Embaumos murmurs"
 }

@@ -29,6 +29,8 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
     private static final Identifier ARROW = MMORPG.id("textures/entity/sablarcos/fleche.png");
     private static final Identifier WALL = MMORPG.id("textures/entity/vautros/paroi.png");
     private static final Identifier SPIRAL = MMORPG.id("textures/entity/vautros/spirale.png");
+    private static final Identifier GLYPHS = MMORPG.id("textures/entity/embaumos/glyphes.png");
+    private static final Identifier CLOUD = MMORPG.id("textures/entity/embaumos/nuage.png");
     private static final Identifier POOL = MMORPG.id("textures/entity/scorpios/flaque.png");
     private static final int SOUL = 0x3CC9BB, PALE = 0x8AF0E2, VENOM = 0x62D06A;
 
@@ -67,6 +69,8 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
         else if (s.kind == BoneHazardEntity.ARROW_RAIN) rain(s, ps, out);
         else if (s.kind == BoneHazardEntity.VENOM_POOL) pool(s, ps, out);
         else if (s.kind == BoneHazardEntity.SANDSTORM) storm(s, ps, out);
+        else if (s.kind == BoneHazardEntity.CURSE) curse(s, ps, out);
+        else if (s.kind == BoneHazardEntity.RITUAL) ritual(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -131,6 +135,37 @@ public class BoneHazardRenderer extends EntityRenderer<BoneHazardEntity, BoneHaz
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.2F, 0, FxDraw.col(0xD6A76A, 0.25F * a)));
+    }
+
+    /** Nuage maudit : volutes sombres qui tournent lentement en sens contraires, lueur violacee qui palpite. */
+    private void curse(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F), r = s.radius * (0.4F + 0.6F * grow);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CLOUD), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.02F, FxDraw.colA(0xFFFFFF, 0.85F * fade));
+            FxDraw.ground(b, p, 0, 0.3F, 0, r * 0.85F, -t * 0.03F + 2.0F, FxDraw.colA(0xFFFFFF, 0.45F * fade));
+            FxDraw.ground(b, p, 0, 0.6F, 0, r * 0.6F, t * 0.04F + 4.0F, FxDraw.colA(0xFFFFFF, 0.25F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.1F, 0, FxDraw.col(0x6A4C8C, (0.25F + 0.1F * Mth.sin(t * 0.3F)) * fade)));
+    }
+
+    /** Cercle du rituel : glyphes d'ame qui s'allument en tournant, anneau interieur a contresens, mur d'ame qui jaillit au
+     *  paroxysme puis tout s'eteint. */
+    private void ritual(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F), r = s.radius * grow;
+        float flare = Mth.clamp(1.0F - Math.abs(t - BoneHazardEntity.RITUAL_FLARE) / 6.0F, 0.0F, 1.0F);
+        float a = (0.55F + 0.45F * flare) * fade;
+        out.submitCustomGeometry(ps, FxDraw.additive(GLYPHS), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.04F, 0, r, t * 0.03F, FxDraw.col(0xFFFFFF, a));
+            FxDraw.ground(b, p, 0, 0.05F, 0, r * 0.55F, -t * 0.06F, FxDraw.col(SOUL, 0.7F * a));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.15F, 0, FxDraw.col(SOUL, (0.2F + 0.5F * flare) * fade)));
+        if (flare > 0.01F)
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, 2.2F * flare, 32, t * 0.08F, FxDraw.col(PALE, 0.7F * flare * fade)));
     }
 
     private void howl(State s, PoseStack ps, SubmitNodeCollector out) {

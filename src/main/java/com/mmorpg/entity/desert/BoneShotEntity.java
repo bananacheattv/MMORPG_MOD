@@ -36,7 +36,11 @@ public class BoneShotEntity extends ThrowableProjectile {
     public static final double VENOM_GRAVITY = 0.04;
     /** Plume d'os du Vautros : rapide, legere chute. */
     public static final int FEATHER = 4;
-    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY, 0.008};
+    /** Bandelette de l'Embaumos : sans gravite, entrave la cible touchee. */
+    public static final int BANDAGE = 5;
+    /** Vase canope de l'Embaumos : en cloche, eclate en nuage maudit ({@link BoneHazardEntity#CURSE}). */
+    public static final int JAR = 6;
+    private static final double[] GRAVITY = {0.012, 0.0, 0.0, VENOM_GRAVITY, 0.008, 0.0, VENOM_GRAVITY};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(BoneShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -98,6 +102,13 @@ public class BoneShotEntity extends ThrowableProjectile {
         else target.hurt(this.damageSources().magic(), 3.0F);
         Vec3 c = result.getLocation();
         if (kind() == VENOM) target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), this);
+        if (kind() == BANDAGE) {                                   // entrave : presque immobile
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 45, 5), this);
+            target.setDeltaMovement(target.getDeltaMovement().multiply(0.1, 1.0, 0.1));
+            target.needsSync = true;
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), DesertFamilyRegistry.SND_EMB_BIND.get(), SoundSource.HOSTILE, 1.2F, 1.0F);
+            level.sendParticles(DesertFamilyRegistry.SOUL_WISP.get(), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 8, 0.3, 0.5, 0.3, 0.02);
+        }
         if (kind() == SOUL_ARROW) {
             pierced.add(target.getId());
             Vec3 v = getDeltaMovement().normalize().scale(0.8);
@@ -118,6 +129,11 @@ public class BoneShotEntity extends ThrowableProjectile {
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 c = result.getLocation();
+        if (kind() == JAR) {
+            shatter(level, result);
+            this.discard();
+            return;
+        }
         if (kind() == VENOM) {
             splash(level, result);
             this.discard();
@@ -131,6 +147,21 @@ public class BoneShotEntity extends ThrowableProjectile {
             level.sendParticles(DesertFamilyRegistry.SAND_PUFF.get(), c.x, c.y + 0.05, c.z, 4, 0.1, 0.02, 0.1, 0.02);
         level.sendParticles(DesertFamilyRegistry.SOUL_WISP.get(), c.x, c.y + 0.05, c.z, kind() == SOUL_ARROW ? 12 : 2, 0.1, 0.1, 0.1, 0.05);
         this.discard();
+    }
+
+    /** Le vase canope se brise : eclats, poussiere maudite et nuage au sol sous le point d'impact. */
+    private void shatter(ServerLevel level, HitResult result) {
+        Vec3 c = result.getLocation();
+        level.playSound(null, c.x, c.y, c.z, DesertFamilyRegistry.SND_EMB_SHATTER.get(), SoundSource.HOSTILE, 1.2F, 0.9F + random.nextFloat() * 0.2F);
+        level.sendParticles(DesertFamilyRegistry.BONE_CHIP.get(), c.x, c.y + 0.2, c.z, 10, 0.1, 0.1, 0.1, 0.15);
+        level.sendParticles(DesertFamilyRegistry.CURSE_DUST.get(), c.x, c.y + 0.3, c.z, 20, 0.4, 0.2, 0.4, 0.06);
+        net.minecraft.world.phys.BlockHitResult down = level.clip(new net.minecraft.world.level.ClipContext(c.add(0, 0.5, 0), c.add(0, -5.0, 0),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+        double y = down.getType() == HitResult.Type.BLOCK ? down.getLocation().y : c.y;
+        BoneHazardEntity h = new BoneHazardEntity(DesertFamilyRegistry.BONE_HAZARD.get(), level);
+        h.setup(getOwner() instanceof LivingEntity o ? o : null, BoneHazardEntity.CURSE, 2.6F, BoneHazardEntity.CURSE_TICKS, 0.2);
+        h.setPos(c.x, y + 0.02, c.z);
+        level.addFreshEntity(h);
     }
 
     /** Le glob eclate : gerbe de gouttes et flaque de venin posee sur le sol sous le point d'impact. */

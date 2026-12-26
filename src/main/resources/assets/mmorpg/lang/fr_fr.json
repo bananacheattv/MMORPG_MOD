@@ -1108,5 +1108,18 @@
   "subtitles.mmorpg.vautros.impact": "Une plume d'os se plante",
   "subtitles.mmorpg.vautros.tempete": "Une tempête de sable se lève",
   "subtitles.mmorpg.vautros.mort": "Le Vautros s'abat",
-  "subtitles.mmorpg.vautros.ambiance": "Le Vautros grince"
+  "subtitles.mmorpg.vautros.ambiance": "Le Vautros grince",
+  "entity.mmorpg.embaumos": "Embaumos",
+  "item.mmorpg.embaumos_spawn_egg": "Œuf d'apparition de Embaumos",
+  "subtitles.mmorpg.embaumos.crosse": "L'Embaumos frappe de sa crosse",
+  "subtitles.mmorpg.embaumos.bandelettes": "Des bandelettes fusent",
+  "subtitles.mmorpg.embaumos.entrave": "Des bandelettes enserrent",
+  "subtitles.mmorpg.embaumos.jarre": "L'Embaumos lance un vase canope",
+  "subtitles.mmorpg.embaumos.eclat": "Un vase canope se brise",
+  "subtitles.mmorpg.embaumos.rituel": "L'Embaumos psalmodie",
+  "subtitles.mmorpg.embaumos.soin": "Les os se ressoudent",
+  "subtitles.mmorpg.embaumos.pas": "Une robe de lin traîne",
+  "subtitles.mmorpg.embaumos.cri": "L'Embaumos gémit",
+  "subtitles.mmorpg.embaumos.mort": "L'Embaumos se défait",
+  "subtitles.mmorpg.embaumos.ambiance": "L'Embaumos murmure"
 }
