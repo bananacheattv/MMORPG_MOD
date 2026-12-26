@@ -170,7 +170,60 @@ def gobelin_surineur():
         save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.25)
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur}
+def gobelin_archer():
+    rng = np.random.default_rng(31)
+    m = 'gobelin_archer'
+    # bander : corde qui grince en se tendant (bois qui craque + friction montante)
+    d = 0.7
+    n = int(d * SR)
+    t = t_(d)
+    creak = np.sin(2 * np.pi * np.cumsum(np.linspace(140, 260, n)) / SR) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 38 * t)))
+    fric = bp(rng.standard_normal(n), 900, 3500) * np.linspace(0.1, 0.6, n)
+    save(m, 'bander', (lp(creak, 1200) * 0.4 + fric) * env(n, 0.1, 0.5), rng, wet=0.08)
+    # tir : claquement de corde + sifflement aigu de fleche (2 variantes)
+    for v in range(2):
+        d = 0.6
+        n = int(d * SR)
+        f = rng.uniform(95, 120)
+        twang = np.sin(2 * np.pi * f * t_(d)) * env(n, 0.001, 0.12) + 0.5 * np.sin(2 * np.pi * f * 2.02 * t_(d)) * env(n, 0.001, 0.07)
+        save(m, f'tir{v + 1}', mix(n, (0, twang * 0.9), (0.02, whoosh(rng, 0.4, 2500, 8000, 0.7, 0.2))), rng, wet=0.12)
+    # impact : fleche qui se plante + tintement de cristal (2 variantes)
+    for v in range(2):
+        d = 0.5
+        n = int(d * SR)
+        f = rng.uniform(2600, 3400)
+        chime = (np.sin(2 * np.pi * f * t_(d)) + 0.5 * np.sin(2 * np.pi * f * 2.7 * t_(d))) * env(n, 0.001, 0.15) * 0.35
+        thunk = lp(rng.standard_normal(n), 900) * env(n, 0.0005, 0.02) * 1.5
+        save(m, f'impact{v + 1}', chime + thunk + 0.3 * thud(rng, 140, d, 0.4), rng, wet=0.15)
+    # pluie : nuee de sifflements qui tombent
+    d = 0.9
+    n = int(d * SR)
+    parts = [(rng.uniform(0, 0.45), whoosh(rng, 0.35, 1500, 6000, rng.uniform(0.3, 0.7), 0.6)) for _ in range(7)]
+    save(m, 'pluie', mix(n, *parts), rng, wet=0.2)
+    # saut : souffle + petit cri d'effort
+    d = 0.5
+    n = int(d * SR)
+    save(m, 'saut', mix(n, (0, whoosh(rng, 0.35, 500, 2500, 0.8, 0.3)), (0, voice(rng, 0.2, 460, 560, 0.6, nasal=1.2))), rng)
+    # entrave : cristal qui se fige (accord glace qui monte) + claquement
+    d = 1.0
+    n = int(d * SR)
+    t = t_(d)
+    ice = sum(np.sin(2 * np.pi * f * t * (1 + 0.05 * t)) for f in (1320, 1760, 2210)) * env(n, 0.005, 0.5) * 0.3
+    crack = hp(rng.standard_normal(n), 3000) * env(n, 0.0005, 0.03)
+    save(m, 'entrave', ice + crack + 0.4 * thud(rng, 110, d, 0.4), rng, wet=0.3)
+    for v in range(2):
+        save(m, f'cri{v + 1}', voice(rng, 0.3, rng.uniform(440, 500), rng.uniform(300, 340), 1.0, rough=0.8, nasal=1.2), rng)
+    d = 1.1
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, voice(rng, 0.8, 460, 170, 1.0, rough=1.0, nasal=1.2)), (0.7, wood_knock(rng, 0.5))), rng)
+    for v in range(2):
+        d = 0.8
+        n = int(d * SR)
+        x = cackle(rng, 0.5, 380, 9.0, 0.6) if v == 0 else voice(rng, 0.5, 340, 300, 0.5, rough=0.5, nasal=1.25)
+        save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.25)
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or MOBS):

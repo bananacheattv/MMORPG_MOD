@@ -26,7 +26,15 @@ import java.util.Deque;
 public class GoblinShotEntity extends ThrowableProjectile {
     /** Dague empoisonnee du surineur : tournoie, legere courbe, empoisonne. */
     public static final int DAGGER = 0;
-    private static final double[] GRAVITY = {0.012};
+    /** Fleche de l'archer : tres rapide, presque droite. */
+    public static final int ARROW = 1;
+    /** Fleche de la pluie : tombe du ciel. */
+    public static final int RAIN = 2;
+    /** Fleche entravante : cloue la cible au sol (lenteur extreme). */
+    public static final int SNARE = 3;
+    /** Fleche tiree vers le ciel (pluie) : purement visuelle, ne touche rien. */
+    public static final int FLARE = 4;
+    private static final double[] GRAVITY = {0.012, 0.006, 0.03, 0.008, 0.0};
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(GoblinShotEntity.class, EntityDataSerializers.INT);
     private double damageMult = 0.5;
     private int life;
@@ -35,6 +43,14 @@ public class GoblinShotEntity extends ThrowableProjectile {
 
     public GoblinShotEntity(EntityType<? extends GoblinShotEntity> type, Level level) {
         super(type, level);
+    }
+
+    public static double gravityOf(int kind) {
+        return GRAVITY[Math.min(kind, GRAVITY.length - 1)];
+    }
+
+    public boolean isArrow() {
+        return kind() != DAGGER;
     }
 
     public void setup(LivingEntity owner, int kind, double damageMult) {
@@ -71,12 +87,12 @@ public class GoblinShotEntity extends ThrowableProjectile {
             GoblinFx.shotTick(this);
             return;
         }
-        if (++life > 80) this.discard();
+        if (++life > (kind() == FLARE ? 14 : 80)) this.discard();
     }
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return super.canHitEntity(target) && !(target instanceof GoblinShotEntity) && GoblinCreature.canHurt(getOwner(), target);
+        return kind() != FLARE && super.canHitEntity(target) && !(target instanceof GoblinShotEntity) && GoblinCreature.canHurt(getOwner(), target);
     }
 
     @Override
@@ -85,20 +101,39 @@ public class GoblinShotEntity extends ThrowableProjectile {
         if (getOwner() instanceof LivingEntity owner) RpgCombat.mobHit(owner, target, damageMult);
         else target.hurt(this.damageSources().magic(), 3.0F);
         if (kind() == DAGGER) target.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0), this);
+        if (kind() == SNARE) {
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 45, 5), this);
+            target.setDeltaMovement(0, Math.min(0, target.getDeltaMovement().y), 0);
+            target.needsSync = true;
+            ServerLevel level = (ServerLevel) this.level();
+            level.addFreshEntity(com.mmorpg.entity.SkillFxEntity.create(level, com.mmorpg.entity.FxKind.RING, target.position().add(0, 0.08, 0), 1.3,
+                    GobelinArcherEntity.CRYSTAL, 45));
+            level.addFreshEntity(com.mmorpg.entity.SkillFxEntity.create(level, com.mmorpg.entity.FxKind.MARK, target.position().add(0, target.getBbHeight() + 0.4, 0),
+                    0.6, GobelinArcherEntity.CRYSTAL, 40));
+            SoundEvent snd = GoblinRegistry.SND_ARC_SNARE.get();
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), snd, SoundSource.HOSTILE, 1.1F, 1.0F);
+            GoblinCreature.logSound(snd, 1.1F, 1.0F);
+        }
     }
 
     @Override
     protected void onHit(HitResult result) {
+        if (kind() == FLARE) return;
         super.onHit(result);
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 c = result.getLocation();
-        SoundEvent snd = GoblinRegistry.SND_SUR_IMPACT.get();
+        SoundEvent snd = isArrow() ? GoblinRegistry.SND_ARC_IMPACT.get() : GoblinRegistry.SND_SUR_IMPACT.get();
         float pitch = 0.9F + random.nextFloat() * 0.3F;
-        level.playSound(null, c.x, c.y, c.z, snd, SoundSource.HOSTILE, 0.8F, pitch);
-        GoblinCreature.logSound(snd, 0.8F, pitch);
+        if (kind() != RAIN || random.nextInt(3) == 0) {
+            level.playSound(null, c.x, c.y, c.z, snd, SoundSource.HOSTILE, kind() == RAIN ? 0.5F : 0.8F, pitch);
+            GoblinCreature.logSound(snd, kind() == RAIN ? 0.5F : 0.8F, pitch);
+        }
         if (kind() == DAGGER) {
             level.sendParticles(GoblinRegistry.SHADOW.get(), c.x, c.y + 0.1, c.z, 6, 0.1, 0.1, 0.1, 0.03);
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, c.x, c.y + 0.1, c.z, 4, 0.05, 0.05, 0.05, 0.2);
+        } else {
+            level.sendParticles(GoblinRegistry.SPARK.get(), c.x, c.y + 0.1, c.z, kind() == RAIN ? 3 : 8, 0.1, 0.1, 0.1, 0.06);
+            if (kind() == RAIN) level.sendParticles(GoblinRegistry.DEBRIS.get(), c.x, c.y + 0.1, c.z, 2, 0.1, 0.02, 0.1, 0.12);
         }
         this.discard();
     }
