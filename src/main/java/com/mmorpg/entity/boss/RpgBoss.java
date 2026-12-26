@@ -56,7 +56,7 @@ import java.util.function.Consumer;
  */
 public abstract class RpgBoss extends RpgMonster {
     /** Nombre maximal d'animations par boss. */
-    public static final int MAX_ANIMS = 16;
+    public static final int MAX_ANIMS = 24;
     private static final int EVENT_START = -20;
     private static final int EVENT_STOP = -60;
     private static final EntityDataAccessor<Boolean> ALT_MODE = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.BOOLEAN);

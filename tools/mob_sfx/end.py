@@ -449,5 +449,61 @@ def nihilarque(rng):
         x = layer((0, lp(cut(spectre(3 + v, -6.0), 0, 1.6, 0.2, 0.6), 2200), 0), (0.4, cristal(neant(0.7, 7, False, v), 3400), -12))
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
+    # ---- boss final (26/12) : nouvelles attaques et mecaniques
+    # rayon (3,0 s) : le troisieme oeil se charge (aspiration montante) puis crache un rayon : souffle de feu grave tenu + crepitement
+    charge = swell(glide(cristal(neant(1.0, -2, True, 2)), 0.8, 1.4), 0.9)
+    jet = layer((0, lowshelf(lp(feu(3, 2.0, -8), 2600), 100, 5), 0), (0, lp(cut(region('wind-whoosh-loop/*', 0.1, 2.0), 0, 2.0, 0.05, 0.4), 2000), -6),
+                (0, cristal(neant(1.8, 3, False, 3), 3200), -10))
+    write(m, 'rayon', cut(layer((0, charge, -2), (0.95, jet, 0)), 0, 3.0, 0.01, 0.6), 'attaque')
+    # meteores (1,6 s) : le ciel se dechire : portail spatial a l'endroit, carillon d'etoiles qui monte
+    gems = scatter(rng, 1.2, [cristal(cut(semis(src(RPG + 'item_gem_0%d.ogg' % k), 2), 0, 0.15), 3000) for k in (1, 2, 3, 4)], 10, -12, accel=1.2)
+    x = layer((0, swell(cut(src(SPACE % 1), 0, 1.6, 0.05, 0.5), 1.0), 0), (0.3, gems, 0), (0.6, lp(neant(1.0, -10, False, 1), 2200), -6))
+    write(m, 'meteores', env(x, 0.05, 1.2, 0.4), 'charge')
+    # impact_etoile (2) : une etoile s'ecrase : choc de roche grave, verre, feu qui souffle
+    for v in range(2):
+        x = layer((0, transient(lowshelf(roche('rock_hit_01', -7 - v), 100, 6), 1.5), 0), (0, transient(feu(v, 0.7, -9), 1.3), -3),
+                  (0.02, cut(semis(src('100-cc0-sfx/*/glass_0%d.ogg' % (3 + 2 * v)), -4), 0, 0.5), -8))
+        write(m, f'impact_etoile{v + 1}', cut(x, 0, 1.0, 0.002, 0.4), 'impact')
+    # egide (2,0 s) : l'egide se ferme : grand portail a l'envers qui enfle, cloche de cristal grave, souffle qui tourne
+    x = layer((0, swell(lowshelf(lp(neant(2.0, -12, True, 1), 1800), 100, 5), 1.4), 0), (0.2, cristal(neant(1.6, -3, False, 2), 1800), -6),
+              (0.0, swell(lp(cut(region('wind-whoosh-loop/*', 0.4, 2.0), 0, 2.0, 0.3, 0.6), 1500), 1.2), -6))
+    write(m, 'egide', env(x, 0.1, 1.6, 0.4), 'charge')
+    # egide_coup (2) : un coup glisse sur l'egide : tintement de cristal etouffe
+    for v in range(2):
+        x = layer((0, cristal(cut(semis(src(RPG + 'item_gem_0%d.ogg' % (1 + v)), -6), 0, 0.3), 1600), 0), (0, cut(semis(src(SWORD % (3 + v)), -9), 0, 0.3), -10))
+        write(m, f'egide_coup{v + 1}', cut(x, 0, 0.4, 0.002, 0.2), 'impact')
+    # ancre (1,4 s) : des cristaux surgissent du sol : roche qui se fend, portail montant
+    x = layer((0, lowshelf(roche('rock_breaking_02', -6), 100, 4), 0), (0.1, swell(cristal(neant(1.2, 0, True, 3), 2400), 0.9), -4))
+    write(m, 'ancre', cut(x, 0, 1.4, 0.005, 0.5), 'attaque')
+    # ancre_brisee (1,2 s) : un cristal vole en eclats : verre, pierres, neant qui s'echappe
+    stones = scatter(rng, 0.6, [cut(src(RPG + 'stones_%02d.ogg' % k), 0, 0.15) for k in (1, 2, 3, 4)], 10, -8, accel=0.4)
+    x = layer((0, cut(src('100-cc0-sfx/*/glass_03.ogg'), 0, 0.7), 0), (0.02, cut(semis(src('100-cc0-sfx/*/glass_05.ogg'), -3), 0, 0.6), -3),
+              (0.05, stones, 0), (0.05, cristal(neant(1.0, 2, False, 0)), -6))
+    write(m, 'ancre_brisee', cut(x, 0, 1.2, 0.002, 0.5), 'impact')
+    # effondrement (2,0 s) : le colosse s'ecrase : rugissement de douleur, grosse chute de roche, la cuirasse qui s'ouvre (metal)
+    x = layer((0, cut(sat(semis(src(ROAR), -4), 1.3), 0, 1.0, 0.005, 0.5), 0), (0.45, transient(lowshelf(roche('rock_falling_08', -6), 90, 6), 1.5), 0),
+              (0.5, lp(region('rumbling-sound-effects/rumbling17.wav', 0.0, 1.4), 900), -2), (1.0, cut(semis(src(SWORD % 2), -10), 0, 0.8), -6))
+    write(m, 'effondrement', cut(x, 0, 2.2, 0.005, 0.6), 'impact')
+    # coeur (2) : le coeur est frappe : battement sourd enorme, eclat de neant
+    for v in range(2):
+        x = layer((0, transient(lowshelf(lp(roche('rock_hit_01', -12 + v), 700), 80, 8), 1.6), 0), (0.0, cristal(neant(0.5, 6 + v, False, v + 1), 3000), -6))
+        write(m, f'coeur{v + 1}', cut(x, 0, 0.7, 0.002, 0.3), 'impact')
+    # cataclysme (2,4 s) : tout explose : souffle de feu enorme, drain, roche qui s'effondre partout
+    drain = cut(semis(src('energy-drain/*.ogg'), -8), 0, 1.6, 0.003, 0.6)
+    x = layer((0, transient(feu(4, 1.6, -11), 1.8), 0), (0, drain, -3), (0, lowshelf(roche('rock_breaking_03', -9), 90, 6), -2),
+              (0.3, lp(region('rumbling-sound-effects/rumbling18.wav', 0.0, 2.0), 900), -3))
+    write(m, 'cataclysme', cut(env(x, 0.002, 1.0, 1.0), 0, 2.4), 'impact')
+    # transformation (3,6 s) : il se replie (aspiration immense), puis eclate : rugissement double, explosion de cristal
+    x = layer((0, swell(lowshelf(lp(neant(2.4, -14, True, 0), 1600), 100, 6), 2.0), 0), (0.2, swell(glide(cristal(neant(2.2, -2, True, 2)), 0.7, 1.5), 1.8), -8),
+              (2.35, cut(sat(semis(src(ROAR), -5), 1.4), 0, 1.2, 0.005, 0.6), 0), (2.4, cut(src('100-cc0-sfx/*/glass_03.ogg'), 0, 0.7), -4),
+              (2.4, transient(feu(5, 1.0, -10), 1.6), -3))
+    write(m, 'transformation', cut(x, 0, 3.6, 0.01, 0.8), 'voix')
+    # ultime (3,4 s) : les etoiles convergent (vent et carillon qui montent) puis la glaive s'abat : choc titanesque
+    gems2 = scatter(rng, 2.0, [cristal(cut(semis(src(RPG + 'item_gem_0%d.ogg' % k), 0), 0, 0.15), 3000) for k in (1, 2, 3, 4)], 16, -14, accel=2.0)
+    x = layer((0, swell(lp(cut(region('wind-whoosh-loop/*', 0.0, 2.6), 0, 2.6, 0.3, 0.2), 2200), 2.2), -2), (0.4, gems2, 0),
+              (0.2, swell(glide(neant(2.3, -6, True, 1), 0.8, 1.3), 2.1), -6),
+              (2.55, transient(lowshelf(roche('rock_breaking_02', -9), 90, 7), 1.7), 0), (2.55, transient(feu(6, 0.8, -10), 1.5), -3))
+    write(m, 'ultime', cut(x, 0, 3.4, 0.01, 0.6), 'impact')
+
 
 MOBS['nihilarque'] = nihilarque

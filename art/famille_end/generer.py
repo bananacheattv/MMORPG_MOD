@@ -92,7 +92,8 @@ def main(key, gifs=True):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, nom), 'w', encoding='utf-8', newline='\n') as f:
             f.write(code)
-    ressources(key, mod)
+    if getattr(mod, 'RESSOURCES', True):
+        ressources(key, mod)
     print(f'{key}: {sub}')
 
 
