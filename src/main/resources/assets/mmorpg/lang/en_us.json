@@ -1351,5 +1351,17 @@
   "subtitles.mmorpg.hermigel.pas": "Small paws patter in the snow",
   "subtitles.mmorpg.hermigel.cri": "Hermigel yelps",
   "subtitles.mmorpg.hermigel.mort": "Hermigel collapses",
-  "subtitles.mmorpg.hermigel.ambiance": "Hermigel squeaks"
+  "subtitles.mmorpg.hermigel.ambiance": "Hermigel squeaks",
+  "entity.mmorpg.harfangel": "Harfangel",
+  "item.mmorpg.harfangel_spawn_egg": "Harfangel Spawn Egg",
+  "subtitles.mmorpg.harfangel.battement": "Wings flap",
+  "subtitles.mmorpg.harfangel.hululement": "Harfangel hoots",
+  "subtitles.mmorpg.harfangel.pique": "Harfangel dives",
+  "subtitles.mmorpg.harfangel.serres": "Ice talons strike",
+  "subtitles.mmorpg.harfangel.bourrasque": "A snow gust blows",
+  "subtitles.mmorpg.harfangel.regard": "Harfangel's eyes flare",
+  "subtitles.mmorpg.harfangel.gel": "Something is frozen solid",
+  "subtitles.mmorpg.harfangel.cri": "Harfangel screeches",
+  "subtitles.mmorpg.harfangel.mort": "Harfangel crashes",
+  "subtitles.mmorpg.harfangel.ambiance": "Harfangel hoots softly"
 }

@@ -340,3 +340,77 @@ def hermigel(rng):
 
 
 MOBS['hermigel'] = hermigel
+
+
+# ------------------------------------------------------------------------------------------------ Harfangel
+
+OWL = 'birdcricketfrog-and-mosquito-sounds/birdNight.ogg'
+FLAPS = 'large-wings-flap/wings_flap_large/wings_flap_large.flac'
+
+
+def hoot(st=-15.0, dur=0.6):
+    """Hululement : cri d'oiseau de nuit reel descendu d'une octave et plus, adouci (ton rond de chouette)."""
+    x = semis(src(OWL), st)
+    return lp(cut(x, 0.0, dur, 0.03, dur * 0.45), 2200)
+
+
+def screech(i=0, st=0.0, dur=0.6):
+    """Cri de rapace : imitation de vautour reelle, eclaircie."""
+    x = semis(src('vulture-imitation/vulture-1.wav'), st)
+    return hp(cut(x, 0.05 + i * 0.25, dur, 0.01, dur * 0.4), 500)
+
+
+def harfangel(rng):
+    m = 'harfangel'
+    # battement (4) : grandes ailes feutrees (vol silencieux : battement etouffe, peu de claquement)
+    for v in range(4):
+        x = lp(hit(FLAPS, v, maxlen=0.45, delta=0.1), 2600)
+        write(m, f'battement{v + 1}', layer((0, x, 0), (0.02, cut(snow_step(v), 0, 0.08), -20)), 'detail')
+
+    # hululement (2) : deux notes graves, la seconde plus longue
+    for v in range(2):
+        x = layer((0, hoot(-15 - v, 0.35), 0), (0.45, hoot(-16 - v, 0.6), -1), (0.3, lp(gust(2.0 + v, 0.6), 800), -22))
+        write(m, f'hululement{v + 1}', x, 'voix')
+
+    # pique : l'air siffle sur les ailes repliees, de plus en plus fort
+    x = layer((0, env(hp(region(WIND, 8.0, 0.9), 700), 0.6, 0.15, 0.15), -2), (0.0, glide(speed(src('air-whoosh/whoosh2_0.wav'), 0.85), 0.9, 1.25), 0),
+              (0.25, screech(0, 2, 0.45), -8))
+    write(m, 'pique', x, 'attaque')
+
+    # serres (2) : impact sec + glace qui craque sous les griffes
+    for v in range(2):
+        x = layer((0, transient(cut(seg('37-hitspunches/hit.mp3', 8 + v * 5), 0, 0.15), 1.5), 0), (0.0, cut(ice_break(4 + v * 3), 0, 0.35), -6),
+                  (0.0, cut(snow_step(5 + v), 0, 0.2), -4), (0.03, scatter(rng, 0.3, tinkles(rng, 6), 25, -10), 0))
+        write(m, f'serres{v + 1}', x, 'impact')
+
+    # bourrasque : deux ailes qui claquent l'air + rafale de vent chargee de neige
+    x = layer((0, lp(hit(FLAPS, 6, maxlen=0.5, delta=0.1), 3200), 2), (0.05, env(region('short-wind-sound/short wind sound.wav', 0.6, 1.4), 0.08, 0.5, 0.8), 0),
+              (0.1, env(lp(region('wind-whoosh-loop/wind woosh loop.ogg', 1.0, 1.2), 3000), 0.1, 0.3, 0.7), -4),
+              (0.15, scatter(rng, 0.8, [lp(cut(snow_step(k), 0, 0.1), 2500) for k in range(6)], 18, -14), 0), (0.2, frost(0.7, 2), -12))
+    write(m, 'bourrasque', x, 'attaque')
+
+    # regard : scintillement glace qui monte (sort reel, glisse vers l'aigu) sous un hululement tres grave
+    x = layer((0, glide(frost(1.0, -2, 0), 0.8, 1.3), -2), (0.0, glide(hp(cut(src('teleport-spell/teleport.wav'), 0, 0.9, 0.2, 0.3), 400), 0.9, 1.2), -8),
+              (0.05, hoot(-22, 0.7), -6), (0.55, cut(src('portal-sound/porta.ogg'), 0, 0.5, 0.01, 0.2), -6))
+    write(m, 'regard', x, 'attaque')
+
+    # gel : la glace se referme d'un coup sur la victime
+    x = layer((0, cut(src('freeze-spell-0/freeze.wav'), 0, 0.8, 0.005, 0.4), 0), (0.0, cut(ice_break(8), 0, 0.3), -6),
+              (0.05, scatter(rng, 0.4, tinkles(rng, 8), 30, -12, accel=0.4), 0))
+    write(m, 'gel', x, 'impact')
+
+    # cri (2) : cri strident de rapace
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, screech(v, 3 + v, 0.4), 0), (0.0, lp(hit(FLAPS, 2 + v, maxlen=0.3), 2500), -10)), 'voix')
+
+    # mort : long cri qui retombe, chute dans la neige, la glace se fendille
+    x = layer((0, glide(screech(1, 1, 0.9), 1.0, 0.75), 0), (0.5, lp(hit(FLAPS, 8, maxlen=0.5), 2000), -6), (0.9, heavy_thud(1, 0.9), -6),
+              (0.9, cut(snow_step(2), 0, 0.3), -2), (1.0, scatter(rng, 0.8, tinkles(rng), 8, -14), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : hululement doux et lointain
+    for v in range(2):
+        write(m, f'ambiance{v + 1}', layer((0, hoot(-14 - 2 * v, 0.45), 0), (0.6, hoot(-15 - 2 * v, 0.3), -4)), 'ambiance')
+
+
+MOBS['harfangel'] = harfangel

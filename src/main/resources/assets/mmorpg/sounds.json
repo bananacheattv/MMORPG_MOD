@@ -3489,5 +3489,106 @@
         "name": "mmorpg:hermigel/ambiance2"
       }
     ]
+  },
+  "harfangel.battement": {
+    "subtitle": "subtitles.mmorpg.harfangel.battement",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/battement1"
+      },
+      {
+        "name": "mmorpg:harfangel/battement2"
+      },
+      {
+        "name": "mmorpg:harfangel/battement3"
+      },
+      {
+        "name": "mmorpg:harfangel/battement4"
+      }
+    ]
+  },
+  "harfangel.hululement": {
+    "subtitle": "subtitles.mmorpg.harfangel.hululement",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/hululement1"
+      },
+      {
+        "name": "mmorpg:harfangel/hululement2"
+      }
+    ]
+  },
+  "harfangel.pique": {
+    "subtitle": "subtitles.mmorpg.harfangel.pique",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/pique"
+      }
+    ]
+  },
+  "harfangel.serres": {
+    "subtitle": "subtitles.mmorpg.harfangel.serres",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/serres1"
+      },
+      {
+        "name": "mmorpg:harfangel/serres2"
+      }
+    ]
+  },
+  "harfangel.bourrasque": {
+    "subtitle": "subtitles.mmorpg.harfangel.bourrasque",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/bourrasque"
+      }
+    ]
+  },
+  "harfangel.regard": {
+    "subtitle": "subtitles.mmorpg.harfangel.regard",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/regard"
+      }
+    ]
+  },
+  "harfangel.gel": {
+    "subtitle": "subtitles.mmorpg.harfangel.gel",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/gel"
+      }
+    ]
+  },
+  "harfangel.cri": {
+    "subtitle": "subtitles.mmorpg.harfangel.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/cri1"
+      },
+      {
+        "name": "mmorpg:harfangel/cri2"
+      }
+    ]
+  },
+  "harfangel.mort": {
+    "subtitle": "subtitles.mmorpg.harfangel.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/mort"
+      }
+    ]
+  },
+  "harfangel.ambiance": {
+    "subtitle": "subtitles.mmorpg.harfangel.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:harfangel/ambiance1"
+      },
+      {
+        "name": "mmorpg:harfangel/ambiance2"
+      }
+    ]
   }
 }

@@ -106,6 +106,8 @@ public final class DevGlaceShowcase {
             });
         }
         if (tick == 800) DevShowcase.shot(mc, key + "_repos");
+        if (Boolean.getBoolean("mmorpg.glace.debugpos") && mob != null && tick % 10 == 0)
+            com.mmorpg.MMORPG.LOGGER.info("[GLAPOS] {} {} {} {} home-by {}", tick, mob.getX() - bx, mob.getY() - by, mob.getZ() - bz, mob.getDeltaMovement());
         if (mob == null || tick < START) {
             if (FRAMES && tick >= 795) DevShowcase.shot(mc, String.format("%s_f%04d", key, frame++));
             return;
