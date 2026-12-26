@@ -90,11 +90,11 @@ def build():
         m.cube(mn, f'main_{fem}_c', (9 * sx - 2, 25, -2), (4, 4, 4), OBSI, share='main')
     # javelot tenu a la main droite (hampe le long de y, pointe en haut)
     jv = m.bone('javelot', (9, 27, 0), 'main_droite')
-    m.cube(jv, 'javelot_hampe', (8.5, 4, -0.5), (1, 42, 1), OBSI, deco={'sides': [rune_band]})
-    m.cube(jv, 'javelot_bague', (8, 44, -1), (2, 2, 2), OR)
-    m.cube(jv, 'javelot_pointe', (8, 46, -1), (2, 7, 2), VIDE, deco={'*': [void_tip]})
-    m.cube(jv, 'javelot_ailette', (7, 47, -0.5), (4, 3, 1), CHORUS, deco={'sides': [crystal]})
-    m.cube(jv, 'javelot_talon', (8, 2, -1), (2, 2, 2), OR)
+    m.cube(jv, 'javelot_hampe', (8.5, 12, -0.5), (1, 42, 1), OBSI, deco={'sides': [rune_band]})
+    m.cube(jv, 'javelot_bague', (8, 52, -1), (2, 2, 2), OR)
+    m.cube(jv, 'javelot_pointe', (8, 54, -1), (2, 7, 2), VIDE, deco={'*': [void_tip]})
+    m.cube(jv, 'javelot_ailette', (7, 55, -0.5), (4, 3, 1), CHORUS, deco={'sides': [crystal]})
+    m.cube(jv, 'javelot_talon', (8, 10, -1), (2, 2, 2), OR)
     return m
 
 

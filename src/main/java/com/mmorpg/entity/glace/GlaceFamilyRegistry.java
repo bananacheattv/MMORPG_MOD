@@ -113,7 +113,42 @@ public final class GlaceFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_HERM_AMBIENT = sound("hermigel.ambiance");
     public static final DeferredItem<SpawnEggItem> HERMIGEL_EGG = ITEMS.registerItem("hermigel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(HERMIGEL.get())));
 
+    // ---------------------------------------------------------------------------------------------- Harfangel
+    public static final DeferredHolder<EntityType<?>, EntityType<HarfangelEntity>> HARFANGEL =
+            ENTITIES.registerEntityType("harfangel", HarfangelEntity::new, MobCategory.MONSTER, b -> b.sized(1.1F, 1.3F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_FLAP = sound("harfangel.battement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_HOOT = sound("harfangel.hululement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_DIVE = sound("harfangel.pique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_TALONS = sound("harfangel.serres");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_GUST = sound("harfangel.bourrasque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_GAZE = sound("harfangel.regard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_FREEZE = sound("harfangel.gel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_HURT = sound("harfangel.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_DEATH = sound("harfangel.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HARF_AMBIENT = sound("harfangel.ambiance");
+    public static final DeferredItem<SpawnEggItem> HARFANGEL_EGG = ITEMS.registerItem("harfangel_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(HARFANGEL.get())));
+
+    // ---------------------------------------------------------------------------------------------- Borealis (boss)
+    public static final DeferredHolder<EntityType<?>, EntityType<BorealisEntity>> BOREALIS =
+            ENTITIES.registerEntityType("borealis", BorealisEntity::new, MobCategory.MONSTER, b -> b.sized(2.6F, 3.4F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_WAKE = sound("borealis.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_TRUMPET = sound("borealis.barrissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_TUSKS = sound("borealis.defenses");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_CRACK = sound("borealis.fracas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_BLAST = sound("borealis.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_CHARGE = sound("borealis.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_HAIL = sound("borealis.grele");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_BLOCK = sound("borealis.bloc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_WINTER = sound("borealis.hiver");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_STEP = sound("borealis.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_HURT = sound("borealis.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_DEATH = sound("borealis.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BOR_AMBIENT = sound("borealis.ambiance");
+    public static final DeferredItem<SpawnEggItem> BOREALIS_EGG = ITEMS.registerItem("borealis_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(BOREALIS.get())));
+
     static {
+        ModEntities.SPAWNABLE.put("borealis", BOREALIS);
+        ModEntities.SPAWNABLE.put("harfangel", HARFANGEL);
         ModEntities.SPAWNABLE.put("hermigel", HERMIGEL);
         ModEntities.SPAWNABLE.put("oursigel", OURSIGEL);
         ModEntities.SPAWNABLE.put("cervigel", CERVIGEL);
@@ -144,6 +179,19 @@ public final class GlaceFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .build());
+        event.put(BOREALIS.get(), com.mmorpg.entity.boss.RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2500)
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.ARMOR, 10)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
+        event.put(HARFANGEL.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 60)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.FLYING_SPEED, 0.6)
+                .add(Attributes.FOLLOW_RANGE, 32)
+                .build());
         event.put(HERMIGEL.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 45)
                 .add(Attributes.MOVEMENT_SPEED, 0.36)
@@ -172,6 +220,8 @@ public final class GlaceFamilyRegistry {
             event.accept(YETIGEL_EGG.get());
             event.accept(OURSIGEL_EGG.get());
             event.accept(HERMIGEL_EGG.get());
+            event.accept(HARFANGEL_EGG.get());
+            event.accept(BOREALIS_EGG.get());
         }
     }
 }

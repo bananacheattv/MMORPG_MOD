@@ -56,6 +56,11 @@ PAGES = [
     'portal-sound', 'crystal-voices', 'magic-smite', 'magic-missiles', 'big-monster-moan', 'space-creature-sfx-pack', 'rumbling-sound-effects',
     'earth-element-magic-spell', 'torch-fire-spell', 'synthesized-fire-sound-effect', 'shimmer-glitter-magic', 'explosions-4', 'scary-echoey-horn-esque-sound', 'time-magic',
     'gravity-inverter', 'dreamscape-drone', '4-atmospheric-ghostly-loops', 'spell-4-fire', 'wall-impact',
+    # competences du joueur (sorts, chocs d'armes, bouclier, soins, teleportation, terre, electricite)
+    'magic-spell-sfx', 'energy-drain', 'teleport-spell', 'cure-magic', 'flight-or-spell-sound', 'portal-sound', '10-impactshield-blocks',
+    'war-horns', 'pleasing-bell-sound-effect', 'wind-chimes', 'grunts-male-death-and-pain', 'jump-landing', 'misc-sfx-pack',
+    'magic-words-healing-sound-effect', 'spell-sounds', 'earth-element-magic-spell', 'atmospheric-interaction-sound-pack',
+    '25-cc0-bang-firework-sfx', 'fantasy-sound-effects-tinysized-sfx', 'light-sabre-sounds', 'synthesized-explosion', 'random-sfx',
 ]
 SECTION = '## Sons des monstres'
 
@@ -104,13 +109,16 @@ def fetch(cache):
 def write_credits(credits):
     path = os.path.join(ROOT, 'CREDITS_SONS.md')
     text = open(path, encoding='utf-8').read() if os.path.exists(path) else '# Sources des effets sonores\n'
-    text = text.split('\n' + SECTION)[0].rstrip('\n') + '\n\n'
-    text += (SECTION + '\n\nLes sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, '
+    text, _, after = text.partition('\n' + SECTION)
+    m = re.search(r'\n## ', after)                      # sections suivantes (ex. prises Freesound) : gardees
+    tail = after[m.start():] if m else ''
+    text = text.rstrip('\n') + '\n\n'
+    text += (SECTION + '\n\nLes sons des monstres (`sounds/<monstre>/`) et des competences (`sounds/competence/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, '
              'filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d\'OpenGameArt.org. Aucune attribution n\'est exigee.\n\n')
     for title, author, url in credits:
         text += f'- **{title}** — {author} — <{url}>\n'
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
+        f.write(text + tail)
     print('credits ecrits :', path)
 
 

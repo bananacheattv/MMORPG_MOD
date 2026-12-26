@@ -188,12 +188,15 @@ def write_credits(meta=None):
     meta = meta if meta is not None else load_meta()
     txt = open(CREDITS, encoding='utf-8').read() if os.path.exists(CREDITS) else ''
     head = '## Prises de terrain Freesound (CC0)'
-    txt = txt.split('\n' + head)[0].rstrip() + '\n\n' + head + '\n\n'
+    before, _, after = txt.partition('\n' + head)
+    m = re.search(r'\n## ', after)                       # sections suivantes eventuelles : gardees telles quelles
+    tail = after[m.start():] if m else ''
+    txt = before.rstrip() + '\n\n' + head + '\n\n'
     txt += 'Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de recherche. Merci aux auteurs :\n\n'
     ids = used_ids(meta)
     for s in sorted((meta[i] for i in ids), key=lambda s: (s['user'].lower(), int(s['id']))):
         txt += '- « %s » par %s : https://freesound.org/people/%s/sounds/%s/\n' % (s['title'], s['user'], urllib.parse.quote(s['user']), s['id'])
-    open(CREDITS, 'w', encoding='utf-8').write(txt)
+    open(CREDITS, 'w', encoding='utf-8', newline='\n').write(txt + tail)
 
 
 if __name__ == '__main__':

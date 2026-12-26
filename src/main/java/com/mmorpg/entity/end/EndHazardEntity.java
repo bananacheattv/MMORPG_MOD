@@ -39,6 +39,16 @@ public class EndHazardEntity extends Entity {
     /** Ligne de pics du Golith : pointes d'obsidienne qui jaillissent une a une le long de sa direction (yRot), une tous les
      *  {@link #LINE_STEP} blocs par tick, sur {@link #LINE_COUNT} pointes. */
     public static final int SPIKE_LINE = 4;
+    /** Balise du Javelith : javelot plante dans un cercle (le Javelith s'y teleporte) ; purement visuelle. */
+    public static final int BEACON = 5;
+    public static final int BEACON_TICKS = 30;
+    /** Taillade du Fendith : arc de neant (purement visuel) ; xRot = inclinaison du plan, rayon negatif = balayage inverse. */
+    public static final int SLASH = 6;
+    /** Vortex du tourbillon du Fendith : blesse et aspire toutes les {@link #VORTEX_PULSE} ticks. */
+    public static final int VORTEX = 7;
+    /** Singularite du Nihilarque : aspire tout vers son centre (sans degats) ; l'implosion est une NOVA a part. */
+    public static final int SINGULARITY = 8;
+    public static final int SLASH_TICKS = 7, VORTEX_TICKS = 14, VORTEX_PULSE = 3;
     public static final int SHOCK_TICKS = 6, LINE_COUNT = 15, LINE_TICKS = 40;
     public static final double LINE_STEP = 0.75, LINE_START = 0.6;
     public static final int POOL_TICKS = 100, POOL_PULSE = 10;
@@ -103,6 +113,8 @@ public class EndHazardEntity extends Entity {
         }
         if (kind() == NOVA && tickCount <= NOVA_TICKS) nova(level);
         if (kind() == SHOCK && tickCount <= SHOCK_TICKS) shock(level);
+        if (kind() == VORTEX && tickCount % VORTEX_PULSE == 1 && tickCount < VORTEX_TICKS) vortex(level);
+        if (kind() == SINGULARITY && tickCount < life() - 2) singularity(level);
         if (kind() == SPIKE_LINE && tickCount <= LINE_COUNT) spikeLine(level, tickCount - 1);
         if (tickCount >= life()) this.discard();
     }
@@ -116,6 +128,29 @@ public class EndHazardEntity extends Entity {
             hurt(e, damageMult);
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 4), this);
             e.setDeltaMovement(e.getDeltaMovement().multiply(0.2, 0, 0.2).add(0, 0.55, 0));
+            e.needsSync = true;
+        }
+    }
+
+    /** Le vortex blesse et aspire vers son centre. */
+    private void vortex(ServerLevel level) {
+        if (tickCount == 1) level.playSound(null, getX(), getY(), getZ(), EndFamilyRegistry.SND_FEN_SLASH.get(), SoundSource.HOSTILE, 1.0F, 0.8F);
+        for (LivingEntity e : victims(level, radius(), 2.2)) {
+            hurt(e, damageMult);
+            net.minecraft.world.phys.Vec3 in = position().subtract(e.position()).multiply(1, 0, 1);
+            if (in.lengthSqr() > 0.25) e.setDeltaMovement(e.getDeltaMovement().add(in.normalize().scale(0.18)));
+            e.needsSync = true;
+        }
+    }
+
+    /** La singularite aspire : plus fort pres du centre et a mesure qu'elle grossit. */
+    private void singularity(ServerLevel level) {
+        float k = Math.min(1.0F, tickCount / 12.0F);
+        for (LivingEntity e : victims(level, radius(), 4.0)) {
+            net.minecraft.world.phys.Vec3 in = position().subtract(e.position()).multiply(1, 0, 1);
+            double d = in.length();
+            if (d < 0.8) continue;
+            e.setDeltaMovement(e.getDeltaMovement().add(in.scale(1.0 / d).scale(k * (0.05 + 0.07 * (1.0 - d / radius())))));
             e.needsSync = true;
         }
     }

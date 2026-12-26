@@ -19,9 +19,10 @@ import feu  # noqa: E402
 import gobelin  # noqa: E402
 import glace  # noqa: E402
 import gobelin_bis  # noqa: E402
+import competences  # noqa: E402
 import pro_acide  # noqa: E402  (3e passe niveau pro : remplace)
 
-MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **end.MOBS, **pro_acide.MOBS}
+MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **end.MOBS, **competences.MOBS, **pro_acide.MOBS}
 
 
 def main(names):

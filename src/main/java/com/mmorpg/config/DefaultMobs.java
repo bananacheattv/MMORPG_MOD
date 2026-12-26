@@ -129,6 +129,30 @@ public final class DefaultMobs {
         drop(volcan, "pierre_amelioration", 1.0, 2, 4);
         volcan.abilities.put("leashRadius", 16.0);
         m.put("volcarion", volcan);
+        // Borealis, le Mammouth des Glaces : boss de la famille des glaces (renforts : Cervigel, Yetigel, Oursigel, Hermigel, Harfangel)
+        MobConfig mammouth = boss(30, 2500, 320, 20, 4.4, 3.4, 0.22, 1.0);
+        mammouth.displayName = "Boréalis, le Mammouth des Glaces";
+        drop(mammouth, "ecaille_boreale", 0.35, 1, 1);
+        drop(mammouth, "noyau_glace", 1.0, 1, 2);
+        drop(mammouth, "eclat_givre", 1.0, 2, 4);
+        drop(mammouth, "carapace_givree", 0.6, 1, 2);
+        drop(mammouth, "plume_harpie", 0.6, 1, 2);
+        drop(mammouth, "piece_or", 1.0, 35, 70);
+        drop(mammouth, "pierre_amelioration", 1.0, 2, 4);
+        mammouth.abilities.put("leashRadius", 16.0);
+        m.put("borealis", mammouth);
+        // Nihilarque, l'Archonte du Neant : boss de la famille de l'End (renforts : Dracith, Necrith, Golith, Javelith, Fendith)
+        MobConfig archonte = boss(36, 2800, 360, 22, 4.6, 3.3, 0.23, 1.0);
+        archonte.displayName = "Nihilarque, l'Archonte du Néant";
+        drop(archonte, "coeur_etoile", 0.35, 1, 1);
+        drop(archonte, "essence_neant", 1.0, 2, 4);
+        drop(archonte, "plaque_neant", 1.0, 1, 3);
+        drop(archonte, "pupille_chaos", 0.6, 1, 2);
+        drop(archonte, "eclat_astral", 0.6, 1, 2);
+        drop(archonte, "piece_or", 1.0, 40, 80);
+        drop(archonte, "pierre_amelioration", 1.0, 2, 4);
+        archonte.abilities.put("leashRadius", 16.0);
+        m.put("nihilarque", archonte);
         return m;
     }
 }

@@ -112,7 +112,8 @@ public class FrostShotEntity extends ThrowableProjectile {
     /** Le bloc se fracasse : eclats et neige, degats autour du point d'impact, plaque de verglas posee au sol. */
     private void shatter(ServerLevel level, HitResult result) {
         Vec3 c = result.getLocation();
-        level.playSound(null, c.x, c.y, c.z, GlaceFamilyRegistry.SND_YETI_SMASH.get(), SoundSource.HOSTILE, 1.5F, 0.9F + random.nextFloat() * 0.2F);
+        level.playSound(null, c.x, c.y, c.z, (getOwner() instanceof BorealisEntity ? GlaceFamilyRegistry.SND_BOR_BLOCK : GlaceFamilyRegistry.SND_YETI_SMASH).get(),
+                SoundSource.HOSTILE, 1.5F, 0.9F + random.nextFloat() * 0.2F);
         level.sendParticles(GlaceFamilyRegistry.ICE_SHARD.get(), c.x, c.y + 0.3, c.z, 30, 0.4, 0.3, 0.4, 0.2);
         level.sendParticles(GlaceFamilyRegistry.SNOW_PUFF.get(), c.x, c.y + 0.3, c.z, 20, 0.7, 0.2, 0.7, 0.06);
         level.sendParticles(GlaceFamilyRegistry.FROST_SPARK.get(), c.x, c.y + 0.4, c.z, 14, 0.8, 0.4, 0.8, 0.05);
