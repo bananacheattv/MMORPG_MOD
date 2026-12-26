@@ -202,3 +202,69 @@ def necrith(rng):
 
 
 MOBS['necrith'] = necrith
+
+
+# ------------------------------------------------------------------------------------------------ Golith
+
+BFH = '75-cc0-breaking-falling-hit-sfx/*/bfh1_%s.ogg'
+
+
+def roche(name, st=0.0):
+    """Roche reelle (coups, chutes, eclatements) transposee vers le grave pour un corps de golem."""
+    return semis(src(BFH % name), st)
+
+
+def golith(rng):
+    m = 'golith'
+    # pas (3) : pied de pierre qui ecrase le sol : pas sur pierre transpose tres bas, coup sourd, gravier
+    for v in range(3):
+        step = lowshelf(lp(semis(cut(src('different-steps-on-wood-stone-leaves-gravel-and-mud/*/stone01.ogg'), 0, 0.4), -7 - v), 2500), 120, 6)
+        thud = lp(cut(roche('rock_hit_01', -10 + v), 0, 0.3), 900)
+        grav = cut(semis(src('different-steps-on-wood-stone-leaves-gravel-and-mud/*/gravel.ogg'), -3), 0, 0.3)
+        write(m, f'pas{v + 1}', layer((0, thud, 0), (0, step, -3), (0.02, grav, -12)), 'pas')
+    # poings (2) : deux blocs qui s'abattent : impacts de roche lourds, grave appuye, eclats
+    for v in range(2):
+        x = layer((0, transient(lowshelf(roche('rock_hit_01', -8), 100, 6), 1.5), 0), (0.02, roche('rock_breaking_0%d' % (1 + v), -4), -3),
+                  (0.0, lp(seg('5-break-crunch-impacts/*', v), 1800), -4), (0.05, cut(src(RPG + 'stones_0%d.ogg' % (2 + v)), 0, 0.5), -8))
+        write(m, f'poings{v + 1}', cut(x, 0, 1.0, 0.002, 0.4), 'impact')
+    # onde : la pierre roule autour de lui : grondement reel, pluie de cailloux
+    rumble = lp(region('rumbling-sound-effects/rumbling18.wav', 0.3, 1.2), 1200)
+    pebbles = scatter(rng, 1.0, [cut(src(RPG + 'stones_%02d.ogg' % k), 0, 0.15) for k in (1, 2, 3, 4)], 12, -10, accel=0.5)
+    write(m, 'onde', env(layer((0, rumble, 0), (0.05, pebbles, 0)), 0.01, 0.5, 0.6), 'impact')
+    # arrache : le bloc s'arrache du sol : roche qui craque et se fend, terre qui tombe, effort grave
+    x = layer((0, roche('rock_breaking_03', -6), 0), (0.1, roche('rock_falling_03', -3), -4), (0, lp(sat(semis(src(ROAR), -6), 1.3), 900), -10))
+    write(m, 'arrache', cut(x, 0, 1.0, 0.01, 0.4), 'attaque')
+    # lancer : souffle d'effort et rocher qui fend l'air
+    whoosh = cut(lp(speed(src('air-whoosh/whoosh2_0.wav'), 0.6), 1500), 0, 0.8, 0.01, 0.3)
+    grunt = cut(lp(semis(src(CREA + 'grunt_02.ogg'), -9), 1200), 0, 0.5, 0.01, 0.2)
+    write(m, 'lancer', layer((0, whoosh, 0), (0, grunt, -4)), 'attaque')
+    # rocher (2) : le rocher se fracasse : eclatement de roche, chute de gravats
+    for v in range(2):
+        x = layer((0, transient(roche('rock_breaking_0%d' % (1 + v), -3), 1.4), 0), (0.04, roche('rock_falling_0%d' % (5 + v), -2), -3),
+                  (0, lowshelf(lp(roche('hit_0%d' % (3 + v), -8), 800), 90, 5), -3))
+        write(m, f'rocher{v + 1}', cut(x, 0, 1.1, 0.002, 0.4), 'impact')
+    # pics (2) : une pointe d'obsidienne perce le sol : craquement sec, verre sombre, petit eclat de neant
+    for v in range(2):
+        x = layer((0, transient(cut(roche('rock_hit_01', 2 + v * 2), 0, 0.3), 1.5), 0), (0.0, cut(semis(src('100-cc0-sfx/*/glass_0%d.ogg' % (2 + v)), -5), 0, 0.35), -6),
+                  (0.02, cristal(neant(0.3, 2 + v, False, v)), -14))
+        write(m, f'pics{v + 1}', x, 'impact')
+    # grondement : le golem gronde en s'armant : roche qui frotte, grave de bete
+    x = layer((0, lp(region('rumbling-sound-effects/rumbling20.wav', 0.2, 1.0), 900), 0), (0, lp(sat(semis(src(ROAR), -8), 1.2), 700), -6))
+    write(m, 'grondement', env(x, 0.05, 0.5, 0.4), 'charge')
+    # degats (2) : la pierre se fend : coup, craquelure, gravier
+    for v in range(2):
+        x = layer((0, cut(roche('rock_hit_01', -4 + v * 2), 0, 0.3), 0), (0.02, cut(roche('breaking_0%d' % (1 + v), 0), 0, 0.4), -4),
+                  (0.05, cut(src(RPG + 'stones_0%d.ogg' % (1 + v)), 0, 0.3), -8))
+        write(m, f'degats{v + 1}', x, 'voix')
+    # mort : il s'ecroule en blocs : grand grondement, chute de rochers, le neant s'eteint
+    fall = layer((0, roche('rock_falling_08', -4), 0), (0.5, roche('rock_falling_09', -6), -2), (1.0, transient(lowshelf(roche('rock_hit_01', -10), 90, 6), 1.4), 0))
+    x = layer((0, lp(region('rumbling-sound-effects/rumbling22.wav', 0.1, 2.0), 1000), -4), (0.1, fall, 0), (0.2, lp(neant(1.4, -10, False, 1), 1800), -10))
+    write(m, 'mort', cut(x, 0, 2.2, 0.01, 0.6), 'mort')
+    # ambiance (2) : craquements de pierre lents, souffle grave du coeur
+    for v in range(2):
+        x = layer((0, cut(roche('misc_0%d' % (2 + v), -6), 0, 0.6), -2), (0.2, lp(region('rumbling-sound-effects/rumbling2%d.wav' % (3 + v), 0.2, 0.9), 800), -6),
+                  (0.3, cristal(neant(0.5, 3, False, v)), -16))
+        write(m, f'ambiance{v + 1}', cut(x, 0, 1.2, 0.02, 0.4), 'ambiance')
+
+
+MOBS['golith'] = golith

@@ -3,6 +3,7 @@ package com.mmorpg.client.model.end;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.end.DracithAnims;
 import com.mmorpg.entity.end.EndFamilyRegistry;
+import com.mmorpg.entity.end.GolithAnims;
 import com.mmorpg.entity.end.NecrithAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,12 +29,17 @@ public final class EndFamilyClient {
                 new EndCreatureModel(c.bakeLayer(NecrithModel.LAYER), NecrithModel.animations(), NecrithAnims.LENGTH_TICKS,
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "necrith", NecrithAnims.COUNT, 0.5F));
+        event.registerEntityRenderer(EndFamilyRegistry.GOLITH.get(), c -> new EndCreatureRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(GolithModel.LAYER), GolithModel.animations(), GolithAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "golith", GolithAnims.COUNT, 1.1F));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DracithModel.LAYER, DracithModel::createBodyLayer);
         event.registerLayerDefinition(NecrithModel.LAYER, NecrithModel::createBodyLayer);
+        event.registerLayerDefinition(GolithModel.LAYER, GolithModel::createBodyLayer);
     }
 
     @SubscribeEvent

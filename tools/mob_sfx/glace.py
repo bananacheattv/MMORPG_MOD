@@ -269,3 +269,74 @@ def oursigel(rng):
 
 
 MOBS['oursigel'] = oursigel
+
+
+# ------------------------------------------------------------------------------------------------ Hermigel
+
+RASPY = 'small-dino-raspy-calls/small_dino_raspy_calls.mp3'
+
+
+def squeak(i, st=4.0, dur=0.35):
+    x = semis(src('bat-screeches/bat_0%d.ogg' % (1 + i % 3)), st - 9)
+    return cut(x, 0.0, dur, 0.005, dur * 0.4)
+
+
+def rasp(start, dur, st=3.0):
+    return cut(semis(region(RASPY, start, dur), st), 0, dur, 0.01, dur * 0.4)
+
+
+def hermigel(rng):
+    m = 'hermigel'
+    # morsure (2) : petit claquement sec de machoires + feulement bref
+    for v in range(2):
+        snap = layer((0, transient(cut(seg('37-hitspunches/hit.mp3', 14 + v * 3), 0, 0.12), 1.4), -4),
+                     (0.0, cut(semis(src('bones-rattle/*%d.ogg' % (1 + v)), 4), 0, 0.06), -4))
+        x = layer((0, rasp(0.4 + v * 1.1, 0.3, 5), -4), (0.12, snap, 0), (0.13, scatter(rng, 0.15, tinkles(rng, 4), 30, -14), 0))
+        write(m, f'morsure{v + 1}', x, 'attaque')
+
+    # plonge : la neige avale l'hermine d'un coup
+    x = layer((0, cut(snow_step(1), 0, 0.25), 0), (0.06, cut(snow_step(3), 0, 0.2), -2), (0.0, lp(speed(src('air-whoosh/whoosh2_0.wav'), 1.2), 4000), -8))
+    write(m, 'plonge', x, 'attaque')
+
+    # creuse : grattement etouffe qui file sous la neige
+    steps = [lp(cut(snow_step(k), 0, 0.12), 1600) for k in range(8)]
+    write(m, 'creuse', layer((0, scatter(rng, 1.0, steps, 14, -2), 0)), 'detail')
+
+    # surgit : explosion de neige, cri aigu
+    x = layer((0, cut(ice_break(10), 0, 0.4), -4), (0.0, heavy_thud(2, 0.8), -8), (0.0, cut(snow_step(2), 0, 0.25), 0),
+              (0.02, squeak(0, 6, 0.4), -2), (0.05, scatter(rng, 0.5, tinkles(rng, 8), 24, -10), 0))
+    write(m, 'surgit', x, 'impact')
+
+    # vrille : sifflement tournoyant (souffles en rafale, de plus en plus aigus)
+    whs = [hp(cut(speed(src('swishes-sound-pack/*swish-%d.wav' % k), 1.3 + 0.1 * j), 0, 0.2), 600) for j, k in enumerate((1, 3, 5, 7, 9, 2))]
+    x = layer((0, scatter(rng, 0.5, whs, 12, -2, accel=1.5), 0), (0.0, frost(0.6, 3), -10))
+    write(m, 'vrille', x, 'attaque')
+
+    # entaille (2) : griffes qui tranchent + givre
+    for v in range(2):
+        x = layer((0, cut(semis(src('medieval-sound-effects-weapon-textures/*'), 3 + v * 2), 0.4 + v, 0.2, 0.002, 0.1), 0),
+                  (0.0, transient(cut(seg('37-hitspunches/hit.mp3', 30 + v), 0, 0.1), 1.2), -6), (0.02, scatter(rng, 0.2, tinkles(rng, 5), 30, -10), 0))
+        write(m, f'entaille{v + 1}', x, 'impact')
+
+    # feulement : sifflement rauque de mustelide
+    write(m, 'feulement', layer((0, rasp(2.0, 0.6, 2), 0), (0.0, hp(cut(semis(src('ghost-breath/*'), 7), 0, 0.5), 1500), -8)), 'voix')
+
+    # pas (4) : petites pattes legeres
+    for v in range(4):
+        write(m, f'pas{v + 1}', layer((0, hp(cut(snow_step(v * 2), 0, 0.12), 400), 0)), 'pas')
+
+    # cri (2) : glapissement
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, squeak(v + 1, 5 + v, 0.3), 0), (0.0, rasp(3.0 + v, 0.2, 6), -6)), 'voix')
+
+    # mort : long glapissement qui retombe, le givre crepite
+    x = layer((0, glide(squeak(2, 3, 0.7), 1.0, 0.7), 0), (0.3, rasp(4.0, 0.5, 0), -6), (0.6, scatter(rng, 0.8, tinkles(rng), 8, -14), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : couinements et reniflements
+    for v in range(2):
+        x = layer((0, squeak(v, 8, 0.15), -2), (0.25, squeak(v + 1, 9, 0.12), -4), (0.4, cut(semis(src('ghost-breath/*'), 9), 0, 0.25), -10))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['hermigel'] = hermigel
