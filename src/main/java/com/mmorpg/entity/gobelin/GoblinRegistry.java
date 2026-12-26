@@ -39,6 +39,8 @@ public final class GoblinRegistry {
     /** Volute de fumee grise qui grossit et derive (bombe fumigene). */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SMOKE = PARTICLES.register("gobelin_fumee", () -> new SimpleParticleType(false));
     /** Eclat de cristal turquoise qui flotte en scintillant (fleches de l'archer). */
+    /** Volute de gaz alchimique verte (fiole de l'artificier). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> GAS = PARTICLES.register("gobelin_gaz", () -> new SimpleParticleType(false));
     /** Etincelle electrique jaune qui crepite (sorts du chaman). */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ZAP = PARTICLES.register("gobelin_foudre", () -> new SimpleParticleType(false));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPARK = PARTICLES.register("gobelin_eclat", () -> new SimpleParticleType(false));
@@ -105,11 +107,26 @@ public final class GoblinRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_AMBIENT = sound("gobelin_chaman.ambiance");
     public static final DeferredItem<SpawnEggItem> CHAMAN_EGG = ITEMS.registerItem("gobelin_chaman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CHAMAN.get())));
 
+    // ---------------------------------------------------------------------------------------------- Gobelin artificier
+    public static final DeferredHolder<EntityType<?>, EntityType<GobelinArtificierEntity>> ARTIFICIER =
+            ENTITIES.registerEntityType("gobelin_artificier", GobelinArtificierEntity::new, MobCategory.MONSTER, b -> b.sized(0.75F, 1.35F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_FUSE = sound("gobelin_artificier.meche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_THROW = sound("gobelin_artificier.lancer");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_BOOM = sound("gobelin_artificier.explosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_POP = sound("gobelin_artificier.petard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_FLASK = sound("gobelin_artificier.fiole");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_GAS = sound("gobelin_artificier.gaz");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_HURT = sound("gobelin_artificier.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_DEATH = sound("gobelin_artificier.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ART_AMBIENT = sound("gobelin_artificier.ambiance");
+    public static final DeferredItem<SpawnEggItem> ARTIFICIER_EGG = ITEMS.registerItem("gobelin_artificier_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ARTIFICIER.get())));
+
     static {
         ModEntities.SPAWNABLE.put("gobelin_cogneur", COGNEUR);
         ModEntities.SPAWNABLE.put("gobelin_surineur", SURINEUR);
         ModEntities.SPAWNABLE.put("gobelin_archer", ARCHER);
         ModEntities.SPAWNABLE.put("gobelin_chaman", CHAMAN);
+        ModEntities.SPAWNABLE.put("gobelin_artificier", ARTIFICIER);
     }
 
     private GoblinRegistry() {
@@ -157,6 +174,13 @@ public final class GoblinRegistry {
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .add(Attributes.ARMOR, 0)
                 .build());
+        event.put(ARTIFICIER.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 58)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .add(Attributes.ARMOR, 2)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -165,6 +189,7 @@ public final class GoblinRegistry {
             event.accept(SURINEUR_EGG.get());
             event.accept(ARCHER_EGG.get());
             event.accept(CHAMAN_EGG.get());
+            event.accept(ARTIFICIER_EGG.get());
         }
     }
 }

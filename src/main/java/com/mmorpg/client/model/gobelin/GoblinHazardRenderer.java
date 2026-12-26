@@ -19,7 +19,7 @@ import org.joml.Vector3f;
  * </ul>
  */
 public class GoblinHazardRenderer extends EntityRenderer<GoblinHazardEntity, GoblinHazardRenderer.State> {
-    private static final int SHADOW = 0x6A3CB0, DARK = 0x2A1640, ELEC = 0xFFD84A;
+    private static final int SHADOW = 0x6A3CB0, DARK = 0x2A1640, ELEC = 0xFFD84A, GAS = 0x7EE03A, GAS_DARK = 0x2E5A10;
     private static final net.minecraft.resources.Identifier TOTEM = com.mmorpg.MMORPG.id("textures/entity/gobelin_chaman/totem.png");
 
     public static class State extends EntityRenderState {
@@ -55,6 +55,7 @@ public class GoblinHazardRenderer extends EntityRenderer<GoblinHazardEntity, Gob
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == GoblinHazardEntity.SMOKE) smoke(s, ps, out);
         else if (s.kind == GoblinHazardEntity.TOTEM) totem(s, ps, out, camera);
+        else if (s.kind == GoblinHazardEntity.GAS) gas(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -93,5 +94,20 @@ public class GoblinHazardRenderer extends EntityRenderer<GoblinHazardEntity, Gob
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.01F, FxDraw.col(ELEC, (0.12F + 0.25F * flash) * fade * rise)));
+    }
+
+    /** Gaz corrosif : nappe verte au sol qui bouillonne et anneau pulsant. */
+    private void gas(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, r = s.radius;
+        float a = Mth.clamp(t / 6.0F, 0.0F, 1.0F) * Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+        if (a <= 0.01F) return;
+        float grow = 0.5F + 0.5F * FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F));
+        float pulse = 0.75F + 0.25F * Mth.sin(t * 0.3F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.35F * grow, 0, FxDraw.colA(GAS_DARK, 0.65F * a));
+            FxDraw.ground(b, p, 0, 0.7F, 0, r * 1.15F * grow, t * 0.012F, FxDraw.colA(GAS_DARK, 0.3F * a));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * grow, -t * 0.02F, FxDraw.col(GAS, 0.4F * a * pulse)));
     }
 }
