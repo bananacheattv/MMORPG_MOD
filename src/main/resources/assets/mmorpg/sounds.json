@@ -2601,5 +2601,114 @@
         "name": "mmorpg:corbrase/ambiance2"
       }
     ]
+  },
+  "serpyre.sifflement": {
+    "subtitle": "subtitles.mmorpg.serpyre.sifflement",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/sifflement1"
+      },
+      {
+        "name": "mmorpg:serpyre/sifflement2"
+      }
+    ]
+  },
+  "serpyre.capuchon": {
+    "subtitle": "subtitles.mmorpg.serpyre.capuchon",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/capuchon"
+      }
+    ]
+  },
+  "serpyre.morsure": {
+    "subtitle": "subtitles.mmorpg.serpyre.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/morsure1"
+      },
+      {
+        "name": "mmorpg:serpyre/morsure2"
+      }
+    ]
+  },
+  "serpyre.souffle": {
+    "subtitle": "subtitles.mmorpg.serpyre.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/souffle"
+      }
+    ]
+  },
+  "serpyre.fouir": {
+    "subtitle": "subtitles.mmorpg.serpyre.fouir",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/fouir"
+      }
+    ]
+  },
+  "serpyre.grondement": {
+    "subtitle": "subtitles.mmorpg.serpyre.grondement",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/grondement"
+      }
+    ]
+  },
+  "serpyre.jaillir": {
+    "subtitle": "subtitles.mmorpg.serpyre.jaillir",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/jaillir"
+      }
+    ]
+  },
+  "serpyre.rampe": {
+    "subtitle": "subtitles.mmorpg.serpyre.rampe",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/rampe1"
+      },
+      {
+        "name": "mmorpg:serpyre/rampe2"
+      },
+      {
+        "name": "mmorpg:serpyre/rampe3"
+      },
+      {
+        "name": "mmorpg:serpyre/rampe4"
+      }
+    ]
+  },
+  "serpyre.cri": {
+    "subtitle": "subtitles.mmorpg.serpyre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/cri1"
+      },
+      {
+        "name": "mmorpg:serpyre/cri2"
+      }
+    ]
+  },
+  "serpyre.mort": {
+    "subtitle": "subtitles.mmorpg.serpyre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/mort"
+      }
+    ]
+  },
+  "serpyre.ambiance": {
+    "subtitle": "subtitles.mmorpg.serpyre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:serpyre/ambiance1"
+      },
+      {
+        "name": "mmorpg:serpyre/ambiance2"
+      }
+    ]
   }
 }

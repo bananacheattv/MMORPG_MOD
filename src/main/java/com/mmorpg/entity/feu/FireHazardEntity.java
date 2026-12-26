@@ -31,7 +31,7 @@ import java.util.UUID;
  * </ul>
  */
 public class FireHazardEntity extends Entity {
-    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3, TRAIL = 4;
+    public static final int WHIP = 0, PILLAR = 1, LAVA_POOL = 2, QUAKE = 3, TRAIL = 4, EMERGE = 5;
     /** Trainee de feu laissee au sol par la comete du Corbrase. */
     public static final int TRAIL_TICKS = 60;
     public static final int LAVA_POOL_TICKS = 110;
@@ -88,7 +88,7 @@ public class FireHazardEntity extends Entity {
         }
         ServerLevel level = (ServerLevel) this.level();
         if (owner == null && ownerId != null && level.getEntity(ownerId) instanceof LivingEntity o) owner = o;
-        if (kind() == PILLAR && tickCount == PILLAR_DELAY) erupt(level);
+        if ((kind() == PILLAR || kind() == EMERGE) && tickCount == PILLAR_DELAY) erupt(level);
         if (kind() == LAVA_POOL) pool(level);
         if (kind() == QUAKE) quake(level);
         if (kind() == TRAIL && tickCount % 10 == 4 && tickCount < life() - 10) {
@@ -107,7 +107,8 @@ public class FireHazardEntity extends Entity {
 
     private void erupt(ServerLevel level) {
         float r = radius();
-        level.playSound(null, getX(), getY(), getZ(), FireFamilyRegistry.SND_DJINN_ERUPT.get(), SoundSource.HOSTILE, 1.6F, 0.9F + random.nextFloat() * 0.2F);
+        if (kind() == PILLAR)
+            level.playSound(null, getX(), getY(), getZ(), FireFamilyRegistry.SND_DJINN_ERUPT.get(), SoundSource.HOSTILE, 1.6F, 0.9F + random.nextFloat() * 0.2F);
         level.sendParticles(FireFamilyRegistry.FLAME.get(), getX(), getY() + 1.0, getZ(), 40, r * 0.4, 1.2, r * 0.4, 0.06);
         level.sendParticles(FireFamilyRegistry.EMBER.get(), getX(), getY() + 0.5, getZ(), 30, r * 0.4, 0.4, r * 0.4, 0.25);
         level.sendParticles(FireFamilyRegistry.SMOKE.get(), getX(), getY() + 2.5, getZ(), 12, r * 0.4, 0.6, r * 0.4, 0.03);

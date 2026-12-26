@@ -68,7 +68,7 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == FireHazardEntity.WHIP) whip(s, ps, out);
-        else if (s.kind == FireHazardEntity.PILLAR) pillar(s, ps, out);
+        else if (s.kind == FireHazardEntity.PILLAR || s.kind == FireHazardEntity.EMERGE) pillar(s, ps, out);
         else if (s.kind == FireHazardEntity.LAVA_POOL) pool(s, ps, out);
         else if (s.kind == FireHazardEntity.QUAKE) quake(s, ps, out);
         else if (s.kind == FireHazardEntity.TRAIL) trail(s, ps, out);
@@ -110,7 +110,7 @@ public class FireHazardRenderer extends EntityRenderer<FireHazardEntity, FireHaz
         if (t < d) return;
         float e = t - d, rise = FxDraw.ease(Mth.clamp(e / 3.0F, 0.0F, 1.0F));
         float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
-        float h = 5.0F * rise * (0.7F + 0.3F * fade);
+        float h = (s.kind == FireHazardEntity.EMERGE ? 2.2F : 5.0F) * rise * (0.7F + 0.3F * fade);
         out.submitCustomGeometry(ps, FxDraw.additive(PILLAR), (p, b) -> {
             FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.75F, h, 20, -t * 0.12F, FxDraw.col(0xFFFFFF, 0.95F * fade));
             FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.45F, h * 1.15F, 16, t * 0.18F + 0.5F, FxDraw.col(HOT, 0.8F * fade));

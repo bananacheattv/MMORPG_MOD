@@ -1245,5 +1245,18 @@
   "subtitles.mmorpg.corbrase.comete": "Une comète de feu file",
   "subtitles.mmorpg.corbrase.cri": "Le Corbrase glapit",
   "subtitles.mmorpg.corbrase.mort": "Le Corbrase s'abat en cendres",
-  "subtitles.mmorpg.corbrase.ambiance": "Le Corbrase jacasse"
+  "subtitles.mmorpg.corbrase.ambiance": "Le Corbrase jacasse",
+  "entity.mmorpg.serpyre": "Serpyre",
+  "item.mmorpg.serpyre_spawn_egg": "Œuf d'apparition de Serpyre",
+  "subtitles.mmorpg.serpyre.sifflement": "Le Serpyre siffle",
+  "subtitles.mmorpg.serpyre.capuchon": "Un capuchon de flammes se déploie",
+  "subtitles.mmorpg.serpyre.morsure": "Le Serpyre mord",
+  "subtitles.mmorpg.serpyre.souffle": "Le Serpyre crache des flammes",
+  "subtitles.mmorpg.serpyre.fouir": "Le Serpyre plonge sous terre",
+  "subtitles.mmorpg.serpyre.grondement": "Le sol gronde",
+  "subtitles.mmorpg.serpyre.jaillir": "Le Serpyre jaillit du sol",
+  "subtitles.mmorpg.serpyre.rampe": "Des écailles glissent",
+  "subtitles.mmorpg.serpyre.cri": "Le Serpyre crisse de douleur",
+  "subtitles.mmorpg.serpyre.mort": "Le Serpyre s'éteint",
+  "subtitles.mmorpg.serpyre.ambiance": "Le Serpyre gronde doucement"
 }

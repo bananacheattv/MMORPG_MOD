@@ -1245,5 +1245,18 @@
   "subtitles.mmorpg.corbrase.comete": "A fire comet streaks",
   "subtitles.mmorpg.corbrase.cri": "Embercrow shrieks",
   "subtitles.mmorpg.corbrase.mort": "Embercrow falls in ashes",
-  "subtitles.mmorpg.corbrase.ambiance": "Embercrow chatters"
+  "subtitles.mmorpg.corbrase.ambiance": "Embercrow chatters",
+  "entity.mmorpg.serpyre": "Pyresnake",
+  "item.mmorpg.serpyre_spawn_egg": "Pyresnake Spawn Egg",
+  "subtitles.mmorpg.serpyre.sifflement": "Pyresnake hisses",
+  "subtitles.mmorpg.serpyre.capuchon": "A flame hood flares",
+  "subtitles.mmorpg.serpyre.morsure": "Pyresnake bites",
+  "subtitles.mmorpg.serpyre.souffle": "Pyresnake breathes fire",
+  "subtitles.mmorpg.serpyre.fouir": "Pyresnake burrows",
+  "subtitles.mmorpg.serpyre.grondement": "The ground rumbles",
+  "subtitles.mmorpg.serpyre.jaillir": "Pyresnake bursts out",
+  "subtitles.mmorpg.serpyre.rampe": "Scales slither",
+  "subtitles.mmorpg.serpyre.cri": "Pyresnake shrieks",
+  "subtitles.mmorpg.serpyre.mort": "Pyresnake burns out",
+  "subtitles.mmorpg.serpyre.ambiance": "Pyresnake rumbles"
 }
