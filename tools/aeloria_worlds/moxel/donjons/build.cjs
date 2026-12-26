@@ -39,6 +39,12 @@ function check(id, o) {
   for (let i = 0; i < GA.length; i++) if (GA[i] === 1) { const y = Math.floor(i / (GD * GW)) + GY0, z = Math.floor((i % (GD * GW)) / GW) + GZ0, x = i % GW + GX0; for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const j = I(x + a, y + b, z + c); if (b === 1 && GF[i] & 8 || GF[i] & 4) continue; if (j < 0 || GA[j] === 0) { leak++; lk = [x, y, z]; } } }
   if (leak) err.push(`fuite : ${leak} cases ouvertes sur le vide (ex. ${lk})`);
   const gates = META.trials.filter(t => t.g).map(t => t.g), boss = META.boss && META.boss.g;
+  // chaque herse remplit bien son passage (un passage oublie resterait un mur plein une fois l'epreuve reussie)
+  for (const [g, gb, t] of META.trials.filter(q => q.g).map(q => [q.g, q.gb, q.t]).concat(boss ? [[boss, META.boss.gb, 'grande porte']] : [])) {
+    let holes = 0;
+    for (let x = g[0]; x <= g[3]; x++) for (let z = g[2]; z <= g[5]; z++) for (let y = g[1]; y < g[4]; y++) if (nm(PAL[GA[I(x, y, z)]]) !== nm(gb)) holes++;
+    if (holes) err.push(`herse incomplete (${holes} cases) : ${t} ${g}`);
+  }
   const kind = (x, y, z, open) => { const i = I(x, y, z); if (i < 0) return 2; for (const g of open) if (has(g, x, y, z)) return 0; return K[GA[i]]; };
   // deplacement a pied : marche, monte d'un bloc, descend de trois ; dans un parcours : sauts jusqu'a 4 cases
   const crs = META.trials.filter(t => t.k === 'course');

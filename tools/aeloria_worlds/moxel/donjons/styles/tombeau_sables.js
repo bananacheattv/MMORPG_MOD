@@ -25,7 +25,7 @@ hall(-26, 113, -17, 113, 0, { hw: 1, h: 3 }); hall(24, 98, 17, 98, 0);
 hall(0, 78, 0, 84, 0, { hw: 2, h: 5 });
 const sph = room({ name: 'Antre du Sphinx', x: 0, z: 101, hx: 16, hz: 16, h: 14, roof: 'flat' });
 // grande galerie, en encorbellement
-const gal = stairs(0, 0, 119, 'south', 14, { hw: 3, h: 9 });
+hall(0, 118, 0, 118, 0, { hw: 1, h: 4, rise: 0, roof: 'flat', noDress: true }); const gal = stairs(0, 0, 119, 'south', 14, { hw: 3, h: 9 });
 const ves = room({ name: 'Vestibule des Offrandes', x: 0, y: 14, z: 145, hx: 13, hz: 12, h: 10, roof: 'step', rise: 4 });
 hall(0, 158, 0, 168, 14, { hw: 5, h: 10, rise: 0, roof: 'flat', name: 'Porte d\'Éternité' });
 const pha = room({ name: 'Chambre du Pharaon', kind: 'boss', x: 0, y: 14, z: 189, hx: 20, hz: 20, h: 12, roof: 'step', rise: 18, floor: flStar('gold_block', 'lapis_block', flRings(['smooth_sandstone', 'cut_sandstone', 'smooth_red_sandstone'], 'cut_sandstone', 3), 8, 7) });
