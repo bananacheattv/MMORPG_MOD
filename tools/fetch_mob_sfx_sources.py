@@ -33,7 +33,11 @@ PAGES = [
     # bruitages (feuilles, sable, terre, souffles d'air)
     '20-rustles-dry-leaves', 'leaves-cracking-and-crumbling', 'growth-spell', 'sand-step-movement-sounds-yo-frankie',
     'water-splash-and-sand-footsteps', 'fantozzis-footsteps-grasssand-stone', 'different-steps-on-wood-stone-leaves-gravel-and-mud',
-    'swishes-sound-pack', 'air-whoosh', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
+    'swishes-sound-pack', 'air-whoosh',
+    # gobelins, armes, arcs
+    'goblins-sound-pack', 'goblin-cackle', 'goblin-scream', 'goblin-death', 'goblin-breathing', '20-sword-sound-effects-attacks-and-clashes',
+    '3-melee-sounds', '80-cc0-rpg-sfx', '50-rpg-sound-effects', 'rpg-sound-pack', 'archers-shooting', 'arrow-hit-twang', 'bow-arrow-shot',
+    'fleshy-fight-sounds', 'medieval-sound-effects-weapon-textures', 'knife-sharpening-slice-1', 'knife-sharpening-slice-2', 'short-wind-sound', 'wind-whoosh-loop', '100-cc0-sfx', '100-cc0-sfx-2',
 ]
 SECTION = '## Sons des monstres'
 

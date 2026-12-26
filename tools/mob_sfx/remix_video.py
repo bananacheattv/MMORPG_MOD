@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import SR, limiter, speed  # noqa: E402
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets')
-LINE = re.compile(r'\[SNDLOG\] (\d+) (\S+) ([\d.]+) ([\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) ([\d.]+) (rel|abs) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)')
+LINE = re.compile(r'\[SNDLOG\] (\d+) (\S+) ([\d.]+) ([\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) ([\d.]+|Infinity) (rel|abs) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)')
 
 
 def vanilla_index():
@@ -56,6 +56,8 @@ def main(log, frames_dir, prefix, first_tick, out):
         if not m:
             continue
         tick, loc = int(m.group(1)), m.group(2)
+        if '/music/' in loc or loc.startswith('mmorpg:music/') or m.group(8) == 'Infinity':
+            continue                                             # musique et sons d'interface : hors sujet
         vol, pitch = min(1.0, float(m.group(3))), min(2.0, max(0.5, float(m.group(4))))
         p = np.array([float(m.group(i)) for i in (5, 6, 7)])
         cam = np.array([float(m.group(i)) for i in (10, 11, 12)])

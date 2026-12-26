@@ -352,3 +352,83 @@ def scolastre(rng):
 
 
 MOBS = {'pallastre': pallastre, 'veneflore': veneflore, 'ailestre': ailestre, 'bourdastre': bourdastre, 'scolastre': scolastre}
+
+
+# ------------------------------------------------------------------------------------------------ Matriastre (boss)
+
+def matriastre(rng):
+    m = 'matriastre'
+    RPG = 'rpg-sound-pack/*/'
+    roar_bed = lambda st: semis(src('cc0-deep-monster-roar/*monster_roar.wav'), st)          # noqa: E731
+    # rugissement (2,6 s) : grondement qui enfle, rugissement rauque a double voix, gorge pleine d'acide
+    main_ = doubler(sat(semis(src(CREA2 + 'roar_05.ogg'), -4), 1.8), rng, voices=2, cents=30, spread_ms=18)
+    x = layer((0, swell(cut(roar_bed(0), 0.0, 2.5, 0.05, 0.6), 0.6), -2), (0.45, main_, 0), (0.5, semis(src(RPG + 'giant2.wav'), -5), -5),
+              (0.6, env(boil(4.0, 1.6, 2), 0.1, 0.6, 0.8), -12))
+    write(m, 'rugissement', x, 'voix', wet_db=-7)
+
+    # faux (0,7 s) : les faux d'os se levent (raclement), fauche qui siffle a 0,55 s
+    scrape = layer((0, semis(src('50-rpg-sound-effects/*drawKnife3.ogg'), -6), 0), (0.05, cut(src('bones-2/*bones-2.wav'), 0, 0.4), -6))
+    sweep = lp(speed(src('swishes-sound-pack/*swish-13.wav'), 0.7), 6000)
+    write(m, 'faux', layer((0, scrape, -2), (0.42, sweep, 0)), 'attaque')
+
+    # choc (2) : impact lourd (coup sourd, sol qui craque, eclaboussure)
+    for v in range(2):
+        boom = lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), -4 - v), 900), 90, 6)
+        x = layer((0, boom, 0), (0, src('deep-bone-crackbreak-sfx/*Deep Break %d.wav' % (1 + v * 2)), -3), (0.02, rock_break(v + 1), -5),
+                  (0.04, semis(splash(13 - v * 9), -4), -7), (0.15, rock_fall(v + 1), -10))
+        write(m, f'choc{v + 1}', x, 'impact', wet_db=-7)
+
+    # charge (0,7 s) : la gorge se remplit d'acide, grondement qui monte
+    x = layer((0, swell(boil(6.0, 0.75), 0.65), -4), (0, swell(lp(semis(src(CREA2 + 'grunt_09.ogg'), -7), 700), 0.6), -2),
+              (0.2, scatter(rng, 0.5, pops(rng, 6), 10, -8, accel=3), 0))
+    write(m, 'charge', fade(x[:int(0.72 * 44100)], 0.002, 0.03), 'charge')
+
+    # crachat (2) : jet epais d'acide
+    for v in range(2):
+        x = layer((0, transient(semis(src(CREA + 'spit_0%d.ogg' % (2 - v)), -4), 0.8), 0), (0.02, semis(src('80-cc0-rpg-sfx/*creature_slime_0%d.ogg' % (1 + v)), -3), -3),
+                  (0, lp(semis(mud(14 + v), -7), 350), -4))
+        write(m, f'crachat{v + 1}', x, 'attaque')
+
+    # queue (1,1 s) : les anneaux cliquettent en se dressant, puis plongee du dard (souffle)
+    rings = scatter(rng, 0.65, [semis(c, -6) for c in clicks(rng)], 9, -3, accel=3)
+    dive = speed(src('swishes-sound-pack/*swish-10.wav'), 0.6)
+    write(m, 'queue', layer((0, rings, 0), (0.68, lp(dive, 5000), 0), (0.9, cut(src('fleshy-bone-breaksnap-sfx/*Wet Break 1.wav'), 0, 0.3), -6)), 'attaque')
+
+    # ailes (1,8 s) : trois battements lourds a 0,7 / 1,1 / 1,5 s
+    flaps = [semis(hit('large-wings-flap/*wings_flap_large.flac', k, maxlen=0.6), -3 + k) for k in range(3)]
+    write(m, 'ailes', layer((0.66, flaps[0], 0), (1.06, flaps[1], -1), (1.46, flaps[2], 0), (0.0, swell(buzz(rng, 0.7, -14), 0.6), -16)), 'attaque')
+
+    # ponte (1,8 s) : le sac a oeufs gonfle (gargouillis, succions) et eclate a 1,3 s
+    swell_ = layer((0, swell(semis(src(CREA + 'burble_02.ogg'), -9), 1.0), 0), (0.3, semis(wet_squish(1), -4), -5), (0.7, semis(wet_squish(5), -5), -4))
+    burst = layer((0, src('fleshy-bone-breaksnap-sfx/*Wet Break 8.wav'), 0), (0.01, semis(splash(1), -3), -2), (0.05, scatter(rng, 0.4, pops(rng, 6), 14, -8), 0))
+    write(m, 'ponte', layer((0, swell_, -2), (1.28, burst, 0)), 'attaque')
+
+    # pluie (2,2 s) : la couronne s'embrase (verre frotte qui monte), eclat a 1,2 s, gouttes d'acide qui tombent et gresillent
+    rise = lp(reverse(src(BFH + 'bfh1_glass_breaking_03.ogg')), 9000)
+    rise = add(rise, (0, reverse(src(BFH + 'bfh1_glass_breaking_05.ogg')), -3))[-int(1.2 * 44100):]
+    rise = swell(rise, len(rise) / 44100)
+    shatter = src(BFH + 'bfh1_glass_breaking_06.ogg')
+    drops = scatter(rng, 0.9, [cut(semis(slime(k), 4), 0, 0.15) for k in (1, 2, 7, 11, 12)], 12, -8, start=1.3)
+    hum = swell(cut(semis(src(SFX + 'gong_02.ogg'), -10), 0, 1.25, 0.2, 0.05), 1.2)      # la couronne vibre de plus en plus fort
+    write(m, 'pluie', layer((0, hp(hum, 300), -3), (1.2 - len(rise) / 44100, rise, -4), (1.2, shatter, 0), (1.25, steam(1, 0.9), -14), (0, drops, 0)), 'attaque')
+
+    # cri (2) : hurlement strident et grave (deux voix)
+    for v in range(2):
+        g = sat(semis(src(CREA2 + ('roar_04.ogg' if v == 0 else 'roar_06.ogg')), -3), 1.6)
+        x = layer((0, g, 0), (0.02, cut(semis(src('insect-or-alien-scream/*insectoralien.flac'), -5), 0, 0.5), -9))
+        write(m, f'cri{v + 1}', x, 'voix')
+
+    # mort (3 s) : long rugissement brise, chute lourde a 2,1 s, gresillement et bulles qui s'eteignent
+    roar = env(glide(cut(roar_bed(-2), 0.3, 2.4), 1.0, 0.7), 0.05, 0.9, 1.2)
+    fall = layer((0, lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), -6), 800), 80, 6), 0), (0.02, rock_fall(3), -4), (0.03, semis(splash(4), -5), -5))
+    x = layer((0, roar, 0), (0.1, semis(src(CREA2 + 'die_02.ogg'), -6), -4), (2.1, fall, 0), (2.2, env(boil(9.0, 0.9), 0.05, 0.3, 0.5), -12))
+    write(m, 'mort', x, 'mort', wet_db=-7)
+
+    # ambiance (2) : respiration grondante et cliquetis de mandibules
+    for v in range(2):
+        br = lp(semis(src(CREA2 + 'snore_02.ogg'), -8 - v), 1500)
+        x = layer((0, br, 0), (0.95, br * 0.9, -2), (0.5, scatter(rng, 0.8, [semis(c, -5) for c in clicks(rng)], 5, -10), 0))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['matriastre'] = matriastre

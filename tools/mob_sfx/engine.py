@@ -376,7 +376,7 @@ def limiter(x, ceiling_db=-1.0, look_ms=3.0, release_ms=60.0):
 
 def master(x, cat, room='exterieur', wet_db=-9.0, tail_db=-55.0, hpf=35.0):
     x = hp(np.asarray(x, dtype=np.float64), hpf, 2)
-    x = trim(x, -60)
+    x = fade(x, 0.0005, 0.0)                                     # pas de coupe du debut : les instants cles restent a leur place
     if room:
         x = space(x, room, wet_db)
     g = LOUDNESS[cat] - loudness(x)

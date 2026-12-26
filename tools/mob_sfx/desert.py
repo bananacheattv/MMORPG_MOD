@@ -7,7 +7,7 @@ reels, sable reel, et une couche d'« ame » (gemissements fantomes reels, tres 
 import numpy as np
 
 from engine import (add, body, cut, doubler, env, glide, hit, hp, layer, lowshelf, lp, peak, region, sat, scatter, seg,
-                    semis, speed, src, swell, transient, write)
+                    semis, speed, src, swell, transient, write)  # noqa: F401
 
 CREA = '80-cc0-creature-sfx/*/'
 CREA2 = '80-cc0-creture-sfx-2/*/'
@@ -116,4 +116,160 @@ def chacalos(rng):
         write(m, f'ambiance{v + 1}', x, 'ambiance')
 
 
-MOBS = {'chacalos': chacalos, 'desert': commun}
+# ------------------------------------------------------------------------------------------------ Sablarcos (archer)
+
+RPG = 'rpg-sound-pack/*/'
+
+
+def shade(i, st=0.0):
+    """Voix d'ombre reelle (rale, souffle) : la voix d'ame des squelettes."""
+    return semis(src(RPG + 'shade%d.wav' % (1 + i % 15)), st)
+
+
+def bow_release(rng, v=0):
+    """Lacher de corde : claquement sec du bois + bruissement de la corde + depart de la fleche."""
+    click = hp(cut(semis(src('80-cc0-rpg-sfx/*wood_0%d.ogg' % (1 + v % 3)), 2), 0, 0.12), 300)
+    thump = lp(cut(semis(seg('37-hitspunches/hit.mp3', 30 + v), 3), 0, 0.12), 2500)
+    whoosh = hp(speed(src(RPG + 'swing%s.wav' % ('' if v == 0 else '2')), 1.15), 600)
+    return layer((0, click, 0), (0, thump, -6), (0.01, whoosh, -3))
+
+
+def arrow_fly(rng, rise=True, dur=0.5):
+    w = hp(region('air-whoosh/*whoosh2_0.wav', rng.uniform(0.5, 3.0), dur), 1500)
+    w = glide(w, 0.9, 1.3) if rise else glide(w, 1.25, 0.85)
+    return env(w, 0.02, dur * 0.3, dur * 0.6)
+
+
+def arrow_hit(rng, v=0):
+    return layer((0, cut(src(SFX2_ + 'sfx100v2_wood_hit_0%d.ogg' % (1 + v % 3)), 0, 0.25), 0), (0, cut(sand_step(v * 3 + 2), 0, 0.15), -6))
+
+
+SFX2_ = '100-cc0-sfx-2/*/'
+
+
+def sablarcos(rng):
+    m = 'sablarcos'
+    # tir (2) : corde qui claque + fleche qui file
+    for v in range(2):
+        write(m, f'tir{v + 1}', layer((0, bow_release(rng, v), 0), (0.03, arrow_fly(rng, False, 0.45), -8)), 'attaque')
+
+    # impact (2) : la fleche se plante (bois) / l'os se brise
+    for v in range(2):
+        x = arrow_hit(rng, v) if v == 0 else layer((0, arrow_hit(rng, v), 0), (0, cut(src('deep-bone-crackbreak-sfx/*Deep Break 5.wav'), 0, 0.25), -6))
+        write(m, f'impact{v + 1}', x, 'impact')
+
+    # bander (0,8 s) : l'arc se bande (bois qui grince), la corde se tend
+    x = layer((0, swell(semis(src('50-rpg-sound-effects/*creak1.ogg'), -2), 0.6), 0), (0.1, cut(src('50-rpg-sound-effects/*handleSmallLeather.ogg'), 0, 0.3), -8),
+              (0.2, rattle(rng, 0.3, 8, -14), 0))
+    write(m, 'bander', x, 'charge')
+
+    # volee (1 s) : corde, puis trois sifflements qui montent et s'eteignent tres haut
+    x = layer((0, bow_release(rng, 0), 0), *[(0.05 + k * 0.09, arrow_fly(rng, True, 0.75), -5 - 2 * k) for k in range(3)])
+    write(m, 'volee', x, 'attaque')
+
+    # pluie (1,2 s) : sifflements qui descendent, puis une grele de fleches qui se plantent
+    whist = layer(*[(k * 0.08, arrow_fly(rng, False, 0.6), -6 - k) for k in range(4)])
+    hail = scatter(rng, 0.5, [arrow_hit(rng, k) for k in range(3)], 14, -6, start=0.6)
+    write(m, 'pluie', layer((0, whist, 0), (0, hail, 0)), 'attaque')
+
+    # charge (1,3 s) : voix d'ame qui monte en tremblant, l'arc grince fort, souffle qui s'intensifie
+    x = layer((0, swell(hp(shade(7, 3), 300), 1.1), -3), (0.1, swell(semis(src('50-rpg-sound-effects/*creak2.ogg'), -3), 0.9), -2),
+              (0.2, swell(lp(region('short-wind-sound/*.wav', 0.4, 1.1), 5000), 1.0), -12))
+    write(m, 'charge', x, 'charge')
+
+    # percante (0,9 s) : lacher puissant, deflagration d'ame qui hurle et file
+    blast = env(hp(shade(12, 2), 400), 0.005, 0.25, 0.5)
+    x = layer((0, bow_release(rng, 1), 2), (0, lowshelf(lp(semis(src(CREA2 + 'stomp_01.ogg'), 1), 1500), 100, 4), -6), (0.03, blast, -2),
+              (0.04, arrow_fly(rng, False, 0.8), -3))
+    write(m, 'percante', x, 'attaque')
+
+    # sable (0,6 s) : coup de pied qui balaie le sable
+    x = layer((0, sand_step(5), 0), (0.03, hp(speed(src('swishes-sound-pack/*swish-6.wav'), 0.9), 300), -4),
+              (0.05, env(hp(rustle_sand(rng), 1500), 0.01, 0.1, 0.35), -6))
+    write(m, 'sable', x, 'attaque')
+
+    # pas (4) : pied d'os sur le sable
+    for v in range(4):
+        x = layer((0, sand_step(v * 3 + 4), 0), (0.01, cut(semis(src('bones-rattle/*%d.ogg' % (9 - v)), 3), 0, 0.05), -10))
+        write(m, f'pas{v + 1}', x, 'pas', room=None)
+
+    # cri (2) : rale d'ame bref + os qui s'entrechoquent
+    for v in range(2):
+        write(m, f'cri{v + 1}', layer((0, cut(shade(1 + v * 3, 1), 0, 0.55, 0.005, 0.2), 0), (0.02, rattle(rng, 0.3, 22, -7), 0)), 'voix')
+
+    # mort (2 s) : soupir d'ame qui s'eteint, l'arc tombe, le corps s'effondre a genoux
+    x = layer((0, env(shade(8, 0), 0.02, 0.5, 1.0), 0), (0.55, cut(src(SFX2_ + 'sfx100v2_wood_hit_02.ogg'), 0, 0.4), -6),
+              (0.8, src('skeletonsfxshortpack/*skeleton2sfx_0.wav'), -4), (0.3, env(soul(3, 1.5, 6), 0.1, 0.4, 0.9), -9))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : vent dans l'echarpe, chuchotement d'ame, cliquetis
+    for v in range(2):
+        cloth = cut(src('50-rpg-sound-effects/*cloth%d.ogg' % (1 + v)), 0, 0.6)
+        x = layer((0, env(lp(region('wind-whoosh-loop/*wind woosh loop.ogg', 1.5 + v, 1.4), 2500), 0.3, 0.4, 0.6), -6), (0.2, cloth, -8),
+                  (0.4, env(hp(src('ghost-breath/*ghostbreath.flac'), 800), 0.1, 0.3, 0.5), -12), (0.1, rattle(rng, 1.0, 3, -14), 0))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+def rustle_sand(rng):
+    return region(SAND, rng.uniform(0.5, 6.0), 0.4)
+
+
+# ------------------------------------------------------------------------------------------------ Scorpios
+
+def scorpios(rng):
+    import acide
+    m = 'scorpios'
+    # pinces (2) : deux claquements d'os secs presque simultanes + frottement
+    for v in range(2):
+        c1 = transient(cut(semis(src('bones-rattle/*%d.ogg' % (2 + v)), 1), 0, 0.1), 1.5)
+        c2 = transient(cut(semis(src('bones-rattle/*%d.ogg' % (6 + v)), -1), 0, 0.1), 1.5)
+        rub = cut(semis(src('50-rpg-sound-effects/*drawKnife%d.ogg' % (1 + v)), -4), 0, 0.25)
+        write(m, f'pinces{v + 1}', layer((0, c1, 0), (0.035, c2, -2), (0.05, rub, -12), (0, cut(seg('37-hitspunches/hit.mp3', 8 + v), 0, 0.12), -9)), 'attaque')
+
+    # dard (0,6 s) : fouet de queue (souffle qui monte) puis piqure seche et giclee
+    whip = glide(hp(speed(src('swishes-sound-pack/*swish-12.wav'), 0.8), 300), 0.85, 1.2)
+    stab = layer((0, transient(cut(src('fleshy-bone-breaksnap-sfx/*Wet Break 3.wav'), 0, 0.3), 1.2), 0), (0.02, cut(acide.slime(5), 0, 0.25), -6))
+    write(m, 'dard', layer((0, whip, -2), (0.3, stab, 0)), 'attaque')
+
+    # charge (1 s) : la glande bouillonne de plus en plus fort, souffle d'ame
+    x = layer((0, swell(acide.boil(4.5, 1.0, 1), 0.95), -3), (0.2, scatter(rng, 0.75, acide.pops(rng, 6), 8, -8, accel=3), 0),
+              (0.1, swell(hp(shade(4, 2), 400), 0.8), -10))
+    write(m, 'charge', x, 'charge')
+
+    # crachat (0,5 s) : expulsion gluante + sifflement du glob qui part
+    x = layer((0, transient(semis(src(CREA + 'spit_01.ogg'), -2), 0.6), 0), (0.01, semis(src('80-cc0-rpg-sfx/*creature_slime_03.ogg'), -1), -4),
+              (0.08, arrow_fly(rng, False, 0.4), -12))
+    write(m, 'crachat', x, 'attaque')
+
+    # flaque (1,4 s) : eclaboussure puis gresillement et bulles qui decroissent
+    x = layer((0, semis(acide.splash(13), -2), 0), (0.05, env(acide.steam(3, 1.3), 0.05, 0.3, 0.9), -10),
+              (0.1, env(scatter(rng, 1.2, acide.pops(rng, 6), 9, -8), 0.01, 0.4, 0.8), 0))
+    write(m, 'flaque', x, 'impact')
+
+    # tourbillon (1 s) : rotation rapide (souffles qui tournent), os qui cliquettent, sable
+    spins = layer(*[(k * 0.24, hp(speed(src('swishes-sound-pack/*swish-%d.wav' % (4 + k)), 1.0 + 0.05 * k), 250), -k) for k in range(4)])
+    x = layer((0, spins, 0), (0, rattle(rng, 0.9, 20, -8), 0), (0.1, env(rustle_sand(rng), 0.05, 0.3, 0.5), -8))
+    write(m, 'tourbillon', x, 'attaque')
+
+    # pas (4) : pointes d'os qui piquent le sable (2-3 tics rapides)
+    for v in range(4):
+        ticks = layer(*[(k * rng.uniform(0.025, 0.04), cut(semis(src('bones-rattle/*%d.ogg' % ((v * 3 + k) % 10)), 5), 0, 0.04), -k * 3) for k in range(2 + v % 2)])
+        write(m, f'pas{v + 1}', layer((0, ticks, 0), (0, cut(sand_step(v * 2 + 7), 0, 0.1), -6)), 'pas', room=None)
+
+    # cri (2) : sifflement d'insecte + cliquetis
+    for v in range(2):
+        s = cut(semis(src(CREA2 + ('bug_09.ogg' if v == 0 else 'bug_12.ogg')), -2), 0, 0.45)
+        write(m, f'cri{v + 1}', layer((0, s, 0), (0, rattle(rng, 0.35, 26, -8), 0)), 'voix')
+
+    # mort (2 s) : long sifflement qui s'eteint, pattes qui cliquettent en se repliant, ame qui soupire
+    x = layer((0, env(semis(src(CREA2 + 'die_04.ogg'), -5), 0.01, 0.3, 0.7), 0), (0.1, env(hp(acide.steam(0, 1.6), 2500), 0.05, 0.3, 1.2), -14),
+              (0.3, rattle(rng, 1.0, 16, -6, accel=0.25), 0), (0.6, env(soul(0, 1.3, 7), 0.1, 0.3, 0.9), -9))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : pinces au repos, glande qui gargouille doucement
+    for v in range(2):
+        x = layer((0, env(acide.boil(8.0 + v, 1.1, 2), 0.2, 0.4, 0.5), -6), (0.3, rattle(rng, 0.7, 5, -8), 0))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS = {'chacalos': chacalos, 'desert': commun, 'sablarcos': sablarcos, 'scorpios': scorpios}

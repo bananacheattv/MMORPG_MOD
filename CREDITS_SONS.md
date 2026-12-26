@@ -74,6 +74,13 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Different steps on wood, stone, leaves, gravel and mud** — TinyWorlds — <https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud>
 - **Swishes Sound Pack** — artisticdude — <https://opengameart.org/content/swishes-sound-pack>
 - **Air whoosh** — pyranostudios — <https://opengameart.org/content/air-whoosh>
+- **Goblins Sound Pack** — artisticdude — <https://opengameart.org/content/goblins-sound-pack>
+- **20 Sword Sound Effects (Attacks and Clashes)** — StarNinjas — <https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes>
+- **3 Melee sounds** — remaxim — <https://opengameart.org/content/3-melee-sounds>
+- **80 CC0 RPG SFX** — rubberduck — <https://opengameart.org/content/80-cc0-rpg-sfx>
+- **50 RPG sound effects** — Kenney — <https://opengameart.org/content/50-rpg-sound-effects>
+- **RPG Sound Pack** — artisticdude — <https://opengameart.org/content/rpg-sound-pack>
+- **Medieval sound effects - Weapon Textures** — MedicineStorm — <https://opengameart.org/content/medieval-sound-effects-weapon-textures>
 - **Short wind sound** — remaxim — <https://opengameart.org/content/short-wind-sound>
 - **wind whoosh loop** — SketchMan3 — <https://opengameart.org/content/wind-whoosh-loop>
 - **100 CC0 SFX** — rubberduck — <https://opengameart.org/content/100-cc0-sfx>
