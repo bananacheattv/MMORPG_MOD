@@ -1,6 +1,6 @@
 // Jardins Suspendus : terrasses de marbre et de verdure a ciel ouvert, bassins, haies, passerelles au-dessus du vide. Montee en gradins.
 SEED = 26; grid(-64, -30, -12, 64, 58, 206);
-const MARB = 'mmorpg:marbre_blanc 60%, calcite 25%, smooth_quartz 15%', OLD = 'calcite 40%, moss_block 18%, smooth_quartz 22%, mossy_stone_bricks 20%', HEDGE = 'azalea_leaves[persistent=true] 55%, flowering_azalea_leaves[persistent=true] 20%, oak_leaves[persistent=true] 25%';
+const MARB = 'mmorpg:marbre 60%, calcite 25%, smooth_quartz 15%', OLD = 'calcite 40%, moss_block 18%, smooth_quartz 22%, mossy_stone_bricks 20%', HEDGE = 'azalea_leaves[persistent=true] 55%, flowering_azalea_leaves[persistent=true] 20%, oak_leaves[persistent=true] 25%';
 const FL = [['pink_petals[flower_amount=4]', 0.05], ['short_grass', 0.12], ['allium', 0.015], ['oxeye_daisy', 0.02], ['pink_tulip', 0.015], ['white_tulip', 0.012], ['fern', 0.04]];
 STYLE = {
   main: OLD, stair: 'quartz', base: 'smooth_quartz', band: 'chiseled_quartz_block', panel: 'moss_block 45%, mossy_stone_bricks 30%, calcite 25%', pil: 'quartz_pillar[axis=y]', pilStair: 'smooth_quartz', rib: 'smooth_quartz', ceil: 'calcite 60%, moss_block 40%', step: 6, frame: 'smooth_quartz', gate: 'birch_fence', trap: 'birch',
