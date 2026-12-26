@@ -227,6 +227,55 @@ public final class EndFamilyFx {
             e.level().addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.0), e.getY() + 0.3 + r.nextDouble() * 0.5, e.getZ() + s(r, 1.0), 0, 0.05, 0);
     }
 
+    // ---------------------------------------------------------------------------------------------- Nihilarque (boss)
+
+    static void nihilarqueTick(NihilarqueEntity e) {
+        Level level = e.level();
+        RandomSource r = e.getRandom();
+        int a = e.clientAttack();
+        float ms = a >= 0 ? e.animMillis(a) : 0;
+        Vec3 h = e.heart(1.0F);
+        if (r.nextInt(3) == 0)                                              // brume de neant sous la robe
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.0), e.getY() + 0.2, e.getZ() + s(r, 1.0), 0, 0.02, 0);
+        if (r.nextInt(5) == 0) {                                            // couronne qui fume
+            Vec3 c = e.crown(1.0F);
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 0.4), c.y, c.z + s(r, 0.4), 0, 0.04, 0);
+        }
+        if (a == NihilarqueAnims.ORBES && ms < 900) {                       // l'orbe se forme dans la main gauche
+            Vec3 o = e.leftHand(1.0F);
+            for (int i = 0; i < 2; i++) {
+                double dx = s(r, 1.2), dy = s(r, 1.2), dz = s(r, 1.2);
+                level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), o.x + dx, o.y + dy, o.z + dz, -dx * 0.12, -dy * 0.12, -dz * 0.12);
+            }
+        } else if (a == NihilarqueAnims.FAILLES && ms > 300 && ms < 1000) { // fils de neant entre les mains levees
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), h.x + s(r, 1.4), h.y + 1.2 + r.nextDouble(), h.z + s(r, 1.4), 0, 0.06, 0);
+        } else if (a == NihilarqueAnims.SINGULARITE && ms > 400 && ms < 2200) { // tout converge vers le coeur
+            for (int i = 0; i < 4; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, d = 3 + r.nextDouble() * 6;
+                double px = h.x + Math.cos(ang) * d, py = e.getY() + 0.3 + r.nextDouble() * 3.5, pz = h.z + Math.sin(ang) * d;
+                level.addParticle(i == 0 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.VOID_FLAME.get(), px, py, pz,
+                        (h.x - px) * 0.12, (h.y - py) * 0.12, (h.z - pz) * 0.12);
+            }
+        } else if (a == NihilarqueAnims.APPEL && ms > 1300 && ms < 1800) {
+            Vec3 c = e.crown(1.0F);
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), c.x + s(r, 0.6), c.y + 0.5, c.z + s(r, 0.6), s(r, 0.1), 0.3, s(r, 0.1));
+        }
+    }
+
+    static void nihilarqueDeath(NihilarqueEntity e) {
+        RandomSource r = e.getRandom();
+        Level level = e.level();
+        if (e.deathTime == 10) {                                            // la couronne vole en eclats
+            Vec3 c = e.crown(1.0F);
+            for (int i = 0; i < 24; i++)
+                level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), c.x, c.y, c.z, s(r, 0.5), 0.2 + r.nextDouble() * 0.3, s(r, 0.5));
+        }
+        if (r.nextInt(2) == 0)
+            level.addParticle(EndFamilyRegistry.VOID_WISP.get(), e.getX() + s(r, 1.6), e.getY() + 0.3 + r.nextDouble() * 1.5, e.getZ() + s(r, 1.6), 0, 0.06, 0);
+        if (e.deathTime > 30 && r.nextInt(2) == 0)
+            level.addParticle(EndFamilyRegistry.STAR_SPARK.get(), e.getX() + s(r, 1.4), e.getY() + 0.2, e.getZ() + s(r, 1.4), 0, 0.12, 0);
+    }
+
     // ---------------------------------------------------------------------------------------------- tirs
 
     static void shotTick(EndShotEntity s) {
@@ -294,6 +343,13 @@ public final class EndFamilyFx {
                 level.addParticle(EndFamilyRegistry.END_DUST.get(), p.x + s(r, 0.8), p.y + 0.1, p.z + s(r, 0.8), s(r, 0.06), 0.05, s(r, 0.06));
             level.addParticle(EndFamilyRegistry.OBSIDIAN_CHIP.get(), p.x, p.y + 0.3, p.z, s(r, 0.15), 0.2, s(r, 0.15));
             level.addParticle(EndFamilyRegistry.VOID_FLAME.get(), p.x, p.y + 0.4, p.z, 0, 0.05, 0);
+        } else if (h.kind() == EndHazardEntity.SINGULARITY) {
+            for (int i = 0; i < 6; i++) {
+                double ang = r.nextDouble() * Math.PI * 2, k = 1.0 + r.nextDouble() * h.radius();
+                double px = h.getX() + Math.cos(ang) * k, pz = h.getZ() + Math.sin(ang) * k;
+                level.addParticle(i == 0 ? EndFamilyRegistry.STAR_SPARK.get() : EndFamilyRegistry.END_DUST.get(), px, h.getY() + 0.15 + r.nextDouble() * 0.6, pz,
+                        (h.getX() - px) * 0.08 - Math.sin(ang) * 0.12, 0.01, (h.getZ() - pz) * 0.08 + Math.cos(ang) * 0.12);
+            }
         } else if (h.kind() == EndHazardEntity.VORTEX && h.tickCount < EndHazardEntity.VORTEX_TICKS) {
             for (int i = 0; i < 5; i++) {
                 double ang = r.nextDouble() * Math.PI * 2, k = 0.4 + r.nextDouble() * h.radius();

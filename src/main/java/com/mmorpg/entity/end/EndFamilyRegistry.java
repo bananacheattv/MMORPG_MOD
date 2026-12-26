@@ -128,12 +128,31 @@ public final class EndFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FEN_AMBIENT = sound("fendith.ambiance");
     public static final DeferredItem<SpawnEggItem> FENDITH_EGG = ITEMS.registerItem("fendith_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(FENDITH.get())));
 
+    // ---------------------------------------------------------------------------------------------- Nihilarque (boss)
+    public static final DeferredHolder<EntityType<?>, EntityType<NihilarqueEntity>> NIHILARQUE =
+            ENTITIES.registerEntityType("nihilarque", NihilarqueEntity::new, MobCategory.MONSTER, b -> b.sized(2.2F, 4.4F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_WAKE = sound("nihilarque.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_ROAR = sound("nihilarque.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_SWEEP = sound("nihilarque.fauchage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_ORBS = sound("nihilarque.orbes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_RIFTS = sound("nihilarque.failles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_SPIKES = sound("nihilarque.pics");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_CALL = sound("nihilarque.appel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_SINGULARITY = sound("nihilarque.singularite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_IMPLODE = sound("nihilarque.implosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_FLOAT = sound("nihilarque.flottement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_HURT = sound("nihilarque.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_DEATH = sound("nihilarque.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_AMBIENT = sound("nihilarque.ambiance");
+    public static final DeferredItem<SpawnEggItem> NIHILARQUE_EGG = ITEMS.registerItem("nihilarque_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(NIHILARQUE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("dracith", DRACITH);
         ModEntities.SPAWNABLE.put("necrith", NECRITH);
         ModEntities.SPAWNABLE.put("golith", GOLITH);
         ModEntities.SPAWNABLE.put("javelith", JAVELITH);
         ModEntities.SPAWNABLE.put("fendith", FENDITH);
+        ModEntities.SPAWNABLE.put("nihilarque", NIHILARQUE);
     }
 
     private EndFamilyRegistry() {
@@ -182,6 +201,13 @@ public final class EndFamilyRegistry {
                 .add(Attributes.FOLLOW_RANGE, 32)
                 .add(Attributes.ARMOR, 4)
                 .build());
+        event.put(NIHILARQUE.get(), com.mmorpg.entity.boss.RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2800)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.ARMOR, 10)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .build());
         event.put(FENDITH.get(), RpgMonster.createAttributes()
                 .add(Attributes.MAX_HEALTH, 60)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
@@ -197,6 +223,7 @@ public final class EndFamilyRegistry {
             event.accept(GOLITH_EGG.get());
             event.accept(JAVELITH_EGG.get());
             event.accept(FENDITH_EGG.get());
+            event.accept(NIHILARQUE_EGG.get());
         }
     }
 }

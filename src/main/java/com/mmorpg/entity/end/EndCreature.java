@@ -136,7 +136,7 @@ public abstract class EndCreature extends RpgMonster {
 
     /** Les attaques de la famille touchent les ennemis habituels des monstres, et aussi les mannequins d'entrainement. */
     public static boolean canHurt(@Nullable Entity owner, Entity target) {
-        if (target instanceof EndCreature || !(target instanceof LivingEntity le) || !le.isAlive()) return false;
+        if (target instanceof EndCreature || target instanceof NihilarqueEntity || !(target instanceof LivingEntity le) || !le.isAlive()) return false;
         if (target instanceof TrainingDummyEntity) return true;
         return owner == null || RpgCombat.isEnemy(owner, target);
     }

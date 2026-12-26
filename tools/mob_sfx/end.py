@@ -382,3 +382,72 @@ def fendith(rng):
 
 
 MOBS['fendith'] = fendith
+
+
+# ------------------------------------------------------------------------------------------------ Nihilarque (boss)
+
+def nihilarque(rng):
+    m = 'nihilarque'
+    # eveil (2,4 s) : le titan se deplie : grondement de roche, longue aspiration de neant qui monte, plainte spectrale grave
+    rumble = lp(region('rumbling-sound-effects/rumbling17.wav', 0.0, 2.4), 1000)
+    x = layer((0, rumble, -2), (0, swell(glide(neant(2.2, -8, True, 1), 0.85, 1.15), 1.6), -4),
+              (0.4, lp(cut(spectre(0, -6.0), 0, 2.0, 0.2, 0.6), 2400), -6), (1.6, cristal(neant(0.8, 2, False, 3)), -10))
+    write(m, 'eveil', env(x, 0.1, 1.6, 0.6), 'charge')
+    # rugissement (2,0 s) : rugissement de monstre profond transpose, double voix spectrale, souffle de neant expulse
+    roar = cut(semis(src(ROAR), -3), 0, 2.0, 0.005, 0.7)
+    x = layer((0, sat(lowshelf(roar, 120, 4), 1.3), 0), (0.05, cut(spectre(2, -4.0), 0, 1.6, 0.05, 0.6), -6),
+              (0.0, lp(neant(1.6, -10, False, 0), 2500), -6), (0.1, cristal(neant(0.9, 4, False, 2)), -12))
+    write(m, 'rugissement', x, 'voix', wet_db=-7)
+    # fauchage : la glaive fend l'air : grand sifflement grave, lame de neant qui chante
+    sw = cut(lp(speed(src(SWISH % 3), 0.7), 5000), 0, 0.7, 0.003, 0.3)
+    x = layer((0, sw, 0), (0.05, cut(semis(src(SWORD % 5), -6), 0, 0.6, 0.002, 0.3), -4), (0, cristal(neant(0.6, 0, False, 2), 2200), -8),
+              (0.0, cut(lp(speed(src('air-whoosh/whoosh2_0.wav'), 0.55), 1600), 0, 0.8, 0.01, 0.3), -4))
+    write(m, 'fauchage', x, 'attaque')
+    # orbes (1,0 s) : l'orbe se forme : aspiration de neant, petillement de gemmes, sort sombre qui part
+    gems = scatter(rng, 0.8, [cristal(cut(semis(src(RPG + 'item_gem_0%d.ogg' % k), 5), 0, 0.12), 3600) for k in (1, 2, 3, 4)], 7, -14, accel=1.4)
+    x = layer((0, swell(neant(0.9, -2, True, 1), 0.7), 0), (0.1, gems, 0), (0.85, semis(cut(seg(DARK, 1), 0, 0.5, 0.003, 0.2), -3), -2))
+    write(m, 'orbes', env(x, 0.02, 0.9, 0.3), 'charge')
+    # failles (1,4 s) : les paumes s'abattent : coup sourd de roche, portails qui s'ouvrent en chapelet
+    x = layer((0.85, transient(lowshelf(roche('rock_hit_01', -9), 100, 6), 1.5), 0), (0.0, swell(cut(src(SPACE % 3), 0, 1.0, 0.05, 0.3), 0.8), -6),
+              (0.9, cut(src(SPACE % 2), 0, 1.0, 0.01, 0.4), -2), (0.9, lp(region('rumbling-sound-effects/rumbling18.wav', 0.2, 1.0), 900), -4))
+    write(m, 'failles', cut(x, 0, 2.0, 0.01, 0.5), 'attaque')
+    # pics : la glaive se plante : choc de pierre, craquement qui file, verre sombre
+    x = layer((0, transient(roche('rock_breaking_02', -5), 1.4), 0), (0.02, cut(roche('rock_hit_01', -8), 0, 0.4), -2),
+              (0.05, cut(semis(src('100-cc0-sfx/*/glass_05.ogg'), -5), 0, 0.5), -6), (0.0, lp(neant(0.8, -8, False, 1), 1800), -6))
+    write(m, 'pics', cut(x, 0, 1.2, 0.002, 0.4), 'impact')
+    # appel (1,6 s) : cri de ralliement : rugissement court + plainte qui monte, cloche de cristal
+    x = layer((0, cut(sat(semis(src(CREA + 'roar_02.ogg'), -6), 1.3), 0, 1.2, 0.005, 0.4), 0), (0.1, glide(cut(spectre(4, -2.0), 0, 1.4, 0.05, 0.5), 0.9, 1.2), -6),
+              (0.2, cristal(neant(1.2, 5, False, 3), 3000), -8))
+    write(m, 'appel', x, 'voix')
+    # singularite (1,8 s) : trou noir : aspiration enorme a l'envers, grave qui enfle, vent qui tourne
+    wind = lp(cut(region('wind-whoosh-loop/*', 0.2, 1.8), 0, 1.8, 0.3, 0.3), 1800)
+    x = layer((0, swell(lowshelf(lp(neant(1.8, -14, True, 0), 1600), 100, 6), 1.5), 0), (0, swell(wind, 1.2), -4),
+              (0, swell(glide(cristal(neant(1.8, 0, True, 2)), 0.8, 1.3), 1.4), -10))
+    write(m, 'singularite', env(x, 0.2, 1.4, 0.2), 'charge')
+    # implosion : tout eclate : drain d'energie, souffle de feu grave, verre et pierres qui volent
+    drain = cut(semis(src('energy-drain/*.ogg'), -6), 0, 1.2, 0.003, 0.5)
+    stones = scatter(rng, 0.8, [cut(src(RPG + 'stones_%02d.ogg' % k), 0, 0.15) for k in (1, 2, 3, 4)], 12, -10, accel=0.4)
+    x = layer((0, transient(feu(0, 1.0, -9), 1.7), 0), (0, drain, -3), (0, lowshelf(roche('rock_breaking_03', -8), 90, 6), -3),
+              (0.05, cut(semis(src('100-cc0-sfx/*/glass_03.ogg'), -6), 0, 0.6), -6), (0.1, stones, 0))
+    write(m, 'implosion', cut(env(x, 0.002, 0.6, 0.6), 0, 1.6), 'impact')
+    # flottement (2) : la robe immense glisse : souffle lent, tissu
+    for v in range(2):
+        w = lp(cut(region('wind-whoosh-loop/*', 0.3 + v, 1.1), 0, 1.1, 0.25, 0.5), 1200)
+        cloth = cut(semis(src('20-rustles-dry-leaves/*', 2 + v), -4), 0, 0.6, 0.05, 0.3)
+        write(m, f'flottement{v + 1}', layer((0, w, 0), (0.2, lp(cloth, 2000), -10)), 'pas')
+    # cri (2) : coup recu : grondement bref de bete profonde, plainte coupee
+    for v in range(2):
+        x = layer((0, cut(sat(semis(src(ROAR), -1 + 2 * v), 1.3), 0.1, 0.7, 0.005, 0.25), 0), (0, cut(spectre(1 + v, -2.0), 0, 0.5), -8))
+        write(m, f'cri{v + 1}', x, 'voix')
+    # mort (3,0 s) : longue plainte qui s'eteint, la couronne se brise, le corps s'effondre, le neant s'echappe
+    x = layer((0, glide(cut(spectre(0, -4.0), 0, 2.6, 0.02, 0.9), 1.0, 0.7), 0), (0.05, cut(semis(src(ROAR), -5), 0, 1.4, 0.01, 0.6), -4),
+              (0.5, cut(semis(src('100-cc0-sfx/*/glass_03.ogg'), -3), 0, 0.6), -4), (1.6, roche('rock_falling_08', -6), -4),
+              (0.6, lp(neant(2.2, -8, False, 1), 2000), -6))
+    write(m, 'mort', cut(x, 0, 3.2, 0.01, 0.8), 'mort')
+    # ambiance (2) : murmure grave dans le vide, eclats qui tintent en orbite
+    for v in range(2):
+        x = layer((0, lp(cut(spectre(3 + v, -6.0), 0, 1.6, 0.2, 0.6), 2200), 0), (0.4, cristal(neant(0.7, 7, False, v), 3400), -12))
+        write(m, f'ambiance{v + 1}', x, 'ambiance')
+
+
+MOBS['nihilarque'] = nihilarque

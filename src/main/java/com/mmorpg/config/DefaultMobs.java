@@ -129,6 +129,18 @@ public final class DefaultMobs {
         drop(volcan, "pierre_amelioration", 1.0, 2, 4);
         volcan.abilities.put("leashRadius", 16.0);
         m.put("volcarion", volcan);
+        // Nihilarque, l'Archonte du Neant : boss de la famille de l'End (renforts : Dracith, Necrith, Golith, Javelith, Fendith)
+        MobConfig archonte = boss(36, 2800, 360, 22, 4.6, 3.3, 0.23, 1.0);
+        archonte.displayName = "Nihilarque, l'Archonte du Néant";
+        drop(archonte, "coeur_etoile", 0.35, 1, 1);
+        drop(archonte, "essence_neant", 1.0, 2, 4);
+        drop(archonte, "plaque_neant", 1.0, 1, 3);
+        drop(archonte, "pupille_chaos", 0.6, 1, 2);
+        drop(archonte, "eclat_astral", 0.6, 1, 2);
+        drop(archonte, "piece_or", 1.0, 40, 80);
+        drop(archonte, "pierre_amelioration", 1.0, 2, 4);
+        archonte.abilities.put("leashRadius", 16.0);
+        m.put("nihilarque", archonte);
         return m;
     }
 }

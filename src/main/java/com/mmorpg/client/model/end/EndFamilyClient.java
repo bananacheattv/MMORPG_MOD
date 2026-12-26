@@ -43,6 +43,7 @@ public final class EndFamilyClient {
                 new EndCreatureModel(c.bakeLayer(FendithModel.LAYER), FendithModel.animations(), FendithAnims.LENGTH_TICKS,
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "fendith", FendithAnims.COUNT, 0.5F));
+        event.registerEntityRenderer(EndFamilyRegistry.NIHILARQUE.get(), NihilarqueRenderer::new);
     }
 
     @SubscribeEvent
@@ -52,6 +53,7 @@ public final class EndFamilyClient {
         event.registerLayerDefinition(GolithModel.LAYER, GolithModel::createBodyLayer);
         event.registerLayerDefinition(JavelithModel.LAYER, JavelithModel::createBodyLayer);
         event.registerLayerDefinition(FendithModel.LAYER, FendithModel::createBodyLayer);
+        event.registerLayerDefinition(NihilarqueModel.LAYER, NihilarqueModel::createBodyLayer);
     }
 
     @SubscribeEvent

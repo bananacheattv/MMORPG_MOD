@@ -1378,5 +1378,20 @@
   "subtitles.mmorpg.volcarion.pas": "Des pas de titan font trembler le sol",
   "subtitles.mmorpg.volcarion.cri": "Volcarion gronde de douleur",
   "subtitles.mmorpg.volcarion.mort": "Volcarion s’effondre et se fige",
-  "subtitles.mmorpg.volcarion.ambiance": "Le volcan gronde"
+  "subtitles.mmorpg.volcarion.ambiance": "Le volcan gronde",
+  "entity.mmorpg.nihilarque": "Nihilarque, l'Archonte du Néant",
+  "item.mmorpg.nihilarque_spawn_egg": "Œuf d'apparition de Nihilarque, l'Archonte du Néant",
+  "subtitles.mmorpg.nihilarque.eveil": "L'Archonte du Néant s'éveille",
+  "subtitles.mmorpg.nihilarque.rugissement": "L'Archonte rugit",
+  "subtitles.mmorpg.nihilarque.fauchage": "Une glaive de néant fauche",
+  "subtitles.mmorpg.nihilarque.orbes": "Des orbes de néant s'assemblent",
+  "subtitles.mmorpg.nihilarque.failles": "Des failles s'ouvrent partout",
+  "subtitles.mmorpg.nihilarque.pics": "Le sol se hérisse de pointes",
+  "subtitles.mmorpg.nihilarque.appel": "L'Archonte appelle ses serviteurs",
+  "subtitles.mmorpg.nihilarque.singularite": "Une singularité aspire tout",
+  "subtitles.mmorpg.nihilarque.implosion": "La singularité explose",
+  "subtitles.mmorpg.nihilarque.flottement": "La robe de l'Archonte ondule",
+  "subtitles.mmorpg.nihilarque.cri": "L'Archonte gronde de douleur",
+  "subtitles.mmorpg.nihilarque.mort": "L'Archonte du Néant se disloque",
+  "subtitles.mmorpg.nihilarque.ambiance": "L'Archonte murmure dans le vide"
 }
