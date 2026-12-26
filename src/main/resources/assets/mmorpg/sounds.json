@@ -1,4 +1,117 @@
 {
+  "nihilarque.eveil": {
+    "subtitle": "subtitles.mmorpg.nihilarque.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/eveil"
+      }
+    ]
+  },
+  "nihilarque.rugissement": {
+    "subtitle": "subtitles.mmorpg.nihilarque.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/rugissement"
+      }
+    ]
+  },
+  "nihilarque.fauchage": {
+    "subtitle": "subtitles.mmorpg.nihilarque.fauchage",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/fauchage"
+      }
+    ]
+  },
+  "nihilarque.orbes": {
+    "subtitle": "subtitles.mmorpg.nihilarque.orbes",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/orbes"
+      }
+    ]
+  },
+  "nihilarque.failles": {
+    "subtitle": "subtitles.mmorpg.nihilarque.failles",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/failles"
+      }
+    ]
+  },
+  "nihilarque.pics": {
+    "subtitle": "subtitles.mmorpg.nihilarque.pics",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/pics"
+      }
+    ]
+  },
+  "nihilarque.appel": {
+    "subtitle": "subtitles.mmorpg.nihilarque.appel",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/appel"
+      }
+    ]
+  },
+  "nihilarque.singularite": {
+    "subtitle": "subtitles.mmorpg.nihilarque.singularite",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/singularite"
+      }
+    ]
+  },
+  "nihilarque.implosion": {
+    "subtitle": "subtitles.mmorpg.nihilarque.implosion",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/implosion"
+      }
+    ]
+  },
+  "nihilarque.flottement": {
+    "subtitle": "subtitles.mmorpg.nihilarque.flottement",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/flottement1"
+      },
+      {
+        "name": "mmorpg:nihilarque/flottement2"
+      }
+    ]
+  },
+  "nihilarque.cri": {
+    "subtitle": "subtitles.mmorpg.nihilarque.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/cri1"
+      },
+      {
+        "name": "mmorpg:nihilarque/cri2"
+      }
+    ]
+  },
+  "nihilarque.mort": {
+    "subtitle": "subtitles.mmorpg.nihilarque.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/mort"
+      }
+    ]
+  },
+  "nihilarque.ambiance": {
+    "subtitle": "subtitles.mmorpg.nihilarque.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:nihilarque/ambiance1"
+      },
+      {
+        "name": "mmorpg:nihilarque/ambiance2"
+      }
+    ]
+  },
   "fendith.taillade": {
     "subtitle": "subtitles.mmorpg.fendith.taillade",
     "sounds": [

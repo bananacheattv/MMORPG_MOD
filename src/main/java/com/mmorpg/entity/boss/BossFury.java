@@ -33,7 +33,8 @@ public final class BossFury {
             "gobelin_chef_de_guerre", List.of("gobelin_cogneur", "gobelin_surineur", "gobelin_archer", "gobelin_chaman", "gobelin_artificier"),
             "pharaos", List.of("chacalos", "sablarcos", "scorpios", "embaumos"),
             "volcarion", List.of("djinnar", "molossard", "serpyre", "corbrase"),
-            "borealis", List.of("cervigel", "yetigel", "oursigel", "hermigel", "harfangel"));
+            "borealis", List.of("cervigel", "yetigel", "oursigel", "hermigel", "harfangel"),
+            "nihilarque", List.of("dracith", "necrith", "golith", "javelith", "fendith"));
     private static final List<String> GUARDIAN_ADDS = List.of();
 
     private BossFury() {

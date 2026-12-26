@@ -73,6 +73,7 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         else if (s.kind == EndHazardEntity.BEACON) beacon(s, ps, out);
         else if (s.kind == EndHazardEntity.SLASH) slash(s, ps, out);
         else if (s.kind == EndHazardEntity.VORTEX) vortex(s, ps, out);
+        else if (s.kind == EndHazardEntity.SINGULARITY) singularity(s, ps, out);
         else if (s.kind == EndHazardEntity.SPIKE_LINE) spikeLine(s, ps, out);
         super.submit(s, ps, out, camera);
     }
@@ -227,5 +228,21 @@ public class EndHazardRenderer extends EntityRenderer<EndHazardEntity, EndHazard
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.09F, 0, r * 1.2F, 0, FxDraw.col(EndShotRenderer.VOID, 0.35F * fade)));
+    }
+
+    /** Singularite : grand tourbillon au sol qui se resserre en tournant de plus en plus vite, coeur noir cercle de violet. */
+    private void singularity(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        float k = Mth.clamp(t / s.life, 0.0F, 1.0F), r = s.radius * open * (1.0F - 0.35F * k);
+        float spin = t * (0.25F + 0.5F * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(VORTEX), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, -spin, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.1F, 0, r * 0.6F, -spin * 1.6F + 1.3F, FxDraw.col(0xFFFFFF, 0.8F * fade));
+            FxDraw.ground(b, p, 0, 0.14F, 0, r * 0.3F, -spin * 2.4F + 2.1F, FxDraw.col(0xFFFFFF, fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.1F, 0, FxDraw.col(EndShotRenderer.VOID, 0.35F * fade));
+            FxDraw.ground(b, p, 0, 0.15F, 0, 1.2F + 1.5F * k, 0, FxDraw.col(0xFFFFFF, 0.5F * fade));
+        });
     }
 }
