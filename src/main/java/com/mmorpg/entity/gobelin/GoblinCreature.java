@@ -187,6 +187,11 @@ public abstract class GoblinCreature extends RpgMonster {
         return preferredRange();
     }
 
+    /** Vitrine : largeur a cadrer depuis le mannequin (plus grande que la distance si le gobelin recule pendant l'attaque). */
+    public double showcaseSpan(int anim) {
+        return showcaseDistance(anim);
+    }
+
     /** Les attaques des gobelins touchent les ennemis habituels des monstres et les mannequins, jamais un autre gobelin. */
     public static boolean canHurt(@Nullable Entity owner, Entity target) {
         if (target instanceof GoblinCreature || !(target instanceof LivingEntity le) || !le.isAlive()) return false;

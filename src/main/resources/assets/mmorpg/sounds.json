@@ -162,6 +162,90 @@
       }
     ]
   },
+  "gobelin_archer.bander": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.bander",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/bander"
+      }
+    ]
+  },
+  "gobelin_archer.tir": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/tir1"
+      },
+      {
+        "name": "mmorpg:gobelin_archer/tir2"
+      }
+    ]
+  },
+  "gobelin_archer.impact": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/impact1"
+      },
+      {
+        "name": "mmorpg:gobelin_archer/impact2"
+      }
+    ]
+  },
+  "gobelin_archer.pluie": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.pluie",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/pluie"
+      }
+    ]
+  },
+  "gobelin_archer.saut": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.saut",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/saut"
+      }
+    ]
+  },
+  "gobelin_archer.entrave": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.entrave",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/entrave"
+      }
+    ]
+  },
+  "gobelin_archer.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_archer/cri2"
+      }
+    ]
+  },
+  "gobelin_archer.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/mort"
+      }
+    ]
+  },
+  "gobelin_archer.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_archer.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_archer/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_archer/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [

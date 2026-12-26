@@ -106,7 +106,7 @@ public final class DevGoblinShowcase {
                 com.mmorpg.MMORPG.LOGGER.info("[GOBELIN] {} base {} {} {} ajout={}", key, bx, by, bz, ok);
             });
         }
-        if (tick == 762 && mob != null) frame(mc, dim, mob.showcaseDistance(2));
+        if (tick == 762 && mob != null) frame(mc, dim, mob.showcaseSpan(2));
         if (tick == 800) DevShowcase.shot(mc, key + "_repos");
         if (mob == null || tick < START) {
             if (FRAMES && tick >= 795) DevShowcase.shot(mc, String.format("%s_f%04d", key, frame++));
@@ -124,7 +124,7 @@ public final class DevGoblinShowcase {
                     mob.setYBodyRot(90.0F);
                     mob.startAttack(anim, dummy);
                 });
-                frame(mc, dim, mob.showcaseDistance(anim));
+                frame(mc, dim, mob.showcaseSpan(anim));
                 com.mmorpg.MMORPG.LOGGER.info("[GOBATT] {} attaque {}", tick, anim);
             }
             if (k == Math.max(2, strike - 4)) DevShowcase.shot(mc, key + "_a" + anim + "_1_montee");
@@ -152,8 +152,8 @@ public final class DevGoblinShowcase {
     /** Recadre la camera pour voir le mannequin et le gobelin place a {@code dist} blocs (attaques a distance). */
     private static void frame(Minecraft mc, String dim, double dist) {
         float h = Float.parseFloat(System.getProperty("mmorpg.gobelin.camy", "1.6"));
-        double depth = Math.max(4.1, (dist / 2 + 1.8) / 0.84);
-        double cx = dist > 4 ? bx - 3.0 + dist / 2 - 0.5 : bx - 1.5;
+        double depth = Math.max(4.1, (dist / 2 + 2.2) / 0.84);
+        double cx = dist > 4 ? bx - 3.0 + dist / 2 + 0.4 : bx - 1.5;
         scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.2f %.2f 0 %s", dim, cx, by + h + (depth - 4.1) * 0.25,
                 bz + 3.5 - depth, System.getProperty("mmorpg.gobelin.pitch", "12")));
     }

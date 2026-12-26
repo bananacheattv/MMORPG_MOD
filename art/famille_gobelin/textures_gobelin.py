@@ -170,7 +170,60 @@ def gobelin_surineur():
     oeuf('gobelin_surineur', POISON[3], [(5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (10, 4), (9, 5), (6, 7), (5, 8)])
 
 
-TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur}
+CRISTAL = [(10, 58, 60), (17, 98, 94), (28, 143, 134), (53, 196, 180), (122, 232, 220), (208, 255, 248)]
+BOIS_F = [(42, 26, 14), (60, 38, 20), (81, 52, 28), (103, 68, 38)]
+PLUME_F = [(74, 82, 96), (106, 118, 134), (142, 156, 174), (184, 196, 212)]
+ENTITE = os.path.join(ASSETS, 'textures', 'entity')
+
+
+def fleche_tir():
+    """Fleche 32 x 8 horizontale (u = 0 empennage, u = 1 pointe) : plumes claires, hampe de bois, pointe de cristal."""
+    im = img(32, 8)
+    p = im.load()
+    for x in range(4, 26):                       # hampe
+        p[x, 3] = BOIS_F[2 + (x % 2)] + (255,)
+        p[x, 4] = BOIS_F[1] + (255,)
+    for x in range(0, 8):                        # empennage en chevrons
+        h = 1 + (x // 3)
+        for d in range(1, h + 1):
+            c = PLUME_F[3 if (x + d) % 2 else 2]
+            if 3 - d >= 0:
+                p[x, 3 - d] = c + (255,)
+            if 4 + d < 8:
+                p[x, 4 + d] = PLUME_F[1] + (255,)
+    for x in range(24, 27):                      # ligature
+        p[x, 3] = (40, 28, 20, 255)
+        p[x, 4] = (40, 28, 20, 255)
+    for x in range(26, 32):                      # pointe de cristal (losange)
+        w = int(3 * (1 - abs(x - 28.5) / 3.5)) if x <= 28 else int(3 * (31 - x) / 3)
+        for y in range(4 - w - 1, 4 + w + 1):
+            if 0 <= y < 8:
+                k = 5 if y == 3 and x < 30 else 4 if abs(y - 3.5) < w * 0.6 else 3
+                p[x, y] = CRISTAL[k] + (255,)
+    save(im, ENTITE, 'gobelin_archer', 'fleche_tir.png')
+
+
+def eclat():
+    """3 eclats de cristal 8 x 8 : etoile a 4 branches turquoise, coeur blanc."""
+    for k, r in enumerate((2, 3, 3)):
+        im = img(8, 8)
+        p = im.load()
+        for y in range(8):
+            for x in range(8):
+                dx, dy = abs(x - 3.5), abs(y - 3.5)
+                if (dx < 0.6 + (k == 2) * 0.4 and dy <= r + 0.5) or (dy < 0.6 + (k == 2) * 0.4 and dx <= r + 0.5) or (dx + dy < 1.6):
+                    c = CRISTAL[5] if dx + dy < 1.2 else CRISTAL[4] if dx + dy < 2.4 else CRISTAL[3]
+                    p[x, y] = c + (255 if dx + dy < 2.4 else 190,)
+        save(im, PART, f'eclat_{k}.png')
+
+
+def gobelin_archer():
+    fleche_tir()
+    eclat()
+    oeuf('gobelin_archer', CRISTAL[3], [(4, 12), (5, 11), (6, 10), (7, 9), (8, 8), (9, 7), (10, 6), (11, 5), (10, 5), (11, 6), (4, 11), (5, 12)])
+
+
+TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or TOUT):
