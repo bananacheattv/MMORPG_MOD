@@ -11,8 +11,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -185,9 +183,8 @@ public class SpellProjectile extends ThrowableProjectile {
             damage(target, damage);
             Vec3 c = target.position().add(0, target.getBbHeight() * 0.5, 0);
             Fx.spawn(level, FxKind.BURST, c, kind() == Kind.LIGHTNING_ORB ? 1.1 : 0.7, kind().color, 8);
-            if (kind() == Kind.LIGHTNING_ORB) {
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.25f, 2.0f);
-            }
+            if (kind() == Kind.LIGHTNING_ORB) com.mmorpg.skill.SkillSounds.at(level, c, "eclair", 0.45f, 1.3f);
+            else if (kind().arrow()) com.mmorpg.skill.SkillSounds.at(level, c, "fleche_impact", 0.8f, 1.0f);
         }
         if (kind() == Kind.FIREBALL || kind() == Kind.METEOR) target.igniteForSeconds(4);
         if (stunTicks > 0) {
@@ -217,6 +214,7 @@ public class SpellProjectile extends ThrowableProjectile {
             explode(level, c);
         } else if (result.getType() == HitResult.Type.BLOCK) {
             Fx.spawn(level, FxKind.BURST, c, 0.6, kind().color, 7);
+            if (kind().arrow()) com.mmorpg.skill.SkillSounds.at(level, c, "fleche_impact", 0.6f, 1.1f);
         }
         this.discard();
     }
@@ -228,20 +226,17 @@ public class SpellProjectile extends ThrowableProjectile {
                 Fx.spawn(level, FxKind.BURST, c, aoe * 1.1, 0xFF6A10, 22);
                 Fx.spawn(level, FxKind.SHOCKWAVE, c, aoe * 1.2, 0xFF8A30, 18);
                 Fx.spawn(level, FxKind.CRACKS, c, aoe, 0xFF6A10, 40);
-                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 1, 0, 0, 0, 0);
-                level.sendParticles(ParticleTypes.LAVA, c.x, c.y + 0.5, c.z, 40, aoe / 2, 0.4, aoe / 2, 0.2);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 2.2f, 0.55f);
+                com.mmorpg.skill.SkillSounds.at(level, c, "meteore_impact", 2.5f, 1.0f);
             }
             case FIREBALL -> {
                 Fx.spawn(level, FxKind.BURST, c, aoe, 0xFF7A1E, 14);
                 Fx.spawn(level, FxKind.RING, c, aoe * 1.2, 0xFF5010, 14);
-                level.sendParticles(ParticleTypes.LAVA, c.x, c.y, c.z, 12, aoe * 0.3, 0.3, aoe * 0.3, 0.1);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0f, 1.3f);
+                com.mmorpg.skill.SkillSounds.at(level, c, "feu_explosion", 1.5f, 1.0f);
             }
             default -> {
                 Fx.spawn(level, FxKind.BURST, c, aoe, k.color, 12);
                 Fx.spawn(level, FxKind.RING, c, aoe * 1.1, k.color, 12);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8f, 1.5f);
+                com.mmorpg.skill.SkillSounds.at(level, c, "explosion_petite", 1.2f, 1.0f);
             }
         }
     }

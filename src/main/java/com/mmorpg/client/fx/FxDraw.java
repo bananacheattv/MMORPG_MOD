@@ -18,7 +18,9 @@ public final class FxDraw {
     public static final int FULL = LightCoordsUtil.FULL_BRIGHT;
     public static final Identifier GLOW = tex("glow"), RING = tex("ring"), RUNES = tex("rune_circle"), SLASH = tex("slash"),
             BEAM = tex("beam"), WAVE = tex("wave"), SPARK = tex("spark"), HEX = tex("hex"), SHARD = tex("shard"),
-            ROCK = tex("rock"), SHIELD = tex("shield"), MARK = tex("rune_mark"), STREAK = tex("streak");
+            ROCK = tex("rock"), SHIELD = tex("shield"), MARK = tex("rune_mark"), STREAK = tex("streak"),
+            SHOCK = tex("shock"), CRACK = tex("crack"), SCORCH = tex("scorch"), SMOKE = tex("smoke"), FLAME = tex("flame"),
+            BURST = tex("burst"), WISP = tex("wisp");
 
     private FxDraw() {
     }
@@ -29,12 +31,22 @@ public final class FxDraw {
 
     /** Rendu additif (la lumiere s'ajoute : le noir est invisible). */
     public static RenderType additive(Identifier texture) {
-        return RenderTypes.eyes(texture);
+        return FxPipelines.additive(texture);
     }
 
     /** Rendu translucide pleine lumiere (glace, roche, fumee). */
     public static RenderType translucent(Identifier texture) {
         return RenderTypes.entityTranslucentEmissive(texture);
+    }
+
+    /** Fumee, poussiere, roche : translucide eclaire par le monde (lumiere passee aux sommets). */
+    public static RenderType smoky(Identifier texture) {
+        return RenderTypes.entityTranslucent(texture);
+    }
+
+    /** Decal sombre pose au sol (brulure, terre retournee), decale pour ne pas scintiller avec le bloc. */
+    public static RenderType decal(Identifier texture) {
+        return RenderTypes.entityShadow(texture);
     }
 
     /** Couleur ARGB ; pour le rendu additif, l'intensite est aussi appliquee aux composantes. */
@@ -55,7 +67,44 @@ public final class FxDraw {
     }
 
     static void v(VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float u, float vv, int c) {
-        b.addVertex(p, x, y, z).setColor(c).setUv(u, vv).setOverlay(OverlayTexture.NO_OVERLAY).setLight(FULL).setNormal(p, 0, 1, 0);
+        v(b, p, x, y, z, u, vv, c, FULL);
+    }
+
+    static void v(VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float u, float vv, int c, int light) {
+        b.addVertex(p, x, y, z).setColor(c).setUv(u, vv).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(p, 0, 1, 0);
+    }
+
+    /** Carre face a la camera, sous-rectangle de texture (planche animee), lumiere donnee. */
+    public static void billboardUV(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float x, float y, float z, float size, float roll,
+                                   float u0, float v0, float u1, float v1, int col, int light) {
+        Vector3f r = cam.transform(new Vector3f(Mth.cos(roll), Mth.sin(roll), 0)).mul(size);
+        Vector3f u = cam.transform(new Vector3f(-Mth.sin(roll), Mth.cos(roll), 0)).mul(size);
+        float ax = x - r.x - u.x, ay = y - r.y - u.y, az = z - r.z - u.z, bx = x + r.x - u.x, by = y + r.y - u.y, bz = z + r.z - u.z;
+        float cx = x + r.x + u.x, cy = y + r.y + u.y, cz = z + r.z + u.z, dx = x - r.x + u.x, dy = y - r.y + u.y, dz = z - r.z + u.z;
+        v(b, p, ax, ay, az, u0, v1, col, light);
+        v(b, p, bx, by, bz, u1, v1, col, light);
+        v(b, p, cx, cy, cz, u1, v0, col, light);
+        v(b, p, dx, dy, dz, u0, v0, col, light);
+    }
+
+    /** Image n (0..15) d'une planche 4 x 4 : {u0, v0, u1, v1}. */
+    public static float[] frame(int n) {
+        n = Mth.clamp(n, 0, 15);
+        float u = (n % 4) * 0.25f, v = (n / 4) * 0.25f;
+        return new float[]{u, v, u + 0.25f, v + 0.25f};
+    }
+
+    /** Carre au sol (une seule face, vers le haut), lumiere donnee : decals. */
+    public static void groundL(VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float h, float rot, int col, int light) {
+        float c = Mth.cos(rot) * h, s = Mth.sin(rot) * h;
+        v(b, p, x - c - s, y, z - s + c, 0, 1, col, light);
+        v(b, p, x + c - s, y, z + s + c, 1, 1, col, light);
+        v(b, p, x + c + s, y, z + s - c, 1, 0, col, light);
+        v(b, p, x - c + s, y, z - s - c, 0, 0, col, light);
+        v(b, p, x - c + s, y, z - s - c, 0, 0, col, light);
+        v(b, p, x + c + s, y, z + s - c, 1, 0, col, light);
+        v(b, p, x + c - s, y, z + s + c, 1, 1, col, light);
+        v(b, p, x - c - s, y, z - s + c, 0, 1, col, light);
     }
 
     /** Quad a deux faces : a, b, c, d dans l'ordre du contour ; (u0, v0) en haut a gauche. */
@@ -147,7 +196,7 @@ public final class FxDraw {
         return new Vector3f(x + r * Mth.cos(phi) * Mth.cos(theta), y + r * Mth.sin(phi), z + r * Mth.cos(phi) * Mth.sin(theta));
     }
 
-    /** Eclair en zigzag entre deux points (a dessiner avec RenderTypes.lightning()). */
+    /** Eclair en zigzag entre deux points (a dessiner en additif avec la texture BEAM : bords doux). */
     public static void bolt(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, Vector3f from, Vector3f to, long seed, float width,
                             int outer, int core) {
         RandomSource r = RandomSource.create(seed);

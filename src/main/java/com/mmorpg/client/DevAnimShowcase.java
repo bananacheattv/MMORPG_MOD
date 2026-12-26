@@ -28,10 +28,20 @@ public final class DevAnimShowcase {
 
     private static final List<Seg> SEGS = new ArrayList<>();
     private static int tick, seg = -1, segTick, state, settle;
+    /** Images prises jusqu'ici (le journal des sons s'en sert pour caler chaque son sur son image). */
+    private static volatile int shots;
+    private static volatile boolean active;
+
+    /** Numero de la prochaine image si la vitrine tourne (premiere image = 0), sinon -1. */
+    public static int frameIndex() {
+        return active ? shots : -1;
+    }
     private static long gt0;
     private static int bx, by, bz;
     private static final float VIEW_YAW = Float.parseFloat(System.getProperty("mmorpg.anim.yaw", "-50"));
     private static final String ONLY = System.getProperty("mmorpg.anim.only", "");
+    /** Ticks ajoutes apres chaque competence (voir retomber fumee et debris, entendre la fin des sons). */
+    private static final int TAIL = Integer.getInteger("mmorpg.anim.tail", 5);
 
     private DevAnimShowcase() {
     }
@@ -112,7 +122,11 @@ public final class DevAnimShowcase {
         attacks(mc, "marteau", "mmorpg:masse_garde", "mmorpg:bouclier_paladin_2", BodyAnims.Weapon.HAMMER, 2);
         skills(mc, "mmorpg:masse_garde", "mmorpg:bouclier_paladin_2", "coup_de_bouclier", "provocation", "forteresse", "onde_de_choc",
                 "aura_sacree", "rempart_du_titan", "crochet_du_gardien", "jugement", "garde_partagee", "souffle_du_gardien");
-        if (!ONLY.isEmpty()) SEGS.removeIf(s -> !s.label.startsWith("equipe") && !s.label.contains(ONLY));
+        if (ONLY.contains("vfx")) vfxGallery(mc);
+        if (!ONLY.isEmpty()) {
+            java.util.List<String> keep = java.util.Arrays.asList(ONLY.split(","));
+            SEGS.removeIf(s -> !s.label.startsWith("equipe") && keep.stream().noneMatch(s.label::contains));
+        }
     }
 
     private static void attacks(Minecraft mc, String name, String main, String off, BodyAnims.Weapon w, int count) {
@@ -134,6 +148,45 @@ public final class DevAnimShowcase {
 
     private static final java.util.Set<String> CLIENT_ONLY = java.util.Set.of("charge_brutale", "fureur_divine", "teleportation_arcanique", "esquive", "saut_arriere");
 
+    /** Galerie des effets (-Dmmorpg.anim.only=vfx) : chaque FxKind lance tel qu'en jeu, a cote du personnage immobile. */
+    private static void vfxGallery(Minecraft mc) {
+        SEGS.add(new Seg("equipe_vfx", 4, () -> {
+            equip(mc, "mmorpg:epee_recrue", "minecraft:air");
+            center(mc);
+        }, t -> idle()));
+        Object[][] list = {
+                {com.mmorpg.entity.FxKind.RING, 3.0, 0xFF8040, 14}, {com.mmorpg.entity.FxKind.SHOCKWAVE, 3.5, 0xFFC060, 18},
+                {com.mmorpg.entity.FxKind.CIRCLE, 3.0, 0x60A0FF, 30}, {com.mmorpg.entity.FxKind.PILLAR, 1.0, 0xFFE080, 20},
+                {com.mmorpg.entity.FxKind.SLASH, 2.6, 0xFFE0A0, 8}, {com.mmorpg.entity.FxKind.WHIRL, 2.6, 0xFFB070, 14},
+                {com.mmorpg.entity.FxKind.AURA, 1.0, 0xFF5020, 30}, {com.mmorpg.entity.FxKind.DOME, 2.2, 0x60C0FF, 30},
+                {com.mmorpg.entity.FxKind.CHAIN, 1.0, 0xA8D8FF, 12}, {com.mmorpg.entity.FxKind.BEAM, 0.35, 0xFF60C0, 12},
+                {com.mmorpg.entity.FxKind.BURST, 1.6, 0xFF7A1E, 14}, {com.mmorpg.entity.FxKind.NOVA, 4.0, 0xA0E0FF, 16},
+                {com.mmorpg.entity.FxKind.CRACKS, 3.0, 0xFF6A10, 30}, {com.mmorpg.entity.FxKind.HALO, 1.2, 0xFFE080, 30},
+                {com.mmorpg.entity.FxKind.BLINK, 1.5, 0xB070FF, 10}, {com.mmorpg.entity.FxKind.SHIELD, 1.0, 0x80C0FF, 12},
+                {com.mmorpg.entity.FxKind.STORM, 5.0, 0xA8D8FF, 40}, {com.mmorpg.entity.FxKind.SPIN_ARC, 2.5, 0xFFB070, 12},
+        };
+        for (Object[] o : list) {
+            com.mmorpg.entity.FxKind k = (com.mmorpg.entity.FxKind) o[0];
+            double r = (double) o[1];
+            int col = (int) o[2], life = (int) o[3];
+            SEGS.add(new Seg("vfx_" + k.name().toLowerCase(java.util.Locale.ROOT), life + 20, () -> {
+                center(mc);
+                onServerPlayer(mc, pl -> {
+                    var level = (net.minecraft.server.level.ServerLevel) pl.level();
+                    net.minecraft.world.phys.Vec3 c = pl.position();
+                    net.minecraft.world.phys.Vec3 dum = new net.minecraft.world.phys.Vec3(bx + 0.5, by + 1.0, bz + 7.5);
+                    switch (k) {
+                        case WHIRL, AURA, DOME, HALO, SPIN_ARC -> com.mmorpg.skill.Fx.attach(level, k, pl, r, col, life);
+                        case SLASH, SHIELD -> com.mmorpg.skill.Fx.facing(level, k, pl, r, col, life);
+                        case CHAIN, BEAM -> com.mmorpg.skill.Fx.path(level, k, java.util.List.of(c.add(0, 1.4, 0), c.add(1.5, 1.2, 2.5), dum), r, col, life);
+                        case BURST -> com.mmorpg.skill.Fx.spawn(level, k, c.add(2, 1, 0), r, col, life);
+                        default -> com.mmorpg.skill.Fx.spawn(level, k, c, r, col, life);
+                    }
+                });
+            }, t -> idle()));
+        }
+    }
+
     private static void skills(Minecraft mc, String main, String off, String... ids) {
         SEGS.add(new Seg("equipe_" + ids[0], 4, () -> {
             equip(mc, main, off);
@@ -141,7 +194,7 @@ public final class DevAnimShowcase {
         }, t -> idle()));
         for (String id : ids) {
             SkillAnims.Entry e = SkillAnims.of(id);
-            int len = (e == null ? 12 : e.ticks()) + 5;
+            int len = (e == null ? 12 : e.ticks()) + TAIL;
             SEGS.add(new Seg(id, len, () -> {
                 center(mc);
                 if (CLIENT_ONLY.contains(id) && e != null) {
@@ -159,6 +212,7 @@ public final class DevAnimShowcase {
 
     public static void tick(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
+        active = true;
         tick++;
         if (tick == 5) {
             var srv = mc.getSingleplayerServer();
@@ -241,7 +295,10 @@ public final class DevAnimShowcase {
             case 2 -> {
                 if (++settle >= 2) {
                     Seg s = SEGS.get(seg);
-                    if (!s.label.startsWith("equipe")) DevShowcase.shot(mc, String.format("anim_%03d_%s_%02d", seg, s.label, segTick));
+                    if (!s.label.startsWith("equipe")) {
+                        DevShowcase.shot(mc, String.format("anim_%03d_%s_%02d", seg, s.label, segTick));
+                        shots++;
+                    }
                     state = 0;
                 }
             }

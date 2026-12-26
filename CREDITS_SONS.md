@@ -31,7 +31,7 @@ Les effets sonores d'Aeloria (`src/main/resources/assets/mmorpg/sounds/sfx/`) so
 
 ## Sons des monstres
 
-Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d'OpenGameArt.org. Aucune attribution n'est exigee.
+Les sons des monstres (`sounds/<monstre>/`) et des competences (`sounds/competence/`) sont montes par `tools/mob_sfx/` (decoupe, couches, hauteur, filtres, espace) a partir de ces enregistrements **CC0** (domaine public) d'OpenGameArt.org. Aucune attribution n'est exigee.
 
 - **80 CC0 creature SFX** — rubberduck — <https://opengameart.org/content/80-cc0-creature-sfx>
 - **80 CC0 creture SFX #2** — rubberduck — <https://opengameart.org/content/80-cc0-creture-sfx-2>
@@ -128,10 +128,7 @@ Les sons des monstres (`sounds/<monstre>/`) sont montes par `tools/mob_sfx/` (de
 - **Bird,cricket,frog and mosquito sounds** — Aj_ — <https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds>
 - **Bat Screeches** — AntumDeluge — <https://opengameart.org/content/bat-screeches>
 - **3 dark magic spells** — qubodup — <https://opengameart.org/content/3-dark-magic-spells>
-- **Energy Drain** — qubodup — <https://opengameart.org/content/energy-drain>
-- **Teleport Spell** — Ogrebane — <https://opengameart.org/content/teleport-spell>
 - **4 Space / Portal Sounds** — Écrivain — <https://opengameart.org/content/4-space-portal-sounds>
-- **Portal sound** — IgnasD — <https://opengameart.org/content/portal-sound>
 - **Rumbling Sound Effects** — bretbernhoft — <https://opengameart.org/content/rumbling-sound-effects>
 
 ## Prises de terrain Freesound (CC0)
@@ -204,3 +201,16 @@ Licence Creative Commons 0 (domaine public), verifiee sur la page de chaque son.
 - « Frankenstein groan 01 » par TllDrkStrngr : https://freesound.org/people/TllDrkStrngr/sounds/594010/
 - « Spitting on sink » par vicleb : https://freesound.org/people/vicleb/sounds/712867/
 - « Steam/hiss » par wubitog : https://freesound.org/people/wubitog/sounds/234782/
+- **Wind Chimes** — pmiller — <https://opengameart.org/content/wind-chimes>
+- **grunts of male death and pain** — thebardofblasphemy — <https://opengameart.org/content/grunts-male-death-and-pain>
+- **Jump Landing** — Macro — <https://opengameart.org/content/jump-landing>
+- **Misc SFX Pack** — Timopy — <https://opengameart.org/content/misc-sfx-pack>
+- **Magic Words + Healing Sound Effect** — Spring Spring — <https://opengameart.org/content/magic-words-healing-sound-effect>
+- **Spell sounds** — HaelDB — <https://opengameart.org/content/spell-sounds>
+- **Earth Element Magic Spell** — qubodup — <https://opengameart.org/content/earth-element-magic-spell>
+- **Atmospheric Interaction Sound Pack** — qubodup — <https://opengameart.org/content/atmospheric-interaction-sound-pack>
+- **25 CC0 bang / firework SFX** — rubberduck — <https://opengameart.org/content/25-cc0-bang-firework-sfx>
+- **Fantasy Sound Effects (Tinysized SFX)** — Vehicle — <https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx>
+- **Light Sabre Sounds** — aquinn — <https://opengameart.org/content/light-sabre-sounds>
+- **Synthesized explosion** — qubodup — <https://opengameart.org/content/synthesized-explosion>
+- **Random SFX** — Écrivain — <https://opengameart.org/content/random-sfx>

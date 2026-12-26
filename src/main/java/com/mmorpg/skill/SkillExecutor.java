@@ -15,9 +15,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
@@ -68,6 +65,7 @@ public final class SkillExecutor {
         if (!execute(player, skill, rank, d)) return false;
         SkillAnims.Entry anim = SkillAnims.of(skill.id);
         if (anim != null) Fx.cast(player, anim.anim(), anim.ticks());
+        SkillSounds.play(player, skill.id);
         d.mana -= skill.manaCost;
         double cdr = d.stats.get(Stat.CDR) / 100.0;
         d.cooldowns.put(skill.id, now + Math.max(10, Math.round(skill.cooldown * (1 - cdr))));
@@ -80,12 +78,10 @@ public final class SkillExecutor {
         boolean ok = execute(player, skill, 1, RpgPlayers.get(player));
         SkillAnims.Entry anim = SkillAnims.of(skill.id);
         if (anim != null) Fx.cast(player, anim.anim(), anim.ticks());
+        SkillSounds.play(player, skill.id);
         return ok;
     }
 
-    private static void sound(ServerPlayer p, SoundEvent s, float vol, float pitch) {
-        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, vol, pitch);
-    }
 
     private static Vec3 center(LivingEntity e) {
         return e.position().add(0, e.getBbHeight() * 0.5, 0);
@@ -108,7 +104,6 @@ public final class SkillExecutor {
                         SkillHelper.knock(e, p.position(), 0.9, 0.3);
                         Fx.spawn(level, FxKind.BURST, center(e), 0.9, 0xFFB060, 8);
                     }
-                    sound(p, SoundEvents.PLAYER_ATTACK_STRONG, 1f, 0.8f);
                 });
             }
             case "cri_de_guerre" -> {
@@ -119,20 +114,12 @@ public final class SkillExecutor {
                     RpgPlayers.addBuff(sp, BuffType.WAR_CRY, s.duration, bonus, s.power2);
                     Fx.attach(level, FxKind.HALO, sp, 0.9, 0xFF8040, 30);
                 }
-                sound(p, SoundEvents.RAVAGER_ROAR, 1f, 1.1f);
             }
             case "tourbillon" -> {
                 Scheduler.later(level, 4, () -> {
                     Fx.attach(level, FxKind.SPIN_ARC, p, Math.max(2.2, s.radius * 0.75), 0xFFB070, 12);
                     Fx.attach(level, FxKind.WHIRL, p, s.radius, 0xFFB070, 12);
                 });
-                for (int i = 0; i < 4; i++) {
-                    final int k = i;
-                    Scheduler.later(level, 4 + i * 3, () -> {
-                        sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1f, 0.9f + k * 0.12f);
-                        level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX(), p.getY() + 1.0, p.getZ(), 4, s.radius * 0.45, 0.15, s.radius * 0.45, 0);
-                    });
-                }
                 Scheduler.later(level, 8, () -> {
                     Vec3 c = p.position();
                     for (LivingEntity e : SkillHelper.enemiesInRadius(p, c.add(0, 1, 0), s.radius)) {
@@ -166,20 +153,17 @@ public final class SkillExecutor {
                     });
                 }
                 Scheduler.later(level, 9, () -> Fx.spawn(level, FxKind.RING, p.position(), 2.5, 0xFF8040, 10));
-                sound(p, SoundEvents.RAVAGER_ATTACK, 1f, 1f);
             }
             case "rage_sanguinaire" -> {
                 RpgPlayers.addBuff(p, BuffType.RAGE, s.duration, s.power + 0.05 * (rank - 1), s.power2);
                 Fx.attach(level, FxKind.AURA, p, 1, 0xFF2020, s.duration);
                 Fx.spawn(level, FxKind.SHOCKWAVE, pos, 3.5, 0xD01010, 14);
-                sound(p, SoundEvents.WARDEN_ROAR, 0.6f, 1.4f);
             }
             case "fureur_divine" -> {
                 p.setDeltaMovement(p.getLookAngle().multiply(1, 0, 1).normalize().scale(0.6).add(0, 1.1, 0));
                 p.needsSync = true;
                 com.mmorpg.anticheat.AntiCheat.grace(p, 50);
                 Fx.attach(level, FxKind.TRAIL, p, 1, 0xFFD060, 22);
-                sound(p, SoundEvents.ENDER_DRAGON_FLAP, 1f, 0.8f);
                 Scheduler.later(level, 16, () -> {
                     p.setDeltaMovement(0, -2.0, 0);
                     p.needsSync = true;
@@ -201,7 +185,6 @@ public final class SkillExecutor {
                         SkillHelper.knock(e, c, 1.0, 0.9);
                     }
                     p.fallDistance = 0;
-                    sound(p, SoundEvents.GENERIC_EXPLODE.value(), 1.5f, 0.7f);
                 });
             }
             // ============================================================ MAGE
@@ -211,7 +194,6 @@ public final class SkillExecutor {
                         .stun(s.duration);
                 fb.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.5F, 0.2F);
                 level.addFreshEntity(fb);
-                sound(p, SoundEvents.BLAZE_SHOOT, 1f, 1f);
             }
             case "nova_de_givre" -> {
                 LivingEntity target = SkillHelper.aimedEnemy(p, 14);
@@ -223,8 +205,6 @@ public final class SkillExecutor {
                 Fx.spawn(level, FxKind.NOVA, tc, 1.8, 0x9AE4FF, 26);
                 Fx.spawn(level, FxKind.RING, tc, 2.0, 0xCFF4FF, 14);
                 if (RpgCombat.playerHit(p, target, mag * s.scaled(rank), true)) stun(target, s.duration);
-                sound(p, SoundEvents.GLASS_BREAK, 1f, 0.6f);
-                sound(p, SoundEvents.PLAYER_HURT_FREEZE, 1f, 1f);
             }
             case "eclair_en_chaine" -> {
                 LivingEntity first = SkillHelper.aimedEnemy(p, 22);
@@ -261,7 +241,6 @@ public final class SkillExecutor {
                 }
                 Fx.path(level, FxKind.CHAIN, points, 0.13, 0xA8D8FF, 12);
                 for (int i = 1; i < points.size(); i++) Fx.spawn(level, FxKind.BURST, points.get(i), 0.9, 0xC8E8FF, 8);
-                sound(p, SoundEvents.TRIDENT_THUNDER.value(), 0.7f, 1.6f);
             }
             case "teleportation_arcanique" -> {
                 Vec3 end = SkillHelper.blockLimitedEnd(p, s.radius + rank);
@@ -274,13 +253,11 @@ public final class SkillExecutor {
                 Fx.spawn(level, FxKind.BLINK, p.position(), 1.6, 0xE0A0FF, 10);
                 Fx.path(level, FxKind.BEAM, List.of(from.add(0, 1, 0), p.position().add(0, 1, 0)), 0.35, 0xC070FF, 9);
                 RpgPlayers.addBuff(p, BuffType.ARCANE_GUARD, s.duration, 0.3, 0);
-                sound(p, SoundEvents.ENDERMAN_TELEPORT, 1f, 1.3f);
             }
             case "bouclier_de_mana" -> {
                 int dur = s.duration + 40 * (rank - 1);
                 RpgPlayers.addBuff(p, BuffType.MANA_SHIELD, dur, s.power, 0);
                 Fx.attach(level, FxKind.DOME, p, 1.4, 0x6AA8FF, dur);
-                sound(p, SoundEvents.BEACON_ACTIVATE, 1f, 1.5f);
             }
             case "meteore_celeste" -> {
                 Vec3 target = SkillHelper.targetPoint(p, 30);
@@ -292,7 +269,6 @@ public final class SkillExecutor {
                 meteor.setPos(start.x, start.y, start.z);
                 meteor.shoot(dir.x, dir.y, dir.z, 1.15F, 0F);
                 level.addFreshEntity(meteor);
-                sound(p, SoundEvents.FIRECHARGE_USE, 1f, 0.5f);
             }
             // ============================================================ ARCHER
             case "chimere" -> {
@@ -307,7 +283,6 @@ public final class SkillExecutor {
                 level.addFreshEntity(chim);
                 Fx.spawn(level, FxKind.BURST, sp, 2.0, 0xB8FF7A, 14);
                 Fx.spawn(level, FxKind.RING, sp, 2.5, 0xB8FF7A, 14);
-                sound(p, SoundEvents.RAVAGER_ROAR, 0.8f, 1.2f);
             }
             case "esquive" -> {
                 Vec3 back = p.getLookAngle().multiply(1, 0, 1).normalize().scale(-1);
@@ -323,7 +298,6 @@ public final class SkillExecutor {
                         if (Math.abs(p.getX() - nx) > 1.0E-3 || Math.abs(p.getZ() - nz) > 1.0E-3) p.setPos(nx, p.getY(), nz);
                     });
                 }
-                sound(p, SoundEvents.ENDER_DRAGON_FLAP, 0.6f, 1.8f);
             }
             case "pluie_de_fleches" -> {
                 Vec3 target = SkillHelper.targetPoint(p, 28);
@@ -348,7 +322,6 @@ public final class SkillExecutor {
                         level.addFreshEntity(a);
                     });
                 }
-                sound(p, SoundEvents.ARROW_SHOOT, 1f, 0.6f);
             }
             case "saut_arriere" -> {
                 Vec3 back = p.getLookAngle().multiply(1, 0, 1).normalize().scale(-0.7);
@@ -377,14 +350,12 @@ public final class SkillExecutor {
                     e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2));
                 }
                 RpgPlayers.addBuff(p, BuffType.AGILITY, s.duration, s.power + 0.05 * (rank - 1), 0);
-                sound(p, SoundEvents.ENDER_DRAGON_FLAP, 0.6f, 1.6f);
             }
             case "fleche_explosive" -> {
                 SpellProjectile arrow = SpellProjectile.create(level, p, SpellProjectile.Kind.EXPLOSIVE_ARROW, atk * s.scaled(rank), s.radius)
                         .aoeFraction(1.0).life(80);
                 arrow.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 2.6F, 0.4F);
                 level.addFreshEntity(arrow);
-                sound(p, SoundEvents.CROSSBOW_SHOOT, 1f, 1.2f);
             }
             case "volee_de_fleches" -> {
                 int count = 6 + rank;
@@ -395,7 +366,6 @@ public final class SkillExecutor {
                     arrow.shootFromRotation(p, p.getXRot(), yaw, 0, 2.8F, 1.0F);
                     level.addFreshEntity(arrow);
                 }
-                sound(p, SoundEvents.ARROW_SHOOT, 1.2f, 0.8f);
             }
             case "tempete_divine" -> {
                 double dmg = atk * s.scaled(rank);
@@ -410,7 +380,6 @@ public final class SkillExecutor {
                         bolt.setPos(p.getX() + (p.getRandom().nextDouble() - 0.5) * 3, p.getY() + 5.2, p.getZ() + (p.getRandom().nextDouble() - 0.5) * 3);
                         bolt.shoot(0, -1, 0, 0.8F, 8F);
                         level.addFreshEntity(bolt);
-                        sound(p, SoundEvents.TRIDENT_THUNDER.value(), 0.3f, 1.8f);
                     });
                 }
             }
@@ -431,8 +400,6 @@ public final class SkillExecutor {
                     if (e instanceof Mob m) m.getNavigation().stop();
                     Fx.spawn(level, FxKind.BURST, center(e), 0.9, 0xFFE080, 8);
                 }
-                sound(p, SoundEvents.SHIELD_BLOCK.value(), 1f, 0.7f);
-                sound(p, SoundEvents.ANVIL_LAND, 0.5f, 1.4f);
             }
             case "provocation" -> {
                 double r = s.radius + 2 * (rank - 1);
@@ -442,15 +409,12 @@ public final class SkillExecutor {
                     Fx.attach(level, FxKind.MARK, m, 1, 0xFF3020, Math.min(s.duration, 100));
                 }
                 RpgPlayers.addBuff(p, BuffType.TAUNT, s.duration, s.power, 0);
-                sound(p, SoundEvents.RAVAGER_ROAR, 1f, 0.8f);
             }
             case "forteresse" -> {
                 int dur = s.duration + 20 * (rank - 1);
                 RpgPlayers.addBuff(p, BuffType.FORTRESS, dur, s.power, 0);
                 Fx.attach(level, FxKind.DOME, p, 1.5, 0xFFD040, dur);
                 Fx.spawn(level, FxKind.SHOCKWAVE, pos, 2.5, 0xFFD040, 12);
-                sound(p, SoundEvents.ANVIL_LAND, 1f, 0.6f);
-                sound(p, SoundEvents.ARMOR_EQUIP_NETHERITE.value(), 1f, 0.8f);
             }
             case "onde_de_choc" -> {
                 Fx.attach(level, FxKind.SPIN_ARC, p, 2.0, 0xFFC060, 7);
@@ -459,12 +423,10 @@ public final class SkillExecutor {
                     p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     Fx.spawn(level, FxKind.SHOCKWAVE, c, s.radius, 0xFFC060, 18);
                     Fx.spawn(level, FxKind.CRACKS, c, s.radius * 0.8, 0xFFA040, 34);
-                    level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 0.3, c.z, 3, 1.2, 0.1, 1.2, 0);
                     for (LivingEntity e : SkillHelper.enemiesInRadius(p, c.add(0, 1, 0), s.radius)) {
                         RpgCombat.playerHit(p, e, atk * s.scaled(rank) + def * s.scaled2(rank), false);
                         SkillHelper.knock(e, c, 1.1, 0.6);
                     }
-                    sound(p, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1f, 0.8f);
                 });
             }
             case "aura_sacree" -> {
@@ -477,7 +439,6 @@ public final class SkillExecutor {
                     if (sp != p) Fx.attach(level, FxKind.HALO, sp, 1.0, 0xFFE080, 40);
                 }
                 Fx.spawn(level, FxKind.RING, pos, s.radius, 0xFFE080, 18);
-                sound(p, SoundEvents.BEACON_POWER_SELECT, 1f, 1.2f);
             }
             case "rempart_du_titan" -> {
                 RpgPlayers.addBuff(p, BuffType.TITAN, s.duration, s.power, s.power2);
@@ -488,7 +449,6 @@ public final class SkillExecutor {
                     com.mmorpg.combat.ThreatGoal.taunt(m, p, s.duration);
                     Fx.attach(level, FxKind.MARK, m, 1, 0xFFB020, 80);
                 }
-                sound(p, SoundEvents.TOTEM_USE, 0.8f, 0.8f);
             }
             default -> {
                 return ExtendedSkills.execute(p, s, rank);
