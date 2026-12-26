@@ -342,6 +342,95 @@ final class DevSkinShowcase {
         if (t == a + 5 + sets.size() * 45 + 5) { mc.options.fov().set(70); DevShowcase.stop(mc); }
     }
 
+    static final String[] LOT4_MONTURES = {"cerf_sylvestre", "felin_vide", "scorpion_dunes", "araignee_cavernes", "lezard_lave", "raptor_sables",
+            "hippogriffe", "griffon_crepuscule", "destrier_caparacon", "chevre_celeste", "coureur_nuees"};
+    static final String[][] LOT4_COSMETIQUES = {{"masque_oni", "VISAGE"}, {"masque_docteur_peste", "VISAGE"}, {"lunettes_steampunk", "VISAGE"}, {"loup_lune_noire", "VISAGE"},
+            {"cornes_infernales", "COIFFE"}, {"couronne_roi_dragon", "COIFFE"}, {"cape_vampire", "DOS"}, {"ailes_astrales", "DOS"}, {"ailes_aurore", "DOS"},
+            {"hibou_epaule", "EPAULES"}, {"renard_spectral_epaule", "EPAULES"}};
+
+    /**
+     * Vitrine -Pshowcase=lot4 (26/12) : les onze montures retravaillees posees sur une estrade (vue d'ensemble, gros plans de trois quarts),
+     * puis montees par le joueur (siege et cavalier), puis les cosmetiques refaits et nouveaux portes (face et dos).
+     */
+    static void lot4(Minecraft mc, boolean montesSeulement) {
+        int t = step(mc);
+        if (t < 0) return;
+        if (t == 5) {
+            mc.getWindow().setWindowed(1280, 720);
+            x0 = Math.floor(mc.player.getX()) + .5; y0 = mc.player.getY(); z0 = Math.floor(mc.player.getZ()) + .5;
+        }
+        if (t == 20) { cmd(mc, "time set noon"); cmd(mc, "weather clear"); cmd(mc, "mmorpg cosmetique " + mc.player.getGameProfile().name() + " tous"); }
+        double px = x0, py = y0 + 50, pz = z0;
+        int n = LOT4_MONTURES.length;
+        if (t == 30) cmd(mc, String.format(java.util.Locale.ROOT, "fill %d %d %d %d %d %d minecraft:grass_block", (int) px - 30, (int) py - 1, (int) pz - 14, (int) px + 30, (int) py - 1, (int) pz + 30));
+        if (t == 32) cmd(mc, String.format(java.util.Locale.ROOT, "fill %d %d %d %d %d %d minecraft:air", (int) px - 30, (int) py, (int) pz - 14, (int) px + 30, (int) py + 12, (int) pz + 30));
+        for (int i = 0; i < n && !montesSeulement; i++) {
+            int at = 40 + i * 6;
+            double mx = px + (i % 6 - 2.5) * 9, mz = pz + (i < 6 ? 6 : 20);
+            if (t == at) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 150 0", mx, py, mz));
+            if (t == at + 3) cmd(mc, "monture poser " + LOT4_MONTURES[i], true);
+        }
+        int a = 40 + n * 6 + 10;
+        if (t == a && !montesSeulement) { cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 12", px, py + 4, pz - 12)); hud(mc, false); mc.options.fov().set(70); }
+        if (t == a + 30 && !montesSeulement) DevShowcase.shot(mc, "lot4_montures_ensemble");
+        for (int i = 0; i < n && !montesSeulement; i++) {
+            int at = a + 35 + i * 40;
+            double mx = px + (i % 6 - 2.5) * 9, mz = pz + (i < 6 ? 6 : 20);
+            if (t == at) { mc.options.fov().set(55); cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 15 -8", mx + 2.6, py, mz - 9.7)); }
+            if (t == at + 30) DevShowcase.shot(mc, String.format("lot4_monture_%02d_%s", i, LOT4_MONTURES[i]));
+        }
+        // montees par le joueur, a l'ecart de l'estrade (place libre), camera de face a la troisieme personne
+        int r = montesSeulement ? 50 : a + 35 + n * 40 + 10;
+        if (montesSeulement && t == 45) cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", px, py, pz - 10)); if (montesSeulement && t == 45) hud(mc, false);
+        for (int i = 0; i < n; i++) {
+            int at = r + i * 60;
+            String id = LOT4_MONTURES[i];
+            if (t == at) {
+                var server = mc.getSingleplayerServer();
+                String name = mc.player.getGameProfile().name();
+                if (server != null) server.execute(() -> {
+                    var p = server.getPlayerList().getPlayerByName(name);
+                    if (p == null) return;
+                    com.mmorpg.server.MountManager.despawn(p);
+                    p.teleportTo(px, py, pz - 10);
+                    p.setYRot(200); p.setYHeadRot(200);
+                    var d = com.mmorpg.server.RpgPlayers.get(p);
+                    d.mounts.add(id); d.nextMountTick = 0;
+                    if (!d.playerClass.isPlayable()) d.playerClass = com.mmorpg.rpg.PlayerClass.GUERRIER;
+                    if (p.isPassenger()) p.stopRiding();
+                    boolean ok = com.mmorpg.server.MountManager.summon(p, id);
+                    com.mmorpg.MMORPG.LOGGER.info("[LOT4] monture {} montee : {}", id, ok && p.isPassenger());
+                });
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                mc.options.fov().set(70);
+            }
+            if (t > at && t < at + 45 && mc.gui.screen() != null) mc.gui.setScreen(null);   // offre de quete du tutoriel
+            if (t == at + 45) DevShowcase.shot(mc, String.format("lot4_monte_%02d_%s", i, id));
+        }
+        int c = r + n * 60 + 5;
+        if (montesSeulement && t == c + 5) { DevShowcase.stop(mc); return; }
+        if (montesSeulement) return;
+        if (t == c) {
+            var server = mc.getSingleplayerServer();
+            String name = mc.player.getGameProfile().name();
+            if (server != null) server.execute(() -> { var p = server.getPlayerList().getPlayerByName(name); if (p != null) com.mmorpg.server.MountManager.despawn(p); });
+            cmd(mc, String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f 0 0", x0, y0, z0 - 20));
+            cmd(mc, "item replace entity @s hotbar.0 with minecraft:air");
+            mc.player.getInventory().setSelectedSlot(0);
+        }
+        if (t > c) { mc.player.setYBodyRot(mc.player.getYRot()); mc.player.yBodyRotO = mc.player.getYRot(); }
+        for (int i = 0; i < LOT4_COSMETIQUES.length; i++) {
+            int at = c + 10 + i * 60;
+            var cat = Cosmetic.Category.valueOf(LOT4_COSMETIQUES[i][1]);
+            boolean tete = cat == Cosmetic.Category.VISAGE || cat == Cosmetic.Category.COIFFE;
+            if (t == at) { equip(cat, LOT4_COSMETIQUES[i][0]); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(tete ? 30 : 50); }
+            if (t == at + 28) DevShowcase.shot(mc, String.format("lot4_cosm_%02d_%s_face", i, LOT4_COSMETIQUES[i][0]));
+            if (t == at + 30) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            if (t == at + 58) { DevShowcase.shot(mc, String.format("lot4_cosm_%02d_%s_dos", i, LOT4_COSMETIQUES[i][0])); equip(cat, ""); }
+        }
+        if (t == c + 10 + LOT4_COSMETIQUES.length * 60 + 10) { mc.options.fov().set(70); DevShowcase.stop(mc); }
+    }
+
     /** skinsOnly (-Pshowcase=skins) : saute les montures, seulement les apparences d'armure et d'arme. */
     static void phase(Minecraft mc, boolean skinsOnly) {
         int t = step(mc);
