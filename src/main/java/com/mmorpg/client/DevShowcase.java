@@ -1608,6 +1608,10 @@ public final class DevShowcase {
             DevSkinShowcase.parasols(mc);
             return;
         }
+        if (MODE.equals("lot4") || MODE.equals("lot4_montes")) {
+            DevSkinShowcase.lot4(mc, MODE.equals("lot4_montes"));
+            return;
+        }
         if (MODE.equals("lot3")) {
             DevSkinShowcase.lot3(mc);
             return;

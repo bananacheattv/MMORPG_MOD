@@ -74,9 +74,9 @@ public final class ImportedCosmetics extends RenderLayer<AvatarRenderState,Playe
                     case CAPE_ROYALE, MANTEAU_CELESTE -> pose.translate(0,.02,.22);
                     case AILES_CELESTES -> pose.translate(0,.27,.2);
                     case EPAULIERES_PHENIX, EPAULIERES_CHEVALIER_OR -> pose.translate(0,0,0);
-                    case HIBOU_EPAULE -> pose.translate(.375,-.06,0);
+                    case HIBOU_EPAULE, RENARD_SPECTRAL_EPAULE -> pose.translate(.375,-.06,0);
                     case AILES_PHENIX, AILES_LIBELLULE, CAPE_VAMPIRE, SAC_AVENTURIER, BOUCLIER_CROISE, REACTEUR_VAPEUR,
-                         AILES_VOLTAIQUES, AILES_DE_FORGE, AILES_DEVOREUSES, AILES_DES_COEURS, CARQUOIS_DES_COEURS -> pose.translate(0,.25,.125);
+                         AILES_VOLTAIQUES, AILES_DE_FORGE, AILES_DEVOREUSES, AILES_DES_COEURS, CARQUOIS_DES_COEURS, AILES_ASTRALES, AILES_AURORE -> pose.translate(0,.25,.125);
                     default -> pose.translate(0,.38,.33);
                 }
             }

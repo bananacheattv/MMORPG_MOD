@@ -12,13 +12,13 @@ from materiaux import stamp
 
 
 def build():
-    p = Project('destrier_caparacon', density=2, kind='mounts', seed=641, description='Destrier caparaconne Aeloria : monture legendaire.')
+    p = Project('destrier_caparacon', density=4, kind='mounts', seed=641, description='Destrier caparaconne Aeloria : monture legendaire.')
     p.meta['y_corps'] = (14, 38)
     FUR = ('fourrure', 'cheval_noir')
-    FK = dict(taches=.4, traits=.4)
+    FK = dict(base=3.6, taches=.4, traits=.4)
     AR = ('metal', 'argent')
-    PL = ('metal', 'argent')
-    PLK = dict(base=3.0)
+    PL = ('plaque_ornee', 'argent')
+    PLK = dict(base=3.2)
     CAP = ('tissu', 'rar_rare')
     CRIN = ('poils_longs', 'cheval_noir')
     SEAT = selle_y(1.82)                                  # 30
@@ -41,9 +41,10 @@ def build():
     # cou, criniere, tete avec chanfrein d'argent et plumet
     p.bone('head', (0, 27, -9), 'body')
     N = dict(rot=(-30, 0, 0), pivot=(0, 27, -9))
-    p.cube('head', 'cou', (-3, 24, -13.5), (3, 39, -7), FUR, ton=.2, **N, **FK)
-    p.cube('head', 'criniere_plates', (-3.5, 28, -8), (3.5, 39, -6), PL, ton=.2, **PLK, **N)
-    p.cube('head', 'criniere', (-.5, 25, -6), (.5, 40, -3.5), ('crete', 'cheval_noir'), base=1.4, ecart=2.5, pas=4, dent=4, **CR, **N)
+    p.cube('head', 'cou', (-3.5, 24, -14), (3.5, 39, -7), FUR, ton=.2, **N, **FK)
+    for i, (y0, y1) in enumerate(((27, 31), (30.5, 34.5), (34, 38.5))):
+        p.cube('head', f'crinet{i}', (-4, y0, -9), (4, y1, -6), PL, ton=.2 - .1 * i, **PLK, **N)
+    p.cube('head', 'criniere', (-.5, 25, -6), (.5, 40, -3.5), ('crete', 'cheval_noir'), base=1.4, ecart=2.5, pas=8, dent=8, **CR, **N)
     p.cube('head', 'crane', (-3, 36, -21), (3, 42, -14.5), FUR, ton=.4, **FK)
     p.cube('head', 'museau', (-2.5, 34.5, -28), (2.5, 39.5, -21), FUR, ton=.3, **FK)
     p.cube('head', 'naseaux', (-2, 34.5, -28.5), (2, 37, -28), ('uni', 'cheval_noir'), base=1)
@@ -52,25 +53,34 @@ def build():
     p.cube('head', 'chanfrein_crete', (-.5, 42.5, -26), (.5, 44, -16), AR, ton=.5)
     p.cube('head', 'oeil_lueur', (-3.5, 38.5, -19.5), (3.5, 39.5, -17.5), ('uni', 'lueur_violette'), base=4.4, hide={'up', 'down', 'north', 'south'})
     p.cube('head', 'joyau_lueur', (-1, 40.5, -28), (1, 42, -27.5), ('uni', 'lueur_violette'), base=4.2)
-    p.cube('head', 'plumet', (-.5, 42, -16), (.5, 50, -11), ('crete', 'saphir'), base=3, ecart=1.6, pas=4, dent=5, rot=(-20, 0, 0), pivot=(0, 42, -14), **CR)
+    p.cube('head', 'plumet', (-.5, 42, -16), (.5, 50, -11), ('crete', 'saphir'), base=3, ecart=1.6, pas=8, dent=10, rot=(-20, 0, 0), pivot=(0, 42, -14), **CR)
     p.cube('head', 'toupet', (-1.5, 41.5, -15), (1.5, 43, -13.5), ('poils_longs', 'cheval_noir'), ton=.4)
     p.bone('ear_l', (2, 42, -15.5), 'head')
     p.bone('ear_r', (-2, 42, -15.5), 'head')
     p.sym('ear_l|ear_r', 'oreille', (1.5, 42, -16), (3, 45, -15), FUR, ton=.3, rot=(-8, 0, -10), pivot=(2.25, 42, -15.5), **FK)
     # queue longue
     p.bone('tail', (0, 27, 15.5), 'body')
-    p.cube('tail', 'queue', (-1.5, 22, 15.5), (1.5, 28, 18), CRIN, rot=(20, 0, 0), pivot=(0, 27, 15.5))
+    p.cube('tail', 'queue', (-2, 22, 15.5), (2, 28.5, 18.5), CRIN, rot=(20, 0, 0), pivot=(0, 27, 15.5))
     p.bone('tail_bout', (0, 22.5, 17.5), 'tail')
-    p.cube('tail_bout', 'queue_crins', (-1.5, 10, 15.5), (1.5, 23, 18.5), CRIN, ton=.3, rot=(12, 0, 0), pivot=(0, 22.5, 17.5))
+    p.cube('tail_bout', 'queue_crins', (-2.5, 9, 15.5), (2.5, 23, 19.5), CRIN, ton=.3, rot=(12, 0, 0), pivot=(0, 22.5, 17.5))
     # pattes longues, fanons violets lumineux, sabots ferres d'argent
     S = ('uni', 'sabot')
-    patte(p, 'leg_fl', 'leg_fr', 'av', 1.5, 4, -11, -7, 22, 11.5, FUR, pied=S, pied_h=2, avance=.5, ton=-.1, ton_bas=-.3, **FK)
-    patte(p, 'leg_bl', 'leg_br', 'ar', 1.5, 4, 8.5, 12.5, 22.5, 12.5, FUR, pied=S, pied_h=2, avance=.5, ton=-.1, ton_bas=-.3, **FK)
+    patte(p, 'leg_fl', 'leg_fr', 'av', 1, 4.5, -11.5, -6.5, 22, 11.5, FUR, pied=S, pied_h=2, avance=.5, ton=-.1, ton_bas=-.3, **FK)
+    patte(p, 'leg_bl', 'leg_br', 'ar', 1, 4.5, 8, 13, 22.5, 12.5, FUR, pied=S, pied_h=2, avance=.5, ton=-.1, ton_bas=-.3, **FK)
     for g, d, z0, z1 in (('leg_fl_bas', 'leg_fr_bas', -11.5, -6.5), ('leg_bl_bas', 'leg_br_bas', 8.5, 13.5)):
         p.sym(f'{g}|{d}', f'fanon_lueur_{g[4]}', (1, 2, z0), (4, 4, z1 - .5), ('poils_longs', 'lueur_violette'), base=3)
         y0 = 9.5 if g[4] == 'f' else 10.5
         za = -11 if g[4] == 'f' else 8.5
         p.sym(f'{g}|{d}', f'genouillere_{g[4]}', (1, y0, za), (4.5, y0 + 1.5, za + 1), AR, ton=.3)
+
+    # --- v2 (26/12) : barde ciselee d'argent a liseret d'or, criniere longue, queue fournie, cuisses musclees, pompons
+    p.sym('head', 'criniere_longue', (3.5, 26, -9), (4, 38, -5), ('crete', 'cheval_noir'), base=2.2, ecart=2, bas=True, pas=6, dent=6, **CR, **N)
+    p.sym('leg_fl|leg_fr', 'epaule', (.5, 16, -12), (5, 23, -5.5), FUR, ton=.1, **FK)
+    p.sym('leg_bl|leg_br', 'cuisse', (.5, 16, 7.5), (5, 23.5, 13.5), FUR, ton=.2, **FK)
+    p.cube('body', 'poitrail_gemme', (-1, 22, -13.25), (1, 24, -13), ('uni', 'lueur_violette'), base=4.2)
+    p.cube('head', 'chanfrein_or', (-1, 42.5, -27), (1, 43, -15), ('metal', 'or'), ton=.2)
+    p.sym('body', 'pompon', (5.25, 10, -4.5), (6.25, 11.5, -3.5), ('tissu', 'rar_rare'), bord=0, motif=False)
+    p.sym('body', 'pompon2', (5.25, 10, 5), (6.25, 11.5, 6), ('tissu', 'rar_rare'), bord=0, motif=False)
     selle(p, SEAT, 28.5, 5, 19, 'rare', av=-5, ar=6.5, bas=None, strap=True)
     rig = tuiles_rig(ears=('ear_l', 'ear_r'), tail_tip='tail_bout', walk=.8, walk_amp=26, walk_knee=50, run=.46, idle=3.2, leg_len=22.0)
     add_all(p, quadrupede(rig, poids=.9))

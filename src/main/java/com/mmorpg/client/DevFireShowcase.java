@@ -18,7 +18,14 @@ public final class DevFireShowcase {
     private static final int START = 830, GAP = 70;
     private static int tick, frame, deathTick = -1;
     private static FlameCreature mob;
+    /** Mobs en bande (-Dmmorpg.feu.pack=N) : les compagnons du premier, qui attaquent avec lui en decale. */
+    private static final int PACK = Integer.getInteger("mmorpg.feu.pack", 1);
+    private static final java.util.List<FlameCreature> mates = new java.util.ArrayList<>();
+    private static final java.util.List<net.minecraft.world.phys.Vec3> mateHome = new java.util.ArrayList<>();
     private static TrainingDummyEntity dummy;
+    /** Placement du mob et du mannequin le long de x (-Dmmorpg.feu.mobx / dummyx), pour les mobs de melee. */
+    private static final float MOB_X = Float.parseFloat(System.getProperty("mmorpg.feu.mobx", "3.5"));
+    private static final float DUMMY_X = Float.parseFloat(System.getProperty("mmorpg.feu.dummyx", "-3.0"));
     private static int bx, by, bz;
 
     private DevFireShowcase() {
@@ -93,15 +100,27 @@ public final class DevFireShowcase {
         if (tick == 760) {
             server(mc, level -> {
                 dummy = ModEntities.TRAINING_DUMMY.get().create(level, EntitySpawnReason.COMMAND);
-                dummy.snapTo(bx - 3.0, by, bz + 3.5, 90.0F, 0.0F);
+                dummy.snapTo(bx + DUMMY_X, by, bz + 3.5, 90.0F, 0.0F);
                 level.addFreshEntity(dummy);
                 mob = (FlameCreature) ModEntities.SPAWNABLE.get(key).get().create(level, EntitySpawnReason.COMMAND);
-                mob.snapTo(bx + 3.5, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
+                mob.snapTo(bx + MOB_X, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
                 mob.setNoAi(true);
                 mob.setPersistenceRequired();
                 mob.setYHeadRot(90.0F);
                 mob.setYBodyRot(90.0F);
                 boolean ok = level.addFreshEntity(mob);
+                for (int m = 1; m < PACK; m++) {
+                    FlameCreature c = (FlameCreature) ModEntities.SPAWNABLE.get(key).get().create(level, EntitySpawnReason.COMMAND);
+                    var at = new net.minecraft.world.phys.Vec3(bx + MOB_X + 0.7 * m, by + (c.isNoGravity() ? 1.6 + 0.5 * m : 0.0), bz + 3.5 + 1.8 * m);
+                    c.snapTo(at.x, at.y, at.z, 90.0F, 0.0F);
+                    c.setNoAi(true);
+                    c.setPersistenceRequired();
+                    c.setYHeadRot(90.0F);
+                    c.setYBodyRot(90.0F);
+                    level.addFreshEntity(c);
+                    mates.add(c);
+                    mateHome.add(at);
+                }
                 com.mmorpg.MMORPG.LOGGER.info("[FEU] {} base {} {} {} ajout={}", key, bx, by, bz, ok);
             });
         }
@@ -114,6 +133,19 @@ public final class DevFireShowcase {
         int rel = tick - START, i = rel / GAP, k = rel % GAP;
         if (i < attacks) {
             int anim = 2 + i, strike = mob.strikeTick(anim);
+            for (int m = 0; m < mates.size(); m++) {
+                FlameCreature c = mates.get(m);
+                if (k == 4 + 5 * m) server(mc, l -> c.startAttack(anim, dummy));
+                if (k == GAP - 4) {
+                    var h = mateHome.get(m);
+                    server(mc, l -> {
+                        c.snapTo(h.x, h.y, h.z, 90.0F, 0.0F);
+                        c.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                        c.setYHeadRot(90.0F);
+                        c.setYBodyRot(90.0F);
+                    });
+                }
+            }
             if (k == 0) {
                 server(mc, l -> mob.startAttack(anim, dummy));
                 com.mmorpg.MMORPG.LOGGER.info("[FEUSND] {} attaque {}", tick, anim);
@@ -123,7 +155,7 @@ public final class DevFireShowcase {
             if (k == strike + 6) DevShowcase.shot(mc, key + "_a" + anim + "_3_suite");
             if (k == strike + 20) DevShowcase.shot(mc, key + "_a" + anim + "_4_effet");
             if (k == GAP - 4) server(mc, l -> {
-                mob.snapTo(bx + 3.5, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
+                mob.snapTo(bx + MOB_X, by + (mob.isNoGravity() ? 1.6 : 0.0), bz + 3.5, 90.0F, 0.0F);
                 mob.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
                 mob.setYHeadRot(90.0F);
                 mob.setYBodyRot(90.0F);
@@ -133,7 +165,10 @@ public final class DevFireShowcase {
             if (k == 3) DevShowcase.shot(mc, key + "_degats");
         } else if (deathTick < 0) {
             deathTick = tick;
-            server(mc, l -> mob.kill(l));
+            server(mc, l -> {
+                mob.kill(l);
+                for (FlameCreature c : mates) c.kill(l);
+            });
             com.mmorpg.MMORPG.LOGGER.info("[FEUSND] {} mort", tick);
         }
         if (deathTick > 0) {

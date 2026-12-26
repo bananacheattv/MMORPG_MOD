@@ -17,9 +17,16 @@ import net.minecraft.util.Mth;
 public class FireCreatureRenderer<E extends FlameCreature> extends MobRenderer<E, FireCreatureRenderState, FireCreatureModel> {
     private final Identifier texture;
     private final int count;
+    private final float scale;
 
     public FireCreatureRenderer(EntityRendererProvider.Context c, FireCreatureModel model, String key, int count, float shadow) {
+        this(c, model, key, count, shadow, 0.5F);
+    }
+
+    /** scale : taille du modele (0,5 = 1 px du modele pour 1/32 de bloc). */
+    public FireCreatureRenderer(EntityRendererProvider.Context c, FireCreatureModel model, String key, int count, float shadow, float scale) {
         super(c, model, shadow);
+        this.scale = scale;
         this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");
         this.count = count;
         Identifier glow = MMORPG.id("textures/entity/" + key + "/" + key + "_emissive.png");
@@ -51,7 +58,7 @@ public class FireCreatureRenderer<E extends FlameCreature> extends MobRenderer<E
 
     @Override
     protected void scale(FireCreatureRenderState state, PoseStack poseStack) {
-        poseStack.scale(0.5F, 0.5F, 0.5F);
+        poseStack.scale(scale, scale, scale);
     }
 
     @Override

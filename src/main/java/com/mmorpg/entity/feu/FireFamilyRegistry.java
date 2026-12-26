@@ -64,8 +64,43 @@ public final class FireFamilyRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_DJINN_AMBIENT = sound("djinnar.ambiance");
     public static final DeferredItem<SpawnEggItem> DJINNAR_EGG = ITEMS.registerItem("djinnar_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(DJINNAR.get())));
 
+    // ---------------------------------------------------------------------------------------------- Magmasaure
+    public static final DeferredHolder<EntityType<?>, EntityType<MagmasaureEntity>> MAGMASAURE =
+            ENTITIES.registerEntityType("magmasaure", MagmasaureEntity::new, MobCategory.MONSTER, b -> b.sized(2.2F, 1.9F).clientTrackingRange(16).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_BITE = sound("magmasaure.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_TAIL = sound("magmasaure.queue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_IMPACT = sound("magmasaure.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_THROAT = sound("magmasaure.gorge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_SPIT = sound("magmasaure.crachat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_POOL = sound("magmasaure.flaque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_REAR = sound("magmasaure.cabre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_ERUPT = sound("magmasaure.eruption");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_STEP = sound("magmasaure.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_HURT = sound("magmasaure.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_DEATH = sound("magmasaure.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAG_AMBIENT = sound("magmasaure.ambiance");
+    public static final DeferredItem<SpawnEggItem> MAGMASAURE_EGG = ITEMS.registerItem("magmasaure_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MAGMASAURE.get())));
+
+    // ---------------------------------------------------------------------------------------------- Corbrase
+    public static final DeferredHolder<EntityType<?>, EntityType<CorbraseEntity>> CORBRASE =
+            ENTITIES.registerEntityType("corbrase", CorbraseEntity::new, MobCategory.MONSTER, b -> b.sized(0.85F, 0.7F).clientTrackingRange(16).fireImmune());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_FLAP = sound("corbrase.battement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_CAW = sound("corbrase.croa");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_DIVE = sound("corbrase.pique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_PECK = sound("corbrase.bec");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_FEATHERS = sound("corbrase.plumes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_FEATHER_HIT = sound("corbrase.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_IGNITE = sound("corbrase.embrasement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_COMET = sound("corbrase.comete");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_HURT = sound("corbrase.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_DEATH = sound("corbrase.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CROW_AMBIENT = sound("corbrase.ambiance");
+    public static final DeferredItem<SpawnEggItem> CORBRASE_EGG = ITEMS.registerItem("corbrase_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CORBRASE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("djinnar", DJINNAR);
+        ModEntities.SPAWNABLE.put("magmasaure", MAGMASAURE);
+        ModEntities.SPAWNABLE.put("corbrase", CORBRASE);
     }
 
     private FireFamilyRegistry() {
@@ -91,11 +126,26 @@ public final class FireFamilyRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
                 .add(Attributes.FOLLOW_RANGE, 28)
                 .build());
+        event.put(MAGMASAURE.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 110)
+                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
+                .add(Attributes.FOLLOW_RANGE, 24)
+                .build());
+        event.put(CORBRASE.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 22)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.FLYING_SPEED, 0.5)
+                .add(Attributes.FOLLOW_RANGE, 26)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(DJINNAR_EGG.get());
+            event.accept(MAGMASAURE_EGG.get());
+            event.accept(CORBRASE_EGG.get());
         }
     }
 }

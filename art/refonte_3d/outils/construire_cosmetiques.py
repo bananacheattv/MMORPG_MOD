@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cosmetiques portes du lot 3, PNJ marchand et parasols (decors a poser) : ecrit directement dans le depot
+"""Cosmetiques portes des lots 3 et 4, PNJ marchand et parasols (decors a poser) : ecrit directement dans le depot
 (bbmodels/<kind>/<id>.json + textures/imported/<kind>/<id>.png ; decors : aussi icone, objet, butin et collisions).
     python construire_cosmetiques.py [id ...]      (sans argument : tous)"""
 import json
@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE / 'modeles'))
 from aeloria3d import check_runtime, export_runtime
 from materiaux import PEINTRES, RAMPS, post_process
 from cosmetiques_lot3 import TOUS as COSMETIQUES
+from cosmetiques_lot4 import TOUS as COSMETIQUES4
 from decors_lot3 import TOUS as DECORS
 
 REPO = HERE.parents[2]
@@ -22,7 +23,7 @@ def tous():
     def marchand():
         import pnj_marchand
         return pnj_marchand.build()
-    return {**COSMETIQUES, 'marchand': marchand, **DECORS}
+    return {**COSMETIQUES, **COSMETIQUES4, 'marchand': marchand, **DECORS}
 
 
 def projet(key):
