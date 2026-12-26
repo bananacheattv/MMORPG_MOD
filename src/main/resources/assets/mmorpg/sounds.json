@@ -246,6 +246,90 @@
       }
     ]
   },
+  "gobelin_chaman.incantation": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.incantation",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/incantation1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/incantation2"
+      }
+    ]
+  },
+  "gobelin_chaman.eclair": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.eclair",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/eclair"
+      }
+    ]
+  },
+  "gobelin_chaman.totem": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.totem",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/totem"
+      }
+    ]
+  },
+  "gobelin_chaman.decharge": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.decharge",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/decharge1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/decharge2"
+      }
+    ]
+  },
+  "gobelin_chaman.orbe": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.orbe",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/orbe"
+      }
+    ]
+  },
+  "gobelin_chaman.explosion": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/explosion"
+      }
+    ]
+  },
+  "gobelin_chaman.cri": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/cri1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/cri2"
+      }
+    ]
+  },
+  "gobelin_chaman.mort": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/mort"
+      }
+    ]
+  },
+  "gobelin_chaman.ambiance": {
+    "subtitle": "subtitles.mmorpg.gobelin_chaman.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gobelin_chaman/ambiance1"
+      },
+      {
+        "name": "mmorpg:gobelin_chaman/ambiance2"
+      }
+    ]
+  },
   "cite.ambiance": {
     "category": "music",
     "sounds": [
@@ -1370,6 +1454,210 @@
       },
       {
         "name": "mmorpg:scorpios/ambiance2"
+      }
+    ]
+  },
+  "vautros.battement": {
+    "subtitle": "subtitles.mmorpg.vautros.battement",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/battement1"
+      },
+      {
+        "name": "mmorpg:vautros/battement2"
+      },
+      {
+        "name": "mmorpg:vautros/battement3"
+      },
+      {
+        "name": "mmorpg:vautros/battement4"
+      }
+    ]
+  },
+  "vautros.cri": {
+    "subtitle": "subtitles.mmorpg.vautros.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/cri1"
+      },
+      {
+        "name": "mmorpg:vautros/cri2"
+      }
+    ]
+  },
+  "vautros.appel": {
+    "subtitle": "subtitles.mmorpg.vautros.appel",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/appel"
+      }
+    ]
+  },
+  "vautros.plongeon": {
+    "subtitle": "subtitles.mmorpg.vautros.plongeon",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/plongeon"
+      }
+    ]
+  },
+  "vautros.serres": {
+    "subtitle": "subtitles.mmorpg.vautros.serres",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/serres"
+      }
+    ]
+  },
+  "vautros.plumes": {
+    "subtitle": "subtitles.mmorpg.vautros.plumes",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/plumes"
+      }
+    ]
+  },
+  "vautros.impact": {
+    "subtitle": "subtitles.mmorpg.vautros.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/impact1"
+      },
+      {
+        "name": "mmorpg:vautros/impact2"
+      }
+    ]
+  },
+  "vautros.tempete": {
+    "subtitle": "subtitles.mmorpg.vautros.tempete",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/tempete"
+      }
+    ]
+  },
+  "vautros.mort": {
+    "subtitle": "subtitles.mmorpg.vautros.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/mort"
+      }
+    ]
+  },
+  "vautros.ambiance": {
+    "subtitle": "subtitles.mmorpg.vautros.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:vautros/ambiance1"
+      },
+      {
+        "name": "mmorpg:vautros/ambiance2"
+      }
+    ]
+  },
+  "embaumos.crosse": {
+    "subtitle": "subtitles.mmorpg.embaumos.crosse",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/crosse1"
+      },
+      {
+        "name": "mmorpg:embaumos/crosse2"
+      }
+    ]
+  },
+  "embaumos.bandelettes": {
+    "subtitle": "subtitles.mmorpg.embaumos.bandelettes",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/bandelettes"
+      }
+    ]
+  },
+  "embaumos.entrave": {
+    "subtitle": "subtitles.mmorpg.embaumos.entrave",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/entrave"
+      }
+    ]
+  },
+  "embaumos.jarre": {
+    "subtitle": "subtitles.mmorpg.embaumos.jarre",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/jarre"
+      }
+    ]
+  },
+  "embaumos.eclat": {
+    "subtitle": "subtitles.mmorpg.embaumos.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/eclat"
+      }
+    ]
+  },
+  "embaumos.rituel": {
+    "subtitle": "subtitles.mmorpg.embaumos.rituel",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/rituel"
+      }
+    ]
+  },
+  "embaumos.soin": {
+    "subtitle": "subtitles.mmorpg.embaumos.soin",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/soin"
+      }
+    ]
+  },
+  "embaumos.pas": {
+    "subtitle": "subtitles.mmorpg.embaumos.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/pas1"
+      },
+      {
+        "name": "mmorpg:embaumos/pas2"
+      },
+      {
+        "name": "mmorpg:embaumos/pas3"
+      },
+      {
+        "name": "mmorpg:embaumos/pas4"
+      }
+    ]
+  },
+  "embaumos.cri": {
+    "subtitle": "subtitles.mmorpg.embaumos.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/cri1"
+      },
+      {
+        "name": "mmorpg:embaumos/cri2"
+      }
+    ]
+  },
+  "embaumos.mort": {
+    "subtitle": "subtitles.mmorpg.embaumos.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/mort"
+      }
+    ]
+  },
+  "embaumos.ambiance": {
+    "subtitle": "subtitles.mmorpg.embaumos.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:embaumos/ambiance1"
+      },
+      {
+        "name": "mmorpg:embaumos/ambiance2"
       }
     ]
   }

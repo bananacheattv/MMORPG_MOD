@@ -223,7 +223,90 @@ def gobelin_archer():
     oeuf('gobelin_archer', CRISTAL[3], [(4, 12), (5, 11), (6, 10), (7, 9), (8, 8), (9, 7), (10, 6), (11, 5), (10, 5), (11, 6), (4, 11), (5, 12)])
 
 
-TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer}
+FOUDRE = [(90, 58, 6), (154, 106, 12), (216, 160, 26), (255, 216, 74), (255, 240, 138), (255, 251, 224)]
+
+
+def orbe_tir():
+    """Orbe electrique 16 x 16 : boule jaune au coeur blanc, arcs qui la ceinturent."""
+    im = img(16, 16)
+    p = im.load()
+    rnd = random.Random(7)
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d < 5.2:
+                k = 5 if d < 2 else 4 if d < 3.4 else 3
+                p[x, y] = FOUDRE[k] + (255,)
+            elif d < 6.4:
+                p[x, y] = FOUDRE[2] + (150,)
+    for _ in range(5):                                   # petits arcs
+        a = rnd.random() * math.tau
+        for k in range(4):
+            r = 5.5 + k * 0.5
+            x, y = int(7.5 + math.cos(a + k * 0.25) * r), int(7.5 + math.sin(a + k * 0.25) * r)
+            if 0 <= x < 16 and 0 <= y < 16:
+                p[x, y] = FOUDRE[4] + (230,)
+    save(im, ENTITE, 'gobelin_chaman', 'orbe_tir.png')
+
+
+def totem():
+    """Totem 16 x 40 : poteau de bois sculpte de trois visages, yeux et bouches electriques, ailes d'os en haut."""
+    im = img(16, 40)
+    p = im.load()
+    rnd = random.Random(11)
+    for y in range(4, 40):                                # poteau
+        for x in range(4, 12):
+            c = BOIS_F[1 + ((x + y // 3) % 3)]
+            if rnd.random() < 0.12:
+                c = BOIS_F[0]
+            p[x, y] = c + (255,)
+    for i, y0 in enumerate((6, 17, 28)):                  # trois visages
+        for x in range(4, 12):
+            p[x, y0 - 1] = BOIS_F[0] + (255,)
+        for x in (5, 6, 9, 10):
+            p[x, y0 + 2] = FOUDRE[4] + (255,)
+        p[6, y0 + 3] = FOUDRE[3] + (255,)
+        p[9, y0 + 3] = FOUDRE[3] + (255,)
+        for x in range(6, 10):
+            p[x, y0 + 6] = (FOUDRE[3] if i == 0 else (30, 20, 12)) + (255,)
+        p[7, y0 + 4] = BOIS_F[3] + (255,)
+        p[8, y0 + 4] = BOIS_F[3] + (255,)
+    for y in range(4, 9):                                 # ailes d'os
+        w = 4 - (y - 4) // 2
+        for x in range(0, w):
+            p[x, y] = (210, 200, 170, 255)
+            p[15 - x, y] = (210, 200, 170, 255)
+    for x in range(5, 11):                                # sommet : coeur de foudre
+        for y in range(0, 4):
+            if math.hypot(x - 7.5, y - 2) < 2.6:
+                p[x, y] = FOUDRE[5 if math.hypot(x - 7.5, y - 2) < 1.2 else 3] + (255,)
+    save(im, ENTITE, 'gobelin_chaman', 'totem.png')
+
+
+def foudre():
+    """3 etincelles electriques 8 x 8 : zigzags jaunes au coeur blanc."""
+    shapes = [[(1, 1), (2, 2), (3, 3), (3, 4), (4, 5), (5, 5), (6, 6)], [(6, 1), (5, 2), (4, 2), (3, 3), (3, 4), (2, 5), (1, 6)],
+              [(3, 0), (4, 1), (3, 2), (4, 3), (3, 4), (4, 5), (3, 6), (4, 7)]]
+    for k, pts in enumerate(shapes):
+        im = img(8, 8)
+        p = im.load()
+        for (x, y) in pts:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if 0 <= x + dx < 8 and 0 <= y + dy < 8 and p[x + dx, y + dy][3] == 0:
+                    p[x + dx, y + dy] = FOUDRE[2] + (170,)
+        for (x, y) in pts:
+            p[x, y] = FOUDRE[5] + (255,)
+        save(im, PART, f'foudre_{k}.png')
+
+
+def gobelin_chaman():
+    orbe_tir()
+    totem()
+    foudre()
+    oeuf('gobelin_chaman', FOUDRE[3], [(9, 3), (8, 4), (7, 5), (8, 5), (9, 5), (8, 6), (7, 7), (6, 8), (7, 8), (5, 9)])
+
+
+TOUT = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or TOUT):

@@ -223,7 +223,63 @@ def gobelin_archer():
         save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.25)
 
 
-MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer}
+def zap(rng, dur, gain=1.0):
+    """Crepitement electrique : salves de bruit aigu hachees."""
+    n = int(dur * SR)
+    gate = (rng.random(n // 200 + 1) < 0.45).repeat(200)[:n]
+    return hp(rng.standard_normal(n), 2500) * gate * env(n, 0.002, dur * 0.6) * gain
+
+
+def thunder(rng, dur, gain=1.0):
+    """Coup de tonnerre : craquement sec puis grondement grave qui roule."""
+    n = int(dur * SR)
+    crack = hp(rng.standard_normal(n), 1800) * env(n, 0.0005, 0.05) * 1.6
+    rumble = lp(rng.standard_normal(n), 160) * env(n, 0.01, dur * 0.6) * 2.5
+    return (crack + rumble + 0.6 * thud(rng, 55, dur, 0.6)) * gain
+
+
+def gobelin_chaman():
+    rng = np.random.default_rng(47)
+    m = 'gobelin_chaman'
+    # incantation : psalmodie grave et nasillarde, chevrotante (2 variantes)
+    for v in range(2):
+        d = 0.9
+        n = int(d * SR)
+        f = rng.uniform(170, 200)
+        x = mix(n, (0, voice(rng, 0.4, f, f * 1.1, 0.9, rough=0.4, nasal=1.3)), (0.42, voice(rng, 0.45, f * 1.2, f * 0.9, 0.8, rough=0.4, nasal=1.3)))
+        save(m, f'incantation{v + 1}', x + zap(rng, d, 0.15), rng, wet=0.35)
+    d = 1.6
+    save(m, 'eclair', thunder(rng, d, 1.0), rng, wet=0.35)
+    # totem : bois plante + bourdonnement electrique qui monte
+    d = 1.0
+    n = int(d * SR)
+    t = t_(d)
+    hum = (np.sign(np.sin(2 * np.pi * np.linspace(60, 120, n) * t)) * 0.3 + np.sin(2 * np.pi * 240 * t) * 0.2) * env(n, 0.05, 0.6)
+    save(m, 'totem', mix(n, (0, wood_knock(rng, 1.0)), (0, 0.7 * thud(rng, 80, 0.5, 0.7)), (0.05, lp(hum, 2000))), rng, wet=0.25)
+    for v in range(2):
+        d = 0.35
+        save(m, f'decharge{v + 1}', zap(rng, d, 1.0) + 0.3 * hp(rng.standard_normal(int(d * SR)), 5000) * env(int(d * SR), 0.0005, 0.02), rng, wet=0.1)
+    # orbe : vrombissement qui part (sinus qui monte + crepitement)
+    d = 0.6
+    n = int(d * SR)
+    whirr = np.sin(2 * np.pi * np.cumsum(np.geomspace(300, 900, n)) / SR) * env(n, 0.01, 0.4) * 0.6
+    save(m, 'orbe', whirr + zap(rng, d, 0.5), rng, wet=0.2)
+    d = 0.7
+    n = int(d * SR)
+    save(m, 'explosion', mix(n, (0, zap(rng, 0.5, 1.0)), (0, lp(rng.standard_normal(n), 900) * env(n, 0.001, 0.12) * 1.4)), rng, wet=0.2)
+    for v in range(2):
+        save(m, f'cri{v + 1}', voice(rng, 0.35, rng.uniform(300, 340), rng.uniform(200, 230), 1.0, rough=1.0, nasal=1.3), rng)
+    d = 1.3
+    n = int(d * SR)
+    save(m, 'mort', mix(n, (0, voice(rng, 1.0, 320, 120, 1.0, rough=1.1, nasal=1.3)), (0.9, wood_knock(rng, 0.6)), (0.2, zap(rng, 0.5, 0.3))), rng)
+    for v in range(2):
+        d = 1.0
+        n = int(d * SR)
+        x = voice(rng, 0.7, 210, 190, 0.6, rough=0.4, nasal=1.35) if v == 0 else cackle(rng, 0.6, 260, 7.0, 0.6)
+        save(m, f'ambiance{v + 1}', mix(n, (0, x)), rng, wet=0.3)
+
+
+MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer, 'gobelin_chaman': gobelin_chaman}
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or MOBS):

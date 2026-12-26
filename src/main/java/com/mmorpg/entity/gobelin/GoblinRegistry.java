@@ -39,6 +39,8 @@ public final class GoblinRegistry {
     /** Volute de fumee grise qui grossit et derive (bombe fumigene). */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SMOKE = PARTICLES.register("gobelin_fumee", () -> new SimpleParticleType(false));
     /** Eclat de cristal turquoise qui flotte en scintillant (fleches de l'archer). */
+    /** Etincelle electrique jaune qui crepite (sorts du chaman). */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ZAP = PARTICLES.register("gobelin_foudre", () -> new SimpleParticleType(false));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPARK = PARTICLES.register("gobelin_eclat", () -> new SimpleParticleType(false));
 
     /** Projectiles des gobelins (genre par donnee synchronisee : dague...). */
@@ -89,10 +91,25 @@ public final class GoblinRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ARC_AMBIENT = sound("gobelin_archer.ambiance");
     public static final DeferredItem<SpawnEggItem> ARCHER_EGG = ITEMS.registerItem("gobelin_archer_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ARCHER.get())));
 
+    // ---------------------------------------------------------------------------------------------- Gobelin chaman
+    public static final DeferredHolder<EntityType<?>, EntityType<GobelinChamanEntity>> CHAMAN =
+            ENTITIES.registerEntityType("gobelin_chaman", GobelinChamanEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 1.45F).clientTrackingRange(16));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_CHANT = sound("gobelin_chaman.incantation");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_BOLT = sound("gobelin_chaman.eclair");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_TOTEM = sound("gobelin_chaman.totem");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_ZAP = sound("gobelin_chaman.decharge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_ORB = sound("gobelin_chaman.orbe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_BURST = sound("gobelin_chaman.explosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_HURT = sound("gobelin_chaman.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_DEATH = sound("gobelin_chaman.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_AMBIENT = sound("gobelin_chaman.ambiance");
+    public static final DeferredItem<SpawnEggItem> CHAMAN_EGG = ITEMS.registerItem("gobelin_chaman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CHAMAN.get())));
+
     static {
         ModEntities.SPAWNABLE.put("gobelin_cogneur", COGNEUR);
         ModEntities.SPAWNABLE.put("gobelin_surineur", SURINEUR);
         ModEntities.SPAWNABLE.put("gobelin_archer", ARCHER);
+        ModEntities.SPAWNABLE.put("gobelin_chaman", CHAMAN);
     }
 
     private GoblinRegistry() {
@@ -133,6 +150,13 @@ public final class GoblinRegistry {
                 .add(Attributes.FOLLOW_RANGE, 32)
                 .add(Attributes.ARMOR, 1)
                 .build());
+        event.put(CHAMAN.get(), RpgMonster.createAttributes()
+                .add(Attributes.MAX_HEALTH, 50)
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.0)
+                .add(Attributes.FOLLOW_RANGE, 28)
+                .add(Attributes.ARMOR, 0)
+                .build());
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -140,6 +164,7 @@ public final class GoblinRegistry {
             event.accept(COGNEUR_EGG.get());
             event.accept(SURINEUR_EGG.get());
             event.accept(ARCHER_EGG.get());
+            event.accept(CHAMAN_EGG.get());
         }
     }
 }

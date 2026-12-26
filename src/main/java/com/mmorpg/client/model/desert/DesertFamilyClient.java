@@ -5,6 +5,8 @@ import com.mmorpg.entity.desert.ChacalosAnims;
 import com.mmorpg.entity.desert.DesertFamilyRegistry;
 import com.mmorpg.entity.desert.SablarcosAnims;
 import com.mmorpg.entity.desert.ScorpiosAnims;
+import com.mmorpg.entity.desert.EmbaumosAnims;
+import com.mmorpg.entity.desert.VautrosAnims;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,6 +35,14 @@ public final class DesertFamilyClient {
                 new DesertCreatureModel(c.bakeLayer(ScorpiosModel.LAYER), ScorpiosModel.animations(), ScorpiosAnims.LENGTH_TICKS,
                         DesertCreatureModel.Move.WALK, "cheliceres", 0.0F),
                 "scorpios", ScorpiosAnims.COUNT, 0.8F));
+        event.registerEntityRenderer(DesertFamilyRegistry.VAUTROS.get(), c -> new DesertCreatureRenderer<>(c,
+                new DesertCreatureModel(c.bakeLayer(VautrosModel.LAYER), VautrosModel.animations(), VautrosAnims.LENGTH_TICKS,
+                        DesertCreatureModel.Move.WALK, "tete", 0.4F),
+                "vautros", VautrosAnims.COUNT, 0.6F));
+        event.registerEntityRenderer(DesertFamilyRegistry.EMBAUMOS.get(), c -> new DesertCreatureRenderer<>(c,
+                new DesertCreatureModel(c.bakeLayer(EmbaumosModel.LAYER), EmbaumosModel.animations(), EmbaumosAnims.LENGTH_TICKS,
+                        DesertCreatureModel.Move.WALK, "tete", 0.5F),
+                "embaumos", EmbaumosAnims.COUNT, 0.45F));
     }
 
     @SubscribeEvent
@@ -40,6 +50,8 @@ public final class DesertFamilyClient {
         event.registerLayerDefinition(ChacalosModel.LAYER, ChacalosModel::createBodyLayer);
         event.registerLayerDefinition(SablarcosModel.LAYER, SablarcosModel::createBodyLayer);
         event.registerLayerDefinition(ScorpiosModel.LAYER, ScorpiosModel::createBodyLayer);
+        event.registerLayerDefinition(VautrosModel.LAYER, VautrosModel::createBodyLayer);
+        event.registerLayerDefinition(EmbaumosModel.LAYER, EmbaumosModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -49,5 +61,6 @@ public final class DesertFamilyClient {
         event.registerSpriteSet(DesertFamilyRegistry.BONE_CHIP.get(), DesertParticles.BoneChipProvider::new);
         event.registerSpriteSet(DesertFamilyRegistry.VENOM_DROP.get(), DesertParticles.VenomDropProvider::new);
         event.registerSpriteSet(DesertFamilyRegistry.VENOM_BUBBLE.get(), DesertParticles.VenomBubbleProvider::new);
+        event.registerSpriteSet(DesertFamilyRegistry.CURSE_DUST.get(), DesertParticles.CurseDustProvider::new);
     }
 }

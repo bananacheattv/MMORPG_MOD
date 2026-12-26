@@ -12,4 +12,6 @@ Les icônes distinguent le type d’action : lame, flèche, feu, givre, éclair,
 
 Sous le cadre de vie et mana, les effets actifs indiquent une icône, une description courte et le temps restant. Les débuffs sont distingués des buffs. **Défense réduite**, **Mana drainé** et **Soins réduits** sont des effets que peuvent infliger les monstres. Les effets Minecraft temporaires figurent également dans cette liste.
 
+Chaque compétence active a sa propre animation du corps entier, visible par les joueurs proches : le torse, les bras et les jambes accompagnent le geste. Les attaques de zone à l’épée, à la hache ou au marteau font tourner le personnage sur lui-même avec une traînée de lame ; d’autres compétences font bondir, plonger, faire un salto ou s’asseoir pour méditer. Les coups de base s’enchaînent en combo (taille, revers, coup vertical) et la démarche change en marchant, en courant et en sautant.
+
 Consulte le [catalogue des compétences](catalogue-competences.md) pour leurs noms, classes et niveaux de déblocage. Les valeurs exactes au rang choisi sont affichées en jeu.

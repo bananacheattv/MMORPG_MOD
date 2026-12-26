@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
+import org.joml.Vector3f;
 
 /**
  * Zones au sol des gobelins.
@@ -18,7 +19,8 @@ import net.minecraft.util.Mth;
  * </ul>
  */
 public class GoblinHazardRenderer extends EntityRenderer<GoblinHazardEntity, GoblinHazardRenderer.State> {
-    private static final int SHADOW = 0x6A3CB0, DARK = 0x2A1640;
+    private static final int SHADOW = 0x6A3CB0, DARK = 0x2A1640, ELEC = 0xFFD84A;
+    private static final net.minecraft.resources.Identifier TOTEM = com.mmorpg.MMORPG.id("textures/entity/gobelin_chaman/totem.png");
 
     public static class State extends EntityRenderState {
         int kind, life, seed;
@@ -52,6 +54,7 @@ public class GoblinHazardRenderer extends EntityRenderer<GoblinHazardEntity, Gob
     @Override
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.kind == GoblinHazardEntity.SMOKE) smoke(s, ps, out);
+        else if (s.kind == GoblinHazardEntity.TOTEM) totem(s, ps, out, camera);
         super.submit(s, ps, out, camera);
     }
 
@@ -67,5 +70,28 @@ public class GoblinHazardRenderer extends EntityRenderer<GoblinHazardEntity, Gob
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.04F, 0, r * grow, -t * 0.02F, FxDraw.col(SHADOW, 0.45F * a * pulse)));
+    }
+
+    /** Totem de foudre : poteau sculpte (sprite vertical tourne vers la camera), coeur electrique qui pulse, zone au sol. */
+    private void totem(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
+        float t = s.age, r = s.radius;
+        float rise = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 15.0F, 0.0F, 1.0F);
+        float pulse = (t + 10.0F) % 20.0F;
+        float flash = pulse < 4.0F ? 1.0F - pulse / 4.0F : 0.0F;
+        Vector3f right = camera.orientation.transform(new Vector3f(1, 0, 0));
+        right.y = 0;
+        if (right.lengthSquared() < 1.0E-4F) right.set(1, 0, 0);
+        right.normalize().mul(0.42F);
+        float h = 1.9F * rise;
+        out.submitCustomGeometry(ps, FxDraw.translucent(TOTEM), (p, b) -> FxDraw.quad(b, p,
+                new Vector3f(-right.x, 0, -right.z), new Vector3f(right.x, 0, right.z), new Vector3f(right.x, h, right.z), new Vector3f(-right.x, h, -right.z),
+                0, 0, 1, 1, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, camera.orientation, 0, h - 0.25F, 0, (0.35F + 0.35F * flash) * rise, 0, FxDraw.col(ELEC, (0.7F + 0.3F * flash) * fade));
+            FxDraw.ground(b, p, 0, 0.04F, 0, 0.9F, 0, FxDraw.col(ELEC, (0.25F + 0.3F * flash) * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.01F, FxDraw.col(ELEC, (0.12F + 0.25F * flash) * fade * rise)));
     }
 }

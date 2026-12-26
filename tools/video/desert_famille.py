@@ -59,6 +59,31 @@ MOBS = {
         'mort': [(0.0, 'scorpios/mort', 0.9)],
         'mort_ticks': 40,
     },
+    'vautros': {
+        'attaques': {
+            2: [(0.0, 'vautros/cri1', 0.8), (0.2, 'vautros/battement1', 0.7), (0.55, 'vautros/plongeon', 1.0), (0.9, 'vautros/serres', 1.0),
+                (1.2, 'vautros/battement2', 0.7)],
+            3: [(0.1, 'vautros/battement3', 0.8), (0.45, 'vautros/plumes', 1.0), (0.95, 'vautros/impact1', 0.7)],
+            4: [(0.1, 'vautros/appel', 1.0), (0.4, 'vautros/battement1', 0.8), (0.7, 'vautros/battement2', 0.8), (0.9, 'vautros/tempete', 1.0),
+                (1.0, 'vautros/battement4', 0.8)],
+        },
+        'debut': [(0.0, 'vautros/battement1', 0.5), (0.9, 'vautros/battement2', 0.5), (1.6, 'vautros/ambiance1', 0.6)],
+        'degats': [(0.0, 'vautros/cri2', 0.9)],
+        'mort': [(0.0, 'vautros/mort', 0.9)],
+        'mort_ticks': 40,
+    },
+    'embaumos': {
+        'attaques': {
+            2: [(0.23, 'embaumos/crosse1', 1.0)],
+            3: [(0.55, 'embaumos/bandelettes', 1.0), (0.95, 'embaumos/entrave', 0.8)],
+            4: [(0.7, 'embaumos/jarre', 0.9), (1.3, 'embaumos/eclat', 1.0)],
+            5: [(0.0, 'embaumos/rituel', 1.0), (1.2, 'embaumos/soin', 1.0)],
+        },
+        'debut': [(0.3, 'embaumos/ambiance1', 0.6)],
+        'degats': [(0.0, 'embaumos/cri1', 0.9)],
+        'mort': [(0.0, 'embaumos/mort', 0.9)],
+        'mort_ticks': 42,
+    },
 }
 
 

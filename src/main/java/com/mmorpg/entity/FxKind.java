@@ -39,7 +39,9 @@ public enum FxKind {
     /** Bouclier spectral projete devant le lanceur. */
     SHIELD,
     /** Nuage d'orage tournant au-dessus du lanceur. */
-    STORM;
+    STORM,
+    /** Trainee de lame circulaire qui suit la rotation du lanceur (attaques en vrille). */
+    SPIN_ARC;
 
     public static FxKind byId(int id) {
         FxKind[] v = values();
