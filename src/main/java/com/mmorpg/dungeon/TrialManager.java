@@ -115,6 +115,9 @@ public final class TrialManager {
                 if (t.kind().equals(TrialData.COURSE)) {
                     var s = spec(t);
                     if (s != null) Course.carry(level, t, s, origin(t, s));
+                } else if (t.kind().equals("portails")) {
+                    var s = spec(t);
+                    if (s != null) Enigmes.passage(level, s, origin(t, s));
                 }
                 continue;
             }

@@ -233,7 +233,7 @@ def main():
     x0, y0, z0, w, h, d = j["dim"]
     ids = np.frombuffer(open(j["ids"], "rb").read(), np.uint16)
     with open(dst, "wb") as f:
-        ms = [state(s) if s not in ("void", "air") else ([], 0, False) for s in j["palette"]]
+        ms = [state(s) if s not in ("void", "air", "barrier") else ([], 0, False) for s in j["palette"]]
         f.write(struct.pack("<8i", x0, y0, z0, w, h, d, len(ms), len(ATLAS)))
         f.write(ids.tobytes())
         for a in ATLAS:

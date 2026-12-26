@@ -49,6 +49,22 @@ final class Enigmes {
         };
     }
 
+    /** Dedale deja resolu : toutes ses arches menent a la sortie (nul ne reste enferme dans une chambre). */
+    static void passage(ServerLevel level, Blueprint.Spec s, BlockPos o) {
+        int[] g = Epreuve.ints(s.x.get("goal"));
+        for (ServerPlayer p : level.players()) {
+            BlockPos b = p.blockPosition();
+            if (p.isSpectator() || p.distanceToSqr(Vec3.atCenterOf(o)) > 400 * 400) continue;
+            for (int[] a : s.pads) {
+                if (!b.equals(Blueprint.at(o, a))) continue;
+                BlockPos to = Blueprint.at(o, g);
+                p.teleportTo(level, to.getX() + 0.5, to.getY(), to.getZ() + 0.5, Set.of(), g.length > 3 ? g[3] : p.getYRot(), 0F, true);
+                level.playSound(null, to, ModSounds.TELEPORT.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.0F);
+                break;
+            }
+        }
+    }
+
     // ================================================================== lampes a basculer
 
     /** Toucher une dalle la retourne avec ses voisines ; le melange part de la solution, donc toujours resoluble. */

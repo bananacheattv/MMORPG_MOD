@@ -66,9 +66,11 @@ function clearH(r, dx, dz) {
 }
 /**
  * room({ id, name, x, y, z, shape, hx, hz | r, h, roof, rise, style, kind })
+* open : ilot sans murs ni plafond ; sky : murs sans plafond (jardin, cour).
  * kind : entree, nef (carrefour), salle, couloir, boss, tresor, secret (sert a la carte du donjon). Renvoie la salle.
  */
 function room(o) {
+  if (o.sky) o.open = true;
   const r = Object.assign({ y: 0, shape: 'box', h: 8, roof: 'flat', rise: 0, kind: 'salle', style: STYLE }, o);
   if (r.r) { r.hx = r.hx || r.r; r.hz = r.hz || r.r; }
   r.style = Object.assign({}, STYLE, o.style || {});
@@ -76,7 +78,7 @@ function room(o) {
   for (let dx = -Math.ceil(r.hx * 1.2) - 1; dx <= Math.ceil(r.hx * 1.2) + 1; dx++) for (let dz = -Math.ceil(r.hz * 1.2) - 1; dz <= Math.ceil(r.hz * 1.2) + 1; dz++) {
     if (!footprint(r, dx, dz)) continue;
     const top = clearH(r, dx, dz);
-    for (let y = 1; y <= top; y++) dig(r.x + dx, r.y + y, r.z + dz, r.n, r.open ? FL_OPEN : 0);
+    for (let y = 1; y <= top; y++) dig(r.x + dx, r.y + y, r.z + dz, r.n, r.sky ? 8 : r.open ? FL_OPEN : 0);
   }
   if (o.name) META.rooms.push({ n: o.name, k: r.kind, b: [r.x - r.hx, r.y, r.z - r.hz, r.x + r.hx, r.y + r.h + r.rise, r.z + r.hz] });
   return r;
@@ -129,6 +131,20 @@ function pit(x1, z1, x2, z2, floorY, bottom, fill, deep, o) {
   return r;
 }
 function digBox(x1, y1, z1, x2, y2, z2, r) { for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) for (let z = Math.min(z1, z2); z <= Math.max(z1, z2); z++) dig(x, y, z, r ? r.n : 1); }
+
+/** Galerie naturelle le long d'une ligne brisee [[x, y, z], ...] : largeur et voute irregulieres, pentes marchables (une marche a la fois). */
+function tunnel(pts, w, h, o) {
+  const r = Object.assign({ n: REG.length, x: pts[0][0], y: pts[0][1], z: pts[0][2], hx: 3, hz: 3, h: h || 5, shape: 'tunnel', kind: 'couloir', noDress: true, roof: 'flat' }, o || {});
+  r.style = Object.assign({}, STYLE, (o && o.style) || {}); REG.push(r);
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [a, b] = [pts[i], pts[i + 1]], L = Math.max(1, Math.hypot(b[0] - a[0], b[2] - a[2])), n = Math.ceil(L * 2);
+    for (let k = 0; k <= n; k++) {
+      const t = k / n, x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, y = Math.round(a[1] + (b[1] - a[1]) * t), W2 = w * (0.85 + 0.4 * vnoise(x, z, 5, 31)), H2 = (h || 5) * (0.85 + 0.45 * vnoise(x, z, 4, 32));
+      for (let dx = -Math.ceil(W2); dx <= W2; dx++) for (let dz = -Math.ceil(W2); dz <= W2; dz++) { const d = Math.hypot(dx, dz) / (W2 + 0.3); if (d > 1) continue; const top = Math.max(3, Math.round(H2 * Math.sqrt(1 - d * d * 0.75))); for (let q = 1; q <= top; q++) dig(Math.round(x) + dx, y + q, Math.round(z) + dz, r.n); }
+    }
+  }
+  return r;
+}
 
 // ------------------------------------------------------------------ pourtour d'une salle : cellules d'air au pied d'un mur
 function perimeter(r) {
@@ -189,7 +205,7 @@ function shell() {
     const y = Math.floor(i / sy) + GY0, z = Math.floor((i % sy) / sz) + GZ0, x = (i % sz) + GX0;
     const open = GF[i] & FL_OPEN;
     for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
-      if (open && dy >= 0) continue;
+      if (open && dy >= 0 || dy === 1 && GF[i] & 8) continue;
       const j = gi(x + dx, y + dy, z + dz);
       if (j < 0 || GA[j] !== VOID) continue;
       const kind = dx === 0 && dz === 0 ? (dy < 0 ? 3 : 1) : dy === 0 && (dx === 0 || dz === 0) ? 2 : 0;       // 3 sol, 2 mur, 1 plafond, 0 arete
@@ -503,6 +519,41 @@ function pads(x, y, z, w, d) { const out = []; for (let a = 0; a < w; a++) for (
 
 // ------------------------------------------------------------------ fin : antre du boss, tresor, entree
 function arena(r, o) { META.arena = [r.x, r.y, r.z, r.r || Math.min(r.hx, r.hz)]; META.altar = [r.x, r.y + 1, r.z]; thicken(r, 6, (o && o.deep) || r.style.main); S(r.x, r.y + 1, r.z, 'mmorpg:autel_invocation'); }
+/** Grande porte de l'antre avec ses lampes : a poser dans un couloir ; done() place les lampes (une par epreuve obligatoire). */
+let DOOR = null;
+function bossDoor(x, y, z, axis, o) {
+  o = Object.assign({ w: 5, h: 7, reach: 8, off: 'polished_blackstone', on: 'sea_lantern', pitch: 1 }, o || {});
+  DOOR = Object.assign({ x, y, z, axis }, o, { g: gate(x, y, z, axis, o) });
+  return DOOR.g;
+}
+function done() {
+  const d = DOOR, n = META.trials.filter(t => !t.o).length, us = [];
+  if (n % 2) us.push(0); for (let k = 1; k <= n >> 1; k++) us.push(k * d.pitch, -k * d.pitch);
+  us.sort((a, b) => a - b).forEach(u => { const v = d.y + d.h + 2 + (Math.abs(u) <= n * d.pitch / 6 ? 1 : 0); d.axis === 'x' ? seal(d.x + u, v, d.z) : seal(d.x, v, d.z + u); });
+  sealedDoor(d.g, d.off, d.on);
+}
+/** Cartes de reflexion verifiees par le solveur (entree en bas ; flipZ : entree en haut). */
+const flipZ = (m) => m.slice().reverse().map(l => l.replace(/[v^]/g, c => c === 'v' ? '^' : 'v'));
+const flipX = (m) => m.map(l => [...l].reverse().join('').replace(/[<>]/g, c => c === '<' ? '>' : '<'));
+const MAPS = {
+  caisses: [
+    ['#########', '#.......#', '#...$...#', '#.......#', '#.....$.#', '#.#o.#.##', '#o.....##', '####.####'], ['#########', '#.....#.#', '#...o$..#', '#o......#', '#....#..#', '#.##$##.#', '#..#...##', '####.####'],
+    ['#########', '##..#..##', '#.#..$..#', '#.......#', '#.......#', '#..#o#..#', '#.o...$.#', '####.####'], ['#########', '#....#.##', '#.#..o$.#', '#.#.$...#', '###...#.#', '#......##', '##.#...o#', '####.####'],
+    ['#########', '#.o$....#', '#.$$#..o#', '#.....#.#', '#..#..#.#', '#.......#', '#.#.....#', '#.#o....#', '####.####'], ['#########', '#o.o..$.#', '#.......#', '#.......#', '#......##', '#$..$..##', '#.......#', '##o.....#', '####.####'],
+    ['#########', '#..#....#', '#.#..$..#', '#.......#', '##o.....#', '#..o.$..#', '#.......#', '#.$....o#', '####.####'], ['#########', '#..##..##', '#...$...#', '#...o.$.#', '#..$....#', '#.o...#.#', '#..#....#', '#..#..o.#', '####.####'],
+  ],
+  glisse: [
+    ['##########', '#..#.....#', '#........#', '#...#..#.#', '#....$...#', '##.$...o.#', '#..$.#...#', '#......oo#', '#####.####'], ['#########', '#.......#', '##......#', '#....#..#', '#.$....##', '#.......#', '#....$o.#', '#o......#', '####.####'],
+    ['##########', '#.o..o...#', '#.$......#', '#.$....#.#', '#........#', '#........#', '#..$....o#', '#.....#..#', '#####.####'],
+  ],
+  rayons: [
+    ['.O..O..', '....*..', '#......', 'O...O..', '.*.....', '^#.#..O'], ['.O.....', '......*', '.#.....', '.O.O...', '...*##.', '.O.^..O'], ['.O.#.*.', 'O..O...', '....#..', '.......', '.#.....', 'O..^*O.'],
+    ['*..O#...', '#.......', '....O*.O', '...OO.O.', '........', '......#*', '.......^'], ['..#.....', '.O*....O', 'O....*.O', '.O...*..', '....#...', '.....#.O', '^.......'], ['........', '#..**..O', 'O.*....O', 'O.O#....', '........', '...#....', 'O.^.....'], ['.......', '#.O...O', '...#O.O', '.......', '..*.*O.', '..#.^..'],
+  ],
+  dalles: [['#....', '#..#.', '.....', '....#', '..S..'], ['..#..', '.....', '.....', '#....', '#..S#'], ['....##', '.....#', '.....#', '......', '.#S...'], ['......', '..#...', '....#.', '...#..', '#S...#'], ['......', '.#..#.', '...##.', '......', '......', '..S#..'], ['.....#', '.....#', '.##..#', '......', '#.....', '.....S']],
+};
+/** Concretions et plantes d'une salle troglodyte : a mettre dans STYLE.cave. */
+function caveDress(o) { return (r) => { dripstones(r, o.dens === undefined ? 0.03 : o.dens, o.stal || STYLE.main, { tip: o.tip }); if (o.drape) drapes(r, o.drapeDens || 0.03, o.drape, o.drapeLen || 5); if (o.plants) sprinkle(r, o.plants, o.keep); }; }
 /** Lumiere d'appoint invisible : aucune case ou l'on marche sous `min` (posee par build.cjs, sans effet dans Moxel). */
 function ambiance(min, level) { META.light = { min, level: level || min + 3 }; }
 /**

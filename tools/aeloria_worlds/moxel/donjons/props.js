@@ -233,3 +233,19 @@ function orb(x, y, z, r, m) { for (let a = -Math.ceil(r); a <= r; a++) for (let 
 function mural(x, y, z, along, rows, key) { rows.forEach((row, j) => [...row].forEach((c, i) => { if (key[c]) { const px = along === 'x' ? x + i : x, pz = along === 'x' ? z : z + i; S(px, y - j, pz, key[c]); } })); }
 /** Pont suspendu : planches, garde-corps et cordes entre deux points alignes. */
 function ropeBridge(x, y, z1, z2, wd, hw) { hw = hw || 1; for (let z = z1; z <= z2; z++) { const sag = Math.round(Math.sin((z - z1) / (z2 - z1) * Math.PI) * 0); for (let a = -hw; a <= hw; a++) S(x + a, y - sag, z, sl(wd, 'top')); for (const e of [-1, 1]) if ((z - z1) % 3 === 0) Sf(x + e * (hw + 1), y + 1, z, `${wd}_fence`); else Sf(x + e * (hw + 1), y + 1, z, 'iron_chain[axis=z]'); for (const e of [-1, 1]) if ((z - z1) % 3 === 0) Sf(x + e * (hw + 1), y, z, `${wd}_planks`); } }
+/** Piquet orne d'un crane, facon gobeline. */
+function skullPole(x, y, z) { for (let q = 0; q < 3; q++) Sf(x, y + q, z, 'spruce_fence'); Sf(x, y + 3, z, 'skeleton_skull[rotation=2]'); }
+/** Petite tente de toile. */
+function stallTent(x, y, z, c) { for (let a = -2; a <= 2; a++) for (let b = -1; b <= 1; b++) for (const q of [2 - Math.abs(a)]) { Sf(x + a, y + q, z + b, `${(b + 9) % 2 ? c : 'white'}_wool`); } S(x, y, z, 'red_bed[facing=south,part=foot]'); C(x, y, z, x, y, z); Sf(x, y, z, 'hay_block'); }
+/** Arche magique adossee, tournee vers f : renvoie la case a franchir. */
+function portal(x, y, z, f, frame_, glass) { const [vx, vz] = VEC[f], sx = vz !== 0 ? 1 : 0, sz = vx !== 0 ? 1 : 0; for (let a = -1; a <= 1; a++) for (let q = 0; q <= 3; q++) { if (a !== 0 || q === 3) P(x + sx * a, y + q, z + sz * a, frame_); P(x + sx * a - vx, y + q, z + sz * a - vz, a === 0 && q < 3 ? glass : frame_); } for (let q = 0; q < 3; q++) S(x, y + q, z, 'air'); return [x, y, z]; }
+/** Colosse assis (pharaon, roi nain, juge) tourne vers f : 5 de large, 11 de haut. */
+function colossus(x, y, z, f, o) {
+  o = Object.assign({ m: STYLE.main, stair: STYLE.stair, trim: 'gold_block', face: null, eye: null, crown: 'gold_block' }, o || {}); const rot = { south: 0, west: 1, north: 2, east: 3 }[f];
+  frame(x, z, rot, () => {
+    const B = (x1, y1, z1, x2, y2, z2, m) => { for (let a = x1; a <= x2; a++) for (let q = y1; q <= y2; q++) for (let b = z1; b <= z2; b++) Pz(a, y + q, b, m); };
+    B(-3, 0, -2, 3, 3, 0, o.m); B(-3, 4, -2, 3, 8, -2, o.m); for (const e of [-1, 1]) { B(e * 3, 4, -1, e * 3, 5, 0, o.m); B(e < 0 ? -2 : 1, 0, 1, e < 0 ? -1 : 2, 3, 2, o.m); B(e < 0 ? -2 : 1, 0, 3, e < 0 ? -1 : 2, 0, 3, o.trim); Sf(e * 1, y + 4, 2, st(o.stair, 'north')); Sf(e * 2, y + 4, 2, st(o.stair, 'north')); B(e * 3, 5, 1, e * 3, 5, 2, o.m); }
+    B(-2, 4, -1, 2, 8, 0, o.m); B(-2, 8, -1, 2, 8, 0, o.trim); B(-1, 9, -1, 1, 11, 0, o.face || o.m); if (o.eye) for (const e of [-1, 1]) P(e, y + 10, 0, o.eye); Sf(0, y + 9, 1, st(o.stair, 'north', 'top')); B(-1, 12, -1, 1, 12, 0, o.crown); B(0, 13, -1, 0, 13, 0, o.crown);
+    for (const e of [-1, 1]) { Sf(e * 2, y + 9, 0, st(o.stair, e > 0 ? 'west' : 'east')); Sf(e * 2, y + 9, -1, st(o.stair, e > 0 ? 'west' : 'east')); }
+  });
+}

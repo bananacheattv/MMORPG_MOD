@@ -25,18 +25,18 @@ const KNOWN = known();
 function run(id) {
   const ctx = { Math, JSON, console, set() { }, get() { return null; }, Uint16Array, Uint8Array };
   vm.createContext(ctx);
-  vm.runInContext(LIB + src('styles/' + id + '.js') + '\n;__out = { GA, GR, PAL, GX0, GY0, GZ0, GW, GH, GD, META, GATES, REG };', ctx, { filename: id + '.js' });
+  vm.runInContext(LIB + src('styles/' + id + '.js') + '\n;__out = { GA, GF, GR, PAL, GX0, GY0, GZ0, GW, GH, GD, META, GATES, REG };', ctx, { filename: id + '.js' });
   return ctx.__out;
 }
 const has = (b, x, y, z) => x >= b[0] && x <= b[3] && y >= b[1] && y <= b[4] && z >= b[2] && z <= b[5];
 
 function check(id, o) {
-  const err = [], warn = [], { GA, PAL, META, GX0, GY0, GZ0, GW, GH, GD } = o, K = kinds(PAL);
+  const err = [], warn = [], { GA, GF, PAL, META, GX0, GY0, GZ0, GW, GH, GD } = o, K = kinds(PAL);
   const I = (x, y, z) => x < GX0 || y < GY0 || z < GZ0 || x >= GX0 + GW || y >= GY0 + GH || z >= GZ0 + GD ? -1 : ((y - GY0) * GD + z - GZ0) * GW + x - GX0;
   for (const b of PAL.slice(2)) { const n = nm(b); if (!KNOWN.has(n.includes(':') ? n : 'minecraft:' + n)) err.push('bloc inconnu ' + n); if (/undefined|NaN/.test(b)) err.push('etat casse ' + b); }
   // etancheite : aucune case libre voisine du vide exterieur
   let leak = 0, lk = null;
-  for (let i = 0; i < GA.length; i++) if (GA[i] === 1) { const y = Math.floor(i / (GD * GW)) + GY0, z = Math.floor((i % (GD * GW)) / GW) + GZ0, x = i % GW + GX0; for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const j = I(x + a, y + b, z + c); if (j < 0 || GA[j] === 0) { leak++; lk = [x, y, z]; } } }
+  for (let i = 0; i < GA.length; i++) if (GA[i] === 1) { const y = Math.floor(i / (GD * GW)) + GY0, z = Math.floor((i % (GD * GW)) / GW) + GZ0, x = i % GW + GX0; for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const j = I(x + a, y + b, z + c); if (b === 1 && GF[i] & 8 || GF[i] & 4) continue; if (j < 0 || GA[j] === 0) { leak++; lk = [x, y, z]; } } }
   if (leak) err.push(`fuite : ${leak} cases ouvertes sur le vide (ex. ${lk})`);
   const gates = META.trials.filter(t => t.g).map(t => t.g), boss = META.boss && META.boss.g;
   const kind = (x, y, z, open) => { const i = I(x, y, z); if (i < 0) return 2; for (const g of open) if (has(g, x, y, z)) return 0; return K[GA[i]]; };
@@ -68,28 +68,32 @@ function check(id, o) {
   if (!META.spawn) { err.push('pas de point d\'arrivee'); return { err, warn }; }
   const req = META.trials.filter(t => !t.o);
   const near = (seen, p, r, dy) => { for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let e = -(dy || 4); e <= 3; e++) if (seen.has((p[0] + a) + ',' + (p[1] + e) + ',' + (p[2] + b))) return true; return false; };
-  const open = [], done = new Set(); let order = [], seen;
+  const open = [], done = new Set(), starts = [META.spawn.slice(0, 3)]; let order = [], seen;
   for (let pass = 0; pass < 40; pass++) {
-    seen = flood([META.spawn.slice(0, 3)], open); let adv = false;
+    seen = flood(starts, open); let adv = false;
     for (const t of META.trials) { if (done.has(t)) continue; let ok = near(seen, t.p, 3); if (ok && t.k === 'course') { const e = t.x.end; ok = false; for (let x = e[0]; x <= e[3] && !ok; x++) for (let y = e[1]; y <= e[4] && !ok; y++) for (let z = e[2]; z <= e[5] && !ok; z++) ok = seen.has(x + ',' + y + ',' + z); if (!ok && pass > 30) err.push('parcours infranchissable : ' + t.t); }
-      if (ok && t.pads && !/dalles|sentier|lumieres/.test(t.k)) for (let i = 0; i < t.pads.length; i++) if (!near(seen, t.pads[i], 4, 7)) { ok = false; break; }
+      if (t.k === 'portails') {          // on entre a pied dans la premiere chambre ; les suivantes s'ouvrent par teleportation
+        let base = 0; ok = true; t.x.per.forEach((n, i) => { const from = i ? flood([t.x.at[i].slice(0, 3)], open) : seen; for (let k = 0; k < n && ok; k++) if (!near(from, t.pads[base + k], 0, 1)) ok = false; base += n; });
+        if (ok) { t.x.at.slice(1).forEach(a => starts.push(a.slice(0, 3))); starts.push(t.x.goal.slice(0, 3)); }
+      }
+      if (ok && t.pads && !/dalles|sentier|lumieres|portails/.test(t.k)) for (let i = 0; i < t.pads.length; i++) if (!near(seen, t.pads[i], 4, 7)) { ok = false; break; }
       if (ok) { done.add(t); order.push(t.t); if (t.g) open.push(t.g); adv = true; } }
     if (!adv) break;
   }
   for (const t of META.trials) if (!done.has(t)) err.push(`inaccessible : ${t.k} « ${t.t} » en ${t.p}`);
-  if (boss) { const before = flood([META.spawn.slice(0, 3)], gates.filter((g, i) => i >= 0)); if (near(before, META.altar, 1)) err.push('l\'antre du boss est accessible sans ouvrir la grande porte'); open.push(boss); }
+  if (boss) { const before = flood(starts, gates.filter((g, i) => i >= 0)); if (near(before, META.altar, 1)) err.push('l\'antre du boss est accessible sans ouvrir la grande porte'); open.push(boss); }
   else err.push('pas de grande porte');
-  seen = flood([META.spawn.slice(0, 3)], open);
+  seen = flood(starts, open);
   if (!META.altar || !near(seen, META.altar, 2)) err.push('autel inaccessible');
   for (const c of META.chests) if (!near(seen, c, 2)) err.push('coffre inaccessible ' + c);
   for (const t of META.trials) for (const p of (t.x.spawn || [])) if (!near(seen, p, 0, 1)) err.push(`apparition hors sol : ${t.t} ${p}`);
   // aucune epreuve contournable : herse i fermee, toutes les autres ouvertes -> la suite doit rester fermee ou mener a une autre epreuve
   const arches = req.length; if (META.seals.length !== arches) warn.push(`${META.seals.length} lampes pour ${arches} epreuves`);
-  if (arches < 6) err.push('moins de six epreuves');
+  if (arches < 7) err.push(`seulement ${arches} epreuves obligatoires`);
   // cul-de-sac mortel : on doit pouvoir revenir au depart depuis n'importe ou (hors parcours et sentiers, qui ramenent le joueur)
-  const back = new Map(); flood([META.spawn.slice(0, 3)], open, back);
+  const back = new Map(); flood(starts, open, back);
   { const ok = new Set(), q = [...seen.keys()].slice(0, 1); q.forEach(k => ok.add(k)); while (q.length) for (const f of back.get(q.pop()) || []) if (!ok.has(f)) { ok.add(f); q.push(f); }
-    const safe = META.trials.filter(t => t.k === 'course' || t.k === 'sentier'); let n = 0, ex = null; for (const k of seen.keys()) if (!ok.has(k)) { const [x, y, z] = k.split(',').map(Number); if (safe.some(t => x >= t.b[0] && x <= t.b[3] && z >= t.b[2] && z <= t.b[5] && y < (t.k === 'course' ? t.x.fall : t.p[1] + t.x.fall) + 3)) continue; n++; ex = ex || k; }
+    const safe = META.trials.filter(t => t.k === 'course' || t.k === 'sentier' || t.k === 'portails'); let n = 0, ex = null; for (const k of seen.keys()) if (!ok.has(k)) { const [x, y, z] = k.split(',').map(Number); if (safe.some(t => x >= t.b[0] && x <= t.b[3] && z >= t.b[2] && z <= t.b[5] && (t.k === 'portails' ? !META.rooms.some(m => m.k !== 'portails' && has(m.b, x, y, z)) : t.k === 'course' || y < t.x.fall + 3))) continue; n++; ex = ex || k; }
     if (n > 3) err.push(`sans retour : ${n} cases (ex. ${ex})`); }
   err.push(...puzzles(META));
   // rien au-dessous de l'antre (le terrain du boss creuse), limites de l'exemplaire
