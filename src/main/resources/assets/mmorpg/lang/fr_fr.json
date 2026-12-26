@@ -1444,5 +1444,17 @@
   "subtitles.mmorpg.competence.esquive": "Esquive",
   "subtitles.mmorpg.competence.pas_leger": "Pas léger",
   "subtitles.mmorpg.competence.entrave": "Tir entravant",
-  "subtitles.mmorpg.competence.recul": "Tir de recul"
+  "subtitles.mmorpg.competence.recul": "Tir de recul",
+  "entity.mmorpg.harfangel": "Harfangel",
+  "item.mmorpg.harfangel_spawn_egg": "Œuf d'apparition de Harfangel",
+  "subtitles.mmorpg.harfangel.battement": "Des ailes battent",
+  "subtitles.mmorpg.harfangel.hululement": "Le Harfangel hulule",
+  "subtitles.mmorpg.harfangel.pique": "Le Harfangel pique",
+  "subtitles.mmorpg.harfangel.serres": "Des serres de glace frappent",
+  "subtitles.mmorpg.harfangel.bourrasque": "Une bourrasque de neige souffle",
+  "subtitles.mmorpg.harfangel.regard": "Les yeux du Harfangel s'embrasent",
+  "subtitles.mmorpg.harfangel.gel": "Quelque chose est pris dans la glace",
+  "subtitles.mmorpg.harfangel.cri": "Le Harfangel crie",
+  "subtitles.mmorpg.harfangel.mort": "Le Harfangel s'abat",
+  "subtitles.mmorpg.harfangel.ambiance": "Le Harfangel hulule doucement"
 }

@@ -12,6 +12,8 @@ public class GlaceCreatureRenderState extends LivingEntityRenderState {
     /** Effet propre au mob (ex. intensite du souffle de l'Oursigel), 0 = aucun. */
     public float fx;
     public float bodyYaw;
+    /** Effets supplementaires propres au mob, 0 = aucun. */
+    public float fx2, fx3;
 
     public GlaceCreatureRenderState(int count) {
         anims = new AnimationState[count];

@@ -65,6 +65,7 @@ public class FrostHazardRenderer extends EntityRenderer<FrostHazardEntity, Frost
         else if (s.kind == FrostHazardEntity.ICE_PATCH) patch(s, ps, out);
         else if (s.kind == FrostHazardEntity.FROST_RING) ring(s, ps, out);
         else if (s.kind == FrostHazardEntity.ERUPT_MARK) mark(s, ps, out);
+        else if (s.kind == FrostHazardEntity.ICE_PRISON) prison(s, ps, out);
         super.submit(s, ps, out, camera);
     }
 
@@ -90,6 +91,31 @@ public class FrostHazardRenderer extends EntityRenderer<FrostHazardEntity, Frost
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * 1.3F * grow, 0,
                 FxDraw.col(FROST, 0.5F * pulse * fade)));
+    }
+
+    /** Prison de glace : des cristaux jaillissent en cercle autour de la victime et se referment sur elle, givre au sol. */
+    private void prison(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), end = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 2.6F, 0,
+                FxDraw.col(FROST, (0.45F + 0.4F * Mth.clamp(1.0F - t / 6.0F, 0.0F, 1.0F)) * end)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(PATCH), (p, b) -> FxDraw.ground(b, p, 0, 0.02F, 0, r * 1.8F, (s.seed % 7) * 0.5F,
+                FxDraw.colA(0xFFFFFF, 0.8F * end)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(SPIKE), (p, b) -> {
+            RandomSource rnd = RandomSource.create(s.seed * 53L);
+            int n = 9;
+            for (int i = 0; i < n; i++) {
+                float a = Mth.TWO_PI * i / n + rnd.nextFloat() * 0.3F;
+                float h = (1.5F + rnd.nextFloat() * 0.8F) * grow * end, lean = -0.32F - rnd.nextFloat() * 0.1F;
+                spike(b, p, Mth.cos(a) * r, Mth.sin(a) * r, h, 0.2F + rnd.nextFloat() * 0.08F, rnd.nextFloat() * Mth.TWO_PI,
+                        Mth.cos(a) * lean, Mth.sin(a) * lean, 0.85F);
+            }
+            for (int i = 0; i < 5; i++) {                       // petits eclats a l'exterieur
+                float a = rnd.nextFloat() * Mth.TWO_PI, d = r * (1.25F + rnd.nextFloat() * 0.4F);
+                spike(b, p, Mth.cos(a) * d, Mth.sin(a) * d, (0.4F + rnd.nextFloat() * 0.4F) * grow * end, 0.12F, rnd.nextFloat() * Mth.TWO_PI,
+                        Mth.cos(a) * 0.3F, Mth.sin(a) * 0.3F, 0.8F);
+            }
+        });
     }
 
     /** Onde de givre : anneau lumineux qui s'elargit au sol, couronne de cristaux sur le front, fissure au centre. */

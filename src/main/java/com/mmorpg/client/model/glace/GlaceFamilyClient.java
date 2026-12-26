@@ -3,6 +3,7 @@ package com.mmorpg.client.model.glace;
 import com.mmorpg.MMORPG;
 import com.mmorpg.entity.glace.CervigelAnims;
 import com.mmorpg.entity.glace.GlaceFamilyRegistry;
+import com.mmorpg.entity.glace.HarfangelAnims;
 import com.mmorpg.entity.glace.HermigelAnims;
 import com.mmorpg.entity.glace.OursigelAnims;
 import com.mmorpg.entity.glace.YetigelAnims;
@@ -37,6 +38,9 @@ public final class GlaceFamilyClient {
                 new GlaceCreatureModel(c.bakeLayer(HermigelModel.LAYER), HermigelModel.animations(), HermigelAnims.LENGTH_TICKS,
                         GlaceCreatureModel.Move.WALK, "tete", 0.6F),
                 "hermigel", HermigelAnims.COUNT, 0.6F, 1.35F));
+        event.registerEntityRenderer(GlaceFamilyRegistry.HARFANGEL.get(), c -> new HarfangelRenderer(c,
+                new GlaceCreatureModel(c.bakeLayer(HarfangelModel.LAYER), HarfangelModel.animations(), HarfangelAnims.LENGTH_TICKS,
+                        GlaceCreatureModel.Move.WALK, "tete", 0.4F)));
     }
 
     @SubscribeEvent
@@ -45,6 +49,7 @@ public final class GlaceFamilyClient {
         event.registerLayerDefinition(YetigelModel.LAYER, YetigelModel::createBodyLayer);
         event.registerLayerDefinition(OursigelModel.LAYER, OursigelModel::createBodyLayer);
         event.registerLayerDefinition(HermigelModel.LAYER, HermigelModel::createBodyLayer);
+        event.registerLayerDefinition(HarfangelModel.LAYER, HarfangelModel::createBodyLayer);
     }
 
     @SubscribeEvent

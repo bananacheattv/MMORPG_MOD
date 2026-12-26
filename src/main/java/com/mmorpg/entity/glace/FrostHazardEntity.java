@@ -33,13 +33,15 @@ import java.util.UUID;
  *   <li>{@link #ICE_PATCH} : plaque de verglas laissee par le bloc de glace du Yetigel ; ralentit et glace ceux qui s'y tiennent.</li>
  *   <li>{@link #FROST_RING} : onde de givre du bond du Yetigel ; un anneau de glace s'elargit au sol jusqu'a {@link #radius()} en
  *       {@link #RING_TICKS} ticks et frappe une fois ceux qu'il traverse en etant au sol : on l'evite en sautant au bon moment.</li>
+ *   <li>{@link #ICE_PRISON} : prison de glace du regard du Harfangel (visuelle : le gel est pose par le regard) ; des
+ *       cristaux jaillissent autour de la victime et se referment sur elle, puis volent en eclats.</li>
  *   <li>{@link #ERUPT_MARK} : marque d'eruption (purement visuelle) : la neige se fend la ou l'Hermigel va surgir.</li>
  * </ul>
  */
 public class FrostHazardEntity extends Entity {
     public static final int SPIKE_LINE = 0;
-    public static final int ICE_PATCH = 1, FROST_RING = 2, ERUPT_MARK = 3;
-    public static final int PATCH_TICKS = 120, RING_TICKS = 16;
+    public static final int ICE_PATCH = 1, FROST_RING = 2, ERUPT_MARK = 3, ICE_PRISON = 4;
+    public static final int PATCH_TICKS = 120, RING_TICKS = 16, PRISON_TICKS = 50;
     public static final int SPIKE_STEP = 2, SPIKE_DELAY = 8, SPIKE_STAND = 26, SPIKE_BREAK = 8;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FrostHazardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(FrostHazardEntity.class, EntityDataSerializers.FLOAT);
