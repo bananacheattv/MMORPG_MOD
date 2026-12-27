@@ -79,9 +79,15 @@ public final class BossManager {
             Scheduler.later(level, t, () -> {
                 double reach = 0.8 + tt * 0.06;                                      // la zone soulevee s'elargit jusqu'a l'apparition
                 var rnd = level.getRandom();
-                for (int i = 0; i < 6 + tt / 4; i++) {
+                for (int i = 0; i < 12 + tt / 2; i++) {
                     double a = rnd.nextDouble() * Math.PI * 2, r = Math.sqrt(rnd.nextDouble()) * reach;
-                    level.sendParticles(dust, center.getX() + 0.5 + Math.cos(a) * r, center.getY() + 0.1, center.getZ() + 0.5 + Math.sin(a) * r, 2, 0.1, 0.05 + tt * 0.004, 0.1, 0.12);
+                    double x = center.getX() + 0.5 + Math.cos(a) * r, z = center.getZ() + 0.5 + Math.sin(a) * r;
+                    level.sendParticles(dust, x, center.getY() + 0.15, z, 5, 0.15, 0.1 + tt * 0.008, 0.15, 0.2);
+                    if (i % 5 == 0) level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, center.getY() + 0.1, z, 0, Math.cos(a) * 0.4, 0.35 + tt * 0.01, Math.sin(a) * 0.4, 0.06);
+                }
+                if (tt >= 54) for (int i = 0; i < 40; i++) {                         // le sol eclate en couronne juste avant la sortie
+                    double a = Math.PI * 2 * i / 40;
+                    level.sendParticles(dust, center.getX() + 0.5 + Math.cos(a) * reach, center.getY() + 0.3, center.getZ() + 0.5 + Math.sin(a) * reach, 6, 0.2, 0.5, 0.2, 0.3);
                 }
                 if (tt % 15 == 0) level.playSound(null, center, com.mmorpg.registry.ModSounds.BOOM.get(), SoundSource.HOSTILE, 0.35F + tt * 0.012F, 0.55F + tt * 0.004F);
             });
