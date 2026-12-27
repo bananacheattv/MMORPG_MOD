@@ -606,3 +606,45 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Swamp Gas.mp3 » par Yin_Yang_Jake007 : https://freesound.org/people/Yin_Yang_Jake007/sounds/411887/
 - « mutliple bubbles bursting » par florianreichelt : https://freesound.org/people/florianreichelt/sounds/683100/
 - « Crack of branch 3.wav » par deleted_user_2104797 : https://freesound.org/people/deleted_user_2104797/sounds/164472/
+- « Birds_Garden.wav » par ahill86 : https://freesound.org/people/ahill86/sounds/207120/
+- « Bee Buzz » par AKkingStudio : https://freesound.org/people/AKkingStudio/sounds/582683/
+- « Bee Buzz 2 » par AKkingStudio : https://freesound.org/people/AKkingStudio/sounds/582684/
+- « Tear Foliage Grass » par alegemaate : https://freesound.org/people/alegemaate/sounds/364697/
+- « Twig Snap » par alegemaate : https://freesound.org/people/alegemaate/sounds/364699/
+- « Footsteps_Grass_Single_03.wav » par BenDrain : https://freesound.org/people/BenDrain/sounds/488074/
+- « Female Scream.wav » par CalGre : https://freesound.org/people/CalGre/sounds/467126/
+- « Wind Gust » par crashoverride6 : https://freesound.org/people/crashoverride6/sounds/146932/
+- « Shock wave - wind.wav » par DanietzYT : https://freesound.org/people/DanietzYT/sounds/688085/
+- « Pop sound » par deraj : https://freesound.org/people/deraj/sounds/202230/
+- « wind through trees.wav » par dkaufman : https://freesound.org/people/dkaufman/sounds/223640/
+- « grass footsteps fast.mp3 » par DSOADigital : https://freesound.org/people/DSOADigital/sounds/362249/
+- « Rustling leaves.wav » par Elandre01 : https://freesound.org/people/Elandre01/sounds/594400/
+- « Whisper1 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832742/
+- « Whisper2 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832743/
+- « LeavesRustlingFast06 » par falcospizaetus : https://freesound.org/people/falcospizaetus/sounds/489940/
+- « Hiking Boot Footsteps on Grass » par Fission9 : https://freesound.org/people/Fission9/sounds/521587/
+- « Female Wilhelm Scream » par Goodsjemes : https://freesound.org/people/Goodsjemes/sounds/543914/
+- « Cork Popping.wav » par jewelconnor : https://freesound.org/people/jewelconnor/sounds/533740/
+- « VEGEMisc-Ext._Bush Rustle_JvZ_OwSFX » par Joshua_van_Zyl : https://freesound.org/people/Joshua_van_Zyl/sounds/764900/
+- « Hiss Roar.mp3 » par KristopherTiberiusHaven : https://freesound.org/people/KristopherTiberiusHaven/sounds/559270/
+- « branch break snap crunch nice.wav » par kyles : https://freesound.org/people/kyles/sounds/452109/
+- « branch breaking forest twig snap crunch.wav » par kyles : https://freesound.org/people/kyles/sounds/452570/
+- « WhipCrack » par mat_cook : https://freesound.org/people/mat_cook/sounds/885624/
+- « Popping Cork » par milcahrawr : https://freesound.org/people/milcahrawr/sounds/622150/
+- « Stretch - Short » par NearTheAtmoshphere : https://freesound.org/people/NearTheAtmoshphere/sounds/676988/
+- « scream_female_reverb » par perspektywa_tn : https://freesound.org/people/perspektywa_tn/sounds/844114/
+- « WindGust » par phuonglamb : https://freesound.org/people/phuonglamb/sounds/738085/
+- « Whoosh Flutter Wings » par Qvantor : https://freesound.org/people/Qvantor/sounds/877979/
+- « Cork Pop » par Qvantor : https://freesound.org/people/Qvantor/sounds/882264/
+- « Cat hissing » par rickismyname : https://freesound.org/people/rickismyname/sounds/819958/
+- « Cat hissing #2 » par rickismyname : https://freesound.org/people/rickismyname/sounds/826834/
+- « Bush Rustle.m4a » par RoyalRose : https://freesound.org/people/RoyalRose/sounds/560261/
+- « Celery Snap 2.wav » par saturdaysoundguy : https://freesound.org/people/saturdaysoundguy/sounds/388020/
+- « Loud Lettuce hit.wav » par saturdaysoundguy : https://freesound.org/people/saturdaysoundguy/sounds/388034/
+- « Rustling Foliage in Forest » par sillygrizzlies : https://freesound.org/people/sillygrizzlies/sounds/635053/
+- « wind_gust_short_sqeeeek.wav » par sqeeeek : https://freesound.org/people/sqeeeek/sounds/381853/
+- « Girl_Scream.wav » par tcrocker68 : https://freesound.org/people/tcrocker68/sounds/235592/
+- « Bees in hive (beehive) » par tom_woysky : https://freesound.org/people/tom_woysky/sounds/243011/
+- « 260710- Celery Stalk Snap 2 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862074/
+- « looking_in_bushes.wav » par vibe_crc : https://freesound.org/people/vibe_crc/sounds/59315/
+- « catHisses1.wav » par Zabuhailo : https://freesound.org/people/Zabuhailo/sounds/146963/

@@ -31,7 +31,7 @@ public final class DevDungeonBossShowcase {
     /** Scenario d'un boss : attaques (instant relatif au surgissement, identifiant), paliers de vie, mecanique de phase. */
     private record Plan(String[][] moves, double[][] hp, String mechanic, int death, int level, String floor, String deco) {
         Plan(String[][] moves, double[][] hp, String mechanic, int death) {
-            this(moves, hp, mechanic, death, 8, "minecraft:deepslate_tiles", "minecraft:amethyst_cluster");
+            this(moves, hp, mechanic, death, 5, "minecraft:deepslate_tiles", "minecraft:amethyst_cluster");
         }
     }
 
@@ -46,18 +46,38 @@ public final class DevDungeonBossShowcase {
             return new Plan(new String[][]{{"110", "ancre"}, {"190", "chaine"}, {"280", "harpon"}, {"370", "bordee"}, {"490", "lame"},
                     {"590", "brume"}, {"670", "_retour"}},
                     new double[][]{{160, 0.93}, {250, 0.86}, {340, 0.8}, {470, 0.72}, {560, 0.62}, {680, 0.49}, {1010, 0.36}, {1050, 0.3}},
-                    "cloche", 1090, 20, "minecraft:dark_oak_planks", "minecraft:soul_lantern");
+                    "cloche", 1090, 15, "minecraft:dark_oak_planks", "minecraft:soul_lantern");
         }
         if (key.equals("mycorhize")) {
             return new Plan(new String[][]{{"110", "massue"}, {"190", "spores"}, {"290", "racines"}, {"380", "vesses"}, {"490", "onde"},
                     {"590", "enfouir"}, {"700", "_retour"}},
                     new double[][]{{160, 0.93}, {250, 0.86}, {350, 0.8}, {470, 0.72}, {560, 0.62}, {710, 0.49}, {1040, 0.36}, {1080, 0.3}},
-                    "floraison", 1120, 22, "minecraft:mycelium", "minecraft:red_mushroom");
+                    "floraison", 1120, 20, "minecraft:mycelium", "minecraft:red_mushroom");
+        }
+        if (key.equals("ronceraine")) {
+            return new Plan(new String[][]{{"110", "fouet"}, {"190", "etreinte"}, {"290", "graines"}, {"390", "essaim"}, {"520", "petales"},
+                    {"630", "saisie"}},
+                    new double[][]{{160, 0.93}, {250, 0.86}, {350, 0.8}, {470, 0.72}, {580, 0.62}, {700, 0.49}, {1060, 0.36}, {1100, 0.3}},
+                    "communion", 1140, 25, "minecraft:moss_block", "minecraft:rose_bush");
         }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 
     private DevDungeonBossShowcase() {
+    }
+
+    private static float rate = 20.0F;
+
+    /** Tournage image par image : Mesa ne rend que quelques images par seconde ; le jeu est ralenti (tick rate) pour qu'il y ait
+     *  toujours au moins une image rendue par tick, donc une image neuve par capture (video a 20 vraies images par seconde). */
+    private static void pace(Minecraft mc) {
+        if (tick < 700 || tick % 20 != 0) return;
+        float want = Math.max(1.0F, Math.min(20.0F, Math.round(mc.getFps() * 0.55F * 4) / 4.0F));
+        if (tick == 700 || Math.abs(want - rate) >= 0.5F) {
+            rate = want;
+            scmd(mc, "tick rate " + String.format(java.util.Locale.ROOT, "%.2f", rate));
+            com.mmorpg.MMORPG.LOGGER.info("[DJSND] {} cadence {} fps -> tick rate {}", tick, mc.getFps(), rate);
+        }
     }
 
     private static void scmd(Minecraft mc, String c) {
@@ -90,6 +110,11 @@ public final class DevDungeonBossShowcase {
     public static void tick(Minecraft mc, String key) {
         if (mc.player == null || mc.level == null) return;
         tick++;
+        if (FRAMES) {
+            ShowClock.useGameTime();
+            ShowClock.tick();
+            pace(mc);
+        }
         if (tick == 5) {
             var srv = mc.getSingleplayerServer();
             String me = mc.player.getName().getString();
@@ -222,7 +247,7 @@ public final class DevDungeonBossShowcase {
         if (s == 60) DevShowcase.shot(mc, key + "_mecanique_2");
         if (s >= 70 && boss.barShielded() && (s - 70) % 7 == 0) {
             server(mc, (l, pl) -> {
-                List<DungeonWeakPoint> wps = l.getEntitiesOfClass(DungeonWeakPoint.class, boss.getBoundingBox().inflate(20), w -> !w.broken());
+                List<DungeonWeakPoint> wps = l.getEntitiesOfClass(DungeonWeakPoint.class, boss.getBoundingBox().inflate(20), w -> !w.broken() && !w.guarded());
                 if (!wps.isEmpty() && pl != null) wps.get(0).hurtServer(l, l.damageSources().playerAttack(pl), 5.0F);
             });
         }

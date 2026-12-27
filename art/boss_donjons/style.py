@@ -344,3 +344,169 @@ VESSE = Mat(P_VESSE, level=0.6, noise=0.3, scale=1.5, grad=0.35, up=0.25, down=-
 C_MYC = {'K': (6, 4, 10), 'k': P_RACINE[0], 'G': P_BIOLUM[5], 'g': P_BIOLUM[4], 'v': P_BIOLUM[3], 'L': P_LAMELLE[6], 'l': P_LAMELLE[5],
          'p': P_PIED[1], 'P': P_PIED[3], 'w': P_MYCELIUM[4], 'W': P_MYCELIUM[3]}
 GLOW_MYC = 'GgvLl'
+
+
+# ================================================================================================ Jardins Suspendus (Ronceraine)
+P_LIANE = pal('#0d1209', '#192312', '#28361a', '#3a4c22', '#4e632b', '#667c36', '#839645')
+P_FEUILLE = pal('#08160a', '#102a14', '#1a421e', '#265c28', '#357a32', '#4c9840', '#72ba58', '#a2da7c')
+P_ROSE = pal('#1a0308', '#340712', '#560c1e', '#7c142c', '#a41f3c', '#c83652', '#e66a7e', '#ffacb6')
+P_POLLEN = pal('#3a2604', '#6a4608', '#a06c10', '#d29a1e', '#f4c840', '#fff0a0')
+P_EPINE = pal('#0a0505', '#190c0a', '#2a1610', '#3e2218', '#563222')
+P_MASQUE = pal('#26201a', '#463a2e', '#6a5c48', '#928266', '#b8aa8c', '#d8ceb2', '#f2ead4')
+
+
+def epines(n=1.0, color=None):
+    """Epines de ronce : petits crocs sombres a pointe claire, alternes le long des faces laterales."""
+    def d(f):
+        if not f.side:
+            return
+        r = f.rng
+        for _ in range(max(1, int(n * f.w * f.h / 26.0 + 0.5))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            f.px(x, y, P_EPINE[1])
+            if y + 1 < f.h:
+                f.px(x, y + 1, P_EPINE[3])
+            if r.random() < 0.5 and x + 1 < f.w:
+                f.px(x + 1, y, color or P_ROSE[2])
+    return d
+
+
+def torsade(f):
+    """Lianes tressees : bandes obliques claires et sombres qui s'enroulent autour du membre."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            k = (x + y * 2) % 7
+            if k == 0:
+                f.px(x, y, P_LIANE[1])
+            elif k == 1:
+                f.px(x, y, P_LIANE[5])
+
+
+def nervures(f):
+    """Feuille : nervure centrale claire, nervures secondaires obliques, bord sombre."""
+    cx = (f.w - 1) / 2
+    for y in range(f.h):
+        f.px(int(round(cx)), y, P_FEUILLE[6])
+        if y % 3 == 0:
+            for d in range(1, max(2, f.w // 2)):
+                xx = int(round(cx)) + d
+                yy = y + d // 2
+                if yy < f.h:
+                    f.px(xx, yy, P_FEUILLE[5])
+                    f.px(int(round(cx)) - d, yy, P_FEUILLE[5])
+    for x in range(f.w):
+        f.px(x, f.h - 1, P_FEUILLE[1])
+
+
+def petale(f):
+    """Petale de rose : base sombre veloutee, cramoisi au milieu, liseré clair et ourle au bord haut."""
+    for y in range(f.h):
+        t = y / max(1, f.h - 1)                       # 0 = haut (bord du petale), 1 = base
+        for x in range(f.w):
+            e = abs(x - (f.w - 1) / 2) / max(1, f.w / 2)
+            k = 6 if t < 0.12 else 5 if t < 0.35 else 4 if t < 0.65 else 3 if t < 0.85 else 2
+            if e > 0.8 and t > 0.12:
+                k -= 1
+            if (x * 5 + y * 3) % 13 == 0 and 0.2 < t < 0.8:
+                k = min(7, k + 1)
+            f.px(x, y, P_ROSE[max(0, k)])
+
+
+def coeur_rose(f):
+    """Coeur de la rose : pistil de pollen dore qui luit, etamines plus claires."""
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            q = math.hypot((x - cx) / max(1, cx), (y - cy) / max(1, cy))
+            c = P_POLLEN[5] if q < 0.3 else P_POLLEN[4] if q < 0.6 else P_POLLEN[3]
+            if (x * 3 + y * 7) % 5 == 0 and q > 0.3:
+                c = P_POLLEN[5]
+            f.px(x, y, c, glow=True)
+
+
+def ruche(f):
+    """Ruche du torse : alveoles hexagonales d'or luisant, cloisons de cire sombre, quelques abeilles."""
+    for y in range(f.h):
+        for x in range(f.w):
+            row = y // 3
+            xx = (x + (2 if row % 2 else 0)) % 4
+            wall = (y % 3 == 2) or xx == 3
+            if wall:
+                f.px(x, y, P_POLLEN[1])
+            else:
+                f.px(x, y, P_POLLEN[4] if (x + y) % 5 else P_POLLEN[5], glow=True)
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 40)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_EPINE[0])
+        if x + 1 < f.w:
+            f.px(x + 1, y, P_POLLEN[3])
+
+
+def lierre(n=1.0):
+    """Petites feuilles de lierre a trois lobes semees sur l'ecorce."""
+    def d(f):
+        r = f.rng
+        for _ in range(max(0, int(n * f.w * f.h / 40.0))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            c = P_FEUILLE[5] if r.random() < 0.5 else P_FEUILLE[4]
+            for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+                f.px(x + dx, y + dy, c)
+            f.px(x, y, P_FEUILLE[6])
+    return d
+
+
+def grain_bois(f):
+    """Masque de bois pale : fil du bois vertical, noeuds sombres."""
+    if not f.side:
+        return
+    for x in range(f.w):
+        if (x * 5 + 2) % 4 == 0:
+            for y in range(f.h):
+                if (y + x) % 6:
+                    f.px(x, y, P_MASQUE[3])
+    r = f.rng
+    for _ in range(max(0, f.w * f.h // 90)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_MASQUE[1])
+        f.px(x + 1, y, P_MASQUE[2])
+
+
+LIANE = Mat(P_LIANE, level=0.52, noise=0.3, scale=(1, 2), grad=0.25, up=0.15, down=-0.25, rim=0.16, decos=[torsade, epines(0.7), lierre(0.35)])
+LIANE_SOMBRE = Mat(P_LIANE, level=0.34, noise=0.32, scale=(1, 2), grad=0.25, down=-0.3, rim=0.14, decos=[torsade, epines(1.0)])
+VRILLE = Mat(P_LIANE, level=0.46, noise=0.25, scale=(1, 3), grad=0.3, up=0.15, rim=0.15, decos=[epines(1.3)])
+FEUILLE = Mat(P_FEUILLE, level=0.52, noise=0.2, scale=2, grad=0.25, up=0.2, down=-0.2, rim=0.15, decos=[nervures])
+FEUILLE_SOMBRE = Mat(P_FEUILLE, level=0.36, noise=0.2, scale=2, grad=0.25, up=0.2, down=-0.25, rim=0.15, decos=[nervures])
+PETALE = Mat(P_ROSE, level=0.55, noise=0.12, scale=2, grad=0.0, decos=[petale])
+PETALE_SOMBRE = Mat(P_ROSE, level=0.35, noise=0.15, scale=2, grad=0.2, up=0.1, rim=0.12)
+BOUTON = Mat(P_ROSE, level=0.45, noise=0.2, scale=1, grad=0.3, up=0.2, rim=0.15)
+POLLEN = Mat(P_POLLEN, level=0.7, noise=0.15, grad=0.0, glow=True, decos=[coeur_rose])
+POLLEN_VIF = Mat(P_POLLEN, level=0.75, noise=0.2, scale=1, grad=0.2, glow=True)
+RUCHE = Mat(P_POLLEN, level=0.6, noise=0.1, grad=0.0, glow=True, decos=[ruche])
+EPINE = Mat(P_EPINE, level=0.5, noise=0.2, scale=1, grad=0.4, up=0.3, rim=0.1)
+MASQUE = Mat(P_MASQUE, level=0.66, noise=0.18, scale=(1, 3), grad=0.25, up=0.15, down=-0.3, rim=0.18, decos=[grain_bois])
+
+C_RON = {'K': (8, 4, 4), 'k': P_EPINE[1], 'G': P_POLLEN[5], 'g': P_POLLEN[4], 'o': P_POLLEN[3], 'r': P_ROSE[3], 'R': P_ROSE[5],
+         'm': P_MASQUE[2], 'M': P_MASQUE[4], 'w': P_MASQUE[6]}
+GLOW_RON = 'Ggo'
+
+P_LYS = pal('#3e300c', '#6c561c', '#a08632', '#ccb658', '#ecdc90', '#fff6cc', '#ffffff')
+
+
+def petale_lys(f):
+    """Petale de lys solaire : creme dore, nervure centrale claire et lumineuse, pointe qui luit, gorge orangee."""
+    cx = (f.w - 1) / 2
+    for y in range(f.h):
+        t = y / max(1, f.h - 1)                       # 0 = pointe, 1 = gorge
+        for x in range(f.w):
+            e = abs(x - cx) / max(1, f.w / 2)
+            k = 6 if t < 0.15 else 5 if t < 0.5 else 4 if t < 0.8 else 3
+            if e > 0.75:
+                k -= 1
+            g = t < 0.3 or abs(x - cx) < 0.6
+            f.px(x, y, P_LYS[max(0, k)] if t < 0.85 else P_POLLEN[3], glow=g)
+
+
+LYS = Mat(P_LYS, level=0.7, noise=0.1, grad=0.0, decos=[petale_lys])

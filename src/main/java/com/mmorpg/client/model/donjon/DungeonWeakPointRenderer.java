@@ -42,6 +42,21 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
                 com.mmorpg.entity.donjon.BulbeSporeAnims.COUNT);
     }
 
+    /** Lys solaire de Ronceraine : clip 1 = ferme, melange selon {@link DungeonWeakPoint#closeAnim} (passe par la vitesse de marche). */
+    public static DungeonWeakPointRenderer lily(EntityRendererProvider.Context c) {
+        return new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(LysSolaireModel.LAYER), LysSolaireModel.animations(),
+                com.mmorpg.entity.donjon.LysSolaireAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "lys_solaire",
+                com.mmorpg.entity.donjon.LysSolaireAnims.COUNT) {
+            @Override
+            public void extractRenderState(DungeonWeakPoint e, EndCreatureRenderState s, float partial) {
+                super.extractRenderState(e, s, partial);
+                float k = Mth.lerp(partial, e.closeAnimO, e.closeAnim);
+                s.walkAnimationSpeed = k / 2.2F;
+                s.walkAnimationPos = s.ageInTicks / 0.9F;
+            }
+        };
+    }
+
     public DungeonWeakPointRenderer(EntityRendererProvider.Context c, EndCreatureModel model, String key, int count) {
         super(c, model, 0.7F);
         this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");

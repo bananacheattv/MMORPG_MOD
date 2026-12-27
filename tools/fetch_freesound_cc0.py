@@ -160,6 +160,15 @@ QUERIES = {
     'myc_groan': ('creature groan', 6, 8), 'myc_rumble': ('earth rumble', 5, 20), 'myc_swamp': ('swamp bubbles', 4, 20),
     'myc_flesh': ('flesh tear', 5, 5), 'myc_pumpkin': ('pumpkin smash', 4, 5), 'myc_roots': ('roots pulling', 5, 10),
     'myc_spray': ('spray powder', 4, 6),
+    # ---- Ronceraine, la Reine des Ronces (Jardins Suspendus)
+    'ron_whip': ('whip crack', 6, 4), 'ron_bush': ('bush rustle', 6, 10), 'ron_leaves': ('leaves rustle', 6, 10),
+    'ron_bees': ('bees buzzing', 5, 20), 'ron_hive': ('beehive', 4, 20), 'ron_pod': ('seed pod', 5, 6),
+    'ron_branch': ('branch snap', 6, 5), 'ron_rope': ('rope creak stretch', 5, 8), 'ron_cat_hiss': ('cat hiss', 5, 5),
+    'ron_scream': ('female scream', 5, 6), 'ron_wind_trees': ('wind through trees', 4, 25), 'ron_flutter': ('cloth flutter', 5, 6),
+    'ron_tear': ('plant tearing', 5, 6), 'ron_celery': ('celery snap', 5, 4), 'ron_grass_steps': ('footsteps grass', 5, 15),
+    'ron_whisper': ('whisper', 5, 10), 'ron_birds': ('birds garden', 4, 25), 'ron_gust': ('wind gust', 5, 8),
+    'ron_pop': ('cork pop', 5, 3), 'ron_rip': ('tearing grass', 5, 6), 'ron_fem_growl': ('female creature growl', 5, 6),
+    'ron_rope2': ('rope tension', 4, 6), 'ron_lettuce': ('lettuce', 5, 4),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),
