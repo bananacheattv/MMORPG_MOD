@@ -95,6 +95,11 @@ public final class DevTextShowcase {
         STEPS.add(new Step("histoire", 70, () -> mc.gui.setScreen(new com.mmorpg.client.screen.StorySceneScreen("hist_3"))));
         STEPS.add(new Step("mort", 30, () -> mc.gui.setScreen(new com.mmorpg.client.screen.RpgDeathScreen(
                 new Payloads.DeathInfo(1240, 12, 3100, 8000, "Terrassé par un Gobelin éclaireur", "")))));
+        STEPS.add(new Step("superposition", 260, () -> {          // une annonce recue pendant un carton attend sa fin
+            AreaEntryClient.start(new AreaEntry("Plaines d'Aeloria", "PvP interdit", AreaEntry.ZONE, 0xFFD878, ""));
+            HudEffects.addBanner(new Payloads.Notify(Payloads.Notify.LEVEL_UP, "NIVEAU 12", "+3 points d'attribut", 0xFFD040));
+            HudEffects.addBanner(new Payloads.Notify(Payloads.Notify.QUEST, "QUÊTE TERMINÉE", "Les tambours sous la colline", 0x60FF80));
+        }));
         String only = System.getProperty("mmorpg.textes.seul", "");
         if (only.equals("cinematique")) STEPS.add(new Step("cinematique", 900, () -> {          // titres de plan de l'arrivee au hub
             CompoundTag t = new CompoundTag();
@@ -154,8 +159,8 @@ public final class DevTextShowcase {
         Step s = STEPS.get(index);
         if (FILM) Screenshot.grab(mc.gameDirectory, String.format(Locale.ROOT, "textes_%05d.png", frame++), mc.gameRenderer.mainRenderTarget(), 1, m -> {
         });
-        else if (s.name().equals("cinematique")) {
-            if (local % 30 == 0) DevShowcase.shot(mc, String.format(Locale.ROOT, "cinematique_%03d", local));
+        else if (s.name().equals("cinematique") || s.name().equals("superposition")) {          // etapes longues : une image toutes les 1,5 s
+            if (local % 30 == 0) DevShowcase.shot(mc, String.format(Locale.ROOT, "%s_%03d", s.name(), local));
         } else if (local == 12) DevShowcase.shot(mc, String.format(Locale.ROOT, "%02d_%s_a", index, s.name()));
         else if (local == Math.min(s.ticks() - 12, 56)) DevShowcase.shot(mc, String.format(Locale.ROOT, "%02d_%s_b", index, s.name()));
     }
