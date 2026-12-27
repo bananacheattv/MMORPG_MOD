@@ -1607,5 +1607,17 @@
   "subtitles.mmorpg.ronceraine.eclosion": "A blinding solar bloom",
   "subtitles.mmorpg.ronceraine.pas": "Brambles creep",
   "subtitles.mmorpg.ronceraine.mort": "Ronceraine withers",
-  "subtitles.mmorpg.ronceraine.ambiance": "Leaves rustle, the swarm hums"
+  "subtitles.mmorpg.ronceraine.ambiance": "Leaves rustle, the swarm hums",
+  "entity.mmorpg.lanterneux": "Lanternwight",
+  "item.mmorpg.lanterneux_spawn_egg": "Lanternwight Spawn Egg",
+  "subtitles.mmorpg.lanterneux.flotte": "A lantern creaks",
+  "subtitles.mmorpg.lanterneux.charge": "Lanternwight's flame swells",
+  "subtitles.mmorpg.lanterneux.eclair": "A blinding flash",
+  "subtitles.mmorpg.lanterneux.follets": "Wisps take flight",
+  "subtitles.mmorpg.lanterneux.follet": "A wisp strikes",
+  "subtitles.mmorpg.lanterneux.souffle": "Lanternwight breathes flame",
+  "subtitles.mmorpg.lanterneux.murmure": "Lanternwight whispers",
+  "subtitles.mmorpg.lanterneux.cri": "Lanternwight wails",
+  "subtitles.mmorpg.lanterneux.mort": "The lantern goes out",
+  "subtitles.mmorpg.lanterneux.ambiance": "A flame hisses"
 }

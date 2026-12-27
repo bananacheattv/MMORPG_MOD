@@ -1607,5 +1607,17 @@
   "subtitles.mmorpg.ronceraine.eclosion": "Une éclosion solaire aveuglante",
   "subtitles.mmorpg.ronceraine.pas": "Les ronces rampent",
   "subtitles.mmorpg.ronceraine.mort": "Ronceraine se fane",
-  "subtitles.mmorpg.ronceraine.ambiance": "Les feuilles bruissent, l’essaim bourdonne"
+  "subtitles.mmorpg.ronceraine.ambiance": "Les feuilles bruissent, l’essaim bourdonne",
+  "entity.mmorpg.lanterneux": "Lanterneux",
+  "item.mmorpg.lanterneux_spawn_egg": "Œuf d'apparition de Lanterneux",
+  "subtitles.mmorpg.lanterneux.flotte": "Une lanterne grince",
+  "subtitles.mmorpg.lanterneux.charge": "La flamme du Lanterneux enfle",
+  "subtitles.mmorpg.lanterneux.eclair": "Un éclair aveuglant",
+  "subtitles.mmorpg.lanterneux.follets": "Des feux follets s'envolent",
+  "subtitles.mmorpg.lanterneux.follet": "Un feu follet frappe",
+  "subtitles.mmorpg.lanterneux.souffle": "Le Lanterneux crache sa flamme",
+  "subtitles.mmorpg.lanterneux.murmure": "Le Lanterneux murmure",
+  "subtitles.mmorpg.lanterneux.cri": "Le Lanterneux gémit",
+  "subtitles.mmorpg.lanterneux.mort": "La lanterne s'éteint",
+  "subtitles.mmorpg.lanterneux.ambiance": "Une flamme chuinte"
 }

@@ -7,7 +7,7 @@ Mine d'Amethyste
   Picassier (golem mineur) : vraie pioche sur la roche, vraie pierre qui se fend et tombe, vrai cristal qui tinte, vraie
   porte de pierre qui frotte pour la voix (un golem n'a pas de gorge), un vrai ours tres bas par-dessous dans le grondement.
 """
-from engine import layer, lowshelf, lp, hp, swell, write
+from engine import glide, layer, lowshelf, lp, hp, space, swell, write
 from fsbank import event, loudest, take
 
 
@@ -300,4 +300,68 @@ def drusier(rng):
     write(m, 'ambiance2', layer((0, insect(1.5, 0.25), -6), (0.15, hp(scuttle(0.1, 0.4, 0.0), 600), -6)), 'ambiance')
 
 
-MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier}
+# ------------------------------------------------------------------------------------------------ Lanterneux
+
+def whoosh(sid=260555, t=0.0, d=1.0, st=0.0):
+    return T('mdj_mine_lan_fire', sid, t, d, st, 0.005, min(0.3, d / 2))   # vrai souffle de feu
+
+
+def torch(sid=347447, t=0.0, d=1.0, st=0.0):
+    return T('mdj_mine_lan_flame', sid, t, d, st, 0.01, min(0.3, d / 2))   # vraie torche / chalumeau
+
+
+def whisper(sid=570851, t=0.0, d=0.6, st=0.0):
+    return T('mdj_mine_lan_whisper', sid, t, d, st, 0.02, min(0.25, d / 2))  # vrai chuchotement
+
+
+def clink(sid=837691, st=0.0, d=0.45):
+    return T('mdj_mine_lan_glass', sid, 0.0, d, st, 0.001, 0.15)           # vrai verre qui tinte
+
+
+def lanterneux(rng):
+    m = 'lanterneux'
+    # flotte (2) : la lanterne se balance : anse de fer qui grince doucement, vitre qui tinte
+    write(m, 'flotte1', layer((0, hp(chain(0.35, 2.0), 700), 0), (0.08, clink(837692, 2.0, 0.3), -10)), 'detail')
+    write(m, 'flotte2', layer((0, hp(chain(0.3, 3.0), 700), -2), (0.02, clink(135039, 1.0, 0.35), -8)), 'detail')
+
+    # charge : la flamme enfle (vrai chalumeau qui monte), les vitres vibrent, un murmure aspire
+    x = layer((0, swell(torch(347447, 1.0, 1.1, 0.0), 0.8), 0), (0.2, swell(whisper(234044, 0.85, 0.7, 1.0), 0.5), -6),
+              (0.55, clink(837690, 3.0, 0.45), -10))
+    write(m, 'charge', x, 'charge')
+
+    # eclair : la flamme jaillit d'un coup (vrai embrasement) et les vitres sonnent
+    x = layer((0, whoosh(412558, 0.35, 0.9, 1.0), 0), (0.0, clink(837691, 1.5, 0.5), -5), (0.02, torch(872960, 6.2, 0.6, 0.0), -8))
+    write(m, 'eclair', space(x, 'cave', -12), 'attaque')
+
+    # follets : trois flammes partent (allumettes / briquet), un rire chuchote
+    x = layer((0, torch(676471, 0.0, 0.16, 2.0), 0), (0.08, torch(676471, 0.0, 0.16, 3.0), -2), (0.16, torch(676471, 0.0, 0.16, 1.0), -3),
+              (0.05, whisper(832744, 0.1, 0.6, 1.5), -7))
+    write(m, 'follets', x, 'attaque')
+
+    # follet (2) : un follet s'eteint en touchant (petit souffle de feu, verre)
+    write(m, 'follet1', layer((0, whoosh(530355, 0.0, 0.5, 2.0), 0), (0.0, clink(837694, 2.0, 0.3), -10)), 'impact')
+    write(m, 'follet2', layer((0, whoosh(178886, 0.6, 0.45, 3.0), 0), (0.02, clink(837692, 4.0, 0.3), -12)), 'impact')
+
+    # souffle : vrai jet de chalumeau, souffle de feu par-dessus
+    x = layer((0, torch(668375, 0.5, 1.7, 0.0), 0), (0.0, whoosh(244926, 0.3, 1.6, 0.0), -3), (0.0, whisper(444449, 0.2, 0.5, 0.0), -9))
+    write(m, 'souffle', x, 'attaque')
+
+    # murmure (2) : la voix de la lanterne, de vrais chuchotements dans une grotte
+    write(m, 'murmure1', space(whisper(570851, 1.3, 0.75, 0.0), 'cave', -8), 'voix')
+    write(m, 'murmure2', space(whisper(832743, 0.0, 0.75, 1.0), 'cave', -8), 'voix')
+
+    # cri (2) : le verre se fele et la voix siffle
+    write(m, 'cri1', layer((0, whisper(444449, 0.2, 0.45, 2.0), 0), (0.0, clink(837690, 1.0, 0.4), -5)), 'voix')
+    write(m, 'cri2', layer((0, whisper(832744, 0.25, 0.4, 1.5), 0), (0.0, glass_hit(560767, 2.0, 0.3), -8)), 'voix')
+
+    # mort : la flamme s'etouffe (souffle qui ralentit), la lanterne tombe, la vitre se brise, dernier murmure
+    x = layer((0, glide(whoosh(260555, 0.2, 1.2, 0.0), 1.0, 0.75), 0), (0.25, whisper(234044, 2.9, 0.9, 0.0), -6),
+              (0.75, glass_hit(861043, 0.0, 0.45), -2), (0.75, hp(chain(0.4, 0.0), 400), -6))
+    write(m, 'mort', space(x, 'cave', -10), 'mort')
+
+    # ambiance (2) : la flamme ronronne doucement, la vitre tinte
+    write(m, 'ambiance1', layer((0, lp(torch(347447, 2.5, 1.2, -1.0), 2500), 0), (0.4, clink(837694, 3.0, 0.3), -14)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(whoosh(244926, 1.0, 1.0, -1.0), 2000), 0), (0.3, whisper(570851, 4.4, 0.5, 0.0), -9)), 'ambiance')
+
+
+MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux}

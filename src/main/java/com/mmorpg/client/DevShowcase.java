@@ -34,7 +34,7 @@ public final class DevShowcase {
     private DevShowcase() {
     }
 
-    @SubscribeEvent public static void onFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event){DevPerfBench.frame();}
+    @SubscribeEvent public static void onFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event){DevPerfBench.frame();if(MODE.startsWith("mobdj_"))DevDungeonMobShowcase.frame(Minecraft.getInstance());}
     private static int jobTick;
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
@@ -147,6 +147,7 @@ public final class DevShowcase {
         if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
         if(MODE.equals("tour")){DevTourShowcase.tick(mc);return;}
         if(MODE.equals("donjons")){DevDonjonShowcase.tick(mc);return;}
+        if(MODE.equals("textes")){DevTextShowcase.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}
         if(MODE.equals("chat_canaux")){DevChatVisual.tick(mc);return;}

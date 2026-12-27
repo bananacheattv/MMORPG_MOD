@@ -11,7 +11,7 @@ import java.util.List;
 /** Etat ephemere du HUD : textes de combat flottants et bannieres d'annonce. */
 public final class HudEffects {
     public static final long TEXT_LIFE_MS = 1100;
-    public static final long BANNER_LIFE_MS = 3200;
+    public static final long BANNER_LIFE_MS = 3200, BANNER_FADE_MS = 500;
 
     public static final class FloatingText {
         public final double x, y, z;
@@ -37,6 +37,7 @@ public final class HudEffects {
     private static final List<FloatingText> TEXTS = new ArrayList<>();
     private static final Deque<Banner> BANNERS = new ArrayDeque<>();
     private static Banner current;
+    private static long end;
 
     private HudEffects() {
     }
@@ -61,17 +62,39 @@ public final class HudEffects {
         BANNERS.addLast(new Banner(n.kind(), n.title(), n.subtitle(), n.color(), 0));
     }
 
-    /** Banniere en cours d'affichage (ou nulle). */
+    /** Banniere en cours d'affichage (ou nulle). Elle attend la fin d'un carton plein ecran pour ne pas s'y superposer. */
     public static synchronized Banner banner() {
-        long now = System.currentTimeMillis();
-        // plus courte si d'autres annonces attendent
-        long life = BANNERS.isEmpty() ? BANNER_LIFE_MS : 1600;
-        if (current != null && now - current.start() > life) current = null;
-        if (current == null && !BANNERS.isEmpty()) {
+        long now = now();
+        boolean card = com.mmorpg.client.AreaEntryClient.active() || BossTitleCard.active();
+        if (current != null) {
+            long age = now - current.start();
+            // plus courte si d'autres annonces attendent ; toujours le temps de s'effacer
+            if (card && end > now + 300) {
+                end = now + 300;
+                if (age < 1200) BANNERS.addFirst(new Banner(current.kind(), current.title(), current.subtitle(), current.color(), 0));
+            } else if (!BANNERS.isEmpty()) end = Math.min(end, Math.max(current.start() + 1600, now + BANNER_FADE_MS));
+            if (now >= end) current = null;
+        }
+        if (current == null && !card && !BANNERS.isEmpty()) {
             Banner b = BANNERS.pollFirst();
             current = new Banner(b.kind(), b.title(), b.subtitle(), b.color(), now);
+            end = now + BANNER_LIFE_MS;
         }
         return current;
+    }
+
+    /** Secondes ecoulees depuis le debut de la banniere en cours. */
+    public static synchronized float bannerSeconds() {
+        return current == null ? 0F : (now() - current.start()) / 1000F;
+    }
+
+    /** Opacite de fin de la banniere en cours. */
+    public static synchronized float bannerAlpha() {
+        return current == null ? 0F : Math.clamp((end - now()) / (float) BANNER_FADE_MS, 0F, 1F);
+    }
+
+    private static long now() {
+        return com.mmorpg.client.ShowClock.nanos() / 1_000_000L;
     }
 
     public static synchronized void clear() {

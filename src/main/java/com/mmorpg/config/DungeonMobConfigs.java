@@ -65,5 +65,9 @@ public final class DungeonMobConfigs {
         drop(dru, "gemme_brute", 0.4, 1, 2);
         drop(dru, "cristal_arcanique", 0.15, 1, 1);
         drop(dru, "piece_or", 0.8, 1, 5);
+
+        MobConfig lan = mob(m, "lanterneux", "Lanterneux", 8, Role.SPECIAL, 0.25);
+        drop(lan, "cristal_arcanique", 0.2, 1, 1);
+        drop(lan, "piece_or", 0.8, 1, 5);
     }
 }
