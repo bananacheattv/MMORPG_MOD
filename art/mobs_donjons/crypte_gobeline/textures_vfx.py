@@ -208,11 +208,104 @@ def voile():
     save_add(out, 'voile.png')
 
 
+POIL = [(36, 29, 23), (56, 45, 35), (78, 64, 49), (102, 84, 64), (128, 106, 81), (156, 131, 101)]
+PEAU = [(86, 53, 54), (115, 71, 72), (142, 92, 90), (168, 115, 109)]
+
+
+def rats():
+    """Rats de la horde (planche 4 x 1 de 32 x 16 : deux poses de course, deux variantes de pelage), vus de profil, tete a
+    droite : dos rond, oreille, oeil rouge, pattes, longue queue rose ; pixel art net (translucide)."""
+    out = np.zeros((16, 128, 4), np.uint8)
+    for v in range(4):
+        im = Image.new('RGBA', (32, 16), (0, 0, 0, 0))
+        p = im.load()
+        pose = v % 2
+        dark = v >= 2
+        pal = POIL[1:] if not dark else POIL[:-1]
+        for x in range(8, 26):                                          # corps : ellipse
+            for y in range(4, 13):
+                dx, dy = (x - 16.5) / 8.6, (y - 9.2) / (4.4 if x < 20 else 3.6)
+                if dx * dx + dy * dy <= 1:
+                    k = 3 if y < 7 else 2 if y < 10 else 1
+                    if (x * 7 + y * 3 + v) % 9 == 0:
+                        k = max(0, k - 1)
+                    p[x, y] = pal[k] + (255,)
+        for x in range(23, 30):                                         # tete et museau
+            for y in range(6, 12):
+                dx, dy = (x - 25.5) / 4.2, (y - 9) / (3.0 - (x - 23) * 0.25)
+                if dx * dx + dy * dy <= 1:
+                    p[x, y] = pal[2 if y < 9 else 1] + (255,)
+        p[30, 9] = PEAU[3] + (255,)
+        p[29, 9] = PEAU[2] + (255,)
+        p[26, 8] = (255, 80, 40, 255)                                   # oeil rouge
+        for x, y in ((23, 5), (24, 5), (23, 6), (24, 4)):
+            p[x, y] = PEAU[1] + (255,)
+        legs = ((11, 13), (13, 14), (21, 13), (23, 14)) if pose == 0 else ((9, 14), (15, 13), (19, 14), (25, 13))
+        for lx, ly in legs:
+            for y in range(12, ly + 1):
+                p[lx, y] = pal[0] + (255,)
+            p[lx + 1, ly] = PEAU[1] + (255,)
+        tail = [(7, 9), (6, 9), (5, 10), (4, 10), (3, 11), (2, 11), (1, 12), (0, 12)] if pose == 0 else \
+               [(7, 9), (6, 8), (5, 8), (4, 8), (3, 9), (2, 9), (1, 10), (0, 10)]
+        for x, y in tail:
+            p[x, y] = PEAU[1] + (255,)
+        out[:, v * 32:(v + 1) * 32] = np.asarray(im)
+    Image.fromarray(out, 'RGBA').save(os.path.join(D, 'rats.png'))
+
+
+def trainee():
+    """Trainee de vermine (64 x 64, decal sombre) : griffures paralleles dans le sens de la course (verticales), crasse."""
+    rnd = random.Random(23)
+    a = np.zeros((64, 64), np.float32)
+    nz = noise(64, 5, 31)
+    a += np.clip(nz - 0.45, 0, 1) * 0.7 * 255
+    for k in range(10):
+        x0 = 32 + rnd.uniform(-22, 22)
+        y0, y1 = rnd.uniform(0, 20), rnd.uniform(34, 64)
+        for y in range(int(y0), int(y1)):
+            t = (y - y0) / max(1.0, y1 - y0)
+            x = x0 + math.sin(y * 0.2 + k) * 0.8
+            for dx in (0, 1):
+                xx = int(x) + dx * 2
+                if 0 <= xx < 64:
+                    a[y, xx] = max(a[y, xx], 255 * math.sin(math.pi * t) * (1.0 if dx == 0 else 0.6))
+    r, _ = polar(64)
+    a *= np.clip((1.0 - r) / 0.3, 0, 1)
+    out = np.zeros((64, 64, 4), np.float32)
+    out[..., 3] = a
+    save(out, 'trainee.png')
+
+
+def crocs():
+    """Machoire de la morsure (64 x 32, translucide) : rangee de crocs jaunis, deux grandes incisives au milieu, gencive
+    sombre ; dessinee pointes vers le bas (la machoire du haut), retournee en u/v pour celle du bas."""
+    w, h = 64, 32
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    p = im.load()
+    DENT = [(140, 113, 40), (179, 150, 57), (212, 185, 85), (236, 216, 137), (250, 240, 200)]
+    for x in range(w):
+        for y in range(0, 6):
+            if abs(x - 31.5) < 30 - y * 1.5:
+                p[x, y] = (60, 22, 22, 255) if y < 4 else (95, 38, 36, 255)
+    teeth = [(8, 3, 9), (15, 3, 11), (22, 4, 13), (30, 4, 24), (34, 4, 24), (42, 4, 13), (49, 3, 11), (56, 3, 9)]
+    for cx, hw, ln in teeth:
+        for y in range(5, 5 + ln):
+            ww = hw * (1 - (y - 5) / ln) + 0.4
+            for x in range(int(cx - ww), int(cx + ww) + 1):
+                if 0 <= x < w and y < h:
+                    k = 4 if x < cx - ww + 1.2 else 1 if x > cx + ww - 1.2 else 3 if y < 5 + ln * 0.6 else 2
+                    p[x, y] = DENT[k] + (255,)
+    im.save(os.path.join(D, 'crocs.png'))
+
+
 def oeufs():
     mark = [(x, y, SPORE[3]) for x, y in ((6, 6), (9, 6))] + [(x, y, PIERRE[0]) for x, y in ((5, 6), (7, 6), (8, 6), (10, 6))]
     mark += [(x, y, PIERRE[5]) for x, y in ((5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4))]
     mark += [(x, y, ROUGE[4]) for x, y in ((3, 3), (4, 3), (11, 3), (12, 3))] + [(x, y, OS[5]) for x, y in ((3, 2), (12, 2))]
     mark += [(x, y, MOUSSE[5]) for x, y in ((6, 8), (7, 8), (8, 8), (9, 8), (7, 9), (8, 9), (7, 10))]
+    mark2 = [(x, y, PEAU[2]) for x, y in ((4, 3), (5, 3), (10, 3), (11, 3), (4, 4), (11, 4))] + [(6, 6, (255, 80, 40)), (9, 6, (255, 80, 40))]
+    mark2 += [(x, y, (236, 216, 137)) for x, y in ((7, 9), (8, 9), (7, 10), (8, 10))] + [(x, y, OS[5]) for x, y in ((5, 12), (6, 12), (9, 12), (10, 12))]
+    oeuf('ratelier', [POIL[0], POIL[1], POIL[2], POIL[3]], [PEAU[1], PEAU[2], ROUGE[3]], mark2)
     oeuf('mousserain', [PIERRE[1], PIERRE[3], PIERRE[4], PIERRE[5]], [MOUSSE[3], MOUSSE[5], ROUGE[4]], mark)
 
 
@@ -224,5 +317,8 @@ if __name__ == '__main__':
     lueur_spores()
     nuage()
     voile()
+    rats()
+    trainee()
+    crocs()
     oeufs()
     print('textures crypte_vfx ecrites')

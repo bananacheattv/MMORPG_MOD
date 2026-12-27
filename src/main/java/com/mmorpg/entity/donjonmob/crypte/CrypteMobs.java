@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.mob;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 
-/** Mobs exclusifs de la Crypte Gobeline : Mousserain (puis Ratelier, Chandeleur, Malletier, Fossoyeur, faits un par un). */
+/** Mobs exclusifs de la Crypte Gobeline : Mousserain, Ratelier (puis Chandeleur, Malletier, Fossoyeur, faits un par un). */
 public final class CrypteMobs {
     /** Couleurs de la crypte : mousse, spores (vif, pale), pierre, toile rouge des gobelins, cire des bougies. */
     public static final int MOUSSE = 0x57882E, SPORE = 0x9BE36A, PALE = 0xC8FF9A, PIERRE = 0x62645B, ROUGE = 0xA33A2A, CIRE = 0xE2D9AD;
@@ -38,6 +38,28 @@ public final class CrypteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOU_HURT = sound("mousserain.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOU_DEATH = sound("mousserain.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOU_AMBIENT = sound("mousserain.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Ratelier
+    public static final DeferredHolder<EntityType<?>, EntityType<RatelierEntity>> RATELIER = mob("ratelier", RatelierEntity::new, 1.2F, 0.9F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 70)
+                    .add(Attributes.MOVEMENT_SPEED, 0.33)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.2)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_STEP = sound("ratelier.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_SQUEAK = sound("ratelier.couine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_HISS = sound("ratelier.siffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_BITE = sound("ratelier.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_DASH = sound("ratelier.ruee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_CALL = sound("ratelier.nuee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_HORDE = sound("ratelier.horde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_CHAIN = sound("ratelier.chaine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_HURT = sound("ratelier.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_DEATH = sound("ratelier.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_AMBIENT = sound("ratelier.ambiance");
 
     private CrypteMobs() {
     }

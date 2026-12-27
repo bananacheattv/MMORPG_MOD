@@ -560,5 +560,92 @@ def mousserain(rng):
     write(m, 'ambiance2', layer((0, lp(drips(0.9, 2.6, 0.0, 696438), 6000), 0), (0.3, squelch(-2, 0.4, 536765), -9), (1.2, grind(-3), -12)), 'ambiance')
 
 
+
+# ------------------------------------------------------------------------------------------------ Crypte Gobeline : Ratelier
+#   Rat des cryptes gros comme un loup : vrais rats (couinements, nid, rongement), vrai chat qui feule pour la menace (un rat
+#   de cette taille siffle), vraies griffes qui grattent, vraie bete qui detale, vrais os broyes, vraie chaine.
+
+def rat(i, st=-1.0, sid=288941, maxlen=0.4):
+    return event('mdj_crypte_rats' if sid == 143125 else 'mdj_crypte_rat', sid, i, maxlen, st)                    # vrai rat qui couine
+
+
+def babies(t=0.0, d=1.2, st=-1.0):
+    return T('mdj_crypte_rat', 841571, t, d, st, 0.01, 0.25)                # vraie portee de rats qui piaille
+
+
+def nest(t=0.3, d=2.0, st=0.0, sid=585835):
+    return T('mdj_crypte_rats', sid, t, d, st, 0.05, 0.4)                   # vrai nid de rats
+
+
+def nibble(t=0.0, d=0.8, st=0.0):
+    return T('mdj_crypte_rats', 154477, t, d, st, 0.01, 0.2)                # vrai rat qui ronge
+
+
+def feule(d=0.7, st=-1.0, sid=826834, t=0.0):
+    return T('mdj_crypte_rat_hiss', sid, t, d, st, 0.01, 0.2)               # vrai chat qui feule
+
+
+def scurry(t=2.15, d=1.0, st=0.0):
+    return T('mdj_crypte_scurry', 872940, t, d, st, 0.01, 0.25)             # vraie bete qui detale
+
+
+def claws(i, st=0.0):
+    return event('mdj_crypte_claws', 844109, i, 0.3, st)                   # vraies griffes qui grattent
+
+
+def sniff(t=0.0, d=0.8, st=0.0, sid=389803):
+    return T('mdj_crypte_sniff', sid, t, d, st, 0.005, 0.15)                # vrai reniflement
+
+
+def bone_crunch(t=0.0, d=0.4, st=0.0, sid=392883):
+    return T('mdj_crypte_crunch', sid, t, d, st, 0.001, 0.15)               # vrais os broyes
+
+
+def ratelier(rng):
+    m = 'ratelier'
+    # pas (4) : griffes qui grattent la pierre, galop leger
+    for v in range(4):
+        x = layer((0, hp(claws(v * 2 + 1, -1.0 - v * 0.3), 200), 0), (0.04, lp(claws(v * 2 + 2, -2.0), 6000), -6))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # couine (3) : vrais rats, un ton plus bas (une grosse bete)
+    write(m, 'couine1', layer((0, rat(0, -1.2), 0)), 'voix')
+    write(m, 'couine2', layer((0, rat(2, -1.0), 0), (0.12, rat(4, -1.4), -5)), 'voix')
+    write(m, 'couine3', layer((0, rat(3, -1.3, 134791, 0.5), 0)), 'voix')
+
+    # siffle (2) : feulement de chat, couinement mele
+    write(m, 'siffle1', layer((0, feule(0.7, -1.0), 0), (0.05, rat(1, -1.0), -8)), 'voix')
+    write(m, 'siffle2', layer((0, feule(0.9, -1.2, 679954, 0.0), 0), (0.1, rat(5, -1.4), -9)), 'voix')
+
+    # morsure (2) : claquement de crocs, os broye, couinement
+    write(m, 'morsure1', layer((0, bone_crunch(0.0, 0.35, -1.0), 0), (0.0, rat(6, -1.0), -6)), 'attaque')
+    write(m, 'morsure2', layer((0, bone_crunch(0.0, 0.4, -1.5, 680329), 0), (0.02, bone_crunch(0.2, 0.3, 0.0, 355052), -6)), 'attaque')
+
+    # ruee : la bete detale (griffes en rafale), couinement aigu
+    write(m, 'ruee', layer((0, scurry(2.15, 1.1, -1.0), 0), (0.0, rat(1, -0.5), -6), (0.3, claws(5, -1.0), -8)), 'attaque')
+
+    # nuee : il couine a pleine gorge, la portee repond de partout
+    write(m, 'nuee', layer((0, rat(0, -1.4, 143125, 0.7), 0), (0.15, babies(0.0, 1.3, -0.5), -4), (0.0, feule(0.5, -1.0), -10)), 'attaque')
+
+    # horde (2) : le nid entier deferle : couinements, griffes, piaillements
+    write(m, 'horde1', layer((0, nest(0.3, 2.2), 0), (0.0, babies(1.0, 1.6, 0.0), -5), (0.2, scurry(2.5, 1.0, 1.0), -6)), 'attaque')
+    write(m, 'horde2', layer((0, babies(2.2, 2.0, 0.0), 0), (0.0, nest(2.7, 1.8), -3), (0.1, scurry(2.2, 0.9, 0.0), -8)), 'attaque')
+
+    # chaine (2) : le bout de chaine du collier cliquette
+    write(m, 'chaine1', layer((0, chain(0.4, 1.0), 0)), 'detail')
+    write(m, 'chaine2', layer((0, chain(0.35, 2.0), 0)), 'detail')
+
+    # cri (2) : glapissement de douleur
+    write(m, 'cri1', layer((0, rat(5, -0.8), 0), (0.0, feule(0.3, -1.0), -10)), 'voix')
+    write(m, 'cri2', layer((0, rat(7, -0.6), 0)), 'voix')
+
+    # mort : long couinement qui retombe, griffes qui raclent, la chaine tombe
+    x = layer((0, glide(rat(2, -1.0, 143125, 0.9), 1.0, 0.85), 0), (0.5, claws(8, -2.0), -8), (0.8, chain(0.4, -2.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : il renifle, il ronge un os
+    write(m, 'ambiance1', layer((0, sniff(0.0, 1.0, -1.0), 0), (0.6, rat(4, -1.2), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, nibble(0.0, 1.2, -1.0), 0), (0.3, sniff(0.0, 0.6, -1.0, 416863), -6)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
-        'mousserain': mousserain}
+        'mousserain': mousserain, 'ratelier': ratelier}

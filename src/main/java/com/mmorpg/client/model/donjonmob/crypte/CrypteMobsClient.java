@@ -9,6 +9,8 @@ import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.entity.donjonmob.crypte.CrypteMobs;
 import com.mmorpg.entity.donjonmob.crypte.MousserainAnims;
 import com.mmorpg.entity.donjonmob.crypte.MousserainEntity;
+import com.mmorpg.entity.donjonmob.crypte.RatelierAnims;
+import com.mmorpg.entity.donjonmob.crypte.RatelierEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.resources.Identifier;
@@ -22,7 +24,8 @@ import java.util.Random;
 /** Client des mobs de la Crypte Gobeline : rendus, couches de modele et peintres des zones. */
 public final class CrypteMobsClient {
     private static final Identifier FISSURE = tex("fissure"), ONDE = tex("onde"), TAPIS = tex("tapis"), LUEUR = tex("lueur_spores"),
-            NUAGE = tex("nuage"), VOILE = tex("voile");
+            NUAGE = tex("nuage"), VOILE = tex("voile"),
+            RATS = tex("rats"), TRAINEE = tex("trainee"), CROCS = tex("crocs");
 
     private CrypteMobsClient() {
     }
@@ -41,10 +44,18 @@ public final class CrypteMobsClient {
         MobFxStyles.hazard(MousserainEntity.STYLE_REMPART, CrypteMobsClient::rampart);
         MobFxStyles.hazard(MousserainEntity.STYLE_TAPIS, CrypteMobsClient::sporeCarpet);
         MobFxStyles.hazard(MousserainEntity.STYLE_NUAGE, CrypteMobsClient::sporeCloud);
+        event.registerEntityRenderer(CrypteMobs.RATELIER.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(RatelierModel.LAYER), RatelierModel.animations(), RatelierAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "ratelier", RatelierAnims.COUNT, 0.6F, RatelierEntity.RENDER_SCALE));
+        MobFxStyles.hazard(RatelierEntity.STYLE_CROCS, CrypteMobsClient::bite);
+        MobFxStyles.hazard(RatelierEntity.STYLE_TRAINEE, CrypteMobsClient::verminTrail);
+        MobFxStyles.hazard(RatelierEntity.STYLE_HORDE, CrypteMobsClient::ratHorde);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MousserainModel.LAYER, MousserainModel::createBodyLayer);
+        event.registerLayerDefinition(RatelierModel.LAYER, RatelierModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres : Mousserain
@@ -179,6 +190,94 @@ public final class CrypteMobsClient {
             FxDraw.billboard(b, p, cam, 0.47F, 0, 0, 0.8F, 0, FxDraw.col(CrypteMobs.PALE, 0.8F * flash));
             FxDraw.billboard(b, p, cam, -0.47F, 0, 0, 0.8F, 0, FxDraw.col(CrypteMobs.PALE, 0.8F * flash));
             FxDraw.billboard(b, p, cam, 0, 0, 0, 2.4F, 0, FxDraw.col(CrypteMobs.SPORE, 0.35F * flash));
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Ratelier
+
+    /** Morsure : deux rangees de crocs jaunis se referment d'un coup devant le museau (2 ticks), tremblent, et s'effacent. */
+    private static void bite(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, close = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        float gap = 0.42F * (1.0F - close) + 0.02F, size = s.radius;
+        float shake = t > 2 && t < 6 ? Mth.sin(t * 5.0F) * 0.03F : 0.0F;
+        Vector3f r = cam.transform(new Vector3f(1, 0, 0)).mul(size), u = cam.transform(new Vector3f(0, 1, 0)).mul(size * 0.5F);
+        int col = FxDraw.colA(0xFFFFFF, 0.95F * fade);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CROCS), (p, b) -> {
+            float y0 = 0.35F + gap + shake, y1 = 0.35F - gap - shake;
+            // machoire du haut (crocs vers le bas), machoire du bas (retournee)
+            FxDraw.quad(b, p, new Vector3f(-r.x, y0 + u.y * 2, -r.z), new Vector3f(r.x, y0 + u.y * 2, r.z), new Vector3f(r.x, y0, r.z),
+                    new Vector3f(-r.x, y0, -r.z), 0, 0, 1, 1, col);
+            FxDraw.quad(b, p, new Vector3f(-r.x, y1 - u.y * 2, -r.z), new Vector3f(r.x, y1 - u.y * 2, r.z), new Vector3f(r.x, y1, r.z),
+                    new Vector3f(-r.x, y1, -r.z), 0, 0, 1, 1, col);
+        });
+        float flash = Mth.clamp((t - 1.5F) / 1.0F, 0.0F, 1.0F) * Mth.clamp((5.0F - t) / 3.0F, 0.0F, 1.0F);
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0.35F, 0, 0.6F, 0, FxDraw.col(0xFF6A50, 0.5F * flash)));
+    }
+
+    /** Trainee de la ruee : griffures et crasse au sol dans le sens de la course, qui s'estompent. */
+    private static void verminTrail(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, in = Mth.clamp(t / 3.0F, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 30.0F, 0.0F, 1.0F);
+        float rot = s.yaw * Mth.DEG_TO_RAD;
+        out.submitCustomGeometry(ps, FxDraw.decal(TRAINEE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.02F, 0, s.radius * (0.7F + 0.3F * in), rot + (s.seed % 7) * 0.05F, FxDraw.colA(0x000000, 0.75F * fade * in)));
+    }
+
+    /**
+     * Horde de rats : une trentaine de rats de profil courent le long de la ligne (yRot) au rythme des points d'impact, en
+     * file qui s'evase, chacun avec son pas, son ecart et son petit saut ; ils filent au-dela du bout et s'evanouissent.
+     * Rendu « cylindrique » : chaque rat tourne vers la camera autour de la verticale, et se retourne s'il court vers la gauche
+     * de l'ecran.
+     */
+    private static void ratHorde(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        Vector3f camR = cam.transform(new Vector3f(1, 0, 0));
+        float rx = camR.x, rz = camR.z, rl = Mth.sqrt(rx * rx + rz * rz);
+        if (rl < 1e-3) {
+            rx = 1;
+            rz = 0;
+            rl = 1;
+        }
+        rx /= rl;
+        rz /= rl;
+        boolean flip = rx * dx + rz * dz < 0;
+        float sx = rx, sz = rz;
+        float speed = (float) com.mmorpg.entity.donjonmob.MobHazard.LINE_STEP;
+        float fadeAll = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        Random rnd = new Random(s.seed * 41L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(RATS), (p, b) -> {
+            for (int i = 0; i < 36; i++) {
+                float lag = rnd.nextFloat() * 6.0F, side = (rnd.nextFloat() - 0.5F) * (0.6F + rnd.nextFloat() * 1.6F);
+                float sp = speed * (0.85F + rnd.nextFloat() * 0.35F), sz0 = 0.34F + rnd.nextFloat() * 0.14F;
+                int skin = rnd.nextInt(2) * 2;
+                float ph = rnd.nextFloat() * 6.0F;
+                float run = t - s.delay - lag;
+                if (run <= 0) continue;
+                float d = 0.6F + run * sp;
+                float over = d - (s.radius + 1.5F);
+                float a = fadeAll * (over > 0 ? Mth.clamp(1.0F - over / 1.5F, 0.0F, 1.0F) : 1.0F) * Mth.clamp(run / 1.5F, 0.0F, 1.0F);
+                if (a <= 0) continue;
+                float spread = side * Math.min(1.0F, d / 3.0F);
+                float x = dx * d - dz * spread, z = dz * d + dx * spread;
+                float hop = Math.abs(Mth.sin((t + ph) * 1.6F)) * 0.06F;
+                int frame = ((int) ((t + ph) * 1.5F)) % 2 + skin;
+                float u0 = frame * 0.25F, u1 = u0 + 0.25F;
+                if (flip) {
+                    float k = u0;
+                    u0 = u1;
+                    u1 = k;
+                }
+                float w = sz0, h = sz0 * 0.5F;
+                FxDraw.quad(b, p, new Vector3f(x - sx * w, hop, z - sz * w), new Vector3f(x + sx * w, hop, z + sz * w),
+                        new Vector3f(x + sx * w, hop + h * 2, z + sz * w), new Vector3f(x - sx * w, hop + h * 2, z - sz * w), u0, 1, u1, 0,
+                        FxDraw.colA(0xFFFFFF, a));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.decal(TRAINEE), (p, b) -> {
+            float head = Math.min(s.radius, Math.max(0, (t - s.delay) * speed));
+            for (float d = 0.8F; d < head; d += 1.4F)
+                FxDraw.ground(b, p, dx * d, 0.02F, dz * d, 1.0F, yaw, FxDraw.colA(0x000000, 0.45F * fadeAll));
         });
     }
 }
