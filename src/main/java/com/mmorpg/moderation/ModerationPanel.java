@@ -101,7 +101,8 @@ public final class ModerationPanel {
                 if (online == null) return "!Le joueur doit être connecté pour être averti.";
                 if (arg.isEmpty()) return "!Indiquez la raison de l'avertissement.";
                 ModUtil.tell(online, "⚠ Avertissement de l'équipe : " + arg, 0xFFB347);
-                online.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("⚠ Avertissement").withColor(0xFFB347)));
+                online.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(arg)));
+                online.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("AVERTISSEMENT").withColor(0xFFB347)));
                 ModHistory.record(by, uid, name, "avertissement", arg);
                 return "Avertissement envoyé à " + name + ".";
             }

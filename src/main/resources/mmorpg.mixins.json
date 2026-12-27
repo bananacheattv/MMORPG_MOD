@@ -34,6 +34,7 @@
     "NoTutorialToastMixin",
     "FirstPersonSkinMixin",
     "HumanoidModelAnimMixin",
-    "AvatarRootAnimMixin"
+    "AvatarRootAnimMixin",
+    "HudTextAccessor"
   ]
 }

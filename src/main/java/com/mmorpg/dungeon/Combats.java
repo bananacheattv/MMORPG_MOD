@@ -207,7 +207,7 @@ final class Combats {
                 wave(Math.min(10, 2 + diff + extra(in.size())), t.level() + diff, 1);
                 sound(at(s.p), ModSounds.GROWL.get(), 1.6F, 0.8F);
                 horn();
-                announce(name.toUpperCase(java.util.Locale.ROOT), "Champion du donjon : terrassez-le !", Payloads.AreaEntry.BOSS_ROOM, 0xFF8A30, "");
+                announce(name.toUpperCase(java.util.Locale.ROOT), "Terrassez-le pour avancer !", Payloads.AreaEntry.BOSS_ROOM, 0xFF8A30, "Champion du donjon");
                 return;
             }
             if (alive(now) == 0) win(any(in));
