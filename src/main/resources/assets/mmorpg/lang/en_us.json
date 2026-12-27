@@ -1527,5 +1527,18 @@
   "subtitles.mmorpg.morvran.cri": "Morvran growls in pain",
   "subtitles.mmorpg.morvran.mort": "Morvran sinks into the waves",
   "subtitles.mmorpg.morvran.ambiance": "The galleon creaks in the mist",
-  "entity.mmorpg.cloche_brume": "Mist Bell"
+  "entity.mmorpg.cloche_brume": "Mist Bell",
+  "entity.mmorpg.picassier": "Pickhewer",
+  "item.mmorpg.picassier_spawn_egg": "Pickhewer Spawn Egg",
+  "subtitles.mmorpg.picassier.pas": "Stone footsteps echo",
+  "subtitles.mmorpg.picassier.leve": "Pickhewer raises its pick",
+  "subtitles.mmorpg.picassier.coup": "A pick strikes the rock",
+  "subtitles.mmorpg.picassier.fendage": "The pick splits the ground",
+  "subtitles.mmorpg.picassier.cristaux": "Crystals burst out",
+  "subtitles.mmorpg.picassier.voute": "The pick strikes the ceiling",
+  "subtitles.mmorpg.picassier.rocher": "A rock crashes down",
+  "subtitles.mmorpg.picassier.grondement": "Pickhewer rumbles",
+  "subtitles.mmorpg.picassier.cri": "Pickhewer cracks",
+  "subtitles.mmorpg.picassier.mort": "Pickhewer crumbles to rubble",
+  "subtitles.mmorpg.picassier.ambiance": "Stone creaks and hums"
 }

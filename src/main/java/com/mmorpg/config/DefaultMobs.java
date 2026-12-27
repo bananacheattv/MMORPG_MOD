@@ -170,6 +170,7 @@ public final class DefaultMobs {
         drop(capitaine, "pierre_amelioration", 1.0, 2, 4);
         capitaine.abilities.put("leashRadius", 16.0);
         m.put("morvran", capitaine);
+        DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }
 }

@@ -43,6 +43,7 @@ public final class MMORPG {
         com.mmorpg.entity.glace.GlaceFamilyRegistry.register(modBus);
         com.mmorpg.entity.end.EndFamilyRegistry.register(modBus);
         com.mmorpg.entity.donjon.DungeonBossRegistry.register(modBus);
+        com.mmorpg.entity.donjonmob.DungeonMobRegistry.register(modBus);
         ModItems.ITEMS.register(modBus);
         com.mmorpg.registry.ModSounds.SOUNDS.register(modBus);
         com.mmorpg.skill.SkillSounds.register(modBus);
