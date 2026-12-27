@@ -1648,5 +1648,18 @@
   "subtitles.mmorpg.mousserain.grondement": "Le Mousserain gronde",
   "subtitles.mmorpg.mousserain.cri": "La pierre du Mousserain craque",
   "subtitles.mmorpg.mousserain.mort": "Le Mousserain s'écroule",
-  "subtitles.mmorpg.mousserain.ambiance": "La mousse craque et suinte"
+  "subtitles.mmorpg.mousserain.ambiance": "La mousse craque et suinte",
+  "entity.mmorpg.ratelier": "Ratelier",
+  "item.mmorpg.ratelier_spawn_egg": "Œuf d'apparition de Ratelier",
+  "subtitles.mmorpg.ratelier.pas": "Des griffes grattent la pierre",
+  "subtitles.mmorpg.ratelier.couine": "Le Ratelier couine",
+  "subtitles.mmorpg.ratelier.siffle": "Le Ratelier siffle",
+  "subtitles.mmorpg.ratelier.morsure": "Le Ratelier mord",
+  "subtitles.mmorpg.ratelier.ruee": "Le Ratelier détale",
+  "subtitles.mmorpg.ratelier.nuee": "Le Ratelier appelle la horde",
+  "subtitles.mmorpg.ratelier.horde": "Une horde de rats déferle",
+  "subtitles.mmorpg.ratelier.chaine": "Une chaîne cliquette",
+  "subtitles.mmorpg.ratelier.cri": "Le Ratelier glapit",
+  "subtitles.mmorpg.ratelier.mort": "Le Ratelier meurt",
+  "subtitles.mmorpg.ratelier.ambiance": "Le Ratelier renifle et ronge"
 }

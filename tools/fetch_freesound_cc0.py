@@ -187,6 +187,9 @@ QUERIES = {
     'mdj_crypte_slab': ('stone drop heavy', 6, 8), 'mdj_crypte_tomb': ('stone sliding', 5, 10), 'mdj_crypte_bash': ('punch impact', 6, 4),
     'mdj_crypte_puff': ('puff', 6, 4), 'mdj_crypte_spray': ('aerosol spray', 5, 6), 'mdj_crypte_squelch': ('squelch', 5, 6),
     'mdj_crypte_drip': ('cave water drip', 5, 15),
+    'mdj_crypte_rat': ('rat squeak', 6, 6), 'mdj_crypte_rat_hiss': ('animal hiss', 5, 6), 'mdj_crypte_rats': ('rats', 6, 12),
+    'mdj_crypte_scurry': ('scurry', 5, 8), 'mdj_crypte_claws': ('claws scratching', 5, 8), 'mdj_crypte_gnaw': ('gnawing', 5, 10),
+    'mdj_crypte_sniff': ('sniffing', 5, 6), 'mdj_crypte_crunch': ('bone crunch', 5, 5),
 }
 
 

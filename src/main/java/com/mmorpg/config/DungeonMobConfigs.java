@@ -80,5 +80,9 @@ public final class DungeonMobConfigs {
         drop(mou, "fragment_ossuaire", 0.45, 1, 2);
         drop(mou, "pierre_amelioration", 0.08, 1, 1);
         drop(mou, "piece_or", 0.85, 2, 7);
+
+        MobConfig rat = mob(m, "ratelier", "Ratelier", 10, Role.RAPIDE, 0.32);
+        drop(rat, "os_maudit", 0.35, 1, 2);
+        drop(rat, "piece_or", 0.8, 1, 5);
     }
 }

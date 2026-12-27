@@ -146,3 +146,65 @@ OS = Mat(P_OS, level=0.6, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.12, spec
 FER = Mat(P_FER, level=0.5, noise=0.22, scale=2, grad=0.35, up=0.25, rim=0.22, speck=0.05, decos=[blotches(3, [P_ROUILLE[2], P_ROUILLE[3]], (1, 1))])
 ROUILLE = Mat(P_ROUILLE, level=0.5, noise=0.35, scale=1.5, grad=0.3, speck=0.08)
 CREUX = Mat(P_CREUX, level=0.5, noise=0.2, grad=0.0, up=0.0, down=0.0)
+
+# ------------------------------------------------------------------------------------------------ Ratelier (rat des cryptes)
+P_POIL = pal('#17120e', '#241c16', '#33291f', '#45382a', '#5a4936', '#715d45', '#8b7457')
+P_PEAU_RAT = pal('#3a2526', '#563536', '#734748', '#8e5c5a', '#a8736d', '#c08c82')
+P_DENT = pal('#5c4a1c', '#8a7128', '#b39639', '#d4b955', '#ecd889')
+P_OEIL_RAT = pal('#3a0606', '#7a0f0b', '#c22a14', '#ff6a2a', '#ffc070')
+
+
+def poil(f):
+    """Poil de rat : meches sombres en V dans le sens du poil (vers l'arriere), touffes claires, gale (plaques nues)."""
+    r = f.rng
+    for y in range(f.h):
+        for x in range(f.w):
+            v = r.random()
+            if v < 0.07:
+                f.px(x, y, P_POIL[1])
+                f.px(x, y + 1, P_POIL[1])
+            elif v < 0.12:
+                f.px(x, y, P_POIL[5])
+            elif v < 0.13:
+                f.px(x, y, P_POIL[6])
+    if f.side and f.w * f.h > 40 and r.random() < 0.6:            # plaque de gale : peau nue rosee, bord de croute
+        cx, cy = r.randrange(f.w), r.randrange(f.h)
+        for y in range(cy - 2, cy + 2):
+            for x in range(cx - 2, cx + 3):
+                if (x - cx) ** 2 + (y - cy) ** 2 * 1.6 <= 5:
+                    f.px(x, y, P_PEAU_RAT[2] if (x + y) % 3 else P_PEAU_RAT[1])
+
+
+def scar(f):
+    """Cicatrice : estafilade rose en diagonale, points de couture."""
+    if not f.side or f.w < 6 or f.h < 4:
+        return
+    r = f.rng
+    x0, y0 = r.randrange(f.w // 2), r.randrange(f.h // 2)
+    for k in range(min(f.w, f.h) + 2):
+        f.px(x0 + k, y0 + k // 2, P_PEAU_RAT[4])
+        if k % 2 == 0:
+            f.px(x0 + k, y0 + k // 2 - 1, P_PEAU_RAT[1])
+
+
+def rings(f):
+    """Queue : anneaux d'ecailles roses, un sur deux plus sombre."""
+    for y in range(f.h):
+        for x in range(f.w):
+            if (x + y * 0) % 2 == 0 and f.name in ('up', 'down'):
+                f.px(x, y, P_PEAU_RAT[1])
+    if f.side:
+        for x in range(f.w):
+            if x % 2 == 0:
+                for y in range(f.h):
+                    f.px(x, y, P_PEAU_RAT[2])
+
+
+POIL = Mat(P_POIL, level=0.48, noise=0.22, scale=(2.0, 4.0), grad=0.32, up=0.16, down=-0.3, rim=0.1, decos=[poil])
+POIL_DOS = Mat(P_POIL, level=0.4, noise=0.22, scale=(2.0, 4.0), grad=0.3, up=0.1, down=-0.3, rim=0.1, decos=[poil, scar])
+POIL_CLAIR = Mat(P_POIL, level=0.62, noise=0.25, scale=(1.5, 2.5), grad=0.3, up=0.15, down=-0.2, rim=0.08, decos=[poil])
+PEAU_RAT = Mat(P_PEAU_RAT, level=0.55, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.1, speck=0.04)
+QUEUE = Mat(P_PEAU_RAT, level=0.5, noise=0.15, scale=1.0, grad=0.25, up=0.15, decos=[rings])
+DENT = Mat(P_DENT, level=0.65, noise=0.15, scale=1.0, grad=0.35, up=0.2)
+GRIFFE = Mat(P_OS, level=0.35, noise=0.1, grad=0.3)
+CUIR = Mat(P_BOIS, level=0.42, noise=0.25, scale=(1, 3), grad=0.3, up=0.15, rim=0.18, decos=[scratches(2, P_BOIS[0])])

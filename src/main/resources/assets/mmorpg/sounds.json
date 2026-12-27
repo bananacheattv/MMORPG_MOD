@@ -5977,5 +5977,126 @@
         "name": "mmorpg:mousserain/ambiance2"
       }
     ]
+  },
+  "ratelier.pas": {
+    "subtitle": "subtitles.mmorpg.ratelier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/pas1"
+      },
+      {
+        "name": "mmorpg:ratelier/pas2"
+      },
+      {
+        "name": "mmorpg:ratelier/pas3"
+      },
+      {
+        "name": "mmorpg:ratelier/pas4"
+      }
+    ]
+  },
+  "ratelier.couine": {
+    "subtitle": "subtitles.mmorpg.ratelier.couine",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/couine1"
+      },
+      {
+        "name": "mmorpg:ratelier/couine2"
+      },
+      {
+        "name": "mmorpg:ratelier/couine3"
+      }
+    ]
+  },
+  "ratelier.siffle": {
+    "subtitle": "subtitles.mmorpg.ratelier.siffle",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/siffle1"
+      },
+      {
+        "name": "mmorpg:ratelier/siffle2"
+      }
+    ]
+  },
+  "ratelier.morsure": {
+    "subtitle": "subtitles.mmorpg.ratelier.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/morsure1"
+      },
+      {
+        "name": "mmorpg:ratelier/morsure2"
+      }
+    ]
+  },
+  "ratelier.ruee": {
+    "subtitle": "subtitles.mmorpg.ratelier.ruee",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/ruee"
+      }
+    ]
+  },
+  "ratelier.nuee": {
+    "subtitle": "subtitles.mmorpg.ratelier.nuee",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/nuee"
+      }
+    ]
+  },
+  "ratelier.horde": {
+    "subtitle": "subtitles.mmorpg.ratelier.horde",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/horde1"
+      },
+      {
+        "name": "mmorpg:ratelier/horde2"
+      }
+    ]
+  },
+  "ratelier.chaine": {
+    "subtitle": "subtitles.mmorpg.ratelier.chaine",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/chaine1"
+      },
+      {
+        "name": "mmorpg:ratelier/chaine2"
+      }
+    ]
+  },
+  "ratelier.cri": {
+    "subtitle": "subtitles.mmorpg.ratelier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/cri1"
+      },
+      {
+        "name": "mmorpg:ratelier/cri2"
+      }
+    ]
+  },
+  "ratelier.mort": {
+    "subtitle": "subtitles.mmorpg.ratelier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/mort"
+      }
+    ]
+  },
+  "ratelier.ambiance": {
+    "subtitle": "subtitles.mmorpg.ratelier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ratelier/ambiance1"
+      },
+      {
+        "name": "mmorpg:ratelier/ambiance2"
+      }
+    ]
   }
 }

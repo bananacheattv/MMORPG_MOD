@@ -1648,5 +1648,18 @@
   "subtitles.mmorpg.mousserain.grondement": "Mossward rumbles",
   "subtitles.mmorpg.mousserain.cri": "Mossward cracks",
   "subtitles.mmorpg.mousserain.mort": "Mossward collapses",
-  "subtitles.mmorpg.mousserain.ambiance": "Moss creaks and drips"
+  "subtitles.mmorpg.mousserain.ambiance": "Moss creaks and drips",
+  "entity.mmorpg.ratelier": "Bonegnaw",
+  "item.mmorpg.ratelier_spawn_egg": "Bonegnaw Spawn Egg",
+  "subtitles.mmorpg.ratelier.pas": "Claws scrape stone",
+  "subtitles.mmorpg.ratelier.couine": "Bonegnaw squeaks",
+  "subtitles.mmorpg.ratelier.siffle": "Bonegnaw hisses",
+  "subtitles.mmorpg.ratelier.morsure": "Bonegnaw bites",
+  "subtitles.mmorpg.ratelier.ruee": "Bonegnaw scurries",
+  "subtitles.mmorpg.ratelier.nuee": "Bonegnaw calls the horde",
+  "subtitles.mmorpg.ratelier.horde": "A horde of rats surges",
+  "subtitles.mmorpg.ratelier.chaine": "A chain rattles",
+  "subtitles.mmorpg.ratelier.cri": "Bonegnaw yelps",
+  "subtitles.mmorpg.ratelier.mort": "Bonegnaw dies",
+  "subtitles.mmorpg.ratelier.ambiance": "Bonegnaw sniffs and gnaws"
 }
