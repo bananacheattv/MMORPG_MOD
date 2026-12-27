@@ -152,10 +152,96 @@ def fissure():
     save_add(out, 'fissure.png')
 
 
+def eclat():
+    """Eclat de cristal en vol (32 x 8, translucide) : prisme allonge pointe a droite (u = 1), arete claire en haut, face
+    sombre en bas, coeur lumineux pres de la pointe."""
+    im = img(32, 8)
+    p = im.load()
+    for x in range(32):
+        t = x / 31.0
+        half = 3.4 * (min(1.0, t / 0.25) if t < 0.25 else (1.0 if t < 0.7 else max(0.0, (1 - t) / 0.3)))
+        for y in range(8):
+            dy = y - 3.5
+            if abs(dy) <= half:
+                k = 5 if (abs(dy) < 0.6 and t > 0.55) else (4 if dy < -0.4 else (3 if dy < 0.8 else 2))
+                if t < 0.12:
+                    k = max(1, k - 2)
+                p[x, y] = AME[k] + (255,)
+    im.save(os.path.join(D, 'eclat.png'))
+
+
+def sillon():
+    """Sillon de la roulade (64 x 64, sert en decal sombre et en additif) : rayures paralleles dans le sens de la marche
+    (verticales dans l'image), plus marquees au centre, effilees aux deux bouts."""
+    rnd = random.Random(17)
+    a = np.zeros((64, 64), np.float32)
+    for k in range(9):
+        x0 = 32 + rnd.uniform(-20, 20)
+        force = 1.0 - abs(x0 - 32) / 26.0
+        y0, y1 = rnd.uniform(0, 14), rnd.uniform(50, 64)
+        for y in range(int(y0), int(y1)):
+            t = (y - y0) / max(1.0, y1 - y0)
+            w = force * math.sin(math.pi * t)
+            x = x0 + math.sin(y * 0.15 + k) * 1.2
+            for dx in (-1, 0, 1):
+                xx = int(x) + dx
+                if 0 <= xx < 64:
+                    a[y, xx] = max(a[y, xx], 255 * w * (1.0 if dx == 0 else 0.45))
+    out = np.zeros((64, 64, 4), np.float32)
+    out[..., 0], out[..., 1], out[..., 2] = 235, 215, 255
+    out[..., 3] = a
+    save_add(out, 'sillon.png')
+
+
+def toile():
+    """Toile de cristal (64 x 64, translucide) : huit rayons irreguliers et une spirale de fils pales, des perles de cristal
+    aux croisements ; fils un peu plus epais pres du centre."""
+    rnd = random.Random(23)
+    a = np.zeros((64, 64), np.float32)
+    col = np.zeros((64, 64, 3), np.float32)
+
+    def dot(x, y, v, c):
+        xi, yi = int(round(x)), int(round(y))
+        if 0 <= xi < 64 and 0 <= yi < 64 and v > a[yi, xi]:
+            a[yi, xi] = v
+            col[yi, xi] = c
+    angs = [k * 2 * math.pi / 8 + rnd.uniform(-0.2, 0.2) for k in range(8)]
+    for ang in angs:
+        for i in range(60):
+            r = i * 0.5
+            x, y = 31.5 + math.cos(ang) * r, 31.5 + math.sin(ang) * r
+            dot(x, y, 245 - r * 2.0, QUARTZ[4])
+            dot(x + 0.6, y + 0.6, 150 - r * 2.0, QUARTZ[3])
+    for i in range(1400):
+        th = i * 0.02
+        r = 3 + th * 1.05
+        if r > 29:
+            break
+        dot(31.5 + math.cos(th) * r, 31.5 + math.sin(th) * r, 225 - r * 2, QUARTZ[4])
+    for ang in angs:
+        for r in (8, 14, 20, 26):
+            if rnd.random() < 0.6:
+                x, y = 31.5 + math.cos(ang) * r, 31.5 + math.sin(ang) * r
+                for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                    dot(x + dx, y + dy, 255, AME[5] if dx + dy == 0 else AME[4])
+    out = np.zeros((64, 64, 4), np.uint8)
+    out[..., :3] = col.astype(np.uint8)
+    out[..., 3] = np.clip(a, 0, 255).astype(np.uint8)
+    Image.fromarray(out, 'RGBA').save(os.path.join(D, 'toile.png'))
+
+
 def oeufs():
     mark = [(x, y, AME[4]) for x, y in ((7, 4), (8, 4), (7, 5), (8, 5), (6, 6), (9, 6))]
     mark += [(x, y, FER[5]) for x, y in ((4, 9), (5, 9), (6, 9), (9, 9), (10, 9), (11, 9))] + [(7, 10, BOIS[3]), (8, 10, BOIS[3]), (7, 11, BOIS[2]), (8, 12, BOIS[2])]
     oeuf('picassier', [ROCHE[1], ROCHE[3], ROCHE[4], ROCHE[5]], [AME[3], ROCHE[2], FER[3]], mark)
+    mark = [(x, y, QUARTZ[4]) for x, y in ((5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6))]
+    mark += [(x, y, QUARTZ[3]) for x, y in ((4, 9), (5, 9), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9), (11, 9))]
+    mark += [(7, 3, AME[5]), (8, 3, AME[4]), (8, 4, AME[3]), (5, 12, AME[4]), (10, 12, AME[4])]
+    mark2 = [(x, y, AME[4]) for x, y in ((7, 5), (8, 5), (6, 6), (9, 6), (7, 7), (8, 7))]
+    mark2 += [(x, y, ROCHE[1]) for x, y in ((3, 8), (4, 9), (12, 8), (11, 9), (3, 11), (4, 10), (12, 11), (11, 10))]
+    mark2 += [(7, 11, AME[5]), (8, 11, AME[5])]
+    oeuf('drusier', [ROCHE[0], ROCHE[1], ROCHE[2], ROCHE[3]], [AME[3], AME[4], QUARTZ[3]], mark2)
+    oeuf('cristalope', [QUARTZ[1], QUARTZ[2], QUARTZ[3], QUARTZ[4]], [AME[3], AME[4], ROCHE[2]], mark)
 
 
 if __name__ == '__main__':
@@ -164,5 +250,8 @@ if __name__ == '__main__':
     rocher()
     cercle()
     fissure()
+    eclat()
+    sillon()
+    toile()
     oeufs()
     print('textures mine_vfx ecrites')

@@ -146,6 +146,13 @@ public abstract class DungeonMob extends RpgMonster {
     protected void onAttackStart(ServerLevel level, int anim, LivingEntity target) {
     }
 
+    /** Enchaine sur une autre animation au milieu d'une attaque (rebond apres une ruee, etc.) : meme cible, compteur remis a zero. */
+    protected void chainAttack(ServerLevel level, int anim) {
+        attack = anim;
+        attackTick = 0;
+        level.broadcastEntityEvent(this, (byte) (EVENT_ANIM + anim));
+    }
+
     /** Par defaut : frappe a l'instant de frappe de l'animation. */
     protected void onAttackTick(ServerLevel level, int anim, int tick, @Nullable LivingEntity target) {
         if (tick == strikeTicks[anim]) onStrike(level, anim, target);

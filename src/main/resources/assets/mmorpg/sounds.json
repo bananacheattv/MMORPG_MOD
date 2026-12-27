@@ -5217,5 +5217,236 @@
         "name": "mmorpg:mycorhize/ambiance2"
       }
     ]
+  },
+  "cristalope.pas": {
+    "subtitle": "subtitles.mmorpg.cristalope.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/pas1"
+      },
+      {
+        "name": "mmorpg:cristalope/pas2"
+      },
+      {
+        "name": "mmorpg:cristalope/pas3"
+      },
+      {
+        "name": "mmorpg:cristalope/pas4"
+      }
+    ]
+  },
+  "cristalope.morsure": {
+    "subtitle": "subtitles.mmorpg.cristalope.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/morsure1"
+      },
+      {
+        "name": "mmorpg:cristalope/morsure2"
+      }
+    ]
+  },
+  "cristalope.enroule": {
+    "subtitle": "subtitles.mmorpg.cristalope.enroule",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/enroule1"
+      },
+      {
+        "name": "mmorpg:cristalope/enroule2"
+      }
+    ]
+  },
+  "cristalope.roule": {
+    "subtitle": "subtitles.mmorpg.cristalope.roule",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/roule"
+      }
+    ]
+  },
+  "cristalope.choc": {
+    "subtitle": "subtitles.mmorpg.cristalope.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/choc1"
+      },
+      {
+        "name": "mmorpg:cristalope/choc2"
+      }
+    ]
+  },
+  "cristalope.herisse": {
+    "subtitle": "subtitles.mmorpg.cristalope.herisse",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/herisse"
+      }
+    ]
+  },
+  "cristalope.eclats": {
+    "subtitle": "subtitles.mmorpg.cristalope.eclats",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/eclats1"
+      },
+      {
+        "name": "mmorpg:cristalope/eclats2"
+      }
+    ]
+  },
+  "cristalope.cri": {
+    "subtitle": "subtitles.mmorpg.cristalope.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/cri1"
+      },
+      {
+        "name": "mmorpg:cristalope/cri2"
+      }
+    ]
+  },
+  "cristalope.mort": {
+    "subtitle": "subtitles.mmorpg.cristalope.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/mort"
+      }
+    ]
+  },
+  "cristalope.ambiance": {
+    "subtitle": "subtitles.mmorpg.cristalope.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:cristalope/ambiance1"
+      },
+      {
+        "name": "mmorpg:cristalope/ambiance2"
+      }
+    ]
+  },
+  "drusier.pas": {
+    "subtitle": "subtitles.mmorpg.drusier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/pas1"
+      },
+      {
+        "name": "mmorpg:drusier/pas2"
+      },
+      {
+        "name": "mmorpg:drusier/pas3"
+      },
+      {
+        "name": "mmorpg:drusier/pas4"
+      }
+    ]
+  },
+  "drusier.morsure": {
+    "subtitle": "subtitles.mmorpg.drusier.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/morsure1"
+      },
+      {
+        "name": "mmorpg:drusier/morsure2"
+      }
+    ]
+  },
+  "drusier.ouvre": {
+    "subtitle": "subtitles.mmorpg.drusier.ouvre",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/ouvre"
+      }
+    ]
+  },
+  "drusier.tir": {
+    "subtitle": "subtitles.mmorpg.drusier.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/tir1"
+      },
+      {
+        "name": "mmorpg:drusier/tir2"
+      },
+      {
+        "name": "mmorpg:drusier/tir3"
+      }
+    ]
+  },
+  "drusier.impact": {
+    "subtitle": "subtitles.mmorpg.drusier.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/impact1"
+      },
+      {
+        "name": "mmorpg:drusier/impact2"
+      },
+      {
+        "name": "mmorpg:drusier/impact3"
+      }
+    ]
+  },
+  "drusier.crache": {
+    "subtitle": "subtitles.mmorpg.drusier.crache",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/crache"
+      }
+    ]
+  },
+  "drusier.toile": {
+    "subtitle": "subtitles.mmorpg.drusier.toile",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/toile1"
+      },
+      {
+        "name": "mmorpg:drusier/toile2"
+      }
+    ]
+  },
+  "drusier.bond": {
+    "subtitle": "subtitles.mmorpg.drusier.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/bond1"
+      },
+      {
+        "name": "mmorpg:drusier/bond2"
+      }
+    ]
+  },
+  "drusier.cri": {
+    "subtitle": "subtitles.mmorpg.drusier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/cri1"
+      },
+      {
+        "name": "mmorpg:drusier/cri2"
+      }
+    ]
+  },
+  "drusier.mort": {
+    "subtitle": "subtitles.mmorpg.drusier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/mort"
+      }
+    ]
+  },
+  "drusier.ambiance": {
+    "subtitle": "subtitles.mmorpg.drusier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/ambiance1"
+      },
+      {
+        "name": "mmorpg:drusier/ambiance2"
+      }
+    ]
   }
 }
