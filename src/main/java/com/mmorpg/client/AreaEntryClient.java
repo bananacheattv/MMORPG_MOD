@@ -44,7 +44,7 @@ public final class AreaEntryClient {
         lore = p.lore();
         style = p.style();
         color = p.color() & 0xFFFFFF;
-        startNanos = System.nanoTime();
+        startNanos = com.mmorpg.client.ShowClock.nanos();
         active = true;
     }
 
@@ -54,7 +54,7 @@ public final class AreaEntryClient {
     }
 
     private static float seconds() {
-        return (System.nanoTime() - startNanos) / 1.0E9F;
+        return (com.mmorpg.client.ShowClock.nanos() - startNanos) / 1.0E9F;
     }
 
     private static float total() {

@@ -40,7 +40,7 @@ public final class BossTitleCard {
         epithet = n[1];
         sub = "Niveau " + level + "  ·  Boss";
         style = BossBarStyles.of(key);
-        startNanos = System.nanoTime();
+        startNanos = com.mmorpg.client.ShowClock.nanos();
         active = true;
     }
 
@@ -50,7 +50,7 @@ public final class BossTitleCard {
 
     public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         if (!active) return;
-        float t = (System.nanoTime() - startNanos) / 1.0E9F - DELAY;
+        float t = (com.mmorpg.client.ShowClock.nanos() - startNanos) / 1.0E9F - DELAY;
         if (t < 0) return;
         if (t > LIFE) {
             active = false;

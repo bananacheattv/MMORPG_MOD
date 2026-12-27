@@ -42,7 +42,7 @@ public final class BossBarHud {
     }
 
     private static float secs(long from) {
-        return (System.nanoTime() - from) / 1.0E9F;
+        return (com.mmorpg.client.ShowClock.nanos() - from) / 1.0E9F;
     }
 
     /** Nom affiche du boss et son epithete (« Geodrax, le Coeur de la Geode » -> « Geodrax » / « le Coeur de la Geode »). */
@@ -54,7 +54,7 @@ public final class BossBarHud {
     public static void render(GuiGraphicsExtractor g, LivingEntity boss, MobData md, String fullName) {
         String key = boss instanceof RpgMob rm ? rm.mobKey() : "";
         float frac = md.hpFraction();
-        long now = System.nanoTime();
+        long now = com.mmorpg.client.ShowClock.nanos();
         if (!boss.getUUID().equals(current)) {
             current = boss.getUUID();
             introNanos = now;
@@ -101,10 +101,10 @@ public final class BossBarHud {
         current = null;
         ghost = 0.84F;
         shown = 0.72F;
-        introNanos = System.nanoTime() - 5_000_000_000L;
+        introNanos = com.mmorpg.client.ShowClock.nanos() - 5_000_000_000L;
         castLabel = "Pluie de stalactites";
         castFrom = 0.6F;
-        castEndNanos = System.nanoTime() + 100_000_000L;
+        castEndNanos = com.mmorpg.client.ShowClock.nanos() + 100_000_000L;
         draw(g, BossBarStyles.of("geodrax"), "Géodrax", "le Cœur de la Géode", 8, 2, 0.72F, "1 728 / 2 400", false, false);
     }
 
@@ -201,7 +201,7 @@ public final class BossBarHud {
         }
 
         // annonce de l'attaque en cours, sous le cadre
-        long now = System.nanoTime();
+        long now = com.mmorpg.client.ShowClock.nanos();
         if (now < castEndNanos && !castLabel.isEmpty()) {
             float left = (castEndNanos - now) / 350_000_000F;
             float a = Mth.clamp(left * 3F, 0F, 1F) * alpha;
