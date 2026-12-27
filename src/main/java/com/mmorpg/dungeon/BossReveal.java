@@ -21,11 +21,11 @@ import java.util.UUID;
 
 /**
  * Cinematique d'apparition d'un boss dans l'antre d'un donjon : les joueurs proches sont figes et invulnerables pendant la scene
- * (le client pilote la camera, voir {@code BossRevealClient}) ; le rituel de l'autel dure 3 s, puis le boss surgit.
+ * (le client pilote la camera, voir {@code BossRevealClient}) ; le sol tremble 3 s au centre de la salle, puis le boss surgit.
  */
 @EventBusSubscriber(modid = MMORPG.MODID)
 public final class BossReveal {
-    /** Duree totale en ticks : 3 s de rituel + 3,2 s d'apparition. */
+    /** Duree totale en ticks : 3 s de tremblement + 3,2 s d'apparition. */
     public static final int TICKS = 124;
     private record Lock(long until, Vec3 pos) {
     }
@@ -50,15 +50,15 @@ public final class BossReveal {
         LOCKED.remove(p.getUUID());
     }
 
-    /** Lance la scene pour les joueurs proches de l'autel si celui-ci se trouve dans l'antre d'un donjon. */
-    public static void play(ServerLevel level, BlockPos altar) {
-        var zone = ZoneManager.zoneAt(level, altar);
+    /** Lance la scene pour les joueurs proches du centre de la salle si celui-ci se trouve dans l'antre d'un donjon. */
+    public static void play(ServerLevel level, BlockPos center) {
+        var zone = ZoneManager.zoneAt(level, center);
         if (zone == null || !zone.boss()) return;
         for (ServerPlayer p : level.players()) {
-            if (!p.isAlive() || p.isSpectator() || p.distanceToSqr(altar.getX() + 0.5, altar.getY(), altar.getZ() + 0.5) > 40 * 40) continue;
+            if (!p.isAlive() || p.isSpectator() || p.distanceToSqr(center.getX() + 0.5, center.getY(), center.getZ() + 0.5) > 40 * 40) continue;
             p.stopRiding();
             LOCKED.put(p.getUUID(), new Lock(level.getGameTime() + TICKS + 10, p.position()));
-            Net.toPlayer(p, new Payloads.BossReveal(altar.getX(), altar.getY(), altar.getZ(), TICKS));
+            Net.toPlayer(p, new Payloads.BossReveal(center.getX(), center.getY(), center.getZ(), TICKS));
         }
     }
 

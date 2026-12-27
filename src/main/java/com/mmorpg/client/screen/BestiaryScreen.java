@@ -160,7 +160,7 @@ public class BestiaryScreen extends MenuScreen {
         ty += 11;
         g.text(font, font.plainSubstrByWidth("Attaque : " + Ui.fmt(t.getFloatOr("atk", 0)) + (min == max ? "" : " → " + Ui.fmt(t.getFloatOr("atkMax", 0))), textW), dx + 8, ty, 0xFFFFA050, false);
         ty += 11;
-        String origin = boss ? "Invocation : Autel d'Invocation" : t.getBooleanOr("spawns", false) ? "Apparaît naturellement dans le monde" : "N'apparaît pas naturellement";
+        String origin = boss ? "Apparaît dans l'antre de son donjon" : t.getBooleanOr("spawns", false) ? "Apparaît naturellement dans le monde" : "N'apparaît pas naturellement";
         ty += Ui.wrap(g, origin, dx + 8, ty, textW, Ui.MUTED) + 1;
         int kills = ClientData.DATA.kills.getOrDefault(selected, 0);
         g.text(font, font.plainSubstrByWidth("Vaincus : " + kills, textW), dx + 8, ty, Ui.GREEN, false);

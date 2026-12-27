@@ -36,7 +36,7 @@ public final class ArenaEvents {
     /** Delai (ticks) entre l'entree dans l'arene et le reveil du boss : le temps de decouvrir la salle. */
     private static final int WAKE_DELAY = 70;
 
-    /** Le boss se reveille tout seul quand un joueur entre au fond de son antre (rituel de l'autel), au niveau du donjon et de sa difficulte. */
+    /** Le boss se reveille tout seul quand un joueur entre au fond de son antre (il surgit du sol, sans autel), au niveau du donjon et de sa difficulte. */
     @net.neoforged.bus.api.SubscribeEvent
     public static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         var server = event.getServer();
@@ -54,21 +54,21 @@ public final class ArenaEvents {
                 var spec = TrialManager.spec(trials.getFirst());
                 if (spec == null) continue;
                 var meta = Blueprint.of(type).meta;
-                BlockPos altar = Blueprint.at(TrialManager.origin(trials.getFirst(), spec), meta.altar);
+                BlockPos center = Blueprint.at(TrialManager.origin(trials.getFirst(), spec), meta.altar);
                 // au fond de la salle (pas sur le seuil) et a son etage : une crypte peut passer dessous
-                if (Math.hypot(p.getX() - altar.getX() - 0.5, p.getZ() - altar.getZ() - 0.5) > meta.arena[3] - 5 || p.getY() < altar.getY() - 2 || p.getY() > altar.getY() + 14) continue;
+                if (Math.hypot(p.getX() - center.getX() - 0.5, p.getZ() - center.getZ() - 0.5) > meta.arena[3] - 5 || p.getY() < center.getY() - 2 || p.getY() > center.getY() + 14) continue;
                 long now = level.getGameTime();
                 long since = DWELL.computeIfAbsent(group, k -> now);
                 if (now - since < WAKE_DELAY) continue;
-                var slot = InstanceManager.slotAt(server, level, altar.getX(), altar.getZ());
+                var slot = InstanceManager.slotAt(server, level, center.getX(), center.getZ());
                 if (slot != null && InstanceManager.isSetup(slot.pool)) continue;
                 var run = slot == null ? null : DungeonRun.find(server, slot);
                 SUMMONED.add(group);
                 DWELL.remove(group);
                 if (run != null && run.done) continue;                                    // deja vaincu avant un redemarrage
                 int level2 = type.level + (slot == null ? 0 : 5 * InstanceManager.difficultyOf(slot.pool));
-                com.mmorpg.MMORPG.LOGGER.info("[MMORPG] Boss de {} : reveil automatique (autel {})", group, altar.toShortString());
-                com.mmorpg.entity.boss.BossManager.summon(level, altar, type.boss, p, level2);
+                com.mmorpg.MMORPG.LOGGER.info("[MMORPG] Boss de {} : apparition au centre de la salle ({})", group, center.toShortString());
+                com.mmorpg.entity.boss.BossManager.emerge(level, center, type.boss, level2);
             }
         }
     }
@@ -93,13 +93,13 @@ public final class ArenaEvents {
         }
     }
 
-    /** Debut du combat (invocation) dans l'antre d'un donjon : annonce de la phase I. @return vrai si l'annonce a ete faite */
+    /** Debut du combat (apparition) dans l'antre d'un donjon : annonce de la phase I. @return vrai si l'annonce a ete faite */
     public static boolean begin(ServerLevel level, Mob boss, String displayName, int bossLevel, String summoner) {
         var zone = ZoneManager.zoneAt(level, boss.blockPosition());
         if (zone == null || !zone.boss()) return false;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(boss) < 64 * 64) {
-                Net.toPlayer(p, new Payloads.AreaEntry(displayName.toUpperCase(java.util.Locale.ROOT), "Niveau " + bossLevel + " — invoqué par " + summoner,
+                Net.toPlayer(p, new Payloads.AreaEntry(displayName.toUpperCase(java.util.Locale.ROOT), "Niveau " + bossLevel + (summoner.isEmpty() ? "" : " — invoqué par " + summoner),
                         Payloads.AreaEntry.PHASE, 0xFF5A3C, "1"));
             }
         }
