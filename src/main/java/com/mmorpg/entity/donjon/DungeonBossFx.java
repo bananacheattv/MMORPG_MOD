@@ -111,6 +111,60 @@ public final class DungeonBossFx {
                     }
                 }
             }
+            case DungeonHazardEntity.MYC_VESSE -> {
+                // annonce : spores qui montent du rond de sorciere ; apres l'impact, volute de spores
+                if (t < d && r.nextInt(3) == 0) {
+                    level.addParticle(p(GLINT, MycorhizeEntity.GLOW), h.getX() + j(r, rad * 1.4), h.getY() + 0.1, h.getZ() + j(r, rad * 1.4), 0, 0.03, 0);
+                }
+                if (t > d && t < d + 16) {
+                    level.addParticle(p(DUST, MycorhizeEntity.SPORE), h.getX() + j(r, 1.8), h.getY() + 0.3 + r.nextDouble(), h.getZ() + j(r, 1.8), 0, 0.03, 0);
+                }
+            }
+            case DungeonHazardEntity.MYC_NUAGE -> {
+                if (t < h.life() - 10 && r.nextInt(2) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                    level.addParticle(p(DUST, MycorhizeEntity.SPORE), h.getX() + Math.cos(a) * k, h.getY() + 0.2 + r.nextDouble() * 1.4,
+                            h.getZ() + Math.sin(a) * k, j(r, 0.01), 0.008, j(r, 0.01));
+                }
+                if (r.nextInt(6) == 0) {
+                    level.addParticle(net.minecraft.core.particles.ParticleTypes.SPORE_BLOSSOM_AIR, h.getX() + j(r, rad), h.getY() + 0.5 + r.nextDouble(),
+                            h.getZ() + j(r, rad), 0, 0, 0);
+                }
+            }
+            case DungeonHazardEntity.MYC_RACINES -> {
+                int n = Math.min(h.lineCount(), t - d);
+                if (n > 0 && r.nextInt(2) == 0) {
+                    Vec3 q = h.linePoint(r.nextInt(n));
+                    level.addParticle(p(GLINT, MycorhizeEntity.GLOW), q.x + j(r, 0.6), q.y + 0.3 + r.nextDouble() * 1.2, q.z + j(r, 0.6), 0, 0.02, 0);
+                }
+            }
+            case DungeonHazardEntity.MYC_ONDE -> {
+                if (t <= d) {
+                    double rr = rad * t / (double) Math.max(1, d);
+                    for (int i = 0; i < 3; i++) {
+                        double a = r.nextDouble() * Math.PI * 2;
+                        level.addParticle(p(SPARK, MycorhizeEntity.PALE), h.getX() + Math.cos(a) * rr, h.getY() + 0.25 + r.nextDouble() * 0.4,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.01, 0);
+                        if (i == 0) level.addParticle(p(DUST, MycorhizeEntity.SPORE), h.getX() + Math.cos(a) * rr, h.getY() + 0.3,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.04, 0);
+                    }
+                }
+            }
+            case DungeonHazardEntity.MYC_TERTRE -> {
+                if (t < 8) {
+                    for (int i = 0; i < 4; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, k = r.nextDouble() * rad;
+                        level.addParticle(p(SHARD, MycorhizeEntity.EARTH), h.getX() + Math.cos(a) * k, h.getY() + 0.3, h.getZ() + Math.sin(a) * k,
+                                0, 0.12, 0);
+                    }
+                }
+            }
+            case DungeonHazardEntity.MYC_FILAMENTS -> {
+                if (t < h.life() - 15 && r.nextInt(3) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = r.nextDouble() * rad;
+                    level.addParticle(p(GLINT, MycorhizeEntity.GLOW), h.getX() + Math.cos(a) * k, h.getY() + 0.1, h.getZ() + Math.sin(a) * k, 0, 0.02, 0);
+                }
+            }
             default -> {
             }
         }
@@ -131,6 +185,53 @@ public final class DungeonBossFx {
     }
 
     // ---------------------------------------------------------------------------------------------- Morvran
+
+    static void mycorhizeTick(MycorhizeEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il se fletrit : spores qui s'echappent, la lueur s'eteint, la terre le reprend
+            if (t % 2 == 0) {
+                level.addParticle(p(DUST, MycorhizeEntity.SPORE), m.getX() + j(r, 2.4), m.getY() + 0.5 + r.nextDouble() * 3, m.getZ() + j(r, 2.4), 0, 0.03, 0);
+                level.addParticle(p(GLINT, MycorhizeEntity.GLOW), m.getX() + j(r, 1.8), m.getY() + 0.5 + r.nextDouble() * 2, m.getZ() + j(r, 1.8), 0, 0.03, 0);
+            }
+            if (m.deathTime > 30 && t % 3 == 0) {
+                level.addParticle(p(SHARD, MycorhizeEntity.EARTH), m.getX() + j(r, 2.4), m.getY() + 0.3, m.getZ() + j(r, 2.4), 0, 0.1, 0);
+            }
+            return;
+        }
+        if (m.isInvisible()) {
+            if (t % 2 == 0) level.addParticle(p(SHARD, MycorhizeEntity.EARTH), m.getX() + j(r, 1.6), m.getY() + 0.2, m.getZ() + j(r, 1.6), 0, 0.1, 0);
+            return;
+        }
+        // spores qui tombent du bord du chapeau, lueurs des taches, Coeur qui palpite, filaments a ses pieds
+        if (t % 3 == 0) {
+            Vec3 c = m.capRim(1.0F, r.nextDouble() * Math.PI * 2);
+            level.addParticle(p(DUST, MycorhizeEntity.SPORE), c.x, c.y - 0.1, c.z, j(r, 0.01), -0.02, j(r, 0.01));
+        }
+        if (t % 7 == 0) {
+            level.addParticle(p(GLINT, MycorhizeEntity.GLOW), m.getX() + j(r, 2.4), m.getY() + 3.4 + r.nextDouble() * 0.4, m.getZ() + j(r, 2.4), 0, 0.02, 0);
+        }
+        if (t % 9 == 0) {
+            Vec3 c = m.heart(1.0F);
+            level.addParticle(p(SPARK, MycorhizeEntity.HEART), c.x + j(r, 0.4), c.y + j(r, 0.4), c.z + j(r, 0.4), 0, 0, 0);
+        }
+        if (t % 6 == 0) {
+            level.addParticle(p(GLINT, MycorhizeEntity.GLOW), m.getX() + j(r, 2.6), m.getY() + 0.08, m.getZ() + j(r, 2.6), 0, 0.006, 0);
+        }
+        if (m.blooming() && t % 2 == 0) {
+            double a = t * 0.23 + r.nextDouble() * 0.3, rr = 2.0;
+            level.addParticle(p(GLINT, MycorhizeEntity.GLOW), m.getX() + Math.cos(a) * rr, m.getY() + 0.3 + r.nextDouble() * 3.6, m.getZ() + Math.sin(a) * rr, 0, 0.02, 0);
+            level.addParticle(p(DUST, MycorhizeEntity.SPORE), m.getX() + j(r, 5), m.getY() + 3.5 + r.nextDouble(), m.getZ() + j(r, 5), 0, -0.02, 0);
+        }
+        if (m.clientAttack() == MycorhizeAnims.VESSES && t % 2 == 0) {
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 c = m.sac(1.0F, s);
+                level.addParticle(p(DUST, MycorhizeEntity.SPORE), c.x + j(r, 0.3), c.y + 0.2, c.z + j(r, 0.3), 0, 0.03, 0);
+            }
+        }
+    }
 
     static void morvranTick(MorvranEntity m) {
         Level level = m.level();

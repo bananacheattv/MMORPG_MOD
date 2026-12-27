@@ -48,6 +48,9 @@ public class DungeonHazardEntity extends Entity {
     /** Aspects de Morvran : boulet du vaisseau fantome (impact), lame de fond (onde), flaque d'eau noire, nappe de brume,
      *  eclaboussure fendue (ancre qui frappe le pont). */
     public static final int GAL_BOULET = 4, GAL_VAGUE = 5, GAL_FLAQUE = 6, GAL_BRUME = 7, GAL_FRACAS = 8;
+    /** Aspects de Mycorhize : ligne de racines qui jaillissent, vesse-de-loup lancee (impact), nuage de spores (flaque), onde de
+     *  mycelium, terre qui creve (impact : il jaillit dessous), filaments luisants au sol. */
+    public static final int MYC_RACINES = 9, MYC_VESSE = 10, MYC_NUAGE = 11, MYC_ONDE = 12, MYC_TERTRE = 13, MYC_FILAMENTS = 14;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);
@@ -187,6 +190,7 @@ public class DungeonHazardEntity extends Entity {
                     for (LivingEntity e : victims(level, radius(), 1.5)) {
                         hurt(e, damageMult);
                         e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 1), this);
+                        if (style() == MYC_NUAGE) e.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0), this);
                     }
                 }
             }

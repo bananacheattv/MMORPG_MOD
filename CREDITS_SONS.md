@@ -541,3 +541,16 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « 2022-02-06 wood creak 2.wav » par sit_walk : https://freesound.org/people/sit_walk/sounds/618084/
 - « Frankenstein groan 01 » par TllDrkStrngr : https://freesound.org/people/TllDrkStrngr/sounds/594010/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
+- « bellows.wav » par lensson : https://freesound.org/people/lensson/sounds/368498/
+- « Falling In Dirt.wav » par FocusBay : https://freesound.org/people/FocusBay/sounds/210867/
+- « groan.aiff » par SoundCollectah : https://freesound.org/people/SoundCollectah/sounds/108927/
+- « Deep Groan 3.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/345734/
+- « Monster Moan Groan Growl.mp3 » par SnowFightStudios : https://freesound.org/people/SnowFightStudios/sounds/643766/
+- « ECG real human heartbeat » par unfa : https://freesound.org/people/unfa/sounds/860298/
+- « Steam.wav » par SukritSen : https://freesound.org/people/SukritSen/sounds/398077/
+- « Pulling roots.wav » par Elandre01 : https://freesound.org/people/Elandre01/sounds/594401/
+- « Cracking Earthquake (cracking soil, cracking stone) » par uagadugu : https://freesound.org/people/uagadugu/sounds/222521/
+- « Digging.wav » par prozaciswack : https://freesound.org/people/prozaciswack/sounds/82722/
+- « Swamp Gas.mp3 » par Yin_Yang_Jake007 : https://freesound.org/people/Yin_Yang_Jake007/sounds/411887/
+- « mutliple bubbles bursting » par florianreichelt : https://freesound.org/people/florianreichelt/sounds/683100/
+- « Crack of branch 3.wav » par deleted_user_2104797 : https://freesound.org/people/deleted_user_2104797/sounds/164472/

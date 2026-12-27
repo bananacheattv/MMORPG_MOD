@@ -170,6 +170,14 @@ public final class DefaultMobs {
         drop(capitaine, "pierre_amelioration", 1.0, 2, 4);
         capitaine.abilities.put("leashRadius", 16.0);
         m.put("morvran", capitaine);
+        // Mycorhize, le Coeur du Mycelium : boss de la Grotte Mycelienne (floraison : bulbes a spores a briser)
+        MobConfig mycelium = boss(22, 2300, 290, 18, 4.0, 2.9, 0.23, 1.0);
+        mycelium.displayName = "Mycorhize, le Cœur du Mycélium";
+        drop(mycelium, "cristal_arcanique", 0.7, 1, 2);
+        drop(mycelium, "piece_or", 1.0, 32, 64);
+        drop(mycelium, "pierre_amelioration", 1.0, 2, 4);
+        mycelium.abilities.put("leashRadius", 16.0);
+        m.put("mycorhize", mycelium);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

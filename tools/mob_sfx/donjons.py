@@ -276,4 +276,156 @@ def morvran(rng):
     write(m, 'ambiance2', layer((0, lp(T('gal_wood_creak', 618084, 0.2, 1.4, -2, 0.05, 0.4), 2500), 0), (0.3, lp(groan(0.6, -2, 754441), 1500), -16)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran}
+# ------------------------------------------------------------------------------------------------ briques Mycorhize
+# Mycorhize, le Coeur du Mycelium (Grotte Mycelienne) : vraie terre et vraie boue (chutes lourdes dans la terre, pas dans la
+# boue, creusage, sol qui craque), vrai bois qui craque et vraies racines arrachees, vraie chair qui se dechire et vrais
+# bruits mouilles (squelch, bulles qui eclatent), vrai jet de vapeur pour le souffle de spores, vrai coeur humain pour le Coeur
+# du Mycelium, et pour la voix un vrai gemissement grave et une vraie respiration roque (une bete vegetale, pas un synthe).
+
+def thud(st=0.0, d=0.9):
+    return T('myc_dirt', 504626, 0.0, d, st, 0.002, 0.3)                 # vraie chute tres lourde dans la terre
+
+
+def dirt(st=0.0, d=1.2):
+    return T('myc_dirt', 210867, 0.0, d, st, 0.003, 0.4)                 # vraie terre qui retombe
+
+
+def clod(st=0.0, d=0.5):
+    return T('myc_dirt', 319229, 0.0, d, st, 0.002, 0.15)                # vraie motte qui tombe
+
+
+def crack(v=0, st=0.0, d=0.8):
+    sid = [501303, 378292, 501302][v % 3]
+    return T('myc_wood_crack', sid, 0.0, d, st, 0.002, 0.25)             # vrai bois qui craque
+
+
+def snap(st=0.0, d=0.45):
+    return T('myc_wood_crack', 164472, 0.0, d, st, 0.001, 0.15)          # vraie branche qui casse
+
+
+def uproot(st=0.0, d=1.0):
+    return T('myc_roots', 594401, 0.0, d, st, 0.01, 0.3)                 # vraies racines arrachees
+
+
+def dig(d=1.5, st=-1.0, t=0.5):
+    return T('myc_rumble', 82722, t, d, st, 0.03, 0.5)                   # vraie terre qu'on creuse
+
+
+def quake2(d=1.5, st=-2.0, t=1.0):
+    return lp(T('myc_rumble', 222521, t, d, st, 0.05, 0.6), 1500)        # vrai sol qui craque (seisme)
+
+
+def squelch(v=0, st=0.0, d=0.6):
+    sid = [649982, 734836, 536765][v % 3]
+    return T('myc_squelch', sid, 0.0, d, st, 0.002, 0.2)                 # vrai bruit mouille
+
+
+def tear(v=0, st=0.0, d=0.9):
+    sid = [704771, 30931, 762900][v % 3]
+    return T('myc_flesh', sid, 0.0, d, st, 0.003, 0.3)                   # vraie chair qui se dechire
+
+
+def plop(st=0.0, d=0.8):
+    return T('myc_wet_pop', 683100, 0.0, d, st, 0.002, 0.25)             # vraies bulles qui eclatent
+
+
+def hiss(st=0.0, d=1.2):
+    return T('myc_hiss', 234782, 0.0, d, st, 0.01, 0.4)                  # vrai jet de vapeur
+
+
+def steam(st=0.0, d=2.0, t=0.5):
+    return T('myc_hiss', 398077, t, d, st, 0.05, 0.6)
+
+
+def bellows(st=0.0, d=1.2, t=0.5):
+    return T('myc_bellows', 368498, t, d, st, 0.05, 0.4)                 # vrai soufflet
+
+
+def beat(st=-2.0, d=1.2, t=2.85):
+    return lowshelf(T('myc_heartbeat', 860298, t, d, st, 0.01, 0.3), 120, 6)   # vrai coeur qui bat
+
+
+def swamp(d=1.5, st=-1.0, t=2.0):
+    return T('myc_swamp', 411887, t, d, st, 0.05, 0.5)                   # vraie vase qui bouillonne
+
+
+def groan2(d=1.6, st=-1.0):
+    return loudest('myc_groan', 345734, d, st, 0.02, 0.35)               # vrai gemissement grave : la voix de la bete
+
+
+def breath(d=1.2, st=-1.0):
+    return loudest('myc_groan', 643766, d, st, 0.03, 0.35)               # vraie respiration roque
+
+
+def croak(d=0.8, st=0.0):
+    return loudest('myc_groan', 108927, d, st, 0.01, 0.25)
+
+
+def mycorhize(rng):
+    m = 'mycorhize'
+    # eveil (2,6 s) : la terre craque et se souleve, les racines s'arrachent, il creve le sol
+    write(m, 'eveil', layer((0, quake2(2.6, -2, 2.0), 0), (0.3, dig(1.8, -2), -4), (1.0, uproot(-2, 1.0), -4), (1.7, thud(-3, 0.9), -2)), 'charge')
+
+    # rugissement (2) : vrai gemissement grave, souffle roque dessous
+    write(m, 'rugissement1', layer((0, groan2(1.8, -1), 0), (0.05, lp(breath(1.4, -1), 2500), -9)), 'voix')
+    write(m, 'rugissement2', layer((0, groan2(1.5, -0.5), 0), (0.1, lp(swamp(1.2, -2, 4.0), 2500), -12)), 'voix')
+
+    # massue : la masse s'abat dans la terre (impact a 0), mottes, bois qui craque
+    write(m, 'massue', layer((0, lowshelf(thud(-2, 0.8), 110, 5), 0), (0.0, dirt(-1, 1.0), -5), (0.02, crack(1, -2, 0.6), -9)), 'attaque')
+
+    # spores (1,5 s) : souffle de vapeur et soufflet, respiration roque
+    write(m, 'spores', layer((0, swell(hiss(-3, 1.4), 0.3), 0), (0.0, bellows(-2, 1.3), -6), (0.0, lp(breath(1.0, -2), 2500), -8)), 'attaque')
+
+    # racines : les racines s'arrachent du sol, le bois craque
+    write(m, 'racines', layer((0, uproot(-1, 1.1), 0), (0.05, crack(0, -2, 0.9), -4), (0.0, dig(1.0, -2, 2.0), -8)), 'attaque')
+
+    # racine (3) : une racine creve le sol
+    write(m, 'racine1', layer((0, snap(-2, 0.4), 0), (0.0, clod(-1, 0.4), -6)), 'impact')
+    write(m, 'racine2', layer((0, crack(2, -1, 0.5), 0), (0.0, clod(1, 0.4), -6)), 'impact')
+    write(m, 'racine3', layer((0, snap(0, 0.4), 0), (0.02, clod(-3, 0.4), -5)), 'impact')
+
+    # vesses : les vesses-de-loup se gonflent (mouille, soufflet)
+    write(m, 'vesses', layer((0, squelch(0, -2, 0.7), 0), (0.2, bellows(-1, 0.9, 1.5), -4), (0.6, squelch(2, -1, 0.5), -6)), 'attaque')
+
+    # vesse (3) : une vesse eclate en bouffee de spores
+    write(m, 'vesse1', layer((0, plop(-2, 0.6), 0), (0.0, hiss(-1, 0.7), -4), (0.0, squelch(1, -3, 0.4), -8)), 'impact')
+    write(m, 'vesse2', layer((0, squelch(0, -1, 0.5), 0), (0.0, hiss(0, 0.6), -5)), 'impact')
+    write(m, 'vesse3', layer((0, plop(0, 0.6), 0), (0.0, hiss(1, 0.6), -5), (0.0, clod(-2, 0.4), -10)), 'impact')
+
+    # onde (2 s) : le Coeur bat un grand coup, le sol craque en onde
+    write(m, 'onde', layer((0, beat(-3, 1.2), 0), (0.0, quake2(2.0, -2, 4.0), -2), (0.05, dirt(-2, 1.0), -6)), 'attaque')
+
+    # enfouir : il s'enfonce (terre creusee, chair qui se tord, mouille)
+    write(m, 'enfouir', layer((0, dig(1.6, -2, 1.5), 0), (0.0, tear(0, -3, 1.0), -6), (0.3, squelch(0, -3, 0.6), -8)), 'charge')
+
+    # jaillit : il creve le sol sous la cible : bois qui craque, terre qui gicle, grognement
+    write(m, 'jaillit', layer((0, crack(1, -2, 0.8), 0), (0.0, dirt(-1, 1.1), -2), (0.05, groan2(0.9, 0), -6)), 'attaque')
+
+    # floraison (2,6 s) : le Coeur bat fort, la vase bouillonne, la bete gemit
+    write(m, 'floraison', layer((0, beat(-2, 1.2), 0), (0.75, beat(-2, 1.2, 3.7), -1), (0.2, swamp(2.2, -1, 5.0), -8), (0.5, lp(groan2(1.6, -2), 1800), -10)), 'charge')
+
+    # bulbe_brise : un bulbe eclate (chair dechiree, bulles, jet)
+    write(m, 'bulbe_brise', layer((0, tear(1, -1, 0.7), 0), (0.0, plop(-1, 0.8), -3), (0.02, hiss(-2, 0.9), -6)), 'impact')
+
+    # sporee (3 s) : la grande sporee : longue vapeur, soufflet, sol qui gronde
+    write(m, 'sporee', layer((0, swell(steam(-3, 2.8), 0.6), 0), (0.0, bellows(-3, 2.0, 0.2), -6), (0.2, quake2(2.6, -2, 7.0), -4)), 'impact')
+
+    # pas (4) : vraies fenetres d'une marche dans la boue, appuyees (souches lourdes)
+    for v, (sid, t, st) in enumerate([(488069, 3.45, -3), (488068, 4.15, -3.5), (488068, 3.4, -2.5), (488068, 2.75, -3)]):
+        x = layer((0, lowshelf(T('myc_mud_steps', sid, t, 0.45, st, 0.003, 0.12), 110, 5), 0), (0.0, lp(clod(st - 1, 0.35), 1500), -10))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # cri (2) : gemissement de douleur
+    write(m, 'cri1', layer((0, croak(0.8, -1), 0), (0.02, squelch(1, -2, 0.4), -12)), 'voix')
+    write(m, 'cri2', layer((0, breath(0.9, 0), 0), (0.0, snap(-3, 0.3), -14)), 'voix')
+
+    # mort (3,6 s) : longue plainte, il se fletrit (bois qui craque), s'effondre dans la terre
+    x = layer((0, groan2(1.8, -1.5), 0), (1.2, crack(1, -3, 1.0), -4), (1.5, thud(-4, 0.9), -2), (1.7, dirt(-3, 1.4), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : la vase gargouille, le bois craque doucement
+    write(m, 'ambiance1', layer((0, lp(swamp(1.8, -2, 6.0), 2200), 0), (0.6, lp(crack(0, -4, 0.6), 2500), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(breath(1.4, -3), 1800), 0), (0.3, lp(swamp(1.2, -3, 1.0), 2200), -10)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize}

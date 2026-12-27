@@ -40,6 +40,8 @@ THEMES = {
                     orn='cristaux', portrait=('boss_donjons', 'geodrax', 345, 6, 3.0, (0.36, 0.56, 0.62)), sky='#2a1248'),
     'morvran': dict(rim=('#0a1216', '#2a3a40', '#8a6a2a', '#e8c878'), gem='#5cdcda', plate='#061014', bar=('#06343a', '#1a9aa0', '#b4fff6'),
                     orn='cordage', portrait=('boss_donjons', 'morvran', 340, 6, 3.4, (0.5, 0.2, 0.62)), sky='#0a2a30'),
+    'mycorhize': dict(rim=('#140e0a', '#3c2a1a', '#6a5a44', '#c8e070'), gem='#a2e44e', plate='#0a0e0c', bar=('#28480c', '#6abb2c', '#dcff9a'),
+                      orn='champignons', portrait=('boss_donjons', 'mycorhize', 340, 2, 3.0, (0.5, 0.25, 0.74)), sky='#1a1030'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
                                    bar=('#2e4a0e', '#6aa020', '#c8f070'), orn='rivets',
                                    portrait=('famille_gobelin', 'gobelin_chef_de_guerre', 340, 4, 8.0, (0.55, 0.2, 0.45)), sky='#1c2a10'),
@@ -243,6 +245,27 @@ def ornament(im, th, rim, gem, rnd):
         for (bx, by, ang) in ((575, 8, -60), (590, 70, 10), (100, 6, -120)):
             a = math.radians(ang)
             prism(d, bx, by, a, 18, 5, hexc('#e8dcc0'), rim[0])          # defenses
+    elif o == 'champignons':
+        # petits champignons a chapeau bleu-vert tachete qui poussent sur le bord, filaments de mycelium qui pendent dessous
+        stem, stem_d = hexc('#cbbea2'), hexc('#5e5042')
+        cap, cap_d, cap_l = hexc('#1f5e6a'), hexc('#0f1d2e'), hexc('#45a49a')
+        gill = hexc('#7c3aa4')
+        for (x, h, r) in ((132, 4, 5), (143, 3, 4), (238, 5, 6), (249, 3, 4), (360, 4, 5), (470, 5, 6), (482, 3, 4), (562, 4, 5), (576, 6, 6)):
+            y = 13
+            d.rectangle([S(x - 1.6), S(y - h), S(x + 1.6), S(y + 1)], fill=stem, outline=stem_d)
+            d.rectangle([S(x - r + 1), S(y - h - 1), S(x + r - 1), S(y - h + 0.6)], fill=gill)
+            d.pieslice([S(x - r), S(y - h - r * 0.9), S(x + r), S(y - h + r * 0.9)], 180, 360, fill=cap, outline=cap_d)
+            d.arc([S(x - r + 1.5), S(y - h - r * 0.7), S(x + r - 1.5), S(y - h + r * 0.7)], 200, 260, fill=cap_l, width=S(1))
+            for k in range(2 if r > 6 else 1):
+                sx, sy = x + rnd.uniform(-r * 0.5, r * 0.5), y - h - rnd.uniform(1.5, r * 0.6)
+                d.ellipse([S(sx - 1.1), S(sy - 1.1), S(sx + 1.1), S(sy + 1.1)], fill=gem)
+        thread = hexc('#d4cede', 170)
+        for k in range(10):
+            x = 150 + k * 44 + rnd.uniform(-10, 10)
+            ln = rnd.uniform(6, 16)
+            pts = [(x + math.sin(t * 2.0 + k) * 1.6, 103 + t * ln) for t in [i / 8 for i in range(9)]]
+            d.line([(S(px), S(py)) for px, py in pts], fill=thread, width=S(1))
+            d.ellipse([S(pts[-1][0] - 1.4), S(pts[-1][1] - 1.4), S(pts[-1][0] + 1.4), S(pts[-1][1] + 1.4)], fill=gem[:3] + (200,))
     elif o == 'cordage':
         # vrai cordage de navire tresse le long de la plaque, rivets de laiton, algues qui pendent, ancre a l'extremite
         hemp, hemp_d, hemp_l = hexc('#8a7450'), hexc('#3e3020'), hexc('#c8b088')

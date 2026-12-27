@@ -5,6 +5,7 @@ import com.mmorpg.client.fx.FxDraw;
 import com.mmorpg.entity.donjon.DungeonHazardEntity;
 import com.mmorpg.entity.donjon.GeodraxEntity;
 import com.mmorpg.entity.donjon.MorvranEntity;
+import com.mmorpg.entity.donjon.MycorhizeEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -34,6 +35,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             GEO_SPIKE = tex("geodrax/pointe"), GEO_WAVE = tex("geodrax/onde"), GEO_CRACKS = tex("geodrax/fissures");
     private static final Identifier GAL_BALL = tex("morvran/boulet"), GAL_TARGET = tex("morvran/cercle_canon"), GAL_FOAM = tex("morvran/ecume"),
             GAL_POOL = tex("morvran/flaque"), GAL_SPLASH = tex("morvran/eclaboussure");
+    private static final Identifier MYC_ROOT = tex("mycorhize/racine"), MYC_PUFF = tex("mycorhize/vesse"), MYC_TARGET = tex("mycorhize/cercle_spore"),
+            MYC_CLOUD = tex("mycorhize/nuage"), MYC_PULSE = tex("mycorhize/onde"), MYC_THREADS = tex("mycorhize/filaments"),
+            MYC_EARTH = tex("mycorhize/terre");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -83,6 +87,12 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.GAL_FLAQUE -> pool(s, ps, out);
             case DungeonHazardEntity.GAL_BRUME -> mist(s, ps, out, camera.orientation);
             case DungeonHazardEntity.GAL_FRACAS -> cracks(s, ps, out, GAL_SPLASH, MorvranEntity.GHOST, MorvranEntity.PALE);
+            case DungeonHazardEntity.MYC_RACINES -> roots(s, ps, out);
+            case DungeonHazardEntity.MYC_VESSE -> puffball(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.MYC_NUAGE -> sporeCloud(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.MYC_ONDE -> pulse(s, ps, out);
+            case DungeonHazardEntity.MYC_TERTRE -> mound(s, ps, out);
+            case DungeonHazardEntity.MYC_FILAMENTS -> threads(s, ps, out);
             default -> {
             }
         }
@@ -297,6 +307,168 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
                 FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, size, a + t * 0.02F,
                         FxDraw.colA(MorvranEntity.MIST, (0.22F + 0.12F * rnd.nextFloat()) * fade * open));
             }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ Mycorhize
+
+    /** Racines : souches noueuses qui crevent le sol l'une apres l'autre, motte de terre et lueur verte a leur pied. */
+    private void roots(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        int n = Math.max(1, (int) (s.radius / DungeonHazardEntity.LINE_STEP));
+        Random rnd = new Random(s.seed * 23L);
+        float fadeAll = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_ROOT), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float side = (rnd.nextFloat() - 0.5F) * 0.9F, hgt = 1.0F + rnd.nextFloat() * 0.9F + Math.min(i, 8) * 0.05F;
+                float w = 0.22F + rnd.nextFloat() * 0.12F, lean = (rnd.nextFloat() - 0.5F) * 0.9F, rot = rnd.nextFloat() * Mth.PI;
+                float up = t - s.delay - i;
+                float k = up < 0 ? 0 : up < 2 ? FxDraw.ease(up / 2.0F) * 1.15F : up < 3 ? 1.15F - 0.15F * (up - 2) : 1.0F;
+                k *= Mth.clamp((s.life - 10 - t) / 10.0F + 1.0F, 0.0F, 1.0F);
+                if (k <= 0) continue;
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                float x = dx * dd - dz * side, z = dz * dd + dx * side;
+                crossed(b, p, x, z, -0.2F, hgt * k - 0.2F, w, rot, lean * k, 0xFFFFFFFF);
+                if (rnd.nextFloat() < 0.5F) crossed(b, p, x + dz * 0.35F, z - dx * 0.35F, -0.2F, hgt * 0.55F * k - 0.2F, w * 0.7F, rot + 1.0F, -lean * k, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_EARTH), (p, b) -> {
+            int risen = Math.min(n, (int) (t - s.delay));
+            for (int i = 0; i < risen; i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                FxDraw.ground(b, p, dx * dd, 0.03F + (i % 3) * 0.002F, dz * dd, 0.75F, i * 1.3F, FxDraw.colA(0xFFFFFF, 0.9F * fadeAll));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            int risen = Math.min(n, (int) (t - s.delay));
+            for (int i = 0; i < risen; i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                float fresh = Mth.clamp(1.0F - (t - s.delay - i) / 10.0F, 0.0F, 1.0F);
+                FxDraw.ground(b, p, dx * dd, 0.05F, dz * dd, 0.8F, 0, FxDraw.col(MycorhizeEntity.GLOW, (0.2F + 0.45F * fresh) * fadeAll));
+            }
+            float head = Mth.clamp(t - s.delay, 0, n);
+            for (int i = (int) head; i < Math.min(n, head + 4); i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                FxDraw.ground(b, p, dx * dd, 0.04F, dz * dd, 0.5F, 0, FxDraw.col(MycorhizeEntity.PALE, 0.25F * (1 - (i - head) / 4.0F)));
+            }
+        });
+    }
+
+    /** Vesse-de-loup : rond de sorciere qui tourne et clignote, ombre qui grossit ; la vesse tombe en cloche les 14 derniers
+     *  ticks en tournoyant, puis eclate (bouffee de spores, terre). */
+    private void puffball(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(MYC_TARGET), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(MycorhizeEntity.GLOW, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.6F * warn), -t * 0.05F, FxDraw.col(MycorhizeEntity.PALE, 0.3F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fly = d - 14;
+            if (t >= fly) {
+                float k = Mth.clamp((t - fly) / 14.0F, 0.0F, 1.0F);
+                float rot = (s.seed % 8) * 0.785F;
+                float dx = Mth.cos(rot) * 6.0F * (1 - k), dz = Mth.sin(rot) * 6.0F * (1 - k);
+                float y = 0.35F + 4.0F * Mth.sin((1 - k) * Mth.PI * 0.5F + k * 0.0F) * (1 - k) * 2.2F;
+                out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+                    for (int i = 1; i <= 3; i++) {
+                        float k2 = Math.max(0.0F, k - 0.06F * i);
+                        float px = Mth.cos(rot) * 6.0F * (1 - k2), pz = Mth.sin(rot) * 6.0F * (1 - k2);
+                        float py = 0.35F + 4.0F * Mth.sin((1 - k2) * Mth.PI * 0.5F) * (1 - k2) * 2.2F;
+                        FxDraw.billboard(b, p, cam, px, py, pz, 0.5F + i * 0.15F, t * 0.1F + i, FxDraw.colA(MycorhizeEntity.SPORE, 0.35F / i));
+                    }
+                });
+                out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                        FxDraw.billboard(b, p, cam, dx, y, dz, 1.0F, 0, FxDraw.col(MycorhizeEntity.GLOW, 0.45F)));
+                out.submitCustomGeometry(ps, FxDraw.translucent(MYC_PUFF), (p, b) ->
+                        FxDraw.billboard(b, p, cam, dx, y, dz, 0.6F, t * 0.25F, 0xFFFFFFFF));
+            }
+        } else {
+            float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(MycorhizeEntity.PALE, 0.7F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(MYC_EARTH), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * 0.8F, (s.seed % 7) * 0.9F, FxDraw.colA(0xFFFFFF, 0.85F * fade)));
+            Random rnd = new Random(s.seed * 7L);
+            out.submitCustomGeometry(ps, FxDraw.translucent(MYC_CLOUD), (p, b) -> {
+                for (int i = 0; i < 6; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * (0.2F + 0.9F * FxDraw.ease(k)) * rnd.nextFloat();
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.4F + rnd.nextFloat() * 1.2F + k * 0.6F, Mth.sin(a) * rr, 1.2F + 1.4F * k, a,
+                            FxDraw.colA(0xFFFFFF, 0.75F * (1 - k * 0.6F) * fade));
+                }
+            });
+        }
+    }
+
+    /** Nuage de spores : volutes vert-gris qui roulent et montent lentement, voile luisant au sol. */
+    private void sporeCloud(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 22.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        boolean hurts = s.kind == DungeonHazardEntity.POOL && t >= s.delay;
+        Random rnd = new Random(s.seed * 41L);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.1F * open, 0, FxDraw.col(MycorhizeEntity.GLOW, (hurts ? 0.3F + 0.1F * Mth.sin(t * 0.3F) : 0.15F) * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_CLOUD), (p, b) -> {
+            int n = 5 + (int) (r * 2.5F);
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.01F * (rnd.nextBoolean() ? 1 : -1);
+                float rr = (0.15F + 0.8F * rnd.nextFloat()) * r * open, h = 0.4F + rnd.nextFloat() * 1.3F + Mth.sin(t * 0.05F + i) * 0.15F;
+                float size = 1.1F + rnd.nextFloat() * 1.3F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, size * (0.7F + 0.3F * open), a + t * 0.015F,
+                        FxDraw.colA(0xFFFFFF, (0.5F + 0.25F * rnd.nextFloat()) * fade * open));
+            }
+        });
+    }
+
+    /** Onde de mycelium : crete verte qui court au ras du sol (hauteur d'un saut), filaments qui la suivent, rideau translucide. */
+    private void pulse(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        boolean hurts = s.kind == DungeonHazardEntity.WAVE;
+        float hgt = hurts ? 0.85F : 0.45F;
+        out.submitCustomGeometry(ps, FxDraw.additive(MYC_PULSE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.015F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.3F, 0, r * 0.985F, -t * 0.02F, FxDraw.col(0xFFFFFF, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, hgt, Math.max(24, (int) (r * 6)), t * 0.04F, FxDraw.colA(0x7A9A60, 0.45F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt * 1.05F, Math.max(24, (int) (r * 6)), -t * 0.05F, FxDraw.col(MycorhizeEntity.GLOW, 0.7F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, hgt * 0.5F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(MycorhizeEntity.HEART, 0.3F * fade));
+        });
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F, 0, FxDraw.col(MycorhizeEntity.PALE, 0.7F * (1 - t / 8.0F))));
+    }
+
+    /** Terre qui creve : motte retournee qui s'ouvre, fissures luisantes, eclair vert, puis se tasse. */
+    private void mound(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float flash = Mth.clamp(1.0F - t / 10.0F, 0.0F, 1.0F);
+        float rot = (s.seed % 11) * 0.57F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_EARTH), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.032F + (s.seed % 5) * 0.002F, 0, s.radius * open, rot, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.038F, 0, s.radius * open * 0.9F, rot + 0.8F, FxDraw.colA(0x000000, 0.45F * fade)));
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.2F, 0, FxDraw.col(MycorhizeEntity.GLOW, 0.55F * flash)));
+    }
+
+    /** Filaments luisants : le reseau de mycelium s'etend au sol depuis le centre et palpite doucement. */
+    private void threads(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 30.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 30.0F, 0.0F, 1.0F);
+        float beat = 0.75F + 0.25F * Mth.sin(t * 0.22F);
+        float rot = (s.seed % 13) * 0.48F;
+        out.submitCustomGeometry(ps, FxDraw.additive(MYC_THREADS), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.042F, 0, s.radius * open, rot, FxDraw.col(MycorhizeEntity.GLOW, 0.75F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.044F, 0, s.radius * open * 0.7F, rot + 1.9F, FxDraw.col(MycorhizeEntity.PALE, 0.35F * beat * fade));
         });
     }
 }

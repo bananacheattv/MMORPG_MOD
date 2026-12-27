@@ -34,6 +34,8 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     public static final int GEODE_PYLON = 0;
     /** Cloche de brume de Morvran. */
     public static final int MIST_BELL = 1;
+    /** Bulbe a spores de Mycorhize. */
+    public static final int SPORE_BULB = 2;
     /** Animations communes (indices des clips du modele du point faible) : 0 repos, 1 surgit, 2 degats, 3 bris (mort). */
     public static final int ANIM_IDLE = 0, ANIM_RISE = 1, ANIM_HURT = 2, ANIM_BREAK = 3;
     public static final int BREAK_TICKS = 20;

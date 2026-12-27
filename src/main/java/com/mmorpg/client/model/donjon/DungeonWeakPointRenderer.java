@@ -35,6 +35,13 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
                 com.mmorpg.entity.donjon.ClocheBrumeAnims.COUNT);
     }
 
+    /** Bulbe a spores de Mycorhize. */
+    public static DungeonWeakPointRenderer spore(EntityRendererProvider.Context c) {
+        return new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(BulbeSporeModel.LAYER), BulbeSporeModel.animations(),
+                com.mmorpg.entity.donjon.BulbeSporeAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "bulbe_spore",
+                com.mmorpg.entity.donjon.BulbeSporeAnims.COUNT);
+    }
+
     public DungeonWeakPointRenderer(EntityRendererProvider.Context c, EndCreatureModel model, String key, int count) {
         super(c, model, 0.7F);
         this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");

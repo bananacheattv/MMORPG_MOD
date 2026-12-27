@@ -46,6 +46,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_BELL =
             ENTITIES.registerEntityType("cloche_brume", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.3F, 2.5F).clientTrackingRange(16).fireImmune().noSave());
+    /** Bulbe a spores (Mycorhize) : meme comportement, autre modele. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_SPORE =
+            ENTITIES.registerEntityType("bulbe_spore", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.3F, 2.4F).clientTrackingRange(16).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -100,9 +104,33 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_AMBIENT = sound("morvran.ambiance");
     public static final DeferredItem<SpawnEggItem> MORVRAN_EGG = ITEMS.registerItem("morvran_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MORVRAN.get())));
 
+    // ---------------------------------------------------------------------------------------------- Mycorhize (Grotte Mycelienne)
+    public static final DeferredHolder<EntityType<?>, EntityType<MycorhizeEntity>> MYCORHIZE =
+            ENTITIES.registerEntityType("mycorhize", MycorhizeEntity::new, MobCategory.MONSTER, b -> b.sized(2.0F, 4.2F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_WAKE = sound("mycorhize.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ROAR = sound("mycorhize.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_CLUB = sound("mycorhize.massue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_SPORES = sound("mycorhize.spores");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ROOTS = sound("mycorhize.racines");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ROOT = sound("mycorhize.racine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_PUFFS = sound("mycorhize.vesses");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_PUFF = sound("mycorhize.vesse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_PULSE = sound("mycorhize.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_SINK = sound("mycorhize.enfouir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ERUPT = sound("mycorhize.jaillit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_BLOOM = sound("mycorhize.floraison");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_BULB_BREAK = sound("mycorhize.bulbe_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_SPOREFALL = sound("mycorhize.sporee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_STEP = sound("mycorhize.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_HURT = sound("mycorhize.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_DEATH = sound("mycorhize.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_AMBIENT = sound("mycorhize.ambiance");
+    public static final DeferredItem<SpawnEggItem> MYCORHIZE_EGG = ITEMS.registerItem("mycorhize_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MYCORHIZE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
+        ModEntities.SPAWNABLE.put("mycorhize", MYCORHIZE);
     }
 
     private DungeonBossRegistry() {
@@ -155,6 +183,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 10)
                 .build());
+        event.put(MYCORHIZE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1700)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.ARMOR, 9)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 11)
+                .build());
+        event.put(WEAK_POINT_SPORE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_BELL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -169,6 +208,7 @@ public final class DungeonBossRegistry {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(GEODRAX_EGG.get());
             event.accept(MORVRAN_EGG.get());
+            event.accept(MYCORHIZE_EGG.get());
         }
     }
 }

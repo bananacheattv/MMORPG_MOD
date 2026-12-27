@@ -5043,5 +5043,179 @@
         "name": "mmorpg:picassier/ambiance2"
       }
     ]
+  },
+  "mycorhize.eveil": {
+    "subtitle": "subtitles.mmorpg.mycorhize.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/eveil"
+      }
+    ]
+  },
+  "mycorhize.rugissement": {
+    "subtitle": "subtitles.mmorpg.mycorhize.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/rugissement1"
+      },
+      {
+        "name": "mmorpg:mycorhize/rugissement2"
+      }
+    ]
+  },
+  "mycorhize.massue": {
+    "subtitle": "subtitles.mmorpg.mycorhize.massue",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/massue"
+      }
+    ]
+  },
+  "mycorhize.spores": {
+    "subtitle": "subtitles.mmorpg.mycorhize.spores",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/spores"
+      }
+    ]
+  },
+  "mycorhize.racines": {
+    "subtitle": "subtitles.mmorpg.mycorhize.racines",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/racines"
+      }
+    ]
+  },
+  "mycorhize.racine": {
+    "subtitle": "subtitles.mmorpg.mycorhize.racine",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/racine1"
+      },
+      {
+        "name": "mmorpg:mycorhize/racine2"
+      },
+      {
+        "name": "mmorpg:mycorhize/racine3"
+      }
+    ]
+  },
+  "mycorhize.vesses": {
+    "subtitle": "subtitles.mmorpg.mycorhize.vesses",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/vesses"
+      }
+    ]
+  },
+  "mycorhize.vesse": {
+    "subtitle": "subtitles.mmorpg.mycorhize.vesse",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/vesse1"
+      },
+      {
+        "name": "mmorpg:mycorhize/vesse2"
+      },
+      {
+        "name": "mmorpg:mycorhize/vesse3"
+      }
+    ]
+  },
+  "mycorhize.onde": {
+    "subtitle": "subtitles.mmorpg.mycorhize.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/onde"
+      }
+    ]
+  },
+  "mycorhize.enfouir": {
+    "subtitle": "subtitles.mmorpg.mycorhize.enfouir",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/enfouir"
+      }
+    ]
+  },
+  "mycorhize.jaillit": {
+    "subtitle": "subtitles.mmorpg.mycorhize.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/jaillit"
+      }
+    ]
+  },
+  "mycorhize.floraison": {
+    "subtitle": "subtitles.mmorpg.mycorhize.floraison",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/floraison"
+      }
+    ]
+  },
+  "mycorhize.bulbe_brise": {
+    "subtitle": "subtitles.mmorpg.mycorhize.bulbe_brise",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/bulbe_brise"
+      }
+    ]
+  },
+  "mycorhize.sporee": {
+    "subtitle": "subtitles.mmorpg.mycorhize.sporee",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/sporee"
+      }
+    ]
+  },
+  "mycorhize.pas": {
+    "subtitle": "subtitles.mmorpg.mycorhize.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/pas1"
+      },
+      {
+        "name": "mmorpg:mycorhize/pas2"
+      },
+      {
+        "name": "mmorpg:mycorhize/pas3"
+      },
+      {
+        "name": "mmorpg:mycorhize/pas4"
+      }
+    ]
+  },
+  "mycorhize.cri": {
+    "subtitle": "subtitles.mmorpg.mycorhize.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/cri1"
+      },
+      {
+        "name": "mmorpg:mycorhize/cri2"
+      }
+    ]
+  },
+  "mycorhize.mort": {
+    "subtitle": "subtitles.mmorpg.mycorhize.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/mort"
+      }
+    ]
+  },
+  "mycorhize.ambiance": {
+    "subtitle": "subtitles.mmorpg.mycorhize.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:mycorhize/ambiance1"
+      },
+      {
+        "name": "mmorpg:mycorhize/ambiance2"
+      }
+    ]
   }
 }
