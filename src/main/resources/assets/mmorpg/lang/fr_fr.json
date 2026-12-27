@@ -1552,5 +1552,18 @@
   "subtitles.mmorpg.cristalope.eclats": "Des cristaux éclatent",
   "subtitles.mmorpg.cristalope.cri": "Le Cristalope crisse",
   "subtitles.mmorpg.cristalope.mort": "Le Cristalope se brise",
-  "subtitles.mmorpg.cristalope.ambiance": "Des pattes de cristal cliquettent"
+  "subtitles.mmorpg.cristalope.ambiance": "Des pattes de cristal cliquettent",
+  "entity.mmorpg.drusier": "Drusier",
+  "item.mmorpg.drusier_spawn_egg": "Œuf d'apparition de Drusier",
+  "subtitles.mmorpg.drusier.pas": "Des pattes de pierre trottinent",
+  "subtitles.mmorpg.drusier.morsure": "Le Drusier mord",
+  "subtitles.mmorpg.drusier.ouvre": "La géode du Drusier s'ouvre",
+  "subtitles.mmorpg.drusier.tir": "Des éclats de cristal fusent",
+  "subtitles.mmorpg.drusier.impact": "Un éclat se brise",
+  "subtitles.mmorpg.drusier.crache": "Le Drusier crache sa toile",
+  "subtitles.mmorpg.drusier.toile": "Une toile de cristal se tend",
+  "subtitles.mmorpg.drusier.bond": "Le Drusier bondit",
+  "subtitles.mmorpg.drusier.cri": "Le Drusier siffle",
+  "subtitles.mmorpg.drusier.mort": "Le Drusier se recroqueville",
+  "subtitles.mmorpg.drusier.ambiance": "Le Drusier cliquette"
 }

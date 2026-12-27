@@ -235,4 +235,69 @@ def cristalope(rng):
     write(m, 'ambiance2', layer((0, quartz_tap(0.3, 0.5, 0.0), -3), (0.4, hp(beetle(2.0, 0.3), 900), -12)), 'ambiance')
 
 
-MOBS = {'picassier': picassier, 'cristalope': cristalope}
+# ------------------------------------------------------------------------------------------------ Drusier
+
+def scuttle(t, d, st=0.0):
+    return T('mdj_mine_dru_legs', 175226, t, d, st, 0.004, 0.08)          # vraies pattes qui trottinent
+
+
+def insect(st=0.0, d=0.3):
+    return T('mdj_mine_dru_spider', 760564, 0.0, d, st, 0.002, 0.1)       # vrai insecte (stridulation)
+
+
+def tinkle(t, d, st=0.0):
+    return T('mdj_mine_dru_shard', 611674, t, d, st, 0.01, 0.2)           # vrais eclats de verre qui tintent
+
+
+def glass_hit(sid=560767, st=0.0, d=0.4):
+    return T('geo_glass_break', sid, 0.0, d, st, 0.001, 0.15)             # vrai verre qui casse
+
+
+def drusier(rng):
+    m = 'drusier'
+    # pas (4) : huit pattes de pierre : fenetres d'une vraie course de pattes, plus un tic de pierre
+    for v, (t, st) in enumerate([(0.5, 1.0), (1.7, 1.5), (2.9, 0.5), (4.4, 2.0)]):
+        write(m, f'pas{v + 1}', layer((0, hp(scuttle(t, 0.3, st), 600), 0), (0.0, hp(step(1 + v, 3.0), 1200), -12)), 'pas')
+
+    # morsure (2) : stridulation breve, crochets qui claquent
+    write(m, 'morsure1', layer((0, insect(0.0, 0.3), -2), (0.06, crunch(1.5), -3)), 'attaque')
+    write(m, 'morsure2', layer((0, insect(1.0, 0.25), -2), (0.05, crunch(0.5), -4), (0.05, chip(3), -12)), 'attaque')
+
+    # ouvre : les valves de pierre glissent, la druse tinte
+    write(m, 'ouvre', layer((0, grind(1.0), 0), (0.1, tinkle(0.8, 0.6, 0.0), -6), (0.25, ting(3, 0.6), -12)), 'charge')
+
+    # tir (3) : trois eclats fendent l'air (vrai sifflement de baton, transpose vers l'aigu), un tintement de cristal
+    write(m, 'tir1', layer((0, hp(swing(4.0, 0.35), 500), 0), (0.0, chip(2), -6), (0.02, tinkle(2.0, 0.3, 2.0), -12)), 'attaque')
+    write(m, 'tir2', layer((0, hp(swoosh(5.0, 0.4), 600), -1), (0.0, chip(3), -7)), 'attaque')
+    write(m, 'tir3', layer((0, hp(swing(3.0, 0.35), 500), 0), (0.01, glass_hit(267889, 3.0, 0.25), -10)), 'attaque')
+
+    # impact (3) : un eclat se brise
+    write(m, 'impact1', layer((0, glass_hit(560767, 2.0, 0.35), 0), (0.0, chip(1), -6)), 'impact')
+    write(m, 'impact2', layer((0, glass_hit(861043, 1.0, 0.4), 0), (0.0, chip(2), -8)), 'impact')
+    write(m, 'impact3', layer((0, glass_hit(267889, 1.5, 0.35), 0), (0.01, tinkle(3.2, 0.3, 1.0), -9)), 'impact')
+
+    # crache : une boule de fils jaillit des filieres (stridulation tiree, souffle)
+    write(m, 'crache', layer((0, insect(-1.0, 0.3), -3), (0.03, hp(swoosh(1.0, 0.5), 400), -2), (0.05, tinkle(1.5, 0.4, 0.0), -10)), 'attaque')
+
+    # toile (2) : la toile se tend et tinte en retombant
+    write(m, 'toile1', layer((0, tinkle(2.4, 0.9, 0.0), 0), (0.0, shards(1.0, 0.6), -8)), 'impact')
+    write(m, 'toile2', layer((0, tinkle(3.6, 0.9, -1.0), 0), (0.05, hp(shell(1.2, 0.3, 0.0), 1500), -10)), 'impact')
+
+    # bond (2) : pattes qui poussent, reception sur la pierre
+    write(m, 'bond1', layer((0, hp(scuttle(1.2, 0.25, 0.0), 500), 0), (0.0, hp(swing(1.0, 0.4), 300), -4), (0.05, rubble(2, 0.3, 398698), -10)), 'detail')
+    write(m, 'bond2', layer((0, hp(step(3, 0.0), 300), 0), (0.0, rubble(1, 0.35, 398698), -6), (0.0, hp(scuttle(3.3, 0.2, 0.5), 600), -6)), 'detail')
+
+    # cri (2) : stridulation et crissement de verre
+    write(m, 'cri1', layer((0, insect(0.5, 0.3), 0), (0.0, glass_slide(2.0, 0.35), -8)), 'voix')
+    write(m, 'cri2', layer((0, insect(-0.5, 0.3), 0), (0.04, chip(1), -8)), 'voix')
+
+    # mort : les pattes battent, la coque craque, la druse se brise
+    x = layer((0, hp(scuttle(2.2, 0.8, -0.5), 500), 0), (0.6, crunch(-0.5), -2), (0.65, shatter(349905, 1.0, 1.2, 0.4), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : pattes qui tatent la pierre, la druse tinte
+    write(m, 'ambiance1', layer((0, hp(scuttle(5.2, 0.5, 1.0), 600), -4), (0.2, tinkle(4.0, 0.5, 1.0), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, insect(1.5, 0.25), -6), (0.15, hp(scuttle(0.1, 0.4, 0.0), 600), -6)), 'ambiance')
+
+
+MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier}

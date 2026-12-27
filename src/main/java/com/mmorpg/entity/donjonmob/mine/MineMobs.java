@@ -57,6 +57,28 @@ public final class MineMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRI_DEATH = sound("cristalope.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRI_AMBIENT = sound("cristalope.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Drusier
+    public static final DeferredHolder<EntityType<?>, EntityType<DrusierEntity>> DRUSIER = mob("drusier", DrusierEntity::new, 1.3F, 0.85F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 60)
+                    .add(Attributes.MOVEMENT_SPEED, 0.28)
+                    .add(Attributes.ARMOR, 4)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                    .add(Attributes.FOLLOW_RANGE, 26)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_STEP = sound("drusier.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_BITE = sound("drusier.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_OPEN = sound("drusier.ouvre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_SHOT = sound("drusier.tir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_IMPACT = sound("drusier.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_SPIT = sound("drusier.crache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_WEB = sound("drusier.toile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_LEAP = sound("drusier.bond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_HURT = sound("drusier.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_DEATH = sound("drusier.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_AMBIENT = sound("drusier.ambiance");
+
     private MineMobs() {
     }
 

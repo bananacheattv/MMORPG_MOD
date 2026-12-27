@@ -10,6 +10,8 @@ import com.mmorpg.entity.donjonmob.MobHazard;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.mine.CristalopeAnims;
 import com.mmorpg.entity.donjonmob.mine.CristalopeEntity;
+import com.mmorpg.entity.donjonmob.mine.DrusierAnims;
+import com.mmorpg.entity.donjonmob.mine.DrusierEntity;
 import com.mmorpg.entity.donjonmob.mine.MineMobs;
 import com.mmorpg.entity.donjonmob.mine.PicassierAnims;
 import com.mmorpg.entity.donjonmob.mine.PicassierEntity;
@@ -27,7 +29,7 @@ import java.util.Random;
 /** Client des mobs de la Mine d'Amethyste : rendus, couches de modele et peintres des tirs et des zones. */
 public final class MineMobsClient {
     private static final Identifier CRISTAUX = tex("cristaux"), ROCHER = tex("rocher"), CERCLE = tex("cercle"), FISSURE = tex("fissure"),
-            ECLAT = tex("eclat"), SILLON = tex("sillon");
+            ECLAT = tex("eclat"), SILLON = tex("sillon"), TOILE = tex("toile");
 
     private MineMobsClient() {
     }
@@ -52,11 +54,20 @@ public final class MineMobsClient {
         MobFxStyles.hazard(CristalopeEntity.STYLE_SILLON, MineMobsClient::rollTrack);
         MobFxStyles.hazard(CristalopeEntity.STYLE_COURONNE, MineMobsClient::crystalCrown);
         MobFxStyles.hazard(CristalopeEntity.STYLE_IMPACT, MineMobsClient::crashFlash);
+        event.registerEntityRenderer(MineMobs.DRUSIER.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(DrusierModel.LAYER), DrusierModel.animations(), DrusierAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "drusier", DrusierAnims.COUNT, 0.8F, DrusierEntity.RENDER_SCALE));
+        MobFxStyles.shot(DrusierEntity.STYLE_ECLAT, MineMobsClient::crystalShard);
+        MobFxStyles.shot(DrusierEntity.STYLE_BOULE, MineMobsClient::webBall);
+        MobFxStyles.hazard(DrusierEntity.STYLE_TOILE, MineMobsClient::crystalWeb);
+        MobFxStyles.hazard(DrusierEntity.STYLE_DRUSE, MineMobsClient::druseBurst);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PicassierModel.LAYER, PicassierModel::createBodyLayer);
         event.registerLayerDefinition(CristalopeModel.LAYER, CristalopeModel::createBodyLayer);
+        event.registerLayerDefinition(DrusierModel.LAYER, DrusierModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres
@@ -250,5 +261,83 @@ public final class MineMobsClient {
                 FxDraw.billboard(b, p, cam, 0, 0.35F, 0, 0.9F * (0.6F + 0.4F * (1 - flash)), 0, FxDraw.col(MineMobs.PALE, 0.8F * flash)));
         out.submitCustomGeometry(ps, FxDraw.additive(FISSURE), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.04F, 0, s.radius, s.yaw, FxDraw.col(MineMobs.AME, 0.6F * fade)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Drusier
+
+    /** Boule de toile : pelote de fils de cristal qui tourne sur elle-meme (deux toiles croisees), halo pale, fils qui trainent. */
+    private static void webBall(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float spin = s.age * 0.35F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(TOILE), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F, spin, 0xFFFFFFFF);
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.24F, -spin * 1.3F, 0xFFE0D8F0);
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.45F, 0, FxDraw.col(MineMobs.QUARTZ, 0.4F));
+            Vector3f prev = new Vector3f();
+            int n = Math.min(s.trail.size(), 8);
+            for (int i = 0; i < n; i++) {
+                Vector3f h = s.trail.get(i);
+                float k0 = 1.0F - i / (float) n, k1 = 1.0F - (i + 1) / (float) n;
+                FxDraw.ribbon(b, p, cam, prev, h, 0.03F * k0, 0.03F * k1, 0, 1, FxDraw.col(MineMobs.PALE, 0.7F * k0), FxDraw.col(MineMobs.PALE, 0.7F * k1));
+                prev = h;
+            }
+        });
+    }
+
+    /**
+     * Toile de cristal au sol : la toile se deploie depuis le centre (4 ticks, rebond), fils lumineux qui scintillent par
+     * vagues, gouttes de cristal aux noeuds ; elle palit puis se dechire a la fin.
+     */
+    private static void crystalWeb(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = t < 4 ? FxDraw.ease(t / 4.0F) * 1.08F : t < 6 ? 1.08F - 0.04F * (t - 4) : 1.0F;
+        float fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F), r = s.radius * open, rot = s.seed * 0.7F;
+        float shimmer = 0.55F + 0.45F * Mth.sin(t * 0.25F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(TOILE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(TOILE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, rot, FxDraw.col(MineMobs.PALE, 0.6F * shimmer * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.045F, 0, r * 1.15F, 0, FxDraw.col(MineMobs.AME, 0.18F * fade));
+            Random rnd = new Random(s.seed);
+            for (int i = 0; i < 8; i++) {                                               // gouttes de cristal qui brillent tour a tour
+                float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * (0.3F + rnd.nextFloat() * 0.6F);
+                float tw = Mth.clamp(Mth.sin(t * 0.3F + i * 1.7F), 0.0F, 1.0F);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.1F, Mth.sin(a) * rr, 0.08F + 0.06F * tw, 0, FxDraw.col(MineMobs.PALE, (0.3F + 0.6F * tw) * fade));
+            }
+        });
+    }
+
+    /**
+     * Druse laissee par le bond : un cercle a crans annonce, puis une grappe de cristaux crève le sol (2 ticks, rebond),
+     * eclair, et rentre dans le sol.
+     */
+    private static void druseBurst(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        if (t < d) {
+            float warn = t / d, blink = 0.6F + 0.4F * Mth.sin(t * (0.6F + warn * 2.0F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CERCLE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (1.2F - 0.2F * warn), t * 0.04F, FxDraw.col(MineMobs.AME, (0.4F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, r * warn, 0, FxDraw.col(MineMobs.AME, 0.35F * warn)));
+            return;
+        }
+        float a = t - d, life = s.life - d;
+        float k = a < 2 ? FxDraw.ease(a / 2.0F) * 1.2F : a < 3 ? 1.2F - 0.2F * (a - 2) : 1.0F;
+        float sink = Mth.clamp((a - (life - 12)) / 12.0F, 0.0F, 1.0F), flash = Mth.clamp(1.0F - a / 7.0F, 0.0F, 1.0F);
+        Random rnd = new Random(s.seed * 7L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CRISTAUX), (p, b) -> {
+            for (int i = 0; i < 5; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, rr = i == 0 ? 0 : r * (0.3F + rnd.nextFloat() * 0.35F);
+                float hgt = (i == 0 ? 1.5F : 0.8F + rnd.nextFloat() * 0.4F), w = i == 0 ? 0.6F : 0.4F;
+                crossed(b, p, Mth.cos(ang) * rr, Mth.sin(ang) * rr, -0.2F - sink * hgt, hgt * k - 0.2F - sink * hgt, w, ang, (i == 0 ? 0 : 0.4F) * k, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.decal(FISSURE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.1F, s.seed, FxDraw.colA(0x000000, 0.55F * (1 - sink))));
+        out.submitCustomGeometry(ps, FxDraw.additive(FISSURE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.1F, s.seed, FxDraw.col(MineMobs.AME, (0.3F + 0.7F * flash) * (1 - sink))));
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(MineMobs.PALE, 0.5F * flash)));
     }
 }

@@ -193,6 +193,43 @@ def sillon():
     save_add(out, 'sillon.png')
 
 
+def toile():
+    """Toile de cristal (64 x 64, translucide) : huit rayons irreguliers et une spirale de fils pales, des perles de cristal
+    aux croisements ; fils un peu plus epais pres du centre."""
+    rnd = random.Random(23)
+    a = np.zeros((64, 64), np.float32)
+    col = np.zeros((64, 64, 3), np.float32)
+
+    def dot(x, y, v, c):
+        xi, yi = int(round(x)), int(round(y))
+        if 0 <= xi < 64 and 0 <= yi < 64 and v > a[yi, xi]:
+            a[yi, xi] = v
+            col[yi, xi] = c
+    angs = [k * 2 * math.pi / 8 + rnd.uniform(-0.2, 0.2) for k in range(8)]
+    for ang in angs:
+        for i in range(60):
+            r = i * 0.5
+            x, y = 31.5 + math.cos(ang) * r, 31.5 + math.sin(ang) * r
+            dot(x, y, 245 - r * 2.0, QUARTZ[4])
+            dot(x + 0.6, y + 0.6, 150 - r * 2.0, QUARTZ[3])
+    for i in range(1400):
+        th = i * 0.02
+        r = 3 + th * 1.05
+        if r > 29:
+            break
+        dot(31.5 + math.cos(th) * r, 31.5 + math.sin(th) * r, 225 - r * 2, QUARTZ[4])
+    for ang in angs:
+        for r in (8, 14, 20, 26):
+            if rnd.random() < 0.6:
+                x, y = 31.5 + math.cos(ang) * r, 31.5 + math.sin(ang) * r
+                for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                    dot(x + dx, y + dy, 255, AME[5] if dx + dy == 0 else AME[4])
+    out = np.zeros((64, 64, 4), np.uint8)
+    out[..., :3] = col.astype(np.uint8)
+    out[..., 3] = np.clip(a, 0, 255).astype(np.uint8)
+    Image.fromarray(out, 'RGBA').save(os.path.join(D, 'toile.png'))
+
+
 def oeufs():
     mark = [(x, y, AME[4]) for x, y in ((7, 4), (8, 4), (7, 5), (8, 5), (6, 6), (9, 6))]
     mark += [(x, y, FER[5]) for x, y in ((4, 9), (5, 9), (6, 9), (9, 9), (10, 9), (11, 9))] + [(7, 10, BOIS[3]), (8, 10, BOIS[3]), (7, 11, BOIS[2]), (8, 12, BOIS[2])]
@@ -200,6 +237,10 @@ def oeufs():
     mark = [(x, y, QUARTZ[4]) for x, y in ((5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6))]
     mark += [(x, y, QUARTZ[3]) for x, y in ((4, 9), (5, 9), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9), (11, 9))]
     mark += [(7, 3, AME[5]), (8, 3, AME[4]), (8, 4, AME[3]), (5, 12, AME[4]), (10, 12, AME[4])]
+    mark2 = [(x, y, AME[4]) for x, y in ((7, 5), (8, 5), (6, 6), (9, 6), (7, 7), (8, 7))]
+    mark2 += [(x, y, ROCHE[1]) for x, y in ((3, 8), (4, 9), (12, 8), (11, 9), (3, 11), (4, 10), (12, 11), (11, 10))]
+    mark2 += [(7, 11, AME[5]), (8, 11, AME[5])]
+    oeuf('drusier', [ROCHE[0], ROCHE[1], ROCHE[2], ROCHE[3]], [AME[3], AME[4], QUARTZ[3]], mark2)
     oeuf('cristalope', [QUARTZ[1], QUARTZ[2], QUARTZ[3], QUARTZ[4]], [AME[3], AME[4], ROCHE[2]], mark)
 
 
@@ -211,5 +252,6 @@ if __name__ == '__main__':
     fissure()
     eclat()
     sillon()
+    toile()
     oeufs()
     print('textures mine_vfx ecrites')

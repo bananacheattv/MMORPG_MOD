@@ -218,3 +218,46 @@ PATTE = Mat(P_QUARTZ, level=0.42, noise=0.2, scale=1.0, grad=0.35, up=0.2, rim=0
 PATTE_BOUT = Mat(P_QUARTZ, level=0.7, noise=0.15, scale=1.0, grad=0.3, up=0.2, rim=0.1)
 OEIL = Mat(P_CREUX, level=0.5, noise=0.1, grad=0.0, up=0.0, down=0.0,
            decos=[stamp(['A.', '..'], C, glow=GLOW, ax='l', ay='t')])
+
+
+# ------------------------------------------------------------------------------------------------ Drusier
+
+def eyes8(f):
+    """Huit yeux d'araignee : deux gros au centre, six petits en arc, tous luisants."""
+    if f.name != 'north':
+        return
+    cx = f.w // 2
+    pts = [(cx - 2, 2, 2), (cx + 1, 2, 2), (cx - 4, 1, 1), (cx + 4, 1, 1), (cx - 5, 3, 1), (cx + 5, 3, 1), (cx - 3, 0, 1), (cx + 3, 0, 1)]
+    for x, y, s in pts:
+        for dx in range(s):
+            for dy in range(s):
+                f.px(x + dx, y + dy, P_AME[5] if (dx + dy) == 0 else P_AME[4], glow=True)
+
+
+def geode_inside(f):
+    """Fond de geode : cristaux serres vus d'en haut, lueur qui monte du centre."""
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            d = math.hypot((x - cx) / max(1, cx), (y - cy) / max(1, cy))
+            k = 5 if d < 0.25 else 4 if d < 0.5 else 3 if d < 0.8 else 2
+            if (x * 3 + y * 5) % 7 == 0:
+                k = max(1, k - 2)
+            f.px(x, y, P_AME[k], glow=k >= 3)
+
+
+def geode_rim(f):
+    """Tranche de la coque : bande de calcite claire puis quartz, comme une geode sciee."""
+    if not f.side:
+        return
+    for x in range(f.w):
+        f.px(x, 0, P_CALCITE[4], glow=True)
+        if f.h > 1:
+            f.px(x, 1, P_QUARTZ[3])
+
+
+COQUE = Mat(P_ROCHE, level=0.45, noise=0.36, scale=2.0, grad=0.25, up=0.2, down=-0.35, rim=0.14, speck=0.07, decos=[geode_cracks(0.7)])
+COQUE_BORD = Mat(P_ROCHE, level=0.45, noise=0.36, scale=2.0, grad=0.25, up=0.2, down=-0.35, rim=0.14, speck=0.07, decos=[geode_rim])
+GEODE = Mat(P_AME, level=0.6, noise=0.2, glow=True, decos=[geode_inside])
+TETE_ARAIGNEE = Mat(P_ROCHE, level=0.32, noise=0.28, scale=2.0, grad=0.2, down=-0.3, rim=0.12, speck=0.04, decos=[eyes8])
+PATTE_ROCHE = Mat(P_ROCHE, level=0.4, noise=0.3, scale=1.5, grad=0.3, up=0.2, rim=0.12, speck=0.04, decos=[strata(4)])

@@ -5150,5 +5150,129 @@
         "name": "mmorpg:cristalope/ambiance2"
       }
     ]
+  },
+  "drusier.pas": {
+    "subtitle": "subtitles.mmorpg.drusier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/pas1"
+      },
+      {
+        "name": "mmorpg:drusier/pas2"
+      },
+      {
+        "name": "mmorpg:drusier/pas3"
+      },
+      {
+        "name": "mmorpg:drusier/pas4"
+      }
+    ]
+  },
+  "drusier.morsure": {
+    "subtitle": "subtitles.mmorpg.drusier.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/morsure1"
+      },
+      {
+        "name": "mmorpg:drusier/morsure2"
+      }
+    ]
+  },
+  "drusier.ouvre": {
+    "subtitle": "subtitles.mmorpg.drusier.ouvre",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/ouvre"
+      }
+    ]
+  },
+  "drusier.tir": {
+    "subtitle": "subtitles.mmorpg.drusier.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/tir1"
+      },
+      {
+        "name": "mmorpg:drusier/tir2"
+      },
+      {
+        "name": "mmorpg:drusier/tir3"
+      }
+    ]
+  },
+  "drusier.impact": {
+    "subtitle": "subtitles.mmorpg.drusier.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/impact1"
+      },
+      {
+        "name": "mmorpg:drusier/impact2"
+      },
+      {
+        "name": "mmorpg:drusier/impact3"
+      }
+    ]
+  },
+  "drusier.crache": {
+    "subtitle": "subtitles.mmorpg.drusier.crache",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/crache"
+      }
+    ]
+  },
+  "drusier.toile": {
+    "subtitle": "subtitles.mmorpg.drusier.toile",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/toile1"
+      },
+      {
+        "name": "mmorpg:drusier/toile2"
+      }
+    ]
+  },
+  "drusier.bond": {
+    "subtitle": "subtitles.mmorpg.drusier.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/bond1"
+      },
+      {
+        "name": "mmorpg:drusier/bond2"
+      }
+    ]
+  },
+  "drusier.cri": {
+    "subtitle": "subtitles.mmorpg.drusier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/cri1"
+      },
+      {
+        "name": "mmorpg:drusier/cri2"
+      }
+    ]
+  },
+  "drusier.mort": {
+    "subtitle": "subtitles.mmorpg.drusier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/mort"
+      }
+    ]
+  },
+  "drusier.ambiance": {
+    "subtitle": "subtitles.mmorpg.drusier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:drusier/ambiance1"
+      },
+      {
+        "name": "mmorpg:drusier/ambiance2"
+      }
+    ]
   }
 }

@@ -60,5 +60,10 @@ public final class DungeonMobConfigs {
         drop(cri, "gemme_brute", 0.45, 1, 2);
         drop(cri, "cristal_arcanique", 0.1, 1, 1);
         drop(cri, "piece_or", 0.8, 1, 5);
+
+        MobConfig dru = mob(m, "drusier", "Drusier", 8, Role.DISTANCE, 0.28);
+        drop(dru, "gemme_brute", 0.4, 1, 2);
+        drop(dru, "cristal_arcanique", 0.15, 1, 1);
+        drop(dru, "piece_or", 0.8, 1, 5);
     }
 }
