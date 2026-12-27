@@ -34,7 +34,7 @@ public final class DevShowcase {
     private DevShowcase() {
     }
 
-    @SubscribeEvent public static void onFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event){DevPerfBench.frame();}
+    @SubscribeEvent public static void onFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event){DevPerfBench.frame();if(MODE.startsWith("mobdj_"))DevDungeonMobShowcase.frame(Minecraft.getInstance());}
     private static int jobTick;
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {

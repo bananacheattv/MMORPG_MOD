@@ -230,6 +230,48 @@ def toile():
     Image.fromarray(out, 'RGBA').save(os.path.join(D, 'toile.png'))
 
 
+def flamme():
+    """Bouffee de flamme (64 x 64, additive) : goutte douce qui s'effile vers le haut, coeur blanc decale vers le bas,
+    volutes de bruit lisse sur le bord pour que les bouffees ne se ressemblent pas une fois tournees."""
+    n = 64
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    u, v = (x - 31.5) / 32.0, (y - 31.5) / 32.0
+    rnd = np.random.default_rng(31)
+    lo = Image.fromarray((rnd.random((6, 6)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC)
+    nz = np.asarray(lo, np.float32) / 255.0 - 0.5
+    w = np.clip(0.58 + 0.30 * v, 0.18, 1.0)                                  # large en bas, effile en haut
+    d = np.hypot(u / w, (v - 0.12) / 0.82) + nz * 0.35 * (0.3 + np.clip(-v, 0, 1))
+    body = np.clip(1.0 - d, 0.0, 1.0) ** 1.6
+    core = np.clip(1.0 - np.hypot(u / 0.3, (v - 0.25) / 0.4), 0.0, 1.0) ** 1.3
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., 0] = 205 + 50 * core
+    out[..., 1] = 150 + 105 * core
+    out[..., 2] = 255
+    out[..., 3] = np.clip(body + core * 0.3, 0, 1) * 255
+    save_add(out, 'flamme.png')
+
+
+def rayons():
+    """Eclair du Lanterneux (128 x 128, additif) : etoile de 14 rayons de longueurs inegales, fins et durs pres du
+    centre, qui s'estompent au bout ; disque blanc au centre."""
+    n = 128
+    r, th = polar(n)
+    rnd = random.Random(41)
+    a = np.zeros((n, n), np.float32)
+    for k in range(14):
+        ang = k * 2 * math.pi / 14 + rnd.uniform(-0.12, 0.12)
+        ln = rnd.uniform(0.55, 1.0)
+        dth = np.angle(np.exp(1j * (th - ang)))
+        width = 0.035 + 0.05 * (1 - r)
+        ray = np.clip(1.0 - np.abs(dth) / width, 0, 1) * np.clip(1.0 - r / ln, 0, 1) ** 0.8
+        a = np.maximum(a, ray)
+    a = np.maximum(a, np.clip(1.0 - r / 0.18, 0, 1) ** 0.7)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., 0], out[..., 1], out[..., 2] = 245, 230, 255
+    out[..., 3] = a * 255
+    save_add(out, 'rayons.png')
+
+
 def oeufs():
     mark = [(x, y, AME[4]) for x, y in ((7, 4), (8, 4), (7, 5), (8, 5), (6, 6), (9, 6))]
     mark += [(x, y, FER[5]) for x, y in ((4, 9), (5, 9), (6, 9), (9, 9), (10, 9), (11, 9))] + [(7, 10, BOIS[3]), (8, 10, BOIS[3]), (7, 11, BOIS[2]), (8, 12, BOIS[2])]
@@ -241,6 +283,10 @@ def oeufs():
     mark2 += [(x, y, ROCHE[1]) for x, y in ((3, 8), (4, 9), (12, 8), (11, 9), (3, 11), (4, 10), (12, 11), (11, 10))]
     mark2 += [(7, 11, AME[5]), (8, 11, AME[5])]
     oeuf('drusier', [ROCHE[0], ROCHE[1], ROCHE[2], ROCHE[3]], [AME[3], AME[4], QUARTZ[3]], mark2)
+    mark3 = [(x, y, FER[1]) for x, y in ((6, 3), (7, 3), (8, 3), (9, 3), (5, 4), (10, 4))]
+    mark3 += [(x, y, AME[5]) for x, y in ((7, 7), (8, 7), (7, 8), (8, 8))] + [(x, y, AME[4]) for x, y in ((6, 8), (9, 8), (7, 9), (8, 9), (7, 6), (8, 6))]
+    mark3 += [(x, y, FER[2]) for x, y in ((5, 11), (6, 11), (7, 11), (8, 11), (9, 11), (10, 11))]
+    oeuf('lanterneux', [AME[1], AME[2], AME[3], QUARTZ[2]], [FER[2], AME[5], QUARTZ[4]], mark3)
     oeuf('cristalope', [QUARTZ[1], QUARTZ[2], QUARTZ[3], QUARTZ[4]], [AME[3], AME[4], ROCHE[2]], mark)
 
 
@@ -253,5 +299,7 @@ if __name__ == '__main__':
     eclat()
     sillon()
     toile()
+    flamme()
+    rayons()
     oeufs()
     print('textures mine_vfx ecrites')

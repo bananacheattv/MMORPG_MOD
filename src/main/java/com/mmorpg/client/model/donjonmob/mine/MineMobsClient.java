@@ -12,6 +12,8 @@ import com.mmorpg.entity.donjonmob.mine.CristalopeAnims;
 import com.mmorpg.entity.donjonmob.mine.CristalopeEntity;
 import com.mmorpg.entity.donjonmob.mine.DrusierAnims;
 import com.mmorpg.entity.donjonmob.mine.DrusierEntity;
+import com.mmorpg.entity.donjonmob.mine.LanterneuxAnims;
+import com.mmorpg.entity.donjonmob.mine.LanterneuxEntity;
 import com.mmorpg.entity.donjonmob.mine.MineMobs;
 import com.mmorpg.entity.donjonmob.mine.PicassierAnims;
 import com.mmorpg.entity.donjonmob.mine.PicassierEntity;
@@ -29,7 +31,8 @@ import java.util.Random;
 /** Client des mobs de la Mine d'Amethyste : rendus, couches de modele et peintres des tirs et des zones. */
 public final class MineMobsClient {
     private static final Identifier CRISTAUX = tex("cristaux"), ROCHER = tex("rocher"), CERCLE = tex("cercle"), FISSURE = tex("fissure"),
-            ECLAT = tex("eclat"), SILLON = tex("sillon"), TOILE = tex("toile");
+            ECLAT = tex("eclat"), SILLON = tex("sillon"), TOILE = tex("toile"),
+            FLAMME = tex("flamme"), RAYONS = tex("rayons");
 
     private MineMobsClient() {
     }
@@ -62,12 +65,20 @@ public final class MineMobsClient {
         MobFxStyles.shot(DrusierEntity.STYLE_BOULE, MineMobsClient::webBall);
         MobFxStyles.hazard(DrusierEntity.STYLE_TOILE, MineMobsClient::crystalWeb);
         MobFxStyles.hazard(DrusierEntity.STYLE_DRUSE, MineMobsClient::druseBurst);
+        event.registerEntityRenderer(MineMobs.LANTERNEUX.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(LanterneuxModel.LAYER), LanterneuxModel.animations(), LanterneuxAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.ALERT, null, 0.0F),
+                "lanterneux", LanterneuxAnims.COUNT, 0.5F, LanterneuxEntity.RENDER_SCALE));
+        MobFxStyles.shot(LanterneuxEntity.STYLE_FOLLET, MineMobsClient::wisp);
+        MobFxStyles.hazard(LanterneuxEntity.STYLE_ECLAIR, MineMobsClient::blindingFlash);
+        MobFxStyles.hazard(LanterneuxEntity.STYLE_SOUFFLE, MineMobsClient::flameBreath);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PicassierModel.LAYER, PicassierModel::createBodyLayer);
         event.registerLayerDefinition(CristalopeModel.LAYER, CristalopeModel::createBodyLayer);
         event.registerLayerDefinition(DrusierModel.LAYER, DrusierModel::createBodyLayer);
+        event.registerLayerDefinition(LanterneuxModel.LAYER, LanterneuxModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres
@@ -339,5 +350,66 @@ public final class MineMobsClient {
                 FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.1F, s.seed, FxDraw.col(MineMobs.AME, (0.3F + 0.7F * flash) * (1 - sink))));
         if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(MineMobs.PALE, 0.5F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Lanterneux
+
+    /** Feu follet : petite flamme d'amethyste qui vacille (deux flammes croisees qui tournent), halo, trainee qui ondule. */
+    private static void wisp(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, flick = 0.85F + 0.15F * Mth.sin(t * 1.7F + s.seed);
+        out.submitCustomGeometry(ps, FxDraw.additive(FLAMME), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0.05F, 0, 0.4F * flick, Mth.sin(t * 0.4F) * 0.3F, FxDraw.col(MineMobs.LAMPE, 0.95F));
+            FxDraw.billboard(b, p, cam, 0, 0.02F, 0, 0.24F * flick, -Mth.sin(t * 0.5F) * 0.4F, FxDraw.col(0xFFFFFF, 0.8F));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.8F * flick, 0, FxDraw.col(MineMobs.AME, 0.5F));
+            Vector3f prev = new Vector3f();
+            int n = Math.min(s.trail.size(), 9);
+            for (int i = 0; i < n; i++) {
+                Vector3f h = new Vector3f(s.trail.get(i)).add(0, Mth.sin(t * 0.6F + i) * 0.03F, 0);
+                float k0 = 1.0F - i / (float) n, k1 = 1.0F - (i + 1) / (float) n;
+                FxDraw.ribbon(b, p, cam, prev, h, 0.16F * k0, 0.16F * k1, 0, 1, FxDraw.col(MineMobs.LAMPE, 0.5F * k0), FxDraw.col(MineMobs.AME, 0.4F * k1));
+                prev = h;
+            }
+        });
+    }
+
+    /** Eclair du Lanterneux : rayons blancs qui jaillissent et tournent, halo blanc puis grand voile violet qui s'eteint. */
+    private static void blindingFlash(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), pop = FxDraw.ease(Mth.clamp(t / 3.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(RAYONS), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * (0.6F + 0.8F * pop), t * 0.05F, FxDraw.col(0xFFFFFF, k * k));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * (0.4F + 0.6F * pop), -t * 0.08F, FxDraw.col(MineMobs.LAMPE, k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * 1.6F * pop, 0, FxDraw.col(MineMobs.PALE, 0.8F * k));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * 3.2F * pop, 0, FxDraw.col(MineMobs.AME, 0.3F * k * k));
+        });
+    }
+
+    /**
+     * Souffle du Lanterneux : un jet conique de flammes d'amethyste qui coulent de la bouche vers le sol (bouffees qui
+     * grossissent, palissent du blanc au violet), une lueur au bout du jet.
+     */
+    private static void flameBreath(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD, pitch = 28.0F * Mth.DEG_TO_RAD;
+        float fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F) * Mth.clamp(t / 2.0F, 0.0F, 1.0F);
+        float dx = -Mth.sin(yaw) * Mth.cos(pitch), dy = -Mth.sin(pitch), dz = Mth.cos(yaw) * Mth.cos(pitch);
+        Random rnd = new Random(s.seed);
+        out.submitCustomGeometry(ps, FxDraw.additive(FLAMME), (p, b) -> {
+            for (int i = 0; i < 40; i++) {
+                float ph = rnd.nextFloat(), sp = 0.75F + rnd.nextFloat() * 0.5F;
+                float u = (ph + t * 0.09F * sp) % 1.0F, d = u * s.radius;
+                float j = (rnd.nextFloat() - 0.5F) * u * 1.0F, jy = (rnd.nextFloat() - 0.5F) * u * 0.8F;
+                float x = dx * d - dz * j, y = dy * d + jy, z = dz * d + dx * j;
+                int col = u < 0.25F ? 0xFFFFFF : u < 0.6F ? MineMobs.LAMPE : MineMobs.AME;
+                FxDraw.billboard(b, p, cam, x, y, z, 0.14F + 0.62F * u, rnd.nextFloat() * 6.0F + t * 0.2F, FxDraw.col(col, (1.0F - u * 0.7F) * fade));
+            }
+        });
+        float ex = dx * s.radius, ey = dy * s.radius, ez = dz * s.radius;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F, 0, FxDraw.col(0xFFFFFF, 0.6F * fade));
+            FxDraw.billboard(b, p, cam, ex, ey, ez, 1.4F, 0, FxDraw.col(MineMobs.AME, 0.4F * fade));
+        });
     }
 }

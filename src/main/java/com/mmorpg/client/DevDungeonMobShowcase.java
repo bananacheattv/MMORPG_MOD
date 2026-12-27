@@ -10,13 +10,19 @@ import net.minecraft.world.entity.EntitySpawnReason;
 /**
  * Captures des mobs exclusifs des donjons (-Pshowcase=mobdj_&lt;cle&gt;, ex. mobdj_picassier) : sur une dalle du sol de son
  * donjon dans le ciel (-Dmmorpg.mobdj.sol), le mob face a un mannequin, vu de cote (camera en spectateur). Chaque attaque est jouee a tour de role (captures avant, pendant
- * et apres la frappe, le mob revient a sa place entre deux attaques), puis la mort. Avec -Dmmorpg.mobdj.frames=true, une image par tick pour monter une video ;
+ * et apres la frappe, le mob revient a sa place entre deux attaques), puis la mort. Avec -Dmmorpg.mobdj.frames=true, une video fluide :
+ * le jeu tourne au ralenti pendant le tournage (/tick rate -Dmmorpg.mobdj.rate, 2 par defaut) et une image est prise a chaque
+ * 1/SUB de tick de jeu (-Dmmorpg.mobdj.sub, 2 par defaut : 40 images/s) depuis le rendu (sans GPU, l'image ne suit pas a 20 ticks/s) ;
  * le journal [MDJSND] donne l'instant de chaque attaque pour remixer les sons (Xvfb n'a pas de sortie audio).
  */
 public final class DevDungeonMobShowcase {
     private static final boolean FRAMES = Boolean.getBoolean("mmorpg.mobdj.frames");
     private static final int START = 830, GAP = 70;
-    private static int tick, frame, deathTick = -1;
+    private static final int RATE = Integer.getInteger("mmorpg.mobdj.rate", 2), SUB = Integer.getInteger("mmorpg.mobdj.sub", 2);
+    private static final int FIRST = 795;
+    private static int tick, frame = -1, deathTick = -1;
+    private static boolean filming;
+    private static String key;
     private static DungeonMob mob;
     private static TrainingDummyEntity dummy;
     /** Ecart du mob (vers +x) par rapport au centre ; la camera se place au milieu du mob et du mannequin. */
@@ -50,6 +56,9 @@ public final class DevDungeonMobShowcase {
     public static void tick(Minecraft mc, String key) {
         if (mc.player == null || mc.level == null) return;
         tick++;
+        DevDungeonMobShowcase.key = key;
+        if (FRAMES && tick == FIRST - 10) scmd(mc, "tick rate " + RATE);
+        if (FRAMES && tick == FIRST) filming = true;
         if (tick == 5) {
             var srv = mc.getSingleplayerServer();
             String me = mc.player.getName().getString();
@@ -112,7 +121,6 @@ public final class DevDungeonMobShowcase {
         }
         if (tick == 800) DevShowcase.shot(mc, key + "_repos");
         if (mob == null || tick < START) {
-            if (FRAMES && tick >= 795) DevShowcase.shot(mc, String.format("%s_f%04d", key, frame++));
             return;
         }
         int attacks = mob.anims.length - 4;                       // 0 repos, 1 deplacement, attaques, degats, mort
@@ -146,8 +154,24 @@ public final class DevDungeonMobShowcase {
             if (d == 8) DevShowcase.shot(mc, key + "_mort_1");
             if (d == 20) DevShowcase.shot(mc, key + "_mort_2");
             if (d == 34) DevShowcase.shot(mc, key + "_mort_3");
-            if (d == 50) DevShowcase.stop(mc);
+            if (d == 50) {
+                filming = false;
+                if (FRAMES) scmd(mc, "tick rate 20");
+                DevShowcase.stop(mc);
+            }
         }
-        if (FRAMES) DevShowcase.shot(mc, String.format("%s_f%04d", key, frame++));
+    }
+
+    /**
+     * Apres chaque image rendue : une capture par 1/SUB de tick de jeu (instant = tick + fraction du rendu). Une case
+     * sautee (rendu trop lent) reste un trou dans la numerotation : remix_video.py la comble par l'image precedente.
+     */
+    public static void frame(Minecraft mc) {
+        if (!filming || key == null || mc.level == null) return;
+        float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        int slot = (int) Math.floor(((tick - FIRST) + pt) * SUB);
+        if (slot <= frame) return;
+        frame = slot;
+        DevShowcase.shot(mc, String.format("%s_f%04d", key, slot));
     }
 }

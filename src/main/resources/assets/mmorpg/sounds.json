@@ -5274,5 +5274,100 @@
         "name": "mmorpg:drusier/ambiance2"
       }
     ]
+  },
+  "lanterneux.flotte": {
+    "subtitle": "subtitles.mmorpg.lanterneux.flotte",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/flotte1"
+      },
+      {
+        "name": "mmorpg:lanterneux/flotte2"
+      }
+    ]
+  },
+  "lanterneux.charge": {
+    "subtitle": "subtitles.mmorpg.lanterneux.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/charge"
+      }
+    ]
+  },
+  "lanterneux.eclair": {
+    "subtitle": "subtitles.mmorpg.lanterneux.eclair",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/eclair"
+      }
+    ]
+  },
+  "lanterneux.follets": {
+    "subtitle": "subtitles.mmorpg.lanterneux.follets",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/follets"
+      }
+    ]
+  },
+  "lanterneux.follet": {
+    "subtitle": "subtitles.mmorpg.lanterneux.follet",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/follet1"
+      },
+      {
+        "name": "mmorpg:lanterneux/follet2"
+      }
+    ]
+  },
+  "lanterneux.souffle": {
+    "subtitle": "subtitles.mmorpg.lanterneux.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/souffle"
+      }
+    ]
+  },
+  "lanterneux.murmure": {
+    "subtitle": "subtitles.mmorpg.lanterneux.murmure",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/murmure1"
+      },
+      {
+        "name": "mmorpg:lanterneux/murmure2"
+      }
+    ]
+  },
+  "lanterneux.cri": {
+    "subtitle": "subtitles.mmorpg.lanterneux.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/cri1"
+      },
+      {
+        "name": "mmorpg:lanterneux/cri2"
+      }
+    ]
+  },
+  "lanterneux.mort": {
+    "subtitle": "subtitles.mmorpg.lanterneux.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/mort"
+      }
+    ]
+  },
+  "lanterneux.ambiance": {
+    "subtitle": "subtitles.mmorpg.lanterneux.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:lanterneux/ambiance1"
+      },
+      {
+        "name": "mmorpg:lanterneux/ambiance2"
+      }
+    ]
   }
 }
