@@ -166,3 +166,55 @@ FLAMME = Mat(P_FLAMME, level=0.7, noise=0.2, scale=1, grad=0.3, glow=True, decos
 C = {'K': (6, 4, 9), 'k': P_CREUX[1], 'A': P_AME[5], 'a': P_AME[4], 'm': P_AME[3], 'M': P_AME[2], 'q': P_QUARTZ[4], 'Q': P_QUARTZ[2],
      'r': P_ROCHE[4], 'R': P_ROCHE[1], 'f': P_FER[5], 'F': P_FER[2], 'w': P_FLAMME[4], 'W': P_FLAMME[3], 'b': P_BOIS[1]}
 GLOW = 'AamwW'
+
+
+# ------------------------------------------------------------------------------------------------ Cristalope
+
+def tergite(f):
+    """Plaque de carapace en cristal de calcite : facettes en long (aretes claires), bord avant ombre, eclats lumineux, et
+    au bord arriere une ligne d'amethyste qui luit (la lumiere de la geode passe entre les plaques)."""
+    if f.name == 'up':
+        for y in range(f.h):
+            for x in range(f.w):
+                if x % 4 == 1:
+                    f.px(x, y, P_CALCITE[4] if (x + y) % 5 else P_CALCITE[3])
+                elif x % 4 == 3:
+                    f.px(x, y, P_CALCITE[1])
+        for x in range(f.w):
+            f.px(x, f.h - 1, P_CALCITE[1])
+            if (x * 7) % 5 < 2:
+                f.px(x, 0, P_AME[4], glow=True)
+    elif f.side and f.h >= 2:
+        for x in range(f.w):
+            f.px(x, 0, P_CALCITE[3])
+            f.px(x, f.h - 1, P_CALCITE[0])
+    if f.w * f.h > 12:
+        for _ in range(max(1, f.w * f.h // 40)):
+            f.px(f.rng.randrange(f.w), f.rng.randrange(f.h), P_CALCITE[4], glow=f.rng.random() < 0.4)
+
+
+def seam(f):
+    """Liseré lumineux : la geode luit sous les plaques."""
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_AME[4] if (x + y) % 3 else P_AME[5], glow=True)
+
+
+def chitin_joint(f):
+    """Articulation des pattes : anneaux sombres."""
+    if not f.side:
+        return
+    for y in range(0, f.h, 3):
+        for x in range(f.w):
+            f.px(x, y, P_QUARTZ[0])
+
+
+CARAPACE = Mat(P_CALCITE, level=0.52, noise=0.25, scale=2.0, grad=0.3, up=0.12, rim=0.1, speck=0.03, decos=[tergite])
+CARAPACE_SOMBRE = Mat(P_CALCITE, level=0.34, noise=0.25, scale=2.0, grad=0.3, up=0.1, rim=0.08, speck=0.03, decos=[tergite])
+PLEURE = Mat(P_ROCHE, level=0.42, noise=0.3, scale=2.0, grad=0.3, up=0.15, down=-0.4, rim=0.14, speck=0.04, decos=[geode_cracks(0.5)])
+VENTRE = Mat(P_ROCHE, level=0.22, noise=0.25, scale=2.0, grad=0.1, up=0.0, down=-0.1, rim=0.08)
+LISERE = Mat(P_AME, level=0.8, noise=0.1, glow=True, decos=[seam])
+PATTE = Mat(P_QUARTZ, level=0.42, noise=0.2, scale=1.0, grad=0.35, up=0.2, rim=0.12, decos=[chitin_joint])
+PATTE_BOUT = Mat(P_QUARTZ, level=0.7, noise=0.15, scale=1.0, grad=0.3, up=0.2, rim=0.1)
+OEIL = Mat(P_CREUX, level=0.5, noise=0.1, grad=0.0, up=0.0, down=0.0,
+           decos=[stamp(['A.', '..'], C, glow=GLOW, ax='l', ay='t')])

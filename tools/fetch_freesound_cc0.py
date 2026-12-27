@@ -146,6 +146,13 @@ QUERIES = {
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),
     'mdj_mine_crystal_clink': ('crystal clink', 6, 8), 'mdj_mine_grind': ('stone grinding', 6, 15), 'mdj_mine_cave': ('cave rumble', 5, 30),
     'mdj_mine_growl': ('low growl', 6, 10), 'mdj_mine_swing': ('heavy swing whoosh', 6, 5), 'mdj_mine_chain': ('metal chain rattle', 5, 8),
+    'mdj_mine_cri_click': ('insect clicking', 6, 8), 'mdj_mine_cri_beetle': ('beetle', 6, 10), 'mdj_mine_cri_crab': ('crab claws', 5, 10),
+    'mdj_mine_cri_marble': ('marble rolling', 6, 10), 'mdj_mine_cri_bowling': ('bowling ball rolling', 5, 10),
+    'mdj_mine_cri_shatter': ('glass shatter', 6, 6), 'mdj_mine_cri_scrape': ('glass scrape', 5, 8), 'mdj_mine_cri_shell': ('crunch shell', 5, 6),
+    'mdj_mine_dru_spider': ('spider hiss', 5, 6), 'mdj_mine_dru_legs': ('spider legs', 5, 8), 'mdj_mine_dru_shard': ('crystal shard', 6, 5),
+    'mdj_mine_lan_lantern': ('lantern creak', 5, 8), 'mdj_mine_lan_fire': ('fire whoosh', 6, 5), 'mdj_mine_lan_flame': ('torch flame', 5, 15),
+    'mdj_mine_lan_whisper': ('ghost whisper', 5, 8), 'mdj_mine_lan_glass': ('glass rattle', 5, 6),
+    'mdj_mine_chv_bat': ('bat squeak', 6, 8), 'mdj_mine_chv_wings': ('wings flapping', 6, 8), 'mdj_mine_chv_screech': ('screech', 5, 6),
 }
 
 

@@ -7,6 +7,9 @@ import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.entity.donjonmob.MobHazard;
+import com.mmorpg.client.model.donjonmob.MobShotRenderer;
+import com.mmorpg.entity.donjonmob.mine.CristalopeAnims;
+import com.mmorpg.entity.donjonmob.mine.CristalopeEntity;
 import com.mmorpg.entity.donjonmob.mine.MineMobs;
 import com.mmorpg.entity.donjonmob.mine.PicassierAnims;
 import com.mmorpg.entity.donjonmob.mine.PicassierEntity;
@@ -23,7 +26,8 @@ import java.util.Random;
 
 /** Client des mobs de la Mine d'Amethyste : rendus, couches de modele et peintres des tirs et des zones. */
 public final class MineMobsClient {
-    private static final Identifier CRISTAUX = tex("cristaux"), ROCHER = tex("rocher"), CERCLE = tex("cercle"), FISSURE = tex("fissure");
+    private static final Identifier CRISTAUX = tex("cristaux"), ROCHER = tex("rocher"), CERCLE = tex("cercle"), FISSURE = tex("fissure"),
+            ECLAT = tex("eclat"), SILLON = tex("sillon");
 
     private MineMobsClient() {
     }
@@ -40,10 +44,19 @@ public final class MineMobsClient {
         MobFxStyles.hazard(PicassierEntity.STYLE_CRISTAUX, MineMobsClient::crystalLine);
         MobFxStyles.hazard(PicassierEntity.STYLE_ROCHER, MineMobsClient::fallingRock);
         MobFxStyles.hazard(PicassierEntity.STYLE_FISSURE, MineMobsClient::groundCrack);
+        event.registerEntityRenderer(MineMobs.CRISTALOPE.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(CristalopeModel.LAYER), CristalopeModel.animations(), CristalopeAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "cristalope", CristalopeAnims.COUNT, 0.7F, CristalopeEntity.RENDER_SCALE));
+        MobFxStyles.shot(CristalopeEntity.STYLE_ECLAT, MineMobsClient::crystalShard);
+        MobFxStyles.hazard(CristalopeEntity.STYLE_SILLON, MineMobsClient::rollTrack);
+        MobFxStyles.hazard(CristalopeEntity.STYLE_COURONNE, MineMobsClient::crystalCrown);
+        MobFxStyles.hazard(CristalopeEntity.STYLE_IMPACT, MineMobsClient::crashFlash);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PicassierModel.LAYER, PicassierModel::createBodyLayer);
+        event.registerLayerDefinition(CristalopeModel.LAYER, CristalopeModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres
@@ -158,5 +171,84 @@ public final class MineMobsClient {
                 FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * open, rot, FxDraw.col(MineMobs.AME, (0.35F + 0.65F * flash) * fade)));
         if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.3F, 0, FxDraw.col(0xFFE9C0, 0.55F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Cristalope
+
+    /**
+     * Eclat du herisson : prisme d'amethyste qui file pointe en avant (ruban oriente sur sa trajectoire), coeur lumineux,
+     * trainee violette qui s'amincit.
+     */
+    private static void crystalShard(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        Vector3f tip = new Vector3f(s.dir).mul(0.28F), tail = new Vector3f(s.dir).mul(-0.22F);
+        float grow = Mth.clamp(s.age / 3.0F, 0.3F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ECLAT), (p, b) ->
+                FxDraw.ribbon(b, p, cam, tail, tip, 0.12F * grow, 0.12F * grow, 0, 1, 0xFFFFFFFF, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, tip.x * 0.5F, tip.y * 0.5F, tip.z * 0.5F, 0.32F, 0, FxDraw.col(MineMobs.AME, 0.55F));
+            Vector3f prev = new Vector3f();
+            int n = Math.min(s.trail.size(), 6);
+            for (int i = 0; i < n; i++) {
+                Vector3f h = s.trail.get(i);
+                float k0 = 1.0F - i / (float) n, k1 = 1.0F - (i + 1) / (float) n;
+                FxDraw.ribbon(b, p, cam, prev, h, 0.07F * k0, 0.07F * k1, 0, 1, FxDraw.col(MineMobs.AME, 0.6F * k0), FxDraw.col(MineMobs.AME, 0.6F * k1));
+                prev = h;
+            }
+        });
+    }
+
+    /** Sillon de la roulade : rayures de cristal dans la roche, qui luisent un instant puis s'assombrissent et s'effacent. */
+    private static void rollTrack(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, rot = s.yaw * Mth.DEG_TO_RAD, fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float hot = Mth.clamp(1.0F - t / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.decal(SILLON), (p, b) -> FxDraw.ground(b, p, 0, 0.03F, 0, s.radius, rot, FxDraw.colA(0x000000, 0.5F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(SILLON), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius, rot, FxDraw.col(MineMobs.PALE, (0.15F + 0.75F * hot) * fade)));
+    }
+
+    /**
+     * Couronne du herisson : un cercle a crans s'annonce et se resserre en clignotant de plus en plus vite ; a l'eclat, douze
+     * grappes de cristaux jaillissent en couronne (2 ticks, rebond), un eclair de lumiere, puis elles rentrent dans le sol.
+     */
+    private static void crystalCrown(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        if (t < d) {
+            float warn = t / d, open = FxDraw.ease(Mth.clamp(t / 5.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.5F + warn * 1.8F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CERCLE), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(MineMobs.AME, (0.35F + 0.55F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * (0.35F + 0.6F * warn), -t * 0.05F, FxDraw.col(MineMobs.PALE, 0.3F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, r * 1.1F, 0, FxDraw.col(MineMobs.AME, 0.2F * warn)));
+            return;
+        }
+        float a = t - d, life = s.life - d;
+        float k = a < 2 ? FxDraw.ease(a / 2.0F) * 1.2F : a < 3 ? 1.2F - 0.2F * (a - 2) : 1.0F;
+        float sink = Mth.clamp((a - (life - 12)) / 12.0F, 0.0F, 1.0F), flash = Mth.clamp(1.0F - a / 7.0F, 0.0F, 1.0F);
+        Random rnd = new Random(s.seed * 17L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CRISTAUX), (p, b) -> {
+            for (int i = 0; i < 12; i++) {
+                float ang = i * Mth.TWO_PI / 12 + rnd.nextFloat() * 0.2F, rr = r * (0.72F + rnd.nextFloat() * 0.18F);
+                float hgt = 0.8F + rnd.nextFloat() * 0.5F, w = 0.4F + rnd.nextFloat() * 0.15F;
+                float x = Mth.cos(ang) * rr, z = Mth.sin(ang) * rr;
+                crossed(b, p, x, z, -0.2F - sink * hgt, hgt * k - 0.2F - sink * hgt, w, ang, 0.35F * k, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.decal(FISSURE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.1F, s.seed, FxDraw.colA(0x000000, 0.55F * (1 - sink))));
+        out.submitCustomGeometry(ps, FxDraw.additive(FISSURE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.1F, s.seed, FxDraw.col(MineMobs.AME, (0.3F + 0.7F * flash) * (1 - sink))));
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(MineMobs.PALE, 0.55F * flash)));
+    }
+
+    /** Choc de la boule : etoile de lumiere et roche fendue la ou elle a percute. */
+    private static void crashFlash(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, flash = Mth.clamp(1.0F - t / 6.0F, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0.35F, 0, 0.9F * (0.6F + 0.4F * (1 - flash)), 0, FxDraw.col(MineMobs.PALE, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FISSURE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius, s.yaw, FxDraw.col(MineMobs.AME, 0.6F * fade)));
     }
 }

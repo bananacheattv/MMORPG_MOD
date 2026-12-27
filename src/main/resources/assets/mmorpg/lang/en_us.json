@@ -1519,5 +1519,17 @@
   "subtitles.mmorpg.picassier.grondement": "Pickhewer rumbles",
   "subtitles.mmorpg.picassier.cri": "Pickhewer cracks",
   "subtitles.mmorpg.picassier.mort": "Pickhewer crumbles to rubble",
-  "subtitles.mmorpg.picassier.ambiance": "Stone creaks and hums"
+  "subtitles.mmorpg.picassier.ambiance": "Stone creaks and hums",
+  "entity.mmorpg.cristalope": "Crystalouse",
+  "item.mmorpg.cristalope_spawn_egg": "Crystalouse Spawn Egg",
+  "subtitles.mmorpg.cristalope.pas": "Crystal legs skitter",
+  "subtitles.mmorpg.cristalope.morsure": "Crystalouse snaps",
+  "subtitles.mmorpg.cristalope.enroule": "Crystalouse curls up",
+  "subtitles.mmorpg.cristalope.roule": "A crystal ball rolls",
+  "subtitles.mmorpg.cristalope.choc": "The crystal ball crashes",
+  "subtitles.mmorpg.cristalope.herisse": "Crystals bristle",
+  "subtitles.mmorpg.cristalope.eclats": "Crystals burst",
+  "subtitles.mmorpg.cristalope.cri": "Crystalouse screeches",
+  "subtitles.mmorpg.cristalope.mort": "Crystalouse shatters",
+  "subtitles.mmorpg.cristalope.ambiance": "Crystal legs click"
 }

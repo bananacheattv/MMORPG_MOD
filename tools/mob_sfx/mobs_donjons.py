@@ -144,4 +144,95 @@ def picassier(rng):
     write(m, 'ambiance2', layer((0, lp(grind(-3, 743232), 2500), -2), (0.3, lp(crack(-2, 0.7, 3.0), 2200), -6), (0.6, lp(chain(0.4, -2), 4000), -14)), 'ambiance')
 
 
-MOBS = {'picassier': picassier}
+# ------------------------------------------------------------------------------------------------ Cristalope
+
+def marbles(t, d, st=0.0):
+    return T('mdj_mine_cri_marble', 707547, t, d, st, 0.004, 0.08)        # vraies billes de verre remuees dans la main
+
+
+def shell(t, d, st=0.0):
+    return T('mdj_mine_cri_shell', 846441, t, d, st, 0.003, 0.06)         # vraies coques de pistaches (craquant sec)
+
+
+def crunch(st=0.0):
+    return T('mdj_mine_cri_shell', 878762, 0.0, 0.3, st, 0.001, 0.1)      # vraie coquille qui se brise
+
+
+def eggshell(t, st=0.0, d=0.35):
+    return T('mdj_mine_cri_shell', 272224, t, d, st, 0.002, 0.1)          # vraie coquille d'oeuf qui craque
+
+
+def shards(st=0.0, d=0.9):
+    return T('mdj_mine_cri_scrape', 778593, 0.0, d, st, 0.004, 0.25)      # vrais tessons de verre remues
+
+
+def glass_slide(st=0.0, d=0.8, t=0.2):
+    return T('mdj_mine_cri_scrape', 323422, t, d, st, 0.01, 0.25)         # vrai verre qui glisse sur le verre (crissement)
+
+
+def scrape(t, d, st=0.0):
+    return T('mdj_mine_cri_scrape', 828862, t, d, st, 0.02, 0.3)          # vrai verre racle
+
+
+def quartz_tap(t, d, st=0.0):
+    return T('mdj_mine_cri_scrape', 800114, t, d, st, 0.002, 0.12)        # vrai cristal de quartz tapote
+
+
+def roll_ball(d=1.6, st=0.0, t=0.2):
+    return T('mdj_mine_cri_bowling', 682867, t, d, st, 0.06, 0.3)         # vraie boule de bowling qui roule
+
+
+def marbles_wood(t, d, st=0.0):
+    return T('mdj_mine_cri_marble', 661650, t, d, st, 0.02, 0.2)          # vraies billes de verre qui roulent sur le bois
+
+
+def shatter(sid=825803, st=0.0, d=0.9, t=0.0):
+    return T('mdj_mine_cri_shatter', sid, t, d, st, 0.001, 0.3)           # vrai verre qui eclate
+
+
+def beetle(st=0.0, d=0.5):
+    return T('mdj_mine_cri_beetle', 502211, 0.0, d, st, 0.003, 0.12)      # vrai scarabee qui stridule
+
+
+def cristalope(rng):
+    m = 'cristalope'
+    # pas (4) : quatorze pattes de quartz : un passage de billes de verre remuees (le crepitement), un craquant de coque dessous
+    for v, (t, st) in enumerate([(0.4, 0.0), (1.3, 0.5), (2.2, -0.5), (3.6, 1.0)]):
+        write(m, f'pas{v + 1}', layer((0, hp(marbles(t, 0.32, st), 900), 0), (0.02, hp(shell(0.5 + v * 0.7, 0.25, 1.0), 1500), -8)), 'pas')
+
+    # morsure (2) : les mandibules claquent : coquille qui se brise, petit craquant
+    write(m, 'morsure1', layer((0, crunch(1.0), 0), (0.0, eggshell(0.6, 2.0, 0.25), -6)), 'attaque')
+    write(m, 'morsure2', layer((0, crunch(2.0), 0), (0.03, hp(shell(2.0, 0.2, 2.0), 1200), -6)), 'attaque')
+
+    # enroule (2) : les plaques de cristal coulissent l'une sur l'autre
+    write(m, 'enroule1', layer((0, shards(-1.0, 0.8), 0), (0.1, hp(shell(3.0, 0.4, -1.0), 800), -8)), 'detail')
+    write(m, 'enroule2', layer((0, shards(-2.0, 0.7), 0), (0.0, quartz_tap(1.2, 0.3, 0.0), -9)), 'detail')
+
+    # roule : une boule lourde roule sur la pierre, les cristaux cliquettent dedans
+    write(m, 'roule', layer((0, lowshelf(roll_ball(1.6, -1.0), 140, 4), 0), (0.0, hp(marbles_wood(0.6, 1.5, 0.0), 1200), -10)), 'attaque')
+
+    # choc (2) : la boule percute : pierre, cristal qui eclate en partie
+    write(m, 'choc1', layer((0, lowshelf(rock(-2, 0.6), 120, 4), 0), (0.0, shatter(686849, 0.0, 0.7), -5), (0.02, chip(0), -9)), 'impact')
+    write(m, 'choc2', layer((0, lowshelf(thud(-2, 0.6), 120, 4), 0), (0.0, shatter(825803, -1.0, 0.8), -6)), 'impact')
+
+    # herisse : les cristaux poussent en crissant, des eclats tintent
+    write(m, 'herisse', layer((0, swell(scrape(0.3, 0.9, 0.0), 0.5), 0), (0.25, quartz_tap(2.0, 0.6, 1.0), -7), (0.5, ting(1, 0.6), -10)), 'charge')
+
+    # eclats (2) : les cristaux eclatent tout autour
+    write(m, 'eclats1', layer((0, shatter(758207, 0.0, 1.2), 0), (0.0, glass(1, 0.5), -6), (0.03, chip(2), -10)), 'impact')
+    write(m, 'eclats2', layer((0, shatter(825803, 1.0, 1.0), 0), (0.02, ting(2, 0.7), -9)), 'impact')
+
+    # cri (2) : stridulation de scarabee, crissement de verre
+    write(m, 'cri1', layer((0, beetle(0.0, 0.5), 0), (0.0, glass_slide(1.0, 0.4), -8)), 'voix')
+    write(m, 'cri2', layer((0, glass_slide(0.5, 0.5, 0.6), 0), (0.05, beetle(1.0, 0.4), -6)), 'voix')
+
+    # mort (2 s) : il bascule (plaques qui coulissent), la carapace craque, le cristal se brise, des eclats roulent
+    x = layer((0, shards(-1.5, 0.7), 0), (0.55, crunch(-1.0), -2), (0.6, shatter(349905, -1.0, 1.4, 0.3), -4), (0.9, hp(marbles_wood(2.5, 0.9, 0.0), 1000), -12))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : cliquetis de pattes, mandibules qui grattent
+    write(m, 'ambiance1', layer((0, hp(marbles(4.5, 0.6, 1.0), 1000), -2), (0.3, hp(shell(4.0, 0.3, 1.5), 1200), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, quartz_tap(0.3, 0.5, 0.0), -3), (0.4, hp(beetle(2.0, 0.3), 900), -12)), 'ambiance')
+
+
+MOBS = {'picassier': picassier, 'cristalope': cristalope}

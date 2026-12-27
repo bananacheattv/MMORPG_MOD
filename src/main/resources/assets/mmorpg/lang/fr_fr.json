@@ -1519,5 +1519,17 @@
   "subtitles.mmorpg.picassier.grondement": "Le Picassier gronde",
   "subtitles.mmorpg.picassier.cri": "La pierre du Picassier se fend",
   "subtitles.mmorpg.picassier.mort": "Le Picassier s'effondre en éboulis",
-  "subtitles.mmorpg.picassier.ambiance": "La pierre craque et bourdonne"
+  "subtitles.mmorpg.picassier.ambiance": "La pierre craque et bourdonne",
+  "entity.mmorpg.cristalope": "Cristalope",
+  "item.mmorpg.cristalope_spawn_egg": "Œuf d'apparition de Cristalope",
+  "subtitles.mmorpg.cristalope.pas": "Des pattes de cristal crépitent",
+  "subtitles.mmorpg.cristalope.morsure": "Le Cristalope pince",
+  "subtitles.mmorpg.cristalope.enroule": "Le Cristalope se roule en boule",
+  "subtitles.mmorpg.cristalope.roule": "Une boule de cristal roule",
+  "subtitles.mmorpg.cristalope.choc": "La boule de cristal percute",
+  "subtitles.mmorpg.cristalope.herisse": "Les cristaux se hérissent",
+  "subtitles.mmorpg.cristalope.eclats": "Des cristaux éclatent",
+  "subtitles.mmorpg.cristalope.cri": "Le Cristalope crisse",
+  "subtitles.mmorpg.cristalope.mort": "Le Cristalope se brise",
+  "subtitles.mmorpg.cristalope.ambiance": "Des pattes de cristal cliquettent"
 }
