@@ -584,4 +584,150 @@ def ronceraine(rng):
     write(m, 'ambiance2', layer((0, lp(T('ron_birds', 207120, 4.0, 2.0, 0, 0.3, 0.6), 6000), -2), (0.2, lp(rustle(1.4, -1, 764900, 1.8), 4000), -8)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine}
+# ------------------------------------------------------------------------------------------------ briques Vesperal
+# Vesperal, l'Organiste des Morts (Catacombes) : vrai grand orgue de cathedrale (Stephansdom de Vienne, cathedrales), vraies
+# cloches de glas (cloche funebre, cloche du cimetiere Montparnasse), vrai choeur orthodoxe, vraie messe a la Sagrada Familia,
+# vrais os, vraies chaines, vraie torche, vrais gemissements et un vrai dernier souffle.
+
+def organ(t=11.0, d=2.2, st=0.0, sid=527206):
+    return T('ves_orgue', sid, t, d, st, 0.02, 0.5)                    # vrai grand orgue de cathedrale
+
+
+def pipe_blow(st=0.0, d=0.8):
+    return T('ves_orgue', 672939, 0.1, d, st, 0.01, 0.25)              # vrai souffle dans un tuyau d'orgue
+
+
+def knell(st=0.0, d=4.5, t=0.0, sid=731272):
+    return T('ves_glas', sid, t, d, st, 0.002, 1.2)                    # vraie cloche de glas
+
+
+def funeral(st=0.0, d=5.0, t=0.0):
+    return T('ves_glas', 329324, t, d, st, 0.002, 1.5)                 # vraie cloche funebre
+
+
+def choir(d=3.0, st=0.0, t=2.0):
+    return T('ves_choir2', 869841, t, d, st, 0.15, 0.8)                # vrai choeur orthodoxe
+
+
+def mass(d=3.0, st=0.0, t=23.0):
+    return T('ves_cathedral', 241686, t, d, st, 0.2, 0.8)              # vraie messe chantee dans une cathedrale
+
+
+def moan(v=0, st=0.0, d=None):
+    sid, t, dd = [(643741, 0.0, 2.6), (329519, 0.0, 2.2), (204966, 0.4, 2.6), (204965, 5.5, 2.4)][v % 4]
+    return T('gal_ghost', sid, t, d or dd, st, 0.02, 0.4)              # vrais gemissements
+
+
+def groan(v=0, st=0.0, d=1.4):
+    sid, t = [(196723, 0.0), (594010, 0.0), (244320, 4.6)][v % 3]
+    return T('ves_groan2' if sid != 244320 else 'gal_zombie', sid, t, d, st, 0.01, 0.3)   # vrais rales
+
+
+def bones(d=1.2, st=0.0, t=0.2):
+    return T('ves_bones', 473526, t, d, st, 0.01, 0.25)                # vrais os qui s'entrechoquent
+
+
+def crack(v=0, st=0.0):
+    sid = [147993, 145363, 774962][v % 3]
+    return T('ves_skeleton', sid, 0.0, 0.5, st, 0.002, 0.15)           # vrai os qui craque
+
+
+def chain(d=1.0, st=0.0, t=0.0, sid=593458):
+    return T('ves_chain', sid, t, d, st, 0.005, 0.2)                   # vraie chaine
+
+
+def thurible(d=1.2, st=0.0, t=0.9):
+    return T('ves_thurible', 871608, t, d, st, 0.01, 0.3)              # vraie chaine qui balance
+
+
+def whoosh(v=0, st=0.0):
+    sid = [422513, 876166][v % 2]
+    return T('ves_whoosh', sid, 0.0, 0.35, st, 0.002, 0.12)            # vrai baton qui fend l'air
+
+
+def torch(d=0.9, st=0.0, t=0.6):
+    return T('ves_torch', 249809, t, d, st, 0.01, 0.3)                 # vraie torche agitee
+
+
+def slab(v=0, st=0.0, d=0.9):
+    g, sid = [('ves_stone', 513694), ('ves_stone2', 350750), ('ves_stone', 703248)][v % 3]
+    t = 0.4 if sid == 350750 else 0.0
+    return T(g, sid, t, d, st, 0.002, 0.3)                            # vraie dalle de pierre qui frappe
+
+
+def breath_last(st=0.0):
+    return T('ves_breath2', 843573, 0.0, 3.0, st, 0.01, 0.6)           # vrai dernier souffle
+
+
+def crypt(d=2.0, t=20.0, sid=524630):
+    return hp(T('ves_cathedral', sid, t, d, 0, 0.3, 0.6), 220)         # vraie nef de cathedrale (rumeur, pas, echo)
+
+
+def vesperal(rng):
+    m = 'vesperal'
+    # eveil (3 s) : les os s'assemblent sous la soutane, chuchotements, les cierges s'allument d'un souffle (2,3 s) ;
+    # l'accord d'orgue est joue a part a 3 s
+    x = layer((0, swell(crypt(3.0, 20.0), 1.5), -8), (0.2, bones(1.6, -1, 0.3), -2), (1.3, whisper(0, -1, 1.2), -9),
+              (2.25, torch(0.7, -2, 0.9), -1))
+    write(m, 'eveil', x, 'charge')
+
+    # cri (2) : rale de gorge seche
+    write(m, 'cri1', layer((0, groan(0, 0, 1.1), 0), (0.0, moan(1, 1, 0.9), -10)), 'voix')
+    write(m, 'cri2', layer((0, groan(1, -1, 1.2), 0), (0.05, crack(0, -1), -8)), 'voix')
+
+    # rugissement (2) : long gemissement d'outre-tombe, rale dessous
+    write(m, 'rugissement1', layer((0, moan(0, -1), 0), (0.0, groan(2, -1, 2.0), -9)), 'voix')
+    write(m, 'rugissement2', layer((0, moan(1, -1), 0), (0.1, groan(0, -1, 1.2), -9)), 'voix')
+
+    # encensoir : la chaine balance, l'encensoir fend l'air (0,15 s), braises
+    write(m, 'encensoir', layer((0, thurible(0.8, 0, 1.3), -3), (0.1, whoosh(1, -2), 0), (0.15, torch(0.6, 0, 1.6), -6)), 'attaque')
+
+    # accord : grand accord d'orgue de cathedrale
+    write(m, 'accord', layer((0, organ(11.0, 2.4), 0), (0.0, lp(organ(47.0, 2.4, 0, 462340), 900), -8)), 'attaque')
+
+    # glas : coup de cloche funebre
+    write(m, 'glas', layer((0, T('ves_glas', 454855, 0.0, 4.0, 0, 0.002, 1.2), 0), (0.0, funeral(0, 3.5), -6)), 'attaque')
+
+    # tombe (3) : une colonne d'ame frappe les dalles
+    write(m, 'tombe1', layer((0, slab(0), 0), (0.0, crack(1, -2), -9)), 'impact')
+    write(m, 'tombe2', layer((0, slab(1, -1), 0), (0.0, crack(0, -2), -8)), 'impact')
+    write(m, 'tombe3', layer((0, slab(2, -1, 1.0), 0), (0.0, crack(2, -1), -8)), 'impact')
+
+    # fugue : l'orgue lance une course de notes (passage vif) et le choeur repond
+    write(m, 'fugue', layer((0, organ(6.0, 2.0, 0, 544386), 0), (0.3, choir(1.6, 0, 3.0), -8)), 'attaque')
+
+    # notes : l'orgue tonne vers la voute, les notes tombent (debut de la pluie a 1,1 s)
+    write(m, 'notes', layer((0, organ(32.0, 2.2), 0), (0.6, pipe_blow(2, 0.8), -6)), 'attaque')
+
+    # note (3) : une note frappe le sol (souffle de tuyau, petit choc de pierre)
+    for v, st in enumerate((0, 1, -2)):
+        write(m, f'note{v + 1}', layer((0, pipe_blow(st, 0.55), 0), (0.0, T('ves_stone2', 431019, 0.0, 0.3, st, 0.001, 0.1), -6)), 'impact')
+
+    # dies irae (jugement a 0,4 s) : cloche funebre, choeur, les dalles tremblent
+    write(m, 'dies_irae', layer((0, swell(moan(3, -1, 0.6), 0.4), -6), (0.38, funeral(0, 4.0, 0.0), 0), (0.4, slab(2, -1, 1.6), -6)), 'impact')
+
+    # requiem : le grand orgue joue a pleins jeux, la messe des morts monte dessous
+    write(m, 'requiem', layer((0, organ(47.0, 3.4, 0, 544386), 0), (0.2, swell(mass(3.0, 0, 23.0), 0.8), -6)), 'charge')
+
+    # tuyau_brise : un tuyau d'orgue en bronze s'effondre et se brise (metal, verre, dernier souffle du tuyau)
+    write(m, 'tuyau_brise', layer((0, T('ves_pipe', 682736, 0.0, 1.4, 0, 0.002, 0.4), 0), (0.02, T('ves_glass', 336425, 0.5, 1.4, -1, 0.002, 0.4), -6),
+                                  (0.0, pipe_blow(-2, 0.7), -9)), 'impact')
+
+    # final (fin du requiem) : accord final a pleins jeux, glas, onde sur toute la salle
+    write(m, 'final', layer((0, organ(80.0, 3.2, 0, 462340), 0), (0.0, knell(0, 3.2), -4), (0.0, slab(0, -2, 1.2), -6)), 'impact')
+
+    # pas (4) : vraie marche sur dalles de pierre, os qui cliquettent
+    for v, (sid, t) in enumerate([(757207, 0.0), (757207, 1.18), (117631, 0.78), (117631, 2.37)]):
+        x = layer((0, lp(lowshelf(T('ves_steps2', sid, t, 0.4, -1, 0.006, 0.14), 120, 3), 2600), 0), (0.0, bones(0.35, 0, 0.6 + v * 0.3), -14))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # mort (3,6 s) : long gemissement, dernier souffle, les os s'effondrent sous la soutane, l'orgue s'eteint
+    x = layer((0, moan(3, -1, 2.0), 0), (1.0, breath_last(-1), -4), (1.6, bones(1.6, -2, 1.5), -3))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : cathedrale souterraine, chuchotements ; messe lointaine
+    write(m, 'ambiance1', layer((0, lp(crypt(4.0, 40.0), 5000), 0), (0.8, lp(whisper(1, -1, 1.4), 4000), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(crypt(4.0, 8.0, 325150), 5000), 0), (0.5, lp(mass(2.0, 0, 6.0), 3000), -16)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal}

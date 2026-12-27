@@ -44,6 +44,8 @@ THEMES = {
                       orn='champignons', portrait=('boss_donjons', 'mycorhize', 340, 2, 3.0, (0.5, 0.25, 0.74)), sky='#1a1030'),
     'ronceraine': dict(rim=('#0e120a', '#2c3a1a', '#5a6e34', '#d8e8a0'), gem='#e66a7e', plate='#0c0a08', bar=('#560c1e', '#c83652', '#ffb8c0'),
                        orn='ronces', portrait=('boss_donjons', 'ronceraine', 340, 2, 3.0, (0.5, 0.2, 0.62)), sky='#1c2a14'),
+    'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
+                     orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
                                    bar=('#2e4a0e', '#6aa020', '#c8f070'), orn='rivets',
                                    portrait=('famille_gobelin', 'gobelin_chef_de_guerre', 340, 4, 8.0, (0.55, 0.2, 0.45)), sky='#1c2a10'),
@@ -268,6 +270,40 @@ def ornament(im, th, rim, gem, rnd):
             pts = [(x + math.sin(t * 2.0 + k) * 1.6, 103 + t * ln) for t in [i / 8 for i in range(9)]]
             d.line([(S(px), S(py)) for px, py in pts], fill=thread, width=S(1))
             d.ellipse([S(pts[-1][0] - 1.4), S(pts[-1][1] - 1.4), S(pts[-1][0] + 1.4), S(pts[-1][1] + 1.4)], fill=gem[:3] + (200,))
+    elif o == 'orgue':
+        # facade d'orgue en bronze qui se dresse au bout de la plaque, cierges allumes sur le bord, cire qui coule dessous,
+        # chapelet de perles d'os le long du bord bas
+        brz, brz_d, brz_l, brz_h = hexc('#8a6428'), hexc('#2e1e0a'), hexc('#d8a848'), hexc('#fff0b0')
+        mouth = hexc('#120a06')
+        for k, (h, w) in enumerate(((17, 6), (22, 7), (26, 8), (28, 8), (24, 7), (19, 6))):
+            x = 520 + k * 11
+            top, bot = 30 - h, 30
+            d.rectangle([S(x - w / 2), S(top), S(x + w / 2), S(bot)], fill=brz, outline=brz_d)
+            d.rectangle([S(x - w / 2 + 1), S(top + 1), S(x - w / 2 + 2.4), S(bot - 1)], fill=brz_l)
+            d.line([(S(x + w / 2 - 1.2), S(top + 1)), (S(x + w / 2 - 1.2), S(bot - 1))], fill=brz_h, width=S(0.6))
+            d.rectangle([S(x - w / 2 - 0.8), S(top - 1.4), S(x + w / 2 + 0.8), S(top + 0.8)], fill=brz_l, outline=brz_d)
+            my = top + h * 0.62
+            d.polygon([(S(x - w / 2 + 1.2), S(my)), (S(x + w / 2 - 1.2), S(my)), (S(x), S(my - w * 0.55))], fill=mouth)
+            d.line([(S(x - w / 2 + 1.2), S(my + 0.8)), (S(x + w / 2 - 1.2), S(my + 0.8))], fill=brz_d, width=S(0.8))
+        wax, wax_d, wick = hexc('#ece0c0'), hexc('#8a7a5a'), hexc('#2a1a10')
+        for (x, h) in ((150, 6), (160, 4), (290, 5), (410, 6), (420, 4), (470, 5)):
+            y = 14
+            d.rectangle([S(x - 2.2), S(y - h), S(x + 2.2), S(y + 1)], fill=wax, outline=wax_d)
+            d.ellipse([S(x - 2.2), S(y - h - 1), S(x + 2.2), S(y - h + 1)], fill=lerp(wax, (255, 255, 255, 255), 0.4))
+            d.line([(S(x), S(y - h - 1)), (S(x), S(y - h - 2.4))], fill=wick, width=S(0.7))
+            flame(d, x, y - h - 2.0, 4.8, gem, hexc('#fff4d8'))
+        for k in range(14):
+            x = 130 + k * 32 + rnd.uniform(-8, 8)
+            ln = rnd.uniform(3, 9)
+            d.rounded_rectangle([S(x - 1.3), S(101), S(x + 1.3), S(101 + ln)], radius=S(1.3), fill=wax, outline=wax_d)
+        bead = hexc('#e0d2b0')
+        for x in range(108, 516, 9):
+            yb = 102.5 + 1.6 * math.sin(x / 31.0)
+            d.ellipse([S(x - 2.1), S(yb - 2.1), S(x + 2.1), S(yb + 2.1)], fill=bead, outline=hexc('#4a3e2a'))
+        for x in (300, 560):                                            # croix dorees
+            y = 102
+            d.rectangle([S(x - 1.2), S(y - 5), S(x + 1.2), S(y + 7)], fill=hexc('#f4c858'), outline=brz_d)
+            d.rectangle([S(x - 4), S(y - 2.2), S(x + 4), S(y + 0.2)], fill=hexc('#f4c858'), outline=brz_d)
     elif o == 'ronces':
         # tige de ronce qui serpente le long des deux bords, epines rouge sombre, feuilles, petites roses ; grande rose au bout
         vine, vine_d, vine_l = hexc('#3a4c22'), hexc('#141c0c'), hexc('#839645')

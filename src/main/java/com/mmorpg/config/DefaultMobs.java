@@ -186,6 +186,14 @@ public final class DefaultMobs {
         drop(reine, "pierre_amelioration", 1.0, 2, 4);
         reine.abilities.put("leashRadius", 17.0);
         m.put("ronceraine", reine);
+        // Vesperal, l'Organiste des Morts : boss des Catacombes (requiem : tuyaux d'orgue a briser pendant qu'ils chantent)
+        MobConfig organiste = boss(35, 2800, 340, 21, 4.3, 3.2, 0.24, 1.0);
+        organiste.displayName = "Vespéral, l'Organiste des Morts";
+        drop(organiste, "cristal_arcanique", 0.8, 1, 2);
+        drop(organiste, "piece_or", 1.0, 40, 76);
+        drop(organiste, "pierre_amelioration", 1.0, 2, 4);
+        organiste.abilities.put("leashRadius", 17.0);
+        m.put("vesperal", organiste);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

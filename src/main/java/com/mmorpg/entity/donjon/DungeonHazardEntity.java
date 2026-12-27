@@ -56,6 +56,11 @@ public class DungeonHazardEntity extends Entity {
      *  rayon de soleil (visuel), eclosion solaire (onde). */
     public static final int RON_RONCES = 15, RON_COSSE = 16, RON_RONCIER = 17, RON_ESSAIM = 18, RON_PETALES = 19, RON_LIANE = 20,
             RON_RAYON = 21, RON_ECLOSION = 22;
+    /** Aspects de Vesperal : fumee d'encens (flaque), onde d'accord (onde a sauter), colonne d'ame du glas (impact), ligne de fugue
+     *  (impact allonge, rayon = longueur), note funebre qui tombe (impact), refuge de lumiere des cierges (visuel), dies irae (salle
+     *  entiere, visuel), onde du requiem (onde). */
+    public static final int VES_FUMEE = 23, VES_ACCORD = 24, VES_GLAS = 25, VES_FUGUE = 26, VES_NOTE = 27, VES_CIERGES = 28, VES_DIES = 29,
+            VES_REQUIEM = 30;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);
