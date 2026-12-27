@@ -670,11 +670,7 @@ public final class CinematicClient {
             case LOADING -> {
                 black = 1F;
                 g.fill(0, 0, w, h, 0xFF000000);
-                g.pose().pushMatrix();
-                g.pose().translate(w / 2F, h / 2F - 14);
-                g.pose().scale(3F, 3F);
-                g.centeredText(mc.font, com.mmorpg.client.AeloriaFont.of("AELORIA"), 0, 0, 0xFFFFD060);
-                g.pose().popMatrix();
+                LOADING_CARD.get().draw(g, w / 2F, h / 2 - 20, w * 0.84F, 9F, 1F);
                 float progress = warming && !warm.isEmpty() ? Mth.clamp((float) warmIndex / warm.size(), 0F, 1F) : 0F;
                 int bw = Math.min(200, w / 3);
                 g.fill(w / 2 - bw / 2, h / 2 + 14, w / 2 + bw / 2, h / 2 + 16, 0x55FFFFFF);
@@ -727,6 +723,11 @@ public final class CinematicClient {
         g.fill(0, h - bh, w, h, 0xFF000000);
     }
 
+    private static final java.util.function.Supplier<com.mmorpg.client.hud.TitleCard> LOADING_CARD = com.google.common.base.Suppliers.memoize(() ->
+            com.mmorpg.client.hud.TitleCard.of("", "Aeloria", "", "", com.mmorpg.client.hud.TitleCard.Tone.of(0xFFD060), 3F));
+    private static Title titleShown;
+    private static com.mmorpg.client.hud.TitleCard titleCard;
+
     private static void drawTitle(GuiGraphicsExtractor g, Minecraft mc, int w, int h, Shot s, float local, float bars) {
         Title t = s.title;
         if (t == null || bars < 0.5F) return;
@@ -734,20 +735,11 @@ public final class CinematicClient {
         float outT = 1F - Ease.IN_OUT_CUBIC.apply(Mth.clamp((local - (t.to - 0.5F / s.duration)) / (0.5F / s.duration), 0F, 1F));
         float a = Math.min(inT, outT);
         if (a <= 0.01F) return;
-        int alpha = (int) (a * 255) << 24;
-        int x = Math.round(w * 0.08F + (1F - inT) * 28F);
-        int y = h - Math.round(h * BARS) - 54;
-        g.pose().pushMatrix();
-        g.pose().translate(x, y);
-        g.pose().scale(2.4F, 2.4F);
-        g.text(mc.font, com.mmorpg.client.AeloriaFont.of(t.text), 0, 0, (t.color & 0xFFFFFF) | alpha, true);
-        g.pose().popMatrix();
-        g.fill(x, y + 24, x + Math.round(60 * a), y + 25, (t.color & 0xFFFFFF) | alpha);
-        g.pose().pushMatrix();
-        g.pose().translate(x, y + 30);
-        g.pose().scale(1.15F, 1.15F);
-        g.text(mc.font, t.sub, 0, 0, 0xE8E0D0 | alpha, true);
-        g.pose().popMatrix();
+        if (t != titleShown) {
+            titleShown = t;
+            titleCard = com.mmorpg.client.hud.TitleCard.of("", t.text, t.sub, "", com.mmorpg.client.hud.TitleCard.Tone.of(t.color & 0xFFFFFF), 2.4F);
+        }
+        titleCard.drawLeft(g, w * 0.08F, h - Math.round(h * BARS) - 58, w * 0.8F, (local - t.from) * s.duration, a);
     }
 
     private static void drawSkipHint(GuiGraphicsExtractor g, Minecraft mc, int w, int h) {

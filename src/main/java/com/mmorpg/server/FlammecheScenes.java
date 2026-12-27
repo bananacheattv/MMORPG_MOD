@@ -207,7 +207,7 @@ public final class FlammecheScenes {
             particles(p, ParticleTypes.TOTEM_OF_UNDYING, x, y + 1, z, 40, 0.4, 0.6, 0.4, 0.3);
             sound(p, SoundEvents.TURTLE_EGG_HATCH, 1.2F, 0.9F);
             sound(p, SoundEvents.FIRECHARGE_USE, 0.8F, 1.2F);
-            title(p, "§6Flammèche est né !", "§eUn dragonnet de Braise s'attache à vous", 5, 70, 20);
+            title(p, "Flammèche est né !", "Un dragonnet de Braise s'attache à vous", 5, 70, 20);
         }
         int g = s.tick - HATCH_TICKS;
         float k = Math.min(1F, g / (float) GROW_TICKS);
@@ -242,13 +242,13 @@ public final class FlammecheScenes {
             if (s.tick % 5 == 0) particles(p, ParticleTypes.END_ROD, x, y + 0.2, z, 3, 0.6, 0.1, 0.6, 0.05);
             if (s.tick == 1) {
                 sound(p, SoundEvents.BEACON_ACTIVATE, 1F, 1.2F);
-                title(p, "§6Éveil", "§eFlammèche revient à vos côtés", 10, 50, 10);
+                title(p, "Éveil", "Flammèche revient à vos côtés", 10, 50, 10);
             }
             if (s.tick == AWAKEN_TICKS) {
                 particles(p, ParticleTypes.TOTEM_OF_UNDYING, x, y + 1.2, z, 80, 0.6, 1, 0.6, 0.4);
                 particles(p, ParticleTypes.FLAME, x, y + 1, z, 60, 0.5, 0.6, 0.5, 0.15);
                 sound(p, SoundEvents.ENDER_DRAGON_GROWL, 0.5F, 1.7F);
-                title(p, "§6Flammèche grandit !", "§eStade " + s.stage + " sur 5", 5, 70, 20);
+                title(p, "Flammèche grandit !", "Stade " + s.stage + " sur 5", 5, 70, 20);
                 line(p, NAME, s.stage >= 5 ? "Regarde-moi ! Un vrai dragon de Braise, comme toi tu es devenu une légende !"
                         : "Tu as senti ça ? Ton Éveil m'a fait grandir aussi !");
             }
@@ -311,7 +311,7 @@ public final class FlammecheScenes {
     private static void title(ServerPlayer p, String title, String sub, int in, int stay, int out) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(in, stay, out));
         p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(sub)));
-        p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(title)));
+        p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(title).withColor(0xFFB050)));
     }
 
     @SubscribeEvent

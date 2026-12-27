@@ -1,5 +1,6 @@
 package com.mmorpg.client;
 
+import com.mmorpg.client.hud.TitleCard;
 import com.mmorpg.MMORPG;
 import com.mmorpg.fishing.FishFight;
 import com.mmorpg.rpg.Rarity;
@@ -105,9 +106,10 @@ public final class FishFightClient {
         boolean over = status != 0;
 
         // cadre
-        g.fill(x0 - 4, y0 - 22, x0 + barW + 4, y0 + barH + 16, 0xB0101418);
-        g.fill(x0 - 4, y0 - 22, x0 + barW + 4, y0 - 21, color);
-        g.fill(x0 - 4, y0 + barH + 15, x0 + barW + 4, y0 + barH + 16, color);
+        TitleCard.Tone tone = TitleCard.Tone.of(color);
+        TitleCard.softBand(g, w / 2F, y0 - 20, y0 + barH + 16, 10, barW / 2F + 70, 1F);
+        TitleCard.rule(g, w / 2, y0 - 22, barW / 2 + 4, tone, 3, 1F);
+        TitleCard.rule(g, w / 2, y0 + barH + 17, barW / 2 + 4, tone, 3, 1F);
         g.fill(x0, y0, x0 + barW, y0 + barH, 0xFF1C2630);
         g.fill(x0, y0, x0 + barW, y0 + 1, 0xFF3A4A5A);
 
@@ -157,7 +159,7 @@ public final class FishFightClient {
             g.centeredText(mc.font, Component.literal(t), w / 2, y0 - 34, c);
         }
         if (allowed > 0 && !over) {
-            g.text(mc.font, Component.literal("Erreurs permises : " + Math.max(0, allowed - misses)), x0, y0 + barH + 5, 0xFF7FD0F0, false);
+            g.text(mc.font, Component.literal("Erreurs : " + Math.max(0, allowed - misses)), x0, y0 + barH + 5, 0xFF7FD0F0, false);
         }
     }
 }

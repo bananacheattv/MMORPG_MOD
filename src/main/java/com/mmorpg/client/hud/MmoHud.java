@@ -273,17 +273,9 @@ public final class MmoHud {
         return new int[]{153, h};
     }
 
+    /** Place reservee aux annonces (la hauteur ne depend pas du texte : la position reglee par le joueur reste stable). */
     static int[] bannerSize() {
-        HudEffects.Banner b = HudEffects.banner();
-        Font f = font();
-        if (b == null) return new int[]{(int) (f.width("NIVEAU 12 !") * 1.8f) + 60, (int) (9 * 1.8f) + 26};
-        float scale = bannerScale(b);
-        int bw = Math.max((int) (f.width(b.title()) * scale), f.width(b.subtitle())) + 60;
-        return new int[]{bw, (int) (9 * scale) + 26};
-    }
-
-    private static float bannerScale(HudEffects.Banner b) {
-        return b.kind() == Payloads.Notify.EVOLUTION || b.kind() == Payloads.Notify.BOSS ? 2.4f : 1.8f;
+        return new int[]{Math.min(360, Minecraft.getInstance().getWindow().getGuiScaledWidth() - 20), 58};
     }
 
     /** Taille du bloc d'effets de potion vanilla (icones de 24 px, effets negatifs sur une 2e ligne). */
@@ -646,47 +638,34 @@ public final class MmoHud {
         g.pose().translate(0, slide);
         Font f = font();
         int w = 210;
-        int h = 30;
-        smallPanel(g, 0, 0, w, h, cls.color);
-        float pulse = 0.5f + 0.5f * (float) Math.sin(System.currentTimeMillis() / 260.0);
-        Ui.diamond(g, 10, 15, 4, Ui.lighter(cls.color, 0.2f + 0.5f * pulse));
-        g.text(f, com.mmorpg.client.AeloriaFont.of("ESSAI — " + cls.label + " niv. " + level), 20, 5, cls.color, true);
         long secs = HudLayout.editing ? 83 : (System.nanoTime() - ClientData.trialSince) / 1_000_000_000L;
-        String time = String.format(java.util.Locale.ROOT, "%d:%02d", secs / 60, secs % 60);
-        g.text(f, time, w - 8 - f.width(time), 5, Ui.MUTED, false);
-        g.pose().pushMatrix();
-        g.pose().translate(20, 18);
-        g.pose().scale(0.75f, 0.75f);
-        g.text(f, "Rien n'est conservé · parlez au Gardien pour quitter", 0, 0, Ui.TEXT, false);
-        g.pose().popMatrix();
+        String line = "Essai — " + cls.label + " niv. " + level + "  ·  " + String.format(java.util.Locale.ROOT, "%d:%02d", secs / 60, secs % 60);
+        TitleCard.Tone tone = TitleCard.Tone.of(cls.color);
+        TitleCard.softBand(g, w / 2f, 2, 28, 6, w / 2f + 40, 1f);
+        g.centeredText(f, Component.literal(line), w / 2, 4, tone.title());
+        TitleCard.rule(g, w / 2, 16, w / 2 - 12, tone, 2, 1f);
+        Ui.scaledText(g, "Rien n'est conservé · parlez au Gardien pour quitter", w / 2f, 21, 0.75f, tone.sub(), true);
         g.pose().popMatrix();
     }
+
+    private static HudEffects.Banner cardOf;
+    private static TitleCard bannerCard;
 
     private static void banner(GuiGraphicsExtractor g) {
         HudEffects.Banner b = HudEffects.banner();
+        if (b == null && HudLayout.editing) b = SAMPLE_BANNER;
+        if (b == null) return;
         int bw = bannerSize()[0];
-        if (b == null) {
-            if (HudLayout.editing) drawBanner(g, "NIVEAU 12 !", "Aperçu des annonces", 0xFFFFD040, 1.8f, 1f, bw);
-            return;
+        if (b != cardOf) {
+            cardOf = b;
+            boolean big = b.kind() == Payloads.Notify.EVOLUTION || b.kind() == Payloads.Notify.BOSS;
+            bannerCard = TitleCard.of("", b.title(), b.subtitle(), "", TitleCard.Tone.of(b.color()), big ? 2.2f : 1.7f).pace(2.2f).band(bw / 2f + 30f);
         }
-        long t = System.currentTimeMillis() - b.start();
-        float alpha = t < 250 ? t / 250f : t > HudEffects.BANNER_LIFE_MS - 600 ? (HudEffects.BANNER_LIFE_MS - t) / 600f : 1f;
-        alpha = Math.max(0.05f, Math.min(1, alpha));
-        drawBanner(g, b.title(), b.subtitle(), 0xFF000000 | b.color(), bannerScale(b), alpha, bw);
+        boolean sample = b == SAMPLE_BANNER;
+        bannerCard.draw(g, bw / 2f, 18, bw * 0.9f, sample ? 9f : HudEffects.bannerSeconds(), sample ? 1f : HudEffects.bannerAlpha());
     }
 
-    private static void drawBanner(GuiGraphicsExtractor g, String title, String subtitle, int color, float scale, float alpha, int bw) {
-        int cx = bw / 2;
-        int cy = 7;
-        Font f = font();
-        g.fillGradient(0, cy - 6, bw, cy + (int) (9 * scale) + 18, Ui.alpha(0xB0100C14, alpha), Ui.alpha(0x60100C14, alpha));
-        g.fill(0, cy - 7, bw, cy - 6, Ui.alpha(color, alpha));
-        g.fill(0, cy + (int) (9 * scale) + 18, bw, cy + (int) (9 * scale) + 19, Ui.alpha(color, alpha));
-        Ui.diamond(g, 0, cy - 7, 3, Ui.alpha(color, alpha));
-        Ui.diamond(g, bw, cy - 7, 3, Ui.alpha(color, alpha));
-        Ui.scaledText(g, title, cx, cy, scale, Ui.alpha(color, alpha), true);
-        g.centeredText(f, Component.literal(subtitle), cx, cy + (int) (9 * scale) + 5, Ui.alpha(0xFFF0E8D8, alpha));
-    }
+    private static final HudEffects.Banner SAMPLE_BANNER = new HudEffects.Banner(Payloads.Notify.LEVEL_UP, "Niveau 12", "Aperçu des annonces", 0xFFD040, 0);
 
     // ================================================================== elements projetes dans le monde
 

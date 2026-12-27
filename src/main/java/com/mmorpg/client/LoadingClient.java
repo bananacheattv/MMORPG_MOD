@@ -2,6 +2,7 @@ package com.mmorpg.client;
 
 import com.mmorpg.MMORPG;
 import com.mmorpg.client.cinematic.Ease;
+import com.mmorpg.client.hud.TitleCard;
 import com.mmorpg.network.Payloads;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -69,8 +70,7 @@ public final class LoadingClient {
     private static long fadeNanos;
     private static boolean mine;
     private static boolean plain;
-    private static String title = "";
-    private static String lore = "";
+    private static TitleCard card;
     private static int color = 0xFFC868;
     private static float target;
     private static float shown;
@@ -90,16 +90,16 @@ public final class LoadingClient {
             case Payloads.Loading.START -> {
                 mine = p.title().startsWith(MINE_MARK);
                 plain = p.title().startsWith(PLAIN_MARK);
-                title = (mine || plain ? p.title().substring(MINE_MARK.length()) : p.title()).toUpperCase(java.util.Locale.ROOT);
-                lore = p.lore();
+                String title = mine || plain ? p.title().substring(MINE_MARK.length()) : p.title();
                 color = p.color() & 0xFFFFFF;
+                card = TitleCard.of(mine ? "Mine" : plain ? "Plaine" : "Donjon", title, p.lore(), "", TitleCard.Tone.of(color), 3.0F);
                 target = p.percent();
                 shown = Math.min(shown, target);
                 if (!active) shown = 0F;
                 active = true;
                 ending = false;
                 fading = false;
-                startNanos = System.nanoTime();
+                startNanos = ShowClock.nanos();
                 lastNanos = startNanos;
                 Minecraft mc = Minecraft.getInstance();
                 mc.gui.setScreen(null);
@@ -109,7 +109,7 @@ public final class LoadingClient {
                 if (active && !ending) {
                     ending = true;
                     target = 100F;
-                    endNanos = System.nanoTime();
+                    endNanos = ShowClock.nanos();
                 }
             }
         }
@@ -132,7 +132,7 @@ public final class LoadingClient {
     }
 
     private static float seconds(long from) {
-        return (System.nanoTime() - from) / 1.0E9F;
+        return (ShowClock.nanos() - from) / 1.0E9F;
     }
 
     private static int alpha(float a) {
@@ -146,7 +146,7 @@ public final class LoadingClient {
         // la fin demandee par le serveur attend que le decor autour du joueur soit rendu (au moins 0,6 s)
         if (ending && !fading && seconds(endNanos) > 0.6F && mc.levelRenderer.hasRenderedAllSections()) {
             fading = true;
-            fadeNanos = System.nanoTime();
+            fadeNanos = ShowClock.nanos();
         }
         float out = fading ? seconds(fadeNanos) : 0F;
         if (out > FADE_OUT || t > TIMEOUT) {
@@ -156,7 +156,7 @@ public final class LoadingClient {
         int w = g.guiWidth();
         int h = g.guiHeight();
         float k = Ease.OUT_CUBIC.apply(t / FADE_IN) * (1F - Ease.IN_OUT_CUBIC.apply(out / FADE_OUT));
-        long now = System.nanoTime();
+        long now = ShowClock.nanos();
         float dt = Math.min(0.1F, (now - lastNanos) / 1.0E9F);
         lastNanos = now;
         shown += (target - shown) * (1F - (float) Math.exp(-dt * 4F));
@@ -177,30 +177,8 @@ public final class LoadingClient {
         }
         int cx = w / 2;
         int cy = Math.round(h * 0.34F);
-        // titre et filet
-        var comp = AeloriaFont.of(title);
-        int tw = mc.font.width(comp);
-        float scale = Math.min(3.4F, w * 0.82F / Math.max(1, tw));
-        g.pose().pushMatrix();
-        g.pose().translate(cx, cy + (1F - Ease.OUT_CUBIC.apply(t / 0.9F)) * -14F);
-        g.pose().scale(scale, scale);
-        g.text(mc.font, comp, -tw / 2, -4, color | alpha(k), true);
-        g.pose().popMatrix();
-        int half = Math.round(Math.min(w * 0.3F, 180F) * Ease.OUT_CUBIC.apply((t - 0.2F) / 0.9F));
-        g.fill(cx - half, cy + 20, cx + half, cy + 21, color | alpha(0.85F * k));
-        diamond(g, cx - half, cy + 20, 3, color | alpha(k));
-        diamond(g, cx + half, cy + 20, 3, color | alpha(k));
-        // phrase d'ambiance
-        if (!lore.isEmpty()) {
-            float la = Ease.OUT_CUBIC.apply((t - 0.5F) / 0.8F) * k;
-            int lw = mc.font.width(lore);
-            float ls = Math.min(1.3F, w * 0.84F / Math.max(1, lw));
-            g.pose().pushMatrix();
-            g.pose().translate(cx, cy + 32);
-            g.pose().scale(ls, ls);
-            g.text(mc.font, lore, -lw / 2, 0, 0xE6DCC8 | alpha(la), true);
-            g.pose().popMatrix();
-        }
+        // titre, filets et phrase d'ambiance (carton commun)
+        card.draw(g, cx, cy, w * 0.84F, t, k);
         // barre de progression
         int bw = Math.min(w - 60, 260);
         int bx = cx - bw / 2;

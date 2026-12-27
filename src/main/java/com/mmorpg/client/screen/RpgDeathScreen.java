@@ -1,7 +1,7 @@
 package com.mmorpg.client.screen;
 
-import com.mmorpg.client.AeloriaFont;
 import com.mmorpg.client.cinematic.Ease;
+import com.mmorpg.client.hud.TitleCard;
 import com.mmorpg.client.ui.MmoScreen;
 import com.mmorpg.client.ui.Ui;
 import com.mmorpg.network.Payloads;
@@ -19,6 +19,7 @@ public class RpgDeathScreen extends MmoScreen {
 
     private static final float DELAY = 1.6F, DELAY_LOOT = 3.2F;
     private final Payloads.DeathInfo info;
+    private final TitleCard card;
     private long openedAt;
     private boolean respawnSent;
 
@@ -34,19 +35,20 @@ public class RpgDeathScreen extends MmoScreen {
     public RpgDeathScreen(Payloads.DeathInfo info) {
         super("Vous êtes mort");
         this.info = info;
+        this.card = TitleCard.of("", "Vous êtes tombé", info.cause(), "", TitleCard.Tone.of(0xE83A3A), 2.8F).pace(2F);
     }
 
     @Override
     protected void init() {
         super.init();
-        openedAt = System.nanoTime();
+        openedAt = com.mmorpg.client.ShowClock.nanos();
         if (minecraft != null) {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(com.mmorpg.registry.ModSounds.DEATH.get(), 1.0F));
         }
     }
 
     private float seconds() {
-        return (System.nanoTime() - openedAt) / 1.0E9F;
+        return (com.mmorpg.client.ShowClock.nanos() - openedAt) / 1.0E9F;
     }
 
     private float delay() {
@@ -74,25 +76,7 @@ public class RpgDeathScreen extends MmoScreen {
         float t = seconds();
         int cx = width / 2;
         float in = Ease.OUT_CUBIC.apply((t - 0.1F) / 0.5F);
-        // titre
-        String title = "VOUS ÊTES TOMBÉ";
-        var comp = AeloriaFont.of(title);
-        int tw = font.width(comp);
-        float scale = Math.min(3.2F, width * 0.8F / Math.max(1, tw));
-        g.pose().pushMatrix();
-        g.pose().translate(cx, height * 0.2F + (1F - in) * -10F);
-        g.pose().scale(scale, scale);
-        g.text(font, comp, -tw / 2, -4, Ui.withAlpha(0xFF4040, Math.round(255 * in)), true);
-        g.pose().popMatrix();
-        int half = Math.round(Math.min(width * 0.3F, 170F) * Ease.OUT_CUBIC.apply((t - 0.25F) / 0.5F));
-        int ly = Math.round(height * 0.2F) + Math.round(scale * 8) + 4;
-        g.fill(cx - half, ly, cx + half, ly + 1, Ui.withAlpha(0xC03030, Math.round(220 * in)));
-        Ui.diamond(g, cx - half, ly, 3, Ui.withAlpha(0xC03030, Math.round(255 * in)));
-        Ui.diamond(g, cx + half, ly, 3, Ui.withAlpha(0xC03030, Math.round(255 * in)));
-        if (!info.cause().isEmpty()) {
-            String cause = font.plainSubstrByWidth(info.cause(), width - 40);
-            g.text(font, cause, cx - font.width(cause) / 2, ly + 9, Ui.withAlpha(0xC8B8A8, Math.round(255 * Ease.OUT_CUBIC.apply((t - 0.3F) / 0.5F))), true);
-        }
+        card.band(width * 0.8F).draw(g, cx, Math.round(height * 0.22F), width * 0.84F, t, in);
         // experience perdue
         float xin = Ease.OUT_CUBIC.apply((t - 0.35F) / 0.45F);
         int py = Math.round(height * 0.42F);
