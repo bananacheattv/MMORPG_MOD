@@ -12,6 +12,8 @@ import com.mmorpg.entity.donjonmob.mine.CristalopeAnims;
 import com.mmorpg.entity.donjonmob.mine.CristalopeEntity;
 import com.mmorpg.entity.donjonmob.mine.DrusierAnims;
 import com.mmorpg.entity.donjonmob.mine.DrusierEntity;
+import com.mmorpg.entity.donjonmob.mine.ChauvelameAnims;
+import com.mmorpg.entity.donjonmob.mine.ChauvelameEntity;
 import com.mmorpg.entity.donjonmob.mine.LanterneuxAnims;
 import com.mmorpg.entity.donjonmob.mine.LanterneuxEntity;
 import com.mmorpg.entity.donjonmob.mine.MineMobs;
@@ -32,7 +34,8 @@ import java.util.Random;
 public final class MineMobsClient {
     private static final Identifier CRISTAUX = tex("cristaux"), ROCHER = tex("rocher"), CERCLE = tex("cercle"), FISSURE = tex("fissure"),
             ECLAT = tex("eclat"), SILLON = tex("sillon"), TOILE = tex("toile"),
-            FLAMME = tex("flamme"), RAYONS = tex("rayons");
+            FLAMME = tex("flamme"), RAYONS = tex("rayons"),
+            LAME = tex("lame");
 
     private MineMobsClient() {
     }
@@ -72,6 +75,12 @@ public final class MineMobsClient {
         MobFxStyles.shot(LanterneuxEntity.STYLE_FOLLET, MineMobsClient::wisp);
         MobFxStyles.hazard(LanterneuxEntity.STYLE_ECLAIR, MineMobsClient::blindingFlash);
         MobFxStyles.hazard(LanterneuxEntity.STYLE_SOUFFLE, MineMobsClient::flameBreath);
+        event.registerEntityRenderer(MineMobs.CHAUVELAME.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(ChauvelameModel.LAYER), ChauvelameModel.animations(), ChauvelameAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.ALERT, "tete", 0.4F),
+                "chauvelame", ChauvelameAnims.COUNT, 0.5F, ChauvelameEntity.RENDER_SCALE));
+        MobFxStyles.shot(ChauvelameEntity.STYLE_LAME, MineMobsClient::crescentBlade);
+        MobFxStyles.hazard(ChauvelameEntity.STYLE_ONDE, MineMobsClient::resonanceWave);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -79,6 +88,7 @@ public final class MineMobsClient {
         event.registerLayerDefinition(CristalopeModel.LAYER, CristalopeModel::createBodyLayer);
         event.registerLayerDefinition(DrusierModel.LAYER, DrusierModel::createBodyLayer);
         event.registerLayerDefinition(LanterneuxModel.LAYER, LanterneuxModel::createBodyLayer);
+        event.registerLayerDefinition(ChauvelameModel.LAYER, ChauvelameModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres
@@ -411,5 +421,54 @@ public final class MineMobsClient {
             FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F, 0, FxDraw.col(0xFFFFFF, 0.6F * fade));
             FxDraw.billboard(b, p, cam, ex, ey, ez, 1.4F, 0, FxDraw.col(MineMobs.AME, 0.4F * fade));
         });
+    }
+
+    // ------------------------------------------------------------------------------------------ Chauvelame
+
+    /**
+     * Lame de la Chauvelame : croissant de cristal qui tournoie a plat dans le plan de sa course (corps translucide a
+     * arete claire, halo violet), et une trainee courbe qui suit sa pointe.
+     */
+    private static void crescentBlade(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float spin = s.age * 0.9F + s.seed;
+        Vector3f d = new Vector3f(s.dir.x, 0, s.dir.z);
+        if (d.lengthSquared() < 1e-4F) d.set(0, 0, 1);
+        d.normalize();
+        Vector3f side = new Vector3f(-d.z, 0.0F, d.x), up = new Vector3f(0, 1, 0);
+        Vector3f nrm = new Vector3f(up).mul(0.85F).add(new Vector3f(side).mul(0.15F)).normalize();       // un peu incline
+        Vector3f e1 = new Vector3f(d).mul(Mth.cos(spin)).add(new Vector3f(side).mul(Mth.sin(spin)));
+        Vector3f e2 = new Vector3f(nrm).cross(e1).normalize();
+        Vector3f c = new Vector3f();
+        float grow = Mth.clamp(s.age / 3.0F, 0.4F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(LAME), (p, b) ->
+                FxDraw.arc(b, p, c, e1, e2, 0.14F * grow, 0.6F * grow, -1.3F, 1.3F, 10, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.8F, 0, FxDraw.col(MineMobs.AME, 0.5F));
+            FxDraw.arc(b, p, c, e1, e2, 0.45F * grow, 0.68F * grow, -1.5F, -0.2F, 6, FxDraw.col(MineMobs.PALE, 0.5F));
+        });
+    }
+
+    /**
+     * Cri de resonance : trois anneaux de son partent de la gueule l'un apres l'autre et s'elargissent jusqu'a 7 blocs
+     * (anneaux face a la camera, bord net qui palit), un disque d'onde a plat qui balaie l'air autour d'elle, et un eclat
+     * blanc dans la gueule.
+     */
+    private static void resonanceWave(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            for (int k = 0; k < 3; k++) {
+                float u = (t - k * 3.0F) / 14.0F;
+                if (u <= 0.0F || u >= 1.0F) continue;
+                float r = s.radius * FxDraw.ease(u), a = (1.0F - u) * (1.0F - u);
+                FxDraw.billboard(b, p, cam, 0, 0, 0, r * 0.6F, 0, FxDraw.col(k == 0 ? MineMobs.PALE : MineMobs.LAMPE, 0.85F * a));
+                FxDraw.ground(b, p, 0, 0, 0, r, k * 0.7F, FxDraw.col(MineMobs.AME, 0.6F * a));
+            }
+        });
+        float flash = Mth.clamp(1.0F - t / 6.0F, 0.0F, 1.0F);
+        if (flash > 0.0F)
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F, 0, FxDraw.col(0xFFFFFF, 0.8F * flash));
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 2.2F, 0, FxDraw.col(MineMobs.AME, 0.4F * flash));
+            });
     }
 }

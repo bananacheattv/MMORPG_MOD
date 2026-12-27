@@ -311,3 +311,74 @@ def wisp(f):
 
 VITRE = Mat(P_FLAMME, level=0.7, noise=0.15, scale=1, grad=0.3, glow=True, decos=[pane])
 ECTO = Mat(P_FLAMME, level=0.45, noise=0.35, scale=1.5, grad=0.35, up=0.2, rim=0.1, decos=[wisp])
+
+
+# ------------------------------------------------------------------------------------------------ Chauvelame
+
+P_FOURRURE = pal('#120e17', '#1d1724', '#2a2134', '#3a2e48', '#4d3e5e', '#655279', '#80709a')
+P_MEMBRANE = pal('#140a17', '#211025', '#311834', '#432246', '#572e5a', '#6e3d70')
+
+
+def fur(f):
+    """Fourrure : courtes meches sombres et claires dans le sens du poil (vers l'arriere et le bas), pointes d'amethyste."""
+    for y in range(f.h):
+        for x in range(f.w):
+            r = f.rng.random()
+            if r < 0.12:
+                f.px(x, y, P_FOURRURE[1])
+                f.px(x, y + 1, P_FOURRURE[1])
+            elif r < 0.2:
+                f.px(x, y, P_FOURRURE[5])
+            elif r < 0.215:
+                f.px(x, y, P_AME[3])
+
+
+def membrane(shape):
+    """Membrane d'aile (plaque d'un texel d'epaisseur) : tout texel hors du contour shape(|x|, z) est transparent (bord
+    festonne entre les doigts) ; nervures plus claires qui partent du poignet, bord de fuite plus sombre, quelques
+    grains d'amethyste pris dans la peau qui luisent. Les tranches sont transparentes."""
+    def d(f):
+        if f.side:
+            for y in range(f.h):
+                for x in range(f.w):
+                    f.clear(x, y)
+            return
+        for j in range(f.h):
+            for i in range(f.w):
+                x, _, z = f.world(i, f.h - 1 - j if f.name == 'up' else j)   # Face.world inverse les lignes de 'up'
+                ax = abs(x)
+                inside, edge = shape(ax, z)
+                if not inside:
+                    f.clear(i, j)
+                    continue
+                if edge < 1.0:
+                    f.px(i, j, P_MEMBRANE[0])
+                elif edge < 2.0:
+                    f.px(i, j, P_MEMBRANE[1])
+                ang = math.atan2(z + 2.0, ax - 22.0)
+                if ax > 22 and abs((ang * 6.0) % 1.0 - 0.5) < 0.06:
+                    f.px(i, j, P_MEMBRANE[5])
+                elif ax <= 22 and abs(((z + 2.0) * 0.45) % 1.0 - 0.5) < 0.05 and edge > 1.5:
+                    f.px(i, j, P_MEMBRANE[4])
+                if f.rng.random() < 0.012 and edge > 1.5:
+                    f.px(i, j, P_AME[4], glow=True)
+    return d
+
+
+def ear_inside(f):
+    """Oreille : pavillon interieur luisant (degrade d'amethyste du bas vers la pointe), bord de fourrure."""
+    if f.name not in ('north', 'south'):
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            if 0 < x < f.w - 1 and y > 0:
+                k = 5 if y < f.h * 0.3 else 4 if y < f.h * 0.65 else 3
+                f.px(x, y, P_AME[k] if f.name == 'north' else P_FOURRURE[3], glow=f.name == 'north')
+
+
+FOURRURE = Mat(P_FOURRURE, level=0.45, noise=0.28, scale=(1.5, 2.5), grad=0.3, up=0.15, down=-0.3, rim=0.12, decos=[fur])
+FOURRURE_CLAIRE = Mat(P_FOURRURE, level=0.68, noise=0.3, scale=(1.5, 2.5), grad=0.25, up=0.15, down=-0.2, rim=0.1, decos=[fur])
+PEAU = Mat(P_MEMBRANE, level=0.55, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.12)
+OREILLE = Mat(P_FOURRURE, level=0.45, noise=0.2, scale=1.5, grad=0.2, rim=0.1, decos=[ear_inside])
+CROC = Mat(P_QUARTZ, level=0.8, noise=0.1, grad=0.3, up=0.2)
+TETE_CHAUVE = Mat(P_FOURRURE, level=0.45, noise=0.25, scale=(1.5, 2.0), grad=0.3, up=0.15, down=-0.3, rim=0.12, decos=[fur])

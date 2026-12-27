@@ -364,4 +364,76 @@ def lanterneux(rng):
     write(m, 'ambiance2', layer((0, lp(whoosh(244926, 1.0, 1.0, -1.0), 2000), 0), (0.3, whisper(570851, 4.4, 0.5, 0.0), -9)), 'ambiance')
 
 
-MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux}
+# ------------------------------------------------------------------------------------------------ Chauvelame
+
+def wing(sid=386706, i=0, st=0.0):
+    return event('mdj_mine_chv_wings', sid, i, 0.35, st)                    # vrai battement d'ailes
+
+
+def squeak(sid=154381, t=0.0, d=0.3, st=0.0):
+    return T('mdj_mine_chv_mouse', sid, t, d, st, 0.002, min(0.1, d / 3))   # vraie souris / vrai rat qui couine
+
+
+def screech(sid=436572, t=0.0, d=0.5, st=0.0):
+    return T('mdj_mine_chv_screech', sid, t, d, st, 0.004, min(0.15, d / 3))  # vrai cri (oiseau, voix)
+
+
+def shriek(t=1.5, d=1.3, st=0.0):
+    return T('mdj_mine_chv_colony', 621004, t, d, st, 0.01, 0.3)           # vrais hurlements dans une grotte
+
+
+def glass_rub(sid=338730, t=4.5, d=1.0, st=0.0):
+    return T('mdj_mine_chv_wineglass', sid, t, d, st, 0.05, 0.3)           # vrai verre frotte (resonance)
+
+
+def knife(sid=389690, t=0.35, d=0.5, st=0.0):
+    return T('mdj_mine_chv_knife', sid, t, d, st, 0.003, min(0.2, d / 2))   # vraie lame qui fend l'air
+
+
+def chauvelame(rng):
+    m = 'chauvelame'
+    # aile (3) : battements de cuir, plus aigus qu'un oiseau (petite bete)
+    write(m, 'aile1', hp(wing(386706, 0, 2.0), 300), 'detail')
+    write(m, 'aile2', hp(wing(386706, 1, 3.0), 300), 'detail')
+    write(m, 'aile3', hp(T('mdj_mine_chv_wings', 389633, 0.1, 0.3, 2.0, 0.003, 0.1), 300), 'detail')
+
+    # piaille (2) : couinements de vrai rongeur, un brin plus aigus
+    write(m, 'piaille1', layer((0, squeak(154381, 0.0, 0.32, 1.5), 0), (0.05, screech(394638, 0.0, 0.25, 3.0), -12)), 'voix')
+    write(m, 'piaille2', layer((0, squeak(536753, 0.25, 0.4, 2.0), 0)), 'voix')
+
+    # pique : la lame d'air, les ailes repliees qui claquent
+    write(m, 'pique', layer((0, knife(389690, 0.3, 0.6, -2.0), 0), (0.0, hp(T('mdj_mine_chv_wings', 561009, 0.1, 0.5, 1.0, 0.01, 0.2), 400), -6)), 'attaque')
+
+    # morsure (2) : couinement, crocs de quartz qui claquent
+    write(m, 'morsure1', layer((0, squeak(684866, 0.0, 0.2, 1.0), -2), (0.03, crunch(2.0), 0), (0.03, chip(3), -10)), 'attaque')
+    write(m, 'morsure2', layer((0, squeak(536753, 0.45, 0.25, 2.0), -3), (0.04, eggshell(0.1, 2.0), 0)), 'attaque')
+
+    # inspire : le verre se met a chanter (vrai verre frotte qui monte), un couinement retenu
+    write(m, 'inspire', layer((0, swell(glass_rub(338730, 4.6, 0.95, 0.0), 0.7), 0), (0.5, squeak(154381, 0.0, 0.3, 0.0), -10)), 'charge')
+
+    # resonance : vrais hurlements en grotte, un cri aigu par-dessus, le verre qui vibre
+    x = layer((0, shriek(1.5, 1.3, 1.0), 0), (0.0, screech(580775, 1.0, 0.9, 2.0), -5), (0.0, glass_rub(198403, 0.9, 1.1, 1.0), -7))
+    write(m, 'resonance', space(x, 'cave', -8), 'attaque')
+
+    # lames : deux lames fendent l'air, le cristal tinte
+    write(m, 'lames', layer((0, knife(475136, 0.1, 0.35, 0.0), 0), (0.06, knife(471097, 1.8, 0.4, 2.0), -3), (0.05, tinkle(2.0, 0.4, 2.0), -10)), 'attaque')
+
+    # lame (2) : une lame se brise
+    write(m, 'lame1', layer((0, glass_hit(560767, 3.0, 0.3), 0), (0.0, chip(2), -6)), 'impact')
+    write(m, 'lame2', layer((0, glass_hit(267889, 2.0, 0.3), 0), (0.01, tinkle(3.0, 0.3, 2.0), -9)), 'impact')
+
+    # cri (2) : vrai cri d'oiseau releve, couinement
+    write(m, 'cri1', layer((0, screech(436572, 0.3, 0.4, 3.0), 0), (0.0, squeak(684866, 0.0, 0.2, 2.0), -6)), 'voix')
+    write(m, 'cri2', layer((0, screech(459458, 0.25, 0.35, 2.0), 0), (0.02, squeak(154381, 0.0, 0.25, 2.0), -8)), 'voix')
+
+    # mort : cri, ailes qui battent en vain, chute sur la pierre, les cristaux se brisent
+    x = layer((0, screech(459458, 0.2, 0.55, 1.5), 0), (0.3, hp(T('mdj_mine_chv_wings', 395242, 0.5, 0.6, 1.0, 0.02, 0.2), 300), -6),
+              (0.95, thud(2.0, 0.5), -2), (0.95, shatter(758207, 1.0, 0.6), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : hurlements lointains dans les galeries, couinements, cristaux qui tintent
+    write(m, 'ambiance1', layer((0, lp(shriek(4.4, 1.2, 1.0), 2500), 0), (0.4, tinkle(4.0, 0.5, 1.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, squeak(536753, 0.6, 0.35, 1.0), 0), (0.25, squeak(154381, 0.0, 0.3, 2.5), -4), (0.5, tinkle(1.0, 0.4, 2.0), -12)), 'ambiance')
+
+
+MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame}

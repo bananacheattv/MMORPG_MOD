@@ -1619,5 +1619,18 @@
   "subtitles.mmorpg.lanterneux.murmure": "Le Lanterneux murmure",
   "subtitles.mmorpg.lanterneux.cri": "Le Lanterneux gémit",
   "subtitles.mmorpg.lanterneux.mort": "La lanterne s'éteint",
-  "subtitles.mmorpg.lanterneux.ambiance": "Une flamme chuinte"
+  "subtitles.mmorpg.lanterneux.ambiance": "Une flamme chuinte",
+  "entity.mmorpg.chauvelame": "Chauvelame",
+  "item.mmorpg.chauvelame_spawn_egg": "Œuf d'apparition de Chauvelame",
+  "subtitles.mmorpg.chauvelame.aile": "Des ailes de cuir battent",
+  "subtitles.mmorpg.chauvelame.piaille": "La Chauvelame piaille",
+  "subtitles.mmorpg.chauvelame.pique": "La Chauvelame pique",
+  "subtitles.mmorpg.chauvelame.morsure": "La Chauvelame mord",
+  "subtitles.mmorpg.chauvelame.inspire": "La Chauvelame gonfle sa poitrine",
+  "subtitles.mmorpg.chauvelame.resonance": "Un cri de résonance",
+  "subtitles.mmorpg.chauvelame.lames": "Des lames de cristal fendent l'air",
+  "subtitles.mmorpg.chauvelame.lame": "Une lame de cristal se brise",
+  "subtitles.mmorpg.chauvelame.cri": "La Chauvelame crie",
+  "subtitles.mmorpg.chauvelame.mort": "La Chauvelame s'écrase",
+  "subtitles.mmorpg.chauvelame.ambiance": "Des cristaux tintent au loin"
 }

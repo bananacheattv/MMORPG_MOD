@@ -100,8 +100,10 @@ public final class DevDungeonMobShowcase {
         if (tick == 720) {
             float h = Float.parseFloat(System.getProperty("mmorpg.mobdj.camy", "1.5"));
             float back = Float.parseFloat(System.getProperty("mmorpg.mobdj.camz", "1.2"));
-            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.1f %.1f 0 %s", dim, bx + 0.5 + (MOB_X - 3.5) / 2.0, by + h, bz - back,
-                    System.getProperty("mmorpg.mobdj.pitch", "9")));
+            // -Dmmorpg.mobdj.camx / camyaw : camera decalee et tournee (vue de trois quarts, utile pour une bete aux ailes deployees)
+            double cx = Double.parseDouble(System.getProperty("mmorpg.mobdj.camx", "0"));
+            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.1f %.1f %s %s", dim, bx + 0.5 + (MOB_X - 3.5) / 2.0 + cx, by + h, bz - back,
+                    System.getProperty("mmorpg.mobdj.camyaw", "0"), System.getProperty("mmorpg.mobdj.pitch", "9")));
             if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
         }
         if (tick == 760) {

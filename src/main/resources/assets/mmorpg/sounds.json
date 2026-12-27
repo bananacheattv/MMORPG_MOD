@@ -5720,5 +5720,114 @@
         "name": "mmorpg:lanterneux/ambiance2"
       }
     ]
+  },
+  "chauvelame.aile": {
+    "subtitle": "subtitles.mmorpg.chauvelame.aile",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/aile1"
+      },
+      {
+        "name": "mmorpg:chauvelame/aile2"
+      },
+      {
+        "name": "mmorpg:chauvelame/aile3"
+      }
+    ]
+  },
+  "chauvelame.piaille": {
+    "subtitle": "subtitles.mmorpg.chauvelame.piaille",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/piaille1"
+      },
+      {
+        "name": "mmorpg:chauvelame/piaille2"
+      }
+    ]
+  },
+  "chauvelame.pique": {
+    "subtitle": "subtitles.mmorpg.chauvelame.pique",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/pique"
+      }
+    ]
+  },
+  "chauvelame.morsure": {
+    "subtitle": "subtitles.mmorpg.chauvelame.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/morsure1"
+      },
+      {
+        "name": "mmorpg:chauvelame/morsure2"
+      }
+    ]
+  },
+  "chauvelame.inspire": {
+    "subtitle": "subtitles.mmorpg.chauvelame.inspire",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/inspire"
+      }
+    ]
+  },
+  "chauvelame.resonance": {
+    "subtitle": "subtitles.mmorpg.chauvelame.resonance",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/resonance"
+      }
+    ]
+  },
+  "chauvelame.lames": {
+    "subtitle": "subtitles.mmorpg.chauvelame.lames",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/lames"
+      }
+    ]
+  },
+  "chauvelame.lame": {
+    "subtitle": "subtitles.mmorpg.chauvelame.lame",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/lame1"
+      },
+      {
+        "name": "mmorpg:chauvelame/lame2"
+      }
+    ]
+  },
+  "chauvelame.cri": {
+    "subtitle": "subtitles.mmorpg.chauvelame.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/cri1"
+      },
+      {
+        "name": "mmorpg:chauvelame/cri2"
+      }
+    ]
+  },
+  "chauvelame.mort": {
+    "subtitle": "subtitles.mmorpg.chauvelame.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/mort"
+      }
+    ]
+  },
+  "chauvelame.ambiance": {
+    "subtitle": "subtitles.mmorpg.chauvelame.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:chauvelame/ambiance1"
+      },
+      {
+        "name": "mmorpg:chauvelame/ambiance2"
+      }
+    ]
   }
 }

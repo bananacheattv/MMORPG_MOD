@@ -100,6 +100,28 @@ public final class MineMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_DEATH = sound("lanterneux.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_AMBIENT = sound("lanterneux.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Chauvelame
+    public static final DeferredHolder<EntityType<?>, EntityType<ChauvelameEntity>> CHAUVELAME = mob("chauvelame", ChauvelameEntity::new, 1.2F, 0.9F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 40)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.FLYING_SPEED, 0.35)
+                    .add(Attributes.ARMOR, 1)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.0)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_FLAP = sound("chauvelame.aile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_SQUEAK = sound("chauvelame.piaille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_DIVE = sound("chauvelame.pique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_BITE = sound("chauvelame.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_INHALE = sound("chauvelame.inspire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_RESONANCE = sound("chauvelame.resonance");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_BLADES = sound("chauvelame.lames");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_BLADE = sound("chauvelame.lame");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_HURT = sound("chauvelame.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_DEATH = sound("chauvelame.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHV_AMBIENT = sound("chauvelame.ambiance");
+
     private MineMobs() {
     }
 
