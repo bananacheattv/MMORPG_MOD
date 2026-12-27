@@ -19,12 +19,27 @@ import net.minecraft.util.Mth;
  * mesure qu'il se fissure.
  */
 public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndCreatureRenderState, EndCreatureModel> {
-    private static final Identifier TEXTURE = MMORPG.id("textures/entity/pylone_geode/pylone_geode.png");
-    private static final Identifier GLOW = MMORPG.id("textures/entity/pylone_geode/pylone_geode_emissive.png");
+    private final Identifier texture;
+    private final int count;
 
-    public DungeonWeakPointRenderer(EntityRendererProvider.Context c) {
-        super(c, new EndCreatureModel(c.bakeLayer(PyloneGeodeModel.LAYER), PyloneGeodeModel.animations(), PyloneGeodeAnims.LENGTH_TICKS,
-                EndCreatureModel.Move.WALK, "racine", 0.0F), 0.7F);
+    /** Cristal resonnant de Geodrax. */
+    public static DungeonWeakPointRenderer geode(EntityRendererProvider.Context c) {
+        return new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(PyloneGeodeModel.LAYER), PyloneGeodeModel.animations(),
+                PyloneGeodeAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "pylone_geode", PyloneGeodeAnims.COUNT);
+    }
+
+    /** Cloche de brume de Morvran. */
+    public static DungeonWeakPointRenderer bell(EntityRendererProvider.Context c) {
+        return new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(ClocheBrumeModel.LAYER), ClocheBrumeModel.animations(),
+                com.mmorpg.entity.donjon.ClocheBrumeAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "cloche_brume",
+                com.mmorpg.entity.donjon.ClocheBrumeAnims.COUNT);
+    }
+
+    public DungeonWeakPointRenderer(EntityRendererProvider.Context c, EndCreatureModel model, String key, int count) {
+        super(c, model, 0.7F);
+        this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");
+        this.count = count;
+        Identifier GLOW = MMORPG.id("textures/entity/" + key + "/" + key + "_emissive.png");
         this.addLayer(new LivingEntityEmissiveLayer<>(this, state -> GLOW,
                 (state, age) -> state.deathTime > 0 ? Math.max(0.0F, 1.0F - state.deathTime / 15.0F)
                         : Mth.clamp(0.7F + 0.3F * state.charge * Mth.sin(age * (0.2F + state.charge * 0.8F)) + 0.2F * state.charge, 0.0F, 1.0F),
@@ -33,13 +48,13 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
 
     @Override
     public EndCreatureRenderState createRenderState() {
-        return new EndCreatureRenderState(PyloneGeodeAnims.COUNT);
+        return new EndCreatureRenderState(count);
     }
 
     @Override
     public void extractRenderState(DungeonWeakPoint e, EndCreatureRenderState s, float partial) {
         super.extractRenderState(e, s, partial);
-        for (int i = 0; i < PyloneGeodeAnims.COUNT; i++) s.anims[i].copyFrom(e.animStates[i]);
+        for (int i = 0; i < count; i++) s.anims[i].copyFrom(e.animStates[i]);
         s.charge = e.damageFraction();
         s.deathTime = e.broken() ? e.brokenTicks() + partial : 0.0F;
         s.hasRedOverlay = false;
@@ -58,6 +73,6 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
 
     @Override
     public Identifier getTextureLocation(EndCreatureRenderState state) {
-        return TEXTURE;
+        return texture;
     }
 }

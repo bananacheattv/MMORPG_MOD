@@ -139,4 +139,141 @@ def geodrax(rng):
     write(m, 'ambiance2', layer((0, lp(slide(1.2, -3, 608957, 7.0), 2200), 0), (0.2, lp(ring(-3, 1.0), 3000), -12)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax}
+# ------------------------------------------------------------------------------------------------ briques Morvran
+# Morvran, le Capitaine Noye (Galion des Brumes) : vraie ancre et vraie chaine d'acier, vrais canons et vraies
+# explosions lointaines, vraie mer (vagues, eclaboussures, bulles), vraie cloche de navire, vrai bois de bateau qui grince,
+# et pour la voix un vrai grognement grave, un vrai gemissement et une vraie voix sous l'eau (un noye, pas un synthe).
+
+def clang(st=0.0, d=0.6):
+    return T('gal_metal_clang', 693581, 0.0, d, st, 0.001, 0.25)        # vrai objet de fer lourd qui tombe
+
+
+def crash(st=0.0, d=1.2, sid=703248):
+    return T('gal_metal_clang', sid, 0.0, d, st, 0.002, 0.4)            # vrais debris qui s'ecrasent
+
+
+def chain(d=1.0, st=0.0, sid=593458, t=0.0):
+    return T('gal_chain', sid, t, d, st, 0.01, 0.3)                      # vraie chaine qui cliquette
+
+
+def drag(d=1.2, st=0.0, t=0.0):
+    return T('gal_chain_drag', 235959, t, d, st, 0.01, 0.3)              # vraie chaine trainee
+
+
+def splash(v=0, st=0.0, d=1.2):
+    sid = [442773, 469608, 676380][v % 3]
+    return T('gal_splash', sid, 0.0, d, st, 0.002, 0.4)                 # vraie grosse eclaboussure
+
+
+def sea(d=2.0, st=0.0, t=2.0):
+    return T('gal_ocean', 619424, t, d, st, 0.1, 0.6)                    # vraie vague qui deferle
+
+
+def boom(st=0.0, d=1.6):
+    return lp(T('gal_explosion', 132861, 0.0, d, st, 0.003, 0.6), 2500)  # vraie explosion lointaine
+
+
+def cannon(st=0.0, d=1.2):
+    return T('gal_cannon', 184651, 0.0, d, st, 0.002, 0.4)              # vrai coup de canon
+
+
+def bell(st=0.0, d=2.0):
+    return T('gal_bell', 665100, 0.0, d, st, 0.002, 0.6)                 # vraie cloche de navire
+
+
+def bubbles(d=1.5, st=0.0, t=0.5):
+    return T('gal_bubbles', 539823, t, d, st, 0.02, 0.4)                 # vraies bulles
+
+
+def creak(st=0.0, d=1.2, sid=456814, t=0.0):
+    return T('gal_ship_creak', sid, t, d, st, 0.05, 0.4)                 # vrai bois de navire qui grince
+
+
+def whip(st=0.0, d=0.5):
+    return T('gal_sword_whoosh', 367182, 0.0, d, st, 0.002, 0.2)         # vraie lame qui fend l'air
+
+
+def air(st=0.0, d=1.0):
+    return T('gal_whoosh', 449996, 0.0, d, st, 0.02, 0.3)
+
+
+def growl(d=1.6, st=-1.0):
+    return loudest('gal_monster_growl', 344903, d, st, 0.02, 0.35)      # vrai grognement grave : la voix du capitaine
+
+
+def groan(d=0.8, st=0.0, sid=754438):
+    return loudest('gal_zombie', sid, d, st, 0.01, 0.25)                 # vrai gemissement
+
+
+def drowned(d=1.0, st=0.0):
+    return loudest('gal_underwater', 470169, d, st, 0.02, 0.3)           # vraie voix sous l'eau
+
+
+def morvran(rng):
+    m = 'morvran'
+    # eveil (2,4 s) : la mer bouillonne, le capitaine remonte en ruisselant, grogne sous l'eau puis creve la surface
+    write(m, 'eveil', layer((0, sea(2.4, -1, 5.0), 0), (0.1, bubbles(1.4, -1), -8), (1.3, splash(0, -2, 1.1), 0)), 'charge')
+
+    # rugissement (2) : vrai grognement grave, la voix noyee gargouille dessous
+    write(m, 'rugissement1', layer((0, growl(1.7, -1), 0), (0.05, lp(drowned(1.2, -1), 2500), -10)), 'voix')
+    write(m, 'rugissement2', layer((0, growl(1.5, -0.5), 0), (0.1, lp(bubbles(1.2, -2, 3.0), 2500), -12)), 'voix')
+
+    # ancre : le fer s'abat (impact a 0), l'eau gicle, les planches craquent
+    write(m, 'ancre', layer((0, lowshelf(clang(-3, 0.7), 110, 5), 0), (0.0, splash(1, -2, 1.0), -4), (0.02, chain(0.6, -1, 536737), -8)), 'attaque')
+
+    # chaine : la chaine tournoie (vraie chaine secouee, souffle de l'acier)
+    write(m, 'chaine', layer((0, chain(1.4, -1, 401622, 1.0), 0), (0.1, air(-3, 1.0), -6), (0.5, air(-2, 0.8), -8)), 'attaque')
+
+    # harpon : l'ancre part (souffle a 0), la chaine se devide derriere elle
+    write(m, 'harpon', layer((0, whip(-4, 0.5), 0), (0.05, drag(1.0, 1), -4), (0.1, chain(0.8, 0, 593458, 0.5), -8)), 'attaque')
+
+    # ancre_retour : l'ancre revient en raclant
+    write(m, 'ancre_retour', layer((0, drag(1.3, -1, 0.5), 0), (0.0, chain(1.0, -2, 401622, 4.0), -6)), 'attaque')
+
+    # bordee : le capitaine aboie l'ordre, les sabords grincent
+    write(m, 'bordee', layer((0, growl(1.0, 0), 0), (0.2, creak(-1, 1.0), -6), (0.7, chain(0.5, -2, 536737), -12)), 'voix')
+
+    # canon (3) : un canon tonne au loin (coup sec + grondement de l'explosion)
+    for v, (st, sid) in enumerate([(-2, 132861), (-3, 372086), (-1.5, 132861)]):
+        x = layer((0, lp(cannon(st, 1.0), 3500), 0), (0.02, boom(st - 1, 1.6) if sid == 132861 else lp(T('gal_explosion', sid, 0.2, 1.6, st, 0.003, 0.6), 2200), -4))
+        write(m, f'canon{v + 1}', x, 'impact')
+
+    # boulet (3) : le boulet s'ecrase : explosion, eclaboussure ou bois qui eclate
+    write(m, 'boulet1', layer((0, boom(0, 1.2), 0), (0.0, splash(0, 0, 0.9), -4), (0.0, crash(-1, 0.8), -8)), 'impact')
+    write(m, 'boulet2', layer((0, boom(-1, 1.2), 0), (0.0, splash(2, -1, 0.9), -4), (0.0, crash(-1, 0.8), -10)), 'impact')
+    write(m, 'boulet3', layer((0, boom(1, 1.0), 0), (0.0, splash(2, 1, 0.8), -5)), 'impact')
+
+    # lame : une lame de fond deferle (vraie vague, grosse eclaboussure)
+    write(m, 'lame', layer((0, swell(sea(2.4, -1, 8.0), 0.5), 0), (0.0, splash(1, -2, 1.2), -3)), 'attaque')
+
+    # brume : le capitaine se dissout (ressac etouffe, souffle, bulles)
+    write(m, 'brume', layer((0, lp(sea(1.8, -2, 12.0), 1200), 0), (0.0, air(-4, 1.2), -6), (0.3, lp(bubbles(1.2, -1, 2.0), 3000), -10)), 'charge')
+
+    # crochet : le crochet fend l'air puis accroche le fer
+    write(m, 'crochet', layer((0, whip(-2, 0.45), 0), (0.05, air(0, 0.4), -8)), 'attaque')
+
+    # cloche : la cloche du navire sonne l'appel des noyes
+    write(m, 'cloche', layer((0, bell(-2, 2.2), 0), (0.0, lp(bell(-5, 2.2), 1500), -8)), 'charge')
+
+    # cloche_brise : la cloche se fend et s'effondre
+    write(m, 'cloche_brise', layer((0, bell(1, 0.8), -4), (0.0, crash(-1, 1.2, 703247), 0), (0.05, splash(2, 0, 0.8), -10)), 'impact')
+
+    # pas (4) : vraies bottes lourdes sur un pont de bois (fenetres d'une vraie marche), un peu d'eau qui gicle dessous
+    for v, (t, st) in enumerate([(10.05, -2), (9.0, -3), (0.95, -1.5), (10.3, -2.5)]):
+        x = layer((0, lowshelf(T('gal_boots', 798871, t, 0.42, st, 0.003, 0.12), 110, 4), 0), (0.0, lp(T('gal_footsteps_wet', 326543, 1.25, 0.4, st, 0.003, 0.12), 3500), -10))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # cri (2) : gemissement de douleur
+    write(m, 'cri1', layer((0, groan(0.8, -1), 0), (0.02, lp(bubbles(0.5, 0, 6.0), 2500), -14)), 'voix')
+    write(m, 'cri2', groan(0.9, -1, 594010), 'voix')
+
+    # mort (3,4 s) : longue plainte, le capitaine sombre : la mer se referme, bulles, la cloche au loin
+    x = layer((0, growl(1.6, -1.5), 0), (1.0, splash(0, -3, 1.2), -4), (1.2, bubbles(2.0, -2, 4.0), -8))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : coque qui grince, eau qui goutte
+    write(m, 'ambiance1', layer((0, lp(creak(-2, 1.6, 456814, 0.2), 2500), 0), (0.4, lp(sea(1.4, -2, 14.0), 1000), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(T('gal_wood_creak', 618084, 0.2, 1.4, -2, 0.05, 0.4), 2500), 0), (0.3, lp(groan(0.6, -2, 754441), 1500), -16)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran}

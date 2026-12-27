@@ -104,7 +104,8 @@ public final class DungeonBuilder {
         /** Boss propres a un donjon (un par donjon, faits un par un). */
         private static final class BossPropre {   // classe a part : un enum ne peut pas lire ses statiques dans son constructeur
             static final java.util.Map<String, String> MAP = java.util.Map.of(
-                    "mine_amethyste", "geodrax");
+                    "mine_amethyste", "geodrax",
+                    "galion_brumes", "morvran");
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, String music, List<String> loot) {

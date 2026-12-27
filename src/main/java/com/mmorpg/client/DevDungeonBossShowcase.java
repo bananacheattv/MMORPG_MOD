@@ -39,6 +39,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {460, 0.72}, {550, 0.62}, {650, 0.49}, {1000, 0.36}, {1040, 0.3}},
                     "chant", 1080);
         }
+        if (key.equals("morvran")) {
+            return new Plan(new String[][]{{"110", "ancre"}, {"190", "chaine"}, {"280", "harpon"}, {"370", "bordee"}, {"490", "lame"},
+                    {"590", "brume"}},
+                    new double[][]{{160, 0.93}, {250, 0.86}, {340, 0.8}, {470, 0.72}, {560, 0.62}, {680, 0.49}, {1010, 0.36}, {1050, 0.3}},
+                    "cloche", 1090);
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

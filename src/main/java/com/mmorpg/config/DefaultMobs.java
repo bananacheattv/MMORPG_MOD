@@ -162,6 +162,14 @@ public final class DefaultMobs {
         drop(geode, "pierre_amelioration", 1.0, 1, 3);
         geode.abilities.put("leashRadius", 16.0);
         m.put("geodrax", geode);
+        // Morvran, le Capitaine Noye : boss du Galion des Brumes (appel des noyes : cloches de brume a briser)
+        MobConfig capitaine = boss(20, 2200, 280, 17, 3.9, 2.8, 0.25, 1.0);
+        capitaine.displayName = "Morvran, le Capitaine Noyé";
+        drop(capitaine, "cristal_arcanique", 0.7, 1, 2);
+        drop(capitaine, "piece_or", 1.0, 30, 60);
+        drop(capitaine, "pierre_amelioration", 1.0, 2, 4);
+        capitaine.abilities.put("leashRadius", 16.0);
+        m.put("morvran", capitaine);
         return m;
     }
 }

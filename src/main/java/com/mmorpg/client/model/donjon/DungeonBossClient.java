@@ -21,17 +21,25 @@ public final class DungeonBossClient {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DungeonBossRegistry.HAZARD.get(), DungeonHazardRenderer::new);
         event.registerEntityRenderer(DungeonBossRegistry.SHOT.get(), DungeonShotRenderer::new);
-        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT.get(), DungeonWeakPointRenderer::new);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT.get(), DungeonWeakPointRenderer::geode);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_BELL.get(), DungeonWeakPointRenderer::bell);
         event.registerEntityRenderer(DungeonBossRegistry.GEODRAX.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(GeodraxModel.LAYER), GeodraxModel.animations(), GeodraxAnims.LENGTH_TICKS,
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
                 "geodrax", GeodraxAnims.COUNT, GeodraxEntity.RENDER_SCALE, 2.2F, 60, GeodraxEntity.AME));
+        event.registerEntityRenderer(DungeonBossRegistry.MORVRAN.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(MorvranModel.LAYER), MorvranModel.animations(), com.mmorpg.entity.donjon.MorvranAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "morvran", com.mmorpg.entity.donjon.MorvranAnims.COUNT, com.mmorpg.entity.donjon.MorvranEntity.RENDER_SCALE, 1.3F, 68,
+                com.mmorpg.entity.donjon.MorvranEntity.GHOST));
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GeodraxModel.LAYER, GeodraxModel::createBodyLayer);
         event.registerLayerDefinition(PyloneGeodeModel.LAYER, PyloneGeodeModel::createBodyLayer);
+        event.registerLayerDefinition(MorvranModel.LAYER, MorvranModel::createBodyLayer);
+        event.registerLayerDefinition(ClocheBrumeModel.LAYER, ClocheBrumeModel::createBodyLayer);
     }
 
     @SubscribeEvent

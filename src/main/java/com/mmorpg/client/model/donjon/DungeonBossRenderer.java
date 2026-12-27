@@ -72,7 +72,17 @@ public class DungeonBossRenderer<E extends DungeonBoss> extends MobRenderer<E, E
     @Override
     public void extractRenderState(E e, EndCreatureRenderState s, float partial) {
         super.extractRenderState(e, s, partial);
-        for (int i = 0; i < count; i++) s.anims[i].copyFrom(e.animStates[i]);
+        boolean started = false;
+        for (int i = 0; i < count; i++) {
+            s.anims[i].copyFrom(e.animStates[i]);
+            started |= e.animStates[i].isStarted();
+        }
+        // le serveur lance l'animation d'apparition au 3e tick : avant, le boss serait visible un instant en pose de repos
+        s.hidden = !started && e.tickCount < 12 && e.deathTime == 0;
+        if (s.hidden) {
+            s.shadowPieces.clear();
+            s.shadowRadius = 0.0F;
+        }
         float charge = 0.0F;
         int a = e.clientAttack();
         if (a >= 0) {
@@ -86,7 +96,8 @@ public class DungeonBossRenderer<E extends DungeonBoss> extends MobRenderer<E, E
 
     @Override
     protected void scale(EndCreatureRenderState state, PoseStack poseStack) {
-        poseStack.scale(scale, scale, scale);
+        float k = state.hidden ? 0.0001F : scale;
+        poseStack.scale(k, k, k);
     }
 
     @Override

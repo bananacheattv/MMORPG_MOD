@@ -62,6 +62,55 @@ public final class DungeonBossFx {
                     level.addParticle(p(GLINT, GeodraxEntity.AME), h.getX() + Math.cos(a) * k, h.getY() + 0.1, h.getZ() + Math.sin(a) * k, 0, 0.025, 0);
                 }
             }
+            case DungeonHazardEntity.GAL_BOULET -> {
+                // annonce : embruns qui montent du cercle ; apres l'impact, fumee et ecume
+                if (t < d && r.nextInt(3) == 0) {
+                    level.addParticle(p(GLINT, MorvranEntity.GHOST), h.getX() + j(r, rad * 1.4), h.getY() + 0.1, h.getZ() + j(r, rad * 1.4), 0, 0.04, 0);
+                }
+                if (t > d && t < d + 20) {
+                    level.addParticle(p(DUST, MorvranEntity.MIST), h.getX() + j(r, 1.6), h.getY() + 0.3 + r.nextDouble(), h.getZ() + j(r, 1.6), 0, 0.03, 0);
+                }
+            }
+            case DungeonHazardEntity.GAL_FLAQUE -> {
+                if (r.nextInt(4) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = r.nextDouble() * rad * 0.9;
+                    level.addParticle(net.minecraft.core.particles.ParticleTypes.BUBBLE_POP, h.getX() + Math.cos(a) * k, h.getY() + 0.08,
+                            h.getZ() + Math.sin(a) * k, 0, 0.01, 0);
+                }
+                if (r.nextInt(9) == 0) {
+                    level.addParticle(p(GLINT, MorvranEntity.GHOST), h.getX() + j(r, rad), h.getY() + 0.1, h.getZ() + j(r, rad), 0, 0.02, 0);
+                }
+            }
+            case DungeonHazardEntity.GAL_BRUME -> {
+                if (t < h.life() - 10) {
+                    for (int i = 0; i < 2; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                        level.addParticle(p(DUST, MorvranEntity.MIST), h.getX() + Math.cos(a) * k, h.getY() + 0.2 + r.nextDouble() * 1.6,
+                                h.getZ() + Math.sin(a) * k, j(r, 0.02), 0.01, j(r, 0.02));
+                    }
+                }
+            }
+            case DungeonHazardEntity.GAL_VAGUE -> {
+                if (t <= d) {
+                    double rr = rad * t / (double) Math.max(1, d);
+                    for (int i = 0; i < 4; i++) {
+                        double a = r.nextDouble() * Math.PI * 2;
+                        level.addParticle(net.minecraft.core.particles.ParticleTypes.SPLASH, h.getX() + Math.cos(a) * rr, h.getY() + 0.6 + r.nextDouble() * 0.5,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.1, 0);
+                        if (i == 0) level.addParticle(p(GLINT, MorvranEntity.PALE), h.getX() + Math.cos(a) * rr, h.getY() + 0.9,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.02, 0);
+                    }
+                }
+            }
+            case DungeonHazardEntity.GAL_FRACAS -> {
+                if (t < 6) {
+                    for (int i = 0; i < 6; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, k = r.nextDouble() * rad;
+                        level.addParticle(net.minecraft.core.particles.ParticleTypes.SPLASH, h.getX() + Math.cos(a) * k, h.getY() + 0.3,
+                                h.getZ() + Math.sin(a) * k, 0, 0.15, 0);
+                    }
+                }
+            }
             default -> {
             }
         }
@@ -74,6 +123,58 @@ public final class DungeonBossFx {
             Vec3 q = s.position();
             if (r.nextInt(2) == 0) level.addParticle(p(GLINT, GeodraxEntity.AME), q.x + j(r, 0.15), q.y + j(r, 0.15), q.z + j(r, 0.15), 0, 0, 0);
             if (r.nextInt(5) == 0) level.addParticle(p(SPARK, GeodraxEntity.PALE), q.x, q.y, q.z, 0, 0, 0);
+        } else if (s.style() == DungeonShotEntity.ANCHOR) {
+            Vec3 q = s.position();
+            if (r.nextInt(2) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, q.x + j(r, 0.5), q.y, q.z + j(r, 0.5), 0, 0, 0);
+            if (r.nextInt(3) == 0) level.addParticle(p(GLINT, MorvranEntity.GHOST), q.x + j(r, 0.4), q.y + j(r, 0.4), q.z + j(r, 0.4), 0, 0.01, 0);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- Morvran
+
+    static void morvranTick(MorvranEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il sombre : bulles qui remontent, la lueur s'echappe, la brume se referme
+            if (t % 2 == 0) {
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.BUBBLE_POP, m.getX() + j(r, 2), m.getY() + 0.1, m.getZ() + j(r, 2), 0, 0.05, 0);
+                level.addParticle(p(GLINT, MorvranEntity.GHOST), m.getX() + j(r, 1.6), m.getY() + 0.5 + r.nextDouble() * 2, m.getZ() + j(r, 1.6), 0, 0.04, 0);
+            }
+            if (m.deathTime > 30 && t % 3 == 0) {
+                level.addParticle(p(DUST, MorvranEntity.MIST), m.getX() + j(r, 3), m.getY() + 0.3, m.getZ() + j(r, 3), 0, 0.02, 0);
+            }
+            return;
+        }
+        if (m.isInvisible()) {
+            if (t % 2 == 0) level.addParticle(p(DUST, MorvranEntity.MIST), m.getX() + j(r, 1.5), m.getY() + r.nextDouble() * 3, m.getZ() + j(r, 1.5), 0, 0.01, 0);
+            return;
+        }
+        // la mer ne l'a pas lache : il ruisselle, la lanterne luit, la brume traine a ses pieds
+        if (t % 4 == 0) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, m.getX() + j(r, 1.6), m.getY() + 1.0 + r.nextDouble() * 2.4,
+                    m.getZ() + j(r, 1.6), 0, 0, 0);
+        }
+        if (t % 5 == 0) {
+            Vec3 l = m.lantern(1.0F);
+            level.addParticle(p(GLINT, MorvranEntity.GHOST), l.x + j(r, 0.3), l.y + j(r, 0.3), l.z + j(r, 0.3), 0, 0.02, 0);
+        }
+        if (t % 9 == 0) {
+            Vec3 c = m.chest(1.0F);
+            level.addParticle(p(SPARK, MorvranEntity.PALE), c.x + j(r, 0.5), c.y + j(r, 0.5), c.z + j(r, 0.5), 0, 0, 0);
+        }
+        if (t % 6 == 0) {
+            level.addParticle(p(DUST, MorvranEntity.MIST), m.getX() + j(r, 2.4), m.getY() + 0.15, m.getZ() + j(r, 2.4), j(r, 0.02), 0.004, j(r, 0.02));
+        }
+        if (m.calling() && t % 2 == 0) {
+            double a = t * 0.27 + r.nextDouble() * 0.3, rr = 1.9;
+            level.addParticle(p(GLINT, MorvranEntity.GHOST), m.getX() + Math.cos(a) * rr, m.getY() + 0.4 + r.nextDouble() * 3.4, m.getZ() + Math.sin(a) * rr, 0, 0.02, 0);
+        }
+        int atk = m.clientAttack();
+        if ((atk == MorvranAnims.BORDEE || atk == MorvranAnims.CLOCHE) && t % 2 == 0) {
+            Vec3 l = m.lantern(1.0F).add(0, 2.4, 0);
+            level.addParticle(p(GLINT, MorvranEntity.PALE), l.x + j(r, 0.6), l.y + j(r, 0.6), l.z + j(r, 0.6), 0, 0.04, 0);
         }
     }
 

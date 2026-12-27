@@ -42,6 +42,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT =
             ENTITIES.registerEntityType("point_faible_donjon", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.2F, 2.6F).clientTrackingRange(16).fireImmune().noSave());
+    /** Cloche de brume (Morvran) : meme comportement, autre modele. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_BELL =
+            ENTITIES.registerEntityType("cloche_brume", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.3F, 2.5F).clientTrackingRange(16).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -73,8 +77,32 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_AMBIENT = sound("geodrax.ambiance");
     public static final DeferredItem<SpawnEggItem> GEODRAX_EGG = ITEMS.registerItem("geodrax_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(GEODRAX.get())));
 
+    // ---------------------------------------------------------------------------------------------- Morvran (Galion des Brumes)
+    public static final DeferredHolder<EntityType<?>, EntityType<MorvranEntity>> MORVRAN =
+            ENTITIES.registerEntityType("morvran", MorvranEntity::new, MobCategory.MONSTER, b -> b.sized(1.9F, 4.1F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_WAKE = sound("morvran.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_ROAR = sound("morvran.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_ANCHOR = sound("morvran.ancre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_CHAIN = sound("morvran.chaine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_THROW = sound("morvran.harpon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_ANCHOR_BACK = sound("morvran.ancre_retour");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BROADSIDE = sound("morvran.bordee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_CANNON = sound("morvran.canon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BALL = sound("morvran.boulet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_SWELL = sound("morvran.lame");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_MIST = sound("morvran.brume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_HOOK = sound("morvran.crochet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BELL = sound("morvran.cloche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BELL_BREAK = sound("morvran.cloche_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_STEP = sound("morvran.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_HURT = sound("morvran.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_DEATH = sound("morvran.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_AMBIENT = sound("morvran.ambiance");
+    public static final DeferredItem<SpawnEggItem> MORVRAN_EGG = ITEMS.registerItem("morvran_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MORVRAN.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
+        ModEntities.SPAWNABLE.put("morvran", MORVRAN);
     }
 
     private DungeonBossRegistry() {
@@ -120,6 +148,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 9)
                 .build());
+        event.put(MORVRAN.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1600)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 10)
+                .build());
+        event.put(WEAK_POINT_BELL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -129,6 +168,7 @@ public final class DungeonBossRegistry {
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(GEODRAX_EGG.get());
+            event.accept(MORVRAN_EGG.get());
         }
     }
 }
