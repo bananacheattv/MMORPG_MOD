@@ -141,6 +141,17 @@ QUERIES = {
     'geo_lion_roar': ('lion roar', 6, 15), 'geo_hippo': ('hippo', 4, 20), 'geo_heavy_steps': ('heavy footsteps', 5, 15),
     'geo_boulder_roll': ('boulder rolling', 5, 20), 'geo_whoosh_heavy': ('heavy whoosh', 6, 5), 'geo_debris': ('rock debris falling', 5, 12),
     'geo_rock_drop': ('large rock drop', 5, 10),
+    # ---- Morvran, le Capitaine Noyé (Galion des Brumes)
+    'gal_ship_creak': ('ship creaking', 5, 30), 'gal_wood_creak': ('wood creak', 5, 15), 'gal_chain': ('chain rattle', 6, 10),
+    'gal_chain_drag': ('chain drag', 5, 15), 'gal_anchor': ('anchor chain', 5, 20), 'gal_metal_clang': ('heavy metal impact', 6, 8),
+    'gal_cannon': ('cannon fire', 6, 10), 'gal_explosion': ('explosion distant', 5, 10), 'gal_splash': ('water splash big', 6, 8),
+    'gal_wave': ('wave crash', 6, 15), 'gal_underwater': ('underwater', 4, 30), 'gal_bell': ('ship bell', 5, 15),
+    'gal_ghost': ('ghost moan', 6, 15), 'gal_wind_howl': ('wind howl', 5, 30), 'gal_monster_growl': ('monster growl deep', 6, 10),
+    'gal_zombie': ('zombie groan', 6, 10), 'gal_footsteps_wet': ('footsteps wet', 5, 15), 'gal_boots': ('heavy boots footsteps wood', 5, 15),
+    'gal_whoosh': ('whoosh', 6, 5), 'gal_bubbles': ('bubbles', 5, 15), 'gal_gurgle': ('gurgle', 5, 10), 'gal_foghorn': ('foghorn', 4, 20),
+    'gal_drip': ('water dripping cave', 4, 20),
+    'gal_ocean': ('ocean waves crashing', 5, 25), 'gal_cannon_real': ('cannon shot', 6, 10), 'gal_man_growl': ('man growl', 5, 10),
+    'gal_water_pour': ('water pouring bucket', 4, 10), 'gal_sword_whoosh': ('sword whoosh', 5, 5),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

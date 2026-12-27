@@ -4,6 +4,8 @@ import com.mmorpg.MMORPG;
 import com.mmorpg.client.fx.FxDraw;
 import com.mmorpg.entity.donjon.DungeonHazardEntity;
 import com.mmorpg.entity.donjon.GeodraxEntity;
+import com.mmorpg.entity.donjon.MorvranEntity;
+import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -30,6 +32,8 @@ import java.util.Random;
 public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, DungeonHazardRenderer.State> {
     private static final Identifier GEO_CIRCLE = tex("geodrax/cercle"), GEO_STALACTITE = tex("geodrax/stalactite"),
             GEO_SPIKE = tex("geodrax/pointe"), GEO_WAVE = tex("geodrax/onde"), GEO_CRACKS = tex("geodrax/fissures");
+    private static final Identifier GAL_BALL = tex("morvran/boulet"), GAL_TARGET = tex("morvran/cercle_canon"), GAL_FOAM = tex("morvran/ecume"),
+            GAL_POOL = tex("morvran/flaque"), GAL_SPLASH = tex("morvran/eclaboussure");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -73,7 +77,12 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.GEO_STALACTITE -> stalactite(s, ps, out);
             case DungeonHazardEntity.GEO_SPIKES -> spikes(s, ps, out);
             case DungeonHazardEntity.GEO_WAVE -> wave(s, ps, out);
-            case DungeonHazardEntity.GEO_CRACKS -> cracks(s, ps, out, GEO_CRACKS, GeodraxEntity.AME);
+            case DungeonHazardEntity.GEO_CRACKS -> cracks(s, ps, out, GEO_CRACKS, GeodraxEntity.AME, GeodraxEntity.PALE);
+            case DungeonHazardEntity.GAL_BOULET -> cannonball(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.GAL_VAGUE -> swell(s, ps, out);
+            case DungeonHazardEntity.GAL_FLAQUE -> pool(s, ps, out);
+            case DungeonHazardEntity.GAL_BRUME -> mist(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.GAL_FRACAS -> cracks(s, ps, out, GAL_SPLASH, MorvranEntity.GHOST, MorvranEntity.PALE);
             default -> {
             }
         }
@@ -175,7 +184,7 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
                 FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F, 0, FxDraw.col(GeodraxEntity.PALE, 0.7F * (1 - t / 8.0F))));
     }
 
-    private void cracks(State s, PoseStack ps, SubmitNodeCollector out, Identifier tex, int color) {
+    private void cracks(State s, PoseStack ps, SubmitNodeCollector out, Identifier tex, int color, int flashColor) {
         float t = s.age, open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
         float flash = Mth.clamp(1.0F - t / 10.0F, 0.0F, 1.0F);
         float rot = (s.seed % 11) * 0.57F;
@@ -184,6 +193,110 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.035F, 0, s.radius * open * 0.9F, rot + 0.8F, FxDraw.colA(0x000000, 0.5F * fade)));
         if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
-                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.2F, 0, FxDraw.col(GeodraxEntity.PALE, 0.6F * flash)));
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.2F, 0, FxDraw.col(flashColor, 0.6F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Morvran
+
+    /** Boulet fantome : barre de navire qui tourne et clignote, ombre qui grossit ; le boulet arrive en cloche du large les
+     *  12 derniers ticks (lueur, trainee), puis eclaboussure et fissures. */
+    private void cannonball(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(GAL_TARGET), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.04F, FxDraw.col(MorvranEntity.GHOST, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.65F * warn), -t * 0.06F, FxDraw.col(MorvranEntity.PALE, 0.35F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fly = d - 12;
+            if (t >= fly) {
+                float k = Mth.clamp((t - fly) / 12.0F, 0.0F, 1.0F);
+                float rot = (s.seed % 8) * 0.785F;
+                float dx = Mth.cos(rot) * 9.0F * (1 - k), dz = Mth.sin(rot) * 9.0F * (1 - k);
+                float y = 0.4F + 10.0F * (1 - k) * (0.6F + 0.4F * (1 - k));
+                float k2 = Math.max(0.0F, k - 0.12F);
+                float px = Mth.cos(rot) * 9.0F * (1 - k2), pz = Mth.sin(rot) * 9.0F * (1 - k2), py = 0.4F + 10.0F * (1 - k2) * (0.6F + 0.4F * (1 - k2));
+                out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                    FxDraw.billboard(b, p, cam, dx, y, dz, 1.3F, 0, FxDraw.col(MorvranEntity.GHOST, 0.6F));
+                    FxDraw.ribbon(b, p, cam, new Vector3f(px, py, pz), new Vector3f(dx, y, dz), 0.05F, 0.3F, 0, 1,
+                            FxDraw.col(MorvranEntity.DEEP, 0.0F), FxDraw.col(MorvranEntity.GHOST, 0.7F));
+                });
+                out.submitCustomGeometry(ps, FxDraw.translucent(GAL_BALL), (p, b) ->
+                        FxDraw.billboard(b, p, cam, dx, y, dz, 0.55F, t * 0.3F, 0xFFFFFFFF));
+            }
+        } else {
+            float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(MorvranEntity.PALE, 0.8F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.additive(GAL_SPLASH), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r * (0.7F + 0.6F * FxDraw.ease(k)), (s.seed % 9) * 0.7F,
+                            FxDraw.col(MorvranEntity.GHOST, (0.4F + 0.6F * flash) * fade)));
+            out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * 0.9F, (s.seed % 7) * 0.9F, FxDraw.colA(0x000000, 0.55F * fade)));
+            if (t < d + 6) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * (0.4F + k * 1.4F), 1.6F * flash, 20, 0, FxDraw.col(MorvranEntity.PALE, 0.6F * flash)));
+        }
+    }
+
+    /** Lame de fond : mur d'eau translucide qui s'etend au ras du pont (hauteur d'un saut), crete d'ecume, ressac derriere. */
+    private void swell(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        boolean hurts = s.kind == DungeonHazardEntity.WAVE;
+        float hgt = hurts ? 0.95F : 0.55F;
+        out.submitCustomGeometry(ps, FxDraw.additive(GAL_FOAM), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.015F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, hgt * 0.9F, 0, r * 0.985F, -t * 0.02F, FxDraw.col(0xFFFFFF, 0.55F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, hgt, Math.max(24, (int) (r * 6)), t * 0.04F, FxDraw.colA(0x2A8A90, 0.55F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt * 1.1F, Math.max(24, (int) (r * 6)), -t * 0.05F, FxDraw.col(MorvranEntity.GHOST, 0.7F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.88F, hgt * 0.55F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(MorvranEntity.PALE, 0.35F * fade));
+        });
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F, 0, FxDraw.col(MorvranEntity.PALE, 0.7F * (1 - t / 8.0F))));
+    }
+
+    /** Flaque d'eau noire : s'etale, frissonne (cercles d'ecume qui partent du centre), luit faiblement, se resorbe. */
+    private void pool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, rot = (s.seed % 13) * 0.48F;
+        boolean hurts = s.kind == DungeonHazardEntity.POOL && t >= s.delay;
+        out.submitCustomGeometry(ps, FxDraw.translucent(GAL_POOL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.92F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(GAL_FOAM), (p, b) -> {
+            for (int i = 0; i < 2; i++) {
+                float ph = ((t * 0.025F) + i * 0.5F) % 1.0F;
+                FxDraw.ground(b, p, 0, 0.045F, 0, r * (0.2F + 0.75F * ph), rot + i, FxDraw.col(MorvranEntity.GHOST, 0.3F * (1 - ph) * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.05F, 0, FxDraw.col(MorvranEntity.DEEP, (hurts ? 0.45F + 0.15F * Mth.sin(t * 0.3F) : 0.25F) * fade)));
+    }
+
+    /** Nappe de brume : volutes grises qui roulent et montent lentement, voile au ras du sol. */
+    private void mist(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        Random rnd = new Random(s.seed * 31L);
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.1F, 0, r * 1.1F * open, t * 0.01F, FxDraw.colA(MorvranEntity.MIST, 0.35F * fade));
+            int n = 6 + (int) (r * 2);
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.012F * (rnd.nextBoolean() ? 1 : -1);
+                float rr = (0.25F + 0.75F * rnd.nextFloat()) * r * open, h = 0.5F + rnd.nextFloat() * 1.6F + t * 0.01F;
+                float size = 1.4F + rnd.nextFloat() * 1.6F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, size, a + t * 0.02F,
+                        FxDraw.colA(MorvranEntity.MIST, (0.22F + 0.12F * rnd.nextFloat()) * fade * open));
+            }
+        });
     }
 }

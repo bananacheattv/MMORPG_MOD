@@ -29,7 +29,10 @@ public final class DevDungeonBossShowcase {
     private static final double BOSS_Z = Double.parseDouble(System.getProperty("mmorpg.donjon.bossz", "8.0"));
 
     /** Scenario d'un boss : attaques (instant relatif au surgissement, identifiant), paliers de vie, mecanique de phase. */
-    private record Plan(String[][] moves, double[][] hp, String mechanic, int death) {
+    private record Plan(String[][] moves, double[][] hp, String mechanic, int death, int level, String floor, String deco) {
+        Plan(String[][] moves, double[][] hp, String mechanic, int death) {
+            this(moves, hp, mechanic, death, 8, "minecraft:deepslate_tiles", "minecraft:amethyst_cluster");
+        }
     }
 
     private static Plan plan(String key) {
@@ -38,6 +41,12 @@ public final class DevDungeonBossShowcase {
                     {"570", "roulade"}},
                     new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {460, 0.72}, {550, 0.62}, {650, 0.49}, {1000, 0.36}, {1040, 0.3}},
                     "chant", 1080);
+        }
+        if (key.equals("morvran")) {
+            return new Plan(new String[][]{{"110", "ancre"}, {"190", "chaine"}, {"280", "harpon"}, {"370", "bordee"}, {"490", "lame"},
+                    {"590", "brume"}, {"670", "_retour"}},
+                    new double[][]{{160, 0.93}, {250, 0.86}, {340, 0.8}, {470, 0.72}, {560, 0.62}, {680, 0.49}, {1010, 0.36}, {1050, 0.3}},
+                    "cloche", 1090, 20, "minecraft:dark_oak_planks", "minecraft:soul_lantern");
         }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
@@ -110,12 +119,13 @@ public final class DevDungeonBossShowcase {
             scmd(mc, "weather clear");
             scmd(mc, "gamerule doDaylightCycle false");
             int w = 22;
-            String floor = System.getProperty("mmorpg.donjon.floor", "minecraft:deepslate_tiles");
+            Plan pl0 = plan(key);
+            String floor = System.getProperty("mmorpg.donjon.floor", pl0.floor());
             scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d %s", bx - w, by - 1, bz - 12, bx + w, by - 1, bz + 30, floor));
             scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:air", bx - w, by, bz - 12, bx + w, by + 20, bz + 30));
-            // torches d'ambiance (mine) le long des bords, pour que la geode luise dans la penombre
+            // decor d'ambiance le long des bords (cristaux de la mine, lanternes du galion...)
             for (int z = -8; z <= 28; z += 6) {
-                for (int sx : new int[]{-12, 12}) scmd(mc, "execute in " + dim + " run " + String.format("setblock %d %d %d minecraft:amethyst_cluster", bx + sx, by, bz + z));
+                for (int sx : new int[]{-12, 12}) scmd(mc, "execute in " + dim + " run " + String.format("setblock %d %d %d %s", bx + sx, by, bz + z, pl0.deco()));
             }
         }
         if (tick == 720) {
@@ -142,7 +152,7 @@ public final class DevDungeonBossShowcase {
                 boss.setNoAi(true);
                 place();
                 level.addFreshEntity(boss);
-                com.mmorpg.server.MobLevels.forceLevel(boss, key, Integer.getInteger("mmorpg.donjon.level", 8));
+                com.mmorpg.server.MobLevels.forceLevel(boss, key, Integer.getInteger("mmorpg.donjon.level", p.level()));
                 boss.setTarget(dummy);
                 boss.intro();
             });
@@ -154,6 +164,10 @@ public final class DevDungeonBossShowcase {
         if (rel == 56) DevShowcase.shot(mc, key + "_eveil_2");
         for (String[] m : p.moves()) {
             int at = Integer.parseInt(m[0]), k = rel - at;
+            if (k == 0 && m[1].startsWith("_")) {                    // simple remise en place (apres une teleportation)
+                server(mc, (l, pl) -> place());
+                continue;
+            }
             if (k == 0) {
                 server(mc, (l, pl) -> {
                     place();
@@ -191,6 +205,9 @@ public final class DevDungeonBossShowcase {
     private static void mechanic(Minecraft mc, String key, int rel) {
         if (songTick < 0 && boss.barShielded()) {
             songTick = rel;
+            // recul de la camera : les points faibles entourent le boss
+            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.1f %.1f 0 24", mc.level.dimension().identifier(), bx + 0.5, by + 7.5, bz - 7.5));
+            server(mc, (l, pl) -> place());
             com.mmorpg.MMORPG.LOGGER.info("[DJSND] {} mecanique", tick);
         }
         if (songTick < 0) return;

@@ -38,6 +38,8 @@ THEMES = {
                    orn='filigrane', portrait=None),
     'geodrax': dict(rim=('#1c1719', '#4a3f40', '#857775', '#c9bcb6'), gem='#b57bff', plate='#0f0a16', bar=('#3a0f6a', '#8a3fd8', '#e2c0ff'),
                     orn='cristaux', portrait=('boss_donjons', 'geodrax', 345, 6, 3.0, (0.36, 0.56, 0.62)), sky='#2a1248'),
+    'morvran': dict(rim=('#0a1216', '#2a3a40', '#8a6a2a', '#e8c878'), gem='#5cdcda', plate='#061014', bar=('#06343a', '#1a9aa0', '#b4fff6'),
+                    orn='cordage', portrait=('boss_donjons', 'morvran', 340, 6, 3.4, (0.5, 0.2, 0.62)), sky='#0a2a30'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
                                    bar=('#2e4a0e', '#6aa020', '#c8f070'), orn='rivets',
                                    portrait=('famille_gobelin', 'gobelin_chef_de_guerre', 340, 4, 8.0, (0.55, 0.2, 0.45)), sky='#1c2a10'),
@@ -241,6 +243,33 @@ def ornament(im, th, rim, gem, rnd):
         for (bx, by, ang) in ((575, 8, -60), (590, 70, 10), (100, 6, -120)):
             a = math.radians(ang)
             prism(d, bx, by, a, 18, 5, hexc('#e8dcc0'), rim[0])          # defenses
+    elif o == 'cordage':
+        # vrai cordage de navire tresse le long de la plaque, rivets de laiton, algues qui pendent, ancre a l'extremite
+        hemp, hemp_d, hemp_l = hexc('#8a7450'), hexc('#3e3020'), hexc('#c8b088')
+        for y in (9, 101):
+            for x in range(104, 584, 7):
+                d.ellipse([S(x - 4.2), S(y - 2.6), S(x + 4.2), S(y + 2.6)], fill=hemp, outline=hemp_d)
+                d.line([(S(x - 3), S(y + 1.8)), (S(x + 2.5), S(y - 1.8))], fill=hemp_l, width=S(1))
+        for x in range(124, 590, 58):
+            for y in (9, 101):
+                d.ellipse([S(x - 3.4), S(y - 3.4), S(x + 3.4), S(y + 3.4)], fill=rim[2], outline=rim[0])
+                d.ellipse([S(x - 1.6), S(y - 2.2), S(x + 0.4), S(y - 0.2)], fill=rim[3])
+        weed = hexc('#2f5a3a')
+        for k in range(7):
+            x = 170 + k * 60 + rnd.uniform(-12, 12)
+            ln = rnd.uniform(8, 18)
+            pts = [(x + math.sin(t * 2.4 + k) * 2.2, 103 + t * ln) for t in [i / 8 for i in range(9)]]
+            d.line([(S(px), S(py)) for px, py in pts], fill=weed, width=S(2.2))
+            d.ellipse([S(pts[-1][0] - 1.6), S(pts[-1][1] - 1.6), S(pts[-1][0] + 1.6), S(pts[-1][1] + 1.6)], fill=gem[:3] + (170,))
+        ax, ay = 586, 56                                                  # petite ancre de laiton
+        d.line([(S(ax), S(ay - 24)), (S(ax), S(ay + 20))], fill=rim[2], width=S(4))
+        d.ellipse([S(ax - 6), S(ay - 34), S(ax + 6), S(ay - 22)], outline=rim[2], width=S(3))
+        d.line([(S(ax - 11), S(ay - 15)), (S(ax + 11), S(ay - 15))], fill=rim[2], width=S(4))
+        d.arc([S(ax - 16), S(ay + 2), S(ax + 16), S(ay + 26)], 20, 160, fill=rim[2], width=S(4))
+        for sx in (-1, 1):
+            tx, ty = ax + sx * 15, ay + 12
+            d.polygon([(S(tx), S(ty - 7)), (S(tx + sx * 5), S(ty + 1)), (S(tx - sx * 3), S(ty + 3))], fill=rim[2])
+        d.line([(S(ax - 1.5), S(ay - 20)), (S(ax - 1.5), S(ay + 16))], fill=rim[3], width=S(1))
     elif o == 'gouttes':
         for k in range(8):
             x = 180 + k * 52 + rnd.uniform(-10, 10)

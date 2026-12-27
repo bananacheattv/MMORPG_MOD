@@ -45,6 +45,9 @@ public class DungeonHazardEntity extends Entity {
     public static final double LINE_STEP = 1.1;
     /** Aspects de Geodrax : stalactite qui tombe (impact), ligne de cristaux, onde de resonance, fissures lumineuses. */
     public static final int GEO_STALACTITE = 0, GEO_SPIKES = 1, GEO_WAVE = 2, GEO_CRACKS = 3;
+    /** Aspects de Morvran : boulet du vaisseau fantome (impact), lame de fond (onde), flaque d'eau noire, nappe de brume,
+     *  eclaboussure fendue (ancre qui frappe le pont). */
+    public static final int GAL_BOULET = 4, GAL_VAGUE = 5, GAL_FLAQUE = 6, GAL_BRUME = 7, GAL_FRACAS = 8;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

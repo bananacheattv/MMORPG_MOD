@@ -74,6 +74,19 @@ public abstract class DungeonBoss extends RpgBoss {
     public void shotHit(ServerLevel level, DungeonShotEntity shot, Vec3 at, @Nullable Entity direct) {
     }
 
+    /** Point ou revient un tir a retour (main du lanceur). */
+    public @Nullable Vec3 shotHome(DungeonShotEntity shot) {
+        return position().add(0, getBbHeight() * 0.5, 0);
+    }
+
+    /** Un tir a retour fait demi-tour (au bout de sa course ou en touchant). */
+    public void shotTurn(ServerLevel level, DungeonShotEntity shot) {
+    }
+
+    /** Un tir a retour est revenu (hooked : cible ramenee, ou null). */
+    public void shotReturned(ServerLevel level, DungeonShotEntity shot, @Nullable LivingEntity hooked) {
+    }
+
     public void weakPointHit(ServerLevel level, DungeonWeakPoint wp, ServerPlayer by) {
     }
 
