@@ -66,6 +66,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{160, 0.93}, {250, 0.86}, {350, 0.8}, {470, 0.72}, {580, 0.62}, {700, 0.49}, {1060, 0.36}, {1100, 0.3}},
                     "requiem", 1140, 35, "minecraft:polished_deepslate", "minecraft:candle[candles=4,lit=true]");
         }
+        if (key.equals("fornax")) {
+            return new Plan(new String[][]{{"110", "marteau"}, {"180", "tenailles"}, {"250", "coulee"}, {"340", "etincelles"}, {"420", "soufflet"},
+                    {"500", "enclumes"}, {"590", "fournaise"}, {"680", "_retour"}},
+                    new double[][]{{160, 0.93}, {230, 0.86}, {320, 0.8}, {400, 0.72}, {480, 0.62}, {700, 0.49}, {1080, 0.36}, {1120, 0.3}},
+                    "forge", 1160, 40, "minecraft:polished_blackstone_bricks", "minecraft:blast_furnace[lit=true]");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

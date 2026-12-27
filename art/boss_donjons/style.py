@@ -647,3 +647,115 @@ CHAINE = Mat(P_FER, level=0.5, noise=0.25, scale=1, grad=0.3, rim=0.3, decos=[bl
 C_VES = {'K': (4, 2, 8), 'k': P_OS[1], 'A': P_AME_V[6], 'a': P_AME_V[5], 'v': P_AME_V[4], 'o': P_OS[5], 'O': P_OS[3], 'w': P_OS[6],
          'g': P_OR[4]}
 GLOW_VES = 'Aav'
+
+
+# ================================================================================================ Forge des Profondeurs (Fornax)
+P_FONTE = pal('#0e0c0c', '#1a1716', '#262220', '#35302c', '#47403a', '#5c534b', '#786d62', '#988b7d')
+P_CUIVRE = pal('#2a1006', '#4a1e0c', '#6e3014', '#94461e', '#b8602a', '#d6823e', '#eca85e', '#ffd090')
+P_BRAISE = pal('#3a0802', '#6e1404', '#a82806', '#e04a0c', '#ff7a1c', '#ffae3c', '#ffdc78', '#fff6d0')
+P_CUIR = pal('#140a06', '#24120a', '#361c10', '#4a2816', '#5e361e', '#764628', '#905a36')
+P_SUIE = pal('#060505', '#0c0a0a', '#141111', '#1c1818')
+
+
+def rivets_forge(f):
+    """Plaques de fonte rivetees : rangee de gros rivets de cuivre en haut et en bas, joint sombre au milieu des grandes faces."""
+    if not f.side or f.w < 6 or f.h < 6:
+        return
+    for y in (1, f.h - 2):
+        for x in range(2, f.w - 1, 4):
+            f.px(x, y, P_CUIVRE[6])
+            f.px(x + 1, y, P_CUIVRE[4])
+            f.px(x, y + 1, P_CUIVRE[3])
+            f.px(x + 1, y + 1, P_FONTE[1])
+    if f.w >= 16:
+        cx = f.w // 2
+        for y in range(3, f.h - 3):
+            f.px(cx, y, P_FONTE[1])
+            f.px(cx + 1, y, P_FONTE[4])
+
+
+def suie(n=1.0):
+    """Suie et coulures de chauffe : taches noires qui montent, bleuissement du metal chauffe."""
+    def d(f):
+        if not f.side:
+            return
+        r = f.rng
+        for _ in range(max(0, int(n * f.w / 5))):
+            x = r.randrange(f.w)
+            y = r.randrange(f.h)
+            for k in range(r.randint(3, 9)):
+                if 0 <= y - k < f.h:
+                    f.px(x, y - k, P_SUIE[k % 4])
+                if k % 3 == 0 and 0 <= x + 1 < f.w and 0 <= y - k < f.h:
+                    f.px(x + 1, y - k, P_SUIE[2])
+    return d
+
+
+def runes_naines(f):
+    """Runes naines gravees qui rougeoient : glyphes anguleux en braise sur les faces assez grandes."""
+    if not f.side or f.w < 8 or f.h < 8:
+        return
+    glyphs = [((0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (2, 0)), ((0, 0), (1, 1), (2, 2), (2, 3), (0, 3), (1, 3)),
+              ((1, 0), (0, 1), (2, 1), (1, 2), (1, 3)), ((0, 0), (2, 0), (1, 1), (1, 2), (0, 3), (2, 3))]
+    n = max(1, (f.w - 2) // 6)
+    y0 = f.h // 2 - 2
+    for k in range(n):
+        g = glyphs[(k + f.rng.randrange(4)) % 4]
+        x0 = 2 + k * 6
+        for dx, dy in g:
+            if x0 + dx < f.w - 1:
+                f.px(x0 + dx, y0 + dy, P_BRAISE[5], glow=True)
+
+
+def grille_four(f):
+    """Grille de foyer : barreaux de fonte verticaux devant les braises (les braises luisent entre les barreaux)."""
+    if f.name != 'north':
+        return
+    for x in range(f.w):
+        if x % 3 == 0:
+            for y in range(f.h):
+                f.px(x, y, P_FONTE[2] if x % 6 else P_FONTE[4])
+    for y in (0, f.h - 1):
+        for x in range(f.w):
+            f.px(x, y, P_FONTE[3])
+
+
+def plis_cuir(f):
+    """Soufflet de cuir : plis horizontaux (arete claire, creux sombre), coutures."""
+    if not f.side:
+        return
+    for y in range(1, f.h, 3):
+        for x in range(f.w):
+            f.px(x, y, P_CUIR[5])
+            if y + 1 < f.h:
+                f.px(x, y + 1, P_CUIR[1])
+    for y in range(f.h):
+        if y % 2 == 0:
+            f.px(0, y, P_CUIR[6])
+
+
+def bagues_cuivre(f):
+    """Manche de marteau / pistons : bagues de cuivre regulieres avec reflet."""
+    if not f.side:
+        return
+    for y in range(2, f.h, 7):
+        for x in range(f.w):
+            f.px(x, y, P_CUIVRE[5])
+            if y + 1 < f.h:
+                f.px(x, y + 1, P_CUIVRE[3])
+        f.px(0, y, P_CUIVRE[7])
+
+
+FONTE = Mat(P_FONTE, level=0.5, noise=0.25, scale=2, grad=0.3, up=0.2, down=-0.3, rim=0.22, decos=[rivets_forge, suie(1.0)])
+FONTE_NUE = Mat(P_FONTE, level=0.46, noise=0.28, scale=2, grad=0.3, up=0.2, down=-0.3, rim=0.2, decos=[suie(0.7)])
+FONTE_RUNES = Mat(P_FONTE, level=0.42, noise=0.22, scale=2, grad=0.3, up=0.2, down=-0.3, rim=0.2, decos=[runes_naines, suie(0.5)])
+CUIVRE = Mat(P_CUIVRE, level=0.55, noise=0.2, scale=(1, 2), grad=0.35, up=0.25, rim=0.3, decos=[blotches(0.5, (P_VERDET[2], P_VERDET[1]), (0.5, 1.1))])
+CUIVRE_BAGUES = Mat(P_FONTE, level=0.4, noise=0.2, scale=(1, 3), grad=0.3, rim=0.25, decos=[bagues_cuivre])
+BRAISE = Mat(P_BRAISE, level=0.62, noise=0.3, scale=1.5, grad=0.3, glow=True)
+FOYER = Mat(P_BRAISE, level=0.66, noise=0.35, scale=1.2, grad=-0.3, glow=True, decos=[grille_four])
+CUIR = Mat(P_CUIR, level=0.5, noise=0.2, scale=(2, 1), grad=0.2, up=0.1, rim=0.15, decos=[plis_cuir])
+CUIR_NU = Mat(P_CUIR, level=0.45, noise=0.25, scale=2, grad=0.2, up=0.1, rim=0.15)
+PIERRE_FORGE = Mat(P_ROCHE, level=0.42, noise=0.3, scale=2, grad=0.25, up=0.15, down=-0.3, rim=0.15, decos=[runes_naines])
+
+C_FOR = {'K': (6, 3, 2), 'k': P_FONTE[1], 'F': P_BRAISE[7], 'f': P_BRAISE[6], 'b': P_BRAISE[4], 'c': P_CUIVRE[5], 'C': P_CUIVRE[3]}
+GLOW_FOR = 'Ffb'

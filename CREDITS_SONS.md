@@ -781,3 +781,19 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « footstops - stone tile floor.wav » par soundmary : https://freesound.org/people/soundmary/sounds/117631/
 - « scary_moan2.wav » par titsher : https://freesound.org/people/titsher/sounds/204965/
 - « creepy moan.wav » par titsher : https://freesound.org/people/titsher/sounds/204966/
+- « Footsteps Metallic Muffled Louder.wav » par RutgerMuller : https://freesound.org/people/RutgerMuller/sounds/50724/
+- « Forge - Coal burning with fan on short » par ldezem : https://freesound.org/people/ldezem/sounds/386149/
+- « Hammer hitting an anvil » par draftcraft : https://freesound.org/people/draftcraft/sounds/434339/
+- « machine metal cutter grinder rollers switch on spark really cool.flac » par kyles : https://freesound.org/people/kyles/sounds/453327/
+- « Hot Bubbling Mud » par Breviceps : https://freesound.org/people/Breviceps/sounds/456806/
+- « Blacksmith Hammer » par Kastenfrosch : https://freesound.org/people/Kastenfrosch/sounds/521972/
+- « chain links heavy.wav » par har2h : https://freesound.org/people/har2h/sounds/561756/
+- « Heavy Metal Impact » par magnuswaker : https://freesound.org/people/magnuswaker/sounds/614062/
+- « drop-item-heavy2.mp3 » par rottako : https://freesound.org/people/rottako/sounds/693582/
+- « Metal Being Struck » par cera.stes : https://freesound.org/people/cera.stes/sounds/727426/
+- « DOORMet_metal door rusty creak high-pitched long creaking rumbling » par sabrinaaiuijijiji : https://freesound.org/people/sabrinaaiuijijiji/sounds/828392/
+- « Loud Bang Crashing Metal Chunk Dropped in Metal Dumpster » par qubodup : https://freesound.org/people/qubodup/sounds/859154/
+- « Boom with Rumble » par Qvantor : https://freesound.org/people/Qvantor/sounds/879263/
+- « Metal Door Open and Close 01 (OLD) » par MalikArsYasakani : https://freesound.org/people/MalikArsYasakani/sounds/880543/
+- « Weapon Overheat Vent » par Qvantor : https://freesound.org/people/Qvantor/sounds/881270/
+- « Heavy metal door slowly creaking with mechnical humming in background (Take 2) » par ZireaeltheSwallow : https://freesound.org/people/ZireaeltheSwallow/sounds/882559/

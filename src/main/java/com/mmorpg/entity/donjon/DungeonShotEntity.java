@@ -27,6 +27,8 @@ public class DungeonShotEntity extends ThrowableProjectile {
     public static final int GEODE_SHARD = 0;
     /** Ancre de Morvran lancee au bout de sa chaine : part droit, accroche la premiere cible, revient a sa main. */
     public static final int ANCHOR = 1;
+    /** Rivet chauffe a blanc de Fornax : petit, en cloche, trainee de braise. */
+    public static final int RIVET = 2;
     private static final EntityDataAccessor<Integer> STYLE = SynchedEntityData.defineId(DungeonShotEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> GRAVITY = SynchedEntityData.defineId(DungeonShotEntity.class, EntityDataSerializers.FLOAT);
     private @Nullable LivingEntity target;

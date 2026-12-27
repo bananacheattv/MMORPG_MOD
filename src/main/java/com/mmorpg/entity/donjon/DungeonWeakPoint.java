@@ -41,6 +41,8 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     public static final int SUN_LILY = 3;
     /** Tuyau d'orgue de Vesperal (muet par moments : volet ferme, il ne prend pas de coups). */
     public static final int ORGAN_PIPE = 4;
+    /** Enclume runique de Fornax (protegee tant que son marteau est leve, rouge et vulnerable juste apres le coup). */
+    public static final int RUNIC_ANVIL = 5;
     /** Animations communes (indices des clips du modele du point faible) : 0 repos, 1 surgit, 2 degats, 3 bris (mort). */
     public static final int ANIM_IDLE = 0, ANIM_RISE = 1, ANIM_HURT = 2, ANIM_BREAK = 3;
     public static final int BREAK_TICKS = 20;

@@ -44,6 +44,8 @@ THEMES = {
                       orn='champignons', portrait=('boss_donjons', 'mycorhize', 340, 2, 3.0, (0.5, 0.25, 0.74)), sky='#1a1030'),
     'ronceraine': dict(rim=('#0e120a', '#2c3a1a', '#5a6e34', '#d8e8a0'), gem='#e66a7e', plate='#0c0a08', bar=('#560c1e', '#c83652', '#ffb8c0'),
                        orn='ronces', portrait=('boss_donjons', 'ronceraine', 340, 2, 3.0, (0.5, 0.2, 0.62)), sky='#1c2a14'),
+    'fornax': dict(rim=('#0e0c0c', '#35302c', '#94461e', '#ffd090'), gem='#ff7a1c', plate='#0c0a09', bar=('#5a1404', '#e04a0c', '#ffdc78'),
+                   orn='forge', portrait=('boss_donjons', 'fornax', 340, 4, 3.0, (0.45, 0.24, 0.55)), sky='#2a1206'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -270,6 +272,41 @@ def ornament(im, th, rim, gem, rnd):
             pts = [(x + math.sin(t * 2.0 + k) * 1.6, 103 + t * ln) for t in [i / 8 for i in range(9)]]
             d.line([(S(px), S(py)) for px, py in pts], fill=thread, width=S(1))
             d.ellipse([S(pts[-1][0] - 1.4), S(pts[-1][1] - 1.4), S(pts[-1][0] + 1.4), S(pts[-1][1] + 1.4)], fill=gem[:3] + (200,))
+    elif o == 'forge':
+        # plaques rivetees de cuivre le long des bords, braises qui montent, chaines qui pendent dessous ; enclume et marteau au bout
+        cu, cu_d, cu_l = hexc('#94461e'), hexc('#2a1006'), hexc('#eca85e')
+        iron, iron_d, iron_l = hexc('#47403a'), hexc('#0e0c0c'), hexc('#786d62')
+        for y in (9, 101):
+            for x in range(104, 512, 6):
+                d.rectangle([S(x - 2.6), S(y - 2.2), S(x + 2.6), S(y + 2.2)], fill=iron, outline=iron_d)
+            for x in range(110, 512, 30):
+                d.ellipse([S(x - 2.8), S(y - 2.8), S(x + 2.8), S(y + 2.8)], fill=cu, outline=cu_d)
+                d.ellipse([S(x - 1.4), S(y - 1.8), S(x + 0.2), S(y - 0.4)], fill=cu_l)
+        for k in range(18):
+            x, y = 120 + rnd.uniform(0, 390), rnd.uniform(1, 7)
+            rr = rnd.uniform(0.7, 1.5)
+            d.ellipse([S(x - rr), S(y - rr), S(x + rr), S(y + rr)], fill=gem if k % 3 else hexc('#ffdc78'))
+        for k in range(6):
+            x = 150 + k * 64 + rnd.uniform(-8, 8)
+            ln = int(rnd.uniform(3, 6))
+            for j in range(ln):
+                yy = 105 + j * 3.2
+                if j % 2:
+                    d.rectangle([S(x - 0.8), S(yy - 1.6), S(x + 0.8), S(yy + 1.6)], outline=iron_l, width=S(0.8))
+                else:
+                    d.ellipse([S(x - 1.6), S(yy - 1.6), S(x + 1.6), S(yy + 1.6)], outline=iron_l, width=S(0.8))
+        ax, ay = 540, 13                                               # enclume
+        d.polygon([(S(ax - 26), S(ay - 6)), (S(ax + 22), S(ay - 6)), (S(ax + 22), S(ay + 2)), (S(ax - 10), S(ay + 2)), (S(ax - 26), S(ay - 2))],
+                  fill=iron, outline=iron_d)
+        d.line([(S(ax - 24), S(ay - 5.5)), (S(ax + 21), S(ay - 5.5))], fill=iron_l, width=S(1))
+        d.rectangle([S(ax - 7), S(ay + 2), S(ax + 9), S(ay + 9)], fill=iron, outline=iron_d)
+        d.rectangle([S(ax - 13), S(ay + 9), S(ax + 15), S(ay + 14)], fill=iron, outline=iron_d)
+        d.rectangle([S(ax - 18), S(ay - 6.5), S(ax + 8), S(ay - 5)], fill=gem)
+        hx, hy = 584, 15                                               # marteau pose en travers
+        d.line([(S(hx - 18), S(hy + 14)), (S(hx - 2), S(hy - 2))], fill=cu_d, width=S(3.4))
+        d.line([(S(hx - 18), S(hy + 14)), (S(hx - 2), S(hy - 2))], fill=cu, width=S(2))
+        d.polygon([(S(hx - 9), S(hy - 13)), (S(hx + 6), S(hy + 2)), (S(hx - 1), S(hy + 9)), (S(hx - 16), S(hy - 6))], fill=iron, outline=iron_d)
+        d.line([(S(hx - 8), S(hy - 11)), (S(hx + 4), S(hy + 1))], fill=iron_l, width=S(1))
     elif o == 'orgue':
         # facade d'orgue en bronze qui se dresse au bout de la plaque, cierges allumes sur le bord, cire qui coule dessous,
         # chapelet de perles d'os le long du bord bas

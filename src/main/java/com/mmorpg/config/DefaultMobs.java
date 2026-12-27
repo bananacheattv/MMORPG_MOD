@@ -194,6 +194,14 @@ public final class DefaultMobs {
         drop(organiste, "pierre_amelioration", 1.0, 2, 4);
         organiste.abilities.put("leashRadius", 17.0);
         m.put("vesperal", organiste);
+        // Fornax, le Colosse des Profondeurs : boss de la Forge des Profondeurs (forge : enclumes runiques a briser quand elles rougissent)
+        MobConfig colosse = boss(40, 3000, 360, 22, 4.4, 3.4, 0.22, 1.0);
+        colosse.displayName = "Fornax, le Colosse des Profondeurs";
+        drop(colosse, "cristal_arcanique", 0.8, 1, 2);
+        drop(colosse, "piece_or", 1.0, 44, 82);
+        drop(colosse, "pierre_amelioration", 1.0, 2, 5);
+        colosse.abilities.put("leashRadius", 17.0);
+        m.put("fornax", colosse);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

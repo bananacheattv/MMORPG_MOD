@@ -106,7 +106,8 @@ public final class DungeonBuilder {
             static final java.util.Map<String, String> MAP = java.util.Map.of(
                     "mine_amethyste", "geodrax",
                     "galion_brumes", "morvran", "grotte_mycelienne", "mycorhize",
-                    "jardins_suspendus", "ronceraine", "catacombes", "vesperal");
+                    "jardins_suspendus", "ronceraine", "catacombes", "vesperal",
+                    "forge_naine", "fornax");
         }
 
         /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */

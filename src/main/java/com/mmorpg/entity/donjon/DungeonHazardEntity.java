@@ -61,6 +61,9 @@ public class DungeonHazardEntity extends Entity {
      *  entiere, visuel), onde du requiem (onde). */
     public static final int VES_FUMEE = 23, VES_ACCORD = 24, VES_GLAS = 25, VES_FUGUE = 26, VES_NOTE = 27, VES_CIERGES = 28, VES_DIES = 29,
             VES_REQUIEM = 30;
+    /** Fornax : failles de lave (choc du marteau), coulee de metal, flaque brulante, onde de chaleur, enclume qui tombe,
+     *  faille de la fournaise, onde d'une enclume runique. */
+    public static final int FOR_FAILLE = 31, FOR_COULEE = 32, FOR_FLAQUE = 33, FOR_CHALEUR = 34, FOR_ENCLUME = 35, FOR_FOURNAISE = 36, FOR_FRAPPE = 37;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);
