@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+"""Style des mobs de la Crypte Gobeline : un vieux tertre royal moussu (pierre grise verdie, mousse epaisse, lierre,
+champignons, spores qui luisent vert pale) que les gobelins ont envahi de leur bazar : planches d'epicea, toiles rouges
+et vertes rapiecees, cordes, ferraille rouillee, bougies de cire verdatre, os et cranes. Les mobs sont construits a
+l'echelle 2 (32 texels par bloc) et rendus a 0,5."""
+import math
+
+import entity_kit as ek
+from entity_kit import pal, Mat, stamp, cracks, blotches, scratches, rivets
+
+P_PIERRE = pal('#292a27', '#393b36', '#4c4e47', '#62645b', '#7b7d72', '#96988b', '#b3b4a5')
+P_MOUSSE = pal('#16260e', '#223a14', '#30521b', '#416c24', '#57882e', '#73a63b', '#97c454')
+P_SPORE = pal('#3d6b1e', '#6aa83a', '#9be36a', '#c8ff9a', '#efffd8')
+P_BOIS = pal('#22170d', '#33230f', '#463117', '#5c4120', '#74532b', '#8e6838')
+P_ROUGE = pal('#2a0d0b', '#451412', '#621d17', '#82291f', '#a33a2a', '#c45538')
+P_VERT = pal('#14200f', '#1f3216', '#2c461d', '#3b5d25', '#4d742f')
+P_OS = pal('#4f4838', '#6e6450', '#8f8468', '#b0a585', '#d1c7a6', '#ebe3c6')
+P_CIRE = pal('#5a5236', '#7a6f4a', '#a0956a', '#c6bb8c', '#e2d9ad', '#f6f0d2')
+P_FER = pal('#141312', '#221f1c', '#33302b', '#4a4640', '#655f56', '#857d70')
+P_ROUILLE = pal('#2a140c', '#4a2412', '#6e3818', '#8f5122', '#b06d33')
+P_CHAIR = pal('#2a2a1e', '#3e3f2b', '#56583b', '#6f744c', '#8a915f', '#a8af76')        # goule : chair verdatre
+P_CREUX = pal('#050605', '#0b0d0a', '#141812')
+P_FLAMME = pal('#6e3a0c', '#b8661a', '#e89a32', '#ffc864', '#fff0b4')
+
+C = {'K': (5, 6, 4), 'k': P_CREUX[1], 'G': P_SPORE[3], 'g': P_SPORE[2], 'v': P_SPORE[1], 'm': P_MOUSSE[4], 'M': P_MOUSSE[2],
+     'o': P_OS[4], 'O': P_OS[2], 'r': P_ROUGE[4], 'R': P_ROUGE[2], 'w': P_CIRE[5], 'W': P_CIRE[3], 'f': P_FLAMME[4], 'F': P_FLAMME[2],
+     'p': P_PIERRE[5], 'P': P_PIERRE[1], 'b': P_BOIS[1], 'i': P_FER[5], 'I': P_FER[2]}
+GLOW = 'GgfF'
+
+
+def moss(cover=0.55, drip=3):
+    """Mousse : epaisse sur le dessus (taches lisses), coulures qui descendent du haut des flancs, quelques brins clairs."""
+    def d(f):
+        r = f.rng
+        if f.name == 'up':
+            nz = ek.value_noise(f.w, f.h, 2.5, r)
+            for y in range(f.h):
+                for x in range(f.w):
+                    v = nz[y, x]
+                    if v > 1.0 - 2.0 * cover:
+                        k = 5 if v > 0.75 else 4 if v > 0.35 else 3 if v > 0.0 else 2
+                        f.px(x, y, P_MOUSSE[k])
+                        if r.random() < 0.03:
+                            f.px(x, y, P_MOUSSE[6])
+            return
+        if f.name == 'down' or not drip:
+            return
+        for x in range(f.w):
+            if r.random() < cover:
+                n = r.randint(1, drip + (1 if r.random() < 0.3 else 0))
+                for y in range(min(n, f.h)):
+                    f.px(x, y, P_MOUSSE[4 if y == 0 else 3 if y < n - 1 else 2])
+    return d
+
+
+def stone_cracks(f):
+    """Fissures seches de la pierre (pas de lueur), avec un liseré clair sur une levre."""
+    if f.w * f.h < 12:
+        return
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 110)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for _ in range(r.randint(3, 7)):
+            f.px(x, y, P_PIERRE[0])
+            f.px(x + 1, y, P_PIERRE[4])
+            x += r.choice((-1, 0, 1))
+            y += 1
+            if not f.ok(x, y):
+                break
+
+
+def lichen(f):
+    """Lichen pale en petites rosaces sur la pierre."""
+    r = f.rng
+    for _ in range(int(f.w * f.h / 90)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_SPORE[0])
+        if r.random() < 0.5:
+            f.px(x + 1, y, P_MOUSSE[5])
+
+
+def carved_band(f):
+    """Bande sculptee (frise funeraire) : chevrons en creux, aretes claires."""
+    if not f.side or f.h < 3:
+        return
+    for x in range(f.w):
+        y = 1 + (x % 4 in (1, 3))
+        f.px(x, y, P_PIERRE[0])
+        f.px(x, y - 1, P_PIERRE[5])
+
+
+def spore_glow(f):
+    """Chapeaux de champignons et pustules qui luisent : points verts pales."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 10)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_SPORE[3], glow=True)
+
+
+def rag(f):
+    """Toile rapiecee : trame, pieces cousues d'une autre couleur, bord dechire (trous transparents en bas)."""
+    r = f.rng
+    for y in range(0, f.h, 3):
+        for x in range(f.w):
+            if r.random() < 0.5:
+                f.px(x, y, P_ROUGE[2])
+    if f.w >= 4 and f.h >= 4:
+        px, py = r.randrange(f.w - 2), r.randrange(f.h - 2)
+        for y in range(py, py + 3):
+            for x in range(px, px + 3):
+                f.px(x, y, P_VERT[3] if (x + y) % 2 else P_VERT[2])
+        for x in range(px, px + 3):
+            f.px(x, py, P_OS[3])
+    if f.side and f.h >= 3:
+        for x in range(f.w):
+            if r.random() < 0.35:
+                f.clear(x, f.h - 1)
+                if r.random() < 0.4:
+                    f.clear(x, f.h - 2)
+
+
+def wood_grain(f):
+    """Planche d'epicea : veines sombres, noeuds, clous."""
+    r = f.rng
+    for x in range(f.w):
+        if x % 3 == 0:
+            for y in range(f.h):
+                if r.random() < 0.6:
+                    f.px(x, y, P_BOIS[1])
+    if f.w * f.h > 20:
+        f.px(r.randrange(f.w), r.randrange(f.h), P_BOIS[0])
+        f.px(r.randrange(f.w), r.randrange(f.h), P_FER[4])
+
+
+PIERRE = Mat(P_PIERRE, level=0.52, noise=0.18, scale=3.5, grad=0.25, up=0.2, down=-0.35, rim=0.18, speck=0.015, decos=[stone_cracks, lichen, moss(0.3, 2)])
+PIERRE_CLAIRE = Mat(P_PIERRE, level=0.68, noise=0.16, scale=3.0, grad=0.2, up=0.15, rim=0.16, speck=0.015, decos=[stone_cracks, moss(0.22, 2)])
+PIERRE_SOMBRE = Mat(P_PIERRE, level=0.34, noise=0.16, scale=3.0, grad=0.2, down=-0.3, rim=0.14, speck=0.015, decos=[stone_cracks, moss(0.25, 1)])
+PIERRE_NUE = Mat(P_PIERRE, level=0.52, noise=0.18, scale=3.5, grad=0.25, up=0.2, down=-0.35, rim=0.18, speck=0.015, decos=[stone_cracks, lichen])
+FRISE = Mat(P_PIERRE, level=0.6, noise=0.2, scale=1.5, grad=0.2, up=0.15, rim=0.1, decos=[carved_band, moss(0.4, 1)])
+MOUSSE = Mat(P_MOUSSE, level=0.5, noise=0.4, scale=1.5, grad=0.3, up=0.2, down=-0.3, rim=0.08, speck=0.06)
+CHAMPI = Mat(P_ROUGE, level=0.6, noise=0.2, scale=1.0, grad=0.3, up=0.2, decos=[stamp(['o.o', '.o.'], C, ay='t')])
+CHAMPI_PIED = Mat(P_OS, level=0.6, noise=0.15, scale=1.0, grad=0.2)
+SPORE = Mat(P_SPORE, level=0.6, noise=0.25, scale=1.0, grad=0.3, glow=True, decos=[spore_glow])
+BOIS = Mat(P_BOIS, level=0.55, noise=0.25, scale=(1, 4), grad=0.3, up=0.15, rim=0.15, decos=[wood_grain])
+TOILE_ROUGE = Mat(P_ROUGE, level=0.5, noise=0.3, scale=2, grad=0.3, up=0.1, rim=0.1, decos=[rag])
+OS = Mat(P_OS, level=0.6, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.12, speck=0.03)
+FER = Mat(P_FER, level=0.5, noise=0.22, scale=2, grad=0.35, up=0.25, rim=0.22, speck=0.05, decos=[blotches(3, [P_ROUILLE[2], P_ROUILLE[3]], (1, 1))])
+ROUILLE = Mat(P_ROUILLE, level=0.5, noise=0.35, scale=1.5, grad=0.3, speck=0.08)
+CREUX = Mat(P_CREUX, level=0.5, noise=0.2, grad=0.0, up=0.0, down=0.0)

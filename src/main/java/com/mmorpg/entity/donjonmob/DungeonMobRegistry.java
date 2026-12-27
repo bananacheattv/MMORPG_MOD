@@ -59,6 +59,7 @@ public final class DungeonMobRegistry {
 
     public static void register(IEventBus bus) {
         com.mmorpg.entity.donjonmob.mine.MineMobs.init();
+        com.mmorpg.entity.donjonmob.crypte.CrypteMobs.init();
         ENTITIES.register(bus);
         SOUNDS.register(bus);
         ITEMS.register(bus);

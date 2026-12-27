@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Textures des effets des mobs de la Crypte Gobeline (textures/entity/crypte_vfx/) et leurs oeufs d'apparition.
+Additives (lueurs, fissures) : couleur pre-multipliee par l'opacite ; translucides (tapis, nuages, eclats) : couleur pleine.
+Usage : python art/mobs_donjons/crypte_gobeline/textures_vfx.py"""
+import math
+import os
+import random
+import sys
+
+import numpy as np
+from PIL import Image
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, '..', '..', 'boss_donjons'))
+from textures_commun import oeuf  # noqa: E402
+
+ASSETS = os.path.join(ICI, '..', '..', '..', 'src', 'main', 'resources', 'assets', 'mmorpg')
+D = os.path.join(ASSETS, 'textures', 'entity', 'crypte_vfx')
+PIERRE = [(41, 42, 39), (57, 59, 54), (76, 78, 71), (98, 100, 91), (123, 125, 114), (150, 152, 139), (179, 180, 165)]
+MOUSSE = [(22, 38, 14), (34, 58, 20), (48, 82, 27), (65, 108, 36), (87, 136, 46), (115, 166, 59), (151, 196, 84)]
+SPORE = [(61, 107, 30), (106, 168, 58), (155, 227, 106), (200, 255, 154), (239, 255, 216)]
+ROUGE = [(42, 13, 11), (69, 20, 18), (98, 29, 23), (130, 41, 31), (163, 58, 42), (196, 85, 56)]
+OS = [(79, 72, 56), (110, 100, 80), (143, 132, 104), (176, 165, 133), (209, 199, 166), (235, 227, 198)]
+
+
+def save_add(a, name):
+    a = a.copy()
+    a[..., :3] *= a[..., 3:4] / 255.0
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(D, name))
+
+
+def save(a, name):
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(D, name))
+
+
+def polar(n=64):
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    dx, dy = (x - (n - 1) / 2) / (n / 2), (y - (n - 1) / 2) / (n / 2)
+    return np.hypot(dx, dy), np.arctan2(dy, dx)
+
+
+def noise(n, scale, seed, octaves=3):
+    """Bruit de valeur lisse (0..1), n x n, periodique."""
+    rnd = np.random.default_rng(seed)
+    out = np.zeros((n, n), np.float32)
+    amp, tot = 1.0, 0.0
+    for o in range(octaves):
+        g = max(2, int(scale * 2 ** o))
+        base = rnd.random((g, g)).astype(np.float32)
+        im = Image.fromarray((base * 255).astype(np.uint8), 'L').resize((n, n), Image.BICUBIC)
+        out += amp * np.asarray(im, np.float32) / 255.0
+        tot += amp
+        amp *= 0.5
+    return out / tot
+
+
+def fissure():
+    """Dalle fendue sous l'epee (128 x 128, additif, blanc-vert) : faille principale dans le sens du coup, failles
+    secondaires en etoile ; sert aussi en decal sombre."""
+    n = 128
+    rnd = random.Random(41)
+    im = Image.new('L', (n, n), 0)
+    p = im.load()
+
+    def branche(x, y, ang, long, force, w):
+        for _ in range(int(long)):
+            for ox in range(-w, w + 1):
+                for oy in range(-w, w + 1):
+                    xx, yy = int(x) + ox, int(y) + oy
+                    if 0 <= xx < n and 0 <= yy < n:
+                        p[xx, yy] = max(p[xx, yy], int(255 * force * (1.0 if ox == 0 and oy == 0 else 0.55)))
+            ang += rnd.uniform(-0.45, 0.45)
+            x += math.cos(ang)
+            y += math.sin(ang)
+            force *= 0.975
+            if rnd.random() < 0.06 and force > 0.3:
+                branche(x, y, ang + rnd.choice((-1.1, 1.1)), long * 0.4, force * 0.75, 0)
+
+    branche(64, 64, -math.pi / 2 + 0.1, 62, 1.0, 2)
+    branche(64, 64, math.pi / 2 - 0.15, 40, 0.95, 2)
+    for k in range(6):
+        branche(64, 64, k * math.pi / 3 + 0.5, 34, 0.8, 1)
+    a = np.asarray(im, np.float32)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., 0], out[..., 1], out[..., 2] = 215, 255, 180
+    out[..., 3] = a
+    save_add(out, 'fissure.png')
+
+
+def onde():
+    """Onde de choc au sol (128 x 128, translucide) : anneau de dalles soulevees et de gravats, poussiere moussue au
+    bord interieur, transparent au centre."""
+    n = 128
+    r, a = polar(n)
+    rnd = np.random.default_rng(7)
+    nz = noise(n, 6, 3)
+    ring = np.clip(1 - np.abs(r - 0.82) / 0.13, 0, 1)
+    ring = ring * (0.55 + 0.45 * (np.sin(a * 23 + nz * 6) > -0.3))
+    dust = np.clip(1 - np.abs(r - 0.66) / 0.22, 0, 1) * 0.45 * nz
+    out = np.zeros((n, n, 4), np.float32)
+    k = np.clip((nz * 6).astype(int), 0, 6)
+    col = np.array(PIERRE, np.float32)[k]
+    out[..., :3] = col
+    mo = (nz > 0.58) & (r < 0.85)
+    out[mo, :3] = np.array(MOUSSE, np.float32)[np.clip(((nz[mo] - 0.58) * 14).astype(int) + 2, 0, 6)]
+    al = np.maximum(ring, dust)
+    # gravats : petits blocs nets sur l'anneau
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    for _ in range(46):
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0.7, 0.93)
+        cx, cy = 63.5 + rr * 64 * np.cos(ang), 63.5 + rr * 64 * np.sin(ang)
+        s = rnd.uniform(1.5, 3.8)
+        m = (np.abs(x - cx) < s) & (np.abs(y - cy) < s)
+        out[m, :3] = PIERRE[rnd.integers(3, 7)]
+        out[m & (y < cy - s + 1.2), :3] = PIERRE[6]
+        al[m] = 1.0
+    out[..., 3] = np.clip(al, 0, 1) * 255 * (r < 0.99)
+    save(out, 'onde.png')
+
+
+def tapis():
+    """Tapis de spores (128 x 128, translucide) : mousse veloutee en taches, bord ronge, pustules et vesses-de-loup."""
+    n = 128
+    r, a = polar(n)
+    nz = noise(n, 5, 11)
+    nz2 = noise(n, 14, 12, 2)
+    edge = 0.78 + 0.16 * (nz - 0.5) * 2
+    al = np.clip((edge - r) / 0.1, 0, 1) * np.clip(nz2 * 1.6 - 0.25, 0, 1) ** 0.7
+    out = np.zeros((n, n, 4), np.float32)
+    k = np.clip((nz2 * 5 + (1 - r) * 1.2 - 0.6).astype(int), 0, 6)
+    out[..., :3] = np.array(MOUSSE, np.float32)[k]
+    rnd = np.random.default_rng(5)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    for _ in range(38):
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0, 0.72) ** 0.7
+        cx, cy = 63.5 + rr * 64 * np.cos(ang), 63.5 + rr * 64 * np.sin(ang)
+        s = rnd.uniform(0.8, 1.8)
+        d = np.hypot(x - cx, y - cy)
+        m = d < s
+        out[m, :3] = SPORE[2] if rnd.random() < 0.6 else OS[4]
+        out[m & (d < s * 0.45), :3] = SPORE[4]
+        al[m] = 1.0
+    out[..., 3] = al * 255
+    save(out, 'tapis.png')
+
+
+def lueur_spores():
+    """Points lumineux du tapis (128 x 128, additif) : les memes pustules que tapis(), seules, avec un halo."""
+    n = 128
+    rnd = np.random.default_rng(5)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    v = np.zeros((n, n), np.float32)
+    for _ in range(38):
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0, 0.72) ** 0.7
+        cx, cy = 63.5 + rr * 64 * np.cos(ang), 63.5 + rr * 64 * np.sin(ang)
+        s = rnd.uniform(0.8, 1.8)
+        rnd.random()
+        d = np.hypot(x - cx, y - cy)
+        v = np.maximum(v, np.clip(1 - d / (s * 2.6), 0, 1) ** 1.6)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., 0], out[..., 1], out[..., 2] = 200, 255, 150
+    out[..., 3] = v * 255
+    save_add(out, 'lueur_spores.png')
+
+
+def nuage():
+    """Bouffee de spores (64 x 64, translucide) : volute ronde et duveteuse, verte au coeur, pale au bord ; 4 variantes en
+    bande horizontale (256 x 64)."""
+    n = 64
+    out = np.zeros((n, n * 4, 4), np.float32)
+    r, a = polar(n)
+    for v in range(4):
+        nz = noise(n, 4, 20 + v)
+        nz2 = noise(n, 9, 40 + v, 2)
+        shape = 0.62 + 0.3 * (nz - 0.5) * 2
+        al = np.clip((shape - r) / 0.28, 0, 1) ** 1.3 * (0.55 + 0.45 * nz2)
+        k = np.clip((nz2 * 3 + (1 - r) * 2.2).astype(int), 0, 4)
+        col = np.array(SPORE, np.float32)[k] * 0.78 + np.array(MOUSSE[5], np.float32) * 0.22
+        out[:, v * n:(v + 1) * n, :3] = col
+        out[:, v * n:(v + 1) * n, 3] = al * 230
+    save(out, 'nuage.png')
+
+
+def voile():
+    """Voile du rempart (128 x 64, additif, u = le long de l'arc, v = hauteur) : lueur verte forte au pied qui s'efface vers
+    le haut, filets verticaux qui ondulent, une frise de runes de spores a mi-hauteur, bords d'arc adoucis."""
+    w, h = 128, 64
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = 1.0 - y / (h - 1)                                   # 1 en haut de l'image ... on veut fort en bas
+    base = (1.0 - v) ** 1.6
+    streak = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(x * 0.55 + np.sin(y * 0.18) * 2.0)) ** 3
+    edge = np.clip(np.minimum(x, w - 1 - x) / 18.0, 0, 1)
+    a = base * streak * 0.9
+    rnd = random.Random(9)
+    for k in range(12):                                     # runes : petits glyphes de 5 x 7 en ligne, a 55 % de hauteur
+        cx, cy = int(5 + k * 10.3), int(h * 0.45)
+        for _ in range(7):
+            gx, gy = cx + rnd.randint(0, 4), cy + rnd.randint(0, 6)
+            for dx, dy in ((0, 0), (1, 0), (0, 1)) if rnd.random() < 0.5 else ((0, 0), (0, 1), (0, 2)):
+                if 0 <= gx + dx < w and 0 <= gy + dy < h:
+                    a[gy + dy, gx + dx] = max(a[gy + dy, gx + dx], 0.95)
+    a[0:2, :] *= 0.0
+    a *= edge
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., 0], out[..., 1], out[..., 2] = 190, 255, 140
+    out[..., 3] = np.clip(a, 0, 1) * 255
+    save_add(out, 'voile.png')
+
+
+def oeufs():
+    mark = [(x, y, SPORE[3]) for x, y in ((6, 6), (9, 6))] + [(x, y, PIERRE[0]) for x, y in ((5, 6), (7, 6), (8, 6), (10, 6))]
+    mark += [(x, y, PIERRE[5]) for x, y in ((5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4))]
+    mark += [(x, y, ROUGE[4]) for x, y in ((3, 3), (4, 3), (11, 3), (12, 3))] + [(x, y, OS[5]) for x, y in ((3, 2), (12, 2))]
+    mark += [(x, y, MOUSSE[5]) for x, y in ((6, 8), (7, 8), (8, 8), (9, 8), (7, 9), (8, 9), (7, 10))]
+    oeuf('mousserain', [PIERRE[1], PIERRE[3], PIERRE[4], PIERRE[5]], [MOUSSE[3], MOUSSE[5], ROUGE[4]], mark)
+
+
+if __name__ == '__main__':
+    os.makedirs(D, exist_ok=True)
+    fissure()
+    onde()
+    tapis()
+    lueur_spores()
+    nuage()
+    voile()
+    oeufs()
+    print('textures crypte_vfx ecrites')

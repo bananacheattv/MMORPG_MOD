@@ -5652,5 +5652,153 @@
         "name": "mmorpg:chauvelame/ambiance2"
       }
     ]
+  },
+  "mousserain.pas": {
+    "subtitle": "subtitles.mmorpg.mousserain.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/pas1"
+      },
+      {
+        "name": "mmorpg:mousserain/pas2"
+      },
+      {
+        "name": "mmorpg:mousserain/pas3"
+      },
+      {
+        "name": "mmorpg:mousserain/pas4"
+      }
+    ]
+  },
+  "mousserain.leve": {
+    "subtitle": "subtitles.mmorpg.mousserain.leve",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/leve1"
+      },
+      {
+        "name": "mmorpg:mousserain/leve2"
+      }
+    ]
+  },
+  "mousserain.taille": {
+    "subtitle": "subtitles.mmorpg.mousserain.taille",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/taille1"
+      },
+      {
+        "name": "mmorpg:mousserain/taille2"
+      }
+    ]
+  },
+  "mousserain.onde": {
+    "subtitle": "subtitles.mmorpg.mousserain.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/onde"
+      }
+    ]
+  },
+  "mousserain.garde": {
+    "subtitle": "subtitles.mmorpg.mousserain.garde",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/garde"
+      }
+    ]
+  },
+  "mousserain.bloque": {
+    "subtitle": "subtitles.mmorpg.mousserain.bloque",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/bloque1"
+      },
+      {
+        "name": "mmorpg:mousserain/bloque2"
+      },
+      {
+        "name": "mmorpg:mousserain/bloque3"
+      }
+    ]
+  },
+  "mousserain.charge": {
+    "subtitle": "subtitles.mmorpg.mousserain.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/charge"
+      }
+    ]
+  },
+  "mousserain.bouclier": {
+    "subtitle": "subtitles.mmorpg.mousserain.bouclier",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/bouclier1"
+      },
+      {
+        "name": "mmorpg:mousserain/bouclier2"
+      }
+    ]
+  },
+  "mousserain.spores": {
+    "subtitle": "subtitles.mmorpg.mousserain.spores",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/spores"
+      }
+    ]
+  },
+  "mousserain.nuage": {
+    "subtitle": "subtitles.mmorpg.mousserain.nuage",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/nuage1"
+      },
+      {
+        "name": "mmorpg:mousserain/nuage2"
+      }
+    ]
+  },
+  "mousserain.grondement": {
+    "subtitle": "subtitles.mmorpg.mousserain.grondement",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/grondement1"
+      },
+      {
+        "name": "mmorpg:mousserain/grondement2"
+      }
+    ]
+  },
+  "mousserain.cri": {
+    "subtitle": "subtitles.mmorpg.mousserain.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/cri1"
+      },
+      {
+        "name": "mmorpg:mousserain/cri2"
+      }
+    ]
+  },
+  "mousserain.mort": {
+    "subtitle": "subtitles.mmorpg.mousserain.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/mort"
+      }
+    ]
+  },
+  "mousserain.ambiance": {
+    "subtitle": "subtitles.mmorpg.mousserain.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:mousserain/ambiance1"
+      },
+      {
+        "name": "mmorpg:mousserain/ambiance2"
+      }
+    ]
   }
 }

@@ -74,5 +74,11 @@ public final class DungeonMobConfigs {
         drop(chv, "gemme_brute", 0.3, 1, 1);
         drop(chv, "cristal_arcanique", 0.15, 1, 1);
         drop(chv, "piece_or", 0.8, 1, 4);
+
+        // ---- Crypte Gobeline (niveau 10)
+        MobConfig mou = mob(m, "mousserain", "Mousserain", 10, Role.BRUTE, 0.2);
+        drop(mou, "fragment_ossuaire", 0.45, 1, 2);
+        drop(mou, "pierre_amelioration", 0.08, 1, 1);
+        drop(mou, "piece_or", 0.85, 2, 7);
     }
 }
