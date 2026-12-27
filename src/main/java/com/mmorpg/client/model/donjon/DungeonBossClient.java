@@ -23,6 +23,7 @@ public final class DungeonBossClient {
         event.registerEntityRenderer(DungeonBossRegistry.SHOT.get(), DungeonShotRenderer::new);
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT.get(), DungeonWeakPointRenderer::geode);
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_BELL.get(), DungeonWeakPointRenderer::bell);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_SPORE.get(), DungeonWeakPointRenderer::spore);
         event.registerEntityRenderer(DungeonBossRegistry.GEODRAX.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(GeodraxModel.LAYER), GeodraxModel.animations(), GeodraxAnims.LENGTH_TICKS,
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
@@ -32,6 +33,11 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "morvran", com.mmorpg.entity.donjon.MorvranAnims.COUNT, com.mmorpg.entity.donjon.MorvranEntity.RENDER_SCALE, 1.3F, 68,
                 com.mmorpg.entity.donjon.MorvranEntity.GHOST));
+        event.registerEntityRenderer(DungeonBossRegistry.MYCORHIZE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(MycorhizeModel.LAYER), MycorhizeModel.animations(), com.mmorpg.entity.donjon.MycorhizeAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "mycorhize", com.mmorpg.entity.donjon.MycorhizeAnims.COUNT, com.mmorpg.entity.donjon.MycorhizeEntity.RENDER_SCALE, 1.5F, 72,
+                com.mmorpg.entity.donjon.MycorhizeEntity.GLOW));
     }
 
     @SubscribeEvent
@@ -40,6 +46,8 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(PyloneGeodeModel.LAYER, PyloneGeodeModel::createBodyLayer);
         event.registerLayerDefinition(MorvranModel.LAYER, MorvranModel::createBodyLayer);
         event.registerLayerDefinition(ClocheBrumeModel.LAYER, ClocheBrumeModel::createBodyLayer);
+        event.registerLayerDefinition(MycorhizeModel.LAYER, MycorhizeModel::createBodyLayer);
+        event.registerLayerDefinition(BulbeSporeModel.LAYER, BulbeSporeModel::createBodyLayer);
     }
 
     @SubscribeEvent

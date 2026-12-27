@@ -48,6 +48,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{160, 0.93}, {250, 0.86}, {340, 0.8}, {470, 0.72}, {560, 0.62}, {680, 0.49}, {1010, 0.36}, {1050, 0.3}},
                     "cloche", 1090, 20, "minecraft:dark_oak_planks", "minecraft:soul_lantern");
         }
+        if (key.equals("mycorhize")) {
+            return new Plan(new String[][]{{"110", "massue"}, {"190", "spores"}, {"290", "racines"}, {"380", "vesses"}, {"490", "onde"},
+                    {"590", "enfouir"}, {"700", "_retour"}},
+                    new double[][]{{160, 0.93}, {250, 0.86}, {350, 0.8}, {470, 0.72}, {560, 0.62}, {710, 0.49}, {1040, 0.36}, {1080, 0.3}},
+                    "floraison", 1120, 22, "minecraft:mycelium", "minecraft:red_mushroom");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

@@ -65,7 +65,7 @@ public final class BossRevealClient {
         camera.setNoGravity(true);
         userFov = mc.options.fov().get();
         fov = userFov;
-        startNanos = System.nanoTime();
+        startNanos = com.mmorpg.client.ShowClock.nanos();
         skipping = false;
         active = true;
         mc.setCameraEntity(camera);
@@ -75,13 +75,13 @@ public final class BossRevealClient {
     private static void end() {
         Minecraft mc = Minecraft.getInstance();
         if (active && mc.player != null) mc.setCameraEntity(mc.player);
-        if (active) endNanos = System.nanoTime();
+        if (active) endNanos = com.mmorpg.client.ShowClock.nanos();
         active = false;
         camera = null;
     }
 
     private static float seconds() {
-        return (System.nanoTime() - startNanos) / 1.0E9F;
+        return (com.mmorpg.client.ShowClock.nanos() - startNanos) / 1.0E9F;
     }
 
     // ================================================================== camera
@@ -95,7 +95,7 @@ public final class BossRevealClient {
             return;
         }
         float t = seconds();
-        if (skipping && (System.nanoTime() - skipNanos) / 1.0E9F > 0.35F) {
+        if (skipping && (com.mmorpg.client.ShowClock.nanos() - skipNanos) / 1.0E9F > 0.35F) {
             end();
             return;
         }
@@ -157,7 +157,7 @@ public final class BossRevealClient {
     public static void onKey(InputEvent.Key event) {
         if (active && !skipping && event.getAction() == 1 && Keys.SKIP.matches(event.getKeyEvent())) {
             skipping = true;
-            skipNanos = System.nanoTime();
+            skipNanos = com.mmorpg.client.ShowClock.nanos();
         }
     }
 
@@ -173,7 +173,7 @@ public final class BossRevealClient {
         int w = g.guiWidth();
         int h = g.guiHeight();
         if (!active) {
-            float since = (System.nanoTime() - endNanos) / 1.0E9F;
+            float since = (com.mmorpg.client.ShowClock.nanos() - endNanos) / 1.0E9F;
             if (endNanos != 0L && since < FADE) black(g, w, h, 1F - since / FADE);
             return;
         }
@@ -197,7 +197,7 @@ public final class BossRevealClient {
             g.text(Minecraft.getInstance().font, hint, w - 8 - Minecraft.getInstance().font.width(hint), h - bar + 6, 0x88FFFFFF, true);
         }
         float dark = Math.max(1F - (t - 0.55F) / FADE, (t - (duration - FADE)) / FADE);
-        if (skipping) dark = Math.max(dark, (System.nanoTime() - skipNanos) / 1.0E9F / FADE);
+        if (skipping) dark = Math.max(dark, (com.mmorpg.client.ShowClock.nanos() - skipNanos) / 1.0E9F / FADE);
         black(g, w, h, dark);
     }
 

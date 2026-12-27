@@ -152,6 +152,14 @@ QUERIES = {
     'gal_drip': ('water dripping cave', 4, 20),
     'gal_ocean': ('ocean waves crashing', 5, 25), 'gal_cannon_real': ('cannon shot', 6, 10), 'gal_man_growl': ('man growl', 5, 10),
     'gal_water_pour': ('water pouring bucket', 4, 10), 'gal_sword_whoosh': ('sword whoosh', 5, 5),
+    # ---- Mycorhize, le Cœur du Mycélium (Grotte Mycélienne)
+    'myc_squelch': ('squelch', 6, 6), 'myc_mud_steps': ('mud footsteps', 5, 15), 'myc_dirt': ('dirt impact', 6, 6),
+    'myc_earth_crumble': ('earth crumble', 5, 10), 'myc_wood_crack': ('wood crack branch', 6, 6), 'myc_tree_creak': ('tree creak', 5, 15),
+    'myc_heartbeat': ('heartbeat', 5, 20), 'myc_hiss': ('air hiss release', 6, 6), 'myc_bellows': ('bellows', 4, 10),
+    'myc_wet_pop': ('wet pop', 6, 4), 'myc_walrus': ('walrus', 4, 15), 'myc_elephant': ('elephant rumble', 4, 15),
+    'myc_groan': ('creature groan', 6, 8), 'myc_rumble': ('earth rumble', 5, 20), 'myc_swamp': ('swamp bubbles', 4, 20),
+    'myc_flesh': ('flesh tear', 5, 5), 'myc_pumpkin': ('pumpkin smash', 4, 5), 'myc_roots': ('roots pulling', 5, 10),
+    'myc_spray': ('spray powder', 4, 6),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),
