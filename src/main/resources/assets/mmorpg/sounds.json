@@ -4748,5 +4748,126 @@
         "name": "mmorpg:geodrax/ambiance2"
       }
     ]
+  },
+  "picassier.pas": {
+    "subtitle": "subtitles.mmorpg.picassier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/pas1"
+      },
+      {
+        "name": "mmorpg:picassier/pas2"
+      },
+      {
+        "name": "mmorpg:picassier/pas3"
+      },
+      {
+        "name": "mmorpg:picassier/pas4"
+      }
+    ]
+  },
+  "picassier.leve": {
+    "subtitle": "subtitles.mmorpg.picassier.leve",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/leve1"
+      },
+      {
+        "name": "mmorpg:picassier/leve2"
+      }
+    ]
+  },
+  "picassier.coup": {
+    "subtitle": "subtitles.mmorpg.picassier.coup",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/coup1"
+      },
+      {
+        "name": "mmorpg:picassier/coup2"
+      }
+    ]
+  },
+  "picassier.fendage": {
+    "subtitle": "subtitles.mmorpg.picassier.fendage",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/fendage"
+      }
+    ]
+  },
+  "picassier.cristaux": {
+    "subtitle": "subtitles.mmorpg.picassier.cristaux",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/cristaux1"
+      },
+      {
+        "name": "mmorpg:picassier/cristaux2"
+      }
+    ]
+  },
+  "picassier.voute": {
+    "subtitle": "subtitles.mmorpg.picassier.voute",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/voute"
+      }
+    ]
+  },
+  "picassier.rocher": {
+    "subtitle": "subtitles.mmorpg.picassier.rocher",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/rocher1"
+      },
+      {
+        "name": "mmorpg:picassier/rocher2"
+      },
+      {
+        "name": "mmorpg:picassier/rocher3"
+      }
+    ]
+  },
+  "picassier.grondement": {
+    "subtitle": "subtitles.mmorpg.picassier.grondement",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/grondement1"
+      },
+      {
+        "name": "mmorpg:picassier/grondement2"
+      }
+    ]
+  },
+  "picassier.cri": {
+    "subtitle": "subtitles.mmorpg.picassier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/cri1"
+      },
+      {
+        "name": "mmorpg:picassier/cri2"
+      }
+    ]
+  },
+  "picassier.mort": {
+    "subtitle": "subtitles.mmorpg.picassier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/mort"
+      }
+    ]
+  },
+  "picassier.ambiance": {
+    "subtitle": "subtitles.mmorpg.picassier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:picassier/ambiance1"
+      },
+      {
+        "name": "mmorpg:picassier/ambiance2"
+      }
+    ]
   }
 }

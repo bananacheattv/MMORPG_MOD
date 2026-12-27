@@ -143,6 +143,7 @@ public final class DevShowcase {
         if(MODE.startsWith("glace_")){DevGlaceShowcase.tick(mc,MODE.substring(6));return;}
         if(MODE.startsWith("end_")){DevEndShowcase.tick(mc,MODE.substring(4));return;}
         if(MODE.startsWith("bossdj_")){DevDungeonBossShowcase.tick(mc,MODE.substring(7));return;}
+        if(MODE.startsWith("mobdj_")){DevDungeonMobShowcase.tick(mc,MODE.substring(6));return;}
         if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
         if(MODE.equals("tour")){DevTourShowcase.tick(mc);return;}
         if(MODE.equals("donjons")){DevDonjonShowcase.tick(mc);return;}

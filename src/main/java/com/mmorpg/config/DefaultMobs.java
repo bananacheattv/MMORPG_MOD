@@ -162,6 +162,7 @@ public final class DefaultMobs {
         drop(geode, "pierre_amelioration", 1.0, 1, 3);
         geode.abilities.put("leashRadius", 16.0);
         m.put("geodrax", geode);
+        DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }
 }

@@ -141,6 +141,11 @@ QUERIES = {
     'geo_lion_roar': ('lion roar', 6, 15), 'geo_hippo': ('hippo', 4, 20), 'geo_heavy_steps': ('heavy footsteps', 5, 15),
     'geo_boulder_roll': ('boulder rolling', 5, 20), 'geo_whoosh_heavy': ('heavy whoosh', 6, 5), 'geo_debris': ('rock debris falling', 5, 12),
     'geo_rock_drop': ('large rock drop', 5, 10),
+    # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
+    'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
+    'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),
+    'mdj_mine_crystal_clink': ('crystal clink', 6, 8), 'mdj_mine_grind': ('stone grinding', 6, 15), 'mdj_mine_cave': ('cave rumble', 5, 30),
+    'mdj_mine_growl': ('low growl', 6, 10), 'mdj_mine_swing': ('heavy swing whoosh', 6, 5), 'mdj_mine_chain': ('metal chain rattle', 5, 8),
 }
 
 

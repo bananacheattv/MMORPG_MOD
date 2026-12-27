@@ -107,11 +107,25 @@ public final class DungeonBuilder {
                     "mine_amethyste", "geodrax");
         }
 
+        /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */
+        private static final class MobsPropres {
+            static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
+                    "mine_amethyste", List.of("picassier"));
+
+            static List<String> of(String id, List<String> famille) {
+                List<String> own = MAP.get(id);
+                if (own == null) return famille;
+                List<String> all = new ArrayList<>(own);
+                all.addAll(famille);
+                return List.copyOf(all);
+            }
+        }
+
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, String music, List<String> loot) {
             this.id = id;
             this.label = label;
             this.level = level;
-            this.mobs = famille.mobs;
+            this.mobs = MobsPropres.of(id, famille.mobs);
             this.boss = BossPropre.MAP.getOrDefault(id, famille.boss);   // boss propre au donjon, sinon celui de la famille
             this.elite = elite;
             this.color = color;

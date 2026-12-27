@@ -1506,5 +1506,18 @@
   "subtitles.mmorpg.geodrax.ambiance": "La géode bourdonne",
   "entity.mmorpg.point_faible_donjon": "Cristal résonnant",
   "entity.mmorpg.zone_boss_donjon": "Zone de boss de donjon",
-  "entity.mmorpg.tir_boss_donjon": "Tir de boss de donjon"
+  "entity.mmorpg.tir_boss_donjon": "Tir de boss de donjon",
+  "entity.mmorpg.picassier": "Picassier",
+  "item.mmorpg.picassier_spawn_egg": "Œuf d'apparition de Picassier",
+  "subtitles.mmorpg.picassier.pas": "Des pas de pierre résonnent",
+  "subtitles.mmorpg.picassier.leve": "Le Picassier lève sa pioche",
+  "subtitles.mmorpg.picassier.coup": "Une pioche frappe la roche",
+  "subtitles.mmorpg.picassier.fendage": "La pioche fend le sol",
+  "subtitles.mmorpg.picassier.cristaux": "Des cristaux jaillissent",
+  "subtitles.mmorpg.picassier.voute": "La pioche frappe la voûte",
+  "subtitles.mmorpg.picassier.rocher": "Un rocher s'écrase",
+  "subtitles.mmorpg.picassier.grondement": "Le Picassier gronde",
+  "subtitles.mmorpg.picassier.cri": "La pierre du Picassier se fend",
+  "subtitles.mmorpg.picassier.mort": "Le Picassier s'effondre en éboulis",
+  "subtitles.mmorpg.picassier.ambiance": "La pierre craque et bourdonne"
 }

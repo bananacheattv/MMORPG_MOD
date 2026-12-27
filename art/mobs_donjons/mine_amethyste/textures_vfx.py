@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Textures des effets des mobs de la Mine d'Amethyste (textures/entity/mine_vfx/) et leurs oeufs d'apparition.
+Additives (cercles, lueurs) : couleur pre-multipliee par l'opacite ; translucides (cristaux, rochers) : couleur pleine.
+Usage : python art/mobs_donjons/mine_amethyste/textures_vfx.py"""
+import math
+import os
+import random
+import sys
+
+import numpy as np
+from PIL import Image
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, '..', '..', 'boss_donjons'))
+from textures_commun import img, oeuf  # noqa: E402
+
+ASSETS = os.path.join(ICI, '..', '..', '..', 'src', 'main', 'resources', 'assets', 'mmorpg')
+D = os.path.join(ASSETS, 'textures', 'entity', 'mine_vfx')
+AME = [(37, 11, 69), (67, 26, 114), (106, 42, 168), (145, 80, 214), (186, 132, 242), (232, 203, 255)]
+ROCHE = [(28, 23, 25), (43, 36, 38), (60, 51, 53), (80, 69, 71), (104, 91, 91), (133, 119, 117), (163, 148, 144)]
+QUARTZ = [(79, 66, 102), (125, 110, 156), (169, 155, 200), (210, 200, 234), (243, 238, 255)]
+BOIS = [(30, 19, 11), (47, 30, 17), (67, 44, 24), (90, 61, 34), (115, 81, 46)]
+FER = [(18, 18, 20), (31, 32, 35), (47, 49, 53), (69, 72, 77), (95, 99, 105), (130, 135, 140)]
+
+
+def save_add(a, name):
+    a = a.copy()
+    a[..., :3] *= a[..., 3:4] / 255.0
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(D, name))
+
+
+def polar(n=64):
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    dx, dy = (x - (n - 1) / 2) / (n / 2), (y - (n - 1) / 2) / (n / 2)
+    return np.hypot(dx, dy), np.arctan2(dy, dx)
+
+
+def cristaux():
+    """Grappe de cristaux (32 x 32) qui jaillit du sol : un grand prisme au centre, deux petits penches de part et d'autre,
+    faces claire / sombre, aretes blanches, base dans un amas de roche."""
+    im = img(32, 32)
+    p = im.load()
+
+    def prisme(cx, base, h, w, lean):
+        for y in range(base - h, base + 1):
+            t = (base - y) / max(1, h)                                  # 0 = base, 1 = pointe
+            half = w * (1.0 if t < 0.72 else max(0.0, (1 - t) / 0.28))
+            x0 = cx + lean * (base - y)
+            for x in range(32):
+                dx = x - x0
+                if abs(dx) <= half + 0.25 and 0 <= y < 32:
+                    side = dx / max(0.5, half)
+                    k = 5 if abs(dx) < 0.6 and t > 0.2 else (4 if side < -0.25 else (3 if side < 0.35 else 2))
+                    if t > 0.85:
+                        k = 5
+                    if t < 0.12:
+                        k = max(1, k - 2)
+                    p[x, y] = AME[k] + (255,)
+
+    prisme(9, 30, 13, 2.6, -0.35)
+    prisme(23, 30, 15, 2.8, 0.3)
+    prisme(16, 31, 27, 4.2, 0.02)
+    rnd = random.Random(4)
+    for y in range(27, 32):
+        for x in range(4, 29):
+            if rnd.random() < 0.55 - abs(x - 16) * 0.025:
+                p[x, y] = ROCHE[rnd.randrange(1, 5)] + (255,)
+    im.save(os.path.join(D, 'cristaux.png'))
+
+
+def rocher():
+    """Rocher qui tombe (32 x 32) : bloc anguleux de roche en strates, une veine d'amethyste, ombre portee en bas a droite."""
+    rnd = random.Random(9)
+    im = img(32, 32)
+    p = im.load()
+    pts = [(16 + 13 * math.cos(a) * (0.8 + 0.25 * rnd.random()), 16 + 12 * math.sin(a) * (0.8 + 0.25 * rnd.random()))
+           for a in [k * 2 * math.pi / 9 for k in range(9)]]
+
+    def inside(x, y):
+        c = False
+        for i in range(len(pts)):
+            (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % len(pts)]
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                c = not c
+        return c
+    for y in range(32):
+        for x in range(32):
+            if inside(x + 0.5, y + 0.5):
+                light = 1.0 - ((x - 10) + (y - 9)) / 40.0
+                k = int(np.clip(1 + light * 4.2 + rnd.uniform(-0.6, 0.6), 0, 6))
+                if (y + x // 5) % 7 == 0:
+                    k = max(0, k - 2)
+                col = ROCHE[k]
+                if abs((x - 16) * 0.6 - (y - 16) + 3) < 1.1 and 8 < x < 25:
+                    col = AME[4 if (x + y) % 3 else 5]
+                p[x, y] = col + (255,)
+    im.save(os.path.join(D, 'rocher.png'))
+
+
+def cercle():
+    """Cercle d'annonce d'eboulement (64 x 64, blanc, additif) : double anneau a crans irreguliers (des pierres), hachures
+    d'ombre vers le centre."""
+    r, a = polar()
+    rnd = np.random.default_rng(12)
+    ring = np.clip(1 - np.abs(r - 0.9) / 0.05, 0, 1) * (0.7 + 0.3 * (np.sin(a * 17) > -0.2))
+    inner = 0.55 * np.clip(1 - np.abs(r - 0.74) / 0.025, 0, 1) * (np.sin(a * 9) > 0)
+    hatch = 0.22 * ((np.floor((np.cos(a) * r + np.sin(a) * r) * 14) % 2) == 0) * (r < 0.7)
+    stones = np.zeros_like(r)
+    for k in range(14):
+        ang = k * 2 * np.pi / 14 + rnd.uniform(-0.1, 0.1)
+        cx, cy = 0.9 * np.cos(ang), 0.9 * np.sin(ang)
+        y, x = np.mgrid[0:64, 0:64].astype(np.float32)
+        d = np.hypot((x - 31.5) / 32 - cx, (y - 31.5) / 32 - cy)
+        stones = np.maximum(stones, np.clip(1 - d / 0.06, 0, 1))
+    v = np.maximum.reduce([ring, inner, hatch, stones])
+    out = np.zeros((64, 64, 4), np.float32)
+    out[..., :3] = 255
+    out[..., 3] = v * 255
+    save_add(out, 'cercle.png')
+
+
+def fissure():
+    """Roche fendue sous le fer (64 x 64) : faille principale en eclair, failles secondaires, lueur violette au fond.
+    Sert deux fois : en decal sombre et en additif (lueur)."""
+    rnd = random.Random(31)
+    im = Image.new('L', (64, 64), 0)
+    p = im.load()
+
+    def branche(x, y, ang, long, force, w):
+        for _ in range(int(long)):
+            for ox in range(-w, w + 1):
+                for oy in range(-w, w + 1):
+                    xx, yy = int(x) + ox, int(y) + oy
+                    if 0 <= xx < 64 and 0 <= yy < 64:
+                        p[xx, yy] = max(p[xx, yy], int(255 * force * (1.0 if ox == 0 and oy == 0 else 0.6)))
+            ang += rnd.uniform(-0.5, 0.5)
+            x += math.cos(ang)
+            y += math.sin(ang)
+            force *= 0.97
+            if rnd.random() < 0.08 and force > 0.35:
+                branche(x, y, ang + rnd.choice((-1.0, 1.0)), long * 0.45, force * 0.8, 0)
+
+    branche(32, 32, -math.pi / 2 + 0.2, 30, 1.0, 1)
+    branche(32, 32, math.pi / 2 + 0.1, 28, 1.0, 1)
+    for k in range(4):
+        branche(32, 32, k * math.pi / 2 + 0.7, 14, 0.8, 0)
+    a = np.asarray(im, np.float32)
+    out = np.zeros((64, 64, 4), np.float32)
+    out[..., 0], out[..., 1], out[..., 2] = 230, 200, 255
+    out[..., 3] = a
+    save_add(out, 'fissure.png')
+
+
+def oeufs():
+    mark = [(x, y, AME[4]) for x, y in ((7, 4), (8, 4), (7, 5), (8, 5), (6, 6), (9, 6))]
+    mark += [(x, y, FER[5]) for x, y in ((4, 9), (5, 9), (6, 9), (9, 9), (10, 9), (11, 9))] + [(7, 10, BOIS[3]), (8, 10, BOIS[3]), (7, 11, BOIS[2]), (8, 12, BOIS[2])]
+    oeuf('picassier', [ROCHE[1], ROCHE[3], ROCHE[4], ROCHE[5]], [AME[3], ROCHE[2], FER[3]], mark)
+
+
+if __name__ == '__main__':
+    os.makedirs(D, exist_ok=True)
+    cristaux()
+    rocher()
+    cercle()
+    fissure()
+    oeufs()
+    print('textures mine_vfx ecrites')
