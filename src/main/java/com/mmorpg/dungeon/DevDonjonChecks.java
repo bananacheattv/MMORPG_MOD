@@ -100,6 +100,12 @@ public final class DevDonjonChecks {
                 check(ok, trial.kind() + " « " + trial.title() + " » non reussie");
                 if (!ambush && trial.gate().size() == 6) check(level.getBlockState(gate(trial)).isAir(), "herse levee apres " + trial.title());
             }
+            // le boss apparait au centre exact de sa salle, sans rien qui le gene
+            BlockPos center = Blueprint.at(slot.origin(), meta.altar);
+            check(level.getBlockState(center).getCollisionShape(level, center).isEmpty(), "centre de la salle du boss libre");
+            var boss = com.mmorpg.entity.boss.BossManager.spawnBoss(level, com.mmorpg.entity.boss.BossManager.typeFor(t.boss), t.boss, center, "");
+            check(boss != null && Math.hypot(boss.getX() - center.getX() - 0.5, boss.getZ() - center.getZ() - 0.5) < 0.1 && Math.abs(boss.getY() - center.getY()) < 1.1, "boss au centre de la salle : " + (boss == null ? "aucun" : boss.position()));
+            boss.discard();
             BlockPos door = Blueprint.at(slot.origin(), meta.boss.g);
             check(level.getBlockState(door).isAir(), "grande porte ouverte");
             for (int[] lamp : meta.seals) check(level.getBlockState(Blueprint.at(slot.origin(), lamp)) == Blueprint.state(meta.boss.on), "lampes allumees");

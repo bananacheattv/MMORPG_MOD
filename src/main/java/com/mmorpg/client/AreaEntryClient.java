@@ -100,10 +100,25 @@ public final class AreaEntryClient {
         switch (style) {
             case Payloads.AreaEntry.BOSS_ROOM -> drawBoss(g, t);
             case Payloads.AreaEntry.WAVE -> drawWave(g, t);
-            case Payloads.AreaEntry.PHASE -> drawPhase(g, t);
+            // phase I : le carton-titre du boss (BossTitleCard) annonce deja l'apparition, on ne garde que la secousse
+            case Payloads.AreaEntry.PHASE -> {
+                if (!"1".equals(lore)) drawPhase(g, t);
+            }
             case Payloads.AreaEntry.VICTORY -> drawVictory(g, t);
             case Payloads.AreaEntry.DUNGEON -> drawDungeon(g, t);
             default -> drawZone(g, t);
+        }
+    }
+
+    /** Vignette des cotes : degrade horizontal par bandes (fillGradient ne sait faire que du vertical). */
+    static void sides(GuiGraphicsExtractor g, int w, int h, int edge, int hot) {
+        int strips = Math.min(edge, 24);
+        for (int i = 0; i < strips; i++) {
+            int a = Math.round((hot >>> 24) * (1F - (i + 0.5F) / strips));
+            if (a <= 0) continue;
+            int x0 = edge * i / strips, x1 = edge * (i + 1) / strips;
+            g.fill(x0, 0, x1, h, (a << 24) | (hot & 0xFFFFFF));
+            g.fill(w - x1, 0, w - x0, h, (a << 24) | (hot & 0xFFFFFF));
         }
     }
 
@@ -184,8 +199,7 @@ public final class AreaEntryClient {
         int hot = alpha(va) | 0x700000;
         g.fillGradient(0, 0, w, edge, hot, alpha(0F));
         g.fillGradient(0, h - edge, w, h, alpha(0F), hot);
-        g.fillGradient(0, 0, edge, h, hot, alpha(0F));
-        g.fillGradient(w - edge, 0, w, h, alpha(0F), hot);
+        sides(g, w, h, edge, hot);
         // eclair a l'arrivee
         float flash = 1F - Mth.clamp(t / 0.45F, 0F, 1F);
         if (flash > 0.01F) g.fill(0, 0, w, h, 0xFFE0D0 & 0xFFFFFF | alpha(flash * 0.38F));
@@ -259,8 +273,7 @@ public final class AreaEntryClient {
         int hot = alpha(a) | rgb;
         g.fillGradient(0, 0, w, edge, hot, alpha(0F));
         g.fillGradient(0, h - edge, w, h, alpha(0F), hot);
-        g.fillGradient(0, 0, edge, h, hot, alpha(0F));
-        g.fillGradient(w - edge, 0, w, h, alpha(0F), hot);
+        sides(g, w, h, edge, hot);
     }
 
     // ------------------------------------------------------------------ vague : le numero s'abat au centre

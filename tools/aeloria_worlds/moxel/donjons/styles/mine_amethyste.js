@@ -83,6 +83,6 @@ cElite(for_, null, [[-24, -19, 156], [-29, -19, 153], [-19, -19, 158]], { title:
 // ---------------------------------------------------------------- la geode
 const PORTE = { w: 5, h: 6, block: 'amethyst_block', frame: 'smooth_basalt', stair: 'cobbled_deepslate', key: 'budding_amethyst', off: 'smooth_basalt', on: 'pearlescent_froglight', reach: 6, row: 1 }; bossDoor(0, -20, 157, 'x', PORTE);
 ring(0, 178, 17, 9, 0.2, (x, z, a, i) => { if (z > 164) crystals(x, -19, z, 6, i % 2 ? 11 : 7, i % 3 === 2 ? 'calcite' : 'amethyst_block', { bud: 'amethyst_cluster' }); });
-crystals(0, 3, 178, 14, 13, 'amethyst_block 85%, purple_stained_glass 15%', { down: true }); ring(0, 178, 11, 6, 0.5, (x, z, a, i) => crystals(x, ceilY(x, -10, z), z, 4, 6, 'amethyst_block', { down: true }));
+crystals(0, 3, 178, 10, 10, 'amethyst_block 85%, purple_stained_glass 15%', { down: true }); ring(0, 178, 11, 6, 0.5, (x, z, a, i) => crystals(x, ceilY(x, -10, z), z, 4, 6, 'amethyst_block', { down: true }));
 chest(3, -19, 194, 'north', 2); chest(-3, -19, 194, 'north', 1); ring(0, 178, 14, 8, 0, (x, z) => Sf(x, -19, z, 'amethyst_cluster[facing=up]'));
 done();

@@ -57,7 +57,7 @@ public final class LoadingClient {
             "Une chute dans un parcours de saut vous ramène simplement au départ.",
             "Les couleurs gravées dans le couloir d'entrée donnent l'ordre des dalles.",
             "Touchez les cibles avec une arme, un sort ou une flèche : tout compte.",
-            "L'objet qui active l'autel apparaît quand la dernière épreuve est réussie.",
+            "Le boss surgit au centre de sa salle quand vous y entrez : préparez-vous avant.",
             "Chaque groupe a son propre donjon : personne d'autre n'y entrera.",
             "Le boss change de phase à 66 % et 33 % de vie : des renforts surgissent.",
             "Votre progression est gardée si vous revenez avant trois minutes.",

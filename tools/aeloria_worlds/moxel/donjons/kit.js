@@ -518,7 +518,7 @@ function plat(x, y, z, w, d, top, under, o) {
 function pads(x, y, z, w, d) { const out = []; for (let a = 0; a < w; a++) for (let b = 0; b < d; b++) out.push([x + a, y, z + b]); return out; }
 
 // ------------------------------------------------------------------ fin : antre du boss, tresor, entree
-function arena(r, o) { META.arena = [r.x, r.y, r.z, r.r || Math.min(r.hx, r.hz)]; META.altar = [r.x, r.y + 1, r.z]; thicken(r, 6, (o && o.deep) || r.style.main); S(r.x, r.y + 1, r.z, 'mmorpg:autel_invocation'); }
+function arena(r, o) { META.arena = [r.x, r.y, r.z, r.r || Math.min(r.hx, r.hz)]; META.altar = [r.x, r.y + 1, r.z]; thicken(r, 6, (o && o.deep) || r.style.main); }
 /** Grande porte de l'antre avec ses lampes : a poser dans un couloir ; done() place les lampes (une par epreuve obligatoire). */
 let DOOR = null;
 function bossDoor(x, y, z, axis, o) {
