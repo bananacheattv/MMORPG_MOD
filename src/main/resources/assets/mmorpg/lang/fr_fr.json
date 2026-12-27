@@ -1652,5 +1652,21 @@
   "subtitles.mmorpg.vesperal.final": "Le requiem s’achève",
   "subtitles.mmorpg.vesperal.pas": "La soutane frôle les dalles",
   "subtitles.mmorpg.vesperal.mort": "Vespéral tombe en poussière",
-  "subtitles.mmorpg.vesperal.ambiance": "Un orgue lointain, des chaînes"
+  "subtitles.mmorpg.vesperal.ambiance": "Un orgue lointain, des chaînes",
+  "entity.mmorpg.mousserain": "Mousserain",
+  "item.mmorpg.mousserain_spawn_egg": "Œuf d'apparition de Mousserain",
+  "subtitles.mmorpg.mousserain.pas": "Des pas de pierre lourds",
+  "subtitles.mmorpg.mousserain.leve": "Le Mousserain lève son épée",
+  "subtitles.mmorpg.mousserain.taille": "Une épée de pierre s'abat",
+  "subtitles.mmorpg.mousserain.onde": "Le sol se fend",
+  "subtitles.mmorpg.mousserain.garde": "Une dalle de pierre se plante",
+  "subtitles.mmorpg.mousserain.bloque": "Un coup ricoche sur la dalle",
+  "subtitles.mmorpg.mousserain.charge": "Le Mousserain charge",
+  "subtitles.mmorpg.mousserain.bouclier": "Un coup de bouclier",
+  "subtitles.mmorpg.mousserain.spores": "Des champignons crachent leurs spores",
+  "subtitles.mmorpg.mousserain.nuage": "Les spores grésillent",
+  "subtitles.mmorpg.mousserain.grondement": "Le Mousserain gronde",
+  "subtitles.mmorpg.mousserain.cri": "La pierre du Mousserain craque",
+  "subtitles.mmorpg.mousserain.mort": "Le Mousserain s'écroule",
+  "subtitles.mmorpg.mousserain.ambiance": "La mousse craque et suinte"
 }

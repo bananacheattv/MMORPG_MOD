@@ -160,6 +160,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wing Flap 2.wav » par _stubb : https://freesound.org/people/_stubb/sounds/389633/
 - « Pickaxe #2.wav » par abstraktgeneriert : https://freesound.org/people/abstraktgeneriert/sounds/233630/
 - « Rocks.wav » par adamgryu : https://freesound.org/people/adamgryu/sounds/336023/
+- « Smashing Impact » par adh.dreaming : https://freesound.org/people/adh.dreaming/sounds/632511/
 - « Blow Torch » par adh.dreaming : https://freesound.org/people/adh.dreaming/sounds/668375/
 - « war horn.wav » par adharca : https://freesound.org/people/adharca/sounds/539956/
 - « Monster - deep growl.wav » par Aegersum : https://freesound.org/people/Aegersum/sounds/344903/
@@ -176,6 +177,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Breaking pot short » par anna_bliss : https://freesound.org/people/anna_bliss/sounds/810043/
 - « Vulture » par AntumDeluge : https://freesound.org/people/AntumDeluge/sounds/188041/
 - « Loud breathing and snorting monster » par AppleCorey : https://freesound.org/people/AppleCorey/sounds/689240/
+- « spray_bottle_nr.wav » par artboy_sf : https://freesound.org/people/artboy_sf/sounds/592421/
 - « bear_mad.wav » par Asteroiderer : https://freesound.org/people/Asteroiderer/sounds/439441/
 - « 39_Voz_Agua.wav (Underwater Voice) » par Atrius1 : https://freesound.org/people/Atrius1/sounds/470169/
 - « 39_Voz_Agua.wav (Underwater Voice) » par Atrius1 : https://freesound.org/people/Atrius1/sounds/470169/
@@ -206,6 +208,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Blast + Flamethrower cooldown » par Breviceps : https://freesound.org/people/Breviceps/sounds/447941/
 - « Creaking Wood » par Breviceps : https://freesound.org/people/Breviceps/sounds/456814/
 - « Creaking Wood » par Breviceps : https://freesound.org/people/Breviceps/sounds/456814/
+- « Opening the sarcophagus » par Breviceps : https://freesound.org/people/Breviceps/sounds/457529/
 - « Dinosaur falls to the ground » par Breviceps : https://freesound.org/people/Breviceps/sounds/457531/
 - « Bumblebee » par Breviceps : https://freesound.org/people/Breviceps/sounds/466795/
 - « Breaking Glass 2 » par Bricklover : https://freesound.org/people/Bricklover/sounds/560767/
@@ -275,6 +278,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Chain.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536737/
 - « Chain.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536737/
 - « Rat.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536753/
+- « Squish.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536765/
 - « Pulling roots.wav » par Elandre01 : https://freesound.org/people/Elandre01/sounds/594401/
 - « Big Swoosh » par Electroviolence : https://freesound.org/people/Electroviolence/sounds/234547/
 - « Hard Glass Break 2 » par ElevatorFan2020 : https://freesound.org/people/ElevatorFan2020/sounds/861043/
@@ -284,8 +288,10 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Spark » par elliott.klein : https://freesound.org/people/elliott.klein/sounds/189630/
 - « fuse_burning_48khz.wav » par elonen : https://freesound.org/people/elonen/sounds/45650/
 - « Bow Release Hit » par EminYILDIRIM : https://freesound.org/people/EminYILDIRIM/sounds/536068/
+- « SFX_stone_scrap_massive_01.wav » par EricsSoundschmiede : https://freesound.org/people/EricsSoundschmiede/sounds/669449/
 - « Two pot-bellied pigs » par erlend_alstead : https://freesound.org/people/erlend_alstead/sounds/581442/
 - « sword slash.wav » par ethanchase7744 : https://freesound.org/people/ethanchase7744/sounds/441666/
+- « PuffOfSmoke.wav » par euanmj : https://freesound.org/people/euanmj/sounds/442873/
 - « Whisper2 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832743/
 - « Whisper3 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832744/
 - « Tiger roar female » par eZZin : https://freesound.org/people/eZZin/sounds/811790/
@@ -351,6 +357,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « tiny_rocket.wav » par j1987 : https://freesound.org/people/j1987/sounds/140726/
 - « waves_2.wav » par jaava73 : https://freesound.org/people/jaava73/sounds/54514/
 - « Dog single howl » par Jace : https://freesound.org/people/Jace/sounds/155322/
+- « Brick dropped on other bricks » par jackthemurray : https://freesound.org/people/jackthemurray/sounds/429402/
 - « Cracking wood » par JappeHallunken : https://freesound.org/people/JappeHallunken/sounds/501302/
 - « Jacket Rustle_Aggressive 2.wav » par jaredpass24 : https://freesound.org/people/jaredpass24/sounds/235243/
 - « Elephant scream.wav » par Jasher70 : https://freesound.org/people/Jasher70/sounds/139052/
@@ -413,6 +420,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Pigeons flying » par mcmikai : https://freesound.org/people/mcmikai/sounds/532180/
 - « Chain Drag.wav » par mffm : https://freesound.org/people/mffm/sounds/235959/
 - « Chain Drag.wav » par mffm : https://freesound.org/people/mffm/sounds/235959/
+- « Spray_Can_Hiss_2.wav » par michael_grinnell : https://freesound.org/people/michael_grinnell/sounds/464428/
 - « creatures-scuttle-fast-01.wav » par MinigunFiend : https://freesound.org/people/MinigunFiend/sounds/175226/
 - « Hooded Crow: Cawing » par Mish7913 : https://freesound.org/people/Mish7913/sounds/741366/
 - « Blocking Arm With Hand » par mmasonghi : https://freesound.org/people/mmasonghi/sounds/321810/
@@ -420,8 +428,11 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Arrow Flyby » par modusmogulus : https://freesound.org/people/modusmogulus/sounds/789389/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
+- « bloody_jab_squelch » par MrGungus : https://freesound.org/people/MrGungus/sounds/840618/
 - « Barking 2.wav » par Mrthenoronha : https://freesound.org/people/Mrthenoronha/sounds/420449/
 - « Barking 5.wav » par Mrthenoronha : https://freesound.org/people/Mrthenoronha/sounds/420452/
+- « Punch impact sound.wav » par ms107 : https://freesound.org/people/ms107/sounds/266823/
+- « Heavy Stone Push » par msavioti : https://freesound.org/people/msavioti/sounds/558254/
 - « Fireplace » par myLoop : https://freesound.org/people/myLoop/sounds/852107/
 - « dog_growling_mono_4824.wav » par Mystikuum : https://freesound.org/people/Mystikuum/sounds/401820/
 - « Arrow_Hit_1 » par Mythmazter : https://freesound.org/people/Mythmazter/sounds/708223/
@@ -450,6 +461,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wind howling » par paf60 : https://freesound.org/people/paf60/sounds/767148/
 - « Glass of crystal » par PappaBert : https://freesound.org/people/PappaBert/sounds/417981/
 - « thunder boomer_raw.wav » par parabolix : https://freesound.org/people/parabolix/sounds/394959/
+- « Water drops with reverb » par Patrick_Corra : https://freesound.org/people/Patrick_Corra/sounds/696438/
 - « Bow Drawn » par Paveroux : https://freesound.org/people/Paveroux/sounds/490556/
 - « Chanting » par Penumbradubstep : https://freesound.org/people/Penumbradubstep/sounds/139666/
 - « LION ROAR » par Podcapocalipsis : https://freesound.org/people/Podcapocalipsis/sounds/559600/
@@ -461,6 +473,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « S020_Rock_Impact_Mono.wav » par Pól : https://freesound.org/people/P%C3%B3l/sounds/385938/
 - « squelch_3 » par QuantumFellow : https://freesound.org/people/QuantumFellow/sounds/734836/
 - « Percussion, Improv, Organic, Crab 5 » par quatricise : https://freesound.org/people/quatricise/sounds/738462/
+- « Collision » par qubodup : https://freesound.org/people/qubodup/sounds/332058/
 - « Big Water Splash » par qubodup : https://freesound.org/people/qubodup/sounds/442773/
 - « Big Water Splash » par qubodup : https://freesound.org/people/qubodup/sounds/442773/
 - « Goblin Scream » par qubodup : https://freesound.org/people/qubodup/sounds/442816/
@@ -487,6 +500,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « chimpanzee.wav » par Radio_fragola_gorizia : https://freesound.org/people/Radio_fragola_gorizia/sounds/400085/
 - « monkeys3.wav » par Radio_fragola_gorizia : https://freesound.org/people/Radio_fragola_gorizia/sounds/400086/
 - « monkey2.wav » par Radio_fragola_gorizia : https://freesound.org/people/Radio_fragola_gorizia/sounds/400087/
+- « Water droplets falling in a cave.wav » par radioscoopfi : https://freesound.org/people/radioscoopfi/sounds/607071/
 - « Whisper5.wav » par rafaelzimrp : https://freesound.org/people/rafaelzimrp/sounds/570851/
 - « Low dog growl » par randbsoundbites : https://freesound.org/people/randbsoundbites/sounds/829986/
 - « Various groans & moans for goblin or imp enemies attacking or taking damage in CRPG game » par randbsoundbites : https://freesound.org/people/randbsoundbites/sounds/868445/
@@ -546,7 +560,9 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Cricket Chirp » par Sojan : https://freesound.org/people/Sojan/sounds/400663/
 - « Glass Marbles Rolling on Wood.wav » par Solar01 : https://freesound.org/people/Solar01/sounds/661650/
 - « groan.aiff » par SoundCollectah : https://freesound.org/people/SoundCollectah/sounds/108927/
+- « rock lands on metal.aiff » par SoundCollectah : https://freesound.org/people/SoundCollectah/sounds/109358/
 - « rock falls with cracking.mp3 » par SoundCollectah : https://freesound.org/people/SoundCollectah/sounds/157804/
+- « Squelching SFX [6] » par SoundDesignForYou : https://freesound.org/people/SoundDesignForYou/sounds/649982/
 - « Aggressive Barking Dog - 1.wav » par SpaceJoe : https://freesound.org/people/SpaceJoe/sounds/483176/
 - « egg shell crunch crack » par spanrucker : https://freesound.org/people/spanrucker/sounds/272224/
 - « clatter of hooves.wav » par specrad1 : https://freesound.org/people/specrad1/sounds/571296/
@@ -608,6 +624,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « 260710- Breaking cucumber - snap and crack 1 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862083/
 - « 260710- Breaking and crushing a cucumber - snap and crack 4 » par Valerie-Vivegnis : https://freesound.org/people/Valerie-Vivegnis/sounds/862085/
 - « Smoke Bomb » par vckhaze : https://freesound.org/people/vckhaze/sounds/332602/
+- « Puff blow 01.MP3 » par VKProduktion : https://freesound.org/people/VKProduktion/sounds/215850/
 - « playing with a sand 4 » par voho : https://freesound.org/people/voho/sounds/320489/
 - « Demon Growl for Halloween Spooky Creepy Scary Monster Ghoul Ghost Sounds » par Voices_Of_Marz : https://freesound.org/people/Voices_Of_Marz/sounds/444445/
 - « Possible EVP of Voice that isnt Mine_Tiffany Marz.mp3 » par Voices_Of_Marz : https://freesound.org/people/Voices_Of_Marz/sounds/444449/
@@ -617,7 +634,9 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Glass Slide 8 » par WasabiWielder : https://freesound.org/people/WasabiWielder/sounds/323422/
 - « [SFX] weird high-pitched screech noise » par waveplaySFX : https://freesound.org/people/waveplaySFX/sounds/394638/
 - « Roar.wav » par waxsocks : https://freesound.org/people/waxsocks/sounds/410343/
+- « Air Puff » par waymonds : https://freesound.org/people/waymonds/sounds/817695/
 - « Welding_Electric Sparks.wav » par weaveofkev : https://freesound.org/people/weaveofkev/sounds/396240/
+- « Aerosol Spray » par WeeJee_vdH : https://freesound.org/people/WeeJee_vdH/sounds/267709/
 - « Clawing or Scratching at wood » par Wigglesworth : https://freesound.org/people/Wigglesworth/sounds/830466/
 - « Scraping_Glass » par wjb_88 : https://freesound.org/people/wjb_88/sounds/828862/
 - « Breaking-Glass.wav » par wjl : https://freesound.org/people/wjl/sounds/267889/

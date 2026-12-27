@@ -197,6 +197,10 @@ QUERIES = {
     'mdj_mine_chv_bat': ('bat squeak', 6, 8), 'mdj_mine_chv_wings': ('wings flapping', 6, 8), 'mdj_mine_chv_screech': ('screech', 5, 6),
     'mdj_mine_chv_mouse': ('mouse squeak', 6, 6), 'mdj_mine_chv_colony': ('bats cave', 5, 20), 'mdj_mine_chv_wineglass': ('wine glass rub', 5, 10),
     'mdj_mine_chv_knife': ('knife whoosh', 6, 4),
+    'mdj_crypte_sword': ('sword whoosh heavy', 6, 4), 'mdj_crypte_sword_stone': ('metal hit stone', 6, 6),
+    'mdj_crypte_slab': ('stone drop heavy', 6, 8), 'mdj_crypte_tomb': ('stone sliding', 5, 10), 'mdj_crypte_bash': ('punch impact', 6, 4),
+    'mdj_crypte_puff': ('puff', 6, 4), 'mdj_crypte_spray': ('aerosol spray', 5, 6), 'mdj_crypte_squelch': ('squelch', 5, 6),
+    'mdj_crypte_drip': ('cave water drip', 5, 15),
 }
 
 

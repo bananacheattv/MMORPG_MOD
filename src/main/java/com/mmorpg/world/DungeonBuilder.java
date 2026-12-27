@@ -112,7 +112,8 @@ public final class DungeonBuilder {
         /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */
         private static final class MobsPropres {
             static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
-                    "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"));
+                    "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
+                    "crypte_gobeline", List.of("mousserain"));
 
             static List<String> of(String id, List<String> famille) {
                 List<String> own = MAP.get(id);

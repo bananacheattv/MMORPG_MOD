@@ -1652,5 +1652,21 @@
   "subtitles.mmorpg.vesperal.final": "The requiem ends",
   "subtitles.mmorpg.vesperal.pas": "The cassock brushes the flagstones",
   "subtitles.mmorpg.vesperal.mort": "Vesperal crumbles to dust",
-  "subtitles.mmorpg.vesperal.ambiance": "A distant organ, chains"
+  "subtitles.mmorpg.vesperal.ambiance": "A distant organ, chains",
+  "entity.mmorpg.mousserain": "Mossward",
+  "item.mmorpg.mousserain_spawn_egg": "Mossward Spawn Egg",
+  "subtitles.mmorpg.mousserain.pas": "Heavy stone footsteps",
+  "subtitles.mmorpg.mousserain.leve": "Mossward raises its sword",
+  "subtitles.mmorpg.mousserain.taille": "A stone sword crashes down",
+  "subtitles.mmorpg.mousserain.onde": "The ground cracks",
+  "subtitles.mmorpg.mousserain.garde": "A stone slab slams down",
+  "subtitles.mmorpg.mousserain.bloque": "A blow glances off the slab",
+  "subtitles.mmorpg.mousserain.charge": "Mossward charges",
+  "subtitles.mmorpg.mousserain.bouclier": "A shield bash",
+  "subtitles.mmorpg.mousserain.spores": "Mushrooms burst into spores",
+  "subtitles.mmorpg.mousserain.nuage": "Spores fizzle",
+  "subtitles.mmorpg.mousserain.grondement": "Mossward rumbles",
+  "subtitles.mmorpg.mousserain.cri": "Mossward cracks",
+  "subtitles.mmorpg.mousserain.mort": "Mossward collapses",
+  "subtitles.mmorpg.mousserain.ambiance": "Moss creaks and drips"
 }

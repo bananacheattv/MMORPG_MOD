@@ -6,6 +6,9 @@ demi. Les instants forts tombent la ou le jeu les attend (frappe des attaques : 
 Mine d'Amethyste
   Picassier (golem mineur) : vraie pioche sur la roche, vraie pierre qui se fend et tombe, vrai cristal qui tinte, vraie
   porte de pierre qui frotte pour la voix (un golem n'a pas de gorge), un vrai ours tres bas par-dessous dans le grondement.
+
+Crypte Gobeline
+  Mousserain (gisant de pierre moussu) : voir sa recette.
 """
 from engine import glide, layer, lowshelf, lp, hp, space, swell, write
 from fsbank import event, loudest, take
@@ -436,4 +439,126 @@ def chauvelame(rng):
     write(m, 'ambiance2', layer((0, squeak(536753, 0.6, 0.35, 1.0), 0), (0.25, squeak(154381, 0.0, 0.3, 2.5), -4), (0.5, tinkle(1.0, 0.4, 2.0), -12)), 'ambiance')
 
 
-MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame}
+
+# ------------------------------------------------------------------------------------------------ Crypte Gobeline : Mousserain
+#   Gisant de pierre leve par la mousse : vraie pierre lourde (pas, dalle qui tombe, couvercle de sarcophage qui frotte pour la
+#   voix), vraie lame qui fend l'air et frappe la pierre, vraie bouffee d'air et vrai aerosol pour les spores, vraie mousse
+#   mouillee qui chuinte, vraies gouttes dans une grotte pour l'ambiance.
+
+def sarco(d=1.0, st=0.0, t=0.6):
+    return T('mdj_crypte_tomb', 457529, t, d, st, 0.03, 0.3)                # vrai couvercle de sarcophage qui frotte
+
+
+def scrape(d=0.8, st=0.0, t=0.0):
+    return T('mdj_crypte_tomb', 669449, t, d, st, 0.01, 0.25)               # vraie pierre massive qui racle
+
+
+def slab(st=0.0, d=0.8):
+    return T('mdj_crypte_slab', 429402, 0.72, d, st, 0.002, 0.3)            # vraie brique lachee sur des briques
+
+
+def push(d=0.6, st=0.0, t=0.0):
+    return T('mdj_crypte_slab', 558254, t, d, st, 0.003, 0.2)               # vraie lourde pierre poussee
+
+
+def stone_hit(st=0.0, d=0.35):
+    return T('mdj_crypte_sword_stone', 431019, 0.0, d, st, 0.001, 0.12)     # vraie pierre frappee
+
+
+def metal_rock(t=0.37, d=0.4, st=0.0):
+    return T('mdj_crypte_sword_stone', 109358, t, d, st, 0.001, 0.15)       # vrai rocher qui tombe sur du metal
+
+
+def collide(st=0.0, d=0.6):
+    return T('mdj_crypte_sword_stone', 332058, 0.0, d, st, 0.001, 0.2)
+
+
+def low_swoosh(st=0.0, d=0.7):
+    return T('mdj_crypte_sword', 475135, 0.0, d, st, 0.01, 0.25)            # vraie lame lourde qui fend l'air
+
+
+def smash(st=0.0, d=0.5):
+    return T('mdj_crypte_bash', 632511, 0.0, d, st, 0.001, 0.2)             # vrai choc ecrasant
+
+
+def punch(st=0.0, d=0.6):
+    return T('mdj_crypte_bash', 266823, 0.0, d, st, 0.001, 0.2)             # vrai coup de poing
+
+
+def puff(st=0.0, d=0.7, sid=817695, t=0.0):
+    return T('mdj_crypte_puff', sid, t, d, st, 0.003, 0.25)                 # vraie bouffee d'air
+
+
+def hiss(d=0.8, st=0.0, sid=464428, t=0.0):
+    return T('mdj_crypte_spray', sid, t, d, st, 0.02, 0.3)                  # vrai aerosol qui chuinte
+
+
+def squelch(st=0.0, d=0.5, sid=734836, t=0.0):
+    return T('mdj_crypte_squelch', sid, t, d, st, 0.004, 0.18)              # vraie matiere mouillee ecrasee
+
+
+def drips(t=2.3, d=3.0, st=0.0, sid=607071):
+    return T('mdj_crypte_drip', sid, t, d, st, 0.2, 0.6)                    # vraies gouttes dans une grotte
+
+
+def mousserain(rng):
+    m = 'mousserain'
+    # pas (4) : soleret de pierre sur la dalle, sourd et lourd ; la mousse ecrasee chuinte dessous
+    for v, st in enumerate([-3.5, -4.0, -3.0, -4.5]):
+        x = layer((0, lowshelf(lp(step(2 + v, st), 2200), 110, 6), 0), (0.0, lp(thud(-4 - v * 0.5, 0.35), 1500), -8),
+                  (0.02, lp(squelch(-2 - v * 0.5, 0.3, (734836, 649982, 536765, 840618)[v]), 5000), -15))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # leve (2) : l'epee monte, la pierre de l'epaule racle
+    write(m, 'leve1', layer((0, low_swoosh(-2, 0.7), 0), (0.0, grind(-2), -9)), 'attaque')
+    write(m, 'leve2', layer((0, swoosh(-2, 0.7), -1), (0.05, scrape(0.4, -1, 0.2), -10)), 'attaque')
+
+    # taille (2) : la lame de pierre fend l'air et s'abat sur la dalle
+    write(m, 'taille1', layer((0, lowshelf(stone_hit(-3, 0.4), 120, 5), 0), (0.0, lowshelf(rock(-4, 0.6), 110, 6), -3), (0.02, crack(-1, 0.6), -9)), 'impact')
+    write(m, 'taille2', layer((0, lowshelf(smash(-3, 0.5), 120, 4), 0), (0.0, lowshelf(thud(-4, 0.6), 110, 6), -3), (0.03, rubble(-1, 0.5), -11)), 'impact')
+
+    # onde : la dalle se fend, une vague de gravats roule
+    write(m, 'onde', layer((0, crack(-2, 1.0), 0), (0.05, rubble(-2, 0.9, 336023, 0.4), -4), (0.0, quake(1.0, -2, 6.0), -9)), 'attaque')
+
+    # garde : la dalle du tombeau plantee au sol de tout son poids
+    write(m, 'garde', layer((0, lowshelf(slab(-3, 0.8), 110, 6), 0), (0.0, lowshelf(thud(-5, 0.6), 100, 6), -3), (0.0, push(0.4, -2, 0.6), -10)), 'attaque')
+
+    # bloque (3) : un coup ricoche sur la dalle (metal sur pierre, pierre frappee)
+    write(m, 'bloque1', layer((0, metal_rock(0.37, 0.45, 0.0), 0), (0.0, stone_hit(1, 0.3), -6)), 'impact')
+    write(m, 'bloque2', layer((0, collide(1, 0.5), 0), (0.0, chip(-1), -8)), 'impact')
+    write(m, 'bloque3', layer((0, metal_rock(0.88, 0.45, 1.0), 0), (0.0, stone_hit(-1, 0.3), -5)), 'impact')
+
+    # charge : la pierre racle dans sa gorge, il s'arrache du sol
+    write(m, 'charge', layer((0, sarco(0.8, -1.0, 1.4), 0), (0.0, lp(bear(0.8, -1.5), 1800), -9), (0.25, push(0.5, -2, 0.0), -6)), 'attaque')
+
+    # bouclier (2) : la dalle percute (choc ecrasant, pierre lourde)
+    write(m, 'bouclier1', layer((0, lowshelf(smash(-2, 0.5), 120, 5), 0), (0.0, lowshelf(slab(-4, 0.6), 110, 6), -4)), 'impact')
+    write(m, 'bouclier2', layer((0, lowshelf(punch(-3, 0.6), 120, 5), 0), (0.0, lowshelf(rock(-5, 0.6), 100, 6), -3)), 'impact')
+
+    # spores : les champignons crevent (bouffees d'air), le nuage chuinte, la mousse mouillee gicle
+    write(m, 'spores', layer((0, puff(-2, 0.8), 0), (0.04, puff(-3, 0.9, 442873), -3), (0.08, hiss(0.9, -2), -8), (0.0, squelch(-2, 0.4, 649982), -10)), 'attaque')
+
+    # nuage (2) : le tapis de spores gresille doucement
+    write(m, 'nuage1', layer((0, lp(hiss(1.0, -3, 267709, 0.1), 5000), 0), (0.2, lp(puff(-3, 0.4, 215850), 4000), -8)), 'detail')
+    write(m, 'nuage2', layer((0, lp(hiss(0.9, -2, 592421, 0.2), 4500), 0), (0.1, lp(squelch(-3, 0.4, 536765), 4000), -10)), 'detail')
+
+    # grondement (2) : le couvercle du sarcophage frotte dans sa gorge, un ours tres bas par-dessous
+    write(m, 'grondement1', layer((0, sarco(1.3, -1.5, 0.6), 0), (0.1, lp(bear(1.0, -1.5), 1800), -10)), 'voix')
+    write(m, 'grondement2', layer((0, door(1.2, -1.0, 3.0), 0), (0.1, sarco(1.0, -2.0, 3.6), -6)), 'voix')
+
+    # cri (2) : la pierre se fend, la mousse s'arrache
+    write(m, 'cri1', layer((0, crack(1, 0.5, 0.0), 0), (0.0, scrape(0.4, 0, 0.35), -6), (0.0, squelch(0, 0.3, 840618), -11)), 'voix')
+    write(m, 'cri2', layer((0, stone_hit(0, 0.35), -2), (0.0, sarco(0.5, -0.5, 5.0), -4)), 'voix')
+
+    # mort (2,4 s) : la pierre gronde, il tombe a genou (choc), s'appuie, puis bascule et s'eboule ; la mousse s'affaisse
+    x = layer((0, sarco(1.0, -1.5, 2.2), 0), (0.5, lowshelf(rock(-5, 0.7), 100, 6), -2), (1.5, slide(1.2, -2), -3),
+              (1.6, lowshelf(slab(-5, 0.8), 100, 6), -2), (1.7, squelch(-3, 0.5, 649982), -10))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : gouttes dans la crypte, la pierre craque, la mousse suinte
+    write(m, 'ambiance1', layer((0, lp(drips(2.3, 3.0), 6000), 0), (0.6, scrape(0.5, -1, 1.2), -9)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(drips(0.9, 2.6, 0.0, 696438), 6000), 0), (0.3, squelch(-2, 0.4, 536765), -9), (1.2, grind(-3), -12)), 'ambiance')
+
+
+MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
+        'mousserain': mousserain}
