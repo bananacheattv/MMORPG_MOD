@@ -60,6 +60,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{160, 0.93}, {250, 0.86}, {350, 0.8}, {470, 0.72}, {580, 0.62}, {700, 0.49}, {1060, 0.36}, {1100, 0.3}},
                     "communion", 1140, 25, "minecraft:moss_block", "minecraft:rose_bush");
         }
+        if (key.equals("vesperal")) {
+            return new Plan(new String[][]{{"110", "encensoir"}, {"190", "accord"}, {"290", "glas"}, {"390", "fugue"}, {"500", "notes"},
+                    {"600", "dies_irae"}},
+                    new double[][]{{160, 0.93}, {250, 0.86}, {350, 0.8}, {470, 0.72}, {580, 0.62}, {700, 0.49}, {1060, 0.36}, {1100, 0.3}},
+                    "requiem", 1140, 35, "minecraft:polished_deepslate", "minecraft:candle[candles=4,lit=true]");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

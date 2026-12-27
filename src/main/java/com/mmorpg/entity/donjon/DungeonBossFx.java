@@ -219,6 +219,57 @@ public final class DungeonBossFx {
                     }
                 }
             }
+            case DungeonHazardEntity.VES_FUMEE -> {
+                if (t < h.life() - 10 && r.nextInt(3) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                    level.addParticle(p(DUST, VesperalEntity.SMOKE), h.getX() + Math.cos(a) * k, h.getY() + 0.2, h.getZ() + Math.sin(a) * k, 0, 0.02, 0);
+                }
+            }
+            case DungeonHazardEntity.VES_GLAS -> {
+                // annonce : poussiere d'ame qui tombe de la voute dans le cercle ; frappe : gerbe d'ame
+                if (t < d && r.nextInt(2) == 0) {
+                    level.addParticle(p(GLINT, VesperalEntity.LILAC), h.getX() + j(r, rad), h.getY() + 5.0 + r.nextDouble() * 2, h.getZ() + j(r, rad), 0, -0.2, 0);
+                }
+                if (t >= d && t < d + 4) {
+                    for (int i = 0; i < 5; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, k = rad * r.nextDouble();
+                        level.addParticle(p(SPARK, VesperalEntity.SOUL), h.getX() + Math.cos(a) * k, h.getY() + 0.3, h.getZ() + Math.sin(a) * k, 0, 0.2, 0);
+                    }
+                }
+            }
+            case DungeonHazardEntity.VES_NOTE -> {
+                if (t < d && r.nextInt(4) == 0) {
+                    level.addParticle(p(GLINT, VesperalEntity.LILAC), h.getX() + j(r, rad), h.getY() + 0.1, h.getZ() + j(r, rad), 0, 0.02, 0);
+                }
+            }
+            case DungeonHazardEntity.VES_CIERGES -> {
+                if (r.nextInt(2) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    level.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, h.getX() + Math.cos(a) * rad, h.getY() + 0.3,
+                            h.getZ() + Math.sin(a) * rad, 0, 0.01, 0);
+                }
+                if (r.nextInt(3) == 0) level.addParticle(p(GLINT, VesperalEntity.CANDLE), h.getX() + j(r, rad), h.getY() + 0.3 + r.nextDouble() * 2,
+                        h.getZ() + j(r, rad), 0, 0.02, 0);
+            }
+            case DungeonHazardEntity.VES_DIES -> {
+                if (t < d) {
+                    for (int i = 0; i < 3; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                        level.addParticle(p(GLINT, VesperalEntity.SOUL), h.getX() + Math.cos(a) * k, h.getY() + 0.2, h.getZ() + Math.sin(a) * k, 0,
+                                0.03 + 0.1 * t / Math.max(1, d), 0);
+                    }
+                }
+            }
+            case DungeonHazardEntity.VES_REQUIEM, DungeonHazardEntity.VES_ACCORD -> {
+                if (t <= d) {
+                    double rr = rad * t / (double) Math.max(1, d);
+                    for (int i = 0; i < 2; i++) {
+                        double a = r.nextDouble() * Math.PI * 2;
+                        level.addParticle(p(GLINT, VesperalEntity.LILAC), h.getX() + Math.cos(a) * rr, h.getY() + 0.3 + r.nextDouble() * 0.5,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.01, 0);
+                    }
+                }
+            }
             default -> {
             }
         }
@@ -413,6 +464,42 @@ public final class DungeonBossFx {
         if (atk == GeodraxAnims.CHANT && t % 2 == 0) {
             Vec3 c = g.crest(1.0F, r.nextInt(3));
             level.addParticle(p(GLINT, GeodraxEntity.PALE), c.x + j(r, 0.8), c.y, c.z + j(r, 0.8), 0, 0.05, 0);
+        }
+    }
+
+    static void vesperalTick(VesperalEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il tombe en poussiere : os et poussiere, l'ame s'echappe vers la voute
+            if (t % 2 == 0) {
+                level.addParticle(p(DUST, 0x837556), m.getX() + j(r, 1.6), m.getY() + 0.5 + r.nextDouble() * 2.5, m.getZ() + j(r, 1.6), 0, -0.03, 0);
+                Vec3 c = m.heart(1.0F);
+                level.addParticle(p(GLINT, VesperalEntity.LILAC), c.x + j(r, 0.4), c.y, c.z + j(r, 0.4), 0, 0.08, 0);
+            }
+            return;
+        }
+        // flammes d'ame des cierges, ame qui monte de la cage, brume sous la soutane, fumee de l'encensoir
+        if (t % 3 == 0) {
+            Vec3 c = m.candles(1.0F);
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, c.x + j(r, 0.35), c.y + 0.1, c.z + j(r, 0.35), 0, 0.01, 0);
+        }
+        if (t % 5 == 0) {
+            Vec3 c = m.heart(1.0F);
+            level.addParticle(p(GLINT, VesperalEntity.LILAC), c.x + j(r, 0.25), c.y + j(r, 0.3), c.z + j(r, 0.25), 0, 0.02, 0);
+        }
+        if (t % 2 == 0) {
+            level.addParticle(p(DUST, VesperalEntity.SOUL), m.getX() + j(r, 0.9), m.getY() + 0.15, m.getZ() + j(r, 0.9), j(r, 0.02), 0.0, j(r, 0.02));
+        }
+        if (t % 4 == 0) {
+            Vec3 c = m.censer(1.0F);
+            level.addParticle(p(DUST, VesperalEntity.SMOKE), c.x + j(r, 0.15), c.y + 0.1, c.z + j(r, 0.15), 0, 0.03, 0);
+        }
+        int atk = m.clientAttack();
+        if ((m.singing() || atk == VesperalAnims.ACCORD || atk == VesperalAnims.NOTES || atk == VesperalAnims.DIES_IRAE) && t % 2 == 0) {
+            Vec3 c = m.organ(1.0F);
+            level.addParticle(p(GLINT, VesperalEntity.LILAC), c.x + j(r, 0.8), c.y + j(r, 0.3), c.z + j(r, 0.8), 0, 0.05, 0);
         }
     }
 }

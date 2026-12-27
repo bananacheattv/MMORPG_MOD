@@ -5830,6 +5830,172 @@
       }
     ]
   },
+  "vesperal.eveil": {
+    "subtitle": "subtitles.mmorpg.vesperal.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/eveil"
+      }
+    ]
+  },
+  "vesperal.cri": {
+    "subtitle": "subtitles.mmorpg.vesperal.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/cri1"
+      },
+      {
+        "name": "mmorpg:vesperal/cri2"
+      }
+    ]
+  },
+  "vesperal.rugissement": {
+    "subtitle": "subtitles.mmorpg.vesperal.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/rugissement1"
+      },
+      {
+        "name": "mmorpg:vesperal/rugissement2"
+      }
+    ]
+  },
+  "vesperal.encensoir": {
+    "subtitle": "subtitles.mmorpg.vesperal.encensoir",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/encensoir"
+      }
+    ]
+  },
+  "vesperal.accord": {
+    "subtitle": "subtitles.mmorpg.vesperal.accord",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/accord"
+      }
+    ]
+  },
+  "vesperal.glas": {
+    "subtitle": "subtitles.mmorpg.vesperal.glas",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/glas"
+      }
+    ]
+  },
+  "vesperal.tombe": {
+    "subtitle": "subtitles.mmorpg.vesperal.tombe",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/tombe1"
+      },
+      {
+        "name": "mmorpg:vesperal/tombe2"
+      },
+      {
+        "name": "mmorpg:vesperal/tombe3"
+      }
+    ]
+  },
+  "vesperal.fugue": {
+    "subtitle": "subtitles.mmorpg.vesperal.fugue",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/fugue"
+      }
+    ]
+  },
+  "vesperal.notes": {
+    "subtitle": "subtitles.mmorpg.vesperal.notes",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/notes"
+      }
+    ]
+  },
+  "vesperal.note": {
+    "subtitle": "subtitles.mmorpg.vesperal.note",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/note1"
+      },
+      {
+        "name": "mmorpg:vesperal/note2"
+      },
+      {
+        "name": "mmorpg:vesperal/note3"
+      }
+    ]
+  },
+  "vesperal.dies_irae": {
+    "subtitle": "subtitles.mmorpg.vesperal.dies_irae",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/dies_irae"
+      }
+    ]
+  },
+  "vesperal.requiem": {
+    "subtitle": "subtitles.mmorpg.vesperal.requiem",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/requiem"
+      }
+    ]
+  },
+  "vesperal.tuyau_brise": {
+    "subtitle": "subtitles.mmorpg.vesperal.tuyau_brise",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/tuyau_brise"
+      }
+    ]
+  },
+  "vesperal.final": {
+    "subtitle": "subtitles.mmorpg.vesperal.final",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/final"
+      }
+    ]
+  },
+  "vesperal.pas": {
+    "subtitle": "subtitles.mmorpg.vesperal.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/pas1"
+      },
+      {
+        "name": "mmorpg:vesperal/pas2"
+      },
+      {
+        "name": "mmorpg:vesperal/pas3"
+      },
+      {
+        "name": "mmorpg:vesperal/pas4"
+      }
+    ]
+  },
+  "vesperal.mort": {
+    "subtitle": "subtitles.mmorpg.vesperal.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/mort"
+      }
+    ]
+  },
+  "vesperal.ambiance": {
+    "subtitle": "subtitles.mmorpg.vesperal.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:vesperal/ambiance1"
+      },
+      {
+        "name": "mmorpg:vesperal/ambiance2"
+      }
+    ]
+  },
   "mousserain.pas": {
     "subtitle": "subtitles.mmorpg.mousserain.pas",
     "sounds": [

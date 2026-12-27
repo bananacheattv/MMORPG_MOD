@@ -54,6 +54,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_LILY =
             ENTITIES.registerEntityType("lys_solaire", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.2F, 2.7F).clientTrackingRange(16).fireImmune().noSave());
+    /** Tuyau d'orgue (Vesperal) : meme comportement, autre modele ; muet par moments (volet ferme). */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_PIPE =
+            ENTITIES.registerEntityType("tuyau_orgue", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 2.8F).clientTrackingRange(16).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -152,12 +156,34 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_DEATH = sound("ronceraine.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_AMBIENT = sound("ronceraine.ambiance");
     public static final DeferredItem<SpawnEggItem> RONCERAINE_EGG = ITEMS.registerItem("ronceraine_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(RONCERAINE.get())));
+    // ---------------------------------------------------------------------------------------------- Vesperal (Catacombes de la Liche)
+    public static final DeferredHolder<EntityType<?>, EntityType<VesperalEntity>> VESPERAL =
+            ENTITIES.registerEntityType("vesperal", VesperalEntity::new, MobCategory.MONSTER, b -> b.sized(1.9F, 4.2F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_WAKE = sound("vesperal.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_RASP = sound("vesperal.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_HOWL = sound("vesperal.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_CENSER = sound("vesperal.encensoir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_CHORD = sound("vesperal.accord");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_KNELL = sound("vesperal.glas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_PILLAR = sound("vesperal.tombe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_FUGUE = sound("vesperal.fugue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_NOTES = sound("vesperal.notes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_NOTE = sound("vesperal.note");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_DIES = sound("vesperal.dies_irae");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_REQUIEM = sound("vesperal.requiem");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_PIPE_BREAK = sound("vesperal.tuyau_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_FINALE = sound("vesperal.final");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_STEP = sound("vesperal.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_DEATH = sound("vesperal.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_AMBIENT = sound("vesperal.ambiance");
+    public static final DeferredItem<SpawnEggItem> VESPERAL_EGG = ITEMS.registerItem("vesperal_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VESPERAL.get())));
 
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
         ModEntities.SPAWNABLE.put("mycorhize", MYCORHIZE);
         ModEntities.SPAWNABLE.put("ronceraine", RONCERAINE);
+        ModEntities.SPAWNABLE.put("vesperal", VESPERAL);
     }
 
     private DungeonBossRegistry() {
@@ -224,6 +250,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 12)
                 .build());
+        event.put(VESPERAL.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1900)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.ARMOR, 9)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 13)
+                .build());
+        event.put(WEAK_POINT_PIPE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_LILY.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -248,6 +285,7 @@ public final class DungeonBossRegistry {
             event.accept(MORVRAN_EGG.get());
             event.accept(MYCORHIZE_EGG.get());
             event.accept(RONCERAINE_EGG.get());
+            event.accept(VESPERAL_EGG.get());
         }
     }
 }

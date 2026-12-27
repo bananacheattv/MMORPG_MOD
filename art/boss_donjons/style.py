@@ -510,3 +510,140 @@ def petale_lys(f):
 
 
 LYS = Mat(P_LYS, level=0.7, noise=0.1, grad=0.0, decos=[petale_lys])
+
+
+# ================================================================================================ Catacombes de la Liche (Vesperal)
+P_OS = pal('#221c12', '#3e3524', '#5e523a', '#837556', '#a99a78', '#cdc09c', '#ece2c4')
+P_SOUTANE = pal('#07040a', '#100818', '#1a0d26', '#261436', '#331c48', '#43265c', '#583274')
+P_OR = pal('#2e1e06', '#56380c', '#865a16', '#b68424', '#dcac3c', '#f4d170', '#fff0b4')
+P_BRONZE = pal('#1e1408', '#3a2810', '#5c4018', '#7e5a22', '#a07830', '#c09a44', '#dcbc66', '#f4dc98')
+P_VERDET = pal('#16261e', '#244034', '#3a5e4c', '#5a8270')
+P_AME_V = pal('#16062a', '#2e0c56', '#521a8e', '#7a34c6', '#a466ee', '#d2a8ff', '#f6ecff')
+P_CIRE = pal('#3c3428', '#665a48', '#968a72', '#c4baa0', '#e8e0cc', '#fbf8ee')
+
+
+def fissures_os(n=1.0):
+    """Os ancien : fines fissures sombres et taches de terre de crypte."""
+    def d(f):
+        r = f.rng
+        for _ in range(max(0, int(n * f.w * f.h / 60.0 + 0.5))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            for k in range(r.randint(2, 5)):
+                f.px(x, y, P_OS[1] if k % 2 else P_OS[2])
+                x += r.choice((-1, 0, 1))
+                y += 1
+                if not (0 <= x < f.w and 0 <= y < f.h):
+                    break
+        for _ in range(max(0, int(n * f.w * f.h / 140.0))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            f.px(x, y, P_OS[2])
+    return d
+
+
+def broderie(f):
+    """Soutane brodee : liseres d'or au bas et sur les cotes, croix et fleurons d'or."""
+    if not f.side:
+        return
+    for x in range(f.w):
+        if f.h > 4:
+            f.px(x, f.h - 2, P_OR[4])
+            f.px(x, f.h - 3, P_OR[2])
+    for y in range(f.h):
+        if f.w > 6:
+            f.px(1, y, P_OR[3])
+            f.px(f.w - 2, y, P_OR[3])
+    if f.w >= 14 and f.h >= 12 and f.name in ('north', 'south'):
+        cx, cy = f.w // 2, f.h // 2
+        for k in range(-3, 4):
+            f.px(cx, cy + k, P_OR[5])
+        for k in range(-2, 3):
+            f.px(cx + k, cy - 1, P_OR[5])
+        for dx, dy in ((-1, -4), (1, -4), (-1, 4), (1, 4)):
+            f.px(cx + dx, cy + dy, P_OR[3])
+
+
+def tuyau(f):
+    """Tuyau d'orgue de bronze : reflet vertical, bagues, verdet qui coule, bouche du tuyau qui luit."""
+    if not f.side:
+        return
+    hx = max(0, f.w // 3)
+    for y in range(f.h):
+        f.px(hx, y, P_BRONZE[6])
+        if f.w > 3:
+            f.px(hx + 1, y, P_BRONZE[5])
+        f.px(f.w - 1, y, P_BRONZE[2])
+    for y in range(3, f.h, 9):
+        for x in range(f.w):
+            f.px(x, y, P_BRONZE[7] if x == hx else P_BRONZE[4])
+    r = f.rng
+    for _ in range(max(1, f.w // 3)):
+        x, y = r.randrange(f.w), r.randrange(max(1, f.h // 2))
+        for k in range(r.randint(3, 8)):
+            if y + k < f.h:
+                f.px(x, y + k, P_VERDET[2] if k % 3 else P_VERDET[3])
+    if f.name == 'north' and f.h >= 14 and f.w >= 4:          # bouche : fente qui laisse voir l'ame qui chante
+        my = f.h - 9
+        for y in range(my, my + 3):
+            for x in range(1, f.w - 1):
+                f.px(x, y, P_AME_V[5] if y == my + 1 else P_AME_V[4], glow=True)
+        for x in range(f.w):
+            f.px(x, my - 1, P_BRONZE[1])
+
+
+def cotes(f):
+    """Cage thoracique : cotes d'os sur l'ame violette qui y brule, sternum."""
+    cx = (f.w - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            e = abs(x - cx) / max(1, f.w / 2)
+            f.px(x, y, P_AME_V[5] if e < 0.18 and y % 5 in (1, 2) else P_AME_V[4] if e < 0.5 else P_AME_V[3], glow=True)
+    if not f.side:
+        return
+    for y in range(1, f.h - 1, 4):
+        for x in range(f.w):
+            if abs(x - cx) > 1.2:
+                f.px(x, y, P_OS[5] if abs(x - cx) < f.w * 0.35 else P_OS[4])
+                if y + 1 < f.h:
+                    f.px(x, y + 1, P_OS[2])
+    for y in range(f.h):
+        f.px(int(cx), y, P_OS[5])
+        f.px(int(cx) + 1, y, P_OS[3])
+
+
+def flamme_ame(f):
+    """Flamme d'ame des cierges : coeur blanc, bord lilas."""
+    cx = (f.w - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            d = abs(x - cx) / max(1, cx + 0.5) + (1 - y / max(1, f.h - 1)) * 0.4
+            f.px(x, y, P_AME_V[6] if d < 0.35 else P_AME_V[5] if d < 0.7 else P_AME_V[4], glow=True)
+
+
+def cire(f):
+    """Cire des cierges : coulures figees le long des cotes."""
+    if not f.side:
+        return
+    r = f.rng
+    for x in range(f.w):
+        if r.random() < 0.5:
+            ln = r.randint(1, max(1, f.h // 2))
+            for y in range(ln):
+                f.px(x, y, P_CIRE[5] if y == 0 else P_CIRE[4])
+
+
+OS = Mat(P_OS, level=0.62, noise=0.22, scale=(1, 2), grad=0.25, up=0.2, down=-0.3, rim=0.18, decos=[fissures_os(1.0)])
+OS_SOMBRE = Mat(P_OS, level=0.44, noise=0.25, scale=(1, 2), grad=0.25, down=-0.3, rim=0.15, decos=[fissures_os(1.2)])
+SOUTANE = Mat(P_SOUTANE, level=0.55, noise=0.25, scale=(2, 4), grad=0.3, up=0.15, down=-0.2, rim=0.2, decos=[broderie])
+SOUTANE_NUE = Mat(P_SOUTANE, level=0.5, noise=0.28, scale=(2, 4), grad=0.3, up=0.15, down=-0.2, rim=0.18)
+OR = Mat(P_OR, level=0.6, noise=0.18, scale=1, grad=0.35, up=0.25, rim=0.3)
+BRONZE = Mat(P_BRONZE, level=0.55, noise=0.2, scale=(1, 3), grad=0.3, up=0.2, rim=0.25, decos=[tuyau])
+BRONZE_NU = Mat(P_BRONZE, level=0.5, noise=0.22, scale=2, grad=0.3, up=0.2, rim=0.25, decos=[blotches(0.6, (P_VERDET[2], P_VERDET[1]), (0.6, 1.4))])
+CAGE = Mat(P_AME_V, level=0.6, noise=0.1, grad=0.0, glow=True, decos=[cotes])
+FLAMME = Mat(P_AME_V, level=0.7, noise=0.1, grad=0.0, glow=True, decos=[flamme_ame])
+AME_V = Mat(P_AME_V, level=0.62, noise=0.2, scale=1.5, grad=0.3, glow=True)
+CIRE = Mat(P_CIRE, level=0.62, noise=0.12, scale=(1, 2), grad=0.3, up=0.2, rim=0.15, decos=[cire])
+CHAINE = Mat(P_FER, level=0.5, noise=0.25, scale=1, grad=0.3, rim=0.3, decos=[blotches(0.8, P_ROUILLE, (0.5, 1.0))])
+
+C_VES = {'K': (4, 2, 8), 'k': P_OS[1], 'A': P_AME_V[6], 'a': P_AME_V[5], 'v': P_AME_V[4], 'o': P_OS[5], 'O': P_OS[3], 'w': P_OS[6],
+         'g': P_OR[4]}
+GLOW_VES = 'Aav'
