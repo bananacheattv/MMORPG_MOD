@@ -7,6 +7,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
@@ -36,6 +37,8 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     public static final int MIST_BELL = 1;
     /** Bulbe a spores de Mycorhize. */
     public static final int SPORE_BULB = 2;
+    /** Lys solaire de Ronceraine (se referme par moments : ferme, il ne prend pas de coups). */
+    public static final int SUN_LILY = 3;
     /** Animations communes (indices des clips du modele du point faible) : 0 repos, 1 surgit, 2 degats, 3 bris (mort). */
     public static final int ANIM_IDLE = 0, ANIM_RISE = 1, ANIM_HURT = 2, ANIM_BREAK = 3;
     public static final int BREAK_TICKS = 20;
@@ -43,6 +46,9 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     private static final EntityDataAccessor<Integer> NEEDED = SynchedEntityData.defineId(DungeonWeakPoint.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> HITS = SynchedEntityData.defineId(DungeonWeakPoint.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BROKEN = SynchedEntityData.defineId(DungeonWeakPoint.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> GUARDED = SynchedEntityData.defineId(DungeonWeakPoint.class, EntityDataSerializers.BOOLEAN);
+    /** Cote client : 0 ouvert .. 1 ferme, suit {@link #guarded()} en douceur (rendu). */
+    public float closeAnim, closeAnimO;
     public final AnimationState[] animStates = new AnimationState[4];
     private final Map<UUID, Integer> lastHitBy = new HashMap<>();
     private @Nullable UUID ownerId;
@@ -70,6 +76,7 @@ public class DungeonWeakPoint extends Mob implements Enemy {
         builder.define(NEEDED, 6);
         builder.define(HITS, 0);
         builder.define(BROKEN, 0);
+        builder.define(GUARDED, false);
     }
 
     public int style() {
@@ -87,6 +94,15 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     /** 0..1 : part des coups deja portes (fissures, lueur). */
     public float damageFraction() {
         return Math.min(1.0F, hits() / (float) needed());
+    }
+
+    /** Ferme (garde) : les coups glissent dessus. */
+    public boolean guarded() {
+        return this.entityData.get(GUARDED);
+    }
+
+    public void setGuarded(boolean g) {
+        this.entityData.set(GUARDED, g);
     }
 
     public boolean broken() {
@@ -110,6 +126,8 @@ public class DungeonWeakPoint extends Mob implements Enemy {
         this.setDeltaMovement(Vec3.ZERO);
         if (this.level().isClientSide()) {
             if (!animStates[ANIM_IDLE].isStarted()) animStates[ANIM_IDLE].start(this.tickCount);
+            closeAnimO = closeAnim;
+            closeAnim = Mth.clamp(closeAnim + (guarded() ? 0.12F : -0.12F), 0.0F, 1.0F);
             return;
         }
         if (broken() && this.tickCount - this.entityData.get(BROKEN) >= BREAK_TICKS) this.discard();
@@ -127,6 +145,11 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         ServerPlayer p = attacker(source);
         if (p == null || broken() || !this.isAlive()) return false;
+        if (guarded()) {
+            if (this.tickCount % 5 == 0) level.playSound(null, getX(), getY() + 1.5, getZ(), net.minecraft.sounds.SoundEvents.SHIELD_BLOCK.value(),
+                    net.minecraft.sounds.SoundSource.HOSTILE, 0.7F, 1.4F);
+            return false;
+        }
         int last = lastHitBy.getOrDefault(p.getUUID(), -100);
         if (this.tickCount - last < 6) return false;
         lastHitBy.put(p.getUUID(), this.tickCount);

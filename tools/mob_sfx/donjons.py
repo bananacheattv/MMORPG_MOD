@@ -428,4 +428,160 @@ def mycorhize(rng):
     write(m, 'ambiance2', layer((0, lp(breath(1.4, -3), 1800), 0), (0.3, lp(swamp(1.2, -3, 1.0), 2200), -10)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize}
+
+# ------------------------------------------------------------------------------------------------ briques Ronceraine
+# Ronceraine, la Reine des Ronces (Jardins Suspendus) : vrais fouets, vraies branches et tiges de celeri qui cassent, vrais
+# buissons et feuillages froisses, vraie herbe arrachee, vraies abeilles, vrais bouchons qui sautent (cosses), vrai vent dans
+# les arbres ; pour la voix, un vrai feulement de chat et un vrai cri de femme (une reine vegetale, pas un monstre de synthe).
+
+def lash(v=0, st=0.0, d=0.45):
+    sid, t = [(529925, 0.0), (615761, 0.0), (885624, 0.08)][v % 3]
+    return T('ron_whip', sid, t, d, st, 0.001, 0.15)                  # vrai fouet qui claque
+
+
+def slap(st=0.0, d=0.6):
+    return T('ron_whip', 388034, 0.46, d, st, 0.002, 0.2)              # vraie salade frappee (impact vegetal mouille)
+
+
+def twig(v=0, st=0.0, d=0.45):
+    sid, t = [(452570, 0.0), (164472, 0.0), (364699, 0.0)][v % 3]
+    return T('ron_branch', sid, t, d, st, 0.001, 0.15)                 # vraie branche qui casse
+
+
+def crunch(d=1.2, st=0.0, t=0.1):
+    return T('ron_branch', 452109, t, d, st, 0.003, 0.3)               # vraies branches qui craquent en serie
+
+
+def snapc(v=0, st=0.0, d=0.5):
+    sid, t = [(388020, 0.17), (862074, 0.49), (862075, 0.47), (862076, 0.44)][v % 4]
+    return T('ron_celery', sid, t, d, st, 0.001, 0.18)                 # vraie tige qui se rompt (celeri)
+
+
+def rustle(d=1.2, st=0.0, sid=560261, t=0.3):
+    return T('ron_bush', sid, t, d, st, 0.02, 0.35)                    # vrai buisson froisse
+
+
+def leaves(d=1.5, st=0.0, t=0.1, sid=594400):
+    return T('ron_leaves', sid, t, d, st, 0.03, 0.4)                   # vraies feuilles
+
+
+def rip(d=1.2, st=0.0, t=0.1):
+    return T('ron_rip', 364697, t, d, st, 0.005, 0.3)                  # vraie herbe et feuillage arraches
+
+
+def bees(d=1.5, st=0.0, t=2.0, sid=582683):
+    return T('ron_bees', sid, t, d, st, 0.08, 0.4)                     # vraies abeilles
+
+
+def hive(d=1.5, st=0.0, t=3.0):
+    return T('ron_hive', 243011, t, d, st, 0.1, 0.4)                   # vraie ruche
+
+
+def pop(v=0, st=0.0, d=0.4):
+    sid, t = [(622150, 0.07), (202230, 0.16), (882264, 0.0), (533740, 1.15)][v % 4]
+    return T('ron_pop', sid, t, d, st, 0.001, 0.15)                    # vrai bouchon qui saute (cosse qui eclate)
+
+
+def flutter(d=1.0, st=0.0, t=0.2, sid=877979):
+    return T('ron_flutter', sid, t, d, st, 0.03, 0.3)                  # vrais battements (petales qui tourbillonnent)
+
+
+def gust(d=1.5, st=0.0, sid=738085, t=0.0):
+    return T('ron_gust', sid, t, d, st, 0.02, 0.4)                     # vraie bourrasque
+
+
+def stretch(st=0.0, d=0.9):
+    return T('ron_rope', 676988, 0.1, d, st, 0.005, 0.2)               # vraie corde tendue (liane qui se tend)
+
+
+def feule(v=0, st=0.0, d=None):
+    sid, t, dd = [(146963, 0.55, 0.9), (819958, 1.45, 1.5), (826834, 0.15, 0.6), (485952, 0.0, 0.6)][v % 4]
+    return T('ron_cat_hiss', sid, t, d or dd, st, 0.01, 0.2)           # vrai feulement
+
+
+def hissroar(d=2.0, st=0.0, t=0.2):
+    return T('ron_cat_hiss', 559270, t, d, st, 0.01, 0.4)              # vrai feulement rugi
+
+
+def scream(v=0, st=0.0, d=None):
+    sid, t, dd = [(467126, 0.35, 1.7), (235592, 0.12, 2.0), (844114, 0.0, 3.3), (543914, 0.95, 1.6)][v % 4]
+    return T('ron_scream', sid, t, d or dd, st, 0.01, 0.35)            # vrai cri de femme
+
+
+def whisper(v=0, st=0.0, d=0.7):
+    return T('ron_whisper', [832742, 832743, 832744][v % 3], 0.0, d, st, 0.01, 0.2)   # vrais chuchotements
+
+
+def ronceraine(rng):
+    m = 'ronceraine'
+    # eveil (3,1 s) : le noeud de ronces craque et se froisse de plus en plus fort, puis s'ouvre d'un coup (frappe a 3 s)
+    x = layer((0, rustle(2.6, -2, 635053, 0.5), -2), (0.4, crunch(2.0, -2), -6), (1.6, rip(1.4, -1, 1.2), -4), (2.95, twig(0, -2), 0),
+              (2.95, slap(-1), -3))
+    write(m, 'eveil', x, 'charge')
+
+    # cri (2) : feulement court
+    write(m, 'cri1', feule(1, 1, 1.0), 'voix')
+    write(m, 'cri2', feule(0, 0, 1.0), 'voix')
+
+    # rugissement (2) : vrai cri de femme, feulement dessous
+    write(m, 'rugissement1', layer((0, scream(3, -1), 0), (0.0, hissroar(1.6, -1), -10)), 'voix')
+    write(m, 'rugissement2', layer((0, scream(1, -1.5), 0), (0.05, feule(1, -1), -9)), 'voix')
+
+    # fouet : le fouet de ronce claque (claquement a 0,1 s)
+    write(m, 'fouet', layer((0.08, lash(0), 0), (0.0, flutter(0.35, 0, 0.45), -8), (0.1, twig(1, 2), -10)), 'attaque')
+
+    # etreinte : les ronces jaillissent du sol (a 0,2 s) : terre, feuillage arrache, branches qui craquent
+    write(m, 'etreinte', layer((0.0, rip(1.0, -1, 0.1), -3), (0.18, crunch(0.9, -1, 0.4), 0), (0.2, lowshelf(clod(-2, 0.4), 120, 4), -6)), 'attaque')
+
+    # ronce (3) : une ronce se referme (tige qui casse, feuilles)
+    write(m, 'ronce1', layer((0, crunch(0.6, 1, 0.4), 0), (0.0, snapc(1, -1), -6)), 'impact')
+    write(m, 'ronce2', layer((0, snapc(1, -1), 0), (0.0, twig(0, 1), -8)), 'impact')
+    write(m, 'ronce3', layer((0, crunch(0.6, 0, 0.4), 0), (0.0, snapc(2, 0), -6)), 'impact')
+
+    # graines : les boutons s'ouvrent et crachent (froissement, deux bouchons)
+    write(m, 'graines', layer((0, rustle(0.8, 0, 560261, 0.55), -4), (0.25, pop(0, -1), 0), (0.4, pop(1, 1), -3)), 'attaque')
+
+    # cosse (3) : une cosse eclate au sol (bouchon + salade ecrasee)
+    write(m, 'cosse1', layer((0, pop(1, -2), 0), (0.01, slap(0, 0.5), -5)), 'impact')
+    write(m, 'cosse2', layer((0, pop(0, -1), 0), (0.01, rip(0.5, 0, 1.15), -6)), 'impact')
+    write(m, 'cosse3', layer((0, pop(0, -3), 0), (0.02, slap(1, 0.5), -7)), 'impact')
+
+    # essaim : la ruche s'ouvre, l'essaim jaillit (0,3 s)
+    write(m, 'essaim', layer((0, hive(1.6, 0, 4.0), -4), (0.25, swell(bees(1.4, 0, 6.0), 0.15), 0), (0.25, gust(0.6, 2, 381853, 0.1), -12)), 'attaque')
+
+    # bourdon (2) : l'essaim qui suit sa cible
+    write(m, 'bourdon1', bees(1.1, 0, 9.0), 'ambiance')
+    write(m, 'bourdon2', bees(1.1, 0, 8.0, 582684), 'ambiance')
+
+    # petales (1,6 s) : tourbillon de petales (bourrasque + battements), lames qui sifflent
+    write(m, 'petales', layer((0, swell(gust(1.6, 0, 146932, 1.2), 0.4), 0), (0.3, flutter(1.2, 1, 0.1), -4), (0.5, leaves(1.0, 1, 0.2), -8)), 'attaque')
+
+    # saisie : la liane se tend et agrippe (0,15 s), on est tire
+    write(m, 'saisie', layer((0, lash(1, -2), 0), (0.1, stretch(0), -3), (0.4, rip(0.8, 0, 1.15), -7)), 'attaque')
+
+    # communion (3 s) : le vent tourne dans le jardin, chuchotements, l'essaim s'apaise
+    x = layer((0, swell(T('ron_wind_trees', 223640, 2.0, 3.0, -1, 0.3, 0.8), 1.0), 0), (0.6, whisper(0, -1), -6), (1.4, whisper(1, -1.5), -7),
+              (2.1, whisper(2, -1), -8))
+    write(m, 'communion', x, 'charge')
+
+    # lys_brise : un lys se brise (tige, feuillage qui retombe)
+    write(m, 'lys_brise', layer((0, snapc(1, 2), 0), (0.05, leaves(0.8, 1, 0.1, 489940), -6)), 'impact')
+
+    # eclosion (2,4 s) : immense bourrasque, feuillage, onde de choc de vent
+    write(m, 'eclosion', layer((0, gust(2.4, -2, 688085, 0.7), 0), (0.0, rustle(2.0, -1, 635053, 2.6), -4), (0.0, slap(-3), -3)), 'impact')
+
+    # pas (4) : vraies fenetres d'une marche dans l'herbe, appuyees
+    for v, (sid, t, st) in enumerate([(488074, 0.05, -2), (362249, 0.85, -3), (521587, 0.75, -2.5), (521587, 1.45, -3)]):
+        x = layer((0, lowshelf(T('ron_grass_steps', sid, t, 0.42, st, 0.003, 0.12), 110, 4), 0), (0.0, leaves(0.3, st, 0.15, 489940), -14))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # mort (3,6 s) : long cri qui s'eteint, elle se fletrit (branches qui craquent), s'effondre dans le feuillage
+    x = layer((0, scream(1, -1.5), 0), (1.4, crunch(1.5, -2, 1.0), -4), (2.0, rustle(1.6, -2, 59315, 1.0), -4))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : feuillage au vent, oiseaux du jardin au loin
+    write(m, 'ambiance1', layer((0, lp(T('ron_wind_trees', 223640, 6.0, 2.0, 0, 0.3, 0.6), 5000), 0), (0.4, lp(leaves(1.2, 0, 3.0), 4000), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(T('ron_birds', 207120, 4.0, 2.0, 0, 0.3, 0.6), 6000), -2), (0.2, lp(rustle(1.4, -1, 764900, 1.8), 4000), -8)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine}

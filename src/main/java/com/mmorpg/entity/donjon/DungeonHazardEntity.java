@@ -51,6 +51,11 @@ public class DungeonHazardEntity extends Entity {
     /** Aspects de Mycorhize : ligne de racines qui jaillissent, vesse-de-loup lancee (impact), nuage de spores (flaque), onde de
      *  mycelium, terre qui creve (impact : il jaillit dessous), filaments luisants au sol. */
     public static final int MYC_RACINES = 9, MYC_VESSE = 10, MYC_NUAGE = 11, MYC_ONDE = 12, MYC_TERTRE = 13, MYC_FILAMENTS = 14;
+    /** Aspects de Ronceraine : ronces qui jaillissent en cercle (impact, enserrent), cosse de graines (impact), roncier au sol
+     *  (flaque), essaim qui pourchasse (flaque mobile), petales tranchants (impact), liane qui fuse (visuel, rayon = longueur),
+     *  rayon de soleil (visuel), eclosion solaire (onde). */
+    public static final int RON_RONCES = 15, RON_COSSE = 16, RON_RONCIER = 17, RON_ESSAIM = 18, RON_PETALES = 19, RON_LIANE = 20,
+            RON_RAYON = 21, RON_ECLOSION = 22;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);
@@ -191,6 +196,7 @@ public class DungeonHazardEntity extends Entity {
                         hurt(e, damageMult);
                         e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 1), this);
                         if (style() == MYC_NUAGE) e.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0), this);
+                        if (style() == RON_ESSAIM) e.addEffect(new MobEffectInstance(MobEffects.POISON, 40, 0), this);
                     }
                 }
             }

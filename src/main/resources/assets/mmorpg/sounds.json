@@ -5449,6 +5449,183 @@
       }
     ]
   },
+  "ronceraine.eveil": {
+    "subtitle": "subtitles.mmorpg.ronceraine.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/eveil"
+      }
+    ]
+  },
+  "ronceraine.cri": {
+    "subtitle": "subtitles.mmorpg.ronceraine.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/cri1"
+      },
+      {
+        "name": "mmorpg:ronceraine/cri2"
+      }
+    ]
+  },
+  "ronceraine.rugissement": {
+    "subtitle": "subtitles.mmorpg.ronceraine.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/rugissement1"
+      },
+      {
+        "name": "mmorpg:ronceraine/rugissement2"
+      }
+    ]
+  },
+  "ronceraine.fouet": {
+    "subtitle": "subtitles.mmorpg.ronceraine.fouet",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/fouet"
+      }
+    ]
+  },
+  "ronceraine.etreinte": {
+    "subtitle": "subtitles.mmorpg.ronceraine.etreinte",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/etreinte"
+      }
+    ]
+  },
+  "ronceraine.ronce": {
+    "subtitle": "subtitles.mmorpg.ronceraine.ronce",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/ronce1"
+      },
+      {
+        "name": "mmorpg:ronceraine/ronce2"
+      },
+      {
+        "name": "mmorpg:ronceraine/ronce3"
+      }
+    ]
+  },
+  "ronceraine.graines": {
+    "subtitle": "subtitles.mmorpg.ronceraine.graines",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/graines"
+      }
+    ]
+  },
+  "ronceraine.cosse": {
+    "subtitle": "subtitles.mmorpg.ronceraine.cosse",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/cosse1"
+      },
+      {
+        "name": "mmorpg:ronceraine/cosse2"
+      },
+      {
+        "name": "mmorpg:ronceraine/cosse3"
+      }
+    ]
+  },
+  "ronceraine.essaim": {
+    "subtitle": "subtitles.mmorpg.ronceraine.essaim",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/essaim"
+      }
+    ]
+  },
+  "ronceraine.bourdon": {
+    "subtitle": "subtitles.mmorpg.ronceraine.bourdon",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/bourdon1"
+      },
+      {
+        "name": "mmorpg:ronceraine/bourdon2"
+      }
+    ]
+  },
+  "ronceraine.petales": {
+    "subtitle": "subtitles.mmorpg.ronceraine.petales",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/petales"
+      }
+    ]
+  },
+  "ronceraine.saisie": {
+    "subtitle": "subtitles.mmorpg.ronceraine.saisie",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/saisie"
+      }
+    ]
+  },
+  "ronceraine.communion": {
+    "subtitle": "subtitles.mmorpg.ronceraine.communion",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/communion"
+      }
+    ]
+  },
+  "ronceraine.lys_brise": {
+    "subtitle": "subtitles.mmorpg.ronceraine.lys_brise",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/lys_brise"
+      }
+    ]
+  },
+  "ronceraine.eclosion": {
+    "subtitle": "subtitles.mmorpg.ronceraine.eclosion",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/eclosion"
+      }
+    ]
+  },
+  "ronceraine.pas": {
+    "subtitle": "subtitles.mmorpg.ronceraine.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/pas1"
+      },
+      {
+        "name": "mmorpg:ronceraine/pas2"
+      },
+      {
+        "name": "mmorpg:ronceraine/pas3"
+      },
+      {
+        "name": "mmorpg:ronceraine/pas4"
+      }
+    ]
+  },
+  "ronceraine.mort": {
+    "subtitle": "subtitles.mmorpg.ronceraine.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/mort"
+      }
+    ]
+  },
+  "ronceraine.ambiance": {
+    "subtitle": "subtitles.mmorpg.ronceraine.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceraine/ambiance1"
+      },
+      {
+        "name": "mmorpg:ronceraine/ambiance2"
+      }
+    ]
+  },
   "lanterneux.flotte": {
     "subtitle": "subtitles.mmorpg.lanterneux.flotte",
     "sounds": [

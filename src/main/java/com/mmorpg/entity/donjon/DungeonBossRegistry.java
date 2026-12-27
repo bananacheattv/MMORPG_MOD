@@ -50,6 +50,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_SPORE =
             ENTITIES.registerEntityType("bulbe_spore", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.3F, 2.4F).clientTrackingRange(16).fireImmune().noSave());
+    /** Lys solaire (Ronceraine) : meme comportement, autre modele ; se referme par moments. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_LILY =
+            ENTITIES.registerEntityType("lys_solaire", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 2.7F).clientTrackingRange(16).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -126,11 +130,34 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_DEATH = sound("mycorhize.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_AMBIENT = sound("mycorhize.ambiance");
     public static final DeferredItem<SpawnEggItem> MYCORHIZE_EGG = ITEMS.registerItem("mycorhize_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MYCORHIZE.get())));
+    // ---------------------------------------------------------------------------------------------- Ronceraine (Jardins Suspendus)
+    public static final DeferredHolder<EntityType<?>, EntityType<RonceraineEntity>> RONCERAINE =
+            ENTITIES.registerEntityType("ronceraine", RonceraineEntity::new, MobCategory.MONSTER, b -> b.sized(1.9F, 4.4F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_WAKE = sound("ronceraine.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_HISS = sound("ronceraine.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_SHRIEK = sound("ronceraine.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_WHIP = sound("ronceraine.fouet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_GRASP = sound("ronceraine.etreinte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_THORN = sound("ronceraine.ronce");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_SEEDS = sound("ronceraine.graines");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_POD = sound("ronceraine.cosse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_SWARM = sound("ronceraine.essaim");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_BUZZ = sound("ronceraine.bourdon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_PETALS = sound("ronceraine.petales");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_GRAB = sound("ronceraine.saisie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_COMMUNION = sound("ronceraine.communion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_LILY_BREAK = sound("ronceraine.lys_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_BLOOM = sound("ronceraine.eclosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_STEP = sound("ronceraine.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_DEATH = sound("ronceraine.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_AMBIENT = sound("ronceraine.ambiance");
+    public static final DeferredItem<SpawnEggItem> RONCERAINE_EGG = ITEMS.registerItem("ronceraine_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(RONCERAINE.get())));
 
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
         ModEntities.SPAWNABLE.put("mycorhize", MYCORHIZE);
+        ModEntities.SPAWNABLE.put("ronceraine", RONCERAINE);
     }
 
     private DungeonBossRegistry() {
@@ -190,6 +217,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 11)
                 .build());
+        event.put(RONCERAINE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1800)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 12)
+                .build());
+        event.put(WEAK_POINT_LILY.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_SPORE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -209,6 +247,7 @@ public final class DungeonBossRegistry {
             event.accept(GEODRAX_EGG.get());
             event.accept(MORVRAN_EGG.get());
             event.accept(MYCORHIZE_EGG.get());
+            event.accept(RONCERAINE_EGG.get());
         }
     }
 }

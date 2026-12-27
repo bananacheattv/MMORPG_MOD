@@ -24,6 +24,7 @@ public final class DungeonBossClient {
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT.get(), DungeonWeakPointRenderer::geode);
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_BELL.get(), DungeonWeakPointRenderer::bell);
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_SPORE.get(), DungeonWeakPointRenderer::spore);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_LILY.get(), DungeonWeakPointRenderer::lily);
         event.registerEntityRenderer(DungeonBossRegistry.GEODRAX.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(GeodraxModel.LAYER), GeodraxModel.animations(), GeodraxAnims.LENGTH_TICKS,
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
@@ -38,6 +39,11 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "mycorhize", com.mmorpg.entity.donjon.MycorhizeAnims.COUNT, com.mmorpg.entity.donjon.MycorhizeEntity.RENDER_SCALE, 1.5F, 72,
                 com.mmorpg.entity.donjon.MycorhizeEntity.GLOW));
+        event.registerEntityRenderer(DungeonBossRegistry.RONCERAINE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(RonceraineModel.LAYER), RonceraineModel.animations(), com.mmorpg.entity.donjon.RonceraineAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "ronceraine", com.mmorpg.entity.donjon.RonceraineAnims.COUNT, com.mmorpg.entity.donjon.RonceraineEntity.RENDER_SCALE, 1.4F, 72,
+                com.mmorpg.entity.donjon.RonceraineEntity.POLLEN));
     }
 
     @SubscribeEvent
@@ -48,6 +54,8 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(ClocheBrumeModel.LAYER, ClocheBrumeModel::createBodyLayer);
         event.registerLayerDefinition(MycorhizeModel.LAYER, MycorhizeModel::createBodyLayer);
         event.registerLayerDefinition(BulbeSporeModel.LAYER, BulbeSporeModel::createBodyLayer);
+        event.registerLayerDefinition(RonceraineModel.LAYER, RonceraineModel::createBodyLayer);
+        event.registerLayerDefinition(LysSolaireModel.LAYER, LysSolaireModel::createBodyLayer);
     }
 
     @SubscribeEvent

@@ -32,6 +32,7 @@ public final class BossBarStyles {
         put("geodrax", 0xFFE7C4FF, 0xFFC7A6E8, 0xFFF6E6FF, 0xFFC98CFF, 0xFFB25CFF);
         put("morvran", 0xFFC8FFF6, 0xFFA8D8D0, 0xFFE8FFFA, 0xFF5CDCDA, 0xFF21AAB0);
         put("mycorhize", 0xFFDCFF9A, 0xFFB4D890, 0xFFF0FFD8, 0xFF7EC832, 0xFF9050C0);
+        put("ronceraine", 0xFFFFC0C8, 0xFFE0A0A8, 0xFFFFF0D0, 0xFFC83652, 0xFF5AA444);
         // boss de famille gardes pour leur donjon
         put("gobelin_chef_de_guerre", 0xFFB8E070, 0xFFD8C890, 0xFFF0F0B0, 0xFFE0B040, 0xFF90D040);
         put("pharaos", 0xFFFFD86A, 0xFFE8D2A0, 0xFFFFF0C0, 0xFF5AD0E0, 0xFFE0B040);

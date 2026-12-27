@@ -154,7 +154,7 @@ public final class DefaultMobs {
         archonte.abilities.put("leashRadius", 18.0);
         m.put("nihilarque", archonte);
         // Geodrax, le Coeur de la Geode : boss de la Mine d'Amethyste (chant de la geode : cristaux resonnants a briser)
-        MobConfig geode = boss(8, 1900, 240, 13, 3.4, 2.4, 0.24, 1.0);
+        MobConfig geode = boss(5, 1900, 240, 13, 3.4, 2.4, 0.24, 1.0);
         geode.displayName = "Géodrax, le Cœur de la Géode";
         drop(geode, "gemme_brute", 1.0, 2, 4);
         drop(geode, "cristal_arcanique", 0.5, 1, 2);
@@ -163,7 +163,7 @@ public final class DefaultMobs {
         geode.abilities.put("leashRadius", 16.0);
         m.put("geodrax", geode);
         // Morvran, le Capitaine Noye : boss du Galion des Brumes (appel des noyes : cloches de brume a briser)
-        MobConfig capitaine = boss(20, 2200, 280, 17, 3.9, 2.8, 0.25, 1.0);
+        MobConfig capitaine = boss(15, 2200, 280, 17, 3.9, 2.8, 0.25, 1.0);
         capitaine.displayName = "Morvran, le Capitaine Noyé";
         drop(capitaine, "cristal_arcanique", 0.7, 1, 2);
         drop(capitaine, "piece_or", 1.0, 30, 60);
@@ -171,13 +171,21 @@ public final class DefaultMobs {
         capitaine.abilities.put("leashRadius", 16.0);
         m.put("morvran", capitaine);
         // Mycorhize, le Coeur du Mycelium : boss de la Grotte Mycelienne (floraison : bulbes a spores a briser)
-        MobConfig mycelium = boss(22, 2300, 290, 18, 4.0, 2.9, 0.23, 1.0);
+        MobConfig mycelium = boss(20, 2300, 290, 18, 4.0, 2.9, 0.23, 1.0);
         mycelium.displayName = "Mycorhize, le Cœur du Mycélium";
         drop(mycelium, "cristal_arcanique", 0.7, 1, 2);
         drop(mycelium, "piece_or", 1.0, 32, 64);
         drop(mycelium, "pierre_amelioration", 1.0, 2, 4);
         mycelium.abilities.put("leashRadius", 16.0);
         m.put("mycorhize", mycelium);
+        // Ronceraine, la Reine des Ronces : boss des Jardins Suspendus (communion solaire : lys solaires a briser)
+        MobConfig reine = boss(25, 2500, 310, 19, 4.1, 3.0, 0.25, 1.0);
+        reine.displayName = "Ronceraine, la Reine des Ronces";
+        drop(reine, "cristal_arcanique", 0.75, 1, 2);
+        drop(reine, "piece_or", 1.0, 36, 70);
+        drop(reine, "pierre_amelioration", 1.0, 2, 4);
+        reine.abilities.put("leashRadius", 17.0);
+        m.put("ronceraine", reine);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

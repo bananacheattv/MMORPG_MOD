@@ -6,6 +6,7 @@ import com.mmorpg.entity.donjon.DungeonHazardEntity;
 import com.mmorpg.entity.donjon.GeodraxEntity;
 import com.mmorpg.entity.donjon.MorvranEntity;
 import com.mmorpg.entity.donjon.MycorhizeEntity;
+import com.mmorpg.entity.donjon.RonceraineEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -38,6 +39,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
     private static final Identifier MYC_ROOT = tex("mycorhize/racine"), MYC_PUFF = tex("mycorhize/vesse"), MYC_TARGET = tex("mycorhize/cercle_spore"),
             MYC_CLOUD = tex("mycorhize/nuage"), MYC_PULSE = tex("mycorhize/onde"), MYC_THREADS = tex("mycorhize/filaments"),
             MYC_EARTH = tex("mycorhize/terre");
+    private static final Identifier RON_THORN = tex("ronceraine/ronce"), RON_TARGET = tex("ronceraine/cercle_epines"), RON_POD = tex("ronceraine/cosse"),
+            RON_BRAMBLE = tex("ronceraine/roncier"), RON_PETAL = tex("ronceraine/petale"), RON_PETAL_RING = tex("ronceraine/cercle_petales"),
+            RON_BEE = tex("ronceraine/abeille"), RON_BEAM = tex("ronceraine/rayon"), RON_BLOOM = tex("ronceraine/eclosion");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -93,6 +97,14 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.MYC_ONDE -> pulse(s, ps, out);
             case DungeonHazardEntity.MYC_TERTRE -> mound(s, ps, out);
             case DungeonHazardEntity.MYC_FILAMENTS -> threads(s, ps, out);
+            case DungeonHazardEntity.RON_RONCES -> brambleRing(s, ps, out);
+            case DungeonHazardEntity.RON_COSSE -> seedPod(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.RON_RONCIER -> thicket(s, ps, out);
+            case DungeonHazardEntity.RON_ESSAIM -> swarm(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.RON_PETALES -> petalBlades(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.RON_LIANE -> vineLash(s, ps, out);
+            case DungeonHazardEntity.RON_RAYON -> sunbeam(s, ps, out);
+            case DungeonHazardEntity.RON_ECLOSION -> solarBloom(s, ps, out);
             default -> {
             }
         }
@@ -470,5 +482,213 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             FxDraw.ground(b, p, 0, 0.042F, 0, s.radius * open, rot, FxDraw.col(MycorhizeEntity.GLOW, 0.75F * beat * fade));
             FxDraw.ground(b, p, 0, 0.044F, 0, s.radius * open * 0.7F, rot + 1.9F, FxDraw.col(MycorhizeEntity.PALE, 0.35F * beat * fade));
         });
+    }
+
+    // ---------------------------------------------------------------------------------------------- Ronceraine
+
+    /** Etreinte : cercle d'epines qui tourne et clignote ; a la frappe, une couronne de ronces jaillit tout autour (penchees vers
+     *  l'interieur), le roncier tapisse le sol, puis tout rentre. Rayon 2,2 sans annonce (VISUAL) : jaillit tout de suite. */
+    private void brambleRing(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(RON_TARGET), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(RonceraineEntity.LEAF, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.55F * warn), -t * 0.05F, FxDraw.col(RonceraineEntity.POLLEN, 0.3F * warn));
+            });
+            return;
+        }
+        float up = t - d, fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        float k = up < 3 ? FxDraw.ease(up / 3.0F) * 1.12F : up < 5 ? 1.12F - 0.06F * (up - 3) : 1.0F;
+        k *= fade;
+        float kk = k;
+        Random rnd = new Random(s.seed * 31L);
+        int n = Math.max(10, (int) (r * 6));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_BRAMBLE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.035F, 0, r * 1.05F * Math.min(1.0F, up / 3.0F + 0.3F), (s.seed % 9) * 0.7F, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float a = Mth.TWO_PI * i / n + rnd.nextFloat() * 0.3F, rr = r * (0.82F + rnd.nextFloat() * 0.25F);
+                float x = Mth.cos(a) * rr, z = Mth.sin(a) * rr;
+                float hgt = (1.4F + rnd.nextFloat() * 1.1F) * kk, w = 0.28F + rnd.nextFloat() * 0.12F;
+                // penchee vers le centre : le sommet se rapproche de l'axe
+                FxDraw.quad(b, p, new Vector3f(x - Mth.sin(a) * w, -0.1F, z + Mth.cos(a) * w), new Vector3f(x + Mth.sin(a) * w, -0.1F, z - Mth.cos(a) * w),
+                        new Vector3f(x * 0.6F + Mth.sin(a) * w * 0.3F, hgt, z * 0.6F - Mth.cos(a) * w * 0.3F),
+                        new Vector3f(x * 0.6F - Mth.sin(a) * w * 0.3F, hgt, z * 0.6F + Mth.cos(a) * w * 0.3F), 0, 0, 1, 1, 0xFFFFFFFF);
+                if (i % 2 == 0) crossed(b, p, x * 1.1F, z * 1.1F, -0.1F, hgt * 0.6F, w * 0.8F, a, -0.3F * kk, 0xFFFFFFFF);
+            }
+        });
+        float flash = Mth.clamp(1.0F - up / 8.0F, 0.0F, 1.0F);
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.4F, 0, FxDraw.col(RonceraineEntity.LEAF, 0.5F * flash)));
+    }
+
+    /** Cosse de graines : cercle d'epines dore qui clignote, ombre qui grossit ; la cosse tombe en cloche en tournoyant les 14
+     *  derniers ticks, puis eclate (eclair dore, debris de feuilles). */
+    private void seedPod(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(RON_TARGET), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * open, -t * 0.04F, FxDraw.col(RonceraineEntity.POLLEN, (0.4F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fly = d - 14;
+            if (t >= fly) {
+                float k = Mth.clamp((t - fly) / 14.0F, 0.0F, 1.0F);
+                float rot = (s.seed % 8) * 0.785F;
+                float dx = Mth.cos(rot) * 6.0F * (1 - k), dz = Mth.sin(rot) * 6.0F * (1 - k);
+                float y = 0.35F + 8.8F * Mth.sin((1 - k) * Mth.PI * 0.5F) * (1 - k);
+                out.submitCustomGeometry(ps, FxDraw.translucent(RON_PETAL), (p, b) -> {
+                    for (int i = 1; i <= 3; i++) {
+                        float k2 = Math.max(0.0F, k - 0.06F * i);
+                        float px = Mth.cos(rot) * 6.0F * (1 - k2), pz = Mth.sin(rot) * 6.0F * (1 - k2);
+                        float py = 0.35F + 8.8F * Mth.sin((1 - k2) * Mth.PI * 0.5F) * (1 - k2);
+                        FxDraw.billboard(b, p, cam, px, py, pz, 0.22F, t * 0.3F + i * 2, FxDraw.colA(0xFFFFFF, 0.7F / i));
+                    }
+                });
+                out.submitCustomGeometry(ps, FxDraw.translucent(RON_POD), (p, b) -> FxDraw.billboard(b, p, cam, dx, y, dz, 0.55F, t * 0.35F, 0xFFFFFFFF));
+            }
+        } else {
+            float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(RonceraineEntity.POLLEN, 0.75F * flash)));
+            Random rnd = new Random(s.seed * 7L);
+            out.submitCustomGeometry(ps, FxDraw.translucent(RON_POD), (p, b) -> {
+                for (int i = 0; i < 5; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * 0.9F * FxDraw.ease(k);
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.3F + Mth.sin(k * Mth.PI) * 1.0F, Mth.sin(a) * rr, 0.25F * (1 - k * 0.5F), a + t * 0.3F,
+                            FxDraw.colA(0xFFFFFF, flash));
+                }
+            });
+        }
+    }
+
+    /** Roncier : enchevetrement de ronces qui s'etend au sol, quelques tiges dressees qui frissonnent, puis se resorbe. */
+    private void thicket(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        float r = s.radius * open, rot = (s.seed % 11) * 0.57F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_BRAMBLE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.033F + (s.seed % 5) * 0.002F, 0, r * 0.7F, rot + 1.7F, FxDraw.colA(0xFFFFFF, 0.8F * fade));
+        });
+        Random rnd = new Random(s.seed * 13L);
+        int n = Math.max(3, (int) (s.radius * 2.2F));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, rr = (float) Math.sqrt(rnd.nextFloat()) * r * 0.85F;
+                float hgt = (0.5F + rnd.nextFloat() * 0.6F) * open * fade, sway = 0.12F * Mth.sin(t * 0.15F + i);
+                crossed(b, p, Mth.cos(a) * rr, Mth.sin(a) * rr, -0.05F, hgt, 0.18F, a, sway, 0xFFFFFFFF);
+            }
+        });
+    }
+
+    /** Essaim : nuee d'abeilles qui tourbillonne en boule (chacune son orbite), ombre et voile sombre au sol. */
+    private void swarm(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.2F * open, 0, FxDraw.colA(0x000000, 0.45F * fade)));
+        Random rnd = new Random(s.seed * 17L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_BEE), (p, b) -> {
+            for (int i = 0; i < 34; i++) {
+                float sp = 0.18F + rnd.nextFloat() * 0.25F, ph = rnd.nextFloat() * Mth.TWO_PI, tilt = rnd.nextFloat() * 1.2F - 0.6F;
+                float rr = r * (0.35F + rnd.nextFloat() * 0.75F) * open, hy = 1.0F + rnd.nextFloat() * 1.2F;
+                float a = ph + t * sp * (i % 2 == 0 ? 1 : -1);
+                float x = Mth.cos(a) * rr, z = Mth.sin(a) * rr, y = hy + Mth.sin(a * 2 + tilt) * 0.4F + Mth.sin(t * 0.9F + i) * 0.06F;
+                FxDraw.billboard(b, p, cam, x, y, z, 0.13F, 0, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 1.5F, 0, r * 1.1F * open, t * 0.02F, FxDraw.colA(0x2A1C08, 0.22F * fade)));
+    }
+
+    /** Petales tranchants : cercle de petales qui s'allume, petales qui tombent en spirale ; a la frappe, eclair rose et gerbe de
+     *  petales qui partent en tournoyant. */
+    private void petalBlades(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        Random rnd = new Random(s.seed * 5L);
+        if (t < d) {
+            float warn = Mth.clamp(t / d, 0.0F, 1.0F), open = FxDraw.ease(Mth.clamp(t / 5.0F, 0.0F, 1.0F));
+            out.submitCustomGeometry(ps, FxDraw.additive(RON_PETAL_RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, r * open, t * 0.08F, FxDraw.col(RonceraineEntity.ROSE, 0.4F + 0.55F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(RON_PETAL), (p, b) -> {
+                for (int i = 0; i < 5; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.2F, rr = r * 0.6F * (1 - warn * 0.5F);
+                    float y = 3.5F * (1 - warn) + 0.3F + rnd.nextFloat() * 0.6F;
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, y, Mth.sin(a) * rr, 0.2F, a + t * 0.4F, FxDraw.colA(0xFFFFFF, 0.9F));
+                }
+            });
+        } else {
+            float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 0.6F * k), (s.seed % 6) * 1.04F, FxDraw.col(RonceraineEntity.PINK, 0.9F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.3F, 0, FxDraw.col(RonceraineEntity.ROSE, 0.6F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(RON_PETAL), (p, b) -> {
+                for (int i = 0; i < 10; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * (0.3F + 1.2F * FxDraw.ease(k)) * (0.5F + rnd.nextFloat() * 0.5F);
+                    float y = 0.3F + Mth.sin(k * Mth.PI) * (0.6F + rnd.nextFloat() * 0.8F);
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, y, Mth.sin(a) * rr, 0.22F, a + t * 0.6F, FxDraw.colA(0xFFFFFF, flash));
+                }
+            });
+        }
+    }
+
+    /** Liane de la serre : une ronce fuse au ras du sol jusqu'au bout (rayon = longueur), puis se retracte. */
+    private void vineLash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        float ext = t < 5 ? FxDraw.ease(t / 5.0F) : t < 12 ? 1.0F : Mth.clamp(1.0F - (t - 12) / 10.0F, 0.0F, 1.0F);
+        float len = s.radius * ext;
+        int n = Math.max(1, (int) (len / 0.6F));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float d0 = 0.8F + i * 0.6F, d1 = d0 + 0.75F, y = 1.0F - 0.6F * (d0 / Math.max(1.0F, s.radius)) + 0.12F * Mth.sin(i * 1.3F + t);
+                float w = 0.16F;
+                // segment couche a l'horizontale (deux plans croises), la pointe vers le bout
+                FxDraw.quad(b, p, new Vector3f(dx * d0 - dz * w, y, dz * d0 + dx * w), new Vector3f(dx * d0 + dz * w, y, dz * d0 - dx * w),
+                        new Vector3f(dx * d1 + dz * w, y, dz * d1 - dx * w), new Vector3f(dx * d1 - dz * w, y, dz * d1 + dx * w), 0, 0, 1, 1, 0xFFFFFFFF);
+                FxDraw.quad(b, p, new Vector3f(dx * d0, y - w, dz * d0), new Vector3f(dx * d0, y + w, dz * d0),
+                        new Vector3f(dx * d1, y + w, dz * d1), new Vector3f(dx * d1, y - w, dz * d1), 0, 0, 1, 1, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, dx * len, 0.06F, dz * len, 1.0F, 0, FxDraw.col(RonceraineEntity.LEAF, 0.5F * ext)));
+    }
+
+    /** Rayon de soleil : colonne doree qui tombe du ciel sur la reine, coeur blanc qui palpite, halo au sol. */
+    private void sunbeam(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 16.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.85F + 0.15F * Mth.sin(t * 0.18F);
+        out.submitCustomGeometry(ps, FxDraw.additive(RON_BEAM), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r, 40.0F, 20, t * 0.004F, FxDraw.col(RonceraineEntity.SUN, 0.55F * beat * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.45F, 40.0F, 14, -t * 0.006F, FxDraw.col(0xFFFFFF, 0.5F * beat * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 2.6F, 0, FxDraw.col(RonceraineEntity.SUN, 0.5F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.2F, 0, FxDraw.col(0xFFFFFF, 0.35F * beat * fade));
+        });
+    }
+
+    /** Eclosion solaire : anneau de lumiere doree qui court au ras du sol (le sauter), rideau lumineux, eclair au centre. */
+    private void solarBloom(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(RON_BLOOM), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.01F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, 0.9F, Math.max(24, (int) (r * 6)), -t * 0.05F, FxDraw.col(RonceraineEntity.SUN, 0.75F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.92F, 0.45F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(RonceraineEntity.PINK, 0.3F * fade));
+        });
+        if (t < 10) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 5.0F, 0, FxDraw.col(0xFFFFFF, 0.8F * (1 - t / 10.0F))));
     }
 }

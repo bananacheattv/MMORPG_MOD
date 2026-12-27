@@ -165,6 +165,60 @@ public final class DungeonBossFx {
                     level.addParticle(p(GLINT, MycorhizeEntity.GLOW), h.getX() + Math.cos(a) * k, h.getY() + 0.1, h.getZ() + Math.sin(a) * k, 0, 0.02, 0);
                 }
             }
+            case DungeonHazardEntity.RON_RONCES -> {
+                // annonce : feuilles qui tremblent dans le cercle ; a la frappe : eclats de ronce
+                if (t < d && r.nextInt(3) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    level.addParticle(p(SHARD, RonceraineEntity.LEAF), h.getX() + Math.cos(a) * rad, h.getY() + 0.1, h.getZ() + Math.sin(a) * rad, 0, 0.08, 0);
+                }
+                if (t >= d && t < d + 5) {
+                    for (int i = 0; i < 4; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, k = rad * (0.6 + r.nextDouble() * 0.4);
+                        level.addParticle(p(SHARD, RonceraineEntity.THORN), h.getX() + Math.cos(a) * k, h.getY() + 0.4, h.getZ() + Math.sin(a) * k, 0, 0.18, 0);
+                    }
+                }
+            }
+            case DungeonHazardEntity.RON_COSSE -> {
+                if (t < d && r.nextInt(4) == 0) {
+                    level.addParticle(p(GLINT, RonceraineEntity.POLLEN), h.getX() + j(r, rad * 1.4), h.getY() + 0.1, h.getZ() + j(r, rad * 1.4), 0, 0.02, 0);
+                }
+            }
+            case DungeonHazardEntity.RON_RONCIER -> {
+                if (t < h.life() - 10 && r.nextInt(8) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                    level.addParticle(p(SHARD, RonceraineEntity.LEAF), h.getX() + Math.cos(a) * k, h.getY() + 0.3, h.getZ() + Math.sin(a) * k, 0, 0.04, 0);
+                }
+            }
+            case DungeonHazardEntity.RON_ESSAIM -> {
+                // l'essaim : nuee sombre et pollen dore qui tournoient
+                for (int i = 0; i < 2; i++) {
+                    double a = r.nextDouble() * Math.PI * 2, k = r.nextDouble() * rad;
+                    level.addParticle(p(DUST, 0x1A1004), h.getX() + Math.cos(a) * k, h.getY() + 0.5 + r.nextDouble() * 1.6, h.getZ() + Math.sin(a) * k,
+                            j(r, 0.08), j(r, 0.04), j(r, 0.08));
+                }
+                if (r.nextInt(2) == 0) level.addParticle(p(GLINT, RonceraineEntity.POLLEN), h.getX() + j(r, rad * 1.6), h.getY() + 0.6 + r.nextDouble() * 1.4,
+                        h.getZ() + j(r, rad * 1.6), 0, 0.01, 0);
+            }
+            case DungeonHazardEntity.RON_PETALES -> {
+                if (t < d && r.nextInt(2) == 0) {
+                    level.addParticle(p(SHARD, RonceraineEntity.ROSE), h.getX() + j(r, rad), h.getY() + 2.5 + r.nextDouble(), h.getZ() + j(r, rad), 0, -0.1, 0);
+                }
+            }
+            case DungeonHazardEntity.RON_RAYON -> {
+                if (r.nextInt(2) == 0) {
+                    level.addParticle(p(GLINT, RonceraineEntity.SUN), h.getX() + j(r, rad * 1.4), h.getY() + r.nextDouble() * 9, h.getZ() + j(r, rad * 1.4), 0, -0.04, 0);
+                }
+            }
+            case DungeonHazardEntity.RON_ECLOSION -> {
+                if (t <= d) {
+                    double rr = rad * t / (double) Math.max(1, d);
+                    for (int i = 0; i < 3; i++) {
+                        double a = r.nextDouble() * Math.PI * 2;
+                        level.addParticle(p(SPARK, RonceraineEntity.SUN), h.getX() + Math.cos(a) * rr, h.getY() + 0.3 + r.nextDouble() * 0.5,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.01, 0);
+                    }
+                }
+            }
             default -> {
             }
         }
@@ -230,6 +284,47 @@ public final class DungeonBossFx {
                 Vec3 c = m.sac(1.0F, s);
                 level.addParticle(p(DUST, MycorhizeEntity.SPORE), c.x + j(r, 0.3), c.y + 0.2, c.z + j(r, 0.3), 0, 0.03, 0);
             }
+        }
+    }
+
+    static void ronceraineTick(RonceraineEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // elle se fane : petales qui tombent, feuilles mortes, le pollen s'eteint
+            if (t % 2 == 0) {
+                Vec3 c = m.crown(1.0F);
+                level.addParticle(p(SHARD, RonceraineEntity.ROSE), c.x + j(r, 1.6), c.y + j(r, 0.6), c.z + j(r, 1.6), 0, -0.05, 0);
+                level.addParticle(p(SHARD, 0x6E5A2A), m.getX() + j(r, 2.0), m.getY() + 0.5 + r.nextDouble() * 2.5, m.getZ() + j(r, 2.0), 0, -0.03, 0);
+            }
+            return;
+        }
+        // pollen qui s'echappe de la rose, abeilles autour de la ruche, petales qui tombent parfois, feuilles a ses pieds
+        if (t % 4 == 0) {
+            Vec3 c = m.crown(1.0F);
+            level.addParticle(p(GLINT, RonceraineEntity.POLLEN), c.x + j(r, 0.6), c.y + 0.2, c.z + j(r, 0.6), 0, 0.02, 0);
+        }
+        if (t % 5 == 0) {
+            Vec3 c = m.hive(1.0F);
+            double a = t * 0.4;
+            level.addParticle(p(DUST, 0x1A1004), c.x + Math.cos(a) * 0.5, c.y + j(r, 0.4), c.z + Math.sin(a) * 0.5, 0, 0, 0);
+        }
+        if (t % 23 == 0) {
+            Vec3 c = m.crown(1.0F);
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES, c.x + j(r, 1.4), c.y, c.z + j(r, 1.4), 0, 0, 0);
+        }
+        if (m.communing() && t % 2 == 0) {
+            double a = t * 0.21 + r.nextDouble() * 0.3, rr = 1.8;
+            level.addParticle(p(GLINT, RonceraineEntity.SUN), m.getX() + Math.cos(a) * rr, m.getY() + 0.3 + r.nextDouble() * 4, m.getZ() + Math.sin(a) * rr, 0, 0.03, 0);
+        }
+        if (m.clientAttack() == RonceraineAnims.PETALES && t % 1 == 0) {
+            Vec3 c = m.crown(1.0F);
+            level.addParticle(p(SHARD, RonceraineEntity.ROSE), c.x + j(r, 1.2), c.y, c.z + j(r, 1.2), j(r, 0.3), 0.05, j(r, 0.3));
+        }
+        if (m.clientAttack() == RonceraineAnims.ESSAIM && t % 2 == 0) {
+            Vec3 c = m.hive(1.0F);
+            level.addParticle(p(GLINT, RonceraineEntity.POLLEN), c.x, c.y, c.z, j(r, 0.2), 0.03, j(r, 0.2));
         }
     }
 

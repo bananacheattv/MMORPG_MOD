@@ -42,6 +42,8 @@ THEMES = {
                     orn='cordage', portrait=('boss_donjons', 'morvran', 340, 6, 3.4, (0.5, 0.2, 0.62)), sky='#0a2a30'),
     'mycorhize': dict(rim=('#140e0a', '#3c2a1a', '#6a5a44', '#c8e070'), gem='#a2e44e', plate='#0a0e0c', bar=('#28480c', '#6abb2c', '#dcff9a'),
                       orn='champignons', portrait=('boss_donjons', 'mycorhize', 340, 2, 3.0, (0.5, 0.25, 0.74)), sky='#1a1030'),
+    'ronceraine': dict(rim=('#0e120a', '#2c3a1a', '#5a6e34', '#d8e8a0'), gem='#e66a7e', plate='#0c0a08', bar=('#560c1e', '#c83652', '#ffb8c0'),
+                       orn='ronces', portrait=('boss_donjons', 'ronceraine', 340, 2, 3.0, (0.5, 0.2, 0.62)), sky='#1c2a14'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
                                    bar=('#2e4a0e', '#6aa020', '#c8f070'), orn='rivets',
                                    portrait=('famille_gobelin', 'gobelin_chef_de_guerre', 340, 4, 8.0, (0.55, 0.2, 0.45)), sky='#1c2a10'),
@@ -266,6 +268,41 @@ def ornament(im, th, rim, gem, rnd):
             pts = [(x + math.sin(t * 2.0 + k) * 1.6, 103 + t * ln) for t in [i / 8 for i in range(9)]]
             d.line([(S(px), S(py)) for px, py in pts], fill=thread, width=S(1))
             d.ellipse([S(pts[-1][0] - 1.4), S(pts[-1][1] - 1.4), S(pts[-1][0] + 1.4), S(pts[-1][1] + 1.4)], fill=gem[:3] + (200,))
+    elif o == 'ronces':
+        # tige de ronce qui serpente le long des deux bords, epines rouge sombre, feuilles, petites roses ; grande rose au bout
+        vine, vine_d, vine_l = hexc('#3a4c22'), hexc('#141c0c'), hexc('#839645')
+        leaf, leaf_d = hexc('#357a32'), hexc('#143018')
+        rose, rose_d, rose_l = hexc('#a41f3c'), hexc('#3a0814'), hexc('#e66a7e')
+        thorn = hexc('#2a1610')
+        for y0, ph in ((10, 0.0), (100, 1.7)):
+            pts = [(x, y0 + 2.6 * math.sin(x / 23.0 + ph)) for x in range(104, 588, 4)]
+            d.line([(S(x), S(y)) for x, y in pts], fill=vine_d, width=S(4.2))
+            d.line([(S(x), S(y)) for x, y in pts], fill=vine, width=S(2.6))
+            d.line([(S(x), S(y - 0.8)) for x, y in pts], fill=vine_l, width=S(0.8))
+            for i in range(3, len(pts) - 1, 4):
+                x, y = pts[i]
+                sgn = 1 if (i // 4) % 2 else -1
+                d.polygon([(S(x - 1.4), S(y)), (S(x + 1.4), S(y)), (S(x + 0.6), S(y + sgn * 4.2))], fill=thorn)
+            for k in range(6):
+                x = 140 + k * 76 + rnd.uniform(-10, 10)
+                y = y0 + 2.6 * math.sin(x / 23.0 + ph)
+                sgn = -1 if y0 < 50 else 1
+                d.ellipse([S(x - 5), S(y + sgn * 1 - 2.2), S(x + 5), S(y + sgn * 1 + 2.2)], fill=leaf, outline=leaf_d)
+                d.line([(S(x - 4), S(y + sgn)), (S(x + 4), S(y + sgn))], fill=vine_l, width=S(0.7))
+        for (x, y, r) in ((230, 10, 5.5), (400, 100, 5.0), (520, 10, 4.5)):
+            for k in range(5):
+                a = k * 72 + 18
+                px, py = x + math.cos(math.radians(a)) * r * 0.55, y + math.sin(math.radians(a)) * r * 0.55
+                d.ellipse([S(px - r * 0.6), S(py - r * 0.6), S(px + r * 0.6), S(py + r * 0.6)], fill=rose, outline=rose_d)
+            d.ellipse([S(x - r * 0.45), S(y - r * 0.45), S(x + r * 0.45), S(y + r * 0.45)], fill=rose_l, outline=rose_d)
+            d.ellipse([S(x - 1), S(y - 1), S(x + 1), S(y + 1)], fill=hexc('#f4c840'))
+        ax, ay, R = 578, 55, 16                                         # grande rose a l'extremite droite
+        for ring, (n, rr, col) in enumerate(((7, R, rose), (6, R * 0.68, hexc('#c83652')), (5, R * 0.4, rose_l))):
+            for k in range(n):
+                a = math.radians(k * 360 / n + ring * 20)
+                px, py = ax + math.cos(a) * rr * 0.5, ay + math.sin(a) * rr * 0.5
+                d.ellipse([S(px - rr * 0.55), S(py - rr * 0.55), S(px + rr * 0.55), S(py + rr * 0.55)], fill=col, outline=rose_d)
+        d.ellipse([S(ax - 3.2), S(ay - 3.2), S(ax + 3.2), S(ay + 3.2)], fill=hexc('#f4c840'), outline=hexc('#6a4608'))
     elif o == 'cordage':
         # vrai cordage de navire tresse le long de la plaque, rivets de laiton, algues qui pendent, ancre a l'extremite
         hemp, hemp_d, hemp_l = hexc('#8a7450'), hexc('#3e3020'), hexc('#c8b088')
