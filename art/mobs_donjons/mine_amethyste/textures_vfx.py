@@ -272,6 +272,26 @@ def rayons():
     save_add(out, 'rayons.png')
 
 
+def lame():
+    """Lame en croissant de la Chauvelame (64 x 16, translucide) pour FxDraw.arc : u le long de l'arc, v du bord exterieur
+    (0, tranchant clair) vers l'interieur. Le croissant s'effile aux deux bouts ; facettes plus sombres vers l'interieur."""
+    w, h = 64, 16
+    out = np.zeros((h, w, 4), np.uint8)
+    for x in range(w):
+        u = (x + 0.5) / w
+        thick = math.sin(math.pi * u) ** 0.7                                  # epaisseur relative (1 au milieu)
+        for y in range(h):
+            v = (y + 0.5) / h
+            if v > thick:
+                continue
+            k = v / max(thick, 1e-3)
+            c = QUARTZ[4] if k < 0.18 else AME[5] if k < 0.4 else AME[4] if k < 0.65 else AME[3] if k < 0.85 else AME[2]
+            if (x * 5 + y * 3) % 13 == 0 and k > 0.3:
+                c = AME[3]
+            out[y, x] = c + (int(255 * (1.0 if k < 0.85 else 0.7)),)
+    Image.fromarray(out, 'RGBA').save(os.path.join(D, 'lame.png'))
+
+
 def oeufs():
     mark = [(x, y, AME[4]) for x, y in ((7, 4), (8, 4), (7, 5), (8, 5), (6, 6), (9, 6))]
     mark += [(x, y, FER[5]) for x, y in ((4, 9), (5, 9), (6, 9), (9, 9), (10, 9), (11, 9))] + [(7, 10, BOIS[3]), (8, 10, BOIS[3]), (7, 11, BOIS[2]), (8, 12, BOIS[2])]
@@ -287,6 +307,9 @@ def oeufs():
     mark3 += [(x, y, AME[5]) for x, y in ((7, 7), (8, 7), (7, 8), (8, 8))] + [(x, y, AME[4]) for x, y in ((6, 8), (9, 8), (7, 9), (8, 9), (7, 6), (8, 6))]
     mark3 += [(x, y, FER[2]) for x, y in ((5, 11), (6, 11), (7, 11), (8, 11), (9, 11), (10, 11))]
     oeuf('lanterneux', [AME[1], AME[2], AME[3], QUARTZ[2]], [FER[2], AME[5], QUARTZ[4]], mark3)
+    mark4 = [(x, y, AME[4]) for x, y in ((2, 7), (3, 6), (4, 6), (5, 7), (10, 7), (11, 6), (12, 6), (13, 7))]
+    mark4 += [(x, y, AME[5]) for x, y in ((6, 4), (9, 4), (7, 8), (8, 8))] + [(x, y, ROCHE[0]) for x, y in ((6, 7), (7, 7), (8, 7), (9, 7), (7, 9), (8, 9))]
+    oeuf('chauvelame', [ROCHE[0], ROCHE[1], AME[0], AME[1]], [AME[3], AME[4], QUARTZ[3]], mark4)
     oeuf('cristalope', [QUARTZ[1], QUARTZ[2], QUARTZ[3], QUARTZ[4]], [AME[3], AME[4], ROCHE[2]], mark)
 
 
@@ -301,5 +324,6 @@ if __name__ == '__main__':
     toile()
     flamme()
     rayons()
+    lame()
     oeufs()
     print('textures mine_vfx ecrites')

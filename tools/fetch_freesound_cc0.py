@@ -172,6 +172,8 @@ QUERIES = {
     'mdj_mine_lan_lantern': ('lantern creak', 5, 8), 'mdj_mine_lan_fire': ('fire whoosh', 6, 5), 'mdj_mine_lan_flame': ('torch flame', 5, 15),
     'mdj_mine_lan_whisper': ('ghost whisper', 5, 8), 'mdj_mine_lan_glass': ('glass rattle', 5, 6),
     'mdj_mine_chv_bat': ('bat squeak', 6, 8), 'mdj_mine_chv_wings': ('wings flapping', 6, 8), 'mdj_mine_chv_screech': ('screech', 5, 6),
+    'mdj_mine_chv_mouse': ('mouse squeak', 6, 6), 'mdj_mine_chv_colony': ('bats cave', 5, 20), 'mdj_mine_chv_wineglass': ('wine glass rub', 5, 10),
+    'mdj_mine_chv_knife': ('knife whoosh', 6, 4),
 }
 
 

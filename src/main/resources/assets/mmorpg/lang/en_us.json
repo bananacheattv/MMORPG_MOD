@@ -1598,5 +1598,18 @@
   "subtitles.mmorpg.lanterneux.murmure": "Lanternwight whispers",
   "subtitles.mmorpg.lanterneux.cri": "Lanternwight wails",
   "subtitles.mmorpg.lanterneux.mort": "The lantern goes out",
-  "subtitles.mmorpg.lanterneux.ambiance": "A flame hisses"
+  "subtitles.mmorpg.lanterneux.ambiance": "A flame hisses",
+  "entity.mmorpg.chauvelame": "Bladewing",
+  "item.mmorpg.chauvelame_spawn_egg": "Bladewing Spawn Egg",
+  "subtitles.mmorpg.chauvelame.aile": "Leathery wings flap",
+  "subtitles.mmorpg.chauvelame.piaille": "Bladewing squeaks",
+  "subtitles.mmorpg.chauvelame.pique": "Bladewing dives",
+  "subtitles.mmorpg.chauvelame.morsure": "Bladewing bites",
+  "subtitles.mmorpg.chauvelame.inspire": "Bladewing draws breath",
+  "subtitles.mmorpg.chauvelame.resonance": "A resonant shriek",
+  "subtitles.mmorpg.chauvelame.lames": "Crystal blades slice the air",
+  "subtitles.mmorpg.chauvelame.lame": "A crystal blade shatters",
+  "subtitles.mmorpg.chauvelame.cri": "Bladewing screeches",
+  "subtitles.mmorpg.chauvelame.mort": "Bladewing crashes down",
+  "subtitles.mmorpg.chauvelame.ambiance": "Crystals chime in the distance"
 }
