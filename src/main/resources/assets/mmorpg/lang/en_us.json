@@ -1586,5 +1586,17 @@
   "subtitles.mmorpg.drusier.bond": "Druseweaver leaps",
   "subtitles.mmorpg.drusier.cri": "Druseweaver hisses",
   "subtitles.mmorpg.drusier.mort": "Druseweaver curls up",
-  "subtitles.mmorpg.drusier.ambiance": "Druseweaver clicks"
+  "subtitles.mmorpg.drusier.ambiance": "Druseweaver clicks",
+  "entity.mmorpg.lanterneux": "Lanternwight",
+  "item.mmorpg.lanterneux_spawn_egg": "Lanternwight Spawn Egg",
+  "subtitles.mmorpg.lanterneux.flotte": "A lantern creaks",
+  "subtitles.mmorpg.lanterneux.charge": "Lanternwight's flame swells",
+  "subtitles.mmorpg.lanterneux.eclair": "A blinding flash",
+  "subtitles.mmorpg.lanterneux.follets": "Wisps take flight",
+  "subtitles.mmorpg.lanterneux.follet": "A wisp strikes",
+  "subtitles.mmorpg.lanterneux.souffle": "Lanternwight breathes flame",
+  "subtitles.mmorpg.lanterneux.murmure": "Lanternwight whispers",
+  "subtitles.mmorpg.lanterneux.cri": "Lanternwight wails",
+  "subtitles.mmorpg.lanterneux.mort": "The lantern goes out",
+  "subtitles.mmorpg.lanterneux.ambiance": "A flame hisses"
 }

@@ -1586,5 +1586,17 @@
   "subtitles.mmorpg.drusier.bond": "Le Drusier bondit",
   "subtitles.mmorpg.drusier.cri": "Le Drusier siffle",
   "subtitles.mmorpg.drusier.mort": "Le Drusier se recroqueville",
-  "subtitles.mmorpg.drusier.ambiance": "Le Drusier cliquette"
+  "subtitles.mmorpg.drusier.ambiance": "Le Drusier cliquette",
+  "entity.mmorpg.lanterneux": "Lanterneux",
+  "item.mmorpg.lanterneux_spawn_egg": "Œuf d'apparition de Lanterneux",
+  "subtitles.mmorpg.lanterneux.flotte": "Une lanterne grince",
+  "subtitles.mmorpg.lanterneux.charge": "La flamme du Lanterneux enfle",
+  "subtitles.mmorpg.lanterneux.eclair": "Un éclair aveuglant",
+  "subtitles.mmorpg.lanterneux.follets": "Des feux follets s'envolent",
+  "subtitles.mmorpg.lanterneux.follet": "Un feu follet frappe",
+  "subtitles.mmorpg.lanterneux.souffle": "Le Lanterneux crache sa flamme",
+  "subtitles.mmorpg.lanterneux.murmure": "Le Lanterneux murmure",
+  "subtitles.mmorpg.lanterneux.cri": "Le Lanterneux gémit",
+  "subtitles.mmorpg.lanterneux.mort": "La lanterne s'éteint",
+  "subtitles.mmorpg.lanterneux.ambiance": "Une flamme chuinte"
 }

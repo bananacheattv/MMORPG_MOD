@@ -261,3 +261,53 @@ COQUE_BORD = Mat(P_ROCHE, level=0.45, noise=0.36, scale=2.0, grad=0.25, up=0.2, 
 GEODE = Mat(P_AME, level=0.6, noise=0.2, glow=True, decos=[geode_inside])
 TETE_ARAIGNEE = Mat(P_ROCHE, level=0.32, noise=0.28, scale=2.0, grad=0.2, down=-0.3, rim=0.12, speck=0.04, decos=[eyes8])
 PATTE_ROCHE = Mat(P_ROCHE, level=0.4, noise=0.3, scale=1.5, grad=0.3, up=0.2, rim=0.12, speck=0.04, decos=[strata(4)])
+
+
+# ------------------------------------------------------------------------------------------------ Lanterneux
+
+def pane(f):
+    """Vitre de lanterne : la flamme d'amethyste au centre (qui eclaire le verre), croisillon de fer, coins sombres."""
+    lamp_glass(f)
+    if not f.side or f.w < 6:
+        return
+    cx, cy = f.w // 2, f.h // 2
+    for y in range(f.h):
+        f.px(cx, y, P_FER[2])
+    for x in range(f.w):
+        f.px(x, cy - 3, P_FER[2])
+    for x, y in ((0, 0), (f.w - 1, 0), (0, f.h - 1), (f.w - 1, f.h - 1)):
+        f.px(x, y, P_FER[1])
+
+
+def ghost_face(rows):
+    """Visage du spectre : tout est transparent sauf le motif (yeux, bouche) qui luit."""
+    def d(f):
+        for y in range(f.h):
+            for x in range(f.w):
+                f.clear(x, y)
+        if f.name != 'north':
+            return
+        x0, y0 = (f.w - len(rows[0])) // 2, (f.h - len(rows)) // 2
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch in C:
+                    f.px(x0 + i, y0 + j, C[ch], glow=ch in GLOW)
+    return d
+
+
+def wisp(f):
+    """Ectoplasme : volutes plus claires qui montent, bords dechiquetes (trous transparents), points lumineux."""
+    for y in range(f.h):
+        for x in range(f.w):
+            if (x * 7 + y * 3) % 11 == 0:
+                f.px(x, y, P_FLAMME[4], glow=True)
+            elif (x + y * 2) % 5 == 0:
+                f.px(x, y, P_FLAMME[3], glow=True)
+    if f.side and f.h >= 3:
+        for x in range(f.w):
+            if f.rng.random() < 0.3:
+                f.clear(x, f.h - 1)
+
+
+VITRE = Mat(P_FLAMME, level=0.7, noise=0.15, scale=1, grad=0.3, glow=True, decos=[pane])
+ECTO = Mat(P_FLAMME, level=0.45, noise=0.35, scale=1.5, grad=0.35, up=0.2, rim=0.1, decos=[wisp])

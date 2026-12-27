@@ -79,6 +79,27 @@ public final class MineMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_DEATH = sound("drusier.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_DRU_AMBIENT = sound("drusier.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Lanterneux
+    public static final DeferredHolder<EntityType<?>, EntityType<LanterneuxEntity>> LANTERNEUX = mob("lanterneux", LanterneuxEntity::new, 1.0F, 2.0F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 50)
+                    .add(Attributes.MOVEMENT_SPEED, 0.25)
+                    .add(Attributes.FLYING_SPEED, 0.25)
+                    .add(Attributes.ARMOR, 2)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.2)
+                    .add(Attributes.FOLLOW_RANGE, 26)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_CREAK = sound("lanterneux.flotte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_CHARGE = sound("lanterneux.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_FLASH = sound("lanterneux.eclair");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_WISPS = sound("lanterneux.follets");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_WISP = sound("lanterneux.follet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_BREATH = sound("lanterneux.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_WHISPER = sound("lanterneux.murmure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_HURT = sound("lanterneux.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_DEATH = sound("lanterneux.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LAN_AMBIENT = sound("lanterneux.ambiance");
+
     private MineMobs() {
     }
 
