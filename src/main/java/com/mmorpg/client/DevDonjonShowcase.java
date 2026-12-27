@@ -81,7 +81,7 @@ public final class DevDonjonShowcase {
         if (wait > 0) {
             Shot cur = SHOTS.get(index);
             if (cur.name.startsWith("apparition")) {
-                if (--wait % 6 == 0) DevShowcase.shot(mc, String.format(Locale.ROOT, "donjon_%s_%s_%03d", cur.dungeon, cur.name, (cur.ticks - wait) / 6));
+                if (--wait % 2 == 0) DevShowcase.shot(mc, String.format(Locale.ROOT, "donjon_%s_%s_%03d", cur.dungeon, cur.name, (cur.ticks - wait) / 2));
             } else if (--wait == 2) DevShowcase.shot(mc, "donjon_" + SHOTS.get(index).dungeon + "_" + SHOTS.get(index).name);
             return;
         }
@@ -104,8 +104,9 @@ public final class DevDonjonShowcase {
         index++;
         wait = s.ticks;
         String[] o = at.split(",");
-        // « apparition » : vrai joueur dans l'antre, le boss surgit comme en partie ; une image toutes les 6 ticks
+        // « apparition » : vrai joueur dans l'antre, le boss surgit comme en partie ; HUD visible, une image tous les 2 ticks
         scmd(mc, s.name.startsWith("apparition") ? "gamemode creative @a" : "gamemode spectator @a");
+        if (mc.gui.hud.isHidden() == s.name.startsWith("apparition")) mc.gui.hud.toggle();
         mc.options.fov().set(s.fov);
         if (s.ticks < 10) {
             mc.player.snapTo(Integer.parseInt(o[0]) + s.x, Integer.parseInt(o[1]) - 1 + s.y, Integer.parseInt(o[2]) + s.z, s.yaw, s.pitch);
