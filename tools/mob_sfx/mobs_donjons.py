@@ -922,5 +922,112 @@ def fossoyeur(rng):
     write(m, 'ambiance1', layer((0, sniff(0.0, 1.2, -2.0, 446826), 0), (0.6, ghoul(0, 0.6, -4.0), -12)), 'ambiance')
     write(m, 'ambiance2', layer((0, creak(1, d=0.8, st=3.0), 0), (0.5, creak(1, 0.3, 0.6, 4.0), -4)), 'ambiance')
 
+
+# ------------------------------------------------------------------------------------------------ Galion des Brumes
+
+def wetstep(i=0, st=0.0):
+    return T('gal_footsteps_wet', 326543, (0.02, 0.38, 0.78, 1.11)[i], 0.34, st, 0.002, 0.12)   # vrai pied mouille qui claque
+
+
+def drip(i=0, d=0.6, st=0.0):
+    sid, t = ((424845, 0.0), (506074, 0.05), (424845, 0.55))[i]
+    return T('mdj_galion_drip', sid, t, d, st, 0.002, 0.2)                  # vraies gouttes qui tombent
+
+
+def splash(i=0, d=0.8, st=0.0):
+    sid, g, t = ((442773, 'mdj_galion_bigsplash', 0.0), (469608, 'mdj_galion_bigsplash', 0.0), (676380, 'mdj_galion_bigsplash', 0.0),
+                 (867462, 'mdj_galion_splash', 0.0), (867498, 'mdj_galion_splash', 0.05))[i]
+    return T(g, sid, t, d, st, 0.002, 0.3)                                  # vraie eau qui gicle
+
+
+def surf(t=6.4, d=1.6, st=0.0):
+    return T('gal_ocean', 587098, t, d, st, 0.04, 0.6)                     # vraie vague qui deferle
+
+
+def gurgle(i=0, d=1.0, st=0.0):
+    sid, t = ((726516, 0.0), (167454, 1.0), (720820, 0.0), (167454, 3.3))[i]
+    return T('gal_gurgle', sid, t, d, st, 0.02, 0.3)                        # vrai gargouillis
+
+
+def drowned(i=0, d=1.0, st=0.0):
+    sid, t = ((754438, 0.1), (754441, 0.08), (463721, 0.6), (244320, 5.0), (244320, 2.6))[i]
+    return T('gal_zombie', sid, t, d, st, 0.01, 0.3)                        # vrai rale de noye
+
+
+def stab(d=0.5, st=0.0):
+    return T('mdj_galion_stab', 199796, 0.0, d, st, 0.001, 0.2)             # vraie lame qui perce
+
+
+def swish(i=0, d=0.5, st=0.0):
+    sid, t = ((877976, 0.0), (367182, 0.05))[i]
+    return T('gal_sword_whoosh', sid, t, d, st, 0.002, 0.2)                 # vrai fouet d'air
+
+
+def knife_throw(d=0.6, st=0.0):
+    return T('gob_knife_throw', 196562, 0.1, d, st, 0.002, 0.2)             # vrai lancer
+
+
+def rope_run(d=0.6, st=0.0):
+    return T('mdj_galion_ropetaut', 391946, 0.0, d, st, 0.01, 0.2)          # vraie corde qui file
+
+
+def rope_snatch(d=0.6, st=0.0):
+    return T('mdj_galion_ropetaut', 802697, 1.25, d, st, 0.002, 0.25)       # vraie corde qui se tend d'un coup
+
+
+def wood_hit(i=0, d=0.5, st=0.0):
+    sid, t = ((569723, 0.0), (381617, 0.08))[i]
+    return T('mdj_galion_woodhit', sid, t, d, st, 0.001, 0.2)               # vrai bois qui cogne
+
+
+def noyeur(rng):
+    m = 'noyeur'
+    # pas (4) : pieds nus gorges d'eau qui claquent sur le pont
+    for v in range(4):
+        write(m, f'pas{v + 1}', layer((0, lp(wetstep(v, -1.0 - v * 0.3), 6000), 0)), 'pas')
+
+    # goutte (2) : il ruisselle
+    write(m, 'goutte1', layer((0, drip(0, 0.6, -1.0), 0)), 'detail')
+    write(m, 'goutte2', layer((0, drip(1, 0.7, -2.0), 0)), 'detail')
+
+    # estoc (2) : le harpon fend l'air et perce, l'eau gicle de la pointe
+    write(m, 'estoc1', layer((0, swish(0, 0.45, -2.0), 0), (0.06, stab(0.45, -1.0), -2), (0.08, splash(4, 0.3, 0.0), -6)), 'attaque')
+    write(m, 'estoc2', layer((0, swish(1, 0.45, -3.0), 0), (0.05, stab(0.45, -2.5), -2), (0.07, splash(3, 0.4, 1.0), -7)), 'attaque')
+
+    # lance : le harpon part, la corde file derriere
+    write(m, 'lance', layer((0, knife_throw(0.6, -4.0), 0), (0.04, swish(1, 0.5, -5.0), -4), (0.1, rope_run(0.6, 0.0), -6)), 'attaque')
+
+    # touche : le fer se plante, l'eau gicle
+    write(m, 'touche', layer((0, stab(0.5, -3.0), 0), (0.0, splash(3, 0.6, -1.0), -3), (0.02, wood_hit(1, 0.4, -2.0), -6)), 'attaque')
+
+    # corde : la corde se tend d'un coup et ramene
+    write(m, 'corde', layer((0, rope_snatch(0.5, -1.0), 0), (0.1, rope_run(0.7, -2.0), -4)), 'attaque')
+
+    # deferlante : le harpon frappe le pont, une lame d'eau jaillit et deferle
+    write(m, 'deferlante', layer((0, wood_hit(0, 0.4, -4.0), 0), (0.02, splash(0, 1.4, -2.0), -1), (0.12, surf(6.4, 1.6, -1.0), -2)), 'attaque')
+
+    # gerbe (3) : l'eau retombe
+    write(m, 'gerbe1', layer((0, splash(0, 1.0, 0.0), 0)), 'attaque')
+    write(m, 'gerbe2', layer((0, splash(1, 1.0, -1.0), 0)), 'attaque')
+    write(m, 'gerbe3', layer((0, splash(2, 1.0, -0.5), 0)), 'attaque')
+
+    # gargouille (2) : il recrache de l'eau en grognant
+    write(m, 'gargouille1', layer((0, gurgle(0, 1.0, -1.0), 0), (0.1, drowned(0, 0.8, -1.5), -5)), 'voix')
+    write(m, 'gargouille2', layer((0, gurgle(1, 1.1, -1.0), 0), (0.2, drowned(1, 0.7, -1.0), -6)), 'voix')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, drowned(1, 0.8, -1.5), 0), (0.0, gurgle(0, 0.6, 1.0), -7)), 'voix')
+    write(m, 'cri2', layer((0, drowned(2, 0.9, -1.0), 0)), 'voix')
+
+    # mort : long rale noye, il s'affale dans une gerbe d'eau
+    x = layer((0, glide(drowned(4, 1.6, -1.0), 1.0, 0.9), 0), (0.3, gurgle(3, 1.0, -1.5), -5), (1.05, splash(1, 1.0, -2.0), -2), (1.1, wood_hit(1, 0.4, -4.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : l'eau gargouille dans sa gorge ; il ruisselle et rale
+    write(m, 'ambiance1', layer((0, gurgle(2, 1.2, -1.0), 0), (0.3, drip(2, 0.6, -1.0), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, drowned(3, 1.2, -1.0), 0), (0.2, gurgle(1, 0.8, -2.0), -8)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
-        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur}
+        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
+        'noyeur': noyeur}

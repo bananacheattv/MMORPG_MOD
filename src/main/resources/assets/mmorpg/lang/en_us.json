@@ -1742,5 +1742,19 @@
   "subtitles.mmorpg.fossoyeur.rale": "The Gravedigger groans",
   "subtitles.mmorpg.fossoyeur.cri": "The Gravedigger howls",
   "subtitles.mmorpg.fossoyeur.mort": "The Gravedigger collapses",
-  "subtitles.mmorpg.fossoyeur.ambiance": "The lantern creaks, he sniffs the dirt"
+  "subtitles.mmorpg.fossoyeur.ambiance": "The lantern creaks, he sniffs the dirt",
+  "entity.mmorpg.noyeur": "Drowned Sailor",
+  "item.mmorpg.noyeur_spawn_egg": "Drowned Sailor Spawn Egg",
+  "subtitles.mmorpg.noyeur.pas": "Wet feet slap",
+  "subtitles.mmorpg.noyeur.goutte": "The Drowned Sailor drips",
+  "subtitles.mmorpg.noyeur.estoc": "A harpoon thrust",
+  "subtitles.mmorpg.noyeur.lance": "The harpoon is thrown",
+  "subtitles.mmorpg.noyeur.touche": "The harpoon strikes",
+  "subtitles.mmorpg.noyeur.corde": "The rope snaps taut",
+  "subtitles.mmorpg.noyeur.deferlante": "A wave crashes forward",
+  "subtitles.mmorpg.noyeur.gerbe": "Water bursts up",
+  "subtitles.mmorpg.noyeur.gargouille": "The Drowned Sailor gurgles",
+  "subtitles.mmorpg.noyeur.cri": "The Drowned Sailor groans",
+  "subtitles.mmorpg.noyeur.mort": "The Drowned Sailor collapses",
+  "subtitles.mmorpg.noyeur.ambiance": "Water gurgles in his throat"
 }

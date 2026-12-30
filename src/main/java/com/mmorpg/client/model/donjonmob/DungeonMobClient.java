@@ -19,11 +19,13 @@ public final class DungeonMobClient {
         event.registerEntityRenderer(DungeonMobRegistry.SHOT.get(), MobShotRenderer::new);
         com.mmorpg.client.model.donjonmob.mine.MineMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.crypte.CrypteMobsClient.renderers(event);
+        com.mmorpg.client.model.donjonmob.galion.GalionMobsClient.renderers(event);
     }
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         com.mmorpg.client.model.donjonmob.mine.MineMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.crypte.CrypteMobsClient.layers(event);
+        com.mmorpg.client.model.donjonmob.galion.GalionMobsClient.layers(event);
     }
 }

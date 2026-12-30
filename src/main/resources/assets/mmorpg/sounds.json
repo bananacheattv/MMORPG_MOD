@@ -6803,5 +6803,131 @@
         "name": "mmorpg:fossoyeur/ambiance2"
       }
     ]
+  },
+  "noyeur.pas": {
+    "subtitle": "subtitles.mmorpg.noyeur.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/pas1"
+      },
+      {
+        "name": "mmorpg:noyeur/pas2"
+      },
+      {
+        "name": "mmorpg:noyeur/pas3"
+      },
+      {
+        "name": "mmorpg:noyeur/pas4"
+      }
+    ]
+  },
+  "noyeur.goutte": {
+    "subtitle": "subtitles.mmorpg.noyeur.goutte",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/goutte1"
+      },
+      {
+        "name": "mmorpg:noyeur/goutte2"
+      }
+    ]
+  },
+  "noyeur.estoc": {
+    "subtitle": "subtitles.mmorpg.noyeur.estoc",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/estoc1"
+      },
+      {
+        "name": "mmorpg:noyeur/estoc2"
+      }
+    ]
+  },
+  "noyeur.lance": {
+    "subtitle": "subtitles.mmorpg.noyeur.lance",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/lance"
+      }
+    ]
+  },
+  "noyeur.touche": {
+    "subtitle": "subtitles.mmorpg.noyeur.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/touche"
+      }
+    ]
+  },
+  "noyeur.corde": {
+    "subtitle": "subtitles.mmorpg.noyeur.corde",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/corde"
+      }
+    ]
+  },
+  "noyeur.deferlante": {
+    "subtitle": "subtitles.mmorpg.noyeur.deferlante",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/deferlante"
+      }
+    ]
+  },
+  "noyeur.gerbe": {
+    "subtitle": "subtitles.mmorpg.noyeur.gerbe",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/gerbe1"
+      },
+      {
+        "name": "mmorpg:noyeur/gerbe2"
+      },
+      {
+        "name": "mmorpg:noyeur/gerbe3"
+      }
+    ]
+  },
+  "noyeur.gargouille": {
+    "subtitle": "subtitles.mmorpg.noyeur.gargouille",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/gargouille1"
+      },
+      {
+        "name": "mmorpg:noyeur/gargouille2"
+      }
+    ]
+  },
+  "noyeur.cri": {
+    "subtitle": "subtitles.mmorpg.noyeur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/cri1"
+      },
+      {
+        "name": "mmorpg:noyeur/cri2"
+      }
+    ]
+  },
+  "noyeur.mort": {
+    "subtitle": "subtitles.mmorpg.noyeur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/mort"
+      }
+    ]
+  },
+  "noyeur.ambiance": {
+    "subtitle": "subtitles.mmorpg.noyeur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:noyeur/ambiance1"
+      },
+      {
+        "name": "mmorpg:noyeur/ambiance2"
+      }
+    ]
   }
 }

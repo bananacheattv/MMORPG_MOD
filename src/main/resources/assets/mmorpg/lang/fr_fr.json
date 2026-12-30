@@ -1742,5 +1742,19 @@
   "subtitles.mmorpg.fossoyeur.rale": "Le Fossoyeur râle",
   "subtitles.mmorpg.fossoyeur.cri": "Le Fossoyeur hurle",
   "subtitles.mmorpg.fossoyeur.mort": "Le Fossoyeur s’effondre",
-  "subtitles.mmorpg.fossoyeur.ambiance": "La lanterne grince, il renifle la terre"
+  "subtitles.mmorpg.fossoyeur.ambiance": "La lanterne grince, il renifle la terre",
+  "entity.mmorpg.noyeur": "Noyeur",
+  "item.mmorpg.noyeur_spawn_egg": "Œuf d'apparition de Noyeur",
+  "subtitles.mmorpg.noyeur.pas": "Des pieds mouillés claquent",
+  "subtitles.mmorpg.noyeur.goutte": "Le Noyeur ruisselle",
+  "subtitles.mmorpg.noyeur.estoc": "Un coup de harpon",
+  "subtitles.mmorpg.noyeur.lance": "Le harpon est lancé",
+  "subtitles.mmorpg.noyeur.touche": "Le harpon se plante",
+  "subtitles.mmorpg.noyeur.corde": "La corde se tend et ramène",
+  "subtitles.mmorpg.noyeur.deferlante": "Une lame d’eau déferle",
+  "subtitles.mmorpg.noyeur.gerbe": "L’eau jaillit",
+  "subtitles.mmorpg.noyeur.gargouille": "Le Noyeur gargouille",
+  "subtitles.mmorpg.noyeur.cri": "Le Noyeur râle",
+  "subtitles.mmorpg.noyeur.mort": "Le Noyeur s’effondre dans une flaque",
+  "subtitles.mmorpg.noyeur.ambiance": "De l’eau gargouille dans sa gorge"
 }

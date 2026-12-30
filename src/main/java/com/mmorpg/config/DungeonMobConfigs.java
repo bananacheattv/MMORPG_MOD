@@ -97,5 +97,11 @@ public final class DungeonMobConfigs {
         drop(fos, "os_maudit", 0.4, 1, 2);
         drop(fos, "fragment_ossuaire", 0.3, 1, 1);
         drop(fos, "piece_or", 0.85, 2, 6);
+
+        // Galion des Brumes (niveau 15)
+        MobConfig noy = mob(m, "noyeur", "Noyeur", 15, Role.BRUTE, 0.25);
+        drop(noy, "algues_enchevetrees", 0.4, 1, 2);
+        drop(noy, "piece_or", 0.85, 2, 7);
+        drop(noy, "pierre_amelioration", 0.06, 1, 1);
     }
 }
