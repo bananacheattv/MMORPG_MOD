@@ -111,6 +111,28 @@ public final class GrotteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_DEATH = sound("filandre.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_AMBIENT = sound("filandre.ambiance");
 
+    public static final DeferredHolder<EntityType<?>, EntityType<MorillonEntity>> MORILLON = mob("morillon", MorillonEntity::new, 0.9F, 2.2F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 70)
+                    .add(Attributes.MOVEMENT_SPEED, 0.27)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                    .add(Attributes.FOLLOW_RANGE, 30)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_STEP = sound("morillon.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_MUTTER = sound("morillon.murmure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_SWING = sound("morillon.balaye");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_HIT = sound("morillon.coup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_CHANT = sound("morillon.incante");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_PLANT = sound("morillon.plante");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_SPROUT = sound("morillon.pousse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_CLOSE = sound("morillon.referme");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_CALL = sound("morillon.appel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_WISP = sound("morillon.follet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_HURT = sound("morillon.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_DEATH = sound("morillon.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_AMBIENT = sound("morillon.ambiance");
+
     private GrotteMobs() {
     }
 

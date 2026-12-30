@@ -2001,5 +2001,20 @@
   "subtitles.mmorpg.invictus.touche": "Le marbre est frappé",
   "subtitles.mmorpg.invictus.pas": "Pas de marbre sur le sable",
   "subtitles.mmorpg.invictus.mort": "Le champion s’effondre",
-  "subtitles.mmorpg.invictus.ambiance": "Arène et vent"
+  "subtitles.mmorpg.invictus.ambiance": "Arène et vent",
+  "entity.mmorpg.morillon": "Morillon",
+  "item.mmorpg.morillon_spawn_egg": "Œuf d'apparition de Morillon",
+  "subtitles.mmorpg.morillon.pas": "Des pas traînants",
+  "subtitles.mmorpg.morillon.murmure": "Le Morillon murmure",
+  "subtitles.mmorpg.morillon.balaye": "Le bâton fend l’air",
+  "subtitles.mmorpg.morillon.coup": "Le bâton frappe",
+  "subtitles.mmorpg.morillon.incante": "Le Morillon incante",
+  "subtitles.mmorpg.morillon.plante": "Le bâton se plante",
+  "subtitles.mmorpg.morillon.pousse": "Des champignons poussent",
+  "subtitles.mmorpg.morillon.referme": "Le rond se referme",
+  "subtitles.mmorpg.morillon.appel": "Les feux follets s’assemblent",
+  "subtitles.mmorpg.morillon.follet": "Un feu follet file",
+  "subtitles.mmorpg.morillon.cri": "Le Morillon gémit",
+  "subtitles.mmorpg.morillon.mort": "Le Morillon s’effondre en champignons",
+  "subtitles.mmorpg.morillon.ambiance": "Le Morillon chantonne"
 }

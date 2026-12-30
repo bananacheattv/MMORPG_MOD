@@ -1673,7 +1673,59 @@ def filandre(rng):
     write(m, 'ambiance1', layer((0, g('click', 467700, 1.2, 0.9, 0.0, 0.02, 0.2), 0)), 'ambiance')
     write(m, 'ambiance2', layer((0, g('click', 467700, 2.5, 0.9, -1.0, 0.02, 0.2), 0), (0.3, g('shiss', 146963, 0.23, 0.5, 3.0), -10)), 'ambiance')
 
+def morillon(rng):
+    m = 'morillon'
+    # pas (4) : pas traines d'un vieux, la robe d'ecorce frotte
+    for k, (sid, t, st) in enumerate(((816018, 0.7, -1.0), (816018, 4.0, -2.0), (816018, 0.0, -1.5), (816018, 1.5, -2.5))):
+        write(m, f'pas{k + 1}', layer((0, g('shuffle', sid, t, 0.42, st, 0.005, 0.12), 0)), 'pas')
+
+    # murmure (3) : raclement de gorge, soupir rauque, souffle qui ronfle
+    write(m, 'murmure1', layer((0, g('mumble', 711358, 3.8, 0.8, -2.0, 0.02, 0.2), 0)), 'voix')
+    write(m, 'murmure2', layer((0, T('gal_zombie', 754438, 0.1, 0.8, -1.5, 0.02, 0.2), 0)), 'voix')
+    write(m, 'murmure3', layer((0, g('whisper', 234044, 1.7, 0.9, -1.0, 0.03, 0.25), 0)), 'voix')
+
+    # balaye : le baton fend l'air
+    write(m, 'balaye', layer((0, swish(0, 0.45, -4.0), 0), (0.02, rustle(1.2, 0.35, -1.0), -10)), 'attaque')
+
+    # coup (2) : le bois frappe
+    write(m, 'coup1', layer((0, g('woodhit', 735436, 0.0, 0.3, -3.0, 0.001, 0.1), 0), (0.0, T('mdj_galion_woodhit', 349273, 1.1, 0.4, -2.0, 0.001, 0.15), -4)), 'impact')
+    write(m, 'coup2', layer((0, g('woodhit', 735436, 0.0, 0.3, -5.0, 0.001, 0.1), 0), (0.01, g('thump', 816469, 0.0, 0.4, -1.0), -6)), 'impact')
+
+    # incante : murmure qui monte, souffle rauque
+    write(m, 'incante', layer((0, swell(g('whisper', 832739, 1.9, 1.2, -2.0, 0.05, 0.3), 0.4), 0), (0.1, g('whisper', 234044, 1.2, 0.9, -2.0, 0.05, 0.3), -6)), 'attaque')
+
+    # plante : le baton s'enfonce en terre
+    write(m, 'plante', layer((0, g('woodhit', 735435, 0.1, 0.45, -4.0, 0.001, 0.15), 0), (0.0, dirt_hit(0.27, 0.4, -2.0), -3), (0.03, shovel(0.5, -2.0), -8)), 'impact')
+
+    # pousse : les champignons forcent la terre en craquant et en suintant
+    write(m, 'pousse', layer((0, g('creak', 618085, 1.1, 0.7, -3.0, 0.02, 0.2), 0), (0.08, g('crumble', 512243, 0.0, 0.8, 0.0, 0.02, 0.3), -6),
+                             (0.25, gsquelch(649982, 0.0, 0.45, -2.0), -8)), 'attaque')
+
+    # referme : le rond se resserre et crache ses spores
+    write(m, 'referme', layer((0, puff(-5, 0.9, 442873), 0), (0.0, swell(g('airpuff', 730488, 0.0, 0.7, -3.0), 0.3), -6), (0.05, splat(495117, 0.0, 0.4, -3.0), -6)), 'impact')
+
+    # appel : souffle qui tourne, chuchotement
+    write(m, 'appel', layer((0, swell(g('airpuff', 532234, 0.03, 0.6, -1.0, 0.1, 0.2), 0.5), 0), (0.0, g('whisper', 832739, 2.4, 0.7, 0.0, 0.05, 0.25), -6)), 'attaque')
+
+    # follet (3) : la boule file en sifflant doucement
+    write(m, 'follet1', layer((0, g('airpuff', 532234, 0.03, 0.45, 3.0), 0), (0.0, hiss(0.4, 2.0), -10)), 'attaque')
+    write(m, 'follet2', layer((0, g('airpuff', 817695, 0.05, 0.45, 2.0), 0), (0.0, hiss(0.4, 3.0), -10)), 'attaque')
+    write(m, 'follet3', layer((0, g('airpuff', 878239, 0.0, 0.45, 2.0), 0), (0.0, hiss(0.4, 1.0), -10)), 'attaque')
+
+    # cri (2) : gemissement de vieillard, grognement
+    write(m, 'cri1', layer((0, g('groan', 508582, 0.0, 0.65, -0.5, 0.01, 0.2), 0)), 'voix')
+    write(m, 'cri2', layer((0, T('mdj_crypte_ghoul', 594010, 0.1, 0.6, -2.0, 0.01, 0.2), 0)), 'voix')
+
+    # mort : long gemissement, il s'effondre, la terre et les champignons s'ecrasent
+    write(m, 'mort', layer((0, T('gal_zombie', 754438, 0.0, 0.9, -2.0, 0.01, 0.3), 0), (0.75, body_fall(0.0, 0.8, 3.0), -4), (0.85, g('crumble', 512243, 0.0, 0.9, 0.0, 0.02, 0.3), -7),
+                           (0.95, gsquelch(649982, 0.0, 0.45, -3.0), -9)), 'mort')
+
+    # ambiance (2) : raclement de gorge, souffle
+    write(m, 'ambiance1', layer((0, g('mumble', 711358, 3.8, 0.8, -3.0, 0.02, 0.2), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, g('whisper', 234044, 1.2, 1.0, -2.0, 0.05, 0.3), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
-        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre}
+        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon}
