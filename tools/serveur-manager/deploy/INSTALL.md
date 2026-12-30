@@ -70,4 +70,4 @@ git -C /tmp/mod pull || git clone --depth 1 -b feat/panel-agent-distant https://
 bash /tmp/mod/tools/serveur-manager/deploy/install-serveurs.sh
 ```
 
-Le script installe Velocity et les sept serveurs de `RESEAU_AELORIA.md`, puis les déclare à l'agent. Il demande l'acceptation de l'EULA et, en option, l'accès MariaDB. Démarrer ensuite tout depuis le panel.
+Le script installe Velocity et quatre serveurs (hub d'arrivée, spawn, openworld, donjons ; pas de mines ni de plaines), puis les déclare à l'agent. Il demande l'acceptation de l'EULA et, en option, l'accès MariaDB. Démarrer ensuite tout depuis le panel.

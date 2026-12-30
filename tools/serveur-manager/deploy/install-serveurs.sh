@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installe le réseau Aeloria sur la machine des serveurs (voir RESEAU_AELORIA.md) :
-# Velocity + lobby, hub, serveur, mines, plaines, donjons, openworld, puis les déclare à l'agent du panel.
+# Velocity + hub, spawn, openworld, donjons, puis les déclare à l'agent du panel.
 # À lancer en root. Relançable : un serveur qui a déjà un monde n'est pas reconfiguré.
 set -euo pipefail
 
@@ -14,13 +14,12 @@ UA="aeloria-install/1.0 (https://github.com/$REPO)"
 MC_USER=${MC_USER:-minecraft}
 
 # id : rôle : port : mémoire min : mémoire max : distance de vue : simulation
-SERVERS="lobby:LOBBY:25575:512M:1G:2:2
-hub:HUB:25571:2G:4G:10:6
-serveur:MAIN:25570:4G:6G:12:8
-mines:MINES:25572:1G:3G:8:6
-plaines:PLAINS:25573:1G:3G:10:6
-donjons:DUNGEONS:25574:1G:4G:6:4
-openworld:OPENWORLD:25576:4G:10G:12:8"
+# Le hub reçoit les arrivées (choix du personnage et de la classe), puis spawn, monde ouvert et donjons.
+# Les mines et les plaines du mod ne sont hébergées sur aucun serveur.
+SERVERS="hub:HUB:25571:2G:4G:10:6
+spawn:MAIN:25570:4G:8G:12:8
+openworld:OPENWORLD:25576:4G:12G:12:8
+donjons:DUNGEONS:25574:1G:4G:6:4"
 
 die() { echo "ERREUR : $*" >&2; exit 1; }
 [ "${SKIP_ROOT_CHECK:-}" = 1 ] || [ "$(id -u)" = 0 ] || die "à lancer en root (sudo -i)"
@@ -92,19 +91,13 @@ while IFS=: read -r id role port xms xmx view sim; do
   setprop "$P" view-distance "$view"
   setprop "$P" simulation-distance "$sim"
   setprop "$P" motd "Aeloria - $id"
-  if [ "$role" = LOBBY ]; then
-    setprop "$P" level-type minecraft:flat
-    setprop "$P" gamemode adventure
-    setprop "$P" spawn-protection 0
-    setprop "$P" spawn-monsters false
-  fi
   if [ "$role" = DUNGEONS ]; then
     cat > "$dir/config/mmorpg/general.json" <<JSON
 { "hubCinematic": false, "openClassSelectionOnJoin": false, "customSpawning": false, "scaleVanillaMobs": false }
 JSON
   fi
   jq -n --arg role "$role" --arg shared "$SHARED/players" '{enabled:true, role:$role, sharedDirectory:$shared,
-    hub:"hub", main:"serveur", mines:"mines", plains:"plaines", dungeons:"donjons", lobby:"lobby", openworld:"openworld",
+    hub:"hub", main:"spawn", mines:"mines", plains:"plaines", dungeons:"donjons", lobby:"lobby", openworld:"openworld",
     dungeonMaxInstancesPerPool:8, dungeonBuildBudgetMs:8}' > "$dir/config/mmorpg/network.json"
 done <<< "$SERVERS"
 
@@ -137,7 +130,7 @@ forwarding-secret-file = "forwarding.secret"
 TOML
     while IFS=: read -r id _ port _; do echo "$id = \"127.0.0.1:$port\""; done <<< "$SERVERS"
     cat <<'TOML'
-try = ["lobby", "hub"]
+try = ["hub"]
 
 [forced-hosts]
 
@@ -167,12 +160,12 @@ if [ -f "$CFG" ]; then
 fi
 
 # Anciens dossiers vides préparés à la main : supprimés seulement s'ils sont vraiment vides.
-rmdir "$BASE/spawn" "$BASE/mine" 2>/dev/null || true
+rmdir "$BASE/mine" 2>/dev/null || true
 
 if [ "${SKIP_ROOT_CHECK:-}" != 1 ]; then
   chown -R "$MC_USER:$MC_USER" "$BASE"
   if [ -f /etc/systemd/system/aeloria-agent.service ]; then
-    # 8 services à arrêter un par un : laisser le temps avant que systemd ne force.
+    # 5 services à arrêter un par un : laisser le temps avant que systemd ne force.
     mkdir -p /etc/systemd/system/aeloria-agent.service.d
     printf '[Service]\nTimeoutStopSec=900\n' > /etc/systemd/system/aeloria-agent.service.d/delai.conf
     systemctl daemon-reload
