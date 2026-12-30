@@ -23,8 +23,8 @@ PAGES = [
     'cc0-deep-monster-roar', 'pleasing-bell-sound-effect', 'magic-spell-sfx', 'energy-drain', 'teleport-spell', 'cure-magic',
     'flight-or-spell-sound', 'portal-sound', 'swishes-sound-pack', 'air-whoosh', 'heartbeat-sounds', 'horde-war-drums-loop',
     '10-impactshield-blocks', '20-sword-sound-effects-attacks-and-clashes',
-    # musiques d'ambiance des donjons (voir build_music.py) ; « node/<id> » quand le nom de la page est inconnu
-    'dungeon-ambience', 'dark-cavern-ambient', 'hells-god-part-2', 'beyond-the-frozen-veil', 'node/159643', 'node/55649',
+    # musique de l'antre du boss (voir build_music.py ; les musiques des donjons viennent de fetch_music.py) ; « node/<id> » quand le nom de la page est inconnu
+    'node/55649',
 ]
 EXT = ('.zip', '.ogg', '.wav', '.mp3', '.flac')
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
