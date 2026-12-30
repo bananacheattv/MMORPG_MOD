@@ -358,6 +358,77 @@ def regard():
     save_add(out, 'regard.png')
 
 
+def plume_or():
+    """Bande de 4 images (256 x 64, translucide) : plume d'or (rachis clair, vexille d'or a bandes de lapis), inclinee,
+    pointe en haut a droite."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    LAP = [(20, 36, 94), (30, 54, 126), (44, 78, 160)]
+    for f in range(4):
+        ang = np.radians(40 + f * 12)
+        y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+        cx, cy = n / 2, n / 2
+        dx, dy = x - cx, y - cy
+        along = dx * np.cos(ang) - dy * np.sin(ang)                      # le long du rachis
+        across = dx * np.sin(ang) + dy * np.cos(ang)
+        L = 26.0
+        u = (along + L) / (2 * L)
+        width = 7.5 * np.sin(np.clip(u, 0, 1) * np.pi) ** 0.7 * (1 - 0.25 * u)
+        inside = (np.abs(across) < width) & (u > 0) & (u < 1)
+        band = ((u * 7).astype(int) % 2 == 1) & (np.abs(across) > 1.2)
+        col = np.where(band[..., None], np.array(LAP[2], np.float32), np.array(OR[4], np.float32))
+        col = np.where((np.abs(across) < 1.0)[..., None], np.array(OR[6], np.float32), col)
+        edge = inside & (np.abs(across) > width - 1.2)
+        col = np.where(edge[..., None], np.array(OR[5], np.float32), col)
+        out[:, f * n:(f + 1) * n, :3] = col
+        out[:, f * n:(f + 1) * n, 3] = inside * 255
+    save(out, 'plume_or.png')
+
+
+def disque_re():
+    """Disque d'Aton (256 x 256, additif) : soleil central, rayons fins qui s'ecartent et finissent par de petites mains
+    (ankh tenus), couronne de hieroglyphes ; bord doux."""
+    n = 256
+    from PIL import ImageDraw
+    im = Image.new('L', (n, n), 0)
+    dr = ImageDraw.Draw(im)
+    c = n / 2
+    dr.ellipse([c - 34, c - 34, c + 34, c + 34], fill=255)
+    dr.ellipse([c - 42, c - 42, c + 42, c + 42], outline=200, width=3)
+    for k in range(20):
+        a = k / 20 * 2 * np.pi
+        x0, y0 = c + np.cos(a) * 46, c + np.sin(a) * 46
+        x1, y1 = c + np.cos(a) * 112, c + np.sin(a) * 112
+        dr.line([(x0, y0), (x1, y1)], fill=170, width=3)
+        hx, hy = c + np.cos(a) * 116, c + np.sin(a) * 116
+        dr.ellipse([hx - 5, hy - 5, hx + 5, hy + 5], fill=230)
+    dr.ellipse([c - 124, c - 124, c + 124, c + 124], outline=120, width=2)
+    a = np.asarray(im, np.float32) / 255.0
+    r, _ = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(OR, 3.0 + a * 3.9)
+    core = r < 0.28
+    out[core, :3] = np.array((255, 150, 90), np.float32)
+    out[..., 3] = a * np.clip((1.02 - r) * 8, 0, 1) * 255
+    save_add(out, 'disque_re.png')
+
+
+def rayon():
+    """Rayon solaire (64 x 32, additif) : u le long du rayon (pulsations), v en travers : coeur blanc, bord or doux."""
+    w, h = 64, 32
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = (y - (h - 1) / 2) / (h / 2)
+    core = np.exp(-(v / 0.22) ** 2)
+    glow = np.exp(-(v / 0.6) ** 2) * (0.75 + 0.25 * np.sin(x / w * 2 * np.pi * 3))
+    a = np.clip(core + glow * 0.7, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., 0] = 255
+    out[..., 1] = 180 + 75 * core
+    out[..., 2] = 60 + 195 * core
+    out[..., 3] = a * 255
+    save_add(out, 'rayon.png')
+
+
 def oeufs():
     marks = [(x, y, (246, 204, 88)) for x in range(4, 12) for y in range(4, 11) if (x - 7.5) ** 2 / 16 + (y - 7) ** 2 / 12 < 1]
     marks += [(7, y, (40, 60, 140)) for y in range(5, 11)] + [(8, y, (40, 60, 140)) for y in range(5, 11)]
@@ -373,6 +444,10 @@ def oeufs():
     marks4 = [(x, y, (44, 78, 160)) for x in range(5, 11) for y in range(6, 13) if (x + y) % 3] + [(x, y, (226, 170, 44)) for x in range(6, 10) for y in range(2, 5)]
     marks4 += [(6, 3, (255, 122, 78)), (9, 3, (255, 122, 78))] + [(4, y, (72, 200, 176)) for y in range(5, 11)] + [(11, y, (72, 200, 176)) for y in range(5, 11)]
     oeuf('uraeus', [(30, 54, 126), (44, 78, 160), (74, 112, 196), (226, 170, 44)], [(226, 170, 44), (212, 72, 42), (72, 200, 176)], marks4)
+    marks5 = [(x, y, (226, 170, 44)) for x in range(5, 11) for y in range(6, 11)] + [(x, y, (44, 78, 160)) for x in range(2, 5) for y in range(5, 9)]
+    marks5 += [(x, y, (44, 78, 160)) for x in range(11, 14) for y in range(5, 9)] + [(x, y, (240, 90, 50)) for x in range(6, 10) for y in range(1, 4)]
+    marks5 += [(7, 7, (20, 18, 16)), (8, 7, (20, 18, 16)), (7, 8, (44, 78, 160))]
+    oeuf('horakhet', [(140, 90, 16), (191, 132, 24), (226, 170, 44), (246, 204, 88)], [(44, 78, 160), (212, 72, 42), (72, 200, 176)], marks5)
     oeuf('sphinxet', [(126, 90, 52), (160, 122, 74), (192, 154, 100), (220, 188, 132)], [(44, 78, 160), (226, 170, 44), (72, 200, 176)], marks2)
     oeuf('scarabor', [(90, 58, 16), (140, 90, 16), (191, 132, 24), (226, 170, 44)], [(44, 78, 160), (72, 200, 176), (240, 122, 78)], marks)
 
@@ -392,5 +467,8 @@ if __name__ == '__main__':
     eclats()
     feu()
     regard()
+    plume_or()
+    disque_re()
+    rayon()
     oeufs()
     print('textures tombeau_vfx ecrites')

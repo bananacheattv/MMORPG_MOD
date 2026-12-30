@@ -2102,8 +2102,47 @@ def uraeus(rng):
     write(m, 'ambiance2', layer((0, gt('snake', 553374, 2.1, 0.8, 0.0, 0.05, 0.3), 0)), 'ambiance')
 
 
+def horakhet(rng):
+    m = 'horakhet'
+    eagle = lambda t=0.2, d=0.8, st=0.0: gt('eagle', 381200, t, d, st, 0.005, min(0.25, d / 3))      # vrai aigle qui glatit
+    falcon = lambda t=2.4, d=0.7, st=0.0: gt('falcon', 351715, t, d, st, 0.005, min(0.25, d / 3))    # vrai faucon
+    bowl_t = lambda d=2.0, st=0.0, sid=271370, t=0.0: T('jad_bowl', sid, t, d, st, 0.003, 1.0)       # vrai bol chantant
+    chime_t = lambda d=1.2, st=0.0, t=0.0, sid=398496: T('jad_chimes', sid, t, d, st, 0.002, 0.5)    # vrais carillons
+    # aile (3) : grandes ailes qui battent
+    for k in range(3):
+        write(m, f'aile{k + 1}', layer((0, big_wing(k, 0.4, (0.0, -0.8, 0.6)[k]), 0)), 'detail')
+    # cri (3)
+    write(m, 'cri1', layer((0, eagle(0.2, 0.8, 0.0), 0)), 'voix')
+    write(m, 'cri2', layer((0, eagle(1.2, 0.7, 1.0), 0)), 'voix')
+    write(m, 'cri3', layer((0, falcon(2.4, 0.7, 0.0), 0)), 'voix')
+    # plonge : il replie les ailes et fend l'air
+    write(m, 'plonge', layer((0, deep_whoosh(0.9, 0.0), 0), (0.1, swish(1, 0.6, -3.0), -3), (0.0, eagle(0.2, 0.5, 2.0), -8)), 'attaque')
+    # serre (2) : les serres lacerent
+    write(m, 'serre1', layer((0, swipe(1.0, 0.35), 0), (0.04, rock(3.0, 0.3), -2)), 'impact')
+    write(m, 'serre2', layer((0, swipe(-1.0, 0.35), 0), (0.04, chip(1.0), -2)), 'impact')
+    # charge : le disque solaire se charge (resonance qui monte)
+    write(m, 'charge', layer((0, swell(bowl_t(1.4, 2.0), 0.9), 0), (0.2, chime_t(1.0, 2.0), -6)), 'attaque')
+    # rayon : le rayon brulant part du disque
+    write(m, 'rayon', layer((0, fire_burst(1, 1.0, 3.0), 0), (0.0, deep_whoosh(0.9, 3.0), -4), (0.0, bowl_t(1.2, 5.0), -13)), 'attaque')
+    # brule : le sol s'embrase sous le rayon
+    write(m, 'brule', layer((0, fire_burst(0, 1.2, 0.0), 0), (0.0, crack(1.0, 0.6), -6)), 'impact')
+    # plumes : les ailes rabattues, les plumes fusent
+    write(m, 'plumes', layer((0, big_wing(3, 0.4, 0.0), 0), (0.05, swish(0, 0.35, 2.0), -2), (0.1, swish(1, 0.35, 3.0), -4), (0.15, swish(0, 0.35, 4.0), -6)), 'attaque')
+    # touche (2) : une plume d'or se plante
+    write(m, 'touche1', layer((0, chip(2.0), 0), (0.0, swish(1, 0.2, 5.0), -8)), 'impact')
+    write(m, 'touche2', layer((0, rock(4.0, 0.25), 0), (0.0, swish(0, 0.2, 5.0), -8)), 'impact')
+    # blesse (2)
+    write(m, 'blesse1', layer((0, eagle(0.2, 0.4, 2.0), 0)), 'voix')
+    write(m, 'blesse2', layer((0, falcon(2.4, 0.4, 2.5), 0)), 'voix')
+    # mort : dernier cri, il s'abat
+    write(m, 'mort', layer((0, eagle(1.2, 0.9, -2.0), 0), (0.9, body_fall(0.0, 0.6, 4.0), -4), (0.3, big_wing(1, 0.35, -2.0), -6)), 'mort')
+    # ambiance (2) : cris de rapace au loin
+    write(m, 'ambiance1', layer((0, lp(eagle(0.2, 0.8, 0.0), 3500), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(falcon(2.4, 0.7, -1.0), 3500), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet}

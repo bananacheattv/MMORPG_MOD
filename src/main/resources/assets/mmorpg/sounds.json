@@ -11288,5 +11288,125 @@
         "name": "mmorpg:uraeus/ambiance2"
       }
     ]
+  },
+  "horakhet.aile": {
+    "subtitle": "subtitles.mmorpg.horakhet.aile",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/aile1"
+      },
+      {
+        "name": "mmorpg:horakhet/aile2"
+      },
+      {
+        "name": "mmorpg:horakhet/aile3"
+      }
+    ]
+  },
+  "horakhet.cri": {
+    "subtitle": "subtitles.mmorpg.horakhet.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/cri1"
+      },
+      {
+        "name": "mmorpg:horakhet/cri2"
+      },
+      {
+        "name": "mmorpg:horakhet/cri3"
+      }
+    ]
+  },
+  "horakhet.plonge": {
+    "subtitle": "subtitles.mmorpg.horakhet.plonge",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/plonge"
+      }
+    ]
+  },
+  "horakhet.serre": {
+    "subtitle": "subtitles.mmorpg.horakhet.serre",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/serre1"
+      },
+      {
+        "name": "mmorpg:horakhet/serre2"
+      }
+    ]
+  },
+  "horakhet.charge": {
+    "subtitle": "subtitles.mmorpg.horakhet.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/charge"
+      }
+    ]
+  },
+  "horakhet.rayon": {
+    "subtitle": "subtitles.mmorpg.horakhet.rayon",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/rayon"
+      }
+    ]
+  },
+  "horakhet.brule": {
+    "subtitle": "subtitles.mmorpg.horakhet.brule",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/brule"
+      }
+    ]
+  },
+  "horakhet.plumes": {
+    "subtitle": "subtitles.mmorpg.horakhet.plumes",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/plumes"
+      }
+    ]
+  },
+  "horakhet.touche": {
+    "subtitle": "subtitles.mmorpg.horakhet.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/touche1"
+      },
+      {
+        "name": "mmorpg:horakhet/touche2"
+      }
+    ]
+  },
+  "horakhet.blesse": {
+    "subtitle": "subtitles.mmorpg.horakhet.blesse",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/blesse1"
+      },
+      {
+        "name": "mmorpg:horakhet/blesse2"
+      }
+    ]
+  },
+  "horakhet.mort": {
+    "subtitle": "subtitles.mmorpg.horakhet.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/mort"
+      }
+    ]
+  },
+  "horakhet.ambiance": {
+    "subtitle": "subtitles.mmorpg.horakhet.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:horakhet/ambiance1"
+      },
+      {
+        "name": "mmorpg:horakhet/ambiance2"
+      }
+    ]
   }
 }

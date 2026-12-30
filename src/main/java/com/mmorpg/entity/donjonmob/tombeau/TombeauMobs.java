@@ -102,6 +102,29 @@ public final class TombeauMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_DEATH = sound("uraeus.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_AMBIENT = sound("uraeus.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Horakhet
+    public static final DeferredHolder<EntityType<?>, EntityType<HorakhetEntity>> HORAKHET = mob("horakhet", HorakhetEntity::new, 1.2F, 1.0F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 70)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.FLYING_SPEED, 0.42)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.15)
+                    .add(Attributes.FOLLOW_RANGE, 34)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_FLAP = sound("horakhet.aile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_CALL = sound("horakhet.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_DIVE = sound("horakhet.plonge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_RAKE = sound("horakhet.serre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_CHARGE = sound("horakhet.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_RAY = sound("horakhet.rayon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_BURN = sound("horakhet.brule");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_FEATHERS = sound("horakhet.plumes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_PIN = sound("horakhet.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_HURT = sound("horakhet.blesse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_DEATH = sound("horakhet.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_HOR_AMBIENT = sound("horakhet.ambiance");
+
     private TombeauMobs() {
     }
 

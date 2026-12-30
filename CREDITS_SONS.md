@@ -654,6 +654,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « impact-stone-heavy.wav » par kasparsj : https://freesound.org/people/kasparsj/sounds/513694/
 - « impact-stone-heavy.wav » par kasparsj : https://freesound.org/people/kasparsj/sounds/513694/
 - « Blacksmith Hammer » par Kastenfrosch : https://freesound.org/people/Kastenfrosch/sounds/521972/
+- « Eagle Cry.wav » par kaydinhamby : https://freesound.org/people/kaydinhamby/sounds/381200/
 - « Nature(RatsNest).wav » par KeenanAXQuinn : https://freesound.org/people/KeenanAXQuinn/sounds/585835/
 - « Barrel Break 4.wav » par kevinkace : https://freesound.org/people/kevinkace/sounds/66772/
 - « ROCK_IMPACT_GALETS_OUTDOORS_260128 48 » par kevinklang : https://freesound.org/people/kevinklang/sounds/843547/
@@ -786,6 +787,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Punch impact sound.wav » par ms107 : https://freesound.org/people/ms107/sounds/266823/
 - « Heavy Stone Push » par msavioti : https://freesound.org/people/msavioti/sounds/558254/
 - « Slurp.wav » par MTJohnson : https://freesound.org/people/MTJohnson/sounds/426324/
+- « FALCON PUNCH!!! » par Mudkip2016 : https://freesound.org/people/Mudkip2016/sounds/351715/
 - « Witch Laugh » par mvVoiceActing : https://freesound.org/people/mvVoiceActing/sounds/223851/
 - « Insane girl laughter » par mvVoiceActing : https://freesound.org/people/mvVoiceActing/sounds/368385/
 - « Fireplace » par myLoop : https://freesound.org/people/myLoop/sounds/852107/

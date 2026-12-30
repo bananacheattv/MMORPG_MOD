@@ -185,5 +185,9 @@ public final class DungeonMobConfigs {
         drop(ura, "or_ouvrage", 0.25, 1, 1);
         drop(ura, "piece_or", 0.9, 3, 8);
         drop(ura, "pierre_amelioration", 0.08, 1, 1);
+        MobConfig hrk = mob(m, "horakhet", "Horakhet", 30, Role.RAPIDE, 0.25);
+        drop(hrk, "or_ouvrage", 0.25, 1, 1);
+        drop(hrk, "piece_or", 0.9, 3, 8);
+        drop(hrk, "pierre_amelioration", 0.08, 1, 1);
     }
 }

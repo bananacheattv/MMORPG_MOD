@@ -2207,5 +2207,19 @@
   "subtitles.mmorpg.uraeus.regard": "A hypnotic gaze",
   "subtitles.mmorpg.uraeus.cri": "The Uraeus writhes",
   "subtitles.mmorpg.uraeus.mort": "The Uraeus collapses",
-  "subtitles.mmorpg.uraeus.ambiance": "A faint hiss"
+  "subtitles.mmorpg.uraeus.ambiance": "A faint hiss",
+  "entity.mmorpg.horakhet": "Horakhet",
+  "item.mmorpg.horakhet_spawn_egg": "Horakhet Spawn Egg",
+  "subtitles.mmorpg.horakhet.aile": "Great wings flap",
+  "subtitles.mmorpg.horakhet.cri": "Horakhet screeches",
+  "subtitles.mmorpg.horakhet.plonge": "Horakhet dives",
+  "subtitles.mmorpg.horakhet.serre": "Talons rake",
+  "subtitles.mmorpg.horakhet.charge": "The sun disk charges",
+  "subtitles.mmorpg.horakhet.rayon": "A burning ray",
+  "subtitles.mmorpg.horakhet.brule": "The ground burns",
+  "subtitles.mmorpg.horakhet.plumes": "Golden feathers fly",
+  "subtitles.mmorpg.horakhet.touche": "A golden feather strikes",
+  "subtitles.mmorpg.horakhet.blesse": "Horakhet squawks",
+  "subtitles.mmorpg.horakhet.mort": "Horakhet falls",
+  "subtitles.mmorpg.horakhet.ambiance": "A distant raptor call"
 }

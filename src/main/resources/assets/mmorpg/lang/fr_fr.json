@@ -2207,5 +2207,19 @@
   "subtitles.mmorpg.uraeus.regard": "Un regard hypnotique",
   "subtitles.mmorpg.uraeus.cri": "L'Uraeus se tord",
   "subtitles.mmorpg.uraeus.mort": "L'Uraeus s'effondre",
-  "subtitles.mmorpg.uraeus.ambiance": "Un sifflement"
+  "subtitles.mmorpg.uraeus.ambiance": "Un sifflement",
+  "entity.mmorpg.horakhet": "Horakhet",
+  "item.mmorpg.horakhet_spawn_egg": "Œuf d'apparition de Horakhet",
+  "subtitles.mmorpg.horakhet.aile": "De grandes ailes battent",
+  "subtitles.mmorpg.horakhet.cri": "Horakhet glatit",
+  "subtitles.mmorpg.horakhet.plonge": "Horakhet plonge",
+  "subtitles.mmorpg.horakhet.serre": "Des serres lacerent",
+  "subtitles.mmorpg.horakhet.charge": "Le disque solaire se charge",
+  "subtitles.mmorpg.horakhet.rayon": "Un rayon brulant",
+  "subtitles.mmorpg.horakhet.brule": "Le sol brule",
+  "subtitles.mmorpg.horakhet.plumes": "Des plumes d'or fusent",
+  "subtitles.mmorpg.horakhet.touche": "Une plume d'or se plante",
+  "subtitles.mmorpg.horakhet.blesse": "Horakhet glapit",
+  "subtitles.mmorpg.horakhet.mort": "Horakhet s'abat",
+  "subtitles.mmorpg.horakhet.ambiance": "Un cri de rapace au loin"
 }

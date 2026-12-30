@@ -7,6 +7,8 @@ import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
+import com.mmorpg.entity.donjonmob.tombeau.HorakhetAnims;
+import com.mmorpg.entity.donjonmob.tombeau.HorakhetEntity;
 import com.mmorpg.entity.donjonmob.tombeau.ScaraborAnims;
 import com.mmorpg.entity.donjonmob.tombeau.ScaraborEntity;
 import com.mmorpg.entity.donjonmob.tombeau.SphinxetAnims;
@@ -33,7 +35,8 @@ public final class TombeauMobsClient {
     private static final Identifier SABLE = tex("sable"), BOULE = tex("boule"), LUEUR = tex("lueur_or"), ONDE = tex("onde_sable"),
             GLYPHES = tex("glyphes"), SCEAU = tex("sceau"), COLONNE = tex("colonne"), GRIFFES = tex("griffes"),
             FENTE = tex("fente"), EPIS = tex("epis"), ECLATS = tex("eclats"),
-            FEU = tex("feu"), REGARD = tex("regard");
+            FEU = tex("feu"), REGARD = tex("regard"),
+            PLUME_OR = tex("plume_or"), DISQUE_RE = tex("disque_re"), RAYON = tex("rayon");
 
     private TombeauMobsClient() {
     }
@@ -78,6 +81,16 @@ public final class TombeauMobsClient {
         MobFxStyles.hazard(UraeusEntity.STYLE_BRASIER, TombeauMobsClient::sunFire);
         MobFxStyles.hazard(UraeusEntity.STYLE_REGARD, TombeauMobsClient::hypnoGaze);
         MobFxStyles.hazard(UraeusEntity.STYLE_EFFONDRE, TombeauMobsClient::cobraFall);
+        event.registerEntityRenderer(TombeauMobs.HORAKHET.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(HorakhetModel.LAYER), HorakhetModel.animations(), HorakhetAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "horakhet", HorakhetAnims.COUNT, 0.5F, HorakhetEntity.RENDER_SCALE));
+        MobFxStyles.hazard(HorakhetEntity.STYLE_SILLAGE, TombeauMobsClient::sunWake);
+        MobFxStyles.hazard(HorakhetEntity.STYLE_GRIFFE, TombeauMobsClient::goldRake);
+        MobFxStyles.hazard(HorakhetEntity.STYLE_RAYON, TombeauMobsClient::raRay);
+        MobFxStyles.hazard(HorakhetEntity.STYLE_BRULURE, TombeauMobsClient::atenBurn);
+        MobFxStyles.shot(HorakhetEntity.STYLE_PLUME, TombeauMobsClient::goldFeather);
+        MobFxStyles.hazard(HorakhetEntity.STYLE_CHUTE, TombeauMobsClient::goldFeathersFall);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -85,6 +98,7 @@ public final class TombeauMobsClient {
         event.registerLayerDefinition(SphinxetModel.LAYER, SphinxetModel::createBodyLayer);
         event.registerLayerDefinition(UshabtiModel.LAYER, UshabtiModel::createBodyLayer);
         event.registerLayerDefinition(UraeusModel.LAYER, UraeusModel::createBodyLayer);
+        event.registerLayerDefinition(HorakhetModel.LAYER, HorakhetModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -560,6 +574,111 @@ public final class TombeauMobsClient {
             for (int i = 0; i < 8; i++) {
                 float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * (0.3F + 0.6F * rnd.nextFloat()) + 0.015F * t;
                 frame4(b, p, cam, Mth.cos(a) * r, 0.2F + 0.01F * t, Mth.sin(a) * r, 0.4F + 0.015F * t, i & 3, a, FxDraw.colA(0xFFFFFF, 0.55F * Mth.clamp(1.0F - t / 30.0F, 0, 1)));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Horakhet
+
+    /** Sillage du piqué : traine de lumiere d'or et quelques plumes qui se detachent. */
+    private static void sunWake(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, u = Mth.clamp(t / s.life, 0.0F, 1.0F), fade = (1.0F - u) * Mth.clamp(t / 1.5F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(LUEUR), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F * (1.0F - 0.5F * u), s.seed, FxDraw.col(TombeauMobs.SOLEIL, 0.55F * fade));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.35F, -s.seed, FxDraw.col(0xFFFFFF, 0.4F * fade));
+        });
+        if (s.seed % 3 == 0) out.submitCustomGeometry(ps, FxDraw.translucent(PLUME_OR), (p, b) ->
+                frame4(b, p, cam, 0.2F * Mth.sin(t * 0.3F), -0.03F * t, 0.2F * Mth.cos(t * 0.3F), 0.22F, s.seed & 3, t * 0.15F, FxDraw.colA(0xFFFFFF, fade)));
+    }
+
+    /** Serres : trois entailles d'or qui s'ouvrent sur la cible, eclair blanc. */
+    private static void goldRake(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        float roll = (s.seed % 2 == 0 ? 0.5F : -0.5F);
+        out.submitCustomGeometry(ps, FxDraw.additive(GRIFFES), (p, b) ->
+                FxDraw.billboardUV(b, p, cam, 0, 0, 0, s.radius * (0.6F + 0.45F * open), roll, 0, 0, 1, 1, FxDraw.col(0xFFFFFF, fade), FxDraw.FULL));
+        if (t < 4) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F * (1.0F - t / 4.0F) + 0.3F, 0, FxDraw.col(TombeauMobs.SOLEIL, 0.7F * (1.0F - t / 4.0F))));
+    }
+
+    /** Rayon de Re : faisceau du disque jusqu'au sol (longueur horizontale = rayon, chute = delay / 10), coeur blanc qui
+     *  palpite, eclat aux deux bouts. */
+    private static void raRay(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, on = Mth.clamp(t / 2.0F, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F), k = on * fade;
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f to = new Vector3f(-Mth.sin(yaw) * s.radius, -s.delay / 10.0F, Mth.cos(yaw) * s.radius), from = new Vector3f();
+        Vector3f reach = new Vector3f(to).mul(Mth.clamp(t / 2.0F, 0.0F, 1.0F));
+        float pulse = 1.0F + 0.15F * Mth.sin(t * 1.7F);
+        out.submitCustomGeometry(ps, FxDraw.additive(RAYON), (p, b) -> {
+            FxDraw.ribbon(b, p, cam, from, reach, 0.22F * pulse, 0.42F * pulse, 0, 1, FxDraw.col(0xFFFFFF, k), FxDraw.col(0xFFFFFF, k));
+            FxDraw.ribbon(b, p, cam, from, reach, 0.5F * pulse, 0.8F * pulse, 0, 1, FxDraw.col(TombeauMobs.SOLEIL, 0.45F * k), FxDraw.col(TombeauMobs.SOLEIL, 0.45F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(LUEUR), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F * pulse, t * 0.1F, FxDraw.col(0xFFFFFF, 0.8F * k));
+            if (t >= 2) FxDraw.billboard(b, p, cam, to.x, to.y + 0.3F, to.z, 1.3F * pulse, -t * 0.1F, FxDraw.col(TombeauMobs.SOLEIL, 0.9F * k));
+        });
+    }
+
+    /** Brulure : le disque d'Aton se grave sous la cible (rayons a mains), puis eclate en flammes au moment du rayon. */
+    private static void atenBurn(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), R = s.radius;
+        float grow = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), after = Math.max(0.0F, t - d), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(DISQUE_RE), (p, b) -> {
+            float k = t < d ? 0.4F + 0.6F * grow : Math.max(0.0F, 1.0F - after / 10.0F);
+            FxDraw.ground(b, p, 0, 0.05F, 0, R * (0.6F + 0.5F * grow + 0.04F * after), t * 0.04F, FxDraw.col(0xFFFFFF, k));
+        });
+        if (t < d) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            float k = Mth.clamp(1.0F - after / 7.0F, 0.0F, 1.0F);
+            FxDraw.ground(b, p, 0, 0.07F, 0, R * (0.8F + 1.4F * FxDraw.ease(Mth.clamp(after / 7.0F, 0, 1))), s.seed, FxDraw.col(TombeauMobs.SOLEIL, k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(LUEUR), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, R * 1.1F, 0, FxDraw.col(0xFF8A1C, 0.5F * fade));
+            float k = Mth.clamp(1.0F - after / 4.0F, 0.0F, 1.0F);
+            if (k > 0) FxDraw.billboard(b, p, cam, 0, 0.6F, 0, 1.6F * (1.2F - k), 0, FxDraw.col(0xFFFFFF, k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FEU), (p, b) -> {
+            Random rnd = new Random(s.seed * 241L);
+            for (int i = 0; i < 9; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, r = R * 0.8F * Mth.sqrt(rnd.nextFloat()), ph = rnd.nextFloat() * 10;
+                float h = (0.8F + 0.6F * rnd.nextFloat()) * FxDraw.ease(Mth.clamp(after / 3.0F, 0, 1)) * fade * (0.85F + 0.15F * Mth.sin(t * 0.7F + ph));
+                int f = ((int) (t * 0.5F + ph)) & 3;
+                upright(b, p, cam, Mth.cos(ang) * r, 0.0F, Mth.sin(ang) * r, h * 0.35F, h, f * 0.25F, f * 0.25F + 0.25F, FxDraw.col(0xFFFFFF, 0.9F));
+            }
+        });
+    }
+
+    /** Plume d'or : tourne en filant, petit halo et traine doree. */
+    private static void goldFeather(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.35F, 0, FxDraw.col(TombeauMobs.SOLEIL, 0.35F));
+            for (int i = 0; i < Math.min(5, s.trail.size()); i++) {
+                Vector3f q = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, q.x, q.y, q.z, 0.18F - i * 0.03F, 0, FxDraw.col(TombeauMobs.SOLEIL, 0.3F * (1.0F - i / 5.0F)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(PLUME_OR), (p, b) -> frame4(b, p, cam, 0, 0, 0, 0.38F, s.seed & 3, s.age * 0.5F, 0xFFFFFFFF));
+    }
+
+    /** Mort : plumes d'or qui s'envolent puis retombent en se balancant, paillettes. */
+    private static void goldFeathersFall(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 15.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(PLUME_OR), (p, b) -> {
+            Random rnd = new Random(s.seed * 251L);
+            for (int i = 0; i < 16; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = s.radius * (0.4F + 0.6F * rnd.nextFloat()), ph = rnd.nextFloat() * 6;
+                float burst = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F));
+                float y = 0.5F * burst * rnd.nextFloat() - 0.018F * Math.max(0.0F, t - 6.0F);
+                float sway = 0.22F * Mth.sin(t * 0.18F + ph) * Mth.clamp((t - 4.0F) / 8.0F, 0.0F, 1.0F);
+                frame4(b, p, cam, Mth.cos(a) * sp * burst + sway, Math.max(-0.75F, y), Mth.sin(a) * sp * burst, 0.2F, i & 3, ph + Mth.sin(t * 0.18F + ph) * 0.8F,
+                        FxDraw.colA(0xFFFFFF, 0.95F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            Random rnd = new Random(s.seed * 257L);
+            for (int i = 0; i < 10; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * rnd.nextFloat();
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, 0.3F - 0.015F * t + rnd.nextFloat() * 0.4F, Mth.sin(a) * r, 0.07F, 0, FxDraw.col(TombeauMobs.SOLEIL, fade));
             }
         });
     }

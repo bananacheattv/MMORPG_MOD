@@ -351,3 +351,115 @@ CAPUCHON = Mat(P_OR, level=0.6, noise=0.05, decos=[cloisonne])
 TETE_CO = Mat(P_OR, level=0.6, noise=0.12, scale=1, grad=0.3, up=0.25, down=-0.35, rim=0.22, decos=[poli_or, yeux_cobra])
 CROC = Mat(pal('#8a8070', '#c8c0b0', '#f4f0e6', '#ffffff'), level=0.7, noise=0.0)
 LANGUE = Mat(P_CORNALINE, level=0.5, noise=0.0)
+
+
+# ------------------------------------------------------------------------------------------------ Horakhet
+# Faucon solaire d'Horus, comme sorti d'un pectoral royal : plumage d'or cisele, ailes cloisonnees (couvertures de lapis,
+# bandes de faience et de cornaline, grandes remiges alternees or et lapis serties d'or), masque de l'oeil oudjat sous
+# l'oeil, disque solaire de cornaline au-dessus de la tete, serres d'or.
+import math as _m
+
+
+def plumetis_or(f):
+    """Plumes d'or ciselees : petites ecailles en V, filets sombres, reflets clairs."""
+    for y in range(f.h):
+        for x in range(f.w):
+            xx = (x + (y // 2) % 2) % 3
+            if y % 2 == 1 and xx == 1:
+                f.px(x, y, P_OR[2])
+            elif y % 2 == 0 and xx == 0:
+                f.px(x, y, P_OR[5])
+
+
+def aile_faucon(shape, prim):
+    """Aile cloisonnee (plaque d'un texel) : dessus = couvertures de lapis piquees d'or pres du bord d'attaque, bande de
+    faience puis de cornaline, grandes remiges alternees or et lapis separees d'un filet d'or ; dessous d'or. Tranches
+    transparentes."""
+    def d(f):
+        if f.side:
+            for y in range(f.h):
+                for x in range(f.w):
+                    f.clear(x, y)
+            return
+        top = f.name == 'up'
+        for j in range(f.h):
+            for i in range(f.w):
+                x, _, z = f.world(i, j)
+                ax = abs(x)
+                inside, edge, trail = shape(ax, z)
+                if not inside:
+                    f.clear(i, j)
+                    continue
+                w = 3.0 if ax < prim else 3.5
+                u = ((ax - 4) / w) if ax < prim else ((ax - prim) / w)
+                fi, fr = int(u), u % 1.0
+                seam = fr < 0.2
+                if top:
+                    if edge < 1.0:
+                        col = P_OR[5]
+                    elif trail > 8.5:
+                        col = P_OR[5] if (int(ax) + int(z)) % 3 == 0 else P_LAPIS[3 + (int(ax) % 2)]
+                    elif trail > 7.0:
+                        col = P_FAIENCE[4] if not seam else P_OR[4]
+                    elif trail > 5.6:
+                        col = P_CORNALINE[4] if not seam else P_OR[4]
+                    else:
+                        col = P_OR[5] if seam else (P_LAPIS[3] if fi % 2 else P_OR[4])
+                        if trail < 1.2:
+                            col = P_OR[6] if fi % 2 == 0 else P_LAPIS[5]
+                else:
+                    col = P_OR[2] if seam and trail < 7 else P_OR[3 + (fi % 2)]
+                f.px(i, j, col, glow=top and col is P_FAIENCE[4])
+    return d
+
+
+def masque_faucon(f):
+    """Tete de faucon : calotte de lapis, oeil d'or cerne de noir, trait de l'oeil oudjat qui descend en larme."""
+    if f.name == 'up':
+        for y in range(f.h):
+            for x in range(f.w):
+                f.px(x, y, P_LAPIS[3] if (x + y) % 2 else P_LAPIS[4])
+        return
+    if f.name in ('east', 'west'):
+        ex = 2 if f.name == 'west' else f.w - 3
+        ey = 2
+        for dx in (-1, 0, 1):
+            f.px(ex + dx, ey - 1, P_BITUME[1])
+            f.px(ex + dx, ey + 1, P_BITUME[1])
+        f.px(ex - 1, ey, P_BITUME[1])
+        f.px(ex + 1, ey, P_BITUME[1])
+        f.px(ex, ey, P_SOLEIL[5], glow=True)
+        sx = 1 if f.name == 'east' else -1
+        for k in range(1, 4):
+            f.px(ex, ey + 1 + k, P_LAPIS[2])                          # larme (moustache du faucon)
+        f.px(ex + 2 * sx, ey, P_BITUME[1])
+        f.px(ex + 3 * sx, ey, P_BITUME[1])
+        for y in range(0, 1):
+            for x in range(f.w):
+                f.px(x, y, P_LAPIS[3])
+
+
+def disque_solaire(f):
+    """Disque solaire : cornaline incandescente au coeur, couronne d'or qui luit, rebord sombre."""
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    R = min(f.w, f.h) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            r = _m.hypot(x - cx, y - cy) / R
+            if r > 1.05:
+                f.clear(x, y)
+            elif r > 0.82:
+                f.px(x, y, P_OR[5], glow=True)
+            elif r > 0.45:
+                f.px(x, y, P_CORNALINE[4], glow=True)
+            else:
+                f.px(x, y, P_CORNALINE[6], glow=True)
+
+
+PLUME_OR = Mat(P_OR, level=0.58, noise=0.1, scale=2, grad=0.3, up=0.2, down=-0.35, rim=0.15, decos=[plumetis_or])
+TETE_F = Mat(P_OR, level=0.6, noise=0.08, scale=2, grad=0.3, up=0.2, down=-0.3, rim=0.15, decos=[masque_faucon])
+BEC_F = Mat(P_LAPIS, level=0.35, noise=0.05, scale=1, grad=0.3, up=0.2, rim=0.2)
+CIRE = Mat(P_OR, level=0.75, noise=0.0)
+DISQUE = Mat(P_CORNALINE, level=0.7, noise=0.0, decos=[disque_solaire])
+SERRE = Mat(P_OR, level=0.65, noise=0.1, scale=1, grad=0.3, up=0.2, rim=0.2)
+QUEUE_F = Mat(P_OR, level=0.6, noise=0.05, decos=[bandes([P_OR[5], P_LAPIS[3], P_OR[4], P_LAPIS[4], P_FAIENCE[4]])])
