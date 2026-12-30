@@ -145,5 +145,11 @@ public final class DungeonMobConfigs {
         drop(mll, "mucus_acide", 0.35, 1, 2);
         drop(mll, "piece_or", 0.9, 3, 8);
         drop(mll, "pierre_amelioration", 0.08, 1, 1);
+
+        // ---- Jardins Suspendus (niveau 25)
+        MobConfig top = mob(m, "topiaire", "Topiaire", 25, Role.BRUTE, 0.24);
+        drop(top, "ecorce_ancienne", 0.35, 1, 2);
+        drop(top, "piece_or", 0.9, 3, 9);
+        drop(top, "pierre_amelioration", 0.09, 1, 1);
     }
 }

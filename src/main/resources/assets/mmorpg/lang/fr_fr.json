@@ -2016,5 +2016,19 @@
   "subtitles.mmorpg.morillon.follet": "Un feu follet file",
   "subtitles.mmorpg.morillon.cri": "Le Morillon gémit",
   "subtitles.mmorpg.morillon.mort": "Le Morillon s’effondre en champignons",
-  "subtitles.mmorpg.morillon.ambiance": "Le Morillon chantonne"
+  "subtitles.mmorpg.morillon.ambiance": "Le Morillon chantonne",
+  "entity.mmorpg.topiaire": "Topiaire",
+  "item.mmorpg.topiaire_spawn_egg": "Œuf d'apparition de Topiaire",
+  "subtitles.mmorpg.topiaire.pas": "Des pas de pots de terre",
+  "subtitles.mmorpg.topiaire.bruisse": "Le Topiaire bruisse",
+  "subtitles.mmorpg.topiaire.ouvre": "La cisaille s’ouvre",
+  "subtitles.mmorpg.topiaire.cisaille": "La cisaille claque",
+  "subtitles.mmorpg.topiaire.touche": "La cisaille tranche",
+  "subtitles.mmorpg.topiaire.frappe": "Le poing de haie frappe le sol",
+  "subtitles.mmorpg.topiaire.jaillit": "Des haies jaillissent",
+  "subtitles.mmorpg.topiaire.tonte": "Le Topiaire tournoie",
+  "subtitles.mmorpg.topiaire.feuilles": "Un tourbillon de feuilles",
+  "subtitles.mmorpg.topiaire.cri": "Le Topiaire craque",
+  "subtitles.mmorpg.topiaire.mort": "Le Topiaire s’effondre",
+  "subtitles.mmorpg.topiaire.ambiance": "Le Topiaire grince"
 }

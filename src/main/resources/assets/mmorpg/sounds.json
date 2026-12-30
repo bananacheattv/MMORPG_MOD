@@ -9294,5 +9294,131 @@
         "name": "mmorpg:morillon/ambiance2"
       }
     ]
+  },
+  "topiaire.pas": {
+    "subtitle": "subtitles.mmorpg.topiaire.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/pas1"
+      },
+      {
+        "name": "mmorpg:topiaire/pas2"
+      },
+      {
+        "name": "mmorpg:topiaire/pas3"
+      },
+      {
+        "name": "mmorpg:topiaire/pas4"
+      }
+    ]
+  },
+  "topiaire.bruisse": {
+    "subtitle": "subtitles.mmorpg.topiaire.bruisse",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/bruisse1"
+      },
+      {
+        "name": "mmorpg:topiaire/bruisse2"
+      },
+      {
+        "name": "mmorpg:topiaire/bruisse3"
+      }
+    ]
+  },
+  "topiaire.ouvre": {
+    "subtitle": "subtitles.mmorpg.topiaire.ouvre",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/ouvre"
+      }
+    ]
+  },
+  "topiaire.cisaille": {
+    "subtitle": "subtitles.mmorpg.topiaire.cisaille",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/cisaille1"
+      },
+      {
+        "name": "mmorpg:topiaire/cisaille2"
+      }
+    ]
+  },
+  "topiaire.touche": {
+    "subtitle": "subtitles.mmorpg.topiaire.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/touche"
+      }
+    ]
+  },
+  "topiaire.frappe": {
+    "subtitle": "subtitles.mmorpg.topiaire.frappe",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/frappe"
+      }
+    ]
+  },
+  "topiaire.jaillit": {
+    "subtitle": "subtitles.mmorpg.topiaire.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/jaillit1"
+      },
+      {
+        "name": "mmorpg:topiaire/jaillit2"
+      },
+      {
+        "name": "mmorpg:topiaire/jaillit3"
+      }
+    ]
+  },
+  "topiaire.tonte": {
+    "subtitle": "subtitles.mmorpg.topiaire.tonte",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/tonte"
+      }
+    ]
+  },
+  "topiaire.feuilles": {
+    "subtitle": "subtitles.mmorpg.topiaire.feuilles",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/feuilles"
+      }
+    ]
+  },
+  "topiaire.cri": {
+    "subtitle": "subtitles.mmorpg.topiaire.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/cri1"
+      },
+      {
+        "name": "mmorpg:topiaire/cri2"
+      }
+    ]
+  },
+  "topiaire.mort": {
+    "subtitle": "subtitles.mmorpg.topiaire.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/mort"
+      }
+    ]
+  },
+  "topiaire.ambiance": {
+    "subtitle": "subtitles.mmorpg.topiaire.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:topiaire/ambiance1"
+      },
+      {
+        "name": "mmorpg:topiaire/ambiance2"
+      }
+    ]
   }
 }

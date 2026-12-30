@@ -308,6 +308,9 @@ QUERIES = {
     'mdj_grotte_mumble': ('old man mumbling', 6, 8), 'mdj_grotte_groan': ('old man groan', 6, 6), 'mdj_grotte_woodhit': ('wooden stick hit', 5, 3),
     'mdj_grotte_whisper': ('creepy whisper', 5, 8), 'mdj_grotte_creak': ('wood creak', 5, 5), 'mdj_grotte_shuffle': ('shuffling feet', 5, 10),
     'mdj_grotte_staff': ('staff hit ground', 5, 3),
+    'mdj_jardins_pot': ('flower pot', 6, 3), 'mdj_jardins_bush': ('bush rustle', 6, 6), 'mdj_jardins_shears': ('garden shears', 6, 4),
+    'mdj_jardins_branch': ('branch snap', 5, 3), 'mdj_jardins_leaves': ('leaves whoosh', 5, 5), 'mdj_jardins_tree': ('tree creaking', 5, 8),
+    'mdj_jardins_scissors': ('scissors cut', 5, 3),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),
 }
 

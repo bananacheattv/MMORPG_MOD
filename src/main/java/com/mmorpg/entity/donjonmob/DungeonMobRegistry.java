@@ -62,6 +62,7 @@ public final class DungeonMobRegistry {
         com.mmorpg.entity.donjonmob.crypte.CrypteMobs.init();
         com.mmorpg.entity.donjonmob.galion.GalionMobs.init();
         com.mmorpg.entity.donjonmob.grotte.GrotteMobs.init();
+        com.mmorpg.entity.donjonmob.jardins.JardinsMobs.init();
         ENTITIES.register(bus);
         SOUNDS.register(bus);
         ITEMS.register(bus);

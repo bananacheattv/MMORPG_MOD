@@ -2016,5 +2016,19 @@
   "subtitles.mmorpg.morillon.follet": "A wisp streaks",
   "subtitles.mmorpg.morillon.cri": "The Morel Shaman groans",
   "subtitles.mmorpg.morillon.mort": "The Morel Shaman crumbles into mushrooms",
-  "subtitles.mmorpg.morillon.ambiance": "The Morel Shaman hums"
+  "subtitles.mmorpg.morillon.ambiance": "The Morel Shaman hums",
+  "entity.mmorpg.topiaire": "Topiary",
+  "item.mmorpg.topiaire_spawn_egg": "Topiary Spawn Egg",
+  "subtitles.mmorpg.topiaire.pas": "Clay pot footsteps",
+  "subtitles.mmorpg.topiaire.bruisse": "The Topiary rustles",
+  "subtitles.mmorpg.topiaire.ouvre": "Shears open",
+  "subtitles.mmorpg.topiaire.cisaille": "Shears snap",
+  "subtitles.mmorpg.topiaire.touche": "Shears cut",
+  "subtitles.mmorpg.topiaire.frappe": "Hedge fist slams",
+  "subtitles.mmorpg.topiaire.jaillit": "Hedges burst up",
+  "subtitles.mmorpg.topiaire.tonte": "The Topiary spins",
+  "subtitles.mmorpg.topiaire.feuilles": "Leaves whirl",
+  "subtitles.mmorpg.topiaire.cri": "The Topiary creaks",
+  "subtitles.mmorpg.topiaire.mort": "The Topiary collapses",
+  "subtitles.mmorpg.topiaire.ambiance": "The Topiary groans"
 }
