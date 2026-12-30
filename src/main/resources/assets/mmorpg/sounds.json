@@ -8964,5 +8964,139 @@
         "name": "mmorpg:filandre/ambiance2"
       }
     ]
+  },
+  "morillon.pas": {
+    "subtitle": "subtitles.mmorpg.morillon.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/pas1"
+      },
+      {
+        "name": "mmorpg:morillon/pas2"
+      },
+      {
+        "name": "mmorpg:morillon/pas3"
+      },
+      {
+        "name": "mmorpg:morillon/pas4"
+      }
+    ]
+  },
+  "morillon.murmure": {
+    "subtitle": "subtitles.mmorpg.morillon.murmure",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/murmure1"
+      },
+      {
+        "name": "mmorpg:morillon/murmure2"
+      },
+      {
+        "name": "mmorpg:morillon/murmure3"
+      }
+    ]
+  },
+  "morillon.balaye": {
+    "subtitle": "subtitles.mmorpg.morillon.balaye",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/balaye"
+      }
+    ]
+  },
+  "morillon.coup": {
+    "subtitle": "subtitles.mmorpg.morillon.coup",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/coup1"
+      },
+      {
+        "name": "mmorpg:morillon/coup2"
+      }
+    ]
+  },
+  "morillon.incante": {
+    "subtitle": "subtitles.mmorpg.morillon.incante",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/incante"
+      }
+    ]
+  },
+  "morillon.plante": {
+    "subtitle": "subtitles.mmorpg.morillon.plante",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/plante"
+      }
+    ]
+  },
+  "morillon.pousse": {
+    "subtitle": "subtitles.mmorpg.morillon.pousse",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/pousse"
+      }
+    ]
+  },
+  "morillon.referme": {
+    "subtitle": "subtitles.mmorpg.morillon.referme",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/referme"
+      }
+    ]
+  },
+  "morillon.appel": {
+    "subtitle": "subtitles.mmorpg.morillon.appel",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/appel"
+      }
+    ]
+  },
+  "morillon.follet": {
+    "subtitle": "subtitles.mmorpg.morillon.follet",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/follet1"
+      },
+      {
+        "name": "mmorpg:morillon/follet2"
+      },
+      {
+        "name": "mmorpg:morillon/follet3"
+      }
+    ]
+  },
+  "morillon.cri": {
+    "subtitle": "subtitles.mmorpg.morillon.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/cri1"
+      },
+      {
+        "name": "mmorpg:morillon/cri2"
+      }
+    ]
+  },
+  "morillon.mort": {
+    "subtitle": "subtitles.mmorpg.morillon.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/mort"
+      }
+    ]
+  },
+  "morillon.ambiance": {
+    "subtitle": "subtitles.mmorpg.morillon.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:morillon/ambiance1"
+      },
+      {
+        "name": "mmorpg:morillon/ambiance2"
+      }
+    ]
   }
 }

@@ -11,6 +11,8 @@ import com.mmorpg.entity.donjonmob.grotte.GrotteMobs;
 import com.mmorpg.entity.donjonmob.grotte.SporgeonAnims;
 import com.mmorpg.entity.donjonmob.grotte.FilandreAnims;
 import com.mmorpg.entity.donjonmob.grotte.FilandreEntity;
+import com.mmorpg.entity.donjonmob.grotte.MorillonAnims;
+import com.mmorpg.entity.donjonmob.grotte.MorillonEntity;
 import com.mmorpg.entity.donjonmob.grotte.SporelinAnims;
 import com.mmorpg.entity.donjonmob.grotte.SporelinEntity;
 import com.mmorpg.entity.donjonmob.grotte.SporgeonEntity;
@@ -33,7 +35,8 @@ public final class GrotteMobsClient {
             POUSSIERE = tex("poussiere"), POUSSES = tex("pousses"), ONDE = tex("onde_spores"), ECLAT = tex("eclat"),
             ARC_DEFENSE = tex("arc_defense"), TRUFFE = tex("truffe"), PUANTEUR = tex("puanteur"), SOIE = tex("soie"), MOTTES = tex("mottes"),
             VESSE = tex("vesse"), BOUFFEE = tex("bouffee"),
-            TOILE = tex("toile"), BOULE_SOIE = tex("boule_soie"), FIL = tex("fil");
+            TOILE = tex("toile"), BOULE_SOIE = tex("boule_soie"), FIL = tex("fil"),
+            ROND = tex("rond"), MORILLES = tex("morilles"), FOLLET = tex("follet");
 
     private GrotteMobsClient() {
     }
@@ -81,6 +84,16 @@ public final class GrotteMobsClient {
         MobFxStyles.hazard(FilandreEntity.STYLE_TOILE, GrotteMobsClient::groundWeb);
         MobFxStyles.hazard(FilandreEntity.STYLE_FILS, GrotteMobsClient::threadBurst);
         MobFxStyles.hazard(FilandreEntity.STYLE_ENVOL, GrotteMobsClient::leapDust);
+        event.registerEntityRenderer(GrotteMobs.MORILLON.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(MorillonModel.LAYER), MorillonModel.animations(), MorillonAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "morillon", MorillonAnims.COUNT, 0.55F, MorillonEntity.RENDER_SCALE));
+        MobFxStyles.hazard(MorillonEntity.STYLE_BALAYE, GrotteMobsClient::staffSweep);
+        MobFxStyles.hazard(MorillonEntity.STYLE_PLANTE, GrotteMobsClient::staffPlant);
+        MobFxStyles.hazard(MorillonEntity.STYLE_ROND, GrotteMobsClient::fairyRing);
+        MobFxStyles.shot(MorillonEntity.STYLE_FOLLET, GrotteMobsClient::wisp);
+        MobFxStyles.hazard(MorillonEntity.STYLE_ECLAT, GrotteMobsClient::wispBurst);
+        MobFxStyles.hazard(MorillonEntity.STYLE_APPEL, GrotteMobsClient::wispCall);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -88,6 +101,7 @@ public final class GrotteMobsClient {
         event.registerLayerDefinition(TruffardModel.LAYER, TruffardModel::createBodyLayer);
         event.registerLayerDefinition(SporelinModel.LAYER, SporelinModel::createBodyLayer);
         event.registerLayerDefinition(FilandreModel.LAYER, FilandreModel::createBodyLayer);
+        event.registerLayerDefinition(MorillonModel.LAYER, MorillonModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -571,5 +585,161 @@ public final class GrotteMobsClient {
                 frame4(b, p, cam, Mth.cos(a) * r, 0.12F + 0.02F * t, Mth.sin(a) * r, 0.5F + 0.05F * t, i & 3, a, FxDraw.colA(0xFFFFFF, 0.7F * k * k));
             }
         });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Morillon
+
+    /** Coup de baton : croissant vert-ivoire qui balaie a plat devant lui, de sa droite vers sa gauche, legerement incline. */
+    private static void staffSweep(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 2.5F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        Vector3f c = new Vector3f(0, 0, 0);
+        Vector3f e1 = new Vector3f(right), e2 = new Vector3f(fwd).add(0, -0.25F, 0).normalize();
+        float a0 = 0.15F, a1 = 3.0F, end = a0 + (a1 - a0) * sweep, start = a0 + (a1 - a0) * Mth.clamp((t - 3.0F) / 4.0F, 0.0F, 0.7F);
+        out.submitCustomGeometry(ps, FxDraw.additive(ARC_DEFENSE), (p, b) -> {
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.35F, s.radius, start, end, 14, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.5F, s.radius * 0.95F, start, end, 14, FxDraw.col(GrotteMobs.SPORE, 0.5F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) -> {
+            Random rnd = new Random(s.seed * 83L);
+            for (int i = 0; i < 7; i++) {
+                float a = a0 + (end - a0) * rnd.nextFloat(), r = s.radius * (0.7F + rnd.nextFloat() * 0.35F) + 0.04F * t;
+                Vector3f q = new Vector3f(e1).mul(Mth.cos(a) * r).add(new Vector3f(e2).mul(Mth.sin(a) * r));
+                frame4(b, p, cam, q.x, q.y + 0.03F * t, q.z, 0.3F + 0.03F * t, i & 3, a, FxDraw.col(0xFFFFFF, 0.6F * fade));
+            }
+        });
+    }
+
+    /** Baton plante : onde au sol qui s'ecarte du pied du baton, eclair vert, poussiere de terre. */
+    private static void staffPlant(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), g = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, 0.3F + s.radius * g, s.seed, FxDraw.col(GrotteMobs.SPORE, 0.8F * k));
+            FxDraw.ground(b, p, 0, 0.07F, 0, 0.2F + s.radius * 0.6F * g, s.seed + 1.0F, FxDraw.col(0xFFFFFF, 0.35F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.3F, 0, 0.6F + 0.9F * g, s.seed, FxDraw.col(GrotteMobs.SPORE, 0.8F * k * k)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) -> {
+            Random rnd = new Random(s.seed * 89L);
+            for (int i = 0; i < 6; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = 0.2F + 0.07F * t;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.15F + 0.02F * t, Mth.sin(a) * r, 0.35F + 0.04F * t, i & 3, a, FxDraw.colA(0xFFFFFF, 0.7F * k * k));
+            }
+        });
+    }
+
+    /**
+     * Rond de sorciere : l'anneau lumineux s'allume au sol, seize morilles sortent de terre une a une sur le pourtour et
+     * l'anneau bat de plus en plus vite ; a l'echeance, les morilles se rentrent d'un coup et une vague de spores roule du
+     * bord vers le centre ou elle eclate.
+     */
+    private static void fairyRing(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, R = s.radius, u = t - d;
+        float on = Mth.clamp(t / 6.0F, 0.0F, 1.0F), off = Mth.clamp(1.0F - u / 10.0F, 0.0F, 1.0F);
+        float urgency = Mth.clamp(t / d, 0.0F, 1.0F);
+        float beat = 0.75F + 0.25F * Mth.sin(t * (0.25F + 0.9F * urgency * urgency));
+        out.submitCustomGeometry(ps, FxDraw.additive(ROND), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, R * 1.12F, s.seed * 0.3F + t * 0.01F, FxDraw.col(0xFFFFFF, 0.85F * on * off * beat));
+            if (u < 0) FxDraw.ground(b, p, 0, 0.06F, 0, R * 1.12F, -s.seed * 0.2F - t * 0.015F, FxDraw.col(GrotteMobs.SPORE, 0.3F * urgency * beat));
+        });
+        int n = 16;
+        float sink = u < 0 ? 0.0F : Mth.clamp(u / 2.5F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MORILLES), (p, b) -> {
+            Random rnd = new Random(s.seed * 97L);
+            for (int i = 0; i < n; i++) {
+                float a = (i + rnd.nextFloat() * 0.5F) / n * Mth.TWO_PI, r = R * (0.95F + rnd.nextFloat() * 0.12F);
+                float born = (i * 7 % n) / (float) n * 14.0F, sz = 0.55F + rnd.nextFloat() * 0.3F;
+                int f = rnd.nextInt(4);
+                float rise = FxDraw.ease(Mth.clamp((t - born) / 4.0F, 0.0F, 1.0F));
+                float pop = 1.0F + 0.15F * Mth.sin(Mth.clamp((t - born) / 5.0F, 0.0F, 1.0F) * Mth.PI);
+                float hh = sz * 1.5F * rise * pop * (1.0F - sink);
+                if (hh > 0.02F) upright(b, p, cam, Mth.cos(a) * r, -0.04F, Mth.sin(a) * r, sz * 0.5F, hh, f * 0.25F, f * 0.25F + 0.25F, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            Random rnd = new Random(s.seed * 97L);
+            for (int i = 0; i < n; i++) {
+                float a = (i + rnd.nextFloat() * 0.5F) / n * Mth.TWO_PI, r = R * (0.95F + rnd.nextFloat() * 0.12F);
+                float born = (i * 7 % n) / (float) n * 14.0F;
+                rnd.nextFloat();
+                rnd.nextInt(4);
+                float rise = Mth.clamp((t - born) / 4.0F, 0.0F, 1.0F) * (1.0F - sink);
+                if (rise > 0.02F) FxDraw.billboard(b, p, cam, Mth.cos(a) * r, 0.15F, Mth.sin(a) * r, 0.7F, 0, FxDraw.col(GrotteMobs.SPORE, 0.3F * rise * beat));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) -> {
+            Random rnd = new Random(s.seed * 97L);
+            for (int i = 0; i < n; i++) {
+                float a = (i + rnd.nextFloat() * 0.5F) / n * Mth.TWO_PI, r = R * (0.95F + rnd.nextFloat() * 0.12F);
+                float born = (i * 7 % n) / (float) n * 14.0F, v = t - born;
+                if (v < 0 || v > 7) continue;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.12F + 0.03F * v, Mth.sin(a) * r, 0.3F + 0.05F * v, i & 3, a, FxDraw.colA(0xFFFFFF, 0.65F * (1.0F - v / 7.0F)));
+            }
+        });
+        if (u < 0) return;
+        float close = FxDraw.ease(Mth.clamp(u / 7.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) -> {
+            Random rnd = new Random(s.seed * 101L);
+            for (int i = 0; i < 20; i++) {
+                float a = (i + rnd.nextFloat()) / 20.0F * Mth.TWO_PI, r = R * (1.0F - close * (0.85F + rnd.nextFloat() * 0.15F));
+                frame4(b, p, cam, Mth.cos(a) * r, 0.35F + rnd.nextFloat() * 0.4F + 0.04F * u, Mth.sin(a) * r, 0.55F + 0.04F * u, i & 3, a + u * 0.05F,
+                        FxDraw.col(0xFFFFFF, 0.8F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ONDE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.08F, 0, R * (1.15F - close), s.seed, FxDraw.col(0xFFFFFF, 0.7F * (1.0F - close * 0.6F) * fade)));
+        if (u > 5) {
+            float v = u - 5, k = Mth.clamp(1.0F - v / 9.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.8F, 0, 1.2F + 0.35F * v, s.seed, FxDraw.col(GrotteMobs.SPORE, 0.9F * k)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) -> {
+                Random rnd = new Random(s.seed * 103L);
+                for (int i = 0; i < 8; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, r = rnd.nextFloat() * 0.8F + 0.06F * v;
+                    frame4(b, p, cam, Mth.cos(a) * r, 0.4F + 0.08F * v + rnd.nextFloat() * 0.5F, Mth.sin(a) * r, 0.6F + 0.07F * v, i & 3, a,
+                            FxDraw.colA(0x9A8F78, 0.7F * k));
+                }
+            });
+        }
+    }
+
+    /** Feu follet : boule de spores qui palpite, halo et chapelet de lueurs qui s'eteignent derriere elle. */
+    private static void wisp(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float beat = 1.0F + 0.15F * Mth.sin(s.age * 1.3F + s.seed);
+        out.submitCustomGeometry(ps, FxDraw.additive(FOLLET), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.55F * beat, s.age * 0.2F, FxDraw.col(0xFFFFFF, 1.0F));
+            int n = Math.min(s.trail.size(), 9);
+            for (int i = 1; i < n; i++) {
+                Vector3f q = s.trail.get(i);
+                float k = 1.0F - i / (float) n;
+                FxDraw.billboard(b, p, cam, q.x, q.y, q.z, 0.42F * k + 0.08F, i * 0.7F, FxDraw.col(0xFFFFFF, 0.6F * k));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 1.1F * beat, 0, FxDraw.col(GrotteMobs.SPORE, 0.35F)));
+    }
+
+    /** Eclat d'un follet : eclair vert qui gonfle et spores qui s'egaillent. */
+    private static void wispBurst(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), g = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F + 0.9F * g, s.seed, FxDraw.col(GrotteMobs.SPORE, 0.9F * k)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FOLLET), (p, b) -> {
+            Random rnd = new Random(s.seed * 107L);
+            for (int i = 0; i < 6; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, e = (rnd.nextFloat() - 0.5F) * 1.4F, r = 0.08F * t;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, e * r, Mth.sin(a) * r, 0.18F * k + 0.05F, 0, FxDraw.col(0xFFFFFF, 0.8F * k));
+            }
+        });
+    }
+
+    /** Appel des follets : trois lueurs tournent autour de la paume en se resserrant, une boule grossit au centre. */
+    private static void wispCall(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, g = Mth.clamp(t / s.life, 0.0F, 1.0F), k = Mth.clamp((s.life - t) / 3.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FOLLET), (p, b) -> {
+            for (int i = 0; i < 3; i++) {
+                float a = i * Mth.TWO_PI / 3 + t * 0.55F, r = 0.75F * (1.0F - g) + 0.1F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, 0.15F * Mth.sin(a * 2), Mth.sin(a) * r, 0.3F + 0.1F * g, 0, FxDraw.col(0xFFFFFF, 0.9F * k));
+            }
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.15F + 0.45F * g, t * 0.2F, FxDraw.col(0xFFFFFF, 0.8F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.6F + 0.8F * g, 0, FxDraw.col(GrotteMobs.SPORE, 0.4F * k)));
     }
 }

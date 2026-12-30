@@ -437,6 +437,83 @@ def fil():
     save_add(out, 'fil.png')
 
 
+# ---------------------------------------------------------------------------------------------- Morillon
+MORILLE = [(26, 15, 8), (46, 28, 16), (74, 47, 26), (107, 70, 38), (140, 98, 54), (173, 129, 80), (203, 160, 110), (226, 192, 142)]
+
+
+def rond():
+    """Rond de sorciere (256 x 256, additif) : anneau de mycelium lumineux fait de fils entremeles, petites runes en
+    pointilles sur le pourtour interieur, voile tres leger vers le centre ; bord exterieur net, interieur qui s'efface."""
+    n = 256
+    r, a = polar(n)
+    nz = noise(n, n, 10, 811, 3)
+    fil = noise(n, n, 28, 812, 2)
+    band = np.clip(1 - np.abs(r - 0.86) / 0.07, 0, 1) ** 1.6 * (0.55 + 0.6 * nz)
+    threads = (np.abs(np.sin(a * 40 + fil * 9 + r * 30)) > 0.93) * np.clip(1 - np.abs(r - 0.84) / 0.13, 0, 1) * 0.9
+    runes = np.zeros((n, n), np.float32)
+    rnd = np.random.default_rng(813)
+    for k in range(24):
+        aa = k / 24 * 2 * np.pi + rnd.uniform(-0.03, 0.03)
+        for j in range(rnd.integers(2, 5)):
+            rr = 0.70 - j * 0.035
+            x, y = int((n - 1) / 2 + np.cos(aa) * rr * n / 2), int((n - 1) / 2 + np.sin(aa) * rr * n / 2)
+            runes[y - 1:y + 2, x - 1:x + 2] = 0.9
+    veil = np.clip(1 - r / 0.82, 0, 1) ** 2 * 0.10 * (0.6 + 0.8 * nz) * (r < 0.82)
+    v = np.clip(np.maximum.reduce([band, threads, runes]) + veil, 0, 1) * (r < 0.95)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(BIOLUM, 1.5 + v * 4.2)
+    out[..., 3] = np.clip(v * 1.15, 0, 1) * 255
+    save_add(out, 'rond.png')
+
+
+def morilles():
+    """Morilles qui sortent de terre (4 images de 32 x 48, translucide) : pied creme epais, chapeau conique brun a
+    alveoles sombres et aretes claires ; silhouettes variees (haute, trapue, double, penchee)."""
+    w, h, f = 32, 48, 4
+    out = np.zeros((h, w * f, 4), np.float32)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    shapes = [(15.5, 8, 9, 22, 0.0), (15.5, 16, 10, 16, 0.0), (13.5, 12, 8, 18, -0.12), (17.5, 10, 9, 20, 0.15)]
+    for k, (cx, top, rw, ch, lean) in enumerate(shapes):
+        img = np.zeros((h, w, 4), np.float32)
+        nz = noise(w, h, 4, 821 + k, 2)
+        base = top + ch
+        sx = cx + (yy - base) * lean
+        stem = (np.abs(xx - sx) < 3.6 + 0.6 * (yy - base) / (h - base + 1e-3)) & (yy >= base - 1) & (yy < h)
+        img[stem, :3] = pal_idx(PIED, 4.2 + nz[stem] * 2.0 + (xx[stem] < sx[stem]) * 0.8)
+        img[stem, 3] = 255
+        u = np.clip((yy - top) / ch, 0, 1)
+        halfw = 1.5 + (rw - 1.5) * u ** 0.7
+        ccx = cx + (yy - base) * lean
+        cap = (np.abs(xx - ccx) < halfw) & (yy >= top) & (yy < base + 1)
+        vert = np.abs(np.sin((xx - ccx) / np.maximum(halfw, 1) * 4.2 + nz * 2.5)) < 0.3
+        horiz = (np.abs(np.sin(yy * 0.75 + (xx - ccx) * 0.35 + nz * 4)) < 0.22)
+        ridge = vert | horiz
+        val = np.where(ridge, 5.0 + nz * 2.2, 0.6 + nz * 1.4) + (xx < ccx) * 0.6
+        img[cap, :3] = pal_idx(MORILLE, val[cap])
+        img[cap, 3] = 255
+        out[:, k * w:(k + 1) * w] = img
+    save(out, 'morilles.png')
+
+
+def follet():
+    """Feu follet de spores (64 x 64, additif) : coeur blanc-vert, halo vert qui palpite en lobes, petites spores autour."""
+    n = 64
+    r, a = polar(n)
+    nz = noise(n, n, 6, 831, 2)
+    core = np.clip(1 - r / 0.28, 0, 1) ** 1.5
+    halo = np.clip(1 - r / (0.85 + 0.12 * np.sin(a * 5) + 0.1 * nz), 0, 1) ** 1.5 * 0.9
+    v = np.clip(core + halo, 0, 1)
+    rnd = np.random.default_rng(832)
+    for _ in range(14):
+        aa, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0.45, 0.85)
+        x, y = int(31.5 + np.cos(aa) * rr * 32), int(31.5 + np.sin(aa) * rr * 32)
+        v[y, x] = max(v[y, x], 0.85)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(BIOLUM, 2 + v * 3.99)
+    out[..., 3] = np.clip(v * 1.1, 0, 1) * 255
+    save_add(out, 'follet.png')
+
+
 def oeufs():
     marks = [(x, 3, (31, 94, 106)) for x in range(4, 12)] + [(x, 2, (42, 124, 128)) for x in range(5, 11)] + [(x, 1, (69, 164, 154)) for x in range(6, 10)]
     marks += [(x, 4, (124, 58, 164)) for x in range(4, 12)] + [(6, 6, (220, 255, 154)), (9, 6, (220, 255, 154)), (6, 2, (220, 255, 154)), (9, 1, (162, 228, 78))]
@@ -450,6 +527,9 @@ def oeufs():
     markf = [(x, y, (176, 168, 186)) for x in range(4, 12) for y in range(3, 9) if (x - 7.5) ** 2 / 16 + (y - 5.5) ** 2 / 9 < 1] + [(7, 4, (106, 187, 44)), (8, 5, (106, 187, 44)),
              (7, 6, (106, 187, 44))] + [(x, 10, (65, 56, 76)) for x in (3, 5, 10, 12)] + [(x, 11, (65, 56, 76)) for x in (2, 4, 11, 13)] + [(6, 9, (220, 255, 154)), (9, 9, (220, 255, 154))]
     oeuf('filandre', [(67, 59, 76), (101, 91, 112), (138, 128, 150), (176, 168, 186)], [(31, 25, 38), (162, 228, 78), (124, 58, 164)], markf)
+    markm = [(x, y, (173, 129, 80)) for x in range(5, 11) for y in range(1, 8) if abs(x - 7.5) < 0.6 + y * 0.45] + [(6, 3, (46, 28, 16)), (8, 4, (46, 28, 16)),
+             (7, 6, (46, 28, 16)), (9, 6, (46, 28, 16))] + [(6, 9, (220, 255, 154)), (9, 9, (220, 255, 154))] + [(12, y, (104, 77, 48)) for y in range(4, 14)] + [(12, 3, (162, 228, 78))]
+    oeuf('morillon', [(35, 27, 17), (53, 42, 27), (74, 59, 39), (95, 76, 51)], [(72, 106, 48), (173, 129, 80), (20, 13, 26)], markm)
     oeuf('sporgeon', [(94, 80, 66), (130, 114, 96), (168, 152, 126), (203, 190, 162)], [(106, 187, 44), (62, 52, 44), (42, 124, 128)], marks)
 
 
@@ -472,5 +552,8 @@ if __name__ == '__main__':
     toile()
     boule_soie()
     fil()
+    rond()
+    morilles()
+    follet()
     oeufs()
     print('textures grotte_vfx ecrites')

@@ -408,3 +408,71 @@ ABDOMEN = Mat(P_FIL, level=0.55, noise=0.2, scale=2, grad=0.25, up=0.2, down=-0.
 CHITINE = Mat(P_CHITINE, level=0.5, noise=0.15, scale=1, grad=0.3, up=0.2, rim=0.1)
 TETE_ARAIGNEE = Mat(P_FIL, level=0.45, noise=0.12, scale=1, grad=0.2, up=0.2, down=-0.3, rim=0.08, decos=[soies_araignee, yeux_araignee])
 CROC = Mat(P_LAMELLE, level=0.55, noise=0.1, scale=1, grad=0.6, glow=False)
+
+
+# ---------------------------------------------------------------------------------------------- Morillon (chaman morille)
+P_MORILLE = pal('#1a0f08', '#2e1c10', '#4a2f1a', '#6b4626', '#8c6236', '#ad8150', '#cba06e', '#e2c08e')   # aretes ocre, alveoles brunes
+P_ROBE = pal('#141009', '#231b11', '#352a1b', '#4a3b27', '#5f4c33', '#776141')                          # ecorce et mousse sechee
+P_MOUSSE = pal('#14200c', '#22351a', '#344f25', '#486a30', '#5e863d')
+
+
+def alveoles(f):
+    """Chapeau de morille : alveoles allongees et irregulieres (fond tres sombre), aretes ocre plus claires, verticales dominantes."""
+    r = f.rng
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_MORILLE[r.choice((0, 1, 1, 2))])
+    if f.name in ('up', 'down'):
+        for _ in range(f.w * f.h // 5):
+            f.px(r.randrange(f.w), r.randrange(f.h), P_MORILLE[r.choice((4, 5, 6))])
+        return
+    x = r.randrange(3)
+    while x < f.w:
+        for y in range(f.h):
+            f.px(x, y, P_MORILLE[r.choice((5, 6, 6, 7))])
+        y = r.randrange(2)
+        while y < f.h:
+            for xx in range(x + 1, min(f.w, x + 3)):
+                f.px(xx, y, P_MORILLE[r.choice((4, 5, 6))])
+            y += r.choice((2, 3, 3))
+        x += r.choice((3, 3, 4))
+
+
+def robe_mousse(f):
+    """Robe d'ecorce : fibres verticales, plaques de mousse, ourlet effiloche."""
+    r = f.rng
+    if f.name == 'down':
+        return
+    for _ in range(max(1, f.w * f.h // 12)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randint(2, 4)):
+            f.px(x, y + k if f.side else y, P_ROBE[r.choice((1, 2, 4))])
+    for _ in range(max(0, int(f.w * f.h / 90.0 + r.random()))):
+        cx, cy, rr = r.randrange(f.w), r.randrange(f.h), r.choice((1, 2, 2))
+        for y in range(cy - rr, cy + rr + 1):
+            for x in range(cx - rr, cx + rr + 1):
+                if math.hypot(x - cx, y - cy) <= rr + 0.3 and r.random() < 0.85:
+                    f.px(x, y, P_MOUSSE[r.choice((1, 2, 3, 3, 4))])
+
+
+def visage_creux(f):
+    """Sous le chapeau : visage d'ombre, deux yeux verts qui luisent, barbe de mycelium."""
+    if f.name != 'north':
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_CREUX[1] if y < f.h - 1 else P_CREUX[2])
+    cx = f.w // 2
+    for dx in (-2, 1):
+        f.px(cx + dx, 1, P_BIOLUM[5], glow=True)
+        f.px(cx + dx + 1, 1, P_BIOLUM[4], glow=True)
+        f.px(cx + dx, 2, P_BIOLUM[3], glow=True)
+
+
+MORILLE = Mat(P_MORILLE, level=0.55, noise=0.1, scale=1, grad=0.2, up=0.15, down=-0.4, rim=0.05, decos=[alveoles])
+ROBE = Mat(P_ROBE, level=0.55, noise=0.15, scale=(1, 3), grad=0.3, up=0.15, down=-0.35, rim=0.1, decos=[robe_mousse, tatter(3, 7, 0.05)])
+ROBE_HAUT = Mat(P_ROBE, level=0.6, noise=0.15, scale=(1, 3), grad=0.25, up=0.2, down=-0.3, rim=0.1, decos=[robe_mousse])
+MOUSSE = Mat(P_MOUSSE, level=0.6, noise=0.3, scale=1, grad=0.2, up=0.25, rim=0.1)
+VISAGE = Mat(P_CREUX, level=0.5, noise=0.1, grad=0.0, decos=[visage_creux])
+BOIS_RACINE = Mat(P_RACINE, level=0.6, noise=0.25, scale=(1, 3), grad=0.3, up=0.2, rim=0.15, decos=[veines(0.25, (P_BIOLUM[2], P_BIOLUM[3]))])
+BARBE_MAT = Mat(P_MYCELIUM, level=0.42, noise=0.25, scale=(1, 2), grad=0.5, rim=0.0)
