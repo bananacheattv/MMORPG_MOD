@@ -14,5 +14,10 @@ public final class DecorExtraList {
             new DecorCitadelList.Entry("deco_parasol_rouge", 6, 0, 6, 10, 16, 10, 0),
             new DecorCitadelList.Entry("deco_parasol_rose", 6, 0, 6, 10, 16, 10, 0),
             new DecorCitadelList.Entry("deco_parasol_cyan", 6, 0, 6, 10, 16, 10, 0),
-            new DecorCitadelList.Entry("deco_parasol_jaune", 6, 0, 6, 10, 16, 10, 0));
+            new DecorCitadelList.Entry("deco_parasol_jaune", 6, 0, 6, 10, 16, 10, 0),
+            // Emblemes de classe du hub (tools/gen_class_emblems.py) : a poser au-dessus des portails, face vers la place.
+            new DecorCitadelList.Entry("deco_embleme_guerrier", 0, 0, 4, 16, 16, 12, 12),
+            new DecorCitadelList.Entry("deco_embleme_archer", 0, 0, 4, 16, 16, 12, 12),
+            new DecorCitadelList.Entry("deco_embleme_mage", 0, 0, 4, 16, 16, 12, 12),
+            new DecorCitadelList.Entry("deco_embleme_moine", 0, 0, 4, 16, 16, 12, 14));
 }
