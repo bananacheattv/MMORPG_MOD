@@ -39,10 +39,11 @@ import static com.mmorpg.entity.donjon.DungeonBossRegistry.p;
  *   <li>Pluie de stalactites : rugit vers la voute ; des stalactites tombent sur des cercles annonces (un sous chaque joueur).</li>
  *   <li>Eruption cristalline (phase 2) : frappe le sol ; une ligne de cristaux jaillit vers la cible (trois en eventail en phase 3+).</li>
  *   <li>Avalanche (phase 2) : se roule en boule et devale l'arene en rebondissant.</li>
- *   <li>Chant de la geode (phase 3 et 4, a l'entree de chaque phase) : il se fige et chante ; une barriere de resonance le rend
- *       invulnerable (barre « PROTEGE ») tant que les cristaux resonnants qui ont surgi autour de lui ne sont pas brises, et des
- *       ondes partent de lui (sauter par-dessus). Brises a temps : il s'effondre, sonne (degats doubles) ; sinon la geode entre
- *       en resonance et une grande onde balaie l'arene.</li>
+ *   <li>Chant de la geode (phase 3 et 4, a l'entree de chaque phase) : il chante, une carapace de resonance le rend
+ *       invulnerable (barre « PROTEGE ») et des piliers de cristal indestructibles surgissent autour de lui. La geode s'emballe :
+ *       il se roule en boule et fonce sur un joueur apres l'avoir marque. Il faut se placer derriere un pilier pour qu'il s'y
+ *       fracasse : chaque pilier brise fend la carapace et l'etourdit. Tous brises a temps : il s'effondre (degats doubles) ;
+ *       sinon la geode entre en resonance et une grande onde balaie l'arene.</li>
  * </ul>
  */
 public class GeodraxEntity extends DungeonBoss {
@@ -57,7 +58,8 @@ public class GeodraxEntity extends DungeonBoss {
     /** Duree laissee pour briser les cristaux resonnants avant la grande onde (ticks). */
     public static final int SONG_TICKS = 20 * 28;
     private final List<DungeonWeakPoint> pylons = new ArrayList<>();
-    private int songStart = -1, songPhase;
+    private int songStart = -1, songPhase, rollUntil = -1, rollNo, crashes, nextRoll;
+    private Vec3 rollDir = Vec3.ZERO;
 
     public GeodraxEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, "geodrax");
@@ -310,17 +312,20 @@ public class GeodraxEntity extends DungeonBoss {
     private void startSong(ServerLevel level) {
         songStart = tickCount;
         songPhase = combatPhase();
+        rollUntil = -1;
+        rollNo = 0;
+        crashes = 0;
         setBarShield(true);
-        warn(level, "La géode chante ! Brisez les cristaux résonnants !");
+        warn(level, "La géode s'emballe ! Attirez Géodrax contre les piliers de cristal !");
         Vec3 home = hasHome() ? Vec3.atBottomCenterOf(getHomePosition()) : position();
         int n = combatPhase() >= 4 ? 4 : 3;
-        int players = Math.max(1, foes(level, 40).size());
         double a0 = random.nextDouble() * Math.PI * 2;
         for (int i = 0; i < n; i++) {
             double a = a0 + i * Math.PI * 2 / n;
             Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 9.0, getY(), home.z + Math.sin(a) * 9.0));
             DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT.get(), level);
-            wp.setup(this, DungeonWeakPoint.GEODE_PYLON, 4 + 2 * players);
+            wp.setup(this, DungeonWeakPoint.GEODE_PYLON, 999);
+            wp.setGuarded(true);                                          // indestructible a la main : seule sa charge le brise
             wp.setPos(at.x, at.y, at.z);
             wp.setYRot((float) (a * Mth.RAD_TO_DEG));
             level.addFreshEntity(wp);
@@ -333,6 +338,85 @@ public class GeodraxEntity extends DungeonBoss {
             });
         }
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.GEO_WAVE, position(), 9.0F, 20, 14, 0);
+    }
+
+    /** Cible de la prochaine charge : les joueurs a tour de role (sans joueur, le pilier le plus proche). */
+    private @Nullable Entity rollTarget(ServerLevel level) {
+        List<net.minecraft.world.entity.LivingEntity> fs = actors(level, 40);
+        return fs.isEmpty() ? null : fs.get(rollNo % fs.size());
+    }
+
+    /** Vitrine : le figurant se cache derriere le pilier le plus proche. */
+    @Override
+    public @Nullable Vec3 actorSpot() {
+        if (songStart < 0 || pylons.isEmpty()) return null;
+        DungeonWeakPoint best = null;
+        for (DungeonWeakPoint w : pylons) if (!w.broken() && (best == null || w.distanceToSqr(this) < best.distanceToSqr(this))) best = w;
+        if (best == null) return null;
+        Vec3 d = best.position().subtract(position()).multiply(1, 0, 1).normalize();
+        return best.position().add(d.scale(3.0));
+    }
+
+    /** Marque sa cible (cercle sous ses pieds qui la suit), gratte le sol, puis se roule en boule et fonce la ou elle se
+     *  trouve a cet instant : le temps de se cacher derriere un pilier. */
+    private void chantRoll(ServerLevel level) {
+        Entity target = rollTarget(level);
+        rollNo++;
+        Vec3 first = target != null ? target.position() : aim();
+        int wind = GeodraxAnims.STRIKE_TICKS[GeodraxAnims.ROULADE] + 16;
+        immobile(wind + 4);
+        nextRoll = tickCount + wind + 60;
+        telegraphLine(level, dirTo(first), 22, AME, wind);
+        for (int k = 0; k < wind; k += 4) {
+            Scheduler.later(level, k, () -> {
+                if (!isAlive() || songStart < 0) return;
+                Vec3 q = target != null ? target.position() : first;
+                level.sendParticles(p(GLINT, AME), q.x, q.y + 0.1, q.z, 6, 0.6, 0.02, 0.6, 0.0);
+                net.minecraft.world.entity.LivingEntity le = target instanceof net.minecraft.world.entity.LivingEntity l2 ? l2 : getTarget();
+                if (le != null) faceTarget(le, 30.0F);
+            });
+        }
+        Scheduler.later(level, 2, () -> {
+            if (isAlive()) sound(DungeonBossRegistry.SND_GEO_ROLL.get(), 2.2F);
+        });
+        Scheduler.later(level, 16, () -> {
+            if (!isAlive() || songStart < 0) return;
+            playThen(level, GeodraxAnims.ROULADE, () -> {
+                if (songStart < 0) return;
+                Vec3 dir = dirTo(target != null ? target.position() : first);
+                rollDir = dir;
+                rollUntil = tickCount + 34;
+                dash(dir, 34, 0.8, 1.2 * damageMultiplier());
+            });
+        });
+    }
+
+    /** Fracas contre un pilier : le cristal eclate, la carapace se fend, il reste etourdi. */
+    private void crash(ServerLevel level, DungeonWeakPoint w) {
+        rollUntil = -1;
+        dash(rollDir, 0, 0, 0);
+        setDeltaMovement(0, getDeltaMovement().y, 0);
+        crashes++;
+        pylons.remove(w);
+        w.shatter(level);
+        Vec3 c = w.position().add(0, 1.2, 0);
+        sound(DungeonBossRegistry.SND_GEO_HURT.get(), 2.6F);
+        hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.GEO_CRACKS, position(), 3.4F, 60, 0, 0);
+        level.sendParticles(p(SHARD, AME), c.x, c.y, c.z, 40, 0.8, 0.8, 0.8, 0.3);
+        level.sendParticles(p(DUST, ROCK), getX(), getY() + 0.4, getZ(), 30, 1.4, 0.4, 1.4, 0.08);
+        if (pylons.isEmpty()) {
+            endSong();                                                    // carapace brisee : il s'effondre, sonne
+            warn(level, "La carapace vole en éclats : Géodrax est sonné !");
+            playAnim(GeodraxAnims.DEGATS);
+            immobile(70);
+            expose(140);
+            Vec3 h = heart(1.0F);
+            level.sendParticles(p(SHARD, AME), h.x, h.y + 1.5, h.z, 50, 1.2, 1.0, 1.2, 0.3);
+            return;
+        }
+        warn(level, "La carapace se fend ! (" + crashes + "/" + (crashes + pylons.size()) + ")");
+        playAnim(GeodraxAnims.DEGATS);
+        immobile(46);
     }
 
     /** Pendant le chant : ondes de resonance, liens lumineux vers les cristaux, fin du temps imparti. */
@@ -350,11 +434,28 @@ public class GeodraxEntity extends DungeonBoss {
                 level.sendParticles(p(GLINT, AME), q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
             }
         }
-        if (t > 30 && t % 70 == 0 && !busy()) {
+        if (rollUntil >= 0) {                                             // en pleine charge : un pilier sur la route ?
+            for (DungeonWeakPoint w : List.copyOf(pylons)) {
+                double dx = w.getX() - getX(), dz = w.getZ() - getZ();
+                if (dx * dx + dz * dz < 2.6 * 2.6) {
+                    crash(level, w);
+                    break;
+                }
+            }
+            if (songStart >= 0 && tickCount >= rollUntil) {                // rate : il s'arrete et se secoue
+                rollUntil = -1;
+                sound(DungeonBossRegistry.SND_GEO_BOUNCE.get(), 2.0F);
+                hitCircle(position(), 3.6, 0.8 * damageMultiplier(), e -> knock(e, 1.0, 0.5));
+                level.sendParticles(p(DUST, ROCK), getX(), getY() + 0.2, getZ(), 30, 1.8, 0.1, 1.8, 0.08);
+            }
+        } else if (t > 40 && !busy() && tickCount >= nextRoll) {
+            chantRoll(level);
+        }
+        if (songStart >= 0 && t > 30 && t % 90 == 45 && rollUntil < 0 && !busy()) {
             sound(DungeonBossRegistry.SND_GEO_SONG.get(), 1.6F);
             hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.GEO_WAVE, position(), 16.0F, 40, 28, 0.9).effects(0.5, 0);
         }
-        if (t >= SONG_TICKS) resonance(level);
+        if (songStart >= 0 && t >= SONG_TICKS) resonance(level);
     }
 
     /** Temps ecoule : la geode entre en resonance, grande onde dans toute l'arene (on la saute), les cristaux eclatent. */
@@ -369,6 +470,7 @@ public class GeodraxEntity extends DungeonBoss {
 
     private void endSong() {
         songStart = -1;
+        rollUntil = -1;
         pylons.clear();
         setBarShield(false);
     }
@@ -387,20 +489,6 @@ public class GeodraxEntity extends DungeonBoss {
         soundAt(c, DungeonBossRegistry.SND_GEO_PYLON_BREAK.get(), 2.2F, 1.0F);
         level.sendParticles(p(SHARD, AME), c.x, c.y, c.z, 30, 0.5, 0.8, 0.5, 0.25);
         level.sendParticles(p(GLINT, PALE), c.x, c.y, c.z, 16, 0.4, 0.8, 0.4, 0.06);
-        if (by == null || songStart < 0) return;
-        pylons.remove(wp);
-        pylons.removeIf(w -> w.isRemoved() || w.broken());
-        if (pylons.isEmpty()) {
-            // tous brises a temps : la barriere tombe, il s'effondre, sonne
-            endSong();
-            warn(level, "Géodrax est sonné !");
-            sound(DungeonBossRegistry.SND_GEO_HURT.get(), 2.6F);
-            playAnim(GeodraxAnims.DEGATS);
-            immobile(60);
-            expose(120);
-            Vec3 h = heart(1.0F);
-            level.sendParticles(p(SHARD, AME), h.x, h.y + 1.5, h.z, 40, 1.0, 1.0, 1.0, 0.25);
-        }
     }
 
     @Override

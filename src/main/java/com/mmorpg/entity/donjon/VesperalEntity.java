@@ -40,9 +40,10 @@ import static com.mmorpg.entity.donjon.DungeonBossRegistry.p;
  *   <li>Fugue (phase 2) : dirige le choeur ; quatre lignes de son partent de lui et balaient la salle en tournant.</li>
  *   <li>Notes funebres (phase 2) : joue dans le vide ; une pluie de notes s'abat autour des joueurs.</li>
  *   <li>Dies irae (phase 3) : s'eleve ; toute la rotonde sonne, sauf trois cercles de lumiere des cierges (s'y abriter).</li>
- *   <li>Grand requiem (phases 3 et 4) : joue le grand requiem, invulnerable (barre « PROTEGE ») ; quatre tuyaux d'orgue sortent
- *       des dalles de la rotonde et chantent l'un apres l'autre : seul celui qui chante peut etre brise, et il repousse en ondes.
- *       Tous brises a temps : il s'effondre (degats doubles) ; sinon le requiem s'acheve en une onde qui balaie la salle.</li>
+ *   <li>Grand requiem (phases 3 et 4) : invulnerable (barre « PROTEGE ») ; quatre tuyaux d'orgue sortent des dalles, chacun a sa
+ *       note. L'orgue joue une melodie, tuyau par tuyau ; puis c'est aux joueurs de la rejouer en frappant les tuyaux dans le meme
+ *       ordre. Une fausse note : le choeur punit (onde et notes funebres) et il rejoue la phrase. Trois phrases rejouees (de plus
+ *       en plus longues) : il s'effondre (degats doubles) ; sinon le requiem s'acheve en une onde qui balaie la salle.</li>
  * </ul>
  */
 public class VesperalEntity extends DungeonBoss {
@@ -54,7 +55,11 @@ public class VesperalEntity extends DungeonBoss {
     private static final Map<String, String> LABELS = Map.of("encensoir", "Encensoir", "accord", "Accord des morts", "glas", "Glas",
             "fugue", "Fugue funèbre", "notes", "Notes funèbres", "dies_irae", "Dies irae", "requiem", "Grand requiem");
     /** Duree laissee pour briser les tuyaux avant la fin du requiem (ticks) ; duree du chant de chaque tuyau. */
-    public static final int REQUIEM_TICKS = 20 * 28, SING_TICKS = 70;
+    public static final int REQUIEM_TICKS = 20 * 55, SING_TICKS = 70, NOTE_TICKS = 22, ANSWER_TICKS = 20 * 14;
+    /** Hauteur de la note de chaque tuyau (do, mi, sol, do aigu). */
+    private static final float[] PIPE_PITCH = {0.7F, 0.88F, 1.05F, 1.4F};
+    private final List<Integer> melody = new ArrayList<>();
+    private int verse, played, showStart = -1, answerStart = -1;
     private final List<DungeonWeakPoint> pipes = new ArrayList<>();
     private int requiemStart = -1, singer = 0, singStart = 0;
 
@@ -330,18 +335,16 @@ public class VesperalEntity extends DungeonBoss {
 
     private void startRequiem(ServerLevel level) {
         requiemStart = tickCount;
-        singer = 0;
-        singStart = tickCount + 20;
+        verse = 0;
         setBarShield(true);
-        warn(level, "Le grand requiem commence ! Brisez le tuyau d'orgue qui chante !");
+        warn(level, "Le grand requiem commence ! Écoutez l'orgue, puis rejouez sa mélodie !");
         Vec3 home = home();
-        int players = Math.max(1, foes(level, 40).size());
         double a0 = random.nextDouble() * Math.PI * 2;
         for (int i = 0; i < 4; i++) {
             double a = a0 + i * Math.PI / 2;
-            Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 11.0, getY(), home.z + Math.sin(a) * 11.0));
+            Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 9.0, getY(), home.z + Math.sin(a) * 9.0));
             DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT_PIPE.get(), level);
-            wp.setup(this, DungeonWeakPoint.ORGAN_PIPE, 3 + 2 * players);
+            wp.setup(this, DungeonWeakPoint.ORGAN_PIPE, 9999);             // on ne le brise pas : on en joue
             wp.setPos(at.x, at.y, at.z);
             wp.setYRot((float) (a * Mth.RAD_TO_DEG) + 90.0F);
             wp.setGuarded(true);
@@ -354,50 +357,101 @@ public class VesperalEntity extends DungeonBoss {
                 soul(level, at.add(0, 2.6, 0), 10, 0.4);
             });
         }
+        newPhrase(level, true);
     }
 
-    /** Pendant le requiem : un tuyau chante a la fois (seul vulnerable), il repousse en ondes ; notes qui tombent ; fin du temps. */
+    /** Nouvelle phrase (ou la meme apres une fausse note) : 3, 4 puis 5 notes. */
+    private void newPhrase(ServerLevel level, boolean fresh) {
+        if (fresh) {
+            melody.clear();
+            int len = 3 + verse;
+            int last = -1;
+            for (int i = 0; i < len; i++) {
+                int n;
+                do n = random.nextInt(4); while (n == last);
+                melody.add(n);
+                last = n;
+            }
+        }
+        played = 0;
+        answerStart = -1;
+        showStart = tickCount + 30;
+    }
+
+    /** Un tuyau chante sa note (ouvert, ame qui monte, onde de lumiere). */
+    private void sing(ServerLevel level, int i, float vol) {
+        DungeonWeakPoint w = pipes.get(i);
+        Vec3 top = w.position().add(0, 2.7, 0);
+        soundAt(top, DungeonBossRegistry.SND_VES_NOTE.get(), vol, PIPE_PITCH[i]);
+        level.playSound(null, top.x, top.y, top.z, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 1.2F, PIPE_PITCH[i]);
+        soul(level, top, 14, 0.35);
+        hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.VES_CIERGES, ground(level, w.position()), 2.2F, NOTE_TICKS + 4, 0, 0);
+    }
+
+    /** Pendant le requiem : l'orgue montre la phrase, puis attend la reponse des joueurs ; notes qui tombent ; fin du temps. */
     @Override
     protected void bossTick(ServerLevel level) {
         if (requiemStart < 0) return;
         int t = tickCount - requiemStart;
         pipes.removeIf(w -> w.isRemoved() || w.broken());
-        if (pipes.isEmpty()) return;
-        if (t > 20 && tickCount - singStart >= SING_TICKS) {
-            singer = (singer + 1) % pipes.size();
-            singStart = tickCount;
-        }
-        singer = Math.min(singer, pipes.size() - 1);
-        for (int i = 0; i < pipes.size(); i++) {
-            DungeonWeakPoint w = pipes.get(i);
-            boolean shut = t <= 20 || i != singer;
-            if (shut != w.guarded()) {
-                w.setGuarded(shut);
-                Vec3 top = w.position().add(0, 2.6, 0);
-                soundAt(top, shut ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.IRON_TRAPDOOR_OPEN, 1.4F, shut ? 0.6F : 0.8F);
-                if (!shut) soundAt(top, DungeonBossRegistry.SND_VES_NOTE.get(), 1.8F, 0.9F + i * 0.06F);
+        if (pipes.size() < 4) return;
+        if (showStart >= 0 && tickCount >= showStart) {                   // l'orgue joue la phrase, tuyau par tuyau
+            int k = tickCount - showStart, note = k / (NOTE_TICKS + 6), in = k % (NOTE_TICKS + 6);
+            for (int i = 0; i < 4; i++) {
+                boolean open = note < melody.size() && melody.get(note) == i && in < NOTE_TICKS;
+                if (open == pipes.get(i).guarded()) pipes.get(i).setGuarded(!open);
+            }
+            if (note < melody.size() && in == 0) {
+                sing(level, melody.get(note), 2.2F);
+                playAnim(VesperalAnims.NOTES);
+            }
+            if (note >= melody.size()) {                                   // a vous : tous les tuyaux s'ouvrent
+                showStart = -1;
+                answerStart = tickCount;
+                for (DungeonWeakPoint w : pipes) w.setGuarded(false);
+                warn(level, "À vous ! Rejouez la mélodie (" + melody.size() + " notes)");
+                soundAt(position().add(0, 3, 0), DungeonBossRegistry.SND_VES_CHORD.get(), 1.4F, 1.3F);
             }
         }
-        DungeonWeakPoint live = pipes.get(singer);
-        if (t > 20 && !live.guarded()) {
-            Vec3 top = live.position().add(0, 2.7, 0);
-            if (t % 3 == 0) {                                             // le tuyau qui chante renvoie son ame a l'organiste
+        if (answerStart >= 0 && tickCount - answerStart >= ANSWER_TICKS) wrongNote(level, null);
+        if (t % 3 == 0) {
+            Vec3 org = organ(1.0F);
+            for (DungeonWeakPoint w : pipes) {
+                if (w.guarded()) continue;
+                Vec3 top = w.position().add(0, 2.7, 0);
                 double k = random.nextDouble();
-                Vec3 q = top.lerp(organ(1.0F), k).add(0, Math.sin(k * Math.PI) * 1.4, 0);
+                Vec3 q = top.lerp(org, k).add(0, Math.sin(k * Math.PI) * 1.4, 0);
                 level.sendParticles(p(GLINT, LILAC), q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
             }
-            if (tickCount - singStart == 30) {                            // il repousse : onde d'accord autour de lui
-                hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.VES_ACCORD, ground(level, live.position()), 6.5F, 30, 20, 0.6).effects(0.4, 0);
-                soundAt(top, DungeonBossRegistry.SND_VES_CHORD.get(), 1.6F, 1.2F);
-            }
         }
-        if (t % 20 == 0) heal((float) (getMaxHealth() * 0.002 * pipes.size()));
-        if (t > 40 && t % 100 == 0 && !busy()) {                          // les morts chantent : notes sous chaque joueur
+        if (t > 40 && t % 120 == 0 && !busy()) {                          // les morts chantent : notes sous chaque joueur
             sound(DungeonBossRegistry.SND_VES_NOTES.get(), 1.8F);
             for (ServerPlayer pl : foes(level, 32)) hazard(level, DungeonHazardEntity.IMPACT, DungeonHazardEntity.VES_NOTE, ground(level, pl.position()),
                     1.6F, 36, 22, 0.8).effects(0.25, 0);
         }
-        if (t >= REQUIEM_TICKS) finale(level);
+        if (requiemStart >= 0 && t >= REQUIEM_TICKS) finale(level);
+    }
+
+    /** Fausse note (ou trop lent) : le choeur punit, l'orgue rejoue la phrase. */
+    private void wrongNote(ServerLevel level, @Nullable DungeonWeakPoint at) {
+        warn(level, at == null ? "Trop lent ! L'orgue reprend la phrase." : "Fausse note ! L'orgue reprend la phrase.");
+        for (DungeonWeakPoint w : pipes) w.setGuarded(true);
+        Vec3 c = at != null ? at.position() : position();
+        sound(DungeonBossRegistry.SND_VES_HOWL.get(), 2.2F);
+        hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.VES_ACCORD, ground(level, c), 7.0F, 30, 18, 0.9).effects(0.5, 0);
+        for (ServerPlayer pl : foes(level, 32)) hazard(level, DungeonHazardEntity.IMPACT, DungeonHazardEntity.VES_NOTE, ground(level, pl.position()),
+                1.6F, 34, 20, 0.8).effects(0.25, 0);
+        newPhrase(level, false);
+    }
+
+    /** Vitrine : le figurant va frapper le prochain tuyau de la phrase. */
+    @Override
+    public @Nullable Vec3 actorSpot() {
+        if (requiemStart < 0 || pipes.size() < 4) return null;
+        if (answerStart < 0 || played >= melody.size()) return null;      // il ecoute sur place
+        DungeonWeakPoint w = pipes.get(melody.get(played));
+        Vec3 d = position().subtract(w.position()).multiply(1, 0, 1).normalize();
+        return w.position().add(d.scale(1.5));
     }
 
     /** Temps ecoule : le requiem s'acheve en une onde qui balaie la rotonde (a sauter) et il reprend des forces. */
@@ -414,16 +468,42 @@ public class VesperalEntity extends DungeonBoss {
 
     private void endRequiem() {
         requiemStart = -1;
+        showStart = -1;
+        answerStart = -1;
         pipes.clear();
         setBarShield(false);
     }
 
+    /** Un joueur frappe un tuyau ouvert : il joue sa note ; juste, la phrase avance ; fausse, l'orgue se fache. */
     @Override
     public void weakPointHit(ServerLevel level, DungeonWeakPoint wp, ServerPlayer by) {
-        Vec3 c = wp.position().add(0, 2.0, 0);
-        level.sendParticles(p(SPARK, GOLD), c.x, c.y, c.z, 6, 0.3, 0.5, 0.3, 0.06);
-        soul(level, c, 4, 0.3);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.35F, 1.6F + wp.damageFraction() * 0.4F);
+        int i = pipes.indexOf(wp);
+        if (i < 0 || requiemStart < 0 || answerStart < 0) return;
+        sing(level, i, 2.0F);
+        if (melody.get(played) != i) {
+            wrongNote(level, wp);
+            return;
+        }
+        played++;
+        if (played < melody.size()) return;
+        verse++;                                                          // phrase rejouee : le requiem vacille
+        answerStart = -1;
+        for (DungeonWeakPoint w : pipes) w.setGuarded(true);
+        sound(DungeonBossRegistry.SND_VES_RASP.get(), 2.4F);
+        playAnim(VesperalAnims.DEGATS);
+        soul(level, heart(1.0F), 30, 0.8);
+        if (verse < 3) {
+            warn(level, "La phrase est juste : le requiem vacille ! (" + verse + "/3)");
+            newPhrase(level, true);
+            showStart = tickCount + 50;
+            return;
+        }
+        for (DungeonWeakPoint w : List.copyOf(pipes)) w.shatter(level);
+        endRequiem();                                                    // trois phrases justes : il s'effondre
+        warn(level, "Le requiem se brise : Vespéral s'effondre !");
+        immobile(60);
+        expose(120);
+        bones(level, position(), 20, 1.2);
     }
 
     @Override
@@ -432,22 +512,6 @@ public class VesperalEntity extends DungeonBoss {
         soundAt(c, DungeonBossRegistry.SND_VES_PIPE_BREAK.get(), 2.2F, 1.0F);
         level.sendParticles(p(SHARD, 0xB08A4A), c.x, c.y, c.z, 18, 0.4, 0.8, 0.4, 0.25);
         soul(level, c.add(0, 0.6, 0), 24, 0.5);
-        if (by == null || requiemStart < 0) return;
-        pipes.remove(wp);
-        pipes.removeIf(w -> w.isRemoved() || w.broken());
-        if (!pipes.isEmpty()) {                                           // le suivant reprend le chant aussitot
-            singer = random.nextInt(pipes.size());
-            singStart = tickCount;
-            return;
-        }
-        endRequiem();                                                    // tous brises a temps : il s'effondre
-        warn(level, "Le requiem se brise : Vespéral s'effondre !");
-        sound(DungeonBossRegistry.SND_VES_RASP.get(), 2.6F);
-        playAnim(VesperalAnims.DEGATS);
-        immobile(60);
-        expose(120);
-        soul(level, heart(1.0F), 40, 0.8);
-        bones(level, position(), 20, 1.2);
     }
 
     @Override

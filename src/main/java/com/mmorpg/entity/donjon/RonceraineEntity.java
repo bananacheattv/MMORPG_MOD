@@ -46,9 +46,10 @@ import static com.mmorpg.entity.donjon.DungeonBossRegistry.p;
  *   <li>Tourbillon de petales (phase 2) : elle tournoie ; trois bras de spirale de petales tranchants s'abattent autour d'elle,
  *       de l'interieur vers l'exterieur (trouver les trous).</li>
  *   <li>Saisie (phase 2) : lance sa serre sur le joueur le plus eloigne, le ramene a elle et l'ecrase.</li>
- *   <li>Communion solaire (phases 3 et 4) : s'ancre sous un rayon de soleil ; quatre lys solaires poussent au bord du jardin et la
- *       nourrissent (elle se soigne, barre « PROTEGE »). Les lys se ferment par moments (fermes, on ne peut pas les blesser).
- *       Brises a temps : elle se fane (degats doubles) ; sinon l'eclosion solaire balaie tout le jardin.</li>
+ *   <li>Communion solaire (phases 3 et 4) : s'ancre sous un rayon de soleil, protegee (barre « PROTEGE »), et lie chaque joueur
+ *       a elle par une liane de ronce qui la nourrit (elle se soigne) et les tire vers elle. Pour arracher une liane, il faut
+ *       s'eloigner et tenir la distance jusqu'a ce qu'elle cede ; elle repousse peu apres. Assez de lianes arrachees : elle se
+ *       fane (degats doubles) ; sinon l'eclosion solaire balaie tout le jardin.</li>
  * </ul>
  */
 public class RonceraineEntity extends DungeonBoss {
@@ -60,8 +61,12 @@ public class RonceraineEntity extends DungeonBoss {
     private static final Map<String, String> LABELS = Map.of("fouet", "Fouet de ronce", "etreinte", "Étreinte de ronces",
             "graines", "Pluie de graines", "essaim", "Essaim de la ruche", "petales", "Tourbillon de pétales", "saisie", "Serre de ronce",
             "communion", "Communion solaire");
-    /** Duree laissee pour briser les lys avant l'eclosion solaire (ticks). */
-    public static final int COMMUNION_TICKS = 20 * 26;
+    /** Duree de la communion ; distance a tenir pour tendre une liane ; ticks de tension pour l'arracher. */
+    public static final int COMMUNION_TICKS = 20 * 32, SNAP_TICKS = 50;
+    public static final double SNAP_DIST = 11.0;
+    private final Map<UUID, DungeonHazardEntity> vines = new HashMap<>();
+    private final Map<UUID, Integer> tension = new HashMap<>(), regrow = new HashMap<>();
+    private int snapped;
     private final List<DungeonWeakPoint> lilies = new ArrayList<>();
     private final Map<DungeonHazardEntity, UUID> swarms = new HashMap<>();
     private int communionStart = -1;
@@ -341,30 +346,61 @@ public class RonceraineEntity extends DungeonBoss {
 
     private void startCommunion(ServerLevel level) {
         communionStart = tickCount;
+        snapped = 0;
         setBarShield(true);
-        warn(level, "Ronceraine communie avec le soleil ! Brisez les lys solaires !");
-        Vec3 home = home();
-        int players = Math.max(1, foes(level, 40).size());
-        double a0 = random.nextDouble() * Math.PI * 2;
+        warn(level, "Ronceraine vous lie à elle ! Éloignez-vous pour arracher ses lianes !");
         sunbeam = hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_RAYON, position(), 2.2F, COMMUNION_TICKS + 20, 0, 0);
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_RONCIER, position(), 5.0F, COMMUNION_TICKS, 0, 0);
-        for (int i = 0; i < 4; i++) {
-            double a = a0 + i * Math.PI / 2;
-            Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 10.0, getY(), home.z + Math.sin(a) * 10.0));
-            DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT_LILY.get(), level);
-            wp.setup(this, DungeonWeakPoint.SUN_LILY, 3 + 2 * players);
-            wp.setPos(at.x, at.y, at.z);
-            wp.setYRot((float) (a * Mth.RAD_TO_DEG) + 90.0F);
-            level.addFreshEntity(wp);
-            lilies.add(wp);
-            hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_RONCIER, at, 2.0F, COMMUNION_TICKS, 0, 0);
-            int k = i;
-            Scheduler.later(level, 4 + k * 5, () -> {
-                soundAt(at, DungeonBossRegistry.SND_RON_THORN.get(), 1.6F, 0.85F + k * 0.08F);
-                leaves(level, at, 12, 0.7);
-                pollen(level, at.add(0, 2.2, 0), 10, 0.4);
-            });
+        immobile(COMMUNION_TICKS);
+    }
+
+    private int snapsNeeded() {
+        return combatPhase() >= 4 ? 5 : 4;
+    }
+
+    /** Une liane jaillit de la reine vers ce joueur. */
+    private void growVine(ServerLevel level, LivingEntity e) {
+        DungeonHazardEntity v = hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_LIEN, position(), (float) distanceTo(e), COMMUNION_TICKS, 0, 0);
+        vines.put(e.getUUID(), v);
+        tension.put(e.getUUID(), 0);
+        soundAt(e.position(), DungeonBossRegistry.SND_RON_THORN.get(), 1.6F, 0.8F);
+        leaves(level, e.position(), 10, 0.5);
+    }
+
+    /** La liane cede : elle se dechire en epines, la reine perd une part de sa force. */
+    private void snapVine(ServerLevel level, UUID id, LivingEntity e) {
+        DungeonHazardEntity v = vines.remove(id);
+        tension.remove(id);
+        regrow.put(id, tickCount + 70);
+        Vec3 mid = position().add(0, 1.6, 0).lerp(e.position().add(0, 1.0, 0), 0.5);
+        if (v != null) v.discard();
+        snapped++;
+        sound(DungeonBossRegistry.SND_RON_HISS.get(), 2.2F);
+        soundAt(mid, DungeonBossRegistry.SND_RON_LILY_BREAK.get(), 2.0F, 0.8F);
+        hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_RONCES, ground(level, mid), 2.0F, 40, 0, 0);
+        level.sendParticles(p(SHARD, THORN), mid.x, mid.y, mid.z, 24, 1.2, 0.4, 1.2, 0.25);
+        leaves(level, mid, 20, 1.0);
+        playAnim(RonceraineAnims.DEGATS);
+        if (snapped < snapsNeeded()) {
+            warn(level, "Une liane cède ! (" + snapped + "/" + snapsNeeded() + ")");
+            return;
         }
+        endCommunion();                                                   // assez de lianes arrachees : elle se fane
+        warn(level, "Ses racines sont arrachées : Ronceraine se fane !");
+        immobile(60);
+        expose(120);
+        petals(level, crown(1.0F), 40, 1.0);
+    }
+
+    /** Vitrine : le figurant s'eloigne pour tendre la liane, puis revient vers elle pendant qu'elle repousse. */
+    @Override
+    public @Nullable Vec3 actorSpot() {
+        if (communionStart < 0) return null;
+        int t = tickCount - communionStart;
+        double a = 0.9 * (snapped % 4) + 0.6;
+        Vec3 d = new Vec3(Math.sin(a), 0, -Math.cos(a));
+        boolean out = vines.size() > 0 && t > 20;
+        return position().add(d.scale(out ? 13.5 : 5.0));
     }
 
     /** Essaims qui pourchassent ; pendant la communion : lys qui s'ouvrent et se ferment, soin, rayons, fin du temps imparti. */
@@ -388,37 +424,46 @@ public class RonceraineEntity extends DungeonBoss {
         }
         if (communionStart < 0) return;
         int t = tickCount - communionStart;
-        lilies.removeIf(w -> w.isRemoved() || w.broken());
-        // les lys se ferment a tour de role (2 s fermes sur 5,5), jamais tous en meme temps
-        for (int i = 0; i < lilies.size(); i++) {
-            DungeonWeakPoint w = lilies.get(i);
-            int ph = (t + i * 28) % 110;
-            boolean shut = t > 40 && ph < 40;
-            if (shut != w.guarded()) {
-                w.setGuarded(shut);
-                soundAt(w.position().add(0, 2, 0), SoundEvents.AZALEA_LEAVES_PLACE, 1.2F, shut ? 0.7F : 1.2F);
-            }
+        List<LivingEntity> who = actors(level, 48);
+        for (LivingEntity e : who) {                                      // une liane par joueur (elle repousse apres un temps)
+            if (!vines.containsKey(e.getUUID()) && tickCount >= regrow.getOrDefault(e.getUUID(), communionStart + 24)) growVine(level, e);
         }
-        if (t % 3 == 0) {                                                 // les lys renvoient le soleil a la reine
-            Vec3 c = crown(1.0F);
-            for (DungeonWeakPoint w : lilies) {
-                if (w.guarded()) continue;
-                Vec3 top = w.position().add(0, 2.4, 0);
-                double k = random.nextDouble();
-                Vec3 q = top.lerp(c, k).add(0, Math.sin(k * Math.PI) * 1.2, 0);
-                level.sendParticles(p(GLINT, SUN), q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
+        Vec3 crown = crown(1.0F);
+        for (UUID id : List.copyOf(vines.keySet())) {
+            DungeonHazardEntity v = vines.get(id);
+            LivingEntity e = who.stream().filter(x -> x.getUUID().equals(id)).findFirst().orElse(null);
+            if (e == null || v == null || v.isRemoved()) {
+                if (v != null) v.discard();
+                vines.remove(id);
+                tension.remove(id);
+                continue;
             }
-        }
-        if (t % 20 == 0) {                                                // soin : 0,35 % des PV max par lys ouvert et par seconde
-            long open = lilies.stream().filter(w -> !w.guarded()).count();
-            if (open > 0) {
-                heal((float) (getMaxHealth() * 0.0035 * open));
-                pollen(level, crown(1.0F), 4 + (int) open * 2, 0.6);
+            double dist = Math.hypot(e.getX() - getX(), e.getZ() - getZ());
+            int ten = tension.getOrDefault(id, 0);
+            ten = dist >= SNAP_DIST ? ten + 1 : Math.max(0, ten - 2);
+            tension.put(id, ten);
+            v.setPos(getX(), getY() + 0.02, getZ());
+            v.setYRot((float) (Mth.atan2(-(e.getX() - getX()), e.getZ() - getZ()) * Mth.RAD_TO_DEG));
+            v.retarget((float) dist, Math.min(100, ten * 100 / SNAP_TICKS));
+            if (ten > 0 && t % 4 == 0) {                                  // la liane se tend : epines qui sautent
+                Vec3 q = crown.lerp(e.position().add(0, 1.0, 0), random.nextDouble());
+                level.sendParticles(p(SHARD, THORN), q.x, q.y, q.z, 1, 0.1, 0.1, 0.1, 0.05);
             }
+            if (t % 20 == 0 && dist < SNAP_DIST && e instanceof ServerPlayer) {   // elle tire sa proie vers elle
+                Vec3 pull = position().subtract(e.position()).multiply(1, 0, 1).normalize().scale(0.35);
+                e.push(pull.x, 0.05, pull.z);
+                e.needsSync = true;
+            }
+            if (ten >= SNAP_TICKS) snapVine(level, id, e);
+            if (communionStart < 0) return;
         }
-        if (t > 40 && t % 90 == 0 && !busy()) {                           // le jardin se defend : cosses sous chaque joueur
+        if (t % 20 == 0 && !vines.isEmpty()) {                            // soin : 0,3 % des PV max par liane et par seconde
+            heal((float) (getMaxHealth() * 0.003 * vines.size()));
+            pollen(level, crown, 4 + vines.size() * 2, 0.6);
+        }
+        if (t > 40 && t % 90 == 0) {                           // le jardin se defend : cosses sous chaque joueur
             sound(DungeonBossRegistry.SND_RON_SEEDS.get(), 1.6F);
-            for (ServerPlayer pl : foes(level, 32)) pod(level, pl.position(), 22);
+            for (LivingEntity pl : who) pod(level, pl.position(), 22);
         }
         if (t >= COMMUNION_TICKS) eclosion(level);
     }
@@ -438,6 +483,11 @@ public class RonceraineEntity extends DungeonBoss {
     private void endCommunion() {
         communionStart = -1;
         lilies.clear();
+        for (DungeonHazardEntity v : vines.values()) v.discard();
+        vines.clear();
+        tension.clear();
+        regrow.clear();
+        release();
         if (sunbeam != null) sunbeam.discard();
         sunbeam = null;
         setBarShield(false);
@@ -457,18 +507,6 @@ public class RonceraineEntity extends DungeonBoss {
         soundAt(c, DungeonBossRegistry.SND_RON_LILY_BREAK.get(), 2.2F, 1.0F);
         level.sendParticles(p(SHARD, 0xECDC90), c.x, c.y, c.z, 20, 0.5, 0.5, 0.5, 0.25);
         pollen(level, c, 20, 0.6);
-        if (by == null || communionStart < 0) return;
-        lilies.remove(wp);
-        lilies.removeIf(w -> w.isRemoved() || w.broken());
-        if (lilies.isEmpty()) {                                          // tous brises a temps : elle se fane
-            endCommunion();
-            warn(level, "Ronceraine se fane !");
-            sound(DungeonBossRegistry.SND_RON_HISS.get(), 2.6F);
-            playAnim(RonceraineAnims.DEGATS);
-            immobile(60);
-            expose(120);
-            petals(level, crown(1.0F), 40, 1.0);
-        }
     }
 
     @Override

@@ -14,14 +14,15 @@ public final class FornaxAnims {
     public static final int ENCLUMES = 8;
     public static final int FOURNAISE = 9;
     public static final int FORGE = 10;
-    public static final int DEGATS = 11;
-    public static final int MORT = 12;
-    public static final int COUNT = 13;
-    public static final int[] LENGTH_TICKS = {80, 40, 88, 28, 24, 36, 24, 32, 36, 52, 52, 10, 72};
-    public static final int[] STRIKE_TICKS = {0, 0, 60, 14, 12, 18, 12, 16, 18, 26, 24, 0, 0};
-    public static final boolean[] LOOPING = {true, true, false, false, false, false, false, false, false, false, false, false, false};
+    public static final int FOYER = 11;
+    public static final int DEGATS = 12;
+    public static final int MORT = 13;
+    public static final int COUNT = 14;
+    public static final int[] LENGTH_TICKS = {80, 40, 88, 28, 24, 36, 24, 32, 36, 52, 52, 36, 10, 72};
+    public static final int[] STRIKE_TICKS = {0, 0, 60, 14, 12, 18, 12, 16, 18, 26, 24, 0, 0, 0};
+    public static final boolean[] LOOPING = {true, true, false, false, false, false, false, false, false, false, false, false, false, false};
     /** Animation qui reste figee sur sa derniere pose jusqu'a l'animation suivante. */
-    public static final boolean[] HOLD = {false, false, false, false, false, false, false, false, false, false, false, false, true};
+    public static final boolean[] HOLD = {false, false, false, false, false, false, false, false, false, false, false, false, false, true};
 
     private FornaxAnims() {
     }

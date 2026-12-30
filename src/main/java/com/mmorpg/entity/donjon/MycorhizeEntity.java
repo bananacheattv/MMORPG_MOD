@@ -41,9 +41,10 @@ import static com.mmorpg.entity.donjon.DungeonBossRegistry.p;
  *       elles eclatent en petits nuages.</li>
  *   <li>Onde de mycelium (phase 2) : abat ses deux bras ; une onde court sur tout le sol (la sauter).</li>
  *   <li>Enfouissement (phase 2) : s'enfonce dans le sol, un tertre file sous sa cible, il jaillit dessous en uppercut.</li>
- *   <li>Floraison (phases 3 et 4) : s'enracine et fait eclore des bulbes a spores ; tant qu'ils vivent il est protege (barre
- *       « PROTEGE ») et la grotte s'emplit de spores. Brises a temps : il s'effondre (degats doubles) ; sinon la grande sporee
- *       balaie toute la salle.</li>
+ *   <li>Floraison (phases 3 et 4) : s'enracine au centre, protege (barre « PROTEGE »), et une spore geante germe sur un joueur :
+ *       elle le projette au loin et s'accroche a lui. Il faut la ramener contre Mycorhize avant qu'elle n'eclate : eclatee contre
+ *       lui, elle fend son ecorce (trois fois, quatre en phase 4) ; trop loin, elle eclate pour rien. Ecorce fendue a temps : il
+ *       s'effondre (degats doubles) ; sinon la grande sporee balaie toute la salle.</li>
  * </ul>
  */
 public class MycorhizeEntity extends DungeonBoss {
@@ -55,8 +56,12 @@ public class MycorhizeEntity extends DungeonBoss {
     private static final Map<String, String> LABELS = Map.of("massue", "Massue de mycélium", "spores", "Souffle de spores",
             "racines", "Racines jaillissantes", "vesses", "Vesses-de-loup", "onde", "Onde de mycélium", "enfouir", "Enfouissement",
             "floraison", "Floraison");
-    /** Duree laissee pour briser les bulbes avant la grande sporee (ticks). */
-    public static final int BLOOM_TICKS = 20 * 28;
+    /** Duree de la floraison ; meche de la spore geante (ticks) ; distance de Mycorhize a laquelle l'eclatement le blesse. */
+    public static final int BLOOM_TICKS = 20 * 38, FUSE_TICKS = 140;
+    public static final double BLAST_REACH = 4.6;
+    private @Nullable DungeonWeakPoint bomb;
+    private net.minecraft.world.entity.@Nullable LivingEntity carrier;
+    private int bombStart = -1, nextBomb, cracks, bombNo;
     private final List<DungeonWeakPoint> bulbs = new ArrayList<>();
     private int bloomStart = -1;
     private boolean buried;
@@ -366,29 +371,86 @@ public class MycorhizeEntity extends DungeonBoss {
 
     private void startBloom(ServerLevel level) {
         bloomStart = tickCount;
+        cracks = 0;
+        bombNo = 0;
+        nextBomb = tickCount + 30;
         setBarShield(true);
-        warn(level, "Mycorhize fait éclore ses bulbes ! Brisez les bulbes à spores !");
-        Vec3 home = hasHome() ? Vec3.atBottomCenterOf(getHomePosition()) : position();
-        int n = combatPhase() >= 4 ? 4 : 3;
-        int players = Math.max(1, foes(level, 40).size());
-        double a0 = random.nextDouble() * Math.PI * 2;
+        warn(level, "Mycorhize s'enracine ! Ramenez la spore géante contre lui avant qu'elle n'éclate !");
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.MYC_FILAMENTS, position(), 10.0F, BLOOM_TICKS, 0, 0);
-        for (int i = 0; i < n; i++) {
-            double a = a0 + i * Math.PI * 2 / n;
-            Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 9.0, getY(), home.z + Math.sin(a) * 9.0));
-            DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT_SPORE.get(), level);
-            wp.setup(this, DungeonWeakPoint.SPORE_BULB, 4 + 2 * players);
-            wp.setPos(at.x, at.y, at.z);
-            wp.setYRot((float) (a * Mth.RAD_TO_DEG) + 90.0F);
-            level.addFreshEntity(wp);
-            bulbs.add(wp);
-            hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.MYC_FILAMENTS, at, 2.6F, BLOOM_TICKS, 0, 0);
-            int k = i;
-            Scheduler.later(level, 4 + k * 5, () -> {
-                soundAt(at, DungeonBossRegistry.SND_MYC_ROOT.get(), 1.6F, 0.85F + k * 0.08F);
-                earth(level, at, 10, 0.7);
-            });
+        immobile(BLOOM_TICKS);
+    }
+
+    private int cracksNeeded() {
+        return combatPhase() >= 4 ? 4 : 3;
+    }
+
+    /** La spore geante germe sur un joueur (a tour de role) : elle le projette loin de Mycorhize et s'accroche a lui. */
+    private void plantBomb(ServerLevel level) {
+        List<net.minecraft.world.entity.LivingEntity> who = actors(level, 40);
+        if (who.isEmpty()) {
+            nextBomb = tickCount + 20;
+            return;
         }
+        net.minecraft.world.entity.LivingEntity e = who.get(bombNo++ % who.size());
+        carrier = e;
+        bombStart = tickCount;
+        DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT_SPORE.get(), level);
+        wp.setup(this, DungeonWeakPoint.SPORE_BULB, FUSE_TICKS / 20);
+        wp.setGuarded(true);
+        wp.setPos(e.getX(), e.getY(), e.getZ());
+        level.addFreshEntity(wp);
+        bomb = wp;
+        soundAt(e.position(), DungeonBossRegistry.SND_MYC_BLOOM.get(), 2.2F, 0.8F);
+        sporeBurst(level, e.position().add(0, 1.0, 0), 24, 1.0);
+        earth(level, e.position(), 14, 0.8);
+        if (e instanceof ServerPlayer) knock(e, 2.4, 0.7);                 // projete loin du centre
+        warn(level, "Une spore géante germe sur " + e.getName().getString() + " !");
+    }
+
+    /** La spore eclate : onde de spores autour d'elle ; contre Mycorhize, elle fend son ecorce. */
+    private void detonate(ServerLevel level) {
+        DungeonWeakPoint wp = bomb;
+        bomb = null;
+        carrier = null;
+        bombStart = -1;
+        nextBomb = tickCount + 50;
+        if (wp == null) return;
+        Vec3 c = wp.position();
+        wp.shatter(level);
+        sound(DungeonBossRegistry.SND_MYC_SPOREFALL.get(), 2.4F);
+        hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.MYC_ONDE, c, 4.5F, 20, 6, 0.9).effects(0.4, 20);
+        hazard(level, DungeonHazardEntity.POOL, DungeonHazardEntity.MYC_NUAGE, c, 2.4F, 120, 6, 0.2);
+        sporeBurst(level, c.add(0, 1.2, 0), 40, 1.6);
+        double dx = c.x - getX(), dz = c.z - getZ();
+        if (dx * dx + dz * dz > BLAST_REACH * BLAST_REACH) {
+            warn(level, "La spore éclate trop loin de Mycorhize !");
+            return;
+        }
+        cracks++;
+        Vec3 h = heart(1.0F);
+        level.sendParticles(p(SHARD, 0x6E5638), h.x, h.y, h.z, 30, 0.8, 0.8, 0.8, 0.25);
+        playAnim(MycorhizeAnims.DEGATS);
+        sound(DungeonBossRegistry.SND_MYC_HURT.get(), 2.4F);
+        if (cracks < cracksNeeded()) {
+            warn(level, "La spore éclate contre Mycorhize : son écorce se fend ! (" + cracks + "/" + cracksNeeded() + ")");
+            return;
+        }
+        endBloom();                                                       // ecorce fendue : il s'effondre
+        warn(level, "L'écorce éclate : Mycorhize s'effondre !");
+        immobile(60);
+        expose(120);
+        level.sendParticles(p(GLINT, HEART), h.x, h.y, h.z, 40, 0.8, 1.0, 0.8, 0.1);
+    }
+
+    /** Vitrine : le figurant est d'abord projete au loin, puis ramene la spore contre Mycorhize. */
+    @Override
+    public @Nullable Vec3 actorSpot() {
+        if (bloomStart < 0) return null;
+        Vec3 away = position().add(0, 0, -9);
+        if (bombStart < 0) return away;
+        Vec3 d = (carrier != null ? carrier.position() : away).subtract(position()).multiply(1, 0, 1);
+        d = d.lengthSqr() < 1e-3 ? new Vec3(0, 0, -1) : d.normalize();
+        return tickCount - bombStart < 40 ? position().add(d.scale(10.0)) : position().add(d.scale(3.4));
     }
 
     /** Pendant la floraison : filaments de lueur vers les bulbes, bouffees de spores, fin du temps imparti. */
@@ -396,19 +458,36 @@ public class MycorhizeEntity extends DungeonBoss {
     protected void bossTick(ServerLevel level) {
         if (bloomStart < 0) return;
         int t = tickCount - bloomStart;
-        bulbs.removeIf(w -> w.isRemoved() || w.broken());
-        if (t % 3 == 0) {
-            Vec3 c = heart(1.0F);
-            for (DungeonWeakPoint w : bulbs) {
-                Vec3 top = w.position().add(0, 1.4, 0);
+        if (bomb != null) {                                               // la spore suit son porteur ; la meche brule
+            net.minecraft.world.entity.LivingEntity e = carrier;
+            if (e == null || !e.isAlive() || e.isRemoved()) {
+                detonate(level);
+            } else {
+                Vec3 back = e.getLookAngle().multiply(1, 0, 1);
+                back = back.lengthSqr() < 1e-3 ? Vec3.ZERO : back.normalize().scale(-0.9);
+                bomb.setPos(e.getX() + back.x, e.getY(), e.getZ() + back.z);
+                int f = tickCount - bombStart;
+                int every = f > FUSE_TICKS - 40 ? 5 : f > FUSE_TICKS - 80 ? 10 : 20;
+                if (f % every == 0) {
+                    Vec3 c = bomb.position().add(0, 1.4, 0);
+                    level.playSound(null, c.x, c.y, c.z, SoundEvents.SLIME_BLOCK_HIT, SoundSource.HOSTILE, 1.5F, 0.6F + f / (float) FUSE_TICKS);
+                    level.sendParticles(p(DUST, SPORE), c.x, c.y, c.z, 6 + f / 10, 0.4, 0.4, 0.4, 0.04);
+                    level.sendParticles(p(GLINT, GLOW), c.x, c.y, c.z, 3, 0.3, 0.3, 0.3, 0.02);
+                    if (f % 20 == 0 && bomb.hits() < bomb.needed() - 1) bomb.progress(level, null, 1);
+                    level.broadcastEntityEvent(bomb, (byte) 70);
+                }
+                Vec3 h = heart(1.0F);                                     // filament de lueur entre la spore et son coeur
                 double k = random.nextDouble();
-                Vec3 q = c.lerp(top, k).add(0, Math.sin(k * Math.PI) * 0.6 - k * 0.8, 0);
+                Vec3 q = h.lerp(bomb.position().add(0, 1.0, 0), k);
                 level.sendParticles(p(GLINT, GLOW), q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
+                if (f >= FUSE_TICKS) detonate(level);
             }
+        } else if (tickCount >= nextBomb && t < BLOOM_TICKS - FUSE_TICKS) {
+            plantBomb(level);
         }
-        if (t > 40 && t % 80 == 0 && !busy()) {                          // les bulbes palpitent : spores sous chaque joueur
+        if (bloomStart < 0) return;
+        if (t > 40 && t % 90 == 0) {                          // les spores pleuvent sous les joueurs
             sound(DungeonBossRegistry.SND_MYC_BLOOM.get(), 1.5F);
-            for (DungeonWeakPoint w : bulbs) sporeBurst(level, w.position().add(0, 1.6, 0), 8, 0.6);
             for (ServerPlayer pl : foes(level, 32)) {
                 hazard(level, DungeonHazardEntity.POOL, DungeonHazardEntity.MYC_NUAGE, pl.position(), 2.2F, 140, 24, 0.22);
                 puffball(level, pl.position().add(random.nextGaussian() * 2, 0, random.nextGaussian() * 2), 30);
@@ -425,13 +504,17 @@ public class MycorhizeEntity extends DungeonBoss {
         playAnim(MycorhizeAnims.ONDE);
         hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.MYC_ONDE, position(), 24.0F, 50, 34, 2.2).effects(0.8, 40);
         for (int i = 0; i < 6; i++) hazard(level, DungeonHazardEntity.POOL, DungeonHazardEntity.MYC_NUAGE, randomSpot(8), 2.6F, 200, 30, 0.3);
-        for (DungeonWeakPoint w : List.copyOf(bulbs)) w.shatter(level);
+        if (bomb != null) bomb.shatter(level);
         endBloom();
     }
 
     private void endBloom() {
         bloomStart = -1;
+        bomb = null;
+        carrier = null;
+        bombStart = -1;
         bulbs.clear();
+        release();
         setBarShield(false);
     }
 
@@ -449,19 +532,6 @@ public class MycorhizeEntity extends DungeonBoss {
         soundAt(c, DungeonBossRegistry.SND_MYC_BULB_BREAK.get(), 2.2F, 1.0F);
         sporeBurst(level, c, 20, 0.9);
         level.sendParticles(p(SHARD, 0xBCAEBC), c.x, c.y, c.z, 18, 0.5, 0.5, 0.5, 0.22);
-        if (by == null || bloomStart < 0) return;
-        bulbs.remove(wp);
-        bulbs.removeIf(w -> w.isRemoved() || w.broken());
-        if (bulbs.isEmpty()) {                                           // tous brises a temps : il s'effondre
-            endBloom();
-            warn(level, "Mycorhize s'effondre !");
-            sound(DungeonBossRegistry.SND_MYC_HURT.get(), 2.6F);
-            playAnim(MycorhizeAnims.DEGATS);
-            immobile(60);
-            expose(120);
-            Vec3 h = heart(1.0F);
-            level.sendParticles(p(GLINT, HEART), h.x, h.y, h.z, 40, 0.8, 1.0, 0.8, 0.1);
-        }
     }
 
     @Override
@@ -513,7 +583,7 @@ public class MycorhizeEntity extends DungeonBoss {
     @Override
     public void die(DamageSource source) {
         if (level() instanceof ServerLevel sl) {
-            for (DungeonWeakPoint w : List.copyOf(bulbs)) w.shatter(sl);
+            if (bomb != null) bomb.shatter(sl);
             hazard(sl, DungeonHazardEntity.VISUAL, DungeonHazardEntity.MYC_FILAMENTS, position(), 6.0F, 160, 0, 0);
             hazard(sl, DungeonHazardEntity.VISUAL, DungeonHazardEntity.MYC_TERTRE, position(), 3.4F, 140, 0, 0);
         }
