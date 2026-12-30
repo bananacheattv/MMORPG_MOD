@@ -173,5 +173,9 @@ public final class DungeonMobConfigs {
         drop(scb, "scarabee_or", 0.3, 1, 1);
         drop(scb, "piece_or", 0.9, 3, 9);
         drop(scb, "pierre_amelioration", 0.09, 1, 1);
+        MobConfig sph = mob(m, "sphinxet", "Sphinxet", 30, Role.RAPIDE, 0.32);
+        drop(sph, "or_ouvrage", 0.25, 1, 1);
+        drop(sph, "piece_or", 0.9, 3, 8);
+        drop(sph, "pierre_amelioration", 0.08, 1, 1);
     }
 }

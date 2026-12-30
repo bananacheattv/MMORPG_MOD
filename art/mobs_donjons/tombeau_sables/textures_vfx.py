@@ -128,11 +128,106 @@ def onde_sable():
     save(out, 'onde_sable.png')
 
 
+FAI = [(6, 48, 44), (12, 80, 72), (22, 118, 106), (38, 160, 140), (72, 200, 176), (138, 232, 212), (208, 255, 244)]
+GLYPHS = [["..#..", ".###.", "..#..", "..#..", "..#.."],                   # ankh simplifie
+          [".###.", "#...#", "#.#.#", "#...#", ".###."],                   # disque solaire
+          ["#.#.#", ".#.#.", "#.#.#", "....."[0:5], "#####"],              # eau
+          ["##...", "#.#..", "#..#.", "#...#", "#####"],                   # pyramide
+          ["..#..", ".#.#.", "#...#", ".#.#.", "..#.."],                   # oeil
+          ["#...#", "#...#", "#####", "..#..", "..#.."]]                   # sceptre
+
+
+def _glyph(img, cx, cy, g, cell, col, rnd):
+    for j, row in enumerate(g):
+        for i, ch in enumerate(row):
+            if ch == '#':
+                x0, y0 = int(cx + (i - 2) * cell), int(cy + (j - 2) * cell)
+                img[y0:y0 + cell, x0:x0 + cell, :3] = col
+                img[y0:y0 + cell, x0:x0 + cell, 3] = 255
+
+
+def glyphes():
+    """Bande de 4 images (256 x 64, additif) : hieroglyphes de faience lumineux (ankh, disque, oeil, sceptre) avec halo."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    rnd = np.random.default_rng(4400)
+    for f in range(4):
+        img = np.zeros((n, n, 4), np.float32)
+        _glyph(img, 32, 32, GLYPHS[[0, 1, 4, 5][f]], 8, FAI[6], rnd)
+        a = img[..., 3] / 255.0
+        blur = np.asarray(Image.fromarray((a * 255).astype(np.uint8), 'L').filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(5)), np.float32) / 255
+        v = np.clip(a + blur * 1.2, 0, 1)
+        sl = out[:, f * n:(f + 1) * n]
+        sl[..., :3] = pal_idx(FAI, 2.5 + 4.4 * v)
+        sl[..., 3] = v * 255
+    save_add(out, 'glyphes.png')
+
+
+def sceau():
+    """Sceau solaire au sol (256 x 256, additif) : disque central rayonnant, double anneau, couronne de hieroglyphes
+    entre les anneaux, rayons fins."""
+    n = 256
+    r, a = polar(n)
+    img = np.zeros((n, n), np.float32)
+    img += np.clip(1 - np.abs(r - 0.92) / 0.025, 0, 1) + np.clip(1 - np.abs(r - 0.66) / 0.02, 0, 1) * 0.9
+    img += np.clip(1 - r / 0.22, 0, 1) ** 0.7
+    rays = (np.abs(((a / (2 * np.pi) * 24) % 1) - 0.5) < 0.06) * (r > 0.26) * (r < 0.6) * np.clip(1 - (r - 0.26) / 0.34, 0, 1)
+    img += rays * 0.8
+    gl = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(4410)
+    for k in range(12):
+        ang = k / 12 * 2 * np.pi
+        cx, cy = 128 + np.cos(ang) * 101, 128 + np.sin(ang) * 101
+        _glyph(gl, cx, cy, GLYPHS[k % len(GLYPHS)], 3, (255, 255, 255), rnd)
+    img += gl[..., 3] / 255.0
+    v = np.clip(img, 0, 1) * (r < 1)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(OR, 2.5 + v * 4.4)
+    out[..., 3] = v * 255
+    save_add(out, 'sceau.png')
+
+
+def colonne():
+    """Colonne de lumiere (64 x 256, additif, v = 0 en haut) : coeur blanc-or, stries verticales, pied eclatant, haut qui
+    s'evanouit."""
+    w, h = 64, 256
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = y / (h - 1)
+    ang = x / w * 2 * np.pi
+    streak = sum(np.sin(ang * k + p) for k, p in ((2, 0.3), (5, 1.1), (9, 2.2))) / 3
+    a = np.clip(0.6 + 0.4 * streak, 0, 1) * np.clip(v * 1.4, 0, 1) ** 1.5 + np.clip((v - 0.85) * 5, 0, 1) * 0.6
+    a = np.clip(a, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(OR, 3.0 + a * 3.9)
+    out[..., 3] = a * 255
+    save_add(out, 'colonne.png')
+
+
+def griffes():
+    """Trois entailles de griffes (128 x 32, additif) : u le long de l'arc (tete vive a droite, traine a gauche), v en
+    travers : trois traits fins or-blanc."""
+    w, h = 128, 32
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    v = np.zeros((h, w), np.float32)
+    for c in (6, 16, 26):
+        v = np.maximum(v, np.clip(1 - np.abs(y - c) / (0.8 + 1.6 * u), 0, 1))
+    v *= np.clip(u * 1.6, 0, 1) ** 1.3 * np.clip((1 - u) * 10, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(OR, 3.0 + v * 3.9)
+    out[..., 3] = np.clip(v * 1.2, 0, 1) * 255
+    save_add(out, 'griffes.png')
+
+
 def oeufs():
     marks = [(x, y, (246, 204, 88)) for x in range(4, 12) for y in range(4, 11) if (x - 7.5) ** 2 / 16 + (y - 7) ** 2 / 12 < 1]
     marks += [(7, y, (40, 60, 140)) for y in range(5, 11)] + [(8, y, (40, 60, 140)) for y in range(5, 11)]
     marks += [(x, 3, (191, 132, 24)) for x in range(5, 11)] + [(6, 4, (240, 122, 78)), (9, 4, (240, 122, 78))]
     marks += [(3, 6, (20, 18, 16)), (12, 6, (20, 18, 16)), (2, 8, (20, 18, 16)), (13, 8, (20, 18, 16)), (3, 10, (20, 18, 16)), (12, 10, (20, 18, 16))]
+    marks2 = [(x, y, (192, 154, 100)) for x in range(4, 13) for y in range(8, 12)] + [(x, y, (220, 188, 132)) for x in range(9, 13) for y in range(3, 8)]
+    marks2 += [(x, 3, (44, 78, 160)) for x in range(9, 13)] + [(x, 5, (226, 170, 44)) for x in range(9, 13)] + [(10, 6, (255, 220, 110)), (12, 6, (255, 220, 110))]
+    marks2 += [(4, 12, (226, 170, 44)), (12, 12, (226, 170, 44)), (3, 7, (44, 78, 160))]
+    oeuf('sphinxet', [(126, 90, 52), (160, 122, 74), (192, 154, 100), (220, 188, 132)], [(44, 78, 160), (226, 170, 44), (72, 200, 176)], marks2)
     oeuf('scarabor', [(90, 58, 16), (140, 90, 16), (191, 132, 24), (226, 170, 44)], [(44, 78, 160), (72, 200, 176), (240, 122, 78)], marks)
 
 
@@ -142,5 +237,9 @@ if __name__ == '__main__':
     boule()
     lueur_or()
     onde_sable()
+    glyphes()
+    sceau()
+    colonne()
+    griffes()
     oeufs()
     print('textures tombeau_vfx ecrites')

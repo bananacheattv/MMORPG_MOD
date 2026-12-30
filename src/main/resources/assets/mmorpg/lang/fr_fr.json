@@ -2169,5 +2169,18 @@
   "subtitles.mmorpg.scarabor.tempete": "Une tempete de sable",
   "subtitles.mmorpg.scarabor.cri": "La carapace crisse",
   "subtitles.mmorpg.scarabor.mort": "Le Scarabor se retourne",
-  "subtitles.mmorpg.scarabor.ambiance": "Un cliquetis dans le sable"
+  "subtitles.mmorpg.scarabor.ambiance": "Un cliquetis dans le sable",
+  "entity.mmorpg.sphinxet": "Sphinxet",
+  "item.mmorpg.sphinxet_spawn_egg": "Œuf d'apparition de Sphinxet",
+  "subtitles.mmorpg.sphinxet.pas": "Des pattes de pierre",
+  "subtitles.mmorpg.sphinxet.gronde": "Le Sphinxet gronde",
+  "subtitles.mmorpg.sphinxet.griffe": "Des griffes fendent l'air",
+  "subtitles.mmorpg.sphinxet.touche": "Des griffes dechirent",
+  "subtitles.mmorpg.sphinxet.rugit": "Le Sphinxet rugit",
+  "subtitles.mmorpg.sphinxet.onde": "Une onde de sable",
+  "subtitles.mmorpg.sphinxet.sceau": "Un sceau se grave",
+  "subtitles.mmorpg.sphinxet.colonne": "Une colonne de lumiere",
+  "subtitles.mmorpg.sphinxet.cri": "La pierre se fend",
+  "subtitles.mmorpg.sphinxet.mort": "Le Sphinxet s'effondre en sable",
+  "subtitles.mmorpg.sphinxet.ambiance": "Un ronronnement de pierre"
 }

@@ -9,6 +9,8 @@ import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.tombeau.ScaraborAnims;
 import com.mmorpg.entity.donjonmob.tombeau.ScaraborEntity;
+import com.mmorpg.entity.donjonmob.tombeau.SphinxetAnims;
+import com.mmorpg.entity.donjonmob.tombeau.SphinxetEntity;
 import com.mmorpg.entity.donjonmob.tombeau.TombeauMobs;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -23,7 +25,8 @@ import java.util.Random;
 
 /** Client des mobs du Tombeau des Sables : rendus, couches de modele et peintres des tirs et des zones. */
 public final class TombeauMobsClient {
-    private static final Identifier SABLE = tex("sable"), BOULE = tex("boule"), LUEUR = tex("lueur_or"), ONDE = tex("onde_sable");
+    private static final Identifier SABLE = tex("sable"), BOULE = tex("boule"), LUEUR = tex("lueur_or"), ONDE = tex("onde_sable"),
+            GLYPHES = tex("glyphes"), SCEAU = tex("sceau"), COLONNE = tex("colonne"), GRIFFES = tex("griffes");
 
     private TombeauMobsClient() {
     }
@@ -42,10 +45,19 @@ public final class TombeauMobsClient {
         MobFxStyles.hazard(ScaraborEntity.STYLE_ECLAT, TombeauMobsClient::ballBurst);
         MobFxStyles.hazard(ScaraborEntity.STYLE_TEMPETE, TombeauMobsClient::sandStorm);
         MobFxStyles.hazard(ScaraborEntity.STYLE_POUSSIERE, TombeauMobsClient::goldDust);
+        event.registerEntityRenderer(TombeauMobs.SPHINXET.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(SphinxetModel.LAYER), SphinxetModel.animations(), SphinxetAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "sphinxet", SphinxetAnims.COUNT, 0.6F, SphinxetEntity.RENDER_SCALE));
+        MobFxStyles.hazard(SphinxetEntity.STYLE_GRIFFE, TombeauMobsClient::clawSlash);
+        MobFxStyles.hazard(SphinxetEntity.STYLE_RUGISSEMENT, TombeauMobsClient::roarWave);
+        MobFxStyles.hazard(SphinxetEntity.STYLE_SCEAU, TombeauMobsClient::sunSeal);
+        MobFxStyles.hazard(SphinxetEntity.STYLE_EFFONDRE, TombeauMobsClient::sandCollapse);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ScaraborModel.LAYER, ScaraborModel::createBodyLayer);
+        event.registerLayerDefinition(SphinxetModel.LAYER, SphinxetModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -170,6 +182,109 @@ public final class TombeauMobsClient {
             for (int i = 0; i < 8; i++) {
                 float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * 0.7F * Mth.sqrt(rnd.nextFloat());
                 frame4(b, p, cam, Mth.cos(a) * r, 0.15F + 0.01F * t, Mth.sin(a) * r, 0.35F + 0.01F * t, i % 4, i, FxDraw.colA(0xFFFFFF, 0.6F * fade));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Sphinxet
+
+    /** Griffes : trois entailles d'or qui balaient en arc devant lui (de haut a droite vers bas a gauche, ou l'inverse). */
+    private static void clawSlash(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 3.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD, side = s.delay == 0 ? 1.0F : -1.0F;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        Vector3f c = new Vector3f(fwd).mul(-0.5F);
+        Vector3f e1 = new Vector3f(fwd), e2 = new Vector3f(0, 1, 0).add(new Vector3f(right).mul(0.45F * side)).normalize();
+        float a0 = 1.5F, a1 = -0.7F, head = a0 + (a1 - a0) * sweep;
+        out.submitCustomGeometry(ps, FxDraw.additive(GRIFFES), (p, b) -> {
+            if (a0 - head > 0.05F) {
+                // l'entaille miroir a l'enroulement inverse : on echange les rayons pour qu'elle ne soit pas eliminee
+                float i0 = s.radius * 0.55F, o0 = s.radius, i1 = s.radius * 0.5F, o1 = s.radius * 1.05F;
+                if (side > 0) { float k = i0; i0 = o0; o0 = k; k = i1; i1 = o1; o1 = k; }
+                FxDraw.arc(b, p, c, e1, e2, i0, o0, a0, head, 12, FxDraw.col(0xFFFFFF, fade));
+                FxDraw.arc(b, p, c, e1, e2, i1, o1, a0, head, 12, FxDraw.col(TombeauMobs.SOLEIL, 0.4F * fade));
+            }
+        });
+    }
+
+    /** Rugissement : anneau de sable qui deferle, hieroglyphes lumineux qui montent de la crete. */
+    private static void roarWave(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), u = Mth.clamp(t / d, 0.0F, 1.0F), r = s.radius * FxDraw.ease(u) + 0.3F;
+        float fade = t < d ? 1.0F : Mth.clamp(1.0F - (t - d) / Math.max(1.0F, s.life - d), 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ONDE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, s.seed * 0.4F, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(GLYPHES), (p, b) -> {
+            int n = 14;
+            for (int i = 0; i < n; i++) {
+                float a = i / (float) n * Mth.TWO_PI + s.seed * 0.37F, rise = 0.3F + 0.6F * u + 0.15F * Mth.sin(t * 0.4F + i);
+                frame4(b, p, cam, Mth.cos(a) * r * 0.97F, rise, Mth.sin(a) * r * 0.97F, 0.22F, i % 4, 0, FxDraw.col(0xFFFFFF, 0.85F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SABLE), (p, b) -> {
+            int n = 18;
+            for (int i = 0; i < n; i++) {
+                float a = (i + 0.5F) / n * Mth.TWO_PI + s.seed * 0.37F;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.25F, Mth.sin(a) * r, 0.4F + 0.2F * u, i % 4, a + t * 0.1F, FxDraw.colA(0xFFFFFF, 0.6F * fade));
+            }
+        });
+    }
+
+    /**
+     * Sceau solaire : le sceau d'or se grave au sol en tournant, des hieroglyphes s'elevent du cercle ; a la frappe, une
+     * colonne de lumiere jaillit et le sceau eclate.
+     */
+    private static void sunSeal(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), R = s.radius;
+        float grow = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), after = Math.max(0.0F, t - d);
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float pulse = t < d ? 0.7F + 0.3F * Mth.sin(t * (0.6F + t / d)) : 1.0F;
+        out.submitCustomGeometry(ps, FxDraw.additive(SCEAU), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, R * (0.4F + 0.8F * grow), t * 0.03F, FxDraw.col(0xFFFFFF, pulse * fade * (t < d ? 0.9F : Math.max(0.0F, 1.0F - after / 8.0F))));
+            if (t >= d) FxDraw.ground(b, p, 0, 0.06F, 0, R * (1.2F + after * 0.12F), -t * 0.03F, FxDraw.col(TombeauMobs.SOLEIL, Math.max(0.0F, 1.0F - after / 6.0F)));
+        });
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(GLYPHES), (p, b) -> {
+                Random rnd = new Random(s.seed * 41L);
+                for (int i = 0; i < 6; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.05F, ph = (rnd.nextFloat() + t / 18.0F) % 1.0F;
+                    frame4(b, p, cam, Mth.cos(a) * R * 0.85F, 0.2F + ph * 1.4F, Mth.sin(a) * R * 0.85F, 0.18F, i % 4, 0,
+                            FxDraw.col(0xFFFFFF, Mth.clamp((1 - ph) * 2, 0, 1) * grow));
+                }
+            });
+            return;
+        }
+        float rise = FxDraw.ease(Mth.clamp(after / 2.0F, 0.0F, 1.0F)), H = 6.0F * rise, w = R * 0.55F * (1.0F + 0.4F * (1 - fade));
+        out.submitCustomGeometry(ps, FxDraw.additive(COLONNE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, w, H, 14, 0.0F, FxDraw.col(0xFFFFFF, 0.8F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, w * 1.5F, H * 0.8F, 14, 0.0F, FxDraw.col(TombeauMobs.SOLEIL, 0.3F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(LUEUR), (p, b) -> {
+            float k = Mth.clamp(1.0F - after / 5.0F, 0.0F, 1.0F);
+            FxDraw.billboard(b, p, cam, 0, 0.5F, 0, 1.4F + 1.0F * (1 - k), 0, FxDraw.col(0xFFFFFF, k));
+            Random rnd = new Random(s.seed * 43L);
+            for (int i = 0; i < 10; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, y = (rnd.nextFloat() * H + after * 0.2F) % Math.max(0.1F, H);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * w * 1.1F, y, Mth.sin(a) * w * 1.1F, 0.12F, i, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            }
+        });
+    }
+
+    /** Mort : la statue s'effondre en sable ; bouffees qui retombent, quelques hieroglyphes qui s'eteignent. */
+    private static void sandCollapse(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(SABLE), (p, b) -> {
+            Random rnd = new Random(s.seed * 173L);
+            for (int i = 0; i < 16; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * Mth.sqrt(rnd.nextFloat()) * (0.5F + 0.02F * t), y0 = 0.2F + rnd.nextFloat() * 0.9F;
+                float y = Math.max(0.1F, y0 - 0.02F * t);
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.35F + 0.012F * t, i % 4, i + t * 0.02F, FxDraw.colA(0xFFFFFF, 0.8F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(GLYPHES), (p, b) -> {
+            Random rnd = new Random(s.seed * 179L);
+            for (int i = 0; i < 5; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * 0.6F * rnd.nextFloat();
+                frame4(b, p, cam, Mth.cos(a) * r, 0.4F + 0.03F * t, Mth.sin(a) * r, 0.18F, i % 4, 0, FxDraw.col(0xFFFFFF, Mth.clamp(1.0F - t / 25.0F, 0.0F, 1.0F)));
             }
         });
     }

@@ -10960,5 +10960,117 @@
         "name": "mmorpg:scarabor/ambiance2"
       }
     ]
+  },
+  "sphinxet.pas": {
+    "subtitle": "subtitles.mmorpg.sphinxet.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/pas1"
+      },
+      {
+        "name": "mmorpg:sphinxet/pas2"
+      },
+      {
+        "name": "mmorpg:sphinxet/pas3"
+      },
+      {
+        "name": "mmorpg:sphinxet/pas4"
+      }
+    ]
+  },
+  "sphinxet.gronde": {
+    "subtitle": "subtitles.mmorpg.sphinxet.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/gronde1"
+      },
+      {
+        "name": "mmorpg:sphinxet/gronde2"
+      }
+    ]
+  },
+  "sphinxet.griffe": {
+    "subtitle": "subtitles.mmorpg.sphinxet.griffe",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/griffe1"
+      },
+      {
+        "name": "mmorpg:sphinxet/griffe2"
+      }
+    ]
+  },
+  "sphinxet.touche": {
+    "subtitle": "subtitles.mmorpg.sphinxet.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/touche1"
+      },
+      {
+        "name": "mmorpg:sphinxet/touche2"
+      }
+    ]
+  },
+  "sphinxet.rugit": {
+    "subtitle": "subtitles.mmorpg.sphinxet.rugit",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/rugit"
+      }
+    ]
+  },
+  "sphinxet.onde": {
+    "subtitle": "subtitles.mmorpg.sphinxet.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/onde"
+      }
+    ]
+  },
+  "sphinxet.sceau": {
+    "subtitle": "subtitles.mmorpg.sphinxet.sceau",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/sceau"
+      }
+    ]
+  },
+  "sphinxet.colonne": {
+    "subtitle": "subtitles.mmorpg.sphinxet.colonne",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/colonne"
+      }
+    ]
+  },
+  "sphinxet.cri": {
+    "subtitle": "subtitles.mmorpg.sphinxet.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/cri1"
+      },
+      {
+        "name": "mmorpg:sphinxet/cri2"
+      }
+    ]
+  },
+  "sphinxet.mort": {
+    "subtitle": "subtitles.mmorpg.sphinxet.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/mort"
+      }
+    ]
+  },
+  "sphinxet.ambiance": {
+    "subtitle": "subtitles.mmorpg.sphinxet.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:sphinxet/ambiance1"
+      },
+      {
+        "name": "mmorpg:sphinxet/ambiance2"
+      }
+    ]
   }
 }

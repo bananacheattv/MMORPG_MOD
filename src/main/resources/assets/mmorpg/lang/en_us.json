@@ -2169,5 +2169,18 @@
   "subtitles.mmorpg.scarabor.tempete": "A sandstorm",
   "subtitles.mmorpg.scarabor.cri": "The carapace grinds",
   "subtitles.mmorpg.scarabor.mort": "The Scarabor flips over",
-  "subtitles.mmorpg.scarabor.ambiance": "A clicking in the sand"
+  "subtitles.mmorpg.scarabor.ambiance": "A clicking in the sand",
+  "entity.mmorpg.sphinxet": "Sphinxling",
+  "item.mmorpg.sphinxet_spawn_egg": "Sphinxling Spawn Egg",
+  "subtitles.mmorpg.sphinxet.pas": "Stone paws",
+  "subtitles.mmorpg.sphinxet.gronde": "The Sphinxling growls",
+  "subtitles.mmorpg.sphinxet.griffe": "Claws slash",
+  "subtitles.mmorpg.sphinxet.touche": "Claws tear",
+  "subtitles.mmorpg.sphinxet.rugit": "The Sphinxling roars",
+  "subtitles.mmorpg.sphinxet.onde": "A wave of sand",
+  "subtitles.mmorpg.sphinxet.sceau": "A seal is carved",
+  "subtitles.mmorpg.sphinxet.colonne": "A pillar of light",
+  "subtitles.mmorpg.sphinxet.cri": "Stone cracks",
+  "subtitles.mmorpg.sphinxet.mort": "The Sphinxling crumbles to sand",
+  "subtitles.mmorpg.sphinxet.ambiance": "A stony purr"
 }

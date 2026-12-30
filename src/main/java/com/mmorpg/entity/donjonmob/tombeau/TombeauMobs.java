@@ -37,6 +37,28 @@ public final class TombeauMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCA_DEATH = sound("scarabor.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SCA_AMBIENT = sound("scarabor.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Sphinxet
+    public static final DeferredHolder<EntityType<?>, EntityType<SphinxetEntity>> SPHINXET = mob("sphinxet", SphinxetEntity::new, 1.0F, 1.6F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 90)
+                    .add(Attributes.MOVEMENT_SPEED, 0.32)
+                    .add(Attributes.ARMOR, 6)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 30)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_STEP = sound("sphinxet.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_GROWL = sound("sphinxet.gronde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_SLASH = sound("sphinxet.griffe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_TEAR = sound("sphinxet.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_ROAR = sound("sphinxet.rugit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_WAVE = sound("sphinxet.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_SEAL = sound("sphinxet.sceau");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_PILLAR = sound("sphinxet.colonne");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_HURT = sound("sphinxet.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_DEATH = sound("sphinxet.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_AMBIENT = sound("sphinxet.ambiance");
+
     private TombeauMobs() {
     }
 

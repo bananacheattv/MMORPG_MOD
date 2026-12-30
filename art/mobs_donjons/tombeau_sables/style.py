@@ -104,3 +104,69 @@ LAPIS = Mat(P_LAPIS, level=0.55, noise=0.2, scale=1, grad=0.2, up=0.2, rim=0.15)
 CORNALINE = Mat(P_CORNALINE, level=0.75, noise=0.1, glow=True)
 AILE = Mat(pal('#3a2a10', '#6a5228', '#9a8250', '#c8b484', '#e8dcb8'), level=0.6, noise=0.08, scale=1, grad=0.0, up=0.0, down=0.0,
            )
+
+
+# ------------------------------------------------------------------------------------------------ Sphinxet
+# Petit sphinx de gres ocre anime par la priere des pretres : corps de lion fissure ou luisent des hieroglyphes
+# turquoise, tete humaine coiffee du nemes raye or et lapis, barbe postiche tressee de lapis, uraeus d'or au front,
+# grand collier pectoral (or, lapis, cornaline), griffes d'or ; yeux fardes de khol qui brulent d'or.
+
+def nemes(f):
+    """Nemes : rayures horizontales alternees or et lapis, liseres plus fins sur le dessus."""
+    if f.name == 'down':
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            k = (y if f.side else x) % 3
+            f.px(x, y, P_LAPIS[3] if k == 0 else (P_OR[4] if k == 1 else P_OR[5]))
+
+
+def visage_sphinx(f):
+    """Visage de gres : sourcils et yeux fardes de khol, iris d'or lumineux, nez droit, levres pleines."""
+    if f.name != 'north':
+        return
+    cx = f.w // 2
+    ey = max(1, f.h // 3)
+    for dx in (-3, -2, 1, 2):
+        f.px(cx + dx, ey - 1, P_BITUME[2])
+    for dx, c in ((-3, P_BITUME[1]), (-2, P_SOLEIL[5]), (1, P_SOLEIL[5]), (2, P_BITUME[1])):
+        f.px(cx + dx, ey, c, glow=c == P_SOLEIL[5])
+    f.px(cx - 4, ey, P_BITUME[1])
+    f.px(cx + 3, ey, P_BITUME[1])
+    for y in range(ey + 1, ey + 3):
+        f.px(cx - 1, y, P_GRES[5])
+        f.px(cx, y, P_GRES[3])
+    f.px(cx - 1, ey + 4, P_CORNALINE[2])
+    f.px(cx, ey + 4, P_CORNALINE[2])
+
+
+def bandes(cols):
+    """Bandes horizontales de couleurs (collier, barbe tressee)."""
+    def d(f):
+        for y in range(f.h):
+            for x in range(f.w):
+                c = cols[(y if f.side else x) % len(cols)]
+                f.px(x, y, c, glow=c in (P_FAIENCE[5],))
+    return d
+
+
+def fissures_gres(f):
+    """Gres fissure : fines lezardes sombres, eclats clairs aux aretes."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 8)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for _ in range(r.randrange(2, 6)):
+            f.px(x, y, P_GRES[1])
+            x += r.choice((-1, 0, 1))
+            y += r.choice((0, 1, 1))
+    for _ in range(max(0, f.w * f.h // 40)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_GRES[6])
+
+
+GRES = Mat(P_GRES, level=0.66, noise=0.18, scale=2, grad=0.3, up=0.2, down=-0.35, rim=0.15, decos=[fissures_gres])
+GRES_GRAVE = Mat(P_GRES, level=0.66, noise=0.18, scale=2, grad=0.3, up=0.2, down=-0.35, rim=0.15, decos=[fissures_gres, hieroglyphes()])
+VISAGE = Mat(P_GRES, level=0.62, noise=0.1, scale=2, grad=0.15, up=0.15, down=-0.3, rim=0.1, decos=[visage_sphinx])
+NEMES = Mat(P_OR, level=0.6, noise=0.0, decos=[nemes])
+COLLIER = Mat(P_OR, level=0.6, noise=0.0, decos=[bandes([P_OR[5], P_LAPIS[3], P_OR[4], P_CORNALINE[4], P_OR[5], P_FAIENCE[5]])])
+BARBE = Mat(P_LAPIS, level=0.5, noise=0.0, decos=[bandes([P_LAPIS[3], P_LAPIS[4], P_OR[4]])])
+GRIFFE = Mat(P_OR, level=0.7, noise=0.1, scale=1, grad=0.3, up=0.2, rim=0.2)

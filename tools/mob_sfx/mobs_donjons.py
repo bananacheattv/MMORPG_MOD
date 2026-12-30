@@ -2001,8 +2001,40 @@ def scarabor(rng):
     write(m, 'ambiance2', layer((0, gt('beetle', 467700, 0.7, 0.8, 1.0, 0.05, 0.3), 0)), 'ambiance')
 
 
+def sphinxet(rng):
+    m = 'sphinxet'
+    chime_t = lambda d=1.2, st=0.0, t=0.0, sid=398496: T('jad_chimes', sid, t, d, st, 0.002, 0.5)     # vrais carillons
+    bowl_t = lambda d=2.0, st=0.0, sid=271370, t=0.0: T('jad_bowl', sid, t, d, st, 0.003, 1.0)       # vrai bol chantant
+    # pas (4) : pattes de pierre sur la dalle, un peu de sable
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, step(k, -1.0 + k * 0.5), 0), (0.02, gt('sand', 362024, (1.3, 3.0, 3.5, 1.6)[k], 0.2, 4.0, 0.005, 0.1), -10)), 'pas')
+    # gronde (2) : vrai lion qui gronde, la pierre vibre
+    write(m, 'gronde1', layer((0, gt('growl', 63668, 0.5, 1.0, 3.0, 0.03, 0.3), 0), (0.0, grind(-4.0), -12)), 'voix')
+    write(m, 'gronde2', layer((0, gt('growl', 63668, 1.3, 0.9, 4.0, 0.03, 0.3), 0)), 'voix')
+    # griffe (2) : la patte fend l'air ; touche (2) : griffes de pierre qui dechirent
+    write(m, 'griffe1', layer((0, swish(0, 0.35, 1.0), 0), (0.0, gt('hiss', 559270, 0.1, 0.4, 4.0, 0.01, 0.15), -8)), 'attaque')
+    write(m, 'griffe2', layer((0, swish(1, 0.35, 2.0), 0)), 'attaque')
+    write(m, 'touche1', layer((0, rock(2.0, 0.4), 0), (0.0, swipe(2.0, 0.35), -4)), 'impact')
+    write(m, 'touche2', layer((0, chip(1.0), 0), (0.0, swipe(0.0, 0.35), -4)), 'impact')
+    # rugit : vrai rugissement de lion, plus clair (petit sphinx), echo de pierre
+    write(m, 'rugit', layer((0, gt('growl', 516829, 0.9, 1.4, 2.0, 0.02, 0.4), 0), (0.0, gt('growl', 270383, 3.3, 1.2, 3.0, 0.02, 0.4), -6), (0.1, rumble(0.0, 1.0, 4.0), -14)), 'voix')
+    # onde : l'onde de sable part en sifflant
+    write(m, 'onde', layer((0, gust_wind(1, 0.0, 1.0, 2.0), 0), (0.0, gt('pour', 467301, 1.3, 0.9, 2.0, 0.05, 0.3), -4)), 'attaque')
+    # sceau : le sceau se grave en tintant ; colonne : la lumiere jaillit
+    write(m, 'sceau', layer((0, chime_t(1.2, 0.0), 0), (0.0, bowl_t(1.4, 0.0), -4)), 'attaque')
+    write(m, 'colonne', layer((0, bowl_t(1.6, 5.0), 0), (0.0, deep_whoosh(0.9, 2.0), -2), (0.05, crack(2.0, 0.6), -6)), 'impact')
+    # cri (2) : la pierre se fend, grondement bref
+    write(m, 'cri1', layer((0, gt('growl', 270383, 0.3, 0.45, 4.0, 0.01, 0.15), 0), (0.0, crack(1.0, 0.4), -8)), 'voix')
+    write(m, 'cri2', layer((0, gt('growl', 516829, 0.4, 0.45, 4.5, 0.01, 0.15), 0), (0.0, rock(1.0, 0.4), -8)), 'voix')
+    # mort : dernier grondement, la statue s'effondre en sable
+    write(m, 'mort', layer((0, gt('growl', 63668, 1.8, 1.0, 2.0, 0.02, 0.5), 0), (0.6, rockslide(0.0, 1.0, 2.0), -2), (0.9, gt('pour', 467301, 0.9, 1.2, 0.0, 0.05, 0.6), -4)), 'mort')
+    # ambiance (2) : ronronnement de pierre (vrai chat, plus grave)
+    write(m, 'ambiance1', layer((0, gt('purr', 528949, 0.7, 1.4, -4.0, 0.1, 0.4), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gt('purr', 575933, 4.3, 1.4, -1.0, 0.1, 0.4), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet}
