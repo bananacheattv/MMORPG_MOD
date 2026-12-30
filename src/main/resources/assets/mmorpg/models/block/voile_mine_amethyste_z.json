@@ -1,0 +1,44 @@
+{
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "mmorpg:block/voile_mine_amethyste",
+  "voile": "mmorpg:block/voile_mine_amethyste"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    0
+   ],
+   "to": [
+    9,
+    16,
+    16
+   ],
+   "shade": false,
+   "light_emission": 12,
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#voile"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#voile"
+    }
+   }
+  }
+ ]
+}

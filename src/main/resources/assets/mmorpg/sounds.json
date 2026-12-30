@@ -10457,6 +10457,393 @@
       }
     ]
   },
+  "dungeon.boss_mine_amethyste": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_mine_amethyste",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_crypte_gobeline": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_crypte_gobeline",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_galion_brumes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_galion_brumes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_grotte_mycelienne": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_grotte_mycelienne",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_jardins_suspendus": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_jardins_suspendus",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_tombeau_sables": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_tombeau_sables",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_catacombes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_catacombes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_forge_naine": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_forge_naine",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_manoir_hante": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_manoir_hante",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_jade": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_jade",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_laboratoire_acide": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_laboratoire_acide",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_forteresse_infernale": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_forteresse_infernale",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_englouti": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_englouti",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_bibliotheque_arcanique": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_bibliotheque_arcanique",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_colisee_marbre": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_colisee_marbre",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_sanctuaire_glace": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_sanctuaire_glace",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_tour_horloge": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_tour_horloge",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_tempetes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_tempetes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_citadelle_neant": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_citadelle_neant",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_cite_silence": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_cite_silence",
+        "stream": true
+      }
+    ]
+  },
+  "silence.eveil": {
+    "subtitle": "subtitles.mmorpg.silence.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/eveil"
+      }
+    ]
+  },
+  "silence.cri": {
+    "subtitle": "subtitles.mmorpg.silence.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/cri1"
+      },
+      {
+        "name": "mmorpg:silence/cri2"
+      }
+    ]
+  },
+  "silence.rugissement": {
+    "subtitle": "subtitles.mmorpg.silence.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/rugissement1"
+      },
+      {
+        "name": "mmorpg:silence/rugissement2"
+      }
+    ]
+  },
+  "silence.frappe": {
+    "subtitle": "subtitles.mmorpg.silence.frappe",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/frappe"
+      }
+    ]
+  },
+  "silence.cri_muet": {
+    "subtitle": "subtitles.mmorpg.silence.cri_muet",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/cri_muet"
+      }
+    ]
+  },
+  "silence.echos": {
+    "subtitle": "subtitles.mmorpg.silence.echos",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/echos"
+      }
+    ]
+  },
+  "silence.echo": {
+    "subtitle": "subtitles.mmorpg.silence.echo",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/echo1"
+      },
+      {
+        "name": "mmorpg:silence/echo2"
+      },
+      {
+        "name": "mmorpg:silence/echo3"
+      }
+    ]
+  },
+  "silence.battement": {
+    "subtitle": "subtitles.mmorpg.silence.battement",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/battement"
+      }
+    ]
+  },
+  "silence.mains": {
+    "subtitle": "subtitles.mmorpg.silence.mains",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/mains"
+      }
+    ]
+  },
+  "silence.main": {
+    "subtitle": "subtitles.mmorpg.silence.main",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/main1"
+      },
+      {
+        "name": "mmorpg:silence/main2"
+      }
+    ]
+  },
+  "silence.chape": {
+    "subtitle": "subtitles.mmorpg.silence.chape",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/chape"
+      }
+    ]
+  },
+  "silence.cocon": {
+    "subtitle": "subtitles.mmorpg.silence.cocon",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/cocon"
+      }
+    ]
+  },
+  "silence.pulsation": {
+    "subtitle": "subtitles.mmorpg.silence.pulsation",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/pulsation"
+      }
+    ]
+  },
+  "silence.mur": {
+    "subtitle": "subtitles.mmorpg.silence.mur",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/mur1"
+      },
+      {
+        "name": "mmorpg:silence/mur2"
+      }
+    ]
+  },
+  "silence.coup_coeur": {
+    "subtitle": "subtitles.mmorpg.silence.coup_coeur",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/coup_coeur1"
+      },
+      {
+        "name": "mmorpg:silence/coup_coeur2"
+      }
+    ]
+  },
+  "silence.chute": {
+    "subtitle": "subtitles.mmorpg.silence.chute",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/chute"
+      }
+    ]
+  },
+  "silence.grand_silence": {
+    "subtitle": "subtitles.mmorpg.silence.grand_silence",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/grand_silence"
+      }
+    ]
+  },
+  "silence.touche": {
+    "subtitle": "subtitles.mmorpg.silence.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/touche1"
+      },
+      {
+        "name": "mmorpg:silence/touche2"
+      },
+      {
+        "name": "mmorpg:silence/touche3"
+      }
+    ]
+  },
+  "silence.pas": {
+    "subtitle": "subtitles.mmorpg.silence.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/pas1"
+      },
+      {
+        "name": "mmorpg:silence/pas2"
+      },
+      {
+        "name": "mmorpg:silence/pas3"
+      },
+      {
+        "name": "mmorpg:silence/pas4"
+      }
+    ]
+  },
+  "silence.mort": {
+    "subtitle": "subtitles.mmorpg.silence.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/mort"
+      }
+    ]
+  },
+  "silence.ambiance": {
+    "subtitle": "subtitles.mmorpg.silence.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:silence/ambiance1"
+      },
+      {
+        "name": "mmorpg:silence/ambiance2"
+      }
+    ]
+  },
   "scarabor.pas": {
     "subtitle": "subtitles.mmorpg.scarabor.pas",
     "sounds": [

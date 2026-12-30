@@ -245,6 +245,10 @@ QUERIES = {
     'cyc_zap': ('electric zap', 6, 2), 'cyc_wind': ('wind gust', 6, 6), 'cyc_storm': ('storm wind howling', 5, 20),
     'cyc_tornado': ('tornado', 6, 12), 'cyc_hail': ('hail', 6, 12), 'cyc_whoosh': ('whoosh air', 6, 2), 'cyc_rumble': ('stone rumble', 6, 6),
     'cyc_ice': ('ice impact', 6, 3), 'cyc_static': ('electric crackle', 6, 4), 'cyc_rain': ('rain storm', 5, 15),
+    'sil_heartbeat': ('heartbeat', 6, 10), 'sil_whisper': ('whisper', 6, 6), 'sil_shush': ('shh shush', 6, 3), 'sil_breath': ('breath exhale', 6, 4),
+    'sil_drip': ('cave water drip', 6, 8), 'sil_cave': ('cave ambience', 5, 30), 'sil_stone': ('stone slide', 6, 4), 'sil_stone_hit': ('stone impact', 6, 3),
+    'sil_bell': ('bell muffled', 6, 8), 'sil_clap': ('hand clap', 6, 2), 'sil_glass': ('glass resonance', 6, 6), 'sil_cloth': ('cloth rustle', 6, 3),
+    'sil_rumble': ('earth rumble', 6, 8), 'sil_crumble': ('rocks crumble', 6, 5),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

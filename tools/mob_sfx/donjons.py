@@ -1444,4 +1444,56 @@ def cyclone(rng):
     write(m, 'ambiance2', layer((0, E(wind(379472, 6.0, -1, 2.0)), 0), (1.5, E(roll(234736, 3.5, -1, 5.0)), -8)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus, 'cadran': cadran, 'cyclone': cyclone}
+def silence(rng):
+    m = 'silence'
+    beat = lambda sid=276578, d=1.2, st=0.0, t=0.0: T('sil_heartbeat', sid, t, d, st, 0.002, 0.3)        # vrai battement de coeur
+    shh = lambda sid=151224, d=0.6, st=0.0, t=0.0: T('sil_shush', sid, t, d, st, 0.01, 0.2)            # vrai « chut »
+    wsp = lambda sid=446580, d=1.6, st=0.0, t=0.0: T('sil_whisper', sid, t, d, st, 0.05, 0.5)          # vrais chuchotements
+    breath = lambda sid=717167, d=2.0, st=0.0, t=0.0: T('sil_breath', sid, t, d, st, 0.05, 0.5)        # vrai souffle
+    bell = lambda d=2.4, st=0.0, t=0.3: T('sil_bell', 235662, t, d, st, 0.002, 1.0)                    # vraie cloche etouffee
+    hit = lambda sid=513694, d=0.8, st=0.0, t=0.0: T('sil_stone_hit', sid, t, d, st, 0.001, 0.25)      # vrai choc de pierre
+    crumble = lambda sid=391919, d=1.6, st=0.0, t=0.0: T('sil_crumble', sid, t, d, st, 0.01, 0.5)      # vraie pierre qui s'effrite
+    rumble = lambda sid=17451, d=3.0, st=0.0, t=0.5: T('sil_rumble', sid, t, d, st, 0.2, 0.8)          # vraie terre qui gronde
+    glass = lambda sid=544402, d=1.6, st=0.0, t=0.0: T('sil_glass', sid, t, d, st, 0.01, 0.6)          # vrai verre qui resonne
+    drip = lambda sid=348022, d=0.25, st=0.0: T('sil_drip', sid, 0.0, d, st, 0.001, 0.1)               # vraie goutte
+    slide = lambda sid=743262, d=0.4, st=0.0, t=0.0: T('sil_stone', sid, t, d, st, 0.005, 0.15)        # vraie pierre qui glisse
+    grind = lambda d=2.0, st=0.0, t=1.0: T('geo_stone_grind', 578491, t, d, st, 0.1, 0.6)              # vraie pierre qui frotte
+    crack = lambda sid=866169, d=0.6, st=0.0, t=0.0: T('jad_crack', sid, t, d, st, 0.001, 0.2)         # vraie pierre qui se fend
+    C = lambda x: space(x, 'cave', -11)
+    # eveil : un long souffle sous le linceul, la pierre frotte (il se deploie), puis le « chut » a 3,4 s
+    x = layer((0, C(breath(389613, 0.9, -1)), -4), (0.9, C(slide(669449, 1.8, -2, 0.0)), -3), (3.3, C(shh(151224, 0.7, -1)), 0))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', layer((0, C(wsp(446580, 1.4, -1, 0.6)), 0), (0.0, C(breath(676298, 1.2, -1)), -6)), 'voix')
+    write(m, 'cri2', layer((0, C(wsp(620041, 1.4, -1, 0.4)), 0), (0.1, C(breath(389613, 0.8, 0)), -5)), 'voix')
+    write(m, 'rugissement1', layer((0, C(wsp(446580, 2.0, -2, 0.2)), 0), (0.0, C(rumble(17451, 2.0, -1, 1.2)), -4)), 'voix')
+    write(m, 'rugissement2', layer((0, C(breath(682949, 2.0, -2)), 0), (0.2, C(wsp(369913, 1.2, -2)), -3), (0.0, C(rumble(17451, 2.2, 0, 2.5)), -6)), 'voix')
+    write(m, 'frappe', layer((0, slide(743262, 0.3, -2), -6), (0.18, C(hit(513694, 0.9, -2)), 0), (0.2, C(crumble(391919, 1.4, -1)), -6)), 'attaque')
+    write(m, 'cri_muet', layer((0, C(shh(701175, 0.9, -2)), 0), (0.15, C(rumble(17451, 2.6, 0, 1.0)), -3), (0.0, C(breath(682949, 1.6, -2, 0.2)), -6)), 'attaque')
+    write(m, 'echos', layer((0, C(wsp(446580, 2.0, 0, 1.0)), 0), (0.3, C(drip(348022)), -6), (0.9, C(drip(349873, 0.2, -2)), -8)), 'attaque')
+    for v, (sid, st, t0) in enumerate(((620041, 0, 0.5), (369913, 1, 0.1), (120675, -1, 0.1))):
+        write(m, f'echo{v + 1}', layer((0, C(wsp(sid, 0.9, st, t0)), 0), (0.05, C(drip(348022 if v % 2 else 349873, 0.2, st)), -8)), 'impact')
+    x = layer((0.4, C(beat(493132, 1.6, -1, 2.0)), 0), (0.3, C(rumble(17451, 1.8, 0, 1.5)), -6))
+    write(m, 'battement', x, 'attaque')
+    write(m, 'mains', layer((0, C(grind(1.6, 0, 0.5)), -3), (0.9, C(hit(711657, 1.2, -1)), 0), (1.0, C(crumble(262118, 1.4, 0)), -5)), 'attaque')
+    write(m, 'main1', layer((0, C(hit(513694, 0.9, -1)), 0), (0.02, C(crumble(391919, 1.2, 0, 0.3)), -6)), 'impact')
+    write(m, 'main2', layer((0, C(hit(711657, 1.0, -2)), 0), (0.02, C(crumble(829103, 1.2, 0, 0.2)), -6)), 'impact')
+    write(m, 'chape', layer((0, C(bell(2.6, -2)), 0), (0.0, C(hit(569510, 0.8, -2)), -4)), 'attaque')
+    write(m, 'cocon', layer((0, C(T('sil_cave', 537792, 0.0, 3.5, 0, 0.5, 1.0)), 0), (0.6, C(beat(688735, 1.4, -1, 3.0)), -4)), 'charge')
+    write(m, 'pulsation', layer((0, C(beat(276578, 1.2, -1)), 0), (0.0, C(rumble(17451, 1.2, 0, 2.0)), -10)), 'impact')
+    write(m, 'mur1', layer((0, C(glass(544402, 1.0, -1, 0.5)), 0), (0.0, slide(669449, 0.5, -2, 0.3), -5)), 'impact')
+    write(m, 'mur2', layer((0, C(glass(544402, 1.2, -3, 0.6)), 0), (0.0, slide(743262, 0.4, -1), -5)), 'impact')
+    write(m, 'coup_coeur1', layer((0, C(beat(276578, 0.9, 0)), 0), (0.0, crack(866169, 0.5, -1), -2), (0.02, C(glass(741894, 0.3, -2)), -6)), 'impact')
+    write(m, 'coup_coeur2', layer((0, C(beat(493132, 0.9, -1, 1.8)), 0), (0.0, crack(539973, 0.5, -2), -2), (0.02, C(glass(741894, 0.3, -1)), -6)), 'impact')
+    write(m, 'chute', layer((0, C(crumble(811070, 2.4, -1)), 0), (0.3, C(hit(476117, 1.2, -2, 1.8)), 0), (0.1, C(rumble(17451, 2.6, 0, 2.6)), -4)), 'impact')
+    write(m, 'grand_silence', layer((0, C(shh(701175, 0.9, -2)), -2), (0.3, C(rumble(17451, 3.2, -1, 2.5)), 0), (1.0, C(wsp(446580, 2.0, -2, 0.0)), -6)), 'attaque')
+    for v, (sid, st) in enumerate(((866169, -1), (539973, -2), (569510, -1))):
+        write(m, f'touche{v + 1}', layer((0, crack(sid, 0.5, st) if v < 2 else hit(sid, 0.5, st), 0), (0.0, C(drip(348022, 0.2, st + 1)), -10)), 'impact')
+    for v, (t0, st) in enumerate(((1.0, -1), (2.5, -2), (4.5, -1), (6.0, -2))):
+        write(m, f'pas{v + 1}', layer((0, C(T('sil_cloth', 19291, t0 * 0.35, 0.45, st, 0.01, 0.15)), 0), (0.05, slide(743262, 0.3, st - 2), -9)), 'pas')
+    x = layer((0, C(beat(688735, 2.2, -1, 2.6)), 0), (0.8, C(crumble(811070, 2.6, -1)), 0), (1.2, C(rumble(17451, 3.2, -1, 2.0)), -3))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', C(T('sil_cave', 392668, 8.0, 6.0, 0, 0.5, 1.0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, C(T('sil_cave', 392668, 2.0, 6.0, 0, 0.5, 1.0)), 0), (2.0, C(wsp(446580, 2.0, -2, 1.0)), -12)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus, 'cadran': cadran, 'cyclone': cyclone, 'silence': silence}

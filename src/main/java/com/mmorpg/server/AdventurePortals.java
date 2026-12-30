@@ -41,9 +41,25 @@ public final class AdventurePortals {
     private AdventurePortals() { }
 
     /** Demi-largeur de l'ouverture : 2 pour les arches normales, 4 pour le grand portail du monde ouvert. */
-    private static int hw(Portal p) { return p.kind().equals("openworld") ? 4 : 2; }
+    private static int hw(Portal p) { return p.kind().equals("openworld") ? 4 : porte(p) ? 3 : 2; }
+    /** Portail de donjon stylé (une arche par donjon, écran d'entrée au passage). */
+    public static boolean porte(Portal p) { return p.kind().equals("porte"); }
     /** Hauteur du linteau (y du dernier rang du cadre). */
-    private static int top(Portal p) { return p.kind().equals("openworld") ? 8 : 4; }
+    private static int top(Portal p) { return p.kind().equals("openworld") || porte(p) ? 8 : 4; }
+    /** Même bloc (les connexions de barrières, murets, vitres, etc. changent l'état sans changer l'arche). */
+    private static boolean same(BlockState a, BlockState b) { return a.getBlock() == b.getBlock(); }
+    /** Arche intacte : tout le voile et au moins 90 % du décor (une bougie volée ne l'éteint pas). */
+    private static final Map<UUID, Boolean> INTACT = new HashMap<>();
+    private static boolean intact(ServerLevel level, Portal p, boolean refresh) {
+        if (!porte(p)) return frame(p).entrySet().stream().allMatch(e -> same(level.getBlockState(e.getKey()), e.getValue()));
+        Boolean known = INTACT.get(p.id());
+        if (known != null && !refresh) return known;
+        var blocks = frame(p);
+        long ok = blocks.entrySet().stream().filter(e -> same(level.getBlockState(e.getKey()), e.getValue())).count();
+        boolean good = !blocks.isEmpty() && ok >= blocks.size() * 0.9 && DungeonPortalStyles.veil(p).stream().allMatch(v -> level.getBlockState(v).is(com.mmorpg.registry.ModBlocks.VOILE_DONJON.get()));
+        INTACT.put(p.id(), good);
+        return good;
+    }
 
     public static AABB passage(Portal portal) {
         BlockPos p = portal.pos();
@@ -58,6 +74,7 @@ public final class AdventurePortals {
             case "donjon" -> DungeonType.byId(portal.dungeon()).label + " · " + new String[]{"normal", "héroïque", "mythique"}[portal.difficulty()] + " · niv. " + com.mmorpg.dungeon.DungeonMaster.requiredLevel(DungeonType.byId(portal.dungeon()), portal.difficulty());
             case "openworld" -> "Monde ouvert d'Aeloria";
             case "donjons" -> "Donjons : choix du donjon";
+            case "porte" -> DungeonType.byId(portal.dungeon()).label + " · niv. " + DungeonType.byId(portal.dungeon()).level + "+";
             case "hub" -> "Hub : choix de classe";
             case "spawn" -> "Spawn d'Aeloria";
             default -> "Portail inconnu";
@@ -66,6 +83,7 @@ public final class AdventurePortals {
     public static boolean valid(Portal p) {
         return switch (p.kind()) {
             case "donjon" -> DungeonType.byId(p.dungeon()) != null && p.difficulty() >= 0 && p.difficulty() <= 2;
+            case "porte" -> !p.block() && DungeonPortalStyles.exists(p.dungeon());
             case "hub", "spawn", "donjons", "openworld" -> true;
             default -> false;
         };
@@ -79,6 +97,7 @@ public final class AdventurePortals {
     private static Map<BlockPos, BlockState> frame(Portal p) {
         Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
         if (p.block()) return blocks;
+        if (porte(p)) return DungeonPortalStyles.blocks(p);
         for (int x = -hw(p); x <= hw(p); x++) for (int y = 0; y <= top(p); y++) {
             if (Math.abs(x) == hw(p) || y == top(p)) blocks.put(p.at(x, y), frame(p, x, y));
         }
@@ -118,6 +137,19 @@ public final class AdventurePortals {
             remember(player, new Change(portal, true, new LinkedHashMap<>(), new LinkedHashMap<>()));
             return true;
         }
+        if (porte(portal)) {
+            for (BlockPos at : frame(portal).keySet()) if (level.isOutsideBuildHeight(at) || !level.getWorldBorder().isWithinBounds(at) || !level.hasChunkAt(at) || !level.getBlockState(at).isAir())
+                return fail(player, "Il faut un espace vide d'environ 15 blocs de large, 9 de profondeur et 20 de haut pour l'arche de ce donjon. Aucun terrain n'a été remplacé.");
+            for (BlockPos g : DungeonPortalStyles.ground(portal)) if (level.getBlockState(g).getCollisionShape(level, g).isEmpty()) return fail(player, "Placez le portail sur un sol plat et solide.");
+            var after = frame(portal);
+            Map<BlockPos, BlockState> before = new LinkedHashMap<>();
+            after.forEach((pos, state) -> before.put(pos, level.getBlockState(pos)));
+            build(level, after);
+            data.put(portal);
+            INTACT.remove(portal.id());
+            remember(player, new Change(portal, true, before, after));
+            return true;
+        }
         for (int x = -hw(portal); x <= hw(portal); x++) for (int y = 0; y <= top(portal); y++) {
             BlockPos at = portal.at(x, y);
             if (level.isOutsideBuildHeight(at) || !level.getWorldBorder().isWithinBounds(at) || !level.hasChunkAt(at) || !level.getBlockState(at).isAir()) return fail(player, "Il faut un espace vide de "+(2*hw(portal)+1)+" blocs de large et "+(top(portal)+1)+" de haut, dans la bordure du monde. Aucun terrain n'a été remplacé.");
@@ -134,6 +166,14 @@ public final class AdventurePortals {
         remember(player, new Change(portal, true, before, after));
         return true;
     }
+    /** Pose sans réactions en chaîne (aucun objet ne tombe pendant la construction), puis raccords des barrières, murets et vitres. */
+    private static void build(ServerLevel level, Map<BlockPos, BlockState> blocks) {
+        blocks.forEach((pos, state) -> level.setBlock(pos, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS));
+        blocks.forEach((pos, state) -> {
+            BlockState shaped = net.minecraft.world.level.block.Block.updateFromNeighbourShapes(state, level, pos);
+            if (!shaped.isAir() && shaped != state) level.setBlock(pos, shaped, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        });
+    }
     public static boolean remove(ServerPlayer player, Portal portal) {
         if (!portal.dimension().equals(player.level().dimension())) return false;
         var level = player.level();
@@ -142,13 +182,14 @@ public final class AdventurePortals {
         Map<BlockPos, BlockState> before = new LinkedHashMap<>(), after = new LinkedHashMap<>();
         frame(portal).forEach((pos, state) -> {
             // Keep blocks subsequently changed by a builder.
-            if (level.getBlockState(pos).equals(state) && level.getBlockEntity(pos) == null) {
+            if (same(level.getBlockState(pos), state) && (level.getBlockEntity(pos) == null || porte(portal))) {
                 before.put(pos, state); after.put(pos, Blocks.AIR.defaultBlockState());
             }
         });
         after.forEach(level::setBlockAndUpdate);
         data.remove(portal.id());
         HEALED.remove(portal.id());
+        INTACT.remove(portal.id());
         remember(player, new Change(portal, false, before, after));
         return true;
     }
@@ -164,9 +205,13 @@ public final class AdventurePortals {
         Portal current = data.find(change.portal().id());
         if (change.placed() ? !change.portal().equals(current) : current != null) return fail(player, "Le portail a été modifié depuis : annulation refusée pour préserver ces changements.");
         for (var entry : change.after().entrySet()) {
-            if (!level.getBlockState(entry.getKey()).equals(entry.getValue()) || level.getBlockEntity(entry.getKey()) != null) return fail(player, "Un bloc a été modifié depuis : annulation refusée pour ne pas écraser le travail d'un autre bâtisseur.");
+            if (!same(level.getBlockState(entry.getKey()), entry.getValue()) || (level.getBlockEntity(entry.getKey()) != null && !porte(change.portal()))) return fail(player, "Un bloc a été modifié depuis : annulation refusée pour ne pas écraser le travail d'un autre bâtisseur.");
         }
-        change.before().forEach(level::setBlockAndUpdate);
+        if (porte(change.portal())) {
+            if (change.placed()) change.before().forEach((pos, state) -> level.setBlock(pos, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS));
+            else build(level, change.before());
+            INTACT.remove(change.portal().id());
+        } else change.before().forEach(level::setBlockAndUpdate);
         if (change.placed()) data.remove(change.portal().id()); else data.put(change.portal());
         history.pop();
         INSIDE.entrySet().removeIf(entry -> entry.getValue().equals(change.portal().id()));
@@ -182,22 +227,28 @@ public final class AdventurePortals {
         if (com.mmorpg.hub.ClassTrial.active(p) || com.mmorpg.hub.CinematicManager.isLocked(p)) return false;
         if (RpgPlayers.get(p).pvpUntilTick > p.level().getServer().getTickCount()) return false;
         return switch (portal.kind()) {
-            case "donjons" -> true;
+            case "donjons", "porte" -> true;
             case "donjon" -> RpgPlayers.get(p).level >= com.mmorpg.dungeon.DungeonMaster.requiredLevel(DungeonType.byId(portal.dungeon()), portal.difficulty());
             default -> false;
         };
     }
     public static boolean nearDungeonMenu(ServerPlayer p){return AdventurePortalData.get(p.level().getServer()).all().stream().anyMatch(portal->portal.kind().equals("donjons")&&portal.dimension().equals(p.level().dimension())&&allowed(p,portal)&&p.distanceToSqr(portal.pos().getX()+.5,portal.pos().getY(),portal.pos().getZ()+.5)<=100);}
+    /** Le joueur se tient près d'une arche de ce donjon (choix de difficulté sur son écran). */
+    public static boolean nearPorte(ServerPlayer p, DungeonType t) {
+        return t != null && AdventurePortalData.get(p.level().getServer()).all().stream().anyMatch(portal -> porte(portal) && portal.dungeon().equals(t.id) && portal.dimension().equals(p.level().dimension())
+                && allowed(p, portal) && passage(portal).inflate(6).contains(p.position()));
+    }
     public static void enter(ServerPlayer p, Portal portal) {
         if (!FeatureFlags.allow(p, "portails")) return;
         if (!allowed(p, portal)) { fail(p, "Accès refusé : choisissez votre classe, respectez le niveau et découvrez d'abord cette région. Terminez aussi tout essai, cinématique ou combat PvP."); return; }
-        PortalAccess.grant(p, portal.kind().equals("donjons")?"donjon":portal.kind());
+        PortalAccess.grant(p, portal.kind().equals("donjons") || porte(portal) ? "donjon" : portal.kind());
         PortalOrigin.capture(p, portal);
         switch (portal.kind()) {
             case "hub" -> com.mmorpg.hub.HubManager.goToHub(p);
             case "spawn" -> { if (!PortalOrigin.exit(p)) com.mmorpg.hub.HubManager.goToSpawn(p); }
             case "openworld" -> com.mmorpg.hub.HubManager.goToOpenWorld(p);
             case "donjons" -> com.mmorpg.dungeon.DungeonMaster.open(p,null);
+            case "porte" -> com.mmorpg.dungeon.DungeonMaster.openPortal(p, DungeonType.byId(portal.dungeon()));
             case "donjon" -> com.mmorpg.dungeon.InstanceManager.enterPool(p, com.mmorpg.dungeon.InstanceManager.pool(DungeonType.byId(portal.dungeon()), portal.difficulty()));
         }
     }
@@ -222,9 +273,9 @@ public final class AdventurePortals {
             for (Portal portal : portals) {
                 if (!valid(portal) || !p.level().dimension().equals(portal.dimension()) || p.distanceToSqr(portal.pos().getX() + .5, portal.pos().getY() + 2, portal.pos().getZ() + .5) > 32 * 32) continue;
                 if (HEALED.add(portal.id())) heal(p.level(), portal);
-                if (!frame(portal).entrySet().stream().allMatch(e -> p.level().getBlockState(e.getKey()).equals(e.getValue()))) continue;
+                if (!intact(p.level(), portal, server.getTickCount() % 40 == 0)) continue;
                 if (portal.block() && portal.max().isEmpty() && p.level().getBlockState(portal.pos()).isAir()) continue;
-                int color = portal.kind().equals("openworld") ? 0x60C8FF : 0xB070FF;
+                int color = portal.kind().equals("openworld") ? 0x60C8FF : porte(portal) ? DungeonType.byId(portal.dungeon()).color : 0xB070FF;
                 p.level().sendParticles(p, new DustParticleOptions(color, 1.3f), false, false, portal.pos().getX() + .5, portal.pos().getY() + (portal.block() ? 1.2 : top(portal) / 2.0), portal.pos().getZ() + .5, portal.kind().equals("openworld") ? 30 : 12, portal.block() ? .5 : portal.widthX() ? hw(portal) - .8 : .1, portal.block() ? .5 : top(portal) / 2.7, portal.block() ? .5 : portal.widthX() ? .1 : hw(portal) - .8, 0);
                 if (portal.max().isPresent()) { var box = passage(portal); p.level().sendParticles(p, new DustParticleOptions(color, 1.3f), false, false, box.getCenter().x, box.getCenter().y, box.getCenter().z, 16, box.getXsize() / 2, box.getYsize() / 2, box.getZsize() / 2, 0); }
                 if (p.distanceToSqr(portal.pos().getX() + .5, portal.pos().getY(), portal.pos().getZ() + .5) < 36 && server.getTickCount() % 40 == 0) p.sendOverlayMessage(Component.literal(label(portal)).withColor(color));
@@ -235,7 +286,7 @@ public final class AdventurePortals {
         }
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) { INSIDE.remove(event.getEntity().getUUID()); }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { INSIDE.clear(); HISTORY.clear(); HEALED.clear(); }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { INSIDE.clear(); HISTORY.clear(); HEALED.clear(); INTACT.clear(); }
 
     private static int create(net.minecraft.commands.CommandSourceStack source, String kind, int region, String dungeon, int difficulty) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         return create(source, kind, region, dungeon, difficulty, false);
@@ -269,6 +320,20 @@ public final class AdventurePortals {
         source.sendSuccess(() -> Component.literal("Portail posé : " + label(portal) + ". Traversez l'arche pour entrer. Annuler : /undoportail."), true);
         return 1;
     }
+    /** Les 20 arches de donjon cote a cote, devant l'administrateur (16 blocs d'ecart, du plus facile au plus dur). */
+    public static int galerie(ServerPlayer p) {
+        Direction facing = p.getDirection(), side = facing.getClockWise();
+        BlockPos start = p.blockPosition().relative(facing, 8);
+        int n = 0;
+        for (DungeonType t : DungeonType.values()) {
+            BlockPos at = start.relative(side, (t.ordinal() - 10) * 16);
+            Portal portal = new Portal(UUID.randomUUID(), p.level().dimension(), at, facing.getAxis() == Direction.Axis.Z, "porte", -1, t.id, 0);
+            if (place(p, portal)) n++;
+        }
+        final int placed = n;
+        p.sendSystemMessage(Component.literal(placed + " arche(s) de donjon posée(s) sur 20. /undoportail " + Math.max(1, placed) + " pour tout annuler.").withColor(placed == 20 ? 0x80FF80 : 0xFFC060));
+        return placed;
+    }
     private static void kinds(com.mojang.brigadier.builder.ArgumentBuilder<net.minecraft.commands.CommandSourceStack, ?> parent, boolean block) { kinds(parent, block, ""); }
     private static void kinds(com.mojang.brigadier.builder.ArgumentBuilder<net.minecraft.commands.CommandSourceStack, ?> parent, boolean block, String pre) {
         parent.then(Commands.literal("hub").executes(c -> create(c.getSource(), pre + "hub", -1, "", 0, block)));
@@ -276,7 +341,7 @@ public final class AdventurePortals {
         parent.then(Commands.literal("openworld").executes(c -> create(c.getSource(), pre + "openworld", -1, "", 0, block)));
         var dungeon = Commands.argument("type", StringArgumentType.word())
                 .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(DungeonType.values()).map(t -> t.id), b))
-                .executes(c -> create(c.getSource(), pre + "donjon", -1, StringArgumentType.getString(c, "type"), 0, block));
+                .executes(c -> create(c.getSource(), pre + (block ? "donjon" : "porte"), -1, StringArgumentType.getString(c, "type"), 0, block));
         for (int i = 0; i < 3; i++) {
             final int difficulty = i;
             dungeon.then(Commands.literal(new String[]{"normal", "heroique", "mythique"}[i]).executes(c -> create(c.getSource(), pre + "donjon", -1, StringArgumentType.getString(c, "type"), difficulty, block)));
@@ -294,6 +359,7 @@ public final class AdventurePortals {
         var zoneRoot = Commands.literal("zone");
         kinds(zoneRoot, true, "zone:");
         root.then(zoneRoot);
+        root.then(Commands.literal("galerie").executes(c -> galerie(c.getSource().getPlayerOrException())));
         root.then(Commands.literal("liste").executes(c -> {
             var portals = AdventurePortalData.get(c.getSource().getServer()).all();
             c.getSource().sendSuccess(() -> Component.literal(portals.size() + " portail(s) enregistré(s)."), false);

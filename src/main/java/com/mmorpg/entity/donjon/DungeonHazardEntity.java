@@ -109,6 +109,11 @@ public class DungeonHazardEntity extends Entity {
      *  de depart, vitesse * 100 dans le delai, rayon = orbite), oeil frappe, souffle de l'oeil, effondrement. */
     public static final int CYC_FOUDRE = 126, CYC_RAFALE = 127, CYC_ECLAIR = 128, CYC_TORNADE = 129, CYC_GRELE = 130, CYC_TONNERRE = 131, CYC_IMPACT = 132,
             CYC_MUR = 133, CYC_COURANT = 134, CYC_OEIL = 135, CYC_SOUFFLE = 136, CYC_CHUTE = 137;
+    /** Aspects du Coeur du Silence : main de pierre (sol fendu), cri muet (cone), onde d'echo, battement (onde), main qui jaillit,
+     *  cloche de silence (flaque) ; le labyrinthe d'echos : mur circulaire (lacet = centre de la breche), battement qui revele
+     *  les murs (onde repetee), mur touche (lacet = angle du point touche, rayon = rayon du mur), eclat du coeur, effondrement. */
+    public static final int SIL_FRAPPE = 138, SIL_CRI = 139, SIL_ONDE = 140, SIL_BATTEMENT = 141, SIL_MAIN = 142, SIL_CHAPE = 143, SIL_MUR = 144,
+            SIL_PULSE = 145, SIL_TOUCHE = 146, SIL_COEUR = 147, SIL_CHUTE = 148;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

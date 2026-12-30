@@ -20,13 +20,14 @@ import urllib.request
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_music import TRACKS  # noqa: E402
+from build_music import BOSS_TRACKS, TRACKS  # noqa: E402
 
 BASE = 'https://opengameart.org/content/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 CACHE = os.path.join(HERE, '_sfx_cache', 'music')
 OK_LICENCES = ('CC0', 'CC-BY 3.0', 'CC-BY 4.0')
+ALL = {**TRACKS, **{f'boss_{k}': v for k, v in BOSS_TRACKS.items()}}   # ambiance puis theme de l'antre du boss
 
 
 def get(url):
@@ -79,10 +80,10 @@ def fetch(slug, wanted):
 
 def credits(metas):
     lines = ['# Crédits des musiques de donjon', '',
-             "Une musique d'ambiance par donjon, toutes composées par des musiciens (OpenGameArt.org, publiées avant 2023).",
+             "Une musique d'ambiance et un thème de boss (« boss_… ») par donjon, tous composés par des musiciens (OpenGameArt.org, publiées avant 2023).",
              'Fichiers : `src/main/resources/assets/mmorpg/sounds/music/donjon_<donjon>.ogg` (montés par `tools/build_music.py`).', '']
     txt = ["Musiques d'ambiance des donjons d'Aeloria", '']
-    for name, (slug, fn, *_rest) in TRACKS.items():
+    for name, (slug, fn, *_rest) in ALL.items():
         m = metas.get(slug)
         if not m:
             continue
@@ -98,7 +99,7 @@ def credits(metas):
 def main():
     only_credits = '--credits' in sys.argv
     metas = {}
-    for name, (slug, fn, *_rest) in TRACKS.items():
+    for name, (slug, fn, *_rest) in ALL.items():
         try:
             if only_credits:
                 metas[slug] = json.load(open(os.path.join(CACHE, slug, '_meta.json'), encoding='utf-8'))

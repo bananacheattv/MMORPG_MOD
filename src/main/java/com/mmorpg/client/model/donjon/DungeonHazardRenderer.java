@@ -17,6 +17,7 @@ import com.mmorpg.entity.donjon.PalimpsesteEntity;
 import com.mmorpg.entity.donjon.InvictusEntity;
 import com.mmorpg.entity.donjon.CadranEntity;
 import com.mmorpg.entity.donjon.CycloneEntity;
+import com.mmorpg.entity.donjon.SilenceEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -81,6 +82,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
     private static final Identifier CYC_FORK = tex("cyclone/foudre_sol"), CYC_BOLT = tex("cyclone/eclair"), CYC_TARGET = tex("cyclone/cible"),
             CYC_GUST = tex("cyclone/rafale"), CYC_WIND = tex("cyclone/vent"), CYC_CLOUD = tex("cyclone/nuee"), CYC_HAIL = tex("cyclone/grele"),
             CYC_HAILSTONE = tex("cyclone/grelon"), CYC_THUNDER = tex("cyclone/tonnerre"), CYC_HIT = tex("cyclone/impact"), CYC_EYE = tex("cyclone/oeil");
+    private static final Identifier SIL_WAVE = tex("silence/onde"), SIL_WALL = tex("silence/mur"), SIL_TARGET = tex("silence/cible"),
+            SIL_CRACK = tex("silence/fissure"), SIL_HAND = tex("silence/main"), SIL_BELL = tex("silence/chape"), SIL_HUSH = tex("silence/silence_sol"),
+            SIL_SCREAM = tex("silence/cri"), SIL_HEART = tex("silence/coeur");
     private static final Identifier[] PAL_SIGILS = {tex("palimpseste/sceau_0"), tex("palimpseste/sceau_1"), tex("palimpseste/sceau_2"), tex("palimpseste/sceau_3")};
 
     public static class State extends EntityRenderState {
@@ -253,6 +257,17 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.CYC_OEIL -> eyeStruck(s, ps, out, camera.orientation);
             case DungeonHazardEntity.CYC_SOUFFLE -> eyeBlow(s, ps, out);
             case DungeonHazardEntity.CYC_CHUTE -> stormFall(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.SIL_FRAPPE -> silSlam(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.SIL_CRI -> silScream(s, ps, out);
+            case DungeonHazardEntity.SIL_ONDE -> silEcho(s, ps, out, false);
+            case DungeonHazardEntity.SIL_BATTEMENT -> silEcho(s, ps, out, true);
+            case DungeonHazardEntity.SIL_MAIN -> silHand(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.SIL_CHAPE -> silBell(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.SIL_MUR -> silWall(s, ps, out);
+            case DungeonHazardEntity.SIL_PULSE -> silPulse(s, ps, out);
+            case DungeonHazardEntity.SIL_TOUCHE -> silTouch(s, ps, out);
+            case DungeonHazardEntity.SIL_COEUR -> silHeart(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.SIL_CHUTE -> silFall(s, ps, out);
             default -> {
             }
         }
@@ -2832,4 +2847,199 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         });
     }
 
+
+    // ============================================================================================== Le Coeur du Silence
+
+    /** Main de pierre : cible sarcelle, puis le sol se fend sous la main, poussiere de pierre. */
+    private void silSlam(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.additive(SIL_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * (1.25F - 0.25F * warn), t * 0.04F,
+                    FxDraw.col(SilenceEntity.TEAL, (0.3F + 0.55F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 20.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_CRACK), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.35F, s.seed % 6, FxDraw.col(SilenceEntity.WHITE, 0.95F * flash));
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.0F, s.seed % 6 + 1.1F, FxDraw.col(SilenceEntity.TEAL, 0.6F * flash));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.5F + 1.2F * FxDraw.ease(k)), 0,
+                FxDraw.col(SilenceEntity.TEAL, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.6F + k, 0, r * (0.5F + 0.5F * k), s.seed,
+                FxDraw.colA(0x8A8E88, 0.55F * flash)));
+    }
+
+    /** Cri muet : un cone ou l'air se plisse (arcs de rides qui s'eloignent, a trois hauteurs). */
+    private void silScream(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        Vector3f dir = clockVec(s.yaw);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.4F));
+            out.submitCustomGeometry(ps, FxDraw.additive(SIL_SCREAM), (p, b) -> groundTo(b, p, 0, 0.05F, 0, dir, r, FxDraw.col(SilenceEntity.TEAL, (0.1F + 0.3F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 20.0F, 0.0F, 1.0F), flash = 1.0F - k * k;
+        if (flash <= 0) return;
+        float grow = 0.45F + 0.7F * FxDraw.ease(Math.min(1.0F, k * 1.6F));
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_SCREAM), (p, b) -> {
+            groundTo(b, p, 0, 0.2F, 0, dir, r * grow, FxDraw.col(SilenceEntity.WHITE, 0.85F * flash));
+            groundTo(b, p, 0, 1.4F, 0, dir, r * grow * 0.92F, FxDraw.col(SilenceEntity.TEAL, 0.55F * flash));
+            groundTo(b, p, 0, 2.6F, 0, dir, r * grow * 0.8F, FxDraw.col(SilenceEntity.TEAL, 0.35F * flash));
+            groundTo(b, p, 0, 3.6F, 0, dir, r * grow * 0.65F, FxDraw.col(SilenceEntity.TEAL, 0.2F * flash));
+        });
+    }
+
+    /** Onde d'echo (ou battement du coeur, plus large et plus haute) : anneau qui s'elargit, voile vertical (a sauter). */
+    private void silEcho(State s, PoseStack ps, SubmitNodeCollector out, boolean beat) {
+        float t = s.age, d = Math.max(1, s.delay);
+        boolean visual = s.kind == DungeonHazardEntity.VISUAL;
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / (visual ? 12.0F : 8.0F), 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k), h = beat ? 1.3F : 0.9F;
+        int col = beat ? SilenceEntity.TEAL : SilenceEntity.WHITE;
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.08F, t * 0.05F, FxDraw.col(col, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WALL), (p, b) -> FxDraw.cylinder(b, p, 0, 0, 0, r * 0.96F, h, Math.max(24, (int) (r * 6)), t * 0.02F,
+                FxDraw.col(SilenceEntity.TEAL, (beat ? 0.75F : 0.55F) * fade)));
+        if (t < 4 && !visual) out.submitCustomGeometry(ps, FxDraw.additive(SIL_HEART), (p, b) -> FxDraw.ground(b, p, 0, 0.1F, 0, 1.2F, 0,
+                FxDraw.col(SilenceEntity.WHITE, 0.8F)));
+    }
+
+    /** Mains de la cite : la cible se fend, puis une main de pierre jaillit du sol, se dresse et retombe en poussiere. */
+    private void silHand(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.additive(SIL_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.3F, t * 0.05F,
+                    FxDraw.col(SilenceEntity.TEAL, (0.3F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.additive(SIL_CRACK), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (0.4F + 0.9F * warn), s.seed % 6,
+                    FxDraw.col(SilenceEntity.TEAL, 0.6F * warn)));
+            return;
+        }
+        float since = t - d, rise = FxDraw.ease(Mth.clamp(since / 5.0F, 0.0F, 1.0F)), sink = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        float h = 3.6F, y0 = -h + h * rise * (0.25F + 0.75F * sink) + 0.05F;
+        float tilt = ((s.seed % 5) - 2) * 0.15F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(SIL_HAND), (p, b) -> upright(b, p, cam, 0, y0, 0, h, 0.9F, tilt, FxDraw.colA(0xFFFFFF, 0.97F)));
+        float flash = Mth.clamp(1.0F - since / 14.0F, 0.0F, 1.0F);
+        if (flash > 0) {
+            out.submitCustomGeometry(ps, FxDraw.additive(SIL_CRACK), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.3F, s.seed % 6, FxDraw.col(SilenceEntity.WHITE, 0.9F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.4F + since * 0.05F, 0, r * 0.9F, s.seed,
+                    FxDraw.colA(0x8A8E88, 0.6F * flash)));
+        }
+    }
+
+    /** Chape de silence : une grande cloche de bronze tombe du plafond, se pose et s'enfonce ; le sol reste etouffe. */
+    private void silBell(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, fall = Mth.clamp(t / d, 0.0F, 1.0F);
+        float fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F), open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_HUSH), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * open, t * 0.01F,
+                FxDraw.col(SilenceEntity.TEAL, (t < d ? 0.35F + 0.4F * fall : 0.8F) * fade)));
+        float after = t - d;
+        if (after < 18) {
+            float y = t < d ? 10.0F * (1.0F - fall * fall) : -2.6F * Mth.clamp(after / 18.0F, 0.0F, 1.0F) * Mth.clamp(after / 18.0F, 0.0F, 1.0F);
+            float a = t < d ? Mth.clamp(t / 4.0F, 0.0F, 1.0F) : 1.0F - Mth.clamp((after - 8) / 10.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.translucent(SIL_BELL), (p, b) -> upright(b, p, cam, 0, y, 0, r * 0.95F, r * 0.55F, 0, FxDraw.colA(0xFFFFFF, 0.95F * a)));
+        }
+        if (after >= 0 && after < 12) out.submitCustomGeometry(ps, FxDraw.additive(SIL_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0,
+                r * (0.8F + 0.8F * after / 12.0F), 0, FxDraw.col(SilenceEntity.WHITE, 0.9F * (1 - after / 12.0F))));
+    }
+
+    /** Arc de mur d'echo (angles du lacet), du sol a h, texture qui defile. */
+    private static void wallArc(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float R, float h, float a0, float a1, float uOff, int col) {
+        int segs = Math.max(6, (int) (Math.abs(a1 - a0) * Mth.DEG_TO_RAD * R / 0.8F));
+        float uLen = Math.abs(a1 - a0) * Mth.DEG_TO_RAD * R / 6.0F;
+        for (int i = 0; i < segs; i++) {
+            float aa = a0 + (a1 - a0) * i / segs, ab = a0 + (a1 - a0) * (i + 1) / segs;
+            Vector3f v0 = clockVec(aa), v1 = clockVec(ab);
+            float u0 = uOff + uLen * i / segs, u1 = uOff + uLen * (i + 1) / segs;
+            FxDraw.quad(b, p, new Vector3f(v0.x * R, 0, v0.z * R), new Vector3f(v1.x * R, 0, v1.z * R), new Vector3f(v1.x * R, h, v1.z * R),
+                    new Vector3f(v0.x * R, h, v0.z * R), u0, 0, u1, 1, col);
+        }
+    }
+
+    /** Instant ou le battement (onde de PULSE ticks, PULSE_RUN ticks pour aller du coeur au bord) passe au rayon R. */
+    private static float sinceBeat(float age, float R) {
+        float run = 24.0F, ph = age % SilenceEntity.PULSE, pass = run * R / (SilenceEntity.OUT_R + 1);
+        float dt = ph - pass;
+        return dt < 0 ? dt + SilenceEntity.PULSE : dt;
+    }
+
+    /** Mur d'echo circulaire, invisible : le battement le revele un instant ; il luit aussi quand on s'en approche. Breche
+     *  (lacet) marquee par deux montants. */
+    private void silWall(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, fade = showFade(s, 10.0F, 14.0F), R = s.radius, gap = SilenceEntity.GAP;
+        if (fade <= 0) return;
+        float dt = sinceBeat(t, R);
+        float reveal = Math.max((float) Math.exp(-dt / 7.0F), t < 30 ? 1.0F - t / 30.0F : 0.0F);
+        float near = 0.0F;
+        net.minecraft.client.player.LocalPlayer pl = net.minecraft.client.Minecraft.getInstance().player;
+        if (pl != null && !pl.isSpectator()) {
+            double r = Math.hypot(pl.getX() - s.x, pl.getZ() - s.z);
+            near = (float) Mth.clamp(1.0 - Math.abs(r - R) / 3.0, 0.0, 1.0);
+        }
+        float a = (0.04F + 0.9F * reveal + 0.4F * near) * fade;
+        float h = 3.6F, g0 = s.yaw + gap, g1 = s.yaw + 360.0F - gap;
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WALL), (p, b) -> {
+            wallArc(b, p, R, h, g0, g1, t * 0.004F, FxDraw.col(SilenceEntity.TEAL, Math.min(1.0F, a)));
+            wallArc(b, p, R - 0.05F, h * 0.6F, g0, g1, -t * 0.006F, FxDraw.col(SilenceEntity.WHITE, Math.min(1.0F, a * 0.5F)));
+        });
+        float post = (0.15F + 0.85F * reveal) * fade;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (float e : new float[]{g0, g1}) {
+                Vector3f v = clockVec(e);
+                FxDraw.quad(b, p, new Vector3f(v.x * R - 0.35F, 0, v.z * R), new Vector3f(v.x * R + 0.35F, 0, v.z * R), new Vector3f(v.x * R + 0.35F, h + 0.6F, v.z * R),
+                        new Vector3f(v.x * R - 0.35F, h + 0.6F, v.z * R), 0, 0, 1, 1, FxDraw.col(SilenceEntity.WHITE, post));
+                FxDraw.quad(b, p, new Vector3f(v.x * R, 0, v.z * R - 0.35F), new Vector3f(v.x * R, 0, v.z * R + 0.35F), new Vector3f(v.x * R, h + 0.6F, v.z * R + 0.35F),
+                        new Vector3f(v.x * R, h + 0.6F, v.z * R - 0.35F), 0, 0, 1, 1, FxDraw.col(SilenceEntity.WHITE, post));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, R + 0.2F, 0, FxDraw.col(SilenceEntity.TEAL, 0.12F * fade + 0.3F * reveal * fade)));
+    }
+
+    /** Le battement du coeur : une onde part du centre toutes les PULSE ticks et court jusqu'au bord du labyrinthe. */
+    private void silPulse(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, fade = showFade(s, 10.0F, 14.0F), ph = t % SilenceEntity.PULSE, run = 24.0F;
+        if (fade <= 0 || ph > run + 4) return;
+        float k = Mth.clamp(ph / run, 0.0F, 1.0F), r = 0.8F + s.radius * k, a = (1.0F - k * 0.6F) * fade * Mth.clamp((run + 4 - ph) / 4.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.09F, 0, r, 0, FxDraw.col(SilenceEntity.WHITE, 0.85F * a)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> FxDraw.cylinder(b, p, 0, 0, 0, r * 0.97F, 0.6F, Math.max(24, (int) (r * 6)), 0,
+                FxDraw.col(SilenceEntity.TEAL, 0.45F * a)));
+        if (ph < 6) out.submitCustomGeometry(ps, FxDraw.additive(SIL_HEART), (p, b) -> FxDraw.ground(b, p, 0, 0.1F, 0, 2.0F, 0, FxDraw.col(SilenceEntity.WHITE, 0.7F * (1 - ph / 6))));
+    }
+
+    /** Mur touche : un pan du mur s'allume autour du point touche et s'eteint. */
+    private void silTouch(State s, PoseStack ps, SubmitNodeCollector out) {
+        float k = Mth.clamp(s.age / Math.max(1, s.life), 0.0F, 1.0F), flash = 1.0F - k;
+        float R = s.radius, span = 26.0F + 10.0F * k;
+        // le hazard est pose au point touche : on se replace au centre du mur
+        Vector3f c = clockVec(s.yaw);
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WALL), (p, b) -> {
+            p = p.copy();
+            p.translate(-c.x * R, 0, -c.z * R);
+            wallArc(b, p, R, 3.6F, s.yaw - span, s.yaw + span, s.age * 0.01F, FxDraw.col(SilenceEntity.WHITE, 0.95F * flash));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, 0.6F + 2.4F * k, 0, FxDraw.col(SilenceEntity.TEAL, 0.9F * flash)));
+    }
+
+    /** Eclat du coeur : losange de lumiere a hauteur de poitrine (plus bas quand elle est agenouillee). */
+    private void silHeart(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float k = Mth.clamp(s.age / Math.max(1, s.life), 0.0F, 1.0F), flash = 1.0F - k;
+        float y = s.radius >= 2 ? 2.4F : 3.4F, z = 0.0F;
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_HEART), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, y, z, 0.8F + s.radius * (0.6F + 0.8F * k), k * 0.6F, FxDraw.col(SilenceEntity.WHITE, 0.95F * flash));
+            FxDraw.billboard(b, p, cam, 0, y, z, 1.6F + s.radius * 1.4F * k, 0.4F, FxDraw.col(SilenceEntity.TEAL, 0.6F * flash));
+        });
+    }
+
+    /** Le labyrinthe s'effondre : les murs tombent en anneaux de poussiere, felures au centre. */
+    private void silFall(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, k = Mth.clamp(t / Math.max(1, s.life), 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_CRACK), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, 5.0F, s.seed % 5, FxDraw.col(SilenceEntity.WHITE, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WALL), (p, b) -> {
+            for (float R : SilenceEntity.RINGS)
+                FxDraw.cylinder(b, p, 0, 0, 0, R, 3.6F * (1.0F - FxDraw.ease(k)), Math.max(24, (int) (R * 5)), t * 0.02F, FxDraw.col(SilenceEntity.TEAL, 0.8F * flash));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SIL_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, 2 + s.radius * FxDraw.ease(k), 0, FxDraw.col(SilenceEntity.WHITE, 0.8F * flash)));
+    }
 }
