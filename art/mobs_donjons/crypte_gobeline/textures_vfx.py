@@ -481,6 +481,72 @@ def tas_pieces():
     save(out, 'tas_pieces.png')
 
 
+# ---------------------------------------------------------------------------------------------- Fossoyeur
+TERRE = [(30, 21, 13), (46, 32, 21), (66, 48, 31), (88, 65, 43), (111, 85, 56), (138, 108, 73)]
+
+
+def mottes():
+    """Mottes de terre en vol (16 x 16 chacune, translucide, 4 en bande 64 x 16) ; la derniere est un os."""
+    out = np.zeros((16, 64, 4), np.float32)
+    y, x = np.mgrid[0:16, 0:16].astype(np.float32)
+    for v in range(3):
+        nz = noise(16, 3, 120 + v, 2)
+        r = np.hypot(x - 7.5, y - 7.5) / 8.0
+        al = np.clip((0.75 + 0.3 * (nz - 0.5) - r) / 0.08, 0, 1)
+        k = np.clip(((1 - r) * 2.5 + nz * 2.5 - (y - 7.5) / 8.0).astype(int), 0, 5)
+        out[:, v * 16:(v + 1) * 16, :3] = np.array(TERRE, np.float32)[k]
+        out[:, v * 16:(v + 1) * 16, 3] = al * 255
+    for t in range(12):                                     # os : diagonale claire, noeuds aux bouts
+        px, py = 50 + t, 13 - t
+        for dx, dy in ((0, 0), (1, 0), (0, -1)):
+            out[py + dy, px + dx, :3] = OS[4] if t % 4 else OS[3]
+            out[py + dy, px + dx, 3] = 255
+    for cx, cy in ((50, 13), (61, 2)):
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                if 48 <= cx + dx < 64 and 0 <= cy + dy < 16:
+                    out[cy + dy, cx + dx, :3] = OS[5]
+                    out[cy + dy, cx + dx, 3] = 255
+    save(out, 'mottes.png')
+
+
+def sillon():
+    """Sillon souterrain (64 x 128, translucide, v = le long, se repete) : bourrelet de terre retournee au milieu, dalles
+    fendues de part et d'autre."""
+    w, h = 64, 128
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    nz = noise(128, 6, 130, 3)[:h, :w]
+    d = np.abs(x - 31.5 + (nz - 0.5) * 10) / 32.0
+    mound = np.clip(1 - d / 0.45, 0, 1)
+    al = np.clip(mound * 2.2, 0, 1) * (0.85 + 0.15 * nz)
+    k = np.clip((mound * 3.5 + nz * 2.0 - 0.5).astype(int), 0, 5)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = np.array(TERRE, np.float32)[k]
+    crack = (np.abs(d - 0.55 - (nz - 0.5) * 0.2) < 0.03)
+    out[crack, :3] = (14, 12, 10)
+    al = np.maximum(al, crack * 0.9)
+    out[..., 3] = np.clip(al, 0, 1) * 255
+    save(out, 'sillon.png')
+
+
+def trou():
+    """Trou de terrier (128 x 128, translucide) : fond noir, bord de terre retournee en mottes, dalles brisees autour."""
+    n = 128
+    r, a = polar(n)
+    nz = noise(n, 5, 140, 3)
+    edge = 0.42 + 0.08 * (nz - 0.5) * 2
+    rim = np.clip(1 - np.abs(r - edge - 0.14) / 0.16, 0, 1) * (0.6 + 0.6 * nz)
+    out = np.zeros((n, n, 4), np.float32)
+    k = np.clip((rim * 4 + nz * 1.5).astype(int), 0, 5)
+    out[..., :3] = np.array(TERRE, np.float32)[k]
+    hole = r < edge
+    out[hole, :3] = (8, 6, 5)
+    al = np.where(hole, 1.0, np.clip(rim * 1.8, 0, 1))
+    al *= np.clip((0.95 - r) / 0.1, 0, 1)
+    out[..., 3] = al * 255
+    save(out, 'trou.png')
+
+
 def oeufs():
     mark = [(x, y, SPORE[3]) for x, y in ((6, 6), (9, 6))] + [(x, y, PIERRE[0]) for x, y in ((5, 6), (7, 6), (8, 6), (10, 6))]
     mark += [(x, y, PIERRE[5]) for x, y in ((5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4))]
@@ -496,6 +562,10 @@ def oeufs():
     mark4 = [(x, y, (60, 40, 20)) for x in range(3, 13) for y in (7,)] + [(x, 8, (230, 225, 210)) for x in (4, 6, 8, 10)]
     mark4 += [(6, 5, (255, 106, 42)), (9, 5, (255, 106, 42)), (7, 11, OR[4]), (8, 11, OR[5])]
     oeuf('malletier', [(51, 35, 15), (70, 49, 23), (92, 65, 32), (116, 83, 43)], [(74, 70, 64), (133, 125, 112), OR[4]], mark4)
+    mark5 = [(x, 3, (31, 26, 23)) for x in range(3, 13)] + [(x, 2, (44, 37, 32)) for x in range(5, 11)]
+    mark5 += [(6, 6, (196, 255, 170)), (9, 6, (196, 255, 170)), (5, 11, (216, 240, 122)), (5, 12, (216, 240, 122))]
+    mark5 += [(x, 9, (215, 200, 160)) for x in (6, 8, 10)]
+    oeuf('fossoyeur', [(42, 42, 30), (62, 63, 43), (86, 88, 59), (111, 116, 76)], [(70, 53, 30), (110, 85, 56), (176, 109, 51)], mark5)
     oeuf('mousserain', [PIERRE[1], PIERRE[3], PIERRE[4], PIERRE[5]], [MOUSSE[3], MOUSSE[5], ROUGE[4]], mark)
 
 
@@ -519,5 +589,8 @@ if __name__ == '__main__':
     langue()
     piece()
     tas_pieces()
+    mottes()
+    sillon()
+    trou()
     oeufs()
     print('textures crypte_vfx ecrites')

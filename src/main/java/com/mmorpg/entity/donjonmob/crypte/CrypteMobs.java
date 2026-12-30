@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.mob;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 
-/** Mobs exclusifs de la Crypte Gobeline : Mousserain, Ratelier (puis Chandeleur, Malletier, Fossoyeur, faits un par un). */
+/** Mobs exclusifs de la Crypte Gobeline : Mousserain, Ratelier Chandeleur, Malletier, Fossoyeur. */
 public final class CrypteMobs {
     /** Couleurs de la crypte : mousse, spores (vif, pale), pierre, toile rouge des gobelins, cire des bougies. */
     public static final int MOUSSE = 0x57882E, SPORE = 0x9BE36A, PALE = 0xC8FF9A, PIERRE = 0x62645B, ROUGE = 0xA33A2A, CIRE = 0xE2D9AD;
@@ -17,6 +17,8 @@ public final class CrypteMobs {
     public static final int FLAMME = 0xFFC864, BRAISE = 0xE89A32;
     /** Or des pieces, bois de la malle, chair de la langue. */
     public static final int OR = 0xF0C94A, BOIS = 0x5C4120, LANGUE = 0xA8393E;
+    /** Terre remuee (sombre, claire), lueur de la lanterne. */
+    public static final int TERRE = 0x58412B, TERRE_CLAIRE = 0x8A6C49, LANTERNE = 0xD8F07A;
 
     // ---------------------------------------------------------------------------------------------- Mousserain
     public static final DeferredHolder<EntityType<?>, EntityType<MousserainEntity>> MOUSSERAIN = mob("mousserain", MousserainEntity::new, 1.2F, 2.4F,
@@ -109,6 +111,29 @@ public final class CrypteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_HURT = sound("malletier.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_DEATH = sound("malletier.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_AMBIENT = sound("malletier.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Fossoyeur
+    public static final DeferredHolder<EntityType<?>, EntityType<FossoyeurEntity>> FOSSOYEUR = mob("fossoyeur", FossoyeurEntity::new, 1.0F, 2.1F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 90)
+                    .add(Attributes.MOVEMENT_SPEED, 0.25)
+                    .add(Attributes.ARMOR, 5)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_STEP = sound("fossoyeur.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_SCRAPE = sound("fossoyeur.racle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_DIG = sound("fossoyeur.creuse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_THROW = sound("fossoyeur.jette");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_CLANG = sound("fossoyeur.gong");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_BURROW = sound("fossoyeur.terrier");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_UNDER = sound("fossoyeur.sous_terre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_BURST = sound("fossoyeur.jaillit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_GROAN = sound("fossoyeur.rale");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_HURT = sound("fossoyeur.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_DEATH = sound("fossoyeur.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOS_AMBIENT = sound("fossoyeur.ambiance");
 
     private CrypteMobs() {
     }

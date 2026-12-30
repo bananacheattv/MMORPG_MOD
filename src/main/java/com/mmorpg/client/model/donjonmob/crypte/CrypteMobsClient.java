@@ -10,6 +10,8 @@ import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.crypte.ChandeleurAnims;
 import com.mmorpg.entity.donjonmob.crypte.ChandeleurEntity;
 import com.mmorpg.entity.donjonmob.crypte.CrypteMobs;
+import com.mmorpg.entity.donjonmob.crypte.FossoyeurAnims;
+import com.mmorpg.entity.donjonmob.crypte.FossoyeurEntity;
 import com.mmorpg.entity.donjonmob.crypte.MalletierAnims;
 import com.mmorpg.entity.donjonmob.crypte.MalletierEntity;
 import com.mmorpg.entity.donjonmob.crypte.MousserainAnims;
@@ -33,7 +35,8 @@ public final class CrypteMobsClient {
             RATS = tex("rats"), TRAINEE = tex("trainee"), CROCS = tex("crocs"),
             GRIFFES = tex("griffes"), FLAQUE = tex("flaque"), LUEUR_CIRE = tex("lueur_cire"), FLAMMES = tex("flammes"), FUMEE = tex("fumee"),
             GOUTTE = tex("goutte_cire"),
-            LANGUE = tex("langue"), PIECE = tex("piece"), TAS_PIECES = tex("tas_pieces");
+            LANGUE = tex("langue"), PIECE = tex("piece"), TAS_PIECES = tex("tas_pieces"),
+            MOTTES = tex("mottes"), SILLON = tex("sillon"), TROU = tex("trou");
 
     private CrypteMobsClient() {
     }
@@ -77,6 +80,15 @@ public final class CrypteMobsClient {
         MobFxStyles.shot(MalletierEntity.STYLE_PIECE, CrypteMobsClient::coin);
         MobFxStyles.hazard(MalletierEntity.STYLE_CHUTE, CrypteMobsClient::coinDrop);
         MobFxStyles.hazard(MalletierEntity.STYLE_TAS, CrypteMobsClient::coinPile);
+        event.registerEntityRenderer(CrypteMobs.FOSSOYEUR.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(FossoyeurModel.LAYER), FossoyeurModel.animations(), FossoyeurAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "fossoyeur", FossoyeurAnims.COUNT, 0.7F, FossoyeurEntity.RENDER_SCALE));
+        MobFxStyles.hazard(FossoyeurEntity.STYLE_TERRE, CrypteMobsClient::dirtFan);
+        MobFxStyles.hazard(FossoyeurEntity.STYLE_GONG, CrypteMobsClient::shovelGong);
+        MobFxStyles.hazard(FossoyeurEntity.STYLE_SILLON, CrypteMobsClient::furrow);
+        MobFxStyles.hazard(FossoyeurEntity.STYLE_ERUPTION, CrypteMobsClient::eruption);
+        MobFxStyles.hazard(FossoyeurEntity.STYLE_TROU, CrypteMobsClient::burrowHole);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -84,6 +96,7 @@ public final class CrypteMobsClient {
         event.registerLayerDefinition(RatelierModel.LAYER, RatelierModel::createBodyLayer);
         event.registerLayerDefinition(ChandeleurModel.LAYER, ChandeleurModel::createBodyLayer);
         event.registerLayerDefinition(MalletierModel.LAYER, MalletierModel::createBodyLayer);
+        event.registerLayerDefinition(FossoyeurModel.LAYER, FossoyeurModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres : Mousserain
@@ -562,5 +575,156 @@ public final class CrypteMobsClient {
                 if (tw > 0.05F) FxDraw.billboard(b, p, cam, Mth.cos(ang) * rr, 0.08F, Mth.sin(ang) * rr, 0.12F * tw, 0, FxDraw.col(0xFFF6C8, 0.9F * tw * fade));
             }
         });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Fossoyeur
+
+    /** Motte de terre (images 0..2) ou os (3) de la bande, face camera. */
+    private static void clod(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float x, float y, float z, float size, float roll,
+                             int f, int col) {
+        float u0 = (f & 3) * 0.25F;
+        FxDraw.billboardUV(b, p, cam, x, y, z, size, roll, u0, 0, u0 + 0.25F, 1, col, FxDraw.FULL);
+    }
+
+    /**
+     * Pelletee : une gerbe de mottes et d'os part en eventail devant lui, monte, retombe et roule ; un nuage de poussiere
+     * brune suit et se depose.
+     */
+    private static void dirtFan(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        Random rnd = new Random(s.seed * 47L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MOTTES), (p, b) -> {
+            for (int i = 0; i < 26; i++) {
+                float ang = yaw + (rnd.nextFloat() - 0.5F) * 1.1F, dist = s.radius * (0.35F + 0.65F * rnd.nextFloat());
+                float up = 0.6F + rnd.nextFloat() * 0.9F, dur = 9.0F + rnd.nextFloat() * 5.0F, size = 0.08F + rnd.nextFloat() * 0.09F;
+                int f = i % 7 == 0 ? 3 : rnd.nextInt(3);
+                float u = Mth.clamp(t / dur, 0.0F, 1.0F);
+                float d = dist * u, y = 4.0F * up * u * (1 - u) + (u >= 1 ? 0.02F : 0.0F);
+                float x = -Mth.sin(ang) * d, z = Mth.cos(ang) * d;
+                clod(b, p, cam, x, y + size * 0.6F, z, size, t * 0.4F * (u < 1 ? 1 : 0) + i, f, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 12; i++) {
+                float ang = yaw + (rnd.nextFloat() - 0.5F) * 1.0F, dist = s.radius * (0.2F + 0.75F * rnd.nextFloat());
+                float dl = rnd.nextFloat() * 4.0F, u = Mth.clamp((t - dl) / 14.0F, 0.0F, 1.0F);
+                if (u <= 0) continue;
+                float e = FxDraw.ease(u), d = dist * e;
+                float size = 0.35F + 0.6F * e;
+                int v = rnd.nextInt(4);
+                FxDraw.billboardUV(b, p, cam, -Mth.sin(ang) * d, 0.3F + 0.5F * e, Mth.cos(ang) * d, size, ang * 3, v * 0.25F, 0, v * 0.25F + 0.25F, 1,
+                        FxDraw.colA(0xB08A60, 0.55F * (1 - u * 0.6F) * fade), FxDraw.FULL);
+            }
+        });
+    }
+
+    /**
+     * Coup de pelle : eclair blanc sous le fer, deux anneaux d'onde qui filent au sol comme le son d'une cloche, la dalle
+     * fendue qui reste.
+     */
+    private static void shovelGong(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), rot = s.yaw * Mth.DEG_TO_RAD;
+        out.submitCustomGeometry(ps, FxDraw.decal(FISSURE), (p, b) -> FxDraw.ground(b, p, 0, 0.03F, 0, 1.3F, rot, FxDraw.colA(0x000000, 0.75F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            for (int k = 0; k < 2; k++) {
+                float u = Mth.clamp((t - k * 3.0F) / 10.0F, 0.0F, 1.0F);
+                if (u <= 0 || u >= 1) continue;
+                FxDraw.ground(b, p, 0, 0.05F + k * 0.01F, 0, 0.3F + s.radius * FxDraw.ease(u), 0, FxDraw.col(0xFFE6B0, 0.8F * (1 - u)));
+                FxDraw.cylinder(b, p, 0, 0, 0, (0.3F + s.radius * FxDraw.ease(u)) * 0.92F, 0.35F * (1 - u), 28, 0, FxDraw.col(0xFFF6D8, 0.35F * (1 - u)));
+            }
+        });
+        float flash = Mth.clamp(1.0F - t / 5.0F, 0.0F, 1.0F);
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0.25F, 0, 0.9F * (0.5F + flash), t * 0.2F, FxDraw.col(0xFFF6D8, 0.9F * flash));
+            FxDraw.billboard(b, p, cam, 0, 0.25F, 0, 0.35F, 0, FxDraw.col(0xFFFFFF, flash));
+        });
+    }
+
+    /**
+     * Sillon : un bourrelet de terre retournee file au sol de son trou vers sa proie (atteint le bout en {@code delay}
+     * ticks), une bouffee de poussiere a sa tete ; il reste, puis se tasse.
+     */
+    private static void furrow(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), yaw = s.yaw * Mth.DEG_TO_RAD;
+        float head = s.radius * Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        if (head < 0.1F) return;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), w = 0.55F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(SILLON), (p, b) -> {
+            for (float a0 = 0.3F; a0 < head; a0 += 1.0F) {
+                float a1 = Math.min(head, a0 + 1.0F), v1 = (a1 - a0);
+                float y0 = 0.03F, k = Mth.clamp((head - a0) / 1.5F, 0.0F, 1.0F);
+                Vector3f p0 = new Vector3f(dx * a0 - dz * w, y0, dz * a0 + dx * w), p1 = new Vector3f(dx * a0 + dz * w, y0, dz * a0 - dx * w);
+                Vector3f p2 = new Vector3f(dx * a1 + dz * w, y0, dz * a1 - dx * w), p3 = new Vector3f(dx * a1 - dz * w, y0, dz * a1 + dx * w);
+                FxDraw.quad(b, p, p0, p1, p2, p3, 0, 0, 1, v1, FxDraw.colA(0xFFFFFF, fade * (0.6F + 0.4F * k)));
+            }
+        });
+        if (t <= d + 1) {
+            Random rnd = new Random(s.seed * 53L + (int) t);
+            out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+                for (int i = 0; i < 3; i++) {
+                    float off = rnd.nextFloat() * 0.6F, side = (rnd.nextFloat() - 0.5F) * 0.6F;
+                    float x = dx * (head - off) - dz * side, z = dz * (head - off) + dx * side;
+                    FxDraw.billboardUV(b, p, cam, x, 0.25F + rnd.nextFloat() * 0.2F, z, 0.4F + rnd.nextFloat() * 0.25F, rnd.nextFloat() * 6, i * 0.25F, 0,
+                            i * 0.25F + 0.25F, 1, FxDraw.colA(0xA07E58, 0.6F), FxDraw.FULL);
+                }
+            });
+            out.submitCustomGeometry(ps, FxDraw.translucent(MOTTES), (p, b) -> {
+                for (int i = 0; i < 4; i++) {
+                    float ph = (t * 0.7F + i * 0.8F) % 2.0F, h = ph * (2 - ph) * 0.3F;
+                    float x = dx * head + (i - 1.5F) * 0.15F * dz, z = dz * head - (i - 1.5F) * 0.15F * dx;
+                    clod(b, p, cam, x, 0.08F + h, z, 0.08F, t + i, i % 3, 0xFFFFFFFF);
+                }
+            });
+        }
+    }
+
+    /**
+     * Eruption : les dalles se fendent et tressautent en cercle a l'endroit annonce (de plus en plus fort), puis tout saute :
+     * anneau de gravats souleve, mottes projetees, colonne de poussiere.
+     */
+    private static void eruption(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay);
+        if (t < d) {
+            float u = t / d, a = Mth.clamp(t / 4.0F, 0.0F, 1.0F), shake = (0.01F + 0.05F * u * u) * Mth.sin(t * 3.1F);
+            out.submitCustomGeometry(ps, FxDraw.decal(FISSURE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.5F + 0.5F * u), s.seed * 0.3F, FxDraw.colA(0x000000, 0.8F * a)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(ONDE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F + Math.abs(shake), 0, s.radius * 0.9F, s.seed * 0.7F, FxDraw.colA(0xFFFFFF, 0.6F * u)));
+            float pulse = 0.5F + 0.5F * Mth.sin(t * (0.6F + 1.4F * u));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, s.radius, 0, FxDraw.col(0xE0B070, (0.2F + 0.4F * u) * pulse * a)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / Math.max(1, s.life - d), 0.0F, 1.0F), fade = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.translucent(ONDE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F + 0.35F * Mth.sin(Math.min(1.0F, k * 2.5F) * Mth.PI), 0, s.radius * (0.9F + 0.5F * k), s.seed * 0.7F,
+                        FxDraw.colA(0xFFFFFF, fade)));
+        Random rnd = new Random(s.seed * 59L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MOTTES), (p, b) -> {
+            for (int i = 0; i < 18; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, sp = 0.6F + rnd.nextFloat() * 1.6F, up = 1.0F + rnd.nextFloat() * 1.4F;
+                float tt = (t - d) / 12.0F, x = Mth.cos(ang) * sp * tt, z = Mth.sin(ang) * sp * tt, y = up * 4 * tt * (1 - tt);
+                if (tt > 1) continue;
+                clod(b, p, cam, x, Math.max(0.05F, y), z, 0.09F + 0.05F * (i % 3), t * 0.5F + i, i % 5 == 0 ? 3 : i % 3, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 12; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, rr = rnd.nextFloat() * s.radius * 0.9F, up = 0.5F + rnd.nextFloat() * 2.2F;
+                float e = FxDraw.ease(k);
+                int v = i % 4;
+                FxDraw.billboardUV(b, p, cam, Mth.cos(ang) * rr * (0.5F + e), 0.2F + up * e, Mth.sin(ang) * rr * (0.5F + e), 0.5F + 0.6F * e, ang * 2,
+                        v * 0.25F, 0, v * 0.25F + 0.25F, 1, FxDraw.colA(0xA88560, 0.7F * fade), FxDraw.FULL);
+            }
+        });
+    }
+
+    /** Trou de terrier : terre retournee et fond noir ; il se comble a la fin. */
+    private static void burrowHole(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, in = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+        float rot = s.yaw * Mth.DEG_TO_RAD;
+        out.submitCustomGeometry(ps, FxDraw.translucent(TROU), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.035F, 0, s.radius * (0.4F + 0.6F * in) * (0.6F + 0.4F * fade), rot, FxDraw.colA(0xFFFFFF, Math.min(1.0F, fade * 1.5F))));
     }
 }

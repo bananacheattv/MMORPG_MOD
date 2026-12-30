@@ -842,5 +842,85 @@ def malletier(rng):
     write(m, 'ambiance1', layer((0, jingle(0, d=1.4, st=0.0), 0)), 'ambiance')
     write(m, 'ambiance2', layer((0, creak(2, d=1.2, st=-3.0), 0), (0.5, jingle(2, d=0.6), -8)), 'ambiance')
 
+
+# ------------------------------------------------------------------------------------------------ Fossoyeur (goule a pelle)
+def dig(i=0, d=0.6, st=0.0):
+    sid, t = ((849840, 0.0), (651293, 0.0), (560957, 0.0), (213005, 0.25))[i]
+    return T('mdj_crypte_dig', sid, t, d, st, 0.003, 0.2)                   # vraie pelle qui s'enfonce dans la terre
+
+
+def dirt_throw(d=0.8, st=0.0):
+    return T('mdj_crypte_dig', 213005, 0.78, d, st, 0.003, 0.3)             # vraie pelletee de terre jetee
+
+
+def clang(i=0, d=1.2, st=0.0):
+    sid, t = ((718750, 0.0), (583271, 0.1), (845939, 0.08))[i]
+    return T('mdj_crypte_clang', sid, t, d, st, 0.001, 0.5)                 # vraie pelle qui sonne
+
+
+def shovel_scrape(t=0.0, d=0.6, st=0.0):
+    return T('mdj_crypte_shovel_scrape', 540274, t, d, st, 0.01, 0.2)       # vraie pelle qui racle la pierre
+
+
+def barefoot(i=0, st=0.0):
+    return T('mdj_crypte_barefoot', 759613, (0.08, 0.62, 1.16, 1.69)[i], 0.32, st, 0.003, 0.12)   # vrai pied nu sur la pierre
+
+
+def rumble(t=0.0, d=1.6, st=0.0, sid=431527):
+    return T('geo_cave_rumble', sid, t, d, st, 0.15, 0.5)                   # vrai grondement sourd
+
+
+def rockslide(t=0.0, d=1.2, st=0.0, sid=489646):
+    return T('geo_rockslide', sid, t, d, st, 0.002, 0.5)                    # vrais gravats qui s'effondrent
+
+
+def fossoyeur(rng):
+    m = 'fossoyeur'
+    # pas (4) : pieds nus qui trainent sur la dalle
+    for v in range(4):
+        x = layer((0, lp(barefoot(v, -2.0 - v * 0.3), 5000), 0), (0.0, lp(step(2 + v, -2.0), 2500), -10))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # racle (2) : le fer de la pelle traine sur la pierre
+    write(m, 'racle1', layer((0, shovel_scrape(0.0, 0.6, -1.0), 0)), 'detail')
+    write(m, 'racle2', layer((0, shovel_scrape(0.5, 0.7, -2.0), 0)), 'detail')
+
+    # creuse (3) : la pelle s'enfonce
+    write(m, 'creuse1', layer((0, dig(0, 0.6, -1.0), 0)), 'attaque')
+    write(m, 'creuse2', layer((0, dig(1, 0.6, -2.0), 0), (0.0, dig(2, 0.4, -1.0), -6)), 'attaque')
+    write(m, 'creuse3', layer((0, dig(3, 0.6, -1.5), 0)), 'attaque')
+
+    # jette : la gerbe de terre part
+    write(m, 'jette', layer((0, low_swoosh(0.0, 0.5), -2), (0.05, dirt_throw(0.9, -1.0), 0), (0.25, dig(2, 0.5, 1.0), -8)), 'attaque')
+
+    # gong (2) : le plat de la pelle sonne sur la dalle
+    write(m, 'gong1', layer((0, clang(0, 1.6, -1.5), 0), (0.0, lp(thud(-4, 0.4), 1500), -5)), 'attaque')
+    write(m, 'gong2', layer((0, clang(2, 1.4, -2.0), 0), (0.0, clang(1, 0.4, -1.0), -6)), 'attaque')
+
+    # terrier : il s'enfonce, la terre s'effondre sur lui
+    write(m, 'terrier', layer((0, dig(3, 0.6, -2.5), 0), (0.15, rockslide(0.3, 1.2, -2.0), -4), (0.2, rumble(0.0, 1.2, -1.0), -6)), 'attaque')
+
+    # sous_terre : quelque chose creuse sous vos pieds
+    write(m, 'sous_terre', layer((0, rumble(0.2, 1.6, -2.0), 0), (0.2, dig(1, 0.5, -4.0), -10), (0.6, dig(0, 0.5, -4.0), -10)), 'attaque')
+
+    # jaillit : la dalle eclate, il hurle
+    write(m, 'jaillit', layer((0, rockslide(0.0, 1.4, -1.0), 0), (0.0, ghoul(2, 1.2, -2.5), -3), (0.0, lp(thud(-3, 0.5), 1800), -4)), 'attaque')
+
+    # rale (2)
+    write(m, 'rale1', layer((0, ghoul(3, 1.4, -2.0), 0)), 'voix')
+    write(m, 'rale2', layer((0, ghoul(0, 1.0, -3.0), 0), (0.3, sniff(0.0, 0.6, -2.0, 416863), -8)), 'voix')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, ghoul(1, 0.8, -2.0), 0)), 'voix')
+    write(m, 'cri2', layer((0, shriek(1, 0.7, -3.0), 0)), 'voix')
+
+    # mort : long rale, il tombe, la pelle sonne en tombant
+    x = layer((0, glide(ghoul(2, 1.8, -2.0), 1.0, 0.85), 0), (0.55, lp(thud(-4, 0.5), 1500), -4), (0.7, clang(1, 0.6, -3.0), -6), (1.1, lp(thud(-5, 0.6), 1400), -5))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : il renifle la terre ; la lanterne grince
+    write(m, 'ambiance1', layer((0, sniff(0.0, 1.2, -2.0, 446826), 0), (0.6, ghoul(0, 0.6, -4.0), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, creak(1, d=0.8, st=3.0), 0), (0.5, creak(1, 0.3, 0.6, 4.0), -4)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
-        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier}
+        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur}

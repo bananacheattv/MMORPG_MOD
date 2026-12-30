@@ -6677,5 +6677,131 @@
         "name": "mmorpg:malletier/ambiance2"
       }
     ]
+  },
+  "fossoyeur.pas": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/pas1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/pas2"
+      },
+      {
+        "name": "mmorpg:fossoyeur/pas3"
+      },
+      {
+        "name": "mmorpg:fossoyeur/pas4"
+      }
+    ]
+  },
+  "fossoyeur.racle": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.racle",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/racle1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/racle2"
+      }
+    ]
+  },
+  "fossoyeur.creuse": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.creuse",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/creuse1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/creuse2"
+      },
+      {
+        "name": "mmorpg:fossoyeur/creuse3"
+      }
+    ]
+  },
+  "fossoyeur.jette": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.jette",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/jette"
+      }
+    ]
+  },
+  "fossoyeur.gong": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.gong",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/gong1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/gong2"
+      }
+    ]
+  },
+  "fossoyeur.terrier": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.terrier",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/terrier"
+      }
+    ]
+  },
+  "fossoyeur.sous_terre": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.sous_terre",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/sous_terre"
+      }
+    ]
+  },
+  "fossoyeur.jaillit": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/jaillit"
+      }
+    ]
+  },
+  "fossoyeur.rale": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.rale",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/rale1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/rale2"
+      }
+    ]
+  },
+  "fossoyeur.cri": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/cri1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/cri2"
+      }
+    ]
+  },
+  "fossoyeur.mort": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/mort"
+      }
+    ]
+  },
+  "fossoyeur.ambiance": {
+    "subtitle": "subtitles.mmorpg.fossoyeur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:fossoyeur/ambiance1"
+      },
+      {
+        "name": "mmorpg:fossoyeur/ambiance2"
+      }
+    ]
   }
 }

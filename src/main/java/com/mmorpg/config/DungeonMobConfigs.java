@@ -92,5 +92,10 @@ public final class DungeonMobConfigs {
         MobConfig mal = mob(m, "malletier", "Malletier", 10, Role.SPECIAL, 0.2);
         drop(mal, "piece_or", 1.0, 4, 12);
         drop(mal, "pierre_amelioration", 0.1, 1, 1);
+
+        MobConfig fos = mob(m, "fossoyeur", "Fossoyeur", 10, Role.BRUTE, 0.2);
+        drop(fos, "os_maudit", 0.4, 1, 2);
+        drop(fos, "fragment_ossuaire", 0.3, 1, 1);
+        drop(fos, "piece_or", 0.85, 2, 6);
     }
 }

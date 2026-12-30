@@ -1728,5 +1728,19 @@
   "subtitles.mmorpg.malletier.grogne": "The Trunk Mimic growls",
   "subtitles.mmorpg.malletier.cri": "The Trunk Mimic yelps",
   "subtitles.mmorpg.malletier.mort": "The trunk collapses",
-  "subtitles.mmorpg.malletier.ambiance": "Coins jingle inside the trunk"
+  "subtitles.mmorpg.malletier.ambiance": "Coins jingle inside the trunk",
+  "entity.mmorpg.fossoyeur": "Gravedigger",
+  "item.mmorpg.fossoyeur_spawn_egg": "Gravedigger Spawn Egg",
+  "subtitles.mmorpg.fossoyeur.pas": "Bare feet shuffle",
+  "subtitles.mmorpg.fossoyeur.racle": "The shovel scrapes the floor",
+  "subtitles.mmorpg.fossoyeur.creuse": "The shovel digs in",
+  "subtitles.mmorpg.fossoyeur.jette": "A shovelful of dirt is flung",
+  "subtitles.mmorpg.fossoyeur.gong": "The shovel clangs on the floor",
+  "subtitles.mmorpg.fossoyeur.terrier": "The Gravedigger burrows",
+  "subtitles.mmorpg.fossoyeur.sous_terre": "Something digs beneath you",
+  "subtitles.mmorpg.fossoyeur.jaillit": "The Gravedigger bursts out",
+  "subtitles.mmorpg.fossoyeur.rale": "The Gravedigger groans",
+  "subtitles.mmorpg.fossoyeur.cri": "The Gravedigger howls",
+  "subtitles.mmorpg.fossoyeur.mort": "The Gravedigger collapses",
+  "subtitles.mmorpg.fossoyeur.ambiance": "The lantern creaks, he sniffs the dirt"
 }

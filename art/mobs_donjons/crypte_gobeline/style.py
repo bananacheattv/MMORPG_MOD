@@ -6,7 +6,7 @@ l'echelle 2 (32 texels par bloc) et rendus a 0,5."""
 import math
 
 import entity_kit as ek
-from entity_kit import pal, Mat, stamp, cracks, blotches, scratches, rivets
+from entity_kit import pal, Mat, stamp, cracks, blotches, scratches, rivets, tatter
 
 P_PIERRE = pal('#292a27', '#393b36', '#4c4e47', '#62645b', '#7b7d72', '#96988b', '#b3b4a5')
 P_MOUSSE = pal('#16260e', '#223a14', '#30521b', '#416c24', '#57882e', '#73a63b', '#97c454')
@@ -305,3 +305,46 @@ LANGUE = Mat(P_LANGUE, level=0.55, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0
 GENCIVE = Mat(P_LANGUE, level=0.35, noise=0.25, scale=1.5, grad=0.25, decos=[wet])
 OEIL_M = Mat(P_CIRE, level=0.78, noise=0.08, grad=0.25, up=0.1, rim=0.12)
 DENT_M = Mat(P_OS, level=0.78, noise=0.12, scale=1.0, grad=0.4, up=0.2)
+
+
+# ------------------------------------------------------------------------------------------------ Fossoyeur (goule a pelle)
+P_TERRE = pal('#1e150d', '#2e2015', '#42301f', '#58412b', '#6f5538', '#8a6c49')
+P_LIN = pal('#2f2b22', '#46402f', '#5f5741', '#7a7055', '#968a6a', '#b0a482')
+P_FEUTRE = pal('#141110', '#1f1a17', '#2c2520', '#3b322a', '#4d4136')
+C.update({'h': P_CHAIR[5], 'H': P_CHAIR[1], 'x': (196, 255, 170), 'X': (110, 200, 90)})
+
+
+def veins(f):
+    """Chair de goule : veines sombres qui serpentent, taches de terre, ongles de crasse."""
+    r = f.rng
+    if not f.side or f.w < 3:
+        return
+    for _ in range(max(1, f.w // 4)):
+        x, y = r.randrange(f.w), 0
+        while y < f.h:
+            f.px(x, y, P_CHAIR[1])
+            y += 1
+            if r.random() < 0.4:
+                x = max(0, min(f.w - 1, x + r.choice((-1, 1))))
+    for _ in range(max(1, f.w * f.h // 18)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_TERRE[3])
+
+
+def dirt_hem(f):
+    """Bas crotte : la terre remonte du bas des faces laterales."""
+    if not f.side:
+        return
+    r = f.rng
+    for x in range(f.w):
+        n = r.randint(0, max(1, f.h // 3))
+        for y in range(f.h - n, f.h):
+            f.px(x, y, P_TERRE[r.choice((2, 3))])
+
+
+CHAIR = Mat(P_CHAIR, level=0.55, noise=0.22, scale=2.0, grad=0.3, up=0.2, down=-0.3, rim=0.12, decos=[veins])
+CHAIR_SOMBRE = Mat(P_CHAIR, level=0.38, noise=0.22, scale=2.0, grad=0.3, up=0.15, down=-0.3, rim=0.1, decos=[veins, dirt_hem])
+LIN = Mat(P_LIN, level=0.5, noise=0.3, scale=2.0, grad=0.3, up=0.15, rim=0.1, decos=[tatter(2, 3, 0.04), dirt_hem])
+TABLIER = Mat(P_BOIS, level=0.4, noise=0.25, scale=(1, 3), grad=0.3, up=0.15, rim=0.15, decos=[scratches(3, P_BOIS[0]), dirt_hem, tatter(2, 5)])
+FEUTRE = Mat(P_FEUTRE, level=0.5, noise=0.25, scale=2.5, grad=0.3, up=0.2, rim=0.15, speck=0.04)
+TERRE = Mat(P_TERRE, level=0.5, noise=0.35, scale=1.5, grad=0.2, up=0.2, speck=0.1)
+MANCHE = Mat(P_BOIS, level=0.62, noise=0.2, scale=(1, 6), grad=0.25, up=0.15, rim=0.2, decos=[scratches(2, P_BOIS[1])])

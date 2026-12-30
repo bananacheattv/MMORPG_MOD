@@ -225,6 +225,9 @@ QUERIES = {
     'mdj_crypte_coins': ('coins drop', 6, 4), 'mdj_crypte_coinpour': ('coins pouring', 5, 6), 'mdj_crypte_jingle': ('coins jingle', 5, 5),
     'mdj_crypte_bones': ('bones rattle', 5, 5), 'mdj_crypte_slurp': ('slurp', 5, 4), 'mdj_crypte_whip': ('whip', 5, 3),
     'mdj_crypte_growl': ('monster growl', 6, 5), 'mdj_crypte_woodcrash': ('wood crash', 5, 5),
+    # Crypte Gobeline : Fossoyeur (goule a pelle)
+    'mdj_crypte_dig': ('shovel dig', 6, 4), 'mdj_crypte_dirt': ('dirt throw', 5, 3), 'mdj_crypte_clang': ('shovel hit', 5, 4),
+    'mdj_crypte_shovel_scrape': ('shovel scrape', 5, 4), 'mdj_crypte_barefoot': ('barefoot steps', 5, 8), 'mdj_crypte_lantern': ('lantern creak', 5, 6),
 }
 
 

@@ -1728,5 +1728,19 @@
   "subtitles.mmorpg.malletier.grogne": "Le Malletier grogne",
   "subtitles.mmorpg.malletier.cri": "Le Malletier glapit",
   "subtitles.mmorpg.malletier.mort": "La malle s’effondre",
-  "subtitles.mmorpg.malletier.ambiance": "Des pièces tintent dans la malle"
+  "subtitles.mmorpg.malletier.ambiance": "Des pièces tintent dans la malle",
+  "entity.mmorpg.fossoyeur": "Fossoyeur",
+  "item.mmorpg.fossoyeur_spawn_egg": "Œuf d'apparition de Fossoyeur",
+  "subtitles.mmorpg.fossoyeur.pas": "Des pieds nus traînent sur la pierre",
+  "subtitles.mmorpg.fossoyeur.racle": "La pelle racle la dalle",
+  "subtitles.mmorpg.fossoyeur.creuse": "La pelle s’enfonce dans la terre",
+  "subtitles.mmorpg.fossoyeur.jette": "Une pelletée de terre est jetée",
+  "subtitles.mmorpg.fossoyeur.gong": "La pelle sonne sur la dalle",
+  "subtitles.mmorpg.fossoyeur.terrier": "Le Fossoyeur s’enfonce dans le sol",
+  "subtitles.mmorpg.fossoyeur.sous_terre": "Quelque chose creuse sous vos pieds",
+  "subtitles.mmorpg.fossoyeur.jaillit": "Le Fossoyeur jaillit du sol",
+  "subtitles.mmorpg.fossoyeur.rale": "Le Fossoyeur râle",
+  "subtitles.mmorpg.fossoyeur.cri": "Le Fossoyeur hurle",
+  "subtitles.mmorpg.fossoyeur.mort": "Le Fossoyeur s’effondre",
+  "subtitles.mmorpg.fossoyeur.ambiance": "La lanterne grince, il renifle la terre"
 }
