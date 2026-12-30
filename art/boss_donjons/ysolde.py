@@ -9,8 +9,8 @@ un candelabre a trois flammes fantomes dans la gauche.
 Attaques : eventail (un coup d'eventail en arc devant elle), valse (tournoie et traverse la salle en laissant une brume
 glacee), lustres (leve le candelabre : les lustres du theatre tombent sur ses invites), danseurs (fait la reverence : des
 couples de danseurs fantomes s'envolent et poursuivent les joueurs), soupir (un long soupir : onde a sauter), rideau (le
-rideau tombe : des rangees de rideaux d'ombre s'abattent une a une), bal (au changement de phase : invulnerable, elle se
-cache dans les miroirs ; seul le miroir ou passe son reflet peut etre brise)."""
+rideau tombe : des rangees de rideaux d'ombre s'abattent une a une), bal (au changement de phase : invulnerable, elle valse
+parmi ses doubles spectraux, identiques ; seule la vraie soupire : il faut la trouver et la frapper ; tourne = sa valse)."""
 import entity_kit as ek
 from entity_kit import stamp
 from style import (C_YSO, GLOW_YSO, SOIE, SOIE_NUE, SOIE_VOLANTS, SOIE_BRUME, CORSET, DENTELLE, DENTELLE_NUE, ARGENT, SPECTRE, PEAU_S,
@@ -39,8 +39,9 @@ SONS = {
     'soupir': (1, 'Un long soupir', 'A long sigh'),
     'rideau': (1, 'Le rideau tombe', 'The curtain falls'),
     'bal': (1, 'Le bal masqué commence', 'The masked ball begins'),
-    'miroir': (1, 'Le reflet change de miroir', 'The reflection moves'),
-    'miroir_brise': (1, 'Un miroir se brise', 'A mirror shatters'),
+    'double': (2, 'Un double se déchire en hurlant', 'A double tears apart, shrieking'),
+    'trouvee': (1, 'La vraie comtesse est démasquée', 'The real countess is unmasked'),
+    'brume': (1, 'Les danseurs s’effacent dans la brume', 'The dancers fade into the mist'),
     'pas': (4, 'Une robe de soie frôle le parquet', 'A silk gown brushes the floor'),
     'mort': (1, 'Ysolde s’évanouit', 'Ysolde fades away'),
     'ambiance': (2, 'Une valse lointaine, des murmures', 'A distant waltz, whispers'),
@@ -324,6 +325,25 @@ def animations(m):
     P(a, [(0, {'jupe': (0, 0, 0)}), (0.6, {'jupe': (0, 180, 0)}), (1.2, {'jupe': (0, 360, 0)}, L), (2.4, {'jupe': (0, 360, 0)})], bones=['jupe'])
     P(a, [(0, {}), (1.2, {'jupe': (0, 6, 0)}), (2.4, {'jupe': (0, 8, 0)})], 'position', bones=['jupe'])
     veils(a, 0.6, 14)
+
+    # --- tourne (2,4 s, boucle) : la valse du bal des spectres ; tenue par un cavalier invisible, elle tournoie sans fin, la
+    #     robe et les voiles s'envolent (les doubles dansent la meme)
+    a = m.anim('tourne', 2.4, 'once')
+    tenue = M(pose, {'torse': (8, 0, -6), 'tete': (12, 14, -6), 'bras_d': (80, 0, 70), 'avant_bras_d': (10, 0, 0),
+                     'bras_g': (70, 0, -60), 'avant_bras_g': (60, 0, 0)})
+    fr = []
+    for i in range(7):
+        ph = i / 6
+        s = math.sin(2 * math.pi * ph)
+        fr.append((2.4 * ph, M(tenue, {'torse': (8 + 3 * s, 0, -6 - 3 * s), 'tete': (12, 14 + 6 * s, -6)}), 'catmullrom'))
+    P(a, fr, bones=ALL)
+    P(a, [(0, {'jupe': (0, 0, 0)}, L), (0.8, {'jupe': (0, 120, 0)}, L), (1.6, {'jupe': (0, 240, 0)}, L), (2.4, {'jupe': (0, 360, 0)}, L)],
+      bones=['jupe'])
+    P(a, [(0, {}), (0.6, {'jupe': (0, 2.5, 0)}), (1.2, {}), (1.8, {'jupe': (0, 2.5, 0)}), (2.4, {})], 'position', bones=['jupe'])
+    P(a, [(0, {k: (-36, 0, 0) for k in VOILES}), (1.2, {k: (-42, 0, 0) for k in VOILES}), (2.4, {k: (-36, 0, 0) for k in VOILES})],
+      bones=VOILES)
+    P(a, [(0, {'traine': (28, 0, 0)}), (1.2, {'traine': (34, 0, 0)}), (2.4, {'traine': (28, 0, 0)})], bones=['traine'])
+    flames(a, 0.8)
 
     # --- degats (0,5 s) : sursaute, la tete part de cote, l'eventail se referme a moitie
     a = m.anim('degats', 0.5, 'once')

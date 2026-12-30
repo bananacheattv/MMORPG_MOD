@@ -81,6 +81,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{160, 0.93}, {230, 0.86}, {320, 0.8}, {400, 0.72}, {480, 0.62}, {700, 0.49}, {1080, 0.36}, {1120, 0.3}},
                     "forge", 1160, 40, "minecraft:polished_blackstone_bricks", "minecraft:blast_furnace[lit=true]");
         }
+        if (key.equals("ysolde")) {
+            return new Plan(new String[][]{{"110", "eventail"}, {"170", "valse"}, {"240", "_retour"}, {"260", "soupir"}, {"350", "lustres"},
+                    {"440", "danseurs"}, {"540", "rideau"}, {"640", "_retour"}},
+                    new double[][]{{150, 0.93}, {230, 0.86}, {320, 0.8}, {420, 0.72}, {520, 0.62}, {700, 0.49}},
+                    "bal", 1600, 45, "minecraft:mangrove_planks", "minecraft:soul_lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 
@@ -235,7 +241,7 @@ public final class DevDungeonBossShowcase {
             if (rel == (int) h[0]) server(mc, (l, pl) -> setHp(h[1]));
         }
         if (!p.mechanic().isEmpty()) mechanic(mc, key, rel);
-        if ((rel == p.death() || MECA && stunTick > 0 && rel == stunTick + 110) && deathTick < 0) {
+        if ((rel == p.death() || stunTick > 0 && rel == stunTick + 110) && deathTick < 0) {
             deathTick = tick;
             server(mc, (l, pl) -> {
                 setHp(0.0);

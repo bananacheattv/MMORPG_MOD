@@ -7,7 +7,7 @@ vrai verre et vrai cristal (eclats, bris, pioche sur cristal), vrai bol chantant
 voix un vrai hippopotame, un vrai lion et un vrai grognement d'ours (une bete de pierre enorme, pas un monstre de synthe).
 Les instants forts tombent la ou le jeu les attend (frappe des attaques : voir GeodraxEntity).
 """
-from engine import layer, lowshelf, lp, hp, swell, write
+from engine import layer, lowshelf, lp, hp, space, swell, write
 from fsbank import event, loudest, take
 
 
@@ -865,4 +865,149 @@ def fornax(rng):
     write(m, 'ambiance1', layer((0, T('for_smith', 386149, 1.0, 6.0, 0, 0.5, 1.0), 0), (1.2, lp(anvil(1, -1, 1.0), 1500), -16)), 'ambiance')
     write(m, 'ambiance2', layer((0, T('for_smith', 386149, 5.0, 6.0, -1, 0.5, 1.0), 0), (2.8, lp(struck(2, -2, 1.0), 1400), -18)), 'ambiance')
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax}
+# ------------------------------------------------------------------------------------------------ briques Ysolde
+
+def sigh(v=0, st=0.0, d=None):
+    sid, t, dd = ((318089, 0.0, 2.6), (663651, 0.0, 2.2), (491813, 0.0, 1.8), (427722, 0.0, 2.1))[v % 4]
+    return T('yso_sigh', sid, t, d or dd, st, 0.02, 0.5)                 # vrai soupir de femme
+
+
+def laugh(v=0, st=0.0, d=2.4, t=None):
+    sid, tt = ((179924, 0.5), (315940, 0.6), (559107, 2.3), (368385, 0.5))[v % 4]
+    return T('yso_laugh' if v % 4 < 3 else 'yso_laugh2', sid, tt if t is None else t, d, st, 0.02, 0.5)   # vrai rire de sorciere
+
+
+def far_laugh(d=3.0, st=0.0):
+    return lp(T('yso_laugh2', 241523, 0.0, d, st, 0.1, 0.6), 3500)      # vrai rire lointain
+
+
+def moan(v=0, st=0.0, d=2.5, t=0.3):
+    sid = (884111, 884112, 884113, 377737)[v % 4]
+    return T('yso_moan', sid, t, d, st, 0.08, 0.6)                      # vraie plainte de femme fantome
+
+
+def scream(v=0, st=0.0, d=1.4):
+    sid, t = ((721498, 0.0), (673306, 0.9), (670315, 0.0), (721498, 0.7))[v % 4]
+    return T('yso_scream', sid, t, d, st, 0.005, 0.4)                   # vrai cri de femme
+
+
+def gasp(v=0, st=0.0, d=0.9):
+    sid, t = ((318078, 0.3), (471875, 0.0), (318078, 0.3))[v % 3]
+    return T('yso_gasp', sid, t, d, st, 0.004, 0.25)                    # vrai souffle coupe
+
+
+def silk(v=0, st=0.0, d=0.6):
+    sid = (389170, 667419, 320144)[v % 3]
+    return T('yso_silk', sid, 0.0, d, st, 0.003, 0.2)                   # vrai tissu qui fouette l'air
+
+
+def fan_snap(st=0.0):
+    return T('yso_fan', 547710, 0.0, 0.5, st, 0.001, 0.15)              # vrai eventail qui claque
+
+
+def ghost_whoosh(v=0, st=0.0, d=1.6):
+    sid, t = ((856169, 1.9), (856169, 0.2))[v % 2]
+    return T('yso_whoosh', sid, t, d, st, 0.02, 0.5)                    # vrai souffle spectral
+
+
+def ghost_wind(d=3.0, st=0.0, t=10.0, sid=573671):
+    return T('gal_wind_howl', sid, t, d, st, 0.2, 0.8)                       # vrai vent de maison hantee
+
+
+def tinkle(d=1.4, st=0.0, t=0.0):
+    return T('yso_crystal', 728699, t, d, st, 0.002, 0.5)               # vraies pampilles de lustre qui tintent
+
+
+def chandelier_crash(v=0, st=0.0, d=1.8):
+    sid, t = ((541601, 0.0), (336425, 0.0), (758207, 0.0))[v % 3]
+    return T('yso_chandelier' if v % 3 == 0 else 'yso_glass', sid, t, d, st, 0.001, 0.6)   # vrai lustre / verre qui eclate
+
+
+def curtain_draw(d=1.6, st=0.0, t=0.4, sid=51140):
+    return T('yso_curtain', sid, t, d, st, 0.02, 0.4)                   # vrai rideau qui coulisse
+
+
+def music_box(d=3.0, st=0.0, t=2.0, sid=344219):
+    return lp(T('yso_musicbox', sid, t, d, st, 0.15, 0.8), 5000)        # vraie boite a musique
+
+
+def whispers(d=3.0, st=0.0, t=1.0, sid=339827):
+    return lp(T('yso_whisper', sid, t, d, st, 0.2, 0.6), 4500)          # vrais chuchotements
+
+
+def heels(v=0, st=0.0):
+    t = (0.32, 0.95, 1.6, 2.25)[v % 4]
+    return T('yso_heels', 117608, t, 0.4, st, 0.003, 0.14)              # vrais talons sur un parquet
+
+
+def ysolde(rng):
+    m = 'ysolde'
+    # eveil (3 s) : le vent froid se leve, chuchotements, une boite a musique s'eveille au loin ; l'eventail claque a 3 s
+    x = layer((0, swell(ghost_wind(3.0, 0, 9.0), 1.5), -4), (0.3, whispers(2.6, 0, 0.5), -10), (1.0, music_box(2.0, 0, 1.0), -14),
+              (2.3, tinkle(0.8, 0), -10))
+    write(m, 'eveil', x, 'charge')
+
+    # cri (2) : souffle coupe, petite plainte
+    write(m, 'cri1', layer((0, gasp(0, 0, 0.9), 0), (0.1, moan(0, 0, 0.6, 1.2), -10)), 'voix')
+    write(m, 'cri2', layer((0, gasp(1, 0, 0.7), 0), (0.05, silk(0, 0, 0.4), -10)), 'voix')
+
+    # rugissement (2) : un cri de femme dans une grande salle, le vent du bal derriere
+    write(m, 'rugissement1', layer((0, space(scream(0, 0, 1.6), 'cave', -6), 0), (0.0, ghost_whoosh(0, 0, 1.6), -10)), 'voix')
+    write(m, 'rugissement2', layer((0, space(scream(2, 0, 1.4), 'cave', -6), 0), (0.1, ghost_wind(1.4, 0, 10.4), -14)), 'voix')
+
+    # rire (2) : rire de la comtesse (un rire de vieille dame, un rire possede)
+    write(m, 'rire1', space(laugh(0, 0, 2.6), 'cave', -8), 'voix')
+    write(m, 'rire2', space(laugh(2, 0, 2.4), 'cave', -8), 'voix')
+
+    # eventail : joue 0,1 s avant la frappe : la soie fouette l'air, l'eventail claque
+    write(m, 'eventail', layer((0, silk(1, 0, 0.4), -2), (0.1, fan_snap(0), 0), (0.12, silk(0, 1, 0.4), -8)), 'attaque')
+
+    # valse : joue 0,2 s avant la ruee : la robe tournoie, un souffle spectral traverse la salle
+    write(m, 'valse', layer((0, silk(2, 0, 0.8), -2), (0.15, ghost_whoosh(0, 0, 1.4), 0), (0.2, laugh(3, 1, 0.8, 1.2), -14)), 'attaque')
+
+    # lustres : les pampilles tintent, les lustres tremblent au plafond
+    write(m, 'lustres', layer((0, tinkle(1.5, 0), 0), (0.1, tinkle(1.2, -1, 0.6), -6), (0.0, ghost_wind(1.4, 0, 11.0), -12)), 'attaque')
+
+    # lustre (3) : un lustre de cristal s'ecrase
+    for v in range(3):
+        write(m, f'lustre{v + 1}', layer((0, chandelier_crash(v, (0, -1, 1)[v], 1.8), 0), (0.0, tinkle(0.8, 1 + v * 0.5, 0.2), -10)), 'impact')
+
+    # danseurs : une reverence ; la musique s'emballe au loin, les danseurs s'envolent dans un souffle
+    write(m, 'danseurs', layer((0, silk(2, 0, 0.6), -4), (0.15, ghost_whoosh(0, 0, 1.1), 0), (0.4, far_laugh(1.6, 0), -10)), 'attaque')
+
+    # danseur (3) : un couple fantome passe en tournoyant
+    for v in range(3):
+        write(m, f'danseur{v + 1}', layer((0, ghost_whoosh(v % 2, (0, 1, -1)[v], 1.0), 0), (0.1, silk(v, 0, 0.5), -6)), 'impact')
+
+    # soupir : joue 0,3 s avant l'onde : un long soupir, le vent glace suit
+    write(m, 'soupir', layer((0, space(sigh(0, 0, 2.2), 'cave', -8), 0), (0.3, ghost_wind(1.6, 0, 10.2), -8)), 'attaque')
+
+    # rideau : les rideaux de velours coulissent, le vent s'engouffre
+    write(m, 'rideau', layer((0, curtain_draw(1.6, -1), 0), (0.3, curtain_draw(1.2, 0, 0.2, 532352), -4), (0.2, ghost_wind(1.4, 0, 10.6), -12)), 'attaque')
+
+    # bal : la boite a musique joue, elle rit derriere son eventail, les danseurs surgissent
+    write(m, 'bal', layer((0, music_box(2.6, 0, 6.0), -4), (0.8, laugh(1, 0, 1.6), -6), (1.0, ghost_whoosh(0, 0, 1.4), -8)), 'charge')
+
+    # double (2) : un double se dechire en hurlant
+    write(m, 'double1', layer((0, space(scream(2, 1, 1.3), 'cave', -6), 0), (0.05, ghost_whoosh(1, 1, 1.0), -6)), 'impact')
+    write(m, 'double2', layer((0, space(scream(3, 0, 1.0), 'cave', -6), 0), (0.05, ghost_whoosh(0, 1, 1.0), -6)), 'impact')
+
+    # trouvee : la vraie est demasquee : souffle coupe, le medaillon se fele (cristal)
+    write(m, 'trouvee', layer((0, gasp(0, 0, 0.7), 0), (0.05, chandelier_crash(1, 1, 0.9), -4)), 'impact')
+
+    # brume : la ronde s'efface dans la brume
+    write(m, 'brume', layer((0, ghost_whoosh(0, -1, 1.4), 0), (0.1, whispers(1.2, 0, 3.0), -10)), 'impact')
+
+    # pas (4) : talons sur le parquet, la soie froisse
+    for v in range(4):
+        write(m, f'pas{v + 1}', layer((0, heels(v, 0), 0), (0.0, silk(v, -1, 0.3), -12)), 'pas')
+
+    # mort (3,6 s) : longue plainte, le medaillon se brise (1,2 s), un dernier soupir, la robe retombe
+    x = layer((0, moan(1, 0, 2.0, 0.5), 0), (1.1, chandelier_crash(2, 1, 1.0), -6), (1.8, sigh(1, 0, 1.8), -2), (2.2, silk(2, -1, 0.8), -10))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : valse lointaine et chuchotements ; vent dans le manoir et rire lointain
+    write(m, 'ambiance1', layer((0, music_box(5.0, 0, 1.0, 346182), -6), (0.8, whispers(4.0, 0, 2.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, ghost_wind(5.0, 0, 8.0), 0), (2.0, far_laugh(2.5, 0), -14)), 'ambiance')
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde}

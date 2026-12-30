@@ -67,6 +67,11 @@ public class DungeonHazardEntity extends Entity {
     /** Liane de communion de Ronceraine (visuel suivi : origine = la reine, lacet et rayon = vers le joueur lie ; delai = tension
      *  0-100) ; trait du foyer de Fornax (visuel, rayon = rayon du cercle). */
     public static final int RON_LIEN = 44, FOR_FOYER = 45;
+    /** Ysolde : coup d'eventail (visuel, secteur), brume de valse (ligne), onde de soupir (onde), lustre qui tombe (impact), couple
+     *  de danseurs fantomes qui traverse la salle (ligne), rideau d'ombre qui se tire (ligne), nappe de brume (visuel), main
+     *  d'ombre qui jaillit du parquet (impact), piste du bal des spectres (visuel, rayon = rayon de la ronde). */
+    public static final int YSO_EVENTAIL = 46, YSO_VALSE = 47, YSO_SOUPIR = 48, YSO_LUSTRE = 49, YSO_DANSEUR = 50, YSO_RIDEAU = 51,
+            YSO_BRUME = 52, YSO_OMBRE = 53, YSO_BAL = 54;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

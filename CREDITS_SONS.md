@@ -892,3 +892,35 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « bee beat.wav » par zedkah : https://freesound.org/people/zedkah/sounds/134813/
 - « put shovel under boulder.wav » par zepurple : https://freesound.org/people/zepurple/sounds/540274/
 - « Heavy metal door slowly creaking with mechnical humming in background (Take 2) » par ZireaeltheSwallow : https://freesound.org/people/ZireaeltheSwallow/sounds/882559/
+- « Sigh_3_Female » par Drkvixn91 : https://freesound.org/people/Drkvixn91/sounds/318089/
+- « Woman Exasperated Sigh, Breathe Out » par monsterthing : https://freesound.org/people/monsterthing/sounds/663651/
+- « 49-Suspiro.wav » par HidroLion : https://freesound.org/people/HidroLion/sounds/491813/
+- « 05. Suspiro madre.wav » par lemigoga : https://freesound.org/people/lemigoga/sounds/427722/
+- « Laughing Witch (or Old Woman) in a Rocking Chair » par craiggroshek : https://freesound.org/people/craiggroshek/sounds/179924/
+- « evil laugh 7.aiff » par bevibeldesign : https://freesound.org/people/bevibeldesign/sounds/315940/
+- « Possessed Laugh.wav » par AgentA1cr : https://freesound.org/people/AgentA1cr/sounds/559107/
+- « Insane girl laughter » par mvVoiceActing : https://freesound.org/people/mvVoiceActing/sounds/368385/
+- « creepy distant laughter.mp3 » par Reitanna : https://freesound.org/people/Reitanna/sounds/241523/
+- « Ghost Woman 1 » par ParadiseCheeseburger : https://freesound.org/people/ParadiseCheeseburger/sounds/884111/
+- « Ghost Woman 2 » par ParadiseCheeseburger : https://freesound.org/people/ParadiseCheeseburger/sounds/884112/
+- « Ghost Woman 3 » par ParadiseCheeseburger : https://freesound.org/people/ParadiseCheeseburger/sounds/884113/
+- « Female groaning creepy » par BlueSiren : https://freesound.org/people/BlueSiren/sounds/377737/
+- « Scream Of A Woman » par synth2 : https://freesound.org/people/synth2/sounds/721498/
+- « Woman Scream » par courtneyeck : https://freesound.org/people/courtneyeck/sounds/673306/
+- « Woman Scream » par ColtoBene : https://freesound.org/people/ColtoBene/sounds/670315/
+- « Whimper_Gasp_1_Female » par Drkvixn91 : https://freesound.org/people/Drkvixn91/sounds/318078/
+- « 65-GaspSeñora.wav » par wintuh : https://freesound.org/people/wintuh/sounds/471875/
+- « Fabric Flap.wav » par akennedybrewer : https://freesound.org/people/akennedybrewer/sounds/389170/
+- « Swish wipe HZA 16-05-2022.wav » par hz37 : https://freesound.org/people/hz37/sounds/667419/
+- « Blanket Movement 6 » par OwlStorm : https://freesound.org/people/OwlStorm/sounds/320144/
+- « Spectral Ghost Whisper Breeze Whoosh » par brktkrgll : https://freesound.org/people/brktkrgll/sounds/856169/
+- « Shattering Chandelier.mp3 » par matt_ratz : https://freesound.org/people/matt_ratz/sounds/541601/
+- « 3_GLASS_BELL_TAPPING_GLASS_CEILING_LIGHT_FIXTURE_WITH_FINGER » par PaperMacheToothPicksSeaAnenome : https://freesound.org/people/PaperMacheToothPicksSeaAnenome/sounds/728699/
+- « Curtains Textile Texture.wav » par RutgerMuller : https://freesound.org/people/RutgerMuller/sounds/51140/
+- « curtain.m4a » par LinaPeralta : https://freesound.org/people/LinaPeralta/sounds/532352/
+- « Music Box.wav » par VSokorelos : https://freesound.org/people/VSokorelos/sounds/344219/
+- « Music Box 2.wav » par VSokorelos : https://freesound.org/people/VSokorelos/sounds/346182/
+- « eerie whispers.wav » par tony2metal : https://freesound.org/people/tony2metal/sounds/339827/
+- « High Heels on Wooden Floor » par mefrancis13 : https://freesound.org/people/mefrancis13/sounds/117608/
+- « Trúng Quạt » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/547710/
+- « Wind howls tv in bg cassette South Padre Island TX April 99.flac » par TRP : https://freesound.org/people/TRP/sounds/573671/

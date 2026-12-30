@@ -87,6 +87,15 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
         };
     }
 
+    /** Double spectral d'Ysolde : meme modele, meme ombre et meme lueur que la comtesse (rien ne doit les distinguer). */
+    public static DungeonWeakPointRenderer ysoldeDouble(EntityRendererProvider.Context c) {
+        DungeonWeakPointRenderer r = new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(YsoldeDoubleModel.LAYER), YsoldeDoubleModel.animations(),
+                com.mmorpg.entity.donjon.YsoldeDoubleAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "ysolde_double",
+                com.mmorpg.entity.donjon.YsoldeDoubleAnims.COUNT);
+        r.shadowRadius = 1.4F;
+        return r;
+    }
+
     public DungeonWeakPointRenderer(EntityRendererProvider.Context c, EndCreatureModel model, String key, int count) {
         super(c, model, 0.7F);
         this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");

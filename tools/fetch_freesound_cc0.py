@@ -191,6 +191,14 @@ QUERIES = {
     'ves_bell3': ('bell toll', 6, 30), 'ves_cathedral': ('cathedral ambience', 4, 60), 'ves_torch': ('torch fire', 5, 20),
     'ves_cavewind': ('cave wind', 4, 40), 'ves_breath2': ('breath', 5, 6), 'ves_stone2': ('stone hit', 6, 5),
     'ves_steps2': ('footsteps stone', 5, 20), 'ves_groan2': ('zombie groan', 5, 6), 'ves_choir2': ('choir', 5, 30),
+    # Ysolde, la Comtesse des Soupirs (Manoir des Soupirs)
+    'yso_sigh': ('woman sigh', 6, 6), 'yso_sigh2': ('female sigh breath', 5, 6), 'yso_laugh': ('woman evil laugh', 6, 8),
+    'yso_laugh2': ('female laugh creepy', 5, 8), 'yso_fan': ('hand fan', 6, 4), 'yso_silk': ('fabric swish', 6, 3),
+    'yso_dress': ('dress rustle', 5, 8), 'yso_chandelier': ('chandelier crash', 5, 8), 'yso_glass': ('glass shatter', 6, 5),
+    'yso_crystal': ('crystal chime', 5, 6), 'yso_curtain': ('curtain', 6, 6), 'yso_scream': ('woman scream', 6, 5),
+    'yso_moan': ('female ghost moan', 5, 10), 'yso_gasp': ('woman gasp', 6, 3), 'yso_heels': ('high heels wooden floor', 5, 15),
+    'yso_whisper': ('ghost whispers', 5, 15), 'yso_wind': ('haunted wind', 4, 20), 'yso_musicbox': ('music box', 5, 30),
+    'yso_whoosh': ('ghost whoosh', 6, 4), 'yso_ballroom': ('ballroom ambience', 3, 60),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),
