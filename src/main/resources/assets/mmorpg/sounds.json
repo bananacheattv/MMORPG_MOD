@@ -10456,5 +10456,185 @@
         "name": "mmorpg:fontainier/ambiance2"
       }
     ]
+  },
+  "dungeon.boss_mine_amethyste": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_mine_amethyste",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_crypte_gobeline": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_crypte_gobeline",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_galion_brumes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_galion_brumes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_grotte_mycelienne": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_grotte_mycelienne",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_jardins_suspendus": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_jardins_suspendus",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_tombeau_sables": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_tombeau_sables",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_catacombes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_catacombes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_forge_naine": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_forge_naine",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_manoir_hante": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_manoir_hante",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_jade": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_jade",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_laboratoire_acide": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_laboratoire_acide",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_forteresse_infernale": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_forteresse_infernale",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_englouti": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_englouti",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_bibliotheque_arcanique": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_bibliotheque_arcanique",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_colisee_marbre": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_colisee_marbre",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_sanctuaire_glace": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_sanctuaire_glace",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_tour_horloge": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_tour_horloge",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_tempetes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_tempetes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_citadelle_neant": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_citadelle_neant",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_cite_silence": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_cite_silence",
+        "stream": true
+      }
+    ]
   }
 }

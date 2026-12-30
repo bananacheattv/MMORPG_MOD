@@ -5,10 +5,11 @@ Les sources sont recuperees par fetch_music.py (tools/_sfx_cache/music/<page>/).
 ramene a un niveau d'ecoute commun (les passages calmes restent calmes : seul le niveau moyen des passages joues est vise), fondu en
 sortie et ecrit en OGG stereo dans assets/mmorpg/sounds/music/donjon_<donjon>.ogg ; sounds.json recoit les evenements `mmorpg:dungeon.<donjon>`.
 En jeu, DungeonMusicClient joue le morceau en entier puis laisse 15 a 35 s de silence avant de le reprendre.
-La piste de l'antre du boss (donjon_boss.ogg) n'est refaite que si sa source est dans le cache.
+Chaque antre de boss a aussi son theme epique (donjon_boss_<donjon>.ogg), joue en boucle ; l'ancienne piste commune donjon_boss.ogg
+(repli) n'est refaite que si sa source est dans le cache.
 Dependances : numpy, scipy, soundfile (libsndfile 1.1 ou plus pour lire le MP3).
 
-usage : python tools/fetch_music.py && python tools/build_music.py [nom ...]
+usage : python tools/fetch_music.py && python tools/build_music.py [nom | boss_<donjon> ...]
 """
 import json
 import os
@@ -67,8 +68,32 @@ TRACKS = {
     # couronne au-dessus du vide : drone spatial froid et inquietant
     'citadelle_neant': ('background-space-track', 'MyVeryOwnDeadShip.ogg', 0, None),
 }
-# antre du boss (commune a tous les donjons) : source de l'ancien cache des bruitages (fetch_sfx_sources.py)
+# antre du boss : un theme de combat epique propre a chaque donjon (piste « boss_<donjon> », jouee en boucle avec fondu enchaine)
+BOSS_TRACKS = {
+    'mine_amethyste': ('battle-theme-a', 'battleThemeA.mp3', 0, None),                       # cordes et cors epiques
+    'crypte_gobeline': ('theme-of-agrual', 'Theme of Agrual_0.mp3', 0, None),                # percussions tribales et orchestre
+    'galion_brumes': ('blackmoor-tides-epic-pirate-battle-theme', 'Blackmoor Tides Loop.wav', 0, None),   # combat de pirates
+    'grotte_mycelienne': ('finalbosslair', 'Final_Boss_Lair.ogg', 0, None),                  # antre de boss inquietant
+    'jardins_suspendus': ('heroic-demise-updated-version', 'Heroic Demise (New)_0.mp3', 0, None),  # choeurs et orchestre heroiques
+    'tombeau_sables': ('fantasy-music-the-eternal-sands', 'the_eternal_sands.ogg', 0, None), # combat aux percussions orientales
+    'catacombes': ('colossal-boss-battle-theme', 'Blackmoor Colossus Loop.wav', 0, None), # choeurs et chants sombres
+    'forge_naine': ('ironbound', 'Zander Noriega - Ironbound.wav', 30, None),                 # metal lourd, guitares d'acier
+    'manoir_hante': ('monstervania-ghost-land', 'MonsterVania - Ghost Land.mp3', 0, None),   # chateau hante facon Castlevania
+    'temple_jade': ('blackmoor-ninjas-battle-theme', 'Blackmoor Ninjas (No Vocals).mp3', 0, None),  # taikos et orchestre
+    'laboratoire_acide': ('countdown-0', 'Countdown.ogg', 0, None),                          # industriel, metal et machines
+    'forteresse_infernale': ('dragged-through-hellfire', 'Zander Noriega - Dragged Through Hellfire.wav', 0, None),  # metal brutal
+    'temple_englouti': ('dream-raid-cinematic-action-soundtrack', 'Dream Raid Part I.mp3', 40, None),  # action orchestrale intense
+    'bibliotheque_arcanique': ('war-of-the-arcane-18-rpg-tracks', '12 - Sketchy Logic - Duel with the Angel Slayer.mp3', 0, None),
+    'colisee_marbre': ('defying-commodus', 'Defying Commodus_0.mp3', 0, None),               # defier l'empereur des gladiateurs
+    'sanctuaire_glace': ('epic-endgame-cinematic', 'ChoirChordsBassMaster.wav', 0, None),    # voix de femme, choeurs et cors
+    'tour_horloge': ('determined-pursuit-epic-orchestra-loop', 'determined_pursuit_loop.wav', 0, None),  # cordes frenetiques
+    'temple_tempetes': ('arclight-epic-orchestralrock-soundtrack', 'ArcLight (192 Kbps).mp3', 0, None),  # orchestre et rock eclatants
+    'cite_silence': ('black-drought', 'Zander Noriega - Black Drought.wav', 110, None),        # cinematique sombre et pesante
+    'citadelle_neant': ('wasteland-showdown-battle-music', 'Wasteland Showdown_0.mp3', 0, None),  # combat final colossal
+}
+# ancienne piste commune de l'antre (repli quand le donjon est inconnu) : source de l'ancien cache des bruitages (fetch_sfx_sources.py)
 BOSS = os.path.join(HERE, '_sfx_cache', 'node_55649')
+LOOP_FADE = 3.0             # fondu enchaine de la boucle des themes de boss
 TARGET_RMS = 0.075          # niveau moyen des passages joues
 SILENCE = 10 ** (-55 / 20)  # en dessous : silence de bord, retire
 
@@ -113,6 +138,15 @@ def normalise(x):
     return y
 
 
+def make_loop(x, fade=LOOP_FADE):
+    """Fondu enchaine de la fin sur le debut (puissance constante) : la boucle du theme de boss ne claque pas."""
+    n = int(fade * SR)
+    if n <= 0 or len(x) < 4 * n:
+        return x
+    t = np.linspace(0, np.pi / 2, n)[:, None]
+    return np.concatenate([x[:n] * np.sin(t) + x[-n:] * np.cos(t), x[n:-n]])
+
+
 def write(name, x, data):
     fn = f'donjon_{name}.ogg'
     # ecriture par blocs : l'encodeur Vorbis de libsndfile deborde de sa pile sur un long morceau ecrit d'un coup (Windows)
@@ -133,6 +167,13 @@ def generate(names):
         if not os.path.exists(p):
             raise FileNotFoundError(f'source introuvable : {p} (lancez fetch_music.py)')
         write(name, normalise(fades(trim(load(p, t0, t1)))), data)
+    for name, (slug, fn, t0, t1) in BOSS_TRACKS.items():
+        if names and f'boss_{name}' not in names:
+            continue
+        p = os.path.join(CACHE, slug, fn)
+        if not os.path.exists(p):
+            raise FileNotFoundError(f'source introuvable : {p} (lancez fetch_music.py)')
+        write(f'boss_{name}', normalise(make_loop(trim(load(p, t0, t1)))), data)
     import glob
     boss = sorted(glob.glob(os.path.join(BOSS, '*Seamlessly Looping*.wav')))
     if boss and (not names or 'boss' in names):
