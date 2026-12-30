@@ -1623,7 +1623,57 @@ def sporelin(rng):
     write(m, 'ambiance1', layer((0, g('wheeze', 514794, 1.77, 1.0, 0.0, 0.05, 0.3), 0)), 'ambiance')
     write(m, 'ambiance2', layer((0, g('wheeze', 514793, 0.39, 0.8, -1.0, 0.03, 0.25), 0), (0.4, lp(g('inflate', 760346, 2.25, 0.6, -4.0, 0.08, 0.3), 1500), -8)), 'ambiance')
 
+
+def filandre(rng):
+    m = 'filandre'
+    # pas (4) : ongles sur la pierre, une rafale breve de pattes
+    for k, (t, st) in enumerate(((0.1, 0.0), (0.47, -1.0), (0.69, 0.5), (0.95, -0.5))):
+        write(m, f'pas{k + 1}', layer((0, g('tap', 431535, t, 0.3, st - 3.0, 0.002, 0.08), 0)), 'pas')
+
+    # siffle (3) : sifflement de chat remonte (souffle d'araignee) et cliquetis
+    write(m, 'siffle1', layer((0, g('shiss', 826834, 0.05, 0.6, 2.0, 0.01, 0.15), 0), (0.05, g('click', 467700, 0.28, 0.4, 0.0), -8)), 'voix')
+    write(m, 'siffle2', layer((0, g('shiss', 146963, 0.23, 0.7, 2.5, 0.02, 0.2), 0)), 'voix')
+    write(m, 'siffle3', layer((0, g('shiss', 485952, 0.03, 0.6, 3.0, 0.01, 0.2), 0), (0.1, g('click', 467700, 0.86, 0.4, 1.0), -6)), 'voix')
+
+    # cabre : elle se dresse en sifflant
+    write(m, 'cabre', layer((0, swell(g('shiss', 826834, 0.05, 0.6, 1.5, 0.05, 0.15), 0.3), 0), (0.0, g('click', 467700, 0.6, 0.4, 0.0), -10)), 'attaque')
+
+    # morsure (2) : claquement des crochets
+    write(m, 'morsure1', layer((0, g('crunch', 528962, 0.02, 0.35, 1.0, 0.001, 0.1), 0), (0.0, bamboo(850166, 0.35, -2.0), -8)), 'attaque')
+    write(m, 'morsure2', layer((0, g('crunch', 816237, 0.02, 0.35, 0.0, 0.001, 0.1), 0), (0.0, bamboo(850167, 0.35, -3.0), -8)), 'attaque')
+
+    # touche : les crochets entrent
+    write(m, 'touche', layer((0, g('crunch', 543559, 0.02, 0.35, -1.0, 0.001, 0.1), 0), (0.02, gsquelch(649982, 0.0, 0.35, 1.0), -5)), 'attaque')
+
+    # file : la soie sort des filieres
+    write(m, 'file', layer((0, rustle(1.5, 0.7, 2.0), 0), (0.0, g('shiss', 146963, 0.6, 0.6, 4.0, 0.05, 0.2), -12)), 'attaque')
+
+    # toile : la boule de soie part
+    write(m, 'toile', layer((0, gsquelch(734835, 0.0, 0.45, 1.0), 0), (0.0, rustle(1.18, 0.45, 2.0), -7)), 'attaque')
+
+    # colle (2) : la toile se plaque au sol
+    write(m, 'colle1', layer((0, gsquelch(536765, 0.0, 0.5, -1.0), 0), (0.02, rustle(0.98, 0.4, 1.0), -8)), 'attaque')
+    write(m, 'colle2', layer((0, gsquelch(536765, 0.0, 0.5, 1.0), 0), (0.02, rustle(1.84, 0.4, 0.0), -10)), 'attaque')
+
+    # bond : detente, l'air fend
+    write(m, 'bond', layer((0, g('tap', 431535, 0.35, 0.4, -2.0), 0), (0.0, rustle(0.66, 0.45, 1.0), -4)), 'attaque')
+
+    # reception : elle retombe, toutes pattes dehors
+    write(m, 'reception', layer((0, body_fall(0.0, 0.6, 2.0), 0), (0.0, g('tap', 431535, 0.56, 0.4, -3.0), -3), (0.03, rustle(0.34, 0.5, 0.0), -8)), 'attaque')
+
+    # cri (2) : stridulation aigue
+    write(m, 'cri1', layer((0, g('shiss', 485952, 0.03, 0.5, 4.0, 0.005, 0.15), 0)), 'voix')
+    write(m, 'cri2', layer((0, g('shiss', 826834, 0.05, 0.5, 5.0, 0.005, 0.15), 0), (0.0, g('screech', 502211, 0.02, 0.3, -2.0), -12)), 'voix')
+
+    # mort : long sifflement qui s'eteint, les pattes se replient en craquant
+    write(m, 'mort', layer((0, g('shiss', 146963, 0.23, 1.1, 1.5, 0.02, 0.4), 0), (0.7, g('crunch', 682877, 0.88, 0.6, -2.0), -5),
+                           (0.9, g('tap', 406662, 0.51, 0.5, -3.0), -6)), 'mort')
+
+    # ambiance (2) : cliquetis d'insecte
+    write(m, 'ambiance1', layer((0, g('click', 467700, 1.2, 0.9, 0.0, 0.02, 0.2), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, g('click', 467700, 2.5, 0.9, -1.0, 0.02, 0.2), 0), (0.3, g('shiss', 146963, 0.23, 0.5, 3.0), -10)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
-        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin}
+        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre}

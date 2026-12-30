@@ -1964,5 +1964,20 @@
   "subtitles.mmorpg.sporelin.impact": "Le Sporelin s’écrase",
   "subtitles.mmorpg.sporelin.cri": "Le Sporelin couine",
   "subtitles.mmorpg.sporelin.mort": "Le Sporelin se vide",
-  "subtitles.mmorpg.sporelin.ambiance": "Le Sporelin respire"
+  "subtitles.mmorpg.sporelin.ambiance": "Le Sporelin respire",
+  "entity.mmorpg.filandre": "Filandre",
+  "item.mmorpg.filandre_spawn_egg": "Œuf d'apparition de Filandre",
+  "subtitles.mmorpg.filandre.pas": "Des pattes grattent",
+  "subtitles.mmorpg.filandre.siffle": "La Filandre siffle",
+  "subtitles.mmorpg.filandre.cabre": "La Filandre se cabre",
+  "subtitles.mmorpg.filandre.morsure": "Des crochets claquent",
+  "subtitles.mmorpg.filandre.touche": "Les crochets percent",
+  "subtitles.mmorpg.filandre.file": "La Filandre file",
+  "subtitles.mmorpg.filandre.toile": "Une boule de soie part",
+  "subtitles.mmorpg.filandre.colle": "La toile colle",
+  "subtitles.mmorpg.filandre.bond": "La Filandre bondit",
+  "subtitles.mmorpg.filandre.reception": "La Filandre retombe",
+  "subtitles.mmorpg.filandre.cri": "La Filandre crie",
+  "subtitles.mmorpg.filandre.mort": "La Filandre se recroqueville",
+  "subtitles.mmorpg.filandre.ambiance": "La Filandre cliquette"
 }

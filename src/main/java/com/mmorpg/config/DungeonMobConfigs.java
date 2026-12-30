@@ -135,5 +135,10 @@ public final class DungeonMobConfigs {
         drop(spl, "mucus_acide", 0.3, 1, 2);
         drop(spl, "piece_or", 0.8, 2, 6);
         drop(spl, "pierre_amelioration", 0.06, 1, 1);
+
+        MobConfig fil = mob(m, "filandre", "Filandre", 20, Role.RAPIDE, 0.31);
+        drop(fil, "venin_marais", 0.35, 1, 2);
+        drop(fil, "piece_or", 0.85, 2, 7);
+        drop(fil, "pierre_amelioration", 0.07, 1, 1);
     }
 }

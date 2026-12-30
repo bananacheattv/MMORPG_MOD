@@ -8833,5 +8833,136 @@
         "name": "mmorpg:sporelin/ambiance2"
       }
     ]
+  },
+  "filandre.pas": {
+    "subtitle": "subtitles.mmorpg.filandre.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/pas1"
+      },
+      {
+        "name": "mmorpg:filandre/pas2"
+      },
+      {
+        "name": "mmorpg:filandre/pas3"
+      },
+      {
+        "name": "mmorpg:filandre/pas4"
+      }
+    ]
+  },
+  "filandre.siffle": {
+    "subtitle": "subtitles.mmorpg.filandre.siffle",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/siffle1"
+      },
+      {
+        "name": "mmorpg:filandre/siffle2"
+      },
+      {
+        "name": "mmorpg:filandre/siffle3"
+      }
+    ]
+  },
+  "filandre.cabre": {
+    "subtitle": "subtitles.mmorpg.filandre.cabre",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/cabre"
+      }
+    ]
+  },
+  "filandre.morsure": {
+    "subtitle": "subtitles.mmorpg.filandre.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/morsure1"
+      },
+      {
+        "name": "mmorpg:filandre/morsure2"
+      }
+    ]
+  },
+  "filandre.touche": {
+    "subtitle": "subtitles.mmorpg.filandre.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/touche"
+      }
+    ]
+  },
+  "filandre.file": {
+    "subtitle": "subtitles.mmorpg.filandre.file",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/file"
+      }
+    ]
+  },
+  "filandre.toile": {
+    "subtitle": "subtitles.mmorpg.filandre.toile",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/toile"
+      }
+    ]
+  },
+  "filandre.colle": {
+    "subtitle": "subtitles.mmorpg.filandre.colle",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/colle1"
+      },
+      {
+        "name": "mmorpg:filandre/colle2"
+      }
+    ]
+  },
+  "filandre.bond": {
+    "subtitle": "subtitles.mmorpg.filandre.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/bond"
+      }
+    ]
+  },
+  "filandre.reception": {
+    "subtitle": "subtitles.mmorpg.filandre.reception",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/reception"
+      }
+    ]
+  },
+  "filandre.cri": {
+    "subtitle": "subtitles.mmorpg.filandre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/cri1"
+      },
+      {
+        "name": "mmorpg:filandre/cri2"
+      }
+    ]
+  },
+  "filandre.mort": {
+    "subtitle": "subtitles.mmorpg.filandre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/mort"
+      }
+    ]
+  },
+  "filandre.ambiance": {
+    "subtitle": "subtitles.mmorpg.filandre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:filandre/ambiance1"
+      },
+      {
+        "name": "mmorpg:filandre/ambiance2"
+      }
+    ]
   }
 }

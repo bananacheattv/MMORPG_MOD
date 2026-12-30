@@ -1964,5 +1964,20 @@
   "subtitles.mmorpg.sporelin.impact": "The Sporeling slams",
   "subtitles.mmorpg.sporelin.cri": "The Sporeling squeaks",
   "subtitles.mmorpg.sporelin.mort": "The Sporeling deflates",
-  "subtitles.mmorpg.sporelin.ambiance": "The Sporeling breathes"
+  "subtitles.mmorpg.sporelin.ambiance": "The Sporeling breathes",
+  "entity.mmorpg.filandre": "Mycelweaver",
+  "item.mmorpg.filandre_spawn_egg": "Mycelweaver Spawn Egg",
+  "subtitles.mmorpg.filandre.pas": "Legs skitter",
+  "subtitles.mmorpg.filandre.siffle": "The Mycelweaver hisses",
+  "subtitles.mmorpg.filandre.cabre": "The Mycelweaver rears",
+  "subtitles.mmorpg.filandre.morsure": "Fangs snap",
+  "subtitles.mmorpg.filandre.touche": "Fangs pierce",
+  "subtitles.mmorpg.filandre.file": "The Mycelweaver spins",
+  "subtitles.mmorpg.filandre.toile": "A silk glob flies",
+  "subtitles.mmorpg.filandre.colle": "The web sticks",
+  "subtitles.mmorpg.filandre.bond": "The Mycelweaver leaps",
+  "subtitles.mmorpg.filandre.reception": "The Mycelweaver lands",
+  "subtitles.mmorpg.filandre.cri": "The Mycelweaver shrieks",
+  "subtitles.mmorpg.filandre.mort": "The Mycelweaver curls up",
+  "subtitles.mmorpg.filandre.ambiance": "The Mycelweaver clicks"
 }

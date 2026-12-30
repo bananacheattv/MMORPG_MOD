@@ -293,6 +293,9 @@ QUERIES = {
     'mdj_grotte_scream': ('pig scream', 5, 6), 'mdj_grotte_snort': ('pig snort', 5, 6), 'mdj_grotte_trot': ('horse hooves dirt', 5, 10),
     'mdj_grotte_inflate': ('balloon inflate', 5, 8), 'mdj_grotte_deflate': ('balloon deflate', 5, 8), 'mdj_grotte_rubber': ('rubber squeak', 5, 4),
     'mdj_grotte_wheeze': ('wheeze breath', 5, 6), 'mdj_grotte_spit': ('spit', 5, 3), 'mdj_grotte_pop': ('pop cork', 5, 3), 'mdj_grotte_airpuff': ('air puff', 5, 4),
+    'mdj_grotte_shiss': ('cat hiss', 5, 4), 'mdj_grotte_click': ('insect clicking', 5, 6), 'mdj_grotte_tap': ('fingernail tapping', 5, 6),
+    'mdj_grotte_crunch': ('crunch bite', 5, 3), 'mdj_grotte_sticky': ('slime stretch', 5, 4), 'mdj_grotte_screech': ('insect screech', 5, 6),
+    'mdj_grotte_bugwalk': ('insect walking', 5, 8),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),
 }
 
