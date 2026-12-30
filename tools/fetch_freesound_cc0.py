@@ -213,6 +213,12 @@ QUERIES = {
     'alc_creature': ('creature scream', 6, 4), 'alc_monster': ('monster roar wet', 6, 5), 'alc_cackle': ('witch cackle', 6, 5),
     'alc_explosion': ('small explosion', 6, 4), 'alc_geyser': ('water geyser', 5, 8), 'alc_pour': ('pouring liquid', 5, 6),
     'alc_wave': ('water wave crash', 5, 6), 'alc_lab': ('laboratory ambience', 4, 20), 'alc_crack': ('glass crack', 6, 4),
+    'tha_roar': ('sea monster roar', 6, 6), 'tha_hiss': ('snake hiss', 6, 4), 'tha_bite': ('jaw snap bite', 6, 3),
+    'tha_whale': ('whale song', 5, 20), 'tha_walrus': ('walrus', 5, 8), 'tha_splash': ('big water splash', 6, 5),
+    'tha_dive': ('diving into water', 6, 5), 'tha_whirl': ('whirlpool drain', 5, 10), 'tha_spout': ('water jet spray', 6, 6),
+    'tha_bubble': ('bubble pop', 6, 3), 'tha_underwater': ('underwater ambience', 4, 30), 'tha_rock': ('rock crash', 6, 4),
+    'tha_wave': ('big wave crash', 5, 8), 'tha_slap': ('water slap', 6, 3), 'tha_drip': ('cave water drip', 5, 15),
+    'tha_gulp': ('gulp', 6, 3), 'tha_creature': ('creature growl wet', 6, 5),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

@@ -47,6 +47,8 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     public static final int YSO_DOUBLE = 6;
     /** Sceau imperial de Jadeon (dans son dos, a frapper hors de son regard). */
     public static final int JAD_SEAL = 7;
+    /** Bulle d'abysse de Thalassar (crachee vers un joueur ; frappee, elle repart vers lui ; gardee pendant le retour). */
+    public static final int THA_BUBBLE = 8;
     /** Animations communes (indices des clips du modele du point faible) : 0 repos, 1 surgit, 2 degats, 3 bris (mort). */
     public static final int ANIM_IDLE = 0, ANIM_RISE = 1, ANIM_HURT = 2, ANIM_BREAK = 3;
     public static final int BREAK_TICKS = 20;

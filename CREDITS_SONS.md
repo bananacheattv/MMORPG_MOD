@@ -1038,3 +1038,19 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « pour 3 » par piotrkier : https://freesound.org/people/piotrkier/sounds/700154/
 - « TinyMetalThings2 » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/734264/
 - « Bubbling Water Notification – UI Alert (CC0) » par ATP2-kh : https://freesound.org/people/ATP2-kh/sounds/844241/
+- « BubblePopping » par Sess8it : https://freesound.org/people/Sess8it/sounds/762781/
+- « Snake hissing.mp3 » par schreibsel : https://freesound.org/people/schreibsel/sounds/540162/
+- « hiss3.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/343928/
+- « Sea monster scream » par Contant_aghony : https://freesound.org/people/Contant_aghony/sounds/478180/
+- « Dog Teeth Clattering Clicking » par qubodup : https://freesound.org/people/qubodup/sounds/841350/
+- « Wet Splat 2.mp3 » par nebulasnails : https://freesound.org/people/nebulasnails/sounds/495117/
+- « Water Slapping (fast) » par adviseme333 : https://freesound.org/people/adviseme333/sounds/679390/
+- « slap1.wav » par fellur : https://freesound.org/people/fellur/sounds/429722/
+- « Two_Drips_001.wav » par jamesabels : https://freesound.org/people/jamesabels/sounds/166986/
+- « slap.wav » par fellur : https://freesound.org/people/fellur/sounds/429723/
+- « Gulp.mp3 » par nikki_bass : https://freesound.org/people/nikki_bass/sounds/403935/
+- « Sea waves underwater, back and forth, close to the rocks with water bubbles » par felix.blume : https://freesound.org/people/felix.blume/sounds/705058/
+- « Dragon Roar » par tambascot : https://freesound.org/people/tambascot/sounds/203105/
+- « Monster Growl » par SamsCollegeAccount : https://freesound.org/people/SamsCollegeAccount/sounds/722984/
+- « flashlight big chunky plastic emergency light fall on gritty concrete cellar floor and bounce and rock close nice impact.wav » par kyles : https://freesound.org/people/kyles/sounds/452622/
+- « MetalImpactAgainstRock07 » par falcospizaetus : https://freesound.org/people/falcospizaetus/sounds/489924/

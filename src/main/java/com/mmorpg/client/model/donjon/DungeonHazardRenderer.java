@@ -12,6 +12,7 @@ import com.mmorpg.entity.donjon.FornaxEntity;
 import com.mmorpg.entity.donjon.YsoldeEntity;
 import com.mmorpg.entity.donjon.JadeonEntity;
 import com.mmorpg.entity.donjon.AlchimereEntity;
+import com.mmorpg.entity.donjon.ThalassarEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -61,6 +62,8 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
     private static final Identifier ALC_IMPACT = tex("alchimere/impact"), ALC_JET = tex("alchimere/jet"), ALC_POOL = tex("alchimere/flaque"),
             ALC_GEYSER = tex("alchimere/geyser"), ALC_BUBBLE = tex("alchimere/bulle"), ALC_WAVE = tex("alchimere/vague"), ALC_BATH = tex("alchimere/bain"),
             ALC_CIRCLE = tex("alchimere/cercle"), ALC_DOME = tex("alchimere/dome"), ALC_COAT = tex("alchimere/enduit");
+    private static final Identifier THA_IMPACT = tex("thalassar/impact"), THA_SPOUT = tex("thalassar/trombe"), THA_SWIRL = tex("thalassar/tourbillon"),
+            THA_TAIL = tex("thalassar/queue"), THA_CORAL = tex("thalassar/corail"), THA_WAVE = tex("thalassar/vague"), THA_ABYSS = tex("thalassar/abysse");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -174,6 +177,15 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.ALC_ENDUIT_B -> coatMark(s, ps, out, AlchimereEntity.BASE, AlchimereEntity.BASE_PALE);
             case DungeonHazardEntity.ALC_NEUTRE -> neutralBurst(s, ps, out, camera.orientation);
             case DungeonHazardEntity.ALC_EXPLO -> violentBlast(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.THA_MORSURE -> biteSplash(s, ps, out);
+            case DungeonHazardEntity.THA_TROMBE -> waterSpout(s, ps, out);
+            case DungeonHazardEntity.THA_TOURBILLON -> whirlpool(s, ps, out);
+            case DungeonHazardEntity.THA_QUEUE -> tailBurst(s, ps, out);
+            case DungeonHazardEntity.THA_CORAIL -> coralFall(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.THA_RAZ -> tidalWave(s, ps, out);
+            case DungeonHazardEntity.THA_ABYSSE -> abyssVortex(s, ps, out);
+            case DungeonHazardEntity.THA_ECLAT -> bubbleBurst(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.THA_RENVOI -> returnBlast(s, ps, out, camera.orientation);
             default -> {
             }
         }
@@ -1632,5 +1644,154 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
                 FxDraw.billboard(b, p, cam, 0, 1.0F, 0, s.radius * (1.0F + 1.5F * k), t * 0.1F, FxDraw.col(AlchimereEntity.RED, 0.95F * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.6F + 1.6F * k), 0, FxDraw.col(0xFFB040, 0.9F * fade)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Thalassar
+
+    /** Morsure : l'eau s'assombrit et frissonne devant lui (ombre de la gueule), puis la gerbe eclate : couronne d'ecume, anneau,
+     *  rideau d'eau. */
+    private void biteSplash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.65F + 0.35F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.5F + 0.7F * warn), 0, FxDraw.colA(0x000810, 0.55F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(ThalassarEntity.CYAN, (0.3F + 0.5F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_IMPACT), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.0F + 0.3F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 1.6F * FxDraw.ease(k)), 0, FxDraw.col(ThalassarEntity.FOAM, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.5F + 0.8F * k), 2.0F * flash, 28, t * 0.05F, FxDraw.col(ThalassarEntity.CYAN, 0.75F * flash)));
+    }
+
+    /** Trombe d'eau : la travee frissonne en cyan pale, puis un mur d'eau file au ras du sol (ruban + lame verticale qui
+     *  defilent), ecume au front de la trombe. */
+    private void waterSpout(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(THA_SPOUT), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.8F, 0.05F, sz * 0.8F),
+                    new Vector3f(-sx * 0.8F, 0.05F, -sz * 0.8F), new Vector3f(dx * len - sx * 0.8F, 0.05F, dz * len - sz * 0.8F),
+                    new Vector3f(dx * len + sx * 0.8F, 0.05F, dz * len + sz * 0.8F), 0, -t * 0.05F, 1, len / 3.0F - t * 0.05F,
+                    FxDraw.col(ThalassarEntity.CYAN, 0.1F + 0.3F * warn)));
+            return;
+        }
+        float head = Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float tail = Math.max(0.0F, head - 7.0F);
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), w = 0.9F, v0 = -t * 0.15F, v1 = v0 + (head - tail) / 3.0F;
+        float hx = dx * head, hz = dz * head, tx = dx * tail, tz = dz * tail;
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_SPOUT), (p, b) -> {
+            FxDraw.quad(b, p, new Vector3f(tx + sx * w, 0.1F, tz + sz * w), new Vector3f(tx - sx * w, 0.1F, tz - sz * w), new Vector3f(hx - sx * w, 0.1F, hz - sz * w),
+                    new Vector3f(hx + sx * w, 0.1F, hz + sz * w), 0, v0, 1, v1, FxDraw.col(0xFFFFFF, 0.8F * fade));
+            FxDraw.quad(b, p, new Vector3f(tx, 0.0F, tz), new Vector3f(tx, 0.6F, tz), new Vector3f(hx, 2.4F, hz),
+                    new Vector3f(hx, 0.0F, hz), 0, v0, 1, v1, FxDraw.col(0xFFFFFF, 0.85F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, hx, 0, hz, 0.9F, 2.6F, 16, t * 0.1F, FxDraw.col(ThalassarEntity.FOAM, 0.7F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, hx, 0.06F, hz, 1.8F, 0, FxDraw.col(ThalassarEntity.CYAN, 0.6F * fade)));
+    }
+
+    /** Tourbillon : spirale d'eau sombre qui tourne de plus en plus vite, liseré d'ecume, voile d'eau qui monte en tournant. */
+    private void whirlpool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), open = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        float r = s.radius * (0.3F + 0.7F * open), spin = -t * (0.08F + 0.06F * open);
+        out.submitCustomGeometry(ps, FxDraw.translucent(THA_SWIRL), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r, spin, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, 0, FxDraw.col(ThalassarEntity.FOAM, 0.6F * open * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.85F, 0.9F * open, 24, spin * 2, FxDraw.col(ThalassarEntity.CYAN, 0.5F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.5F, 1.4F * open, 18, spin * 3, FxDraw.col(ThalassarEntity.FOAM, 0.35F * fade));
+        });
+    }
+
+    /** Queue : le sol bouillonne (cercle d'eau qui s'assombrit, anneaux), puis la nageoire caudale jaillit, se dresse, retombe
+     *  dans une gerbe. */
+    private void tailBurst(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.5F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.translucent(THA_SWIRL), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.3F + 0.6F * warn), t * 0.08F,
+                    FxDraw.colA(0xFFFFFF, 0.5F + 0.4F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, 0, FxDraw.col(ThalassarEntity.CYAN, (0.4F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.065F, 0, r * (0.3F + 0.7F * ((t * 0.08F) % 1.0F)), 0, FxDraw.col(ThalassarEntity.FOAM, 0.5F * warn));
+            });
+            return;
+        }
+        float k = Mth.clamp((t - d) / 22.0F, 0.0F, 1.0F);
+        float h = 4.2F * Mth.sin(Mth.PI * Math.min(1.0F, k * 1.25F)), fade = 1.0F - k, rot = (s.seed % 9) * 0.7F;
+        if (h > 0.05F) out.submitCustomGeometry(ps, FxDraw.translucent(THA_TAIL), (p, b) -> crossed(b, p, 0, 0, -0.3F, h, h * 0.42F, rot, 0.15F * k, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_IMPACT), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.0F + 0.4F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.6F + 0.8F * k), 1.6F * fade, 24, t * 0.06F, FxDraw.col(ThalassarEntity.CYAN, 0.6F * fade)));
+    }
+
+    /** Pluie de corail : une ombre grossit au sol, le bloc de corail tombe de la voute en tournant, se fracasse (gerbe rose). */
+    private void coralFall(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.4F + 0.7F * warn), 0, FxDraw.colA(0x000000, 0.6F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(ThalassarEntity.CORAL, 0.25F + 0.55F * warn)));
+            float fall = Mth.clamp((t - (d - 14)) / 14.0F, 0.0F, 1.0F);
+            if (fall > 0) {
+                float y = 11.0F * (1 - fall * fall) + 0.5F, size = 0.9F, roll = t * 0.3F + s.seed;
+                out.submitCustomGeometry(ps, FxDraw.translucent(THA_CORAL), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size, roll, 0xFFFFFFFF));
+            }
+            return;
+        }
+        float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_IMPACT), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.0F + 0.3F * k), s.seed % 7,
+                FxDraw.col(ThalassarEntity.CORAL, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 1.2F * k), 0, FxDraw.col(0xFFD0C0, 0.8F * flash)));
+    }
+
+    /** Raz-de-maree : crete d'ecume qui s'elargit au ras du sol (a sauter), mur d'eau cyan. */
+    private void tidalWave(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 1.3F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(ThalassarEntity.CYAN, 0.85F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.87F, 0.7F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(ThalassarEntity.FOAM, 0.5F * fade));
+        });
+    }
+
+    /** Gouffre des abysses : eau noire qui tourne lentement, spirale de lueurs qui plonge vers le centre, anneau d'ecume, voile
+     *  d'eau cyan autour de lui. */
+    private void abyssVortex(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 20.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.8F + 0.2F * Mth.sin(t * 0.15F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(THA_SWIRL), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.25F, -t * 0.03F, FxDraw.colA(0xFFFFFF, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_ABYSS), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.3F, -t * 0.02F, FxDraw.col(0xFFFFFF, 0.6F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 2.0F, 0, FxDraw.col(ThalassarEntity.CYAN, 0.3F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 1.1F, 1.2F, 28, -t * 0.03F, FxDraw.col(ThalassarEntity.CYAN, 0.35F * beat * fade)));
+    }
+
+    /** Une bulle d'abysse eclate : eclair cyan, anneau d'ecume, gerbe. */
+    private void bubbleBurst(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k, r = s.radius;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.0F, 0, r * (0.8F + 1.2F * k), 0, FxDraw.col(ThalassarEntity.CYAN, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.6F + 1.4F * FxDraw.ease(k)), 0, FxDraw.col(ThalassarEntity.FOAM, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(THA_IMPACT), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (0.9F + 0.3F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.8F * fade)));
+    }
+
+    /** La bulle renvoyee lui eclate dessus : eclair d'or, onde, colonne d'eau. */
+    private void returnBlast(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k, r = s.radius;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 3.0F, 0, r * (0.6F + 0.9F * k), t * 0.1F,
+                FxDraw.col(ThalassarEntity.GOLD, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.5F + 1.3F * k), 0, FxDraw.col(ThalassarEntity.FOAM, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.4F + 0.5F * k), 3.5F * fade, 24, t * 0.08F, FxDraw.col(ThalassarEntity.CYAN, 0.6F * fade)));
     }
 }

@@ -647,6 +647,45 @@ public final class DungeonBossFx {
         }
     }
 
+    static void thalassarTick(ThalassarEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il sombre : remous, ecume et lueurs qui s'eteignent
+            if (t % 2 == 0) {
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.SPLASH, m.getX() + j(r, 1.6), m.getY() + 0.3, m.getZ() + j(r, 1.6), 0, 0.1, 0);
+                Vec3 l = m.lure(1.0F);
+                level.addParticle(p(GLINT, ThalassarEntity.CYAN), l.x + j(r, 0.6), l.y + j(r, 0.6), l.z + j(r, 0.6), 0, -0.02, 0);
+            }
+            return;
+        }
+        // le leurre luit et seme des lueurs, l'eau ruisselle de la gueule, remous a la base du corps
+        if (t % 3 == 0) {
+            Vec3 l = m.lure(1.0F);
+            level.addParticle(p(GLINT, ThalassarEntity.CYAN), l.x + j(r, 0.15), l.y + j(r, 0.15), l.z + j(r, 0.15), 0, -0.01, 0);
+        }
+        if (t % 5 == 0) {
+            Vec3 mo = m.mouth(1.0F);
+            level.addParticle(p(DUST, 0x6FC8DA), mo.x + j(r, 0.3), mo.y - 0.3, mo.z + j(r, 0.3), 0, -0.06, 0);
+        }
+        if (t % 4 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.SPLASH, m.getX() + Math.cos(a) * 1.3, m.getY() + 0.15, m.getZ() + Math.sin(a) * 1.3, 0, 0.05, 0);
+        }
+        if (m.inAbyss() && t % 2 == 0) {                                // le gouffre tourne : ecume en spirale
+            double a = t * 0.3 + r.nextDouble() * 0.5;
+            double rr = 1.5 + r.nextDouble() * 2.8;
+            level.addParticle(p(GLINT, ThalassarEntity.FOAM), m.getX() + Math.cos(a) * rr, m.getY() + 0.2, m.getZ() + Math.sin(a) * rr,
+                    -Math.sin(a) * 0.1, 0.01, Math.cos(a) * 0.1);
+        }
+        int atk = m.clientAttack();
+        if ((atk == ThalassarAnims.TROMBE || atk == ThalassarAnims.CRACHE) && t % 2 == 0) {
+            Vec3 mo = m.mouth(1.0F);
+            level.addParticle(p(GLINT, ThalassarEntity.FOAM), mo.x + j(r, 0.3), mo.y + j(r, 0.3), mo.z + j(r, 0.3), 0, 0.02, 0);
+        }
+    }
+
     static void alchimereTick(AlchimereEntity m) {
         Level level = m.level();
         RandomSource r = m.getRandom();

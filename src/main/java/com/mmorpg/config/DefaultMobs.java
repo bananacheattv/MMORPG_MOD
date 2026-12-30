@@ -226,6 +226,14 @@ public final class DefaultMobs {
         drop(homoncule, "pierre_amelioration", 1.0, 3, 7);
         homoncule.abilities.put("leashRadius", 18.0);
         m.put("alchimere", homoncule);
+        // Thalassar, le Leviathan Englouti : boss du Temple Englouti (abysses : renvoyer ses bulles d'abysse en les frappant)
+        MobConfig leviathan = boss(65, 4100, 480, 29, 5.7, 3.8, 0.27, 1.0);
+        leviathan.displayName = "Thalassar, le Léviathan Englouti";
+        drop(leviathan, "cristal_arcanique", 0.9, 1, 2);
+        drop(leviathan, "piece_or", 1.0, 60, 112);
+        drop(leviathan, "pierre_amelioration", 1.0, 3, 7);
+        leviathan.abilities.put("leashRadius", 18.0);
+        m.put("thalassar", leviathan);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }
