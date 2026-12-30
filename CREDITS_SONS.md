@@ -1176,3 +1176,31 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « soldier shouts "germans!" high » par JD_Brick_Productions : https://freesound.org/people/JD_Brick_Productions/sounds/620472/
 - « unsheath_sword.wav » par Qat : https://freesound.org/people/Qat/sounds/107589/
 - « Đổ Muối » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/611353/
+- « 2022-02-06 wood creak 1.wav » par sit_walk : https://freesound.org/people/sit_walk/sounds/618085/
+- « BELL.wav » par kgeshev : https://freesound.org/people/kgeshev/sounds/378799/
+- « Cassette Tape Machine Fast Forward Loop » par Robo9418 : https://freesound.org/people/Robo9418/sounds/840283/
+- « Click_9 » par SignatureSoundsOrg : https://freesound.org/people/SignatureSoundsOrg/sounds/872341/
+- « Clock Chime.wav » par ecfike : https://freesound.org/people/ecfike/sounds/196569/
+- « Clock Tick » par FlashTrauma : https://freesound.org/people/FlashTrauma/sounds/398275/
+- « Creaking in Room 8.wav » par Greg_Surr : https://freesound.org/people/Greg_Surr/sounds/590171/
+- « Cuckoo Clock Chimes 12.aif » par DiArchangeli : https://freesound.org/people/DiArchangeli/sounds/462930/
+- « Cuckoo Clock » par eqavox : https://freesound.org/people/eqavox/sounds/683346/
+- « Dropping small metal spring on mic » par cb9382 : https://freesound.org/people/cb9382/sounds/877944/
+- « Ice 2 » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/263913/
+- « Ice 6 » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/263918/
+- « Ice 9 - Reverse » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/263921/
+- « Metal Flick Spring » par WasabiWielder : https://freesound.org/people/WasabiWielder/sounds/323372/
+- « Metal Scraping Against Metal » par cb9382 : https://freesound.org/people/cb9382/sounds/877946/
+- « Metal pipe Swing-1.wav » par Deathscyp : https://freesound.org/people/Deathscyp/sounds/421094/
+- « Metallic_Click » par BlondPanda : https://freesound.org/people/BlondPanda/sounds/778444/
+- « MultiWind1.wav » par BMacZero : https://freesound.org/people/BMacZero/sounds/96147/
+- « Ratchet (ratchet1.wav) » par sgossner : https://freesound.org/people/sgossner/sounds/375708/
+- « Ratchet1.aif » par blevesque4 : https://freesound.org/people/blevesque4/sounds/333610/
+- « Ratchet2.aif » par blevesque4 : https://freesound.org/people/blevesque4/sounds/333611/
+- « Ratchet4.aif » par blevesque4 : https://freesound.org/people/blevesque4/sounds/333613/
+- « Tape recorder rewind (Fanmade) » par simplewave : https://freesound.org/people/simplewave/sounds/372876/
+- « Tick Tock Clock 01 » par aglinder : https://freesound.org/people/aglinder/sounds/265577/
+- « Turn crank_Old_Metal_Machine_Loop.wav » par AslakHostaker : https://freesound.org/people/AslakHostaker/sounds/395042/
+- « Wood Creak Single V10 » par Rudmer_Rotteveel : https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/
+- « ratchet.wav » par Nomadyag : https://freesound.org/people/Nomadyag/sounds/193058/
+- « windingOldAlarmClock.wav » par tenkism : https://freesound.org/people/tenkism/sounds/414260/

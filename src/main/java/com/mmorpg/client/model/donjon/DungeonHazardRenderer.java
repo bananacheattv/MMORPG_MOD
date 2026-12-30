@@ -15,6 +15,7 @@ import com.mmorpg.entity.donjon.AlchimereEntity;
 import com.mmorpg.entity.donjon.ThalassarEntity;
 import com.mmorpg.entity.donjon.PalimpsesteEntity;
 import com.mmorpg.entity.donjon.InvictusEntity;
+import com.mmorpg.entity.donjon.CadranEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -72,6 +73,10 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             INV_TARGET = tex("invictus/cible"), INV_SAND = tex("invictus/sable"), INV_LION_TEX = tex("invictus/lion"), INV_CRATER = tex("invictus/cratere"),
             INV_TRIAL = tex("invictus/epreuve"), INV_GHOST_SWORD = tex("invictus/glaive_fantome"), INV_CROWD = tex("invictus/foule"),
             INV_LAUREL = tex("invictus/laurier"), INV_THUMB = tex("invictus/pouce");
+    private static final Identifier CAD_SLASH = tex("cadran/taille"), CAD_FAN = tex("cadran/balancier"), CAD_GEAR = tex("cadran/rouage"),
+            CAD_RING = tex("cadran/glas"), CAD_FROZEN = tex("cadran/fige"), CAD_DIAL = tex("cadran/cadran_sol"), CAD_HAND_H = tex("cadran/aiguille_sol_h"),
+            CAD_HAND_M = tex("cadran/aiguille_sol_m"), CAD_SECOND = tex("cadran/trotteuse"), CAD_FACE = tex("cadran/heure"), CAD_SPIRAL = tex("cadran/spirale"),
+            CAD_HIT = tex("cadran/impact");
     private static final Identifier[] PAL_SIGILS = {tex("palimpseste/sceau_0"), tex("palimpseste/sceau_1"), tex("palimpseste/sceau_2"), tex("palimpseste/sceau_3")};
 
     public static class State extends EntityRenderState {
@@ -218,6 +223,20 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.INV_POUCE -> thumbDown(s, ps, out, camera.orientation);
             case DungeonHazardEntity.INV_ACCLAME -> crowdCheer(s, ps, out, camera.orientation);
             case DungeonHazardEntity.INV_HUEE -> crowdBoo(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CAD_TAILLE -> handSlash(s, ps, out);
+            case DungeonHazardEntity.CAD_BALANCIER -> pendulumFan(s, ps, out);
+            case DungeonHazardEntity.CAD_ROUAGE -> rollingGear(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CAD_GLAS -> bellRing(s, ps, out);
+            case DungeonHazardEntity.CAD_FIGE -> frozenTime(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CAD_SPIRALE -> rewindSpiral(s, ps, out);
+            case DungeonHazardEntity.CAD_IMPACT -> clockImpact(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CAD_SOL -> floorDial(s, ps, out);
+            case DungeonHazardEntity.CAD_AIG_H -> floorHand(s, ps, out, CAD_HAND_H, 0.85F, 0.07F);
+            case DungeonHazardEntity.CAD_AIG_M -> floorHand(s, ps, out, CAD_HAND_M, 0.62F, 0.09F);
+            case DungeonHazardEntity.CAD_HEURE -> goalClock(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CAD_TROTTEUSE -> secondHand(s, ps, out);
+            case DungeonHazardEntity.CAD_CLAC -> handLock(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CAD_GRIPPE -> clockJam(s, ps, out, camera.orientation);
             default -> {
             }
         }
@@ -2304,6 +2323,266 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         out.submitCustomGeometry(ps, FxDraw.translucent(INV_THUMB), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 0.6F, 0, FxDraw.colA(0xFFB0A0, fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 1.2F, 0, FxDraw.col(0xFF3020, 0.5F * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.6F + 1.0F * k), 0, FxDraw.col(0xFF4030, 0.85F * (1 - k))));
+    }
+
+    // ============================================================================================== Le Grand Cadran
+
+    /** Direction d'un angle du cadran (0 = XII, sens horaire vu d'en haut) : meme convention que le lacet. */
+    private static Vector3f clockVec(float deg) {
+        float a = deg * Mth.DEG_TO_RAD;
+        return new Vector3f(-Mth.sin(a), 0, Mth.cos(a));
+    }
+
+    /** Bande texturee au sol de la base (recul tail) a la pointe (len), demi-largeur hw ; pointe = haut de l'image. */
+    private static void strip(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, Vector3f d, float tail, float len, float hw, float y, int col) {
+        float wx = d.z, wz = -d.x;
+        FxDraw.quad(b, p, new Vector3f(-d.x * tail - wx * hw, y, -d.z * tail - wz * hw), new Vector3f(-d.x * tail + wx * hw, y, -d.z * tail + wz * hw),
+                new Vector3f(d.x * len + wx * hw, y, d.z * len + wz * hw), new Vector3f(d.x * len - wx * hw, y, d.z * len - wz * hw), 0, 0, 1, 1, col);
+    }
+
+    /** Carre au sol dont le haut de l'image pointe vers d (non miroir vu d'en haut). */
+    private static void groundTo(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float x, float y, float z, Vector3f d, float h, int col) {
+        float rx = -d.z, rz = d.x;                                    // droite de l'image, vue d'en haut
+        FxDraw.quad(b, p, new Vector3f(x - d.x * h - rx * h, y, z - d.z * h - rz * h), new Vector3f(x - d.x * h + rx * h, y, z - d.z * h + rz * h),
+                new Vector3f(x + d.x * h + rx * h, y, z + d.z * h + rz * h), new Vector3f(x + d.x * h - rx * h, y, z + d.z * h - rz * h), 0, 0, 1, 1, col);
+    }
+
+    /** Taille de l'aiguille-lame : l'arc d'avertissement se dessine, puis l'eventail de laiton fauche devant lui. */
+    private void handSlash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        Vector3f dir = clockVec(s.yaw);
+        if (t < d) {
+            float blink = 0.65F + 0.35F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.5F + 0.6F * warn), 0, FxDraw.colA(0x100804, 0.5F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(CadranEntity.BRASS, (0.25F + 0.5F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        float sweep = (1.0F - FxDraw.ease(Math.min(1.0F, k * 3.0F))) * 50.0F;
+        Vector3f d1 = clockVec(s.yaw + sweep), d2 = clockVec(s.yaw + sweep + 12);
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_SLASH), (p, b) -> {
+            groundTo(b, p, -dir.x * 0.8F, 0.4F, -dir.z * 0.8F, d1, r * 1.3F, FxDraw.col(0xFFFFFF, 0.95F * flash));
+            groundTo(b, p, -dir.x * 0.8F, 1.0F, -dir.z * 0.8F, d2, r * 1.15F, FxDraw.col(CadranEntity.AMBER, 0.5F * flash));
+        });
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, dir.x * 1.2F, 0.06F, dir.z * 1.2F, r * (0.7F + 0.5F * k), s.seed % 5,
+                FxDraw.colA(0x6A5A48, 0.4F * flash)));
+    }
+
+    /** Fauche du balancier : l'eventail se dessine devant lui, puis le disque solaire balaie l'eventail en eclair d'or. */
+    private void pendulumFan(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        Vector3f dir = clockVec(s.yaw);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.4F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CAD_FAN), (p, b) -> groundTo(b, p, 0, 0.05F, 0, dir, r, FxDraw.col(CadranEntity.AMBER, (0.12F + 0.3F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        float swing = -70.0F + 140.0F * FxDraw.ease(Math.min(1.0F, k * 2.5F));
+        Vector3f bobDir = clockVec(s.yaw + swing);
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_FAN), (p, b) -> groundTo(b, p, 0, 0.08F, 0, dir, r, FxDraw.col(0xFFFFFF, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, bobDir.x * r * 0.8F, 0.6F, bobDir.z * r * 0.8F, 2.0F, 0,
+                FxDraw.col(CadranEntity.AMBER, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) -> groundTo(b, p, 0, 0.7F, 0, bobDir, r * 0.9F, FxDraw.col(CadranEntity.BRASS, 0.6F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, dir.x * r * 0.5F, 0.3F, dir.z * r * 0.5F, r * (0.5F + 0.4F * k), s.seed,
+                FxDraw.colA(0x5A4A3A, 0.4F * flash)));
+    }
+
+    /** Roue dentee : la trace s'allume au sol, puis la roue de laiton roule sur la tranche en crachant des braises. */
+    private void rollingGear(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), len = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        Vector3f dir = clockVec(s.yaw);
+        if (t < d) {
+            float a = (0.2F + 0.4F * warn) * (0.7F + 0.3F * Mth.sin(t * 0.6F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CAD_SECOND), (p, b) -> strip(b, p, dir, 0, len, 0.9F, 0.05F, FxDraw.col(CadranEntity.AMBER, a)));
+            out.submitCustomGeometry(ps, FxDraw.additive(CAD_GEAR), (p, b) -> FxDraw.ground(b, p, dir.x * 1.5F, 0.06F, dir.z * 1.5F, 1.2F * warn, t * 0.15F,
+                    FxDraw.col(CadranEntity.BRASS, 0.8F * warn)));
+            return;
+        }
+        float head = Math.min(len, (float) (1.0 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F) * Mth.clamp((len - head) / 2.5F + 0.15F, 0.0F, 1.0F);
+        float gr = 1.25F, phi = -head / gr, hx = dir.x * head, hz = dir.z * head;
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_GEAR), (p, b) -> {
+            FxDraw.billboard(b, p, cam, hx, gr + 0.05F, hz, gr, phi, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.billboard(b, p, cam, hx - dir.x * 0.6F, gr + 0.05F, hz - dir.z * 0.6F, gr * 1.05F, phi + 0.3F, FxDraw.col(CadranEntity.AMBER, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, hx, 0.06F, hz, 1.5F, 0, FxDraw.col(CadranEntity.AMBER, 0.6F * fade));
+            strip(b, p, dir, -Math.max(0, head - 5.0F), head, 0.45F, 0.05F, FxDraw.col(CadranEntity.RED, 0.3F * fade));
+        });
+    }
+
+    /** Onde du carillon : anneau de son grave qui s'elargit, mur vibrant (a sauter). En visuel : simple onde d'apparition. */
+    private void bellRing(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age;
+        boolean visual = s.kind == DungeonHazardEntity.VISUAL;
+        float d = visual ? Math.max(1, s.life) : Math.max(1, s.delay);
+        if (!visual && t < d * 0.0F) return;
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), fade = visual ? 1.0F - k : t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k), wob = 0.06F * Mth.sin(t * 2.1F);
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (1.05F + wob), t * 0.02F, FxDraw.col(0xFFFFFF, 0.85F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.97F, 1.1F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(CadranEntity.BRASS, 0.55F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.93F, 0.55F, Math.max(24, (int) (r * 6)), -t * 0.08F, FxDraw.col(CadranEntity.AMBER, 0.35F * fade));
+        });
+    }
+
+    /** Temps fige : un cadran de givre s'ouvre sous le joueur, sa trotteuse tourne de plus en plus lentement ; a l'heure, eclat
+     *  de givre bleu et colonne de temps arrete. */
+    private void frozenTime(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), hand = 360.0F * (1.0F - (1.0F - warn) * (1.0F - warn));
+            Vector3f hd = clockVec(hand);
+            out.submitCustomGeometry(ps, FxDraw.additive(CAD_FROZEN), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * open, 0, FxDraw.col(0xFFFFFF, 0.5F + 0.45F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(CAD_SECOND), (p, b) -> strip(b, p, hd, 0.2F, r * 0.85F * open, 0.18F, 0.07F, FxDraw.col(CadranEntity.TIME, 0.9F)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * open, 0.5F + 1.6F * warn, 24, t * 0.03F, FxDraw.col(CadranEntity.TIME, 0.2F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 16.0F, 0.0F, 1.0F), flash = 1.0F - k, fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_FROZEN), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(0xD8F0FF, 0.7F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.8F, 3.5F * fade, 24, t * 0.02F, FxDraw.col(CadranEntity.TIME, 0.45F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.8F + 1.2F * FxDraw.ease(k)), 0, FxDraw.col(0xFFFFFF, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.0F, 0, r * (0.6F + 0.5F * k), s.seed, FxDraw.col(CadranEntity.TIME, 0.7F * flash)));
+    }
+
+    /** Rembobinage : spirale d'ambre qui tourne a l'envers au point de depart. */
+    private void rewindSpiral(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float r = s.radius * open;
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_SPIRAL), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, -t * 0.25F, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.9F, 0, r * 0.7F, -t * 0.4F, FxDraw.col(CadranEntity.AMBER, 0.4F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.6F, 2.4F, 20, -t * 0.08F, FxDraw.col(CadranEntity.AMBER, 0.3F * fade)));
+    }
+
+    /** Impact (charge, retour) : cercle d'avertissement puis eclat de rouages et de laiton. */
+    private void clockImpact(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        if (t < d) {
+            float warn = Mth.clamp(t / d, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(CadranEntity.AMBER, 0.4F + 0.5F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 16.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_HIT), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (0.9F + 0.5F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.6F + 1.6F * FxDraw.ease(k)), 0, FxDraw.col(CadranEntity.BRASS, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.0F, 0, r * (0.5F + 0.5F * k), s.seed, FxDraw.col(CadranEntity.AMBER, 0.7F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, 0, 0.4F + k, 0, r * (0.6F + 0.6F * k), s.seed, FxDraw.colA(0x50463C, 0.5F * flash)));
+    }
+
+    private static float showFade(State s, float in, float outT) {
+        return Mth.clamp(s.age / in, 0.0F, 1.0F) * Mth.clamp((s.life - s.age) / outT, 0.0F, 1.0F);
+    }
+
+    /** Cadran geant au sol : couronne d'email ivoire aux chiffres romains (XII vers +z), liseres de laiton qui luisent. */
+    private void floorDial(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, fade = showFade(s, 16.0F, 16.0F), r = s.radius * (0.85F + 0.15F * FxDraw.ease(Mth.clamp(t / 16.0F, 0.0F, 1.0F)));
+        if (fade <= 0) return;
+        Vector3f north = clockVec(0);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CAD_DIAL), (p, b) -> groundTo(b, p, 0, 0.03F, 0, north, r, FxDraw.colA(0xFFFFFF, 0.92F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_DIAL), (p, b) -> groundTo(b, p, 0, 0.035F, 0, north, r, FxDraw.col(CadranEntity.BRASS, 0.18F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.02F, 0, FxDraw.col(CadranEntity.BRASS, (0.5F + 0.15F * Mth.sin(t * 0.1F)) * fade));
+            FxDraw.ground(b, p, 0, 0.04F, 0, 2.2F, 0, FxDraw.col(CadranEntity.AMBER, 0.6F * fade));
+        });
+    }
+
+    /** Aiguille couchee sur le cadran (angle en dixiemes de degre dans le delai, +4000 si a l'heure) ; la pointe a saisir luit. */
+    private void floorHand(State s, PoseStack ps, SubmitNodeCollector out, Identifier tex, float hw, float y) {
+        float t = s.age, fade = showFade(s, 14.0F, 14.0F);
+        if (fade <= 0) return;
+        boolean locked = s.delay >= 4000;
+        float ang = (s.delay % 4000) / 10.0F, len = s.radius;
+        Vector3f d = clockVec(ang);
+        float pulse = 0.7F + 0.3F * Mth.sin(t * 0.25F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(tex), (p, b) -> strip(b, p, d, len * 0.12F, len, hw, y, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(tex), (p, b) -> strip(b, p, d, len * 0.12F, len, hw, y + 0.005F,
+                FxDraw.col(locked ? CadranEntity.AMBER : CadranEntity.BRASS, (locked ? 0.55F * pulse : 0.2F) * fade)));
+        float tx = d.x * len * 0.85F, tz = d.z * len * 0.85F;
+        out.submitCustomGeometry(ps, FxDraw.additive(locked ? FxDraw.GLOW : FxDraw.RING), (p, b) -> FxDraw.ground(b, p, tx, y + 0.01F, tz, locked ? 1.4F : 2.4F + 0.2F * pulse, 0,
+                FxDraw.col(locked ? CadranEntity.AMBER : 0xFFE8B0, (locked ? 0.5F : 0.55F * pulse) * fade)));
+    }
+
+    /** L'heure a atteindre : cadran d'email au-dessus de lui (heure = lacet / 7,5) ; reperes d'or sur le bord du cadran au sol. */
+    private void goalClock(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = showFade(s, 12.0F, 12.0F), open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F));
+        if (fade <= 0) return;
+        int code = Math.floorMod(Math.round(s.yaw / 7.5F), 48), h = code / 4, mq = code % 4;
+        float aH = h * 30.0F, aM = mq * 90.0F, y = 6.9F, size = 1.8F * open;
+        Vector3f right = cam.transform(new Vector3f(1, 0, 0)), up = cam.transform(new Vector3f(0, 1, 0));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size * 1.4F, 0,
+                FxDraw.col(CadranEntity.AMBER, (0.22F + 0.08F * Mth.sin(t * 0.2F)) * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_FACE), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size, 0, FxDraw.col(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (float[] hand : new float[][]{{aH, 0.55F, 0.075F}, {aM, 0.86F, 0.05F}}) {
+                float a = hand[0] * Mth.DEG_TO_RAD, ca = Mth.cos(a), sa = Mth.sin(a), L = size * hand[1], w = size * hand[2];
+                Vector3f dv = new Vector3f(up).mul(ca).add(new Vector3f(right).mul(sa)), wv = new Vector3f(right).mul(ca).sub(new Vector3f(up).mul(sa));
+                Vector3f o = new Vector3f(0, y, 0), tail = new Vector3f(dv).mul(-L * 0.12F).add(o), tip = new Vector3f(dv).mul(L).add(o);
+                for (int pass = 0; pass < 2; pass++) {
+                    float ww = pass == 0 ? w * 2.2F : w;
+                    int col = pass == 0 ? FxDraw.col(CadranEntity.AMBER, 0.6F * fade) : FxDraw.col(0xFFF4D8, fade);
+                    FxDraw.quad(b, p, new Vector3f(tail).sub(new Vector3f(wv).mul(ww)), new Vector3f(tail).add(new Vector3f(wv).mul(ww)),
+                            new Vector3f(tip).add(new Vector3f(wv).mul(ww * 0.4F)), new Vector3f(tip).sub(new Vector3f(wv).mul(ww * 0.4F)),
+                            0.47F, 0.47F, 0.53F, 0.53F, col);
+                }
+            }
+            FxDraw.billboard(b, p, cam, 0, y, 0, size * 0.12F, 0, FxDraw.col(0xFFFFFF, fade));
+        });
+        // reperes au sol : ou doivent arriver les deux aiguilles
+        float pulse = 0.6F + 0.4F * Mth.sin(t * 0.3F);
+        Vector3f gH = clockVec(aH), gM = clockVec(aM);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, gH.x * CadranEntity.HOUR_LEN, 0.1F, gH.z * CadranEntity.HOUR_LEN, 1.2F, 0, FxDraw.col(CadranEntity.AMBER, 0.55F * pulse * fade));
+            FxDraw.ground(b, p, gM.x * CadranEntity.MINUTE_LEN, 0.1F, gM.z * CadranEntity.MINUTE_LEN, 1.2F, 0, FxDraw.col(CadranEntity.AMBER, 0.55F * pulse * fade));
+        });
+    }
+
+    /** Trotteuse : longue aiguille rouge qui balaie le cadran (angle = lacet + age * vitesse), sillage qui s'efface. */
+    private void secondHand(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, fade = showFade(s, 20.0F, 10.0F), speed = s.delay / 100.0F, ang = s.yaw + t * speed, len = s.radius;
+        if (fade <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_SECOND), (p, b) -> {
+            strip(b, p, clockVec(ang), len * 0.08F, len, 0.32F, 0.12F, FxDraw.col(0xFFFFFF, fade));
+            for (int i = 1; i <= 5; i++)
+                strip(b, p, clockVec(ang - i * speed * 1.2F), 0, len, 0.32F, 0.11F, FxDraw.col(CadranEntity.RED, 0.35F * fade / i));
+        });
+        Vector3f d = clockVec(ang);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            float x0 = d.x * 1.5F, z0 = d.z * 1.5F, x1 = d.x * len, z1 = d.z * len;
+            FxDraw.quad(b, p, new Vector3f(x0, 0.1F, z0), new Vector3f(x1, 0.1F, z1), new Vector3f(x1, 0.8F, z1), new Vector3f(x0, 0.8F, z0), 0, 0, 1, 1,
+                    FxDraw.col(CadranEntity.RED, 0.45F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, d.x * len, 0.13F, d.z * len, 0.9F, 0, FxDraw.col(CadranEntity.RED, 0.8F * fade)));
+    }
+
+    /** Une aiguille s'enclenche : declic de laiton, anneau et eclat. */
+    private void handLock(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float k = Mth.clamp(s.age / Math.max(1, s.life), 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.12F, 0, s.radius * (0.4F + 1.8F * FxDraw.ease(k)), 0, FxDraw.col(CadranEntity.AMBER, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.8F, 0, 1.2F + 1.4F * k, s.seed, FxDraw.col(CadranEntity.BRASS, 0.8F * flash)));
+    }
+
+    /** Mecanisme grippe : rouages qui ralentissent et se bloquent autour de lui, eclats et fumee. */
+    private void clockJam(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k * k, spin = 3.0F * (1.0F - Mth.clamp(t / 20.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(CAD_GEAR), (p, b) -> {
+            for (int i = 0; i < 3; i++) {
+                float a = i * Mth.TWO_PI / 3 + 0.4F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * 1.6F, 2.5F + i * 0.9F, Mth.sin(a) * 1.6F, 0.9F + 0.2F * i, (i % 2 == 0 ? 1 : -1) * spin * Math.min(t, 20) * 0.1F,
+                        FxDraw.col(0xFFFFFF, 0.9F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.1F, 0, s.radius * (0.6F + 2.4F * FxDraw.ease(k)), 0, FxDraw.col(CadranEntity.BRASS, 0.9F * (1 - k))));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 4.0F + k * 2.0F, 0, 2.0F + 2.0F * k, t * 0.03F, FxDraw.colA(0x4A4038, 0.55F * fade)));
     }
 
 }
