@@ -1161,6 +1161,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Steam.wav » par SukritSen : https://freesound.org/people/SukritSen/sounds/398077/
 - « Steam.wav » par SukritSen : https://freesound.org/people/SukritSen/sounds/398077/
 - « cracking_ice.mp3 » par sunflora : https://freesound.org/people/sunflora/sounds/665084/
+- « Metal Rattling » par Sunnystarstudios06 : https://freesound.org/people/Sunnystarstudios06/sounds/831768/
 - « ghost moan.mp3 » par SuperGirl71 : https://freesound.org/people/SuperGirl71/sounds/319186/
 - « raw_bubblingdrink1.ogg » par swordofkings128 : https://freesound.org/people/swordofkings128/sounds/398025/
 - « raw_bubblingdrink6.ogg » par swordofkings128 : https://freesound.org/people/swordofkings128/sounds/398028/

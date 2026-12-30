@@ -2250,5 +2250,18 @@
   "subtitles.mmorpg.gargouillard.flaque": "Foul water splashes",
   "subtitles.mmorpg.gargouillard.cri": "Stone cracks",
   "subtitles.mmorpg.gargouillard.mort": "The Gargoyle crumbles",
-  "subtitles.mmorpg.gargouillard.ambiance": "Stone creaks"
+  "subtitles.mmorpg.gargouillard.ambiance": "Stone creaks",
+  "entity.mmorpg.flagellant": "Flagellant",
+  "item.mmorpg.flagellant_spawn_egg": "Flagellant Spawn Egg",
+  "subtitles.mmorpg.flagellant.pas": "A bare foot drags a ball and chain",
+  "subtitles.mmorpg.flagellant.prie": "The Flagellant mutters a prayer",
+  "subtitles.mmorpg.flagellant.fouet": "The chain scourge whistles",
+  "subtitles.mmorpg.flagellant.touche": "The scourge rends",
+  "subtitles.mmorpg.flagellant.chaine": "A grappling chain flies",
+  "subtitles.mmorpg.flagellant.harpon": "The hook catches",
+  "subtitles.mmorpg.flagellant.penitence": "The Flagellant falls to his knees",
+  "subtitles.mmorpg.flagellant.jaillit": "Chains burst from the ground",
+  "subtitles.mmorpg.flagellant.cri": "The Flagellant groans",
+  "subtitles.mmorpg.flagellant.mort": "The Flagellant collapses in his chains",
+  "subtitles.mmorpg.flagellant.ambiance": "Chains rattle"
 }

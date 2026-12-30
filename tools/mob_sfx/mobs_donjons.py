@@ -2254,8 +2254,58 @@ def gargouillard(rng):
     write(m, 'ambiance2', space(layer((0, lp(gargoyle(1, 0.8, -6.0), 1800), 0), (0.5, drip(1, 0.5, 0.0), -8)), 'cave', -6), 'ambiance')
 
 
+def chains(i=0, d=0.6, st=0.0):
+    sid, t = ((235960, 0.1), (235960, 1.3), (593458, 0.2), (831768, 0.4), (831768, 2.2))[i]
+    return gc('chains', sid, t, d, st, 0.005, min(0.25, d / 3))         # vraies chaines qui cliquettent
+
+
+def whip_crack(i=0, st=0.0):
+    sid, t, d = ((615761, 0.15, 0.5), (529925, 0.0, 0.5), (885624, 0.0, 0.33))[i]
+    return gc('whip', sid, t, d, st, 0.001, 0.15)                        # vrai fouet qui claque
+
+
+def mantra(i=0, d=1.6, st=0.0):
+    t = (0.3, 3.1, 6.0)[i]
+    return gc('monk', 533203, t, d, st, 0.05, min(0.5, d / 3))           # vraie voix grave qui psalmodie
+
+
+def flagellant(rng):
+    m = 'flagellant'
+    # pas (4) : un pied nu sur la dalle, le boulet qui traine
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(step(k, -5.0 + k * 0.4), 3200), 0), (0.05, lp(chains(k % 2, 0.35, -2.0 - k), 4000), -18)), 'pas')
+    # prie (3) : il marmonne sa penitence sous la cagoule
+    for k in range(3):
+        write(m, f'prie{k + 1}', space(lp(mantra(k, 1.5, -1.0 + k * 0.5), 2600), 'cave', -9), 'voix')
+    # fouet (2) : les chainettes sifflent et claquent
+    write(m, 'fouet1', layer((0, swipe(1.0, 0.35), -4), (0.08, whip_crack(0, 0.0), 0), (0.08, chains(1, 0.3, 2.0), -10)), 'attaque')
+    write(m, 'fouet2', layer((0, swipe(0.0, 0.35), -4), (0.06, whip_crack(1, -1.0), 0), (0.06, chains(2, 0.3, 1.0), -10)), 'attaque')
+    # touche (2) : les crochets dechirent la chair
+    write(m, 'touche1', layer((0, gc('whip', 399183, 0.05, 0.4, 0.0, 0.001, 0.15), 0), (0.0, whip_crack(2, 1.0), -6)), 'impact')
+    write(m, 'touche2', layer((0, gc('whip', 399183, 0.05, 0.4, -2.0, 0.001, 0.15), 0), (0.0, whip_crack(0, -1.0), -6)), 'impact')
+    # chaine : la chaine a grappin file en se deroulant
+    write(m, 'chaine', layer((0, chains(0, 0.9, 0.0), 0), (0.0, swipe(-2.0, 0.5), -6)), 'attaque')
+    # harpon : le grappin mord
+    write(m, 'harpon', layer((0, whip_crack(0, -2.0), 0), (0.02, punch(-3.0, 0.4), -2), (0.0, chains(0, 0.5, -1.0), -6)), 'impact')
+    # penitence : il tombe a genoux dans ses chaines
+    write(m, 'penitence', space(layer((0, body_fall(0.0, 0.6, 1.0), 0), (0.0, chains(0, 0.8, -2.0), -2), (0.15, gc('groan', 754438, 0.1, 0.8, -3.0, 0.02, 0.3), -5)),
+                                'cave', -9), 'attaque')
+    # jaillit : des chaines surgissent de la dalle fendue
+    write(m, 'jaillit', space(layer((0, chains(0, 1.1, -3.0), 0), (0.05, chains(2, 0.9, -1.0), -2), (0.0, crack(-1.0, 0.7), -9), (0.0, rubble(-2.0, 0.7), -9)),
+                              'cave', -8), 'impact')
+    # cri (2) : il gemit sous la cagoule
+    write(m, 'cri1', layer((0, gc('groan', 196723, 1.2, 0.6, 0.0, 0.01, 0.2), 0), (0.0, chains(1, 0.3, 0.0), -12)), 'voix')
+    write(m, 'cri2', layer((0, gc('groan', 196723, 0.6, 0.7, 1.0, 0.01, 0.2), 0), (0.0, chains(0, 0.3, -1.0), -12)), 'voix')
+    # mort : un long soupir, il s'abat dans le fracas de ses chaines
+    write(m, 'mort', space(layer((0, gc('groan', 754438, 0.0, 1.0, -3.0, 0.02, 0.4), 0), (0.8, body_fall(0.0, 0.7, -1.0), -2), (0.8, chains(0, 1.2, -2.0), -2),
+                                 (1.1, chains(3, 0.8, -4.0), -6)), 'cave', -8), 'mort')
+    # ambiance (2) : des chaines cliquettent dans le noir, une priere lointaine
+    write(m, 'ambiance1', space(layer((0, lp(chains(0, 1.2, -3.0), 3500), 0), (0.2, gc('whisper', 234044, 1.1, 1.0, -2.0, 0.05, 0.3), -6)), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, gc('groan', 754438, 0.1, 1.0, -5.0, 0.03, 0.3), 0), (0.4, lp(chains(2, 0.6, -4.0), 3500), -6)), 'cave', -6), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant}

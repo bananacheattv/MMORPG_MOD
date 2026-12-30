@@ -268,3 +268,123 @@ AILE_PIERRE = Mat(P_ROCHE, level=0.5, noise=0.1, scale=2.0, grad=0.3, up=0.2, ri
 PLOMB = Mat(P_PLOMB, level=0.45, noise=0.2, scale=1.0, grad=0.25, up=0.2, rim=0.2, decos=[plomb_use])
 CROC = Mat(P_OS, level=0.55, noise=0.1, scale=1.0, grad=0.3, up=0.2, rim=0.1)
 GRIFFE_P = Mat(P_ROCHE, level=0.3, noise=0.15, scale=1.0, grad=0.4, up=0.3, rim=0.2)
+
+
+# ---------------------------------------------------------------------------------------------- Flagellant
+P_SAC = pal('#1e140c', '#302014', '#46301e', '#5e4228', '#785636', '#946e48', '#b08a60')        # toile de sac
+P_CHAIR = pal('#221a1a', '#3a2e2c', '#544442', '#6e5c56', '#8a766c', '#a69084', '#c2ac9c')       # chair morte, cendree
+P_ROUILLE = pal('#160c08', '#2a1610', '#442418', '#603420', '#7e4a2a', '#9e6638', '#c08850')     # fer rouille
+P_FER = pal('#121214', '#1e1f22', '#2e3034', '#43464b', '#5c6066', '#7a7f86', '#9ea3aa')
+P_CORDE = pal('#2e2214', '#4a3820', '#685030', '#866a42', '#a48858', '#c2a876')
+P_BOIS = pal('#1c120a', '#2e1e10', '#463018', '#5e4222', '#7a5830')
+P_BRAISE = pal('#3a0804', '#6e1006', '#a8200a', '#e04410', '#ff7a2a', '#ffb070', '#ffe2c0')
+
+
+def trame(f):
+    """Toile de sac : trame croisee (fils sombres un sur deux), quelques fils tires plus clairs, reprises grossieres."""
+    r = f.rng
+    for y in range(f.h):
+        for x in range(f.w):
+            c0 = f.get(x, y)
+            if c0[3] == 0:
+                continue
+            if (x + y) % 2 == 0 and (x % 3 == 0 or y % 3 == 0):
+                f.px(x, y, tuple(int(v * 0.84) for v in c0[:3]))
+    for _ in range(max(1, f.w * f.h // 45)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randrange(2, 4)):
+            if f.get(x + k, y)[3]:
+                f.px(x + k, y, P_SAC[5])
+    if f.side and f.w * f.h > 40 and r.random() < 0.7:          # reprise grossiere au gros fil
+        x, y = r.randrange(1, max(2, f.w - 1)), r.randrange(1, max(2, f.h - 1))
+        for k in range(3):
+            f.px(x, y + k, P_CORDE[4])
+            f.px(x - 1 + 2 * (k % 2), y + k, P_CORDE[2])
+
+
+def cicatrices(f):
+    """Chair morte : cicatrices de flagellation (estafilades sombres en diagonale, bourrelets clairs), taches violacees."""
+    r = f.rng
+    if f.w * f.h < 6:
+        return
+    n = (f.w * f.h) // 40
+    for _ in range(n):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        dx = r.choice((-1, 1))
+        for k in range(r.randrange(3, 7)):
+            f.px(x, y, P_ROUGE[1])
+            f.px(x, y - 1, P_CHAIR[5])
+            x += dx
+            y += 1 if r.random() < 0.4 else 0
+    for _ in range(max(0, f.w * f.h // 40)):
+        f.px(r.randrange(f.w), r.randrange(f.h), (92, 70, 86))
+
+
+def dos_lacere(f):
+    """Dos flagelle : estafilades en diagonale croisees (sang frais au milieu, croute sombre autour), gouttes qui coulent ;
+    cotes saillantes sur les flancs, sternum et ventre creux devant."""
+    r = f.rng
+    if f.name == 'south':
+        for k in range(3):
+            dx = 1 if k % 2 == 0 else -1
+            x = r.randrange(0, 3) if dx > 0 else f.w - 1 - r.randrange(0, 3)
+            y = r.randrange(0, f.h - 5)
+            for _ in range(r.randrange(5, 8)):
+                f.px(x, y, P_ROUGE[4] if r.random() < 0.6 else P_ROUGE[3])
+                f.px(x, y - 1, P_ROUGE[1])
+                x += dx
+                y += 1
+            if r.random() < 0.8:
+                for j in range(1, r.randrange(2, 4)):
+                    f.px(x, y + j - 1, P_ROUGE[2])
+    elif f.name in ('east', 'west') and f.h >= 8:
+        for y in range(f.h // 4, f.h * 3 // 4, 2):
+            for x in range(f.w):
+                f.px(x, y, P_CHAIR[2])
+    elif f.name == 'north' and f.h >= 8:
+        cx = f.w // 2
+        for y in range(1, f.h // 2):                                # sternum
+            f.px(cx, y, P_CHAIR[5])
+        for y in range(f.h // 4, f.h // 2 + 1, 2):                  # cotes qui saillent sous la peau
+            for x in list(range(0, cx - 1)) + list(range(cx + 2, f.w)):
+                if abs(x - cx) < 4 or y < f.h // 2:
+                    f.px(x, y, P_CHAIR[2])
+        for y in range(f.h // 2 + 1, f.h - 1):                      # ventre creux
+            for x in range(1, f.w - 1):
+                c = f.get(x, y)
+                f.px(x, y, tuple(int(v * 0.82) for v in c[:3]))
+
+
+def maillons(f):
+    """Chaine : maillons alternes (anneau clair / tranche sombre) le long de la plus grande dimension, rouille aux jointures."""
+    vertical = f.h >= f.w
+    n = f.h if vertical else f.w
+    for k in range(n):
+        lit = (k // 2) % 2 == 0
+        for j in range(f.w if vertical else f.h):
+            x, y = (j, k) if vertical else (k, j)
+            if lit:
+                f.px(x, y, P_FER[5] if k % 2 == 0 else P_FER[3])
+            else:
+                f.px(x, y, P_FER[1] if j == 0 else P_ROUILLE[3])
+
+
+def rouille(f):
+    """Fer rouille : coulures et plaques de rouille, piqures sombres, aretes plus claires."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 5)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_ROUILLE[r.randrange(2, 6)])
+    for _ in range(max(0, f.w * f.h // 12)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_FER[1])
+
+
+SAC = Mat(P_SAC, level=0.5, noise=0.15, scale=(2, 3), grad=0.3, up=0.2, down=-0.3, rim=0.1, decos=[trame])
+CHAIR_TORSE = Mat(P_CHAIR, level=0.48, noise=0.12, scale=1.5, grad=0.35, up=0.2, rim=0.1, decos=[dos_lacere])
+MANTELET = Mat(P_SAC, level=0.5, noise=0.15, scale=(2, 3), grad=0.3, up=0.2, down=-0.3, rim=0.1, decos=[trame, tatter(2, 5, 0.04)])
+SAC_BAS = Mat(P_SAC, level=0.46, noise=0.16, scale=(2, 3), grad=0.3, up=0.15, rim=0.08, decos=[trame, tatter(4, 7, 0.06)])
+CAPUCHE_SAC = Mat(P_SAC, level=0.44, noise=0.12, scale=(2, 3), grad=0.4, up=0.25, down=-0.4, rim=0.12, decos=[trame, tatter(2, 9, 0.02)])
+CHAIR = Mat(P_CHAIR, level=0.46, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.1, decos=[cicatrices])
+CHAINE = Mat(P_FER, level=0.5, noise=0.1, scale=1.0, grad=0.2, up=0.2, rim=0.0, dither=False, decos=[maillons])
+FER_ROUILLE = Mat(P_FER, level=0.5, noise=0.2, scale=1.0, grad=0.3, up=0.25, rim=0.2, decos=[rouille])
+CORDE_C = Mat(P_CORDE, level=0.55, noise=0.2, scale=1.0, grad=0.2, up=0.2, rim=0.1, decos=[plis(1)])
+BOIS_C = Mat(P_BOIS, level=0.55, noise=0.25, scale=(1, 3), grad=0.2, up=0.2, rim=0.15)

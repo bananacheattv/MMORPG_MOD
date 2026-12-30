@@ -11,6 +11,8 @@ import com.mmorpg.entity.donjonmob.catacombes.CatacombesMobs;
 import com.mmorpg.entity.donjonmob.catacombes.ChantreAnims;
 import com.mmorpg.entity.donjonmob.catacombes.ChantreEntity;
 import com.mmorpg.entity.donjonmob.catacombes.GargouillardAnims;
+import com.mmorpg.entity.donjonmob.catacombes.FlagellantAnims;
+import com.mmorpg.entity.donjonmob.catacombes.FlagellantEntity;
 import com.mmorpg.entity.donjonmob.catacombes.GargouillardEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -27,7 +29,8 @@ import java.util.Random;
 public final class CatacombesMobsClient {
     private static final Identifier ONDE = tex("onde_voix"), PORTEE = tex("portee"), NEUME = tex("neume"), VISAGE = tex("visage"),
             CERCLE = tex("cercle_requiem"), JET = tex("jet_croupi"), FLAQUE = tex("flaque_croupie"), CRATERE = tex("cratere"),
-            GRAVATS = tex("gravats"), GOUTTES = tex("gouttes");
+            GRAVATS = tex("gravats"), GOUTTES = tex("gouttes"), MAILLONS = tex("maillons"), GRAPPIN = tex("grappin"), SANG = tex("sang"),
+            CHAINES_SOL = tex("chaines_sol"), SCEAU = tex("sceau_penitence");
 
     private CatacombesMobsClient() {
     }
@@ -57,11 +60,21 @@ public final class CatacombesMobsClient {
         MobFxStyles.hazard(GargouillardEntity.STYLE_JET, CatacombesMobsClient::foulJet);
         MobFxStyles.hazard(GargouillardEntity.STYLE_FLAQUE, CatacombesMobsClient::foulPool);
         MobFxStyles.hazard(GargouillardEntity.STYLE_EBOULE, CatacombesMobsClient::rubbleFall);
+        event.registerEntityRenderer(CatacombesMobs.FLAGELLANT.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(FlagellantModel.LAYER), FlagellantModel.animations(), FlagellantAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "flagellant", FlagellantAnims.COUNT, 0.5F, FlagellantEntity.RENDER_SCALE));
+        MobFxStyles.hazard(FlagellantEntity.STYLE_FOUET, CatacombesMobsClient::scourge);
+        MobFxStyles.shot(FlagellantEntity.STYLE_GRAPPIN, CatacombesMobsClient::hookFlight);
+        MobFxStyles.hazard(FlagellantEntity.STYLE_RAPPEL, CatacombesMobsClient::chainReel);
+        MobFxStyles.hazard(FlagellantEntity.STYLE_PENITENCE, CatacombesMobsClient::penance);
+        MobFxStyles.hazard(FlagellantEntity.STYLE_SANG, CatacombesMobsClient::bloodSeal);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ChantreModel.LAYER, ChantreModel::createBodyLayer);
         event.registerLayerDefinition(GargouillardModel.LAYER, GargouillardModel::createBodyLayer);
+        event.registerLayerDefinition(FlagellantModel.LAYER, FlagellantModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -87,6 +100,34 @@ public final class CatacombesMobsClient {
         for (int i = 0; i < n; i++) {
             float u0 = i / (float) n, u1 = (i + 1) / (float) n;
             FxDraw.ribbon(b, p, cam, pts[i], pts[i + 1], width, width, u0, u1, FxDraw.col(rgb, alpha), FxDraw.col(rgb, alpha));
+        }
+    }
+
+    /** Bande orientee de a vers c (largeur 2w, face a la camera), sous-rectangle u0..u1 de la texture. */
+    static void strip(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, Vector3f a, Vector3f c, float w, float u0, float u1, int col) {
+        Vector3f view = cam.transform(new Vector3f(0, 0, 1));
+        Vector3f side = new Vector3f(c).sub(a).cross(view);
+        if (side.lengthSquared() < 1e-6F) side.set(0, 1, 0);
+        side.normalize(w);
+        FxDraw.quad(b, p, new Vector3f(a).sub(side), new Vector3f(c).sub(side), new Vector3f(c).add(side), new Vector3f(a).add(side), u0, 0, u1, 1, col);
+    }
+
+    /** Chaine : maillons couches le long de la polyligne, face et tranche alternees, qui se chevauchent d'un quart. */
+    static void chain(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, Vector3f[] pts, float link, int col) {
+        float step = link * 0.72F, carry = 0.0F;
+        int k = 0;
+        for (int i = 0; i + 1 < pts.length; i++) {
+            Vector3f a = pts[i], c = pts[i + 1];
+            float len = a.distance(c);
+            if (len < 1e-4F) continue;
+            Vector3f d = new Vector3f(c).sub(a).div(len);
+            for (float u = carry; u < len; u += step, k++) {
+                Vector3f m = new Vector3f(d).mul(u).add(a);
+                Vector3f m0 = new Vector3f(d).mul(-link * 0.5F).add(m), m1 = new Vector3f(d).mul(link * 0.5F).add(m);
+                boolean face = (k & 1) == 0;
+                strip(b, p, cam, m0, m1, face ? link * 0.36F : link * 0.2F, face ? 0.0F : 0.5F, face ? 0.5F : 1.0F, col);
+                carry = u + step - len;
+            }
         }
     }
 
@@ -375,5 +416,154 @@ public final class CatacombesMobsClient {
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.billboard(b, p, cam, 0, 0.6F + 0.03F * t, 0, 0.3F, 0, FxDraw.col(CatacombesMobs.AME, 0.6F * Mth.clamp(1.0F - t / 30.0F, 0, 1))));
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Flagellant
+
+    /** Coup de fouet : trois traits de chainettes en arc (cote dans delay), sillage rouille, gouttes de sang projetees. */
+    private static void scourge(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 3.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD, side = s.delay == 0 ? 1.0F : -1.0F;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        Vector3f c = new Vector3f(fwd).mul(-0.3F);
+        Vector3f e1 = new Vector3f(fwd), e2 = side > 0 ? new Vector3f(0, 1, 0).add(new Vector3f(right).mul(0.4F)).normalize()
+                : new Vector3f(right).mul(-1.0F).add(0, 0.35F, 0).normalize();
+        float a0 = side > 0 ? 1.4F : 1.6F, a1 = side > 0 ? -0.8F : -1.2F, head = a0 + (a1 - a0) * sweep;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) -> {
+            if (Math.abs(a0 - head) < 0.05F) return;
+            for (int j = 0; j < 3; j++) {
+                float r = s.radius * (0.78F + 0.12F * j), w = 0.07F;
+                FxDraw.arc(b, p, c, e1, e2, r - w, r + w, a0, head, 14, FxDraw.col(0xE0D8CC, 0.85F * fade));
+            }
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.6F, s.radius * 1.1F, a0, head, 14, FxDraw.col(CatacombesMobs.ROUILLE, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SANG), (p, b) -> {
+            if (t < 1.5F) return;
+            Random rnd = new Random(s.seed * 61L);
+            float tt = t - 1.5F, k = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+            for (int i = 0; i < 6; i++) {
+                float a = a0 + (a1 - a0) * (0.3F + 0.6F * rnd.nextFloat()), r = s.radius * (0.8F + 0.25F * rnd.nextFloat()), sp = 0.05F + 0.06F * rnd.nextFloat();
+                Vector3f q = new Vector3f(e1).mul(Mth.cos(a) * r).add(new Vector3f(e2).mul(Mth.sin(a) * r)).add(c);
+                Vector3f out1 = new Vector3f(q).sub(c).normalize(sp * tt);
+                frame4(b, p, cam, q.x + out1.x, q.y + out1.y - 0.02F * tt * tt, q.z + out1.z, 0.06F + 0.04F * rnd.nextFloat(), i & 3, i, FxDraw.colA(0xFFFFFF, k));
+            }
+        });
+    }
+
+    /** Grappin en vol : fer oriente dans le sens du vol, la chaine se deroule derriere jusqu'a la main. */
+    private static void hookFlight(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        if (s.age < 1.0F) return;
+        Vector3f d = new Vector3f(s.dir).normalize();
+        Vector3f tip = new Vector3f(d).mul(0.3F), tail = new Vector3f(d).mul(-0.35F);
+        float maxLen = Math.max(0.0F, s.age * FlagellantEntity.HOOK_SPEED - 0.35F);
+        java.util.List<Vector3f> line = new java.util.ArrayList<>();
+        line.add(new Vector3f(tail));
+        float run = 0.0F;
+        for (int i = 0; i < s.trail.size() && run < maxLen; i++) {
+            Vector3f h = s.trail.get(i);
+            Vector3f q = new Vector3f(h.x, h.y - 0.04F * i * Math.min(1.0F, i / 3.0F), h.z);
+            if (q.dot(d) > -0.35F) continue;
+            Vector3f last = line.get(line.size() - 1);
+            float seg = last.distance(q);
+            if (run + seg > maxLen) {
+                q = new Vector3f(last).lerp(q, (maxLen - run) / Math.max(seg, 1e-4F));
+                seg = maxLen - run;
+            }
+            line.add(q);
+            run += seg;
+        }
+        Vector3f[] pts = line.toArray(new Vector3f[0]);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MAILLONS), (p, b) -> chain(b, p, cam, pts, 0.16F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.translucent(GRAPPIN), (p, b) -> strip(b, p, cam, tail, tip, 0.17F, 0, 1, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.25F, 0, FxDraw.col(CatacombesMobs.BRAISE, 0.25F)));
+    }
+
+    /**
+     * Rappel : la chaine, tendue de la main au point touche, se rembobine en 10 ticks en ramenant le grappin ; tendue et qui
+     * vibre si elle ramene une proie (delay >= 100), molle a vide ; delay % 100 - 40 = denivele main - impact en dixiemes.
+     */
+    private static void chainReel(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        boolean caught = s.delay >= 100;
+        float fall = ((s.delay % 100) - 40) / 10.0F;
+        float ext = 1.0F - FxDraw.ease(Mth.clamp((t - 1.0F) / (s.life - 2.0F), 0.0F, 1.0F));
+        float len = Math.max(0.3F, s.radius * ext);
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), drop = -fall * ext;
+        int n = 16;
+        Vector3f[] pts = new Vector3f[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float u = (float) i / n, dd = len * u;
+            float sag = caught ? 0.05F * Mth.sin(u * Mth.PI * 3) * Mth.sin(t * 3.3F) : -0.4F * Mth.sin(u * Mth.PI) * ext;
+            pts[i] = new Vector3f(dx * dd, drop * u + sag, dz * dd);
+        }
+        Vector3f end = pts[n], dir = new Vector3f(dx, 0, dz);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MAILLONS), (p, b) -> chain(b, p, cam, pts, 0.16F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.translucent(GRAPPIN), (p, b) ->
+                strip(b, p, cam, new Vector3f(end).sub(new Vector3f(dir).mul(0.35F)), new Vector3f(end).add(new Vector3f(dir).mul(0.3F)), 0.17F, 0, 1,
+                        0xFFFFFFFF));
+        if (caught && t < 7) out.submitCustomGeometry(ps, FxDraw.translucent(SANG), (p, b) -> {
+            for (int i = 0; i < 3; i++) {
+                frame4(b, p, cam, end.x + (i - 1) * 0.15F, end.y + 0.08F * i - 0.01F * t * t, end.z, 0.12F, 1 + i % 3, i * 2.1F,
+                        FxDraw.colA(0xFFFFFF, 0.95F - t * 0.12F));
+            }
+        });
+    }
+
+    /**
+     * Penitence : sous lui le sceau de penitence se fend pendant qu'il se fouette (cercle d'alerte qui se resserre), puis au
+     * tick de frappe une couronne de chaines jaillit du sol (crochets en haut), onde de poussiere ; les chaines replongent.
+     */
+    private static void penance(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), pre = Mth.clamp(t / d, 0.0F, 1.0F), after = t - d;
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(SCEAU), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.5F + 0.5F * FxDraw.ease(pre)), s.yaw * Mth.DEG_TO_RAD,
+                        FxDraw.colA(0xFFFFFF, (0.35F + 0.6F * pre) * fade)));
+        if (after < 0) {
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius, s.seed, FxDraw.col(CatacombesMobs.SANG, 0.25F + 0.3F * pre));
+                FxDraw.ground(b, p, 0, 0.06F, 0, s.radius * (1.0F - 0.75F * pre), -s.seed, FxDraw.col(CatacombesMobs.BRAISE, 0.2F * pre));
+            });
+            return;
+        }
+        float rise = FxDraw.ease(Mth.clamp(after / 3.0F, 0.0F, 1.0F)), sink = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CHAINES_SOL), (p, b) -> {
+            Random rnd = new Random(s.seed * 67L);
+            for (int i = 0; i < 12; i++) {
+                float a = (i + rnd.nextFloat() * 0.6F) / 12.0F * Mth.TWO_PI, r = s.radius * (0.45F + 0.5F * rnd.nextFloat());
+                float h = 1.4F + 0.9F * rnd.nextFloat(), w = h * 0.3F;
+                float y = -h * (1.0F - rise * sink) + 0.02F * Mth.sin(t * 0.9F + i);
+                int f = i & 3;
+                upright(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, w, h, f * 0.25F, f * 0.25F + 0.25F, FxDraw.colA(0xFFFFFF, Math.min(1.0F, sink * 1.5F)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            float k = Mth.clamp(1.0F - after / 8.0F, 0.0F, 1.0F);
+            FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.5F + 0.9F * FxDraw.ease(Mth.clamp(after / 8.0F, 0, 1))), s.seed, FxDraw.col(0xC8C2B8, 0.6F * k));
+            FxDraw.ground(b, p, 0, 0.07F, 0, s.radius * 0.95F, -s.seed, FxDraw.col(CatacombesMobs.SANG, 0.4F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(GRAVATS), (p, b) -> {
+            Random rnd = new Random(s.seed * 83L);
+            for (int i = 0; i < 14; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * (0.4F + 0.6F * rnd.nextFloat()), vy = 0.14F + rnd.nextFloat() * 0.12F;
+                float y = vy * after - 0.02F * after * after;
+                if (y < 0) continue;
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.06F + rnd.nextFloat() * 0.05F, i & 3, after * 0.3F + i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Mort : le sceau de penitence se dessine sous le corps, le sang s'y repand puis tout s'estompe ; braises qui s'eteignent. */
+    private static void bloodSeal(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 20.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(SCEAU), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.4F + 0.6F * grow), s.yaw * Mth.DEG_TO_RAD, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float k = Mth.clamp(1.0F - t / 30.0F, 0, 1);
+            for (int i = 0; i < 2; i++) {
+                FxDraw.billboard(b, p, cam, (i - 0.5F) * 0.15F, 0.25F + 0.02F * t, 0, 0.12F, 0, FxDraw.col(CatacombesMobs.BRAISE, 0.8F * k));
+            }
+        });
     }
 }

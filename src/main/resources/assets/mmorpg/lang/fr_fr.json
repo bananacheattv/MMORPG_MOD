@@ -2250,5 +2250,18 @@
   "subtitles.mmorpg.gargouillard.flaque": "L’eau croupie gicle",
   "subtitles.mmorpg.gargouillard.cri": "La pierre se fend",
   "subtitles.mmorpg.gargouillard.mort": "Le Gargouillard s’écroule en gravats",
-  "subtitles.mmorpg.gargouillard.ambiance": "La pierre craque"
+  "subtitles.mmorpg.gargouillard.ambiance": "La pierre craque",
+  "entity.mmorpg.flagellant": "Flagellant",
+  "item.mmorpg.flagellant_spawn_egg": "Œuf d'apparition de Flagellant",
+  "subtitles.mmorpg.flagellant.pas": "Un pied nu traîne un boulet",
+  "subtitles.mmorpg.flagellant.prie": "Le Flagellant marmonne une prière",
+  "subtitles.mmorpg.flagellant.fouet": "Le fouet à chaînettes siffle",
+  "subtitles.mmorpg.flagellant.touche": "Le fouet lacère",
+  "subtitles.mmorpg.flagellant.chaine": "Une chaîne à grappin file",
+  "subtitles.mmorpg.flagellant.harpon": "Le grappin accroche",
+  "subtitles.mmorpg.flagellant.penitence": "Le Flagellant tombe à genoux",
+  "subtitles.mmorpg.flagellant.jaillit": "Des chaînes jaillissent du sol",
+  "subtitles.mmorpg.flagellant.cri": "Le Flagellant gémit",
+  "subtitles.mmorpg.flagellant.mort": "Le Flagellant s’effondre dans ses chaînes",
+  "subtitles.mmorpg.flagellant.ambiance": "Des chaînes cliquettent"
 }

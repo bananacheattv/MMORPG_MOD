@@ -11656,5 +11656,120 @@
         "name": "mmorpg:gargouillard/ambiance2"
       }
     ]
+  },
+  "flagellant.pas": {
+    "subtitle": "subtitles.mmorpg.flagellant.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/pas1"
+      },
+      {
+        "name": "mmorpg:flagellant/pas2"
+      },
+      {
+        "name": "mmorpg:flagellant/pas3"
+      },
+      {
+        "name": "mmorpg:flagellant/pas4"
+      }
+    ]
+  },
+  "flagellant.prie": {
+    "subtitle": "subtitles.mmorpg.flagellant.prie",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/prie1"
+      },
+      {
+        "name": "mmorpg:flagellant/prie2"
+      },
+      {
+        "name": "mmorpg:flagellant/prie3"
+      }
+    ]
+  },
+  "flagellant.fouet": {
+    "subtitle": "subtitles.mmorpg.flagellant.fouet",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/fouet1"
+      },
+      {
+        "name": "mmorpg:flagellant/fouet2"
+      }
+    ]
+  },
+  "flagellant.touche": {
+    "subtitle": "subtitles.mmorpg.flagellant.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/touche1"
+      },
+      {
+        "name": "mmorpg:flagellant/touche2"
+      }
+    ]
+  },
+  "flagellant.chaine": {
+    "subtitle": "subtitles.mmorpg.flagellant.chaine",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/chaine"
+      }
+    ]
+  },
+  "flagellant.harpon": {
+    "subtitle": "subtitles.mmorpg.flagellant.harpon",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/harpon"
+      }
+    ]
+  },
+  "flagellant.penitence": {
+    "subtitle": "subtitles.mmorpg.flagellant.penitence",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/penitence"
+      }
+    ]
+  },
+  "flagellant.jaillit": {
+    "subtitle": "subtitles.mmorpg.flagellant.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/jaillit"
+      }
+    ]
+  },
+  "flagellant.cri": {
+    "subtitle": "subtitles.mmorpg.flagellant.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/cri1"
+      },
+      {
+        "name": "mmorpg:flagellant/cri2"
+      }
+    ]
+  },
+  "flagellant.mort": {
+    "subtitle": "subtitles.mmorpg.flagellant.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/mort"
+      }
+    ]
+  },
+  "flagellant.ambiance": {
+    "subtitle": "subtitles.mmorpg.flagellant.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:flagellant/ambiance1"
+      },
+      {
+        "name": "mmorpg:flagellant/ambiance2"
+      }
+    ]
   }
 }

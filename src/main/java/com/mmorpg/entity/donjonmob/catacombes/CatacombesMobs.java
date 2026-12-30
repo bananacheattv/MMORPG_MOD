@@ -13,7 +13,8 @@ import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 public final class CatacombesMobs {
     /** Couleurs des catacombes : ame (bleu pale), os ivoire, etole violette, cierge, argent terni, pierre, rubrique. */
     public static final int AME = 0xA2BCE8, AME_VIVE = 0xDBE8FF, OS = 0xDDD2B0, ETOLE = 0x783C9A, CIERGE = 0xFFC850, ARGENT = 0xC3CBD0,
-            PIERRE = 0x8F8C8B, ROUGE = 0x9E221A, EAU = 0x4A6A3A, LICHEN = 0x90A04A, PLOMB = 0x56A088;
+            PIERRE = 0x8F8C8B, ROUGE = 0x9E221A, EAU = 0x4A6A3A, LICHEN = 0x90A04A, PLOMB = 0x56A088,
+            SANG = 0x8C1612, ROUILLE = 0x9E6638, BRAISE = 0xFF7A2A, FER = 0x5C6066;
 
     // ---------------------------------------------------------------------------------------------- Chantre
     public static final DeferredHolder<EntityType<?>, EntityType<ChantreEntity>> CHANTRE = mob("chantre", ChantreEntity::new, 0.8F, 1.9F,
@@ -61,6 +62,28 @@ public final class CatacombesMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_HURT = sound("gargouillard.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_DEATH = sound("gargouillard.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_AMBIENT = sound("gargouillard.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Flagellant
+    public static final DeferredHolder<EntityType<?>, EntityType<FlagellantEntity>> FLAGELLANT = mob("flagellant", FlagellantEntity::new, 0.8F, 1.9F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 95)
+                    .add(Attributes.MOVEMENT_SPEED, 0.27)
+                    .add(Attributes.ARMOR, 4)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 30)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_STEP = sound("flagellant.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_PRAY = sound("flagellant.prie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_WHIP = sound("flagellant.fouet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_REND = sound("flagellant.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_CHAIN = sound("flagellant.chaine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_HOOK = sound("flagellant.harpon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_KNEEL = sound("flagellant.penitence");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_BURST = sound("flagellant.jaillit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_HURT = sound("flagellant.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_DEATH = sound("flagellant.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_AMBIENT = sound("flagellant.ambiance");
 
     private CatacombesMobs() {
     }

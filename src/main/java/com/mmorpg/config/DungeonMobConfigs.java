@@ -199,5 +199,9 @@ public final class DungeonMobConfigs {
         drop(grg, "os_maudit", 0.25, 1, 2);
         drop(grg, "piece_or", 0.9, 3, 9);
         drop(grg, "pierre_amelioration", 0.1, 1, 1);
+        MobConfig flg = mob(m, "flagellant", "Flagellant", 35, Role.BRUTE, 0.3);
+        drop(flg, "os_maudit", 0.25, 1, 2);
+        drop(flg, "piece_or", 0.9, 3, 9);
+        drop(flg, "pierre_amelioration", 0.1, 1, 1);
     }
 }
