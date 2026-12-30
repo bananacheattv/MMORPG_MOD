@@ -10,6 +10,7 @@ Mine d'Amethyste
 Crypte Gobeline
   Mousserain (gisant de pierre moussu) : voir sa recette.
 """
+import donjons as dj
 from engine import glide, layer, lowshelf, lp, hp, space, swell, write
 from fsbank import event, loudest, take
 
@@ -2387,8 +2388,114 @@ def encensier(rng):
     write(m, 'ambiance2', space(layer((0, lp(female_choir(0), 2000), -2), (0.2, lp(chains(2, 0.6, 3.0), 5000), -10)), 'cave', -6), 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Forge des Profondeurs
+
+def enclumier(rng):
+    m = 'enclumier'
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(dj.struck(k, -9.0 + k * 0.5, 0.35), 2200), -6), (0, thud(-5.0 + k * 0.4, 0.45), 0)), 'pas')
+    write(m, 'gronde1', space(layer((0, lp(T('for_creak', 828392, 0.2, 1.1, -5, 0.03, 0.4), 3000), 0), (0.1, dj.furnace(1.0, -3), -5)), 'cave', -8), 'voix')
+    write(m, 'gronde2', space(layer((0, lp(T('for_creak', 882559, 1.0, 1.0, -5, 0.05, 0.4), 3000), 0), (0.0, dj.furnace(1.0, -4), -5)), 'cave', -8), 'voix')
+    write(m, 'leve', layer((0, T('for_creak', 828392, 0.2, 0.7, 2, 0.02, 0.3), -3), (0.15, swipe(-4.0, 0.5), 0)), 'attaque')
+    write(m, 'frappe', space(layer((0, T('for_clang', 614062, 0.0, 1.0, -4, 0.001, 0.4), -2), (0.0, thud(-5.0, 0.9), 0),
+                                   (0.0, rock(-3.0, 0.7), -3), (0.02, quake(1.0), -5)), 'cave', -8), 'impact')
+    write(m, 'enclume', space(layer((0, dj.anvil(0, -3, 1.4), 0), (0.0, dj.struck(1, -5, 1.2), -8)), 'cave', -8), 'impact')
+    write(m, 'etincelles', layer((0, dj.sparks(1.1, 0), 0), (0.0, dj.flame(1, -2, 0.9), -4), (0.0, dj.anvil(1, -4, 1.0), -8)), 'attaque')
+    write(m, 'charge', layer((0, T('for_creak', 882559, 2.0, 0.8, 0, 0.02, 0.3), -5), (0.05, deep_whoosh(0.9, -2.0), -2), (0.0, dj.flame(2, -3, 0.9), -5)), 'attaque')
+    write(m, 'choc', layer((0, T('for_clang', 614062, 0.0, 1.0, -2, 0.001, 0.4), 0), (0.0, punch(-4.0, 0.5), 0), (0.02, thud(-3.0, 0.6), -4)), 'impact')
+    write(m, 'cri1', layer((0, dj.struck(2, -3, 0.6), 0), (0.0, punch(-4.0, 0.4), -6)), 'voix')
+    write(m, 'cri2', layer((0, dj.struck(3, -4, 0.6), 0), (0.0, T('for_creak', 828392, 0.4, 0.5, -3, 0.02, 0.2), -6)), 'voix')
+    write(m, 'mort', space(layer((0, T('for_creak', 828392, 0.2, 1.2, -5, 0.02, 0.4), 0), (0.9, dj.crash(-3, 1.6), 0), (0.95, thud(-5.0, 0.9), -2),
+                                 (1.1, dj.anvil(2, -6, 1.3), -6), (0.6, dj.hiss(1.4, -3), -10)), 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(layer((0, dj.furnace(2.2, -2), 0), (0.6, lp(dj.anvil(3, -8, 0.9), 2000), -12)), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, dj.furnace(2.0, -5), 0), (0.4, lp(T('for_creak', 882559, 0.4, 1.0, -4, 0.1, 0.4), 2500), -8)), 'cave', -6), 'ambiance')
+
+
+def soufflet(rng):
+    m = 'soufflet'
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(dj.struck(k, -1.0 + k, 0.18), 4000), -4), (0, thud(-1.0 + k * 0.5, 0.2), -6)), 'pas')
+    write(m, 'halete1', space(layer((0, lp(dj.bellows(1.1, 0, 1.9), 4500), 0), (0.3, T('for_creak', 828392, 0.4, 0.5, 4, 0.02, 0.2), -10)), 'cave', -9), 'voix')
+    write(m, 'halete2', space(layer((0, lp(dj.bellows(1.0, 2, 1.9), 4500), 0), (0.0, dj.hiss(0.8, 3), -12)), 'cave', -9), 'voix')
+    write(m, 'gonfle', layer((0, dj.bellows(0.9, -2, 1.9), 0), (0.0, T('for_creak', 828392, 0.2, 0.7, 2, 0.02, 0.3), -8)), 'attaque')
+    write(m, 'flamme', space(layer((0, dj.flame(0, -2, 1.2), 0), (0.1, dj.flame(1, -1, 1.0), -3), (0.0, dj.bellows(1.1, -3, 1.9), -5)), 'cave', -10), 'attaque')
+    write(m, 'rafale', space(layer((0, deep_whoosh(0.9, 2.0), 0), (0.0, puff(-3.0, 0.9), -2), (0.0, dj.hiss(0.6, -2), -6), (0.0, punch(-5.0, 0.4), -8)), 'cave', -9), 'impact')
+    write(m, 'crache', layer((0, puff(2.0, 0.4), 0), (0.0, dj.flame(2, 3, 0.5), -5), (0.0, dj.struck(1, 3, 0.25), -14)), 'attaque')
+    write(m, 'braise1', layer((0, dj.flame(1, 1, 0.6), 0), (0.0, thud(-1.0, 0.4), -5)), 'impact')
+    write(m, 'braise2', layer((0, dj.flame(2, 0, 0.6), 0), (0.0, rock(2.0, 0.3), -8)), 'impact')
+    write(m, 'cri1', layer((0, T('for_creak', 882559, 1.0, 0.45, 5, 0.01, 0.2), 0), (0.0, puff(0.0, 0.4), -5)), 'voix')
+    write(m, 'cri2', layer((0, T('for_creak', 828392, 0.4, 0.45, 6, 0.01, 0.2), 0), (0.0, dj.hiss(0.4, 2), -7)), 'voix')
+    write(m, 'mort', space(layer((0, dj.bellows(1.6, -4, 1.9), 0), (0.1, T('for_creak', 828392, 0.2, 1.0, -2, 0.02, 0.4), -5), (0.9, dj.hiss(1.3, -4), -6),
+                                 (1.1, dj.crash(1, 1.1), -5), (1.15, thud(-2.0, 0.6), -5)), 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(layer((0, lp(dj.bellows(1.6, -3, 1.9), 3000), 0)), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, dj.furnace(1.8, 2), -2), (0.3, lp(dj.bellows(1.2, 0, 1.9), 3000), -3)), 'cave', -7), 'ambiance')
+
+
+def rivetier(rng):
+    m = 'rivetier'
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, dj.struck(k, 1.0 + k * 0.5, 0.2), -3), (0, thud(0.0, 0.2), -6)), 'pas')
+    write(m, 'cliquete1', layer((0, T('for_drop', 693582, 0.0, 0.3, 7, 0.001, 0.1), 0), (0.18, T('for_drop', 693582, 0.0, 0.3, 9, 0.001, 0.1), -3)), 'voix')
+    write(m, 'cliquete2', space(layer((0, T('for_creak', 882559, 1.0, 0.5, 7, 0.01, 0.2), -2), (0.3, T('for_drop', 693582, 0.0, 0.3, 8, 0.001, 0.1), -4)), 'cave', -10), 'voix')
+    write(m, 'arme', layer((0, T('for_creak', 828392, 0.2, 0.55, 5, 0.01, 0.2), -2), (0.4, T('for_drop', 693582, 0.0, 0.25, 6, 0.001, 0.1), -3)), 'attaque')
+    write(m, 'tir1', space(layer((0, T('for_clang', 614062, 0.0, 0.4, 7, 0.001, 0.15), -4), (0.0, swipe(3.0, 0.4), 0), (0.0, punch(2.0, 0.25), -5)), 'cave', -11), 'attaque')
+    write(m, 'tir2', space(layer((0, T('for_clang', 614062, 0.0, 0.4, 9, 0.001, 0.15), -4), (0.0, swipe(4.0, 0.4), 0), (0.0, punch(1.0, 0.25), -5)), 'cave', -11), 'attaque')
+    write(m, 'touche1', layer((0, dj.anvil(0, 6, 0.4), -3), (0.0, rock(3.0, 0.3), -4)), 'impact')
+    write(m, 'touche2', layer((0, dj.struck(1, 4, 0.4), 0), (0.0, rock(2.0, 0.3), -4)), 'impact')
+    write(m, 'plante', space(layer((0, T('for_clang', 614062, 0.0, 0.8, 0, 0.001, 0.3), -2), (0.0, rock(-2.0, 0.6), 0), (0.0, thud(-2.0, 0.6), -2)), 'cave', -9), 'impact')
+    write(m, 'jaillit', layer((0, dj.anvil(1, 3, 0.5), -5), (0.0, crack(3.0, 0.4), 0), (0.0, dj.struck(2, 2, 0.4), -6)), 'impact')
+    write(m, 'cri1', layer((0, T('for_creak', 882559, 2.0, 0.45, 4, 0.01, 0.2), 0), (0.0, dj.struck(2, 1, 0.3), -5)), 'voix')
+    write(m, 'cri2', layer((0, T('for_creak', 828392, 0.4, 0.45, 3, 0.01, 0.2), 0), (0.0, dj.struck(3, 0, 0.3), -5)), 'voix')
+    write(m, 'mort', space(layer((0, T('for_creak', 828392, 0.2, 1.0, 1, 0.02, 0.4), 0), (0.7, dj.crash(2, 1.3), -1), (0.9, dj.struck(0, 3, 0.6), -5),
+                                 (1.15, T('for_drop', 693582, 0.0, 0.6, 2, 0.001, 0.2), -4), (1.35, T('for_drop', 693582, 0.0, 0.5, 6, 0.001, 0.2), -8)), 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(layer((0, lp(T('for_creak', 882559, 0.4, 1.0, 6, 0.1, 0.4), 4000), 0), (0.7, T('for_drop', 693582, 0.0, 0.3, 10, 0.001, 0.1), -10)), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(T('for_creak', 828392, 0.2, 1.0, 7, 0.1, 0.4), 4000), 0), (0.5, T('for_drop', 693582, 0.0, 0.3, 11, 0.001, 0.1), -10)), 'cave', -7), 'ambiance')
+
+
+def fondeur(rng):
+    m = 'fondeur'
+    for k in range(4):
+        write(m, f'glisse{k + 1}', layer((0, dj.lava(0.5, -3.0 + k, 5.4 + k * 0.4), 0), (0.0, thud(-5.0 + k * 0.4, 0.3), -8)), 'pas')
+    write(m, 'bouillonne1', space(layer((0, dj.lava(1.2, -4.0, 5.4), 0), (0.1, dj.furnace(1.0, -3), -5)), 'cave', -8), 'voix')
+    write(m, 'bouillonne2', space(layer((0, dj.lava(1.1, -2.0, 6.8), 0), (0.2, dj.hiss(0.7, -3), -10)), 'cave', -8), 'voix')
+    write(m, 'louche', space(layer((0, swipe(-4.0, 0.5), 0), (0.05, dj.flame(1, -2, 0.8), -2), (0.1, dj.lava(0.9, 0.0, 6.0), -4), (0.3, dj.hiss(0.6, 0), -8)), 'cave', -9), 'attaque')
+    write(m, 'verse', space(layer((0, dj.lava(2.0, -2.0, 5.4), 0), (0.0, dj.flame(0, -3, 1.2), -3), (0.2, dj.hiss(1.5, -2), -6)), 'cave', -9), 'attaque')
+    write(m, 'enfonce', layer((0, dj.lava(1.1, -5.0, 6.4), 0), (0.0, deep_whoosh(0.9, -5.0), -5), (0.4, dj.hiss(0.6, -4), -8)), 'attaque')
+    write(m, 'irruption', space(layer((0, dj.boom(2.0, -2), -2), (0.0, dj.flame(0, -2, 1.4), 0), (0.02, dj.flame(2, 0, 1.2), -3), (0.05, rock(-4.0, 0.8), -3),
+                                      (0.1, dj.lava(1.4, 0.0, 5.4), -5)), 'cave', -8), 'impact')
+    write(m, 'brule1', layer((0, dj.hiss(0.9, 1), 0), (0.0, dj.flame(2, 2, 0.6), -6)), 'impact')
+    write(m, 'brule2', layer((0, dj.hiss(0.9, -1), 0), (0.0, dj.lava(0.7, 1.0, 6.2), -5)), 'impact')
+    write(m, 'cri1', layer((0, dj.lava(0.6, -5.0, 5.6), 0), (0.0, dj.flame(1, -5, 0.6), -5), (0.0, punch(-5.0, 0.4), -4)), 'voix')
+    write(m, 'cri2', layer((0, dj.lava(0.6, -4.0, 7.0), 0), (0.0, dj.hiss(0.5, -4), -6), (0.0, punch(-4.0, 0.4), -4)), 'voix')
+    write(m, 'mort', space(layer((0, dj.lava(2.0, -6.0, 5.4), 0), (0.2, dj.hiss(2.0, -3), -3), (1.2, crack(-4.0, 1.0), -4), (1.3, rubble(-3.0, 0.9), -7)), 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(layer((0, dj.lava(2.2, -3.0, 5.4), 0)), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, dj.lava(1.8, -5.0, 6.6), 0), (0.4, dj.furnace(1.4, -4), -8)), 'cave', -7), 'ambiance')
+
+
+def runegarde(rng):
+    m = 'runegarde'
+    for k in range(4):
+        write(m, f'flotte{k + 1}', space(layer((0, lp(dj.anvil(k, 7.0 - k, 0.45), 5000), -6), (0.0, lp(chains(k % 2, 0.35, 1.0 + k * 0.5), 4500), -4)), 'cave', -9), 'pas')
+    write(m, 'murmure1', space(lp(mantra(0, 1.3, -4.0), 2600), 'cave', -4), 'voix')
+    write(m, 'murmure2', space(lp(mantra(2, 1.3, -3.0), 2600), 'cave', -4), 'voix')
+    write(m, 'taille', space(layer((0, swipe(-4.0, 0.6), 0), (0.0, deep_whoosh(0.8, 0.0), -5), (0.1, dj.anvil(1, -1, 1.0), -7)), 'cave', -8), 'attaque')
+    write(m, 'trace', space(layer((0, dj.anvil(2, 5, 1.1), -6), (0.0, mantra(1, 1.1, 0.0), -2), (0.1, swell(dj.hiss(0.8, 4), 1.2), -14)), 'cave', -5), 'attaque')
+    write(m, 'rune', space(layer((0, dj.anvil(0, 3, 1.3), -2), (0.0, deep_whoosh(1.0, 3.0), 0), (0.0, crack(2.0, 0.5), -4), (0.0, thud(-4.0, 0.7), -3)), 'cave', -6), 'impact')
+    write(m, 'serment', space(layer((0, mantra(0, 1.8, -5.0), 0), (0.0, choir_ah(1, 1.8, -5.0), -6), (0.0, dj.anvil(3, -5, 1.6), -5), (0.0, thud(-6.0, 0.9), -4)),
+                              'cave', -5), 'attaque')
+    write(m, 'cri1', space(layer((0, mantra(1, 0.45, -1.0), 0), (0.0, dj.struck(2, -2, 0.45), -6)), 'cave', -8), 'voix')
+    write(m, 'cri2', space(layer((0, mantra(2, 0.45, 0.0), 0), (0.0, dj.struck(3, -3, 0.45), -6)), 'cave', -8), 'voix')
+    write(m, 'mort', space(layer((0, mantra(0, 2.0, -6.0), 0), (0.3, choir_ah(0, 1.8, -7.0), -5), (1.1, dj.crash(-4, 1.3), -5), (1.3, dj.anvil(2, -7, 1.5), -8)), 'cave', -4), 'mort')
+    write(m, 'ambiance1', space(lp(mantra(1, 2.0, -7.0), 1500), 'cave', -3), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(choir_ah(2, 1.8, -8.0), 1500), -3), (0.5, lp(chains(2, 0.6, -2.0), 3000), -10)), 'cave', -4), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant, 'ossecolosse': ossecolosse, 'encensier': encensier}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant, 'ossecolosse': ossecolosse, 'encensier': encensier,
+        'enclumier': enclumier,
+        'soufflet': soufflet,
+        'rivetier': rivetier,
+        'fondeur': fondeur, 'runegarde': runegarde}

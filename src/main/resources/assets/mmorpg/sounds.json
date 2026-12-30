@@ -11987,5 +11987,507 @@
         "name": "mmorpg:encensier/ambiance2"
       }
     ]
+  },
+  "enclumier.pas": {
+    "subtitle": "subtitles.mmorpg.enclumier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/pas1"
+      },
+      {
+        "name": "mmorpg:enclumier/pas2"
+      },
+      {
+        "name": "mmorpg:enclumier/pas3"
+      },
+      {
+        "name": "mmorpg:enclumier/pas4"
+      }
+    ]
+  },
+  "enclumier.gronde": {
+    "subtitle": "subtitles.mmorpg.enclumier.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/gronde1"
+      },
+      {
+        "name": "mmorpg:enclumier/gronde2"
+      }
+    ]
+  },
+  "enclumier.leve": {
+    "subtitle": "subtitles.mmorpg.enclumier.leve",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/leve"
+      }
+    ]
+  },
+  "enclumier.frappe": {
+    "subtitle": "subtitles.mmorpg.enclumier.frappe",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/frappe"
+      }
+    ]
+  },
+  "enclumier.enclume": {
+    "subtitle": "subtitles.mmorpg.enclumier.enclume",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/enclume"
+      }
+    ]
+  },
+  "enclumier.etincelles": {
+    "subtitle": "subtitles.mmorpg.enclumier.etincelles",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/etincelles"
+      }
+    ]
+  },
+  "enclumier.charge": {
+    "subtitle": "subtitles.mmorpg.enclumier.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/charge"
+      }
+    ]
+  },
+  "enclumier.choc": {
+    "subtitle": "subtitles.mmorpg.enclumier.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/choc"
+      }
+    ]
+  },
+  "enclumier.cri": {
+    "subtitle": "subtitles.mmorpg.enclumier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/cri1"
+      },
+      {
+        "name": "mmorpg:enclumier/cri2"
+      }
+    ]
+  },
+  "enclumier.mort": {
+    "subtitle": "subtitles.mmorpg.enclumier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/mort"
+      }
+    ]
+  },
+  "enclumier.ambiance": {
+    "subtitle": "subtitles.mmorpg.enclumier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:enclumier/ambiance1"
+      },
+      {
+        "name": "mmorpg:enclumier/ambiance2"
+      }
+    ]
+  },
+  "soufflet.pas": {
+    "subtitle": "subtitles.mmorpg.soufflet.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/pas1"
+      },
+      {
+        "name": "mmorpg:soufflet/pas2"
+      },
+      {
+        "name": "mmorpg:soufflet/pas3"
+      },
+      {
+        "name": "mmorpg:soufflet/pas4"
+      }
+    ]
+  },
+  "soufflet.halete": {
+    "subtitle": "subtitles.mmorpg.soufflet.halete",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/halete1"
+      },
+      {
+        "name": "mmorpg:soufflet/halete2"
+      }
+    ]
+  },
+  "soufflet.gonfle": {
+    "subtitle": "subtitles.mmorpg.soufflet.gonfle",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/gonfle"
+      }
+    ]
+  },
+  "soufflet.flamme": {
+    "subtitle": "subtitles.mmorpg.soufflet.flamme",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/flamme"
+      }
+    ]
+  },
+  "soufflet.rafale": {
+    "subtitle": "subtitles.mmorpg.soufflet.rafale",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/rafale"
+      }
+    ]
+  },
+  "soufflet.crache": {
+    "subtitle": "subtitles.mmorpg.soufflet.crache",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/crache"
+      }
+    ]
+  },
+  "soufflet.braise": {
+    "subtitle": "subtitles.mmorpg.soufflet.braise",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/braise1"
+      },
+      {
+        "name": "mmorpg:soufflet/braise2"
+      }
+    ]
+  },
+  "soufflet.cri": {
+    "subtitle": "subtitles.mmorpg.soufflet.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/cri1"
+      },
+      {
+        "name": "mmorpg:soufflet/cri2"
+      }
+    ]
+  },
+  "soufflet.mort": {
+    "subtitle": "subtitles.mmorpg.soufflet.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/mort"
+      }
+    ]
+  },
+  "soufflet.ambiance": {
+    "subtitle": "subtitles.mmorpg.soufflet.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:soufflet/ambiance1"
+      },
+      {
+        "name": "mmorpg:soufflet/ambiance2"
+      }
+    ]
+  },
+  "rivetier.pas": {
+    "subtitle": "subtitles.mmorpg.rivetier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/pas1"
+      },
+      {
+        "name": "mmorpg:rivetier/pas2"
+      },
+      {
+        "name": "mmorpg:rivetier/pas3"
+      },
+      {
+        "name": "mmorpg:rivetier/pas4"
+      }
+    ]
+  },
+  "rivetier.cliquete": {
+    "subtitle": "subtitles.mmorpg.rivetier.cliquete",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/cliquete1"
+      },
+      {
+        "name": "mmorpg:rivetier/cliquete2"
+      }
+    ]
+  },
+  "rivetier.arme": {
+    "subtitle": "subtitles.mmorpg.rivetier.arme",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/arme"
+      }
+    ]
+  },
+  "rivetier.tir": {
+    "subtitle": "subtitles.mmorpg.rivetier.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/tir1"
+      },
+      {
+        "name": "mmorpg:rivetier/tir2"
+      }
+    ]
+  },
+  "rivetier.touche": {
+    "subtitle": "subtitles.mmorpg.rivetier.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/touche1"
+      },
+      {
+        "name": "mmorpg:rivetier/touche2"
+      }
+    ]
+  },
+  "rivetier.plante": {
+    "subtitle": "subtitles.mmorpg.rivetier.plante",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/plante"
+      }
+    ]
+  },
+  "rivetier.jaillit": {
+    "subtitle": "subtitles.mmorpg.rivetier.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/jaillit"
+      }
+    ]
+  },
+  "rivetier.cri": {
+    "subtitle": "subtitles.mmorpg.rivetier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/cri1"
+      },
+      {
+        "name": "mmorpg:rivetier/cri2"
+      }
+    ]
+  },
+  "rivetier.mort": {
+    "subtitle": "subtitles.mmorpg.rivetier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/mort"
+      }
+    ]
+  },
+  "rivetier.ambiance": {
+    "subtitle": "subtitles.mmorpg.rivetier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:rivetier/ambiance1"
+      },
+      {
+        "name": "mmorpg:rivetier/ambiance2"
+      }
+    ]
+  },
+  "fondeur.glisse": {
+    "subtitle": "subtitles.mmorpg.fondeur.glisse",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/glisse1"
+      },
+      {
+        "name": "mmorpg:fondeur/glisse2"
+      },
+      {
+        "name": "mmorpg:fondeur/glisse3"
+      },
+      {
+        "name": "mmorpg:fondeur/glisse4"
+      }
+    ]
+  },
+  "fondeur.bouillonne": {
+    "subtitle": "subtitles.mmorpg.fondeur.bouillonne",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/bouillonne1"
+      },
+      {
+        "name": "mmorpg:fondeur/bouillonne2"
+      }
+    ]
+  },
+  "fondeur.louche": {
+    "subtitle": "subtitles.mmorpg.fondeur.louche",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/louche"
+      }
+    ]
+  },
+  "fondeur.verse": {
+    "subtitle": "subtitles.mmorpg.fondeur.verse",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/verse"
+      }
+    ]
+  },
+  "fondeur.enfonce": {
+    "subtitle": "subtitles.mmorpg.fondeur.enfonce",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/enfonce"
+      }
+    ]
+  },
+  "fondeur.irruption": {
+    "subtitle": "subtitles.mmorpg.fondeur.irruption",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/irruption"
+      }
+    ]
+  },
+  "fondeur.brule": {
+    "subtitle": "subtitles.mmorpg.fondeur.brule",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/brule1"
+      },
+      {
+        "name": "mmorpg:fondeur/brule2"
+      }
+    ]
+  },
+  "fondeur.cri": {
+    "subtitle": "subtitles.mmorpg.fondeur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/cri1"
+      },
+      {
+        "name": "mmorpg:fondeur/cri2"
+      }
+    ]
+  },
+  "fondeur.mort": {
+    "subtitle": "subtitles.mmorpg.fondeur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/mort"
+      }
+    ]
+  },
+  "fondeur.ambiance": {
+    "subtitle": "subtitles.mmorpg.fondeur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:fondeur/ambiance1"
+      },
+      {
+        "name": "mmorpg:fondeur/ambiance2"
+      }
+    ]
+  },
+  "runegarde.flotte": {
+    "subtitle": "subtitles.mmorpg.runegarde.flotte",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/flotte1"
+      },
+      {
+        "name": "mmorpg:runegarde/flotte2"
+      },
+      {
+        "name": "mmorpg:runegarde/flotte3"
+      },
+      {
+        "name": "mmorpg:runegarde/flotte4"
+      }
+    ]
+  },
+  "runegarde.murmure": {
+    "subtitle": "subtitles.mmorpg.runegarde.murmure",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/murmure1"
+      },
+      {
+        "name": "mmorpg:runegarde/murmure2"
+      }
+    ]
+  },
+  "runegarde.taille": {
+    "subtitle": "subtitles.mmorpg.runegarde.taille",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/taille"
+      }
+    ]
+  },
+  "runegarde.trace": {
+    "subtitle": "subtitles.mmorpg.runegarde.trace",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/trace"
+      }
+    ]
+  },
+  "runegarde.rune": {
+    "subtitle": "subtitles.mmorpg.runegarde.rune",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/rune"
+      }
+    ]
+  },
+  "runegarde.serment": {
+    "subtitle": "subtitles.mmorpg.runegarde.serment",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/serment"
+      }
+    ]
+  },
+  "runegarde.cri": {
+    "subtitle": "subtitles.mmorpg.runegarde.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/cri1"
+      },
+      {
+        "name": "mmorpg:runegarde/cri2"
+      }
+    ]
+  },
+  "runegarde.mort": {
+    "subtitle": "subtitles.mmorpg.runegarde.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/mort"
+      }
+    ]
+  },
+  "runegarde.ambiance": {
+    "subtitle": "subtitles.mmorpg.runegarde.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:runegarde/ambiance1"
+      },
+      {
+        "name": "mmorpg:runegarde/ambiance2"
+      }
+    ]
   }
 }

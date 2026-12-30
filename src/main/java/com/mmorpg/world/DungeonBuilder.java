@@ -125,7 +125,8 @@ public final class DungeonBuilder {
                     "grotte_mycelienne", List.of("sporgeon", "truffard", "sporelin", "filandre", "morillon"),
                     "jardins_suspendus", List.of("topiaire", "ronceline", "libellame", "mantaflore", "fontainier"),
                     "tombeau_sables", List.of("scarabor", "sphinxet", "ushabti", "uraeus", "horakhet"),
-                    "catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier"));
+                    "catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier"),
+                    "forge_naine", List.of("enclumier", "soufflet", "rivetier", "fondeur", "runegarde"));
 
             static List<String> of(String id, List<String> famille) {
                 List<String> own = MAP.get(id);

@@ -212,5 +212,22 @@ public final class DungeonMobConfigs {
         drop(ecs, "poussiere_ame", 0.4, 1, 2);
         drop(ecs, "piece_or", 0.9, 4, 10);
         drop(ecs, "pierre_amelioration", 0.11, 1, 1);
+
+        // ---- Forge des Profondeurs (niveau 40)
+        MobConfig enc = mob(m, "enclumier", "Enclumier", 40, Role.BRUTE, 0.23);
+        drop(enc, "piece_or", 0.9, 4, 11);
+        drop(enc, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig sou = mob(m, "soufflet", "Soufflet", 40, Role.LANCEUR, 0.29);
+        drop(sou, "piece_or", 0.9, 4, 11);
+        drop(sou, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig riv = mob(m, "rivetier", "Rivetier", 40, Role.DISTANCE, 0.27);
+        drop(riv, "piece_or", 0.9, 4, 11);
+        drop(riv, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig fon = mob(m, "fondeur", "Fondeur", 40, Role.BRUTE, 0.22);
+        drop(fon, "piece_or", 0.9, 4, 11);
+        drop(fon, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig rgd = mob(m, "runegarde", "Runegarde", 40, Role.LANCEUR, 0.25);
+        drop(rgd, "piece_or", 0.9, 5, 12);
+        drop(rgd, "pierre_amelioration", 0.13, 1, 1);
     }
 }
