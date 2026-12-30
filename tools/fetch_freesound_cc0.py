@@ -236,6 +236,18 @@ QUERIES = {
     # Crypte Gobeline : Fossoyeur (goule a pelle)
     'mdj_crypte_dig': ('shovel dig', 6, 4), 'mdj_crypte_dirt': ('dirt throw', 5, 3), 'mdj_crypte_clang': ('shovel hit', 5, 4),
     'mdj_crypte_shovel_scrape': ('shovel scrape', 5, 4), 'mdj_crypte_barefoot': ('barefoot steps', 5, 8), 'mdj_crypte_lantern': ('lantern creak', 5, 6),
+    # Galion des Brumes : Noyeur (marin noye au harpon)
+    'mdj_galion_wetstep': ('wet footsteps', 5, 8), 'mdj_galion_drip': ('water dripping', 5, 8), 'mdj_galion_splash': ('water splash', 6, 4),
+    'mdj_galion_bigsplash': ('big splash', 5, 5), 'mdj_galion_wave': ('wave crash', 6, 8), 'mdj_galion_gurgle': ('gurgle', 6, 5),
+    'mdj_galion_drown': ('drowning', 5, 6), 'mdj_galion_spear': ('spear throw', 5, 3), 'mdj_galion_stab': ('stab', 5, 3),
+    'mdj_galion_rope': ('rope creak', 5, 5), 'mdj_galion_ropetaut': ('rope pull', 5, 5), 'mdj_galion_woodhit': ('wood impact', 5, 3),
+    # Galion des Brumes : Crabesque (bernard-l'ermite dans un baril)
+    'mdj_galion_crab': ('crab claws', 5, 6), 'mdj_galion_claw': ('claw snap', 5, 3), 'mdj_galion_crack': ('shell crack', 5, 3),
+    'mdj_galion_barrel': ('barrel rolling', 5, 8), 'mdj_galion_barrelhit': ('barrel impact', 5, 4), 'mdj_galion_spin': ('spinning whoosh', 5, 4),
+    'mdj_galion_blow': ('blowing bubbles', 5, 6), 'mdj_galion_pop': ('bubble pop', 6, 2), 'mdj_galion_hiss': ('crab hiss', 5, 4),
+    'mdj_galion_insect': ('insect clicking', 5, 5),
+    'mdj_galion_crabwalk': ('crab walking', 5, 8), 'mdj_galion_lobster': ('lobster', 5, 6), 'mdj_galion_woodroll': ('wooden barrel', 5, 8),
+    'mdj_galion_snap': ('snap', 5, 2),
 }
 
 
