@@ -23,6 +23,7 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.grotte.GrotteMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.jardins.JardinsMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.tombeau.TombeauMobsClient.renderers(event);
+        com.mmorpg.client.model.donjonmob.catacombes.CatacombesMobsClient.renderers(event);
     }
 
     @SubscribeEvent
@@ -33,5 +34,6 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.grotte.GrotteMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.jardins.JardinsMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.tombeau.TombeauMobsClient.layers(event);
+        com.mmorpg.client.model.donjonmob.catacombes.CatacombesMobsClient.layers(event);
     }
 }

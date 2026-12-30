@@ -2221,5 +2221,20 @@
   "subtitles.mmorpg.horakhet.touche": "A golden feather strikes",
   "subtitles.mmorpg.horakhet.blesse": "Horakhet squawks",
   "subtitles.mmorpg.horakhet.mort": "Horakhet falls",
-  "subtitles.mmorpg.horakhet.ambiance": "A distant raptor call"
+  "subtitles.mmorpg.horakhet.ambiance": "A distant raptor call",
+  "entity.mmorpg.chantre": "Cantor",
+  "item.mmorpg.chantre_spawn_egg": "Cantor Spawn Egg",
+  "subtitles.mmorpg.chantre.flotte": "The cassock rustles",
+  "subtitles.mmorpg.chantre.chant": "The Cantor chants",
+  "subtitles.mmorpg.chantre.inspire": "The Cantor draws breath",
+  "subtitles.mmorpg.chantre.psaume": "The Cantor sings out",
+  "subtitles.mmorpg.chantre.onde": "A sound wave bursts",
+  "subtitles.mmorpg.chantre.page": "A page turns",
+  "subtitles.mmorpg.chantre.neume": "Notes fly from the book",
+  "subtitles.mmorpg.chantre.touche": "A note strikes",
+  "subtitles.mmorpg.chantre.requiem": "The Cantor intones the requiem",
+  "subtitles.mmorpg.chantre.hurle": "The choir of the dead screams",
+  "subtitles.mmorpg.chantre.cri": "The Cantor moans",
+  "subtitles.mmorpg.chantre.mort": "The chant fades",
+  "subtitles.mmorpg.chantre.ambiance": "A distant chant"
 }

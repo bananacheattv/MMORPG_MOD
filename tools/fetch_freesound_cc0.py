@@ -338,6 +338,14 @@ QUERIES = {
     'mdj_tombeau_growl': ('lion growl', 5, 6), 'mdj_tombeau_purr': ('cat purr', 5, 6), 'mdj_tombeau_hiss': ('cat hiss', 5, 4), 'mdj_tombeau_ceramic': ('ceramic break', 5, 4), 'mdj_tombeau_pottery': ('ceramic clink', 5, 3), 'mdj_tombeau_hoe': ('shovel dirt', 5, 4), 'mdj_tombeau_snake': ('snake hiss', 5, 4), 'mdj_tombeau_slither': ('slither', 5, 4), 'mdj_tombeau_hawk': ('hawk scream', 5, 6), 'mdj_tombeau_falcon': ('falcon', 5, 6), 'mdj_tombeau_wings': ('wings flapping', 5, 4), 'mdj_tombeau_eagle': ('eagle cry', 5, 5), 'mdj_tombeau_kestrel': ('kestrel', 5, 6), 'mdj_tombeau_raptor': ('bird of prey', 5, 6), 'mdj_jardins_hose': ('water spray', 5, 6), 'mdj_jardins_geyser': ('water burst', 5, 6),
     'mdj_jardins_stonestep': ('stone golem footsteps', 5, 6), 'mdj_jardins_pour': ('water pouring', 5, 6),
     'mdj_jardins_throw': ('throw whoosh', 5, 2), 'mdj_jardins_witch': ('snake hiss', 5, 4), 'mdj_jardins_sigh': ('woman sigh', 5, 4),
+    # Catacombes : Chantre, Gargouillard, Flagellant, Ossecolosse, Encensier
+    'mdj_cata_choir': ('ghost choir', 6, 20), 'mdj_cata_gregorian': ('gregorian chant', 5, 30), 'mdj_cata_aah': ('choir aah', 6, 15),
+    'mdj_cata_soprano': ('soprano singing', 5, 15), 'mdj_cata_page': ('page turn', 6, 3), 'mdj_cata_book': ('book slam shut', 5, 3),
+    'mdj_cata_wail': ('ghost wail', 6, 8), 'mdj_cata_whisper': ('ghost whisper', 5, 8), 'mdj_cata_bell': ('church bell', 5, 15),
+    'mdj_cata_stone_grind': ('stone grinding', 6, 6), 'mdj_cata_stone_wings': ('wings flapping', 5, 4), 'mdj_cata_gargoyle': ('monster growl', 6, 6),
+    'mdj_cata_chains': ('chains rattle', 6, 6), 'mdj_cata_whip': ('whip crack', 6, 3), 'mdj_cata_bones': ('bones rattle', 6, 5),
+    'mdj_cata_bone_crack': ('bone crack', 6, 3), 'mdj_cata_censer': ('censer swing', 5, 8), 'mdj_cata_incense': ('incense burning', 4, 10),
+    'mdj_cata_groan': ('zombie groan', 6, 5), 'mdj_cata_inhale': ('deep inhale', 5, 3), 'mdj_cata_soprano2': ('female choir', 5, 30), 'mdj_cata_monk': ('monk chant', 5, 20),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),
 }
 

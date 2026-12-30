@@ -11408,5 +11408,130 @@
         "name": "mmorpg:horakhet/ambiance2"
       }
     ]
+  },
+  "chantre.flotte": {
+    "subtitle": "subtitles.mmorpg.chantre.flotte",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/flotte1"
+      },
+      {
+        "name": "mmorpg:chantre/flotte2"
+      }
+    ]
+  },
+  "chantre.chant": {
+    "subtitle": "subtitles.mmorpg.chantre.chant",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/chant1"
+      },
+      {
+        "name": "mmorpg:chantre/chant2"
+      },
+      {
+        "name": "mmorpg:chantre/chant3"
+      }
+    ]
+  },
+  "chantre.inspire": {
+    "subtitle": "subtitles.mmorpg.chantre.inspire",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/inspire"
+      }
+    ]
+  },
+  "chantre.psaume": {
+    "subtitle": "subtitles.mmorpg.chantre.psaume",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/psaume"
+      }
+    ]
+  },
+  "chantre.onde": {
+    "subtitle": "subtitles.mmorpg.chantre.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/onde"
+      }
+    ]
+  },
+  "chantre.page": {
+    "subtitle": "subtitles.mmorpg.chantre.page",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/page1"
+      },
+      {
+        "name": "mmorpg:chantre/page2"
+      }
+    ]
+  },
+  "chantre.neume": {
+    "subtitle": "subtitles.mmorpg.chantre.neume",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/neume"
+      }
+    ]
+  },
+  "chantre.touche": {
+    "subtitle": "subtitles.mmorpg.chantre.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/touche1"
+      },
+      {
+        "name": "mmorpg:chantre/touche2"
+      }
+    ]
+  },
+  "chantre.requiem": {
+    "subtitle": "subtitles.mmorpg.chantre.requiem",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/requiem"
+      }
+    ]
+  },
+  "chantre.hurle": {
+    "subtitle": "subtitles.mmorpg.chantre.hurle",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/hurle"
+      }
+    ]
+  },
+  "chantre.cri": {
+    "subtitle": "subtitles.mmorpg.chantre.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/cri1"
+      },
+      {
+        "name": "mmorpg:chantre/cri2"
+      }
+    ]
+  },
+  "chantre.mort": {
+    "subtitle": "subtitles.mmorpg.chantre.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/mort"
+      }
+    ]
+  },
+  "chantre.ambiance": {
+    "subtitle": "subtitles.mmorpg.chantre.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:chantre/ambiance1"
+      },
+      {
+        "name": "mmorpg:chantre/ambiance2"
+      }
+    ]
   }
 }

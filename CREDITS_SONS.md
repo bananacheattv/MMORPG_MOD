@@ -447,6 +447,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Hard Glass Break 2 » par ElevatorFan2020 : https://freesound.org/people/ElevatorFan2020/sounds/861043/
 - « Hard Glass Break 3 » par ElevatorFan2020 : https://freesound.org/people/ElevatorFan2020/sounds/861044/
 - « Spark » par elliott.klein : https://freesound.org/people/elliott.klein/sounds/189630/
+- « Gregorian Chant in a Church in spain » par Elmer_Tom : https://freesound.org/people/Elmer_Tom/sounds/787598/
 - « fuse_burning_48khz.wav » par elonen : https://freesound.org/people/elonen/sounds/45650/
 - « Bow Release Hit » par EminYILDIRIM : https://freesound.org/people/EminYILDIRIM/sounds/536068/
 - « Male Laughter.wav » par Eneasz : https://freesound.org/people/Eneasz/sounds/119459/
@@ -469,6 +470,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « swoosh_bamboo_05 » par Evan_McLoud : https://freesound.org/people/Evan_McLoud/sounds/850168/
 - « Chains Rattling » par evantheblonde : https://freesound.org/people/evantheblonde/sounds/368995/
 - « Shovel Impact.mp3 » par Evcy : https://freesound.org/people/Evcy/sounds/583271/
+- « Dark Choir 01.wav » par Exsomniel : https://freesound.org/people/Exsomniel/sounds/207809/
 - « PaperSlide.wav » par eyesonlegs : https://freesound.org/people/eyesonlegs/sounds/464302/
 - « Bookfall.wav » par eZZin : https://freesound.org/people/eZZin/sounds/641760/
 - « Tiger roar female » par eZZin : https://freesound.org/people/eZZin/sounds/811790/
@@ -754,6 +756,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Stein Aufschlag mit langem Decay 10.wav » par mbezzola : https://freesound.org/people/mbezzola/sounds/105287/
 - « Stein Aufschlag mit langem Decay 10.wav » par mbezzola : https://freesound.org/people/mbezzola/sounds/105287/
 - « Pigeons flying » par mcmikai : https://freesound.org/people/mcmikai/sounds/532180/
+- « baging_on_rattling_door_4x.wav » par mediatheksuche : https://freesound.org/people/mediatheksuche/sounds/623701/
 - « High Heels on Wooden Floor » par mefrancis13 : https://freesound.org/people/mefrancis13/sounds/117608/
 - « Chain Drag.wav » par mffm : https://freesound.org/people/mffm/sounds/235959/
 - « Chain Drag.wav » par mffm : https://freesound.org/people/mffm/sounds/235959/
@@ -832,6 +835,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Deep Growl Echo 1.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/345732/
 - « Deep Groan 3.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/345734/
 - « Deep Groan 3.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/345734/
+- « NPX Nasal Inhale and Spit.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/352398/
 - « StepsOnDryGrass » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/734230/
 - « TinyMetalThings2 » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/734264/
 - « Insect » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/760564/
@@ -974,6 +978,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « creepy distant laughter.mp3 » par Reitanna : https://freesound.org/people/Reitanna/sounds/241523/
 - « hiss.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/241562/
 - « blowing out candle.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/242867/
+- « deep inhale.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/252225/
 - « hiss3.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/343928/
 - « Bone cracking(sound effect).wav » par renspiep : https://freesound.org/people/renspiep/sounds/414505/
 - « Guineapig » par RICHERlandTV : https://freesound.org/people/RICHERlandTV/sounds/435748/
@@ -1052,6 +1057,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Fast Paper Rip » par sgrowe : https://freesound.org/people/sgrowe/sounds/342541/
 - « BodyHit1.wav » par Shakedown_M : https://freesound.org/people/Shakedown_M/sounds/685204/
 - « Small Knife Whoosh.wav » par Shamewap : https://freesound.org/people/Shamewap/sounds/389690/
+- « CRWDSing_Ahh Vowel Sung Near F 02_ShaneVincent_GSC24_XY-AKG214-96k.wav » par ShangusBurger : https://freesound.org/people/ShangusBurger/sounds/763910/
 - « Giant Wings Flapping.mp3 » par shatterstars : https://freesound.org/people/shatterstars/sounds/572216/
 - « Pages Flipping.wav » par ShawnyBoy : https://freesound.org/people/ShawnyBoy/sounds/166193/
 - « Watersplash » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/469608/
@@ -1063,6 +1069,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wood impact Single Plank 3 » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/569723/
 - « Nervous Old Man or Middle-aged Man » par sickfin : https://freesound.org/people/sickfin/sounds/711358/
 - « TorchLitThenBlownOut.wav » par sidequesting : https://freesound.org/people/sidequesting/sounds/491178/
+- « Woooooo_TreasureIsland » par sierra721 : https://freesound.org/people/sierra721/sounds/718952/
 - « Ngon Tay Và Sáp Ong » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/456653/
 - « Bể Ly » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/534534/
 - « Trúng Quạt » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/547710/

@@ -189,5 +189,11 @@ public final class DungeonMobConfigs {
         drop(hrk, "or_ouvrage", 0.25, 1, 1);
         drop(hrk, "piece_or", 0.9, 3, 8);
         drop(hrk, "pierre_amelioration", 0.08, 1, 1);
+
+        // ---- Catacombes (niveau 35)
+        MobConfig cht = mob(m, "chantre", "Chantre", 35, Role.LANCEUR, 0.28);
+        drop(cht, "poussiere_ame", 0.35, 1, 2);
+        drop(cht, "piece_or", 0.9, 3, 9);
+        drop(cht, "pierre_amelioration", 0.09, 1, 1);
     }
 }

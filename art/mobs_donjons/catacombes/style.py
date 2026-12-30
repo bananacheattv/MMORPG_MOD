@@ -1,0 +1,172 @@
+# -*- coding: utf-8 -*-
+"""Style des mobs des Catacombes : ossuaires sous la cathedrale, ou l'on chante encore pour les morts. Os ivoire jaunis
+et murs de cranes, pierre grise suintante, soutanes noires, surplis de lin jauni a dentelle, etoles violettes brodees
+d'argent terni, cuir sang-de-boeuf des antiphonaires, cire des cierges. Lueurs : spectrale bleu pale (ames, voix) et
+flamme de cierge doree."""
+import entity_kit as ek
+from entity_kit import pal, Mat, tatter
+
+P_OS = pal('#3a3226', '#5a4e3a', '#7c6e52', '#a0916e', '#c2b48e', '#ddd2b0', '#f2ecd6')         # os ivoire jauni
+P_SOUTANE = pal('#060509', '#0e0c12', '#17141c', '#221e28', '#2e2936', '#3e3848', '#524a5e')    # soutane noire, violacee
+P_SURPLIS = pal('#46402f', '#6a634c', '#918a70', '#b6af94', '#d4ceb4', '#ebe6d2', '#faf7ec')    # lin jauni
+P_ETOLE = pal('#16081e', '#2a1038', '#401a56', '#5a2878', '#783c9a', '#9a5ebc', '#c090dc')      # violet de careme
+P_ARGENT = pal('#1c2024', '#33393f', '#4f575e', '#727b83', '#99a3aa', '#c3cbd0', '#e8eef0')     # argent terni
+P_SPECTRE = pal('#141a34', '#223058', '#344a80', '#4e6aa8', '#7290cc', '#a2bce8', '#dbe8ff')    # lueur d'ame, bleu pale
+P_CUIR = pal('#1a0806', '#2e100c', '#461a12', '#60261a', '#7c3624', '#9a4a32')                   # cuir sang-de-boeuf
+P_PARCHEMIN = pal('#56462c', '#7c6844', '#a08a60', '#c0ac82', '#dacaa2', '#eee2c2', '#faf4e2')
+P_CIERGE = pal('#6e2c04', '#b05a0a', '#e89a26', '#ffc850', '#ffe89a', '#fffbe6')
+P_PIERRE = pal('#16171a', '#24262a', '#34373c', '#464a50', '#5a5f66', '#72787f', '#8e949a')     # pierre des catacombes
+P_ROUGE = pal('#2a0606', '#4c0c0a', '#741612', '#9e221a', '#c43426')                            # rubrique (portees)
+
+C = {'k': P_SOUTANE[0], 'K': (2, 2, 4), 'o': P_OS[4], 'O': P_OS[6], 'd': P_OS[1], 'D': P_OS[0],
+     'v': P_SPECTRE[4], 'V': P_SPECTRE[6], 'w': P_SPECTRE[5], 'a': P_ARGENT[5], 'r': P_ROUGE[3], 'n': P_SOUTANE[1]}
+GLOW = 'vVw'
+
+
+def plis(depth=2):
+    """Plis verticaux d'une etoffe : creux sombres, aretes claires, legere ondulation."""
+    def d(f):
+        if not f.side:
+            return
+        r = f.rng
+        step = 3 if f.w >= 6 else 2
+        for x0 in range(1 + r.randrange(2), f.w - 1, step):
+            wob = r.random() * 6.28
+            for y in range(f.h):
+                x = x0 + (1 if (y + int(wob)) % 7 < 2 else 0)
+                c0 = f.get(x, y)
+                if c0[3] == 0:
+                    continue
+                f.px(x, y, tuple(max(0, v - 14 * depth) for v in c0[:3]))
+                if f.ok(x - 1, y) and f.get(x - 1, y)[3]:
+                    c1 = f.get(x - 1, y)
+                    f.px(x - 1, y, tuple(min(255, v + 8 * depth) for v in c1[:3]))
+    return d
+
+
+def dentelle(f):
+    """Dentelle au bas du surplis : festons (3 texels), rangee de jours (trous) au-dessus, picots clairs."""
+    if not f.side:
+        return
+    h = f.h
+    for x in range(f.w):
+        wx, wy, wz = f.world(x, h - 1)
+        k = int(wx + wz + 64) % 3
+        if k == 1:
+            f.clear(x, h - 1)                                   # creux entre deux festons
+        else:
+            f.px(x, h - 1, P_SURPLIS[6])
+        f.px(x, h - 2, P_SURPLIS[5] if k != 1 else P_SURPLIS[3])
+        if h >= 5:
+            if int(wx + wz + 64) % 2 == 0:
+                f.clear(x, h - 3)                               # jours
+            else:
+                f.px(x, h - 3, P_SURPLIS[6])
+            f.px(x, h - 4, P_SURPLIS[2])
+
+
+def lin_use(f):
+    """Lin jauni : taches de cire et de moisissure, fils tires."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 40)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        if f.get(x, y)[3]:
+            f.px(x, y, P_SURPLIS[2] if r.random() < 0.6 else P_PARCHEMIN[3])
+    for _ in range(max(0, f.w * f.h // 70)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        if f.get(x, y)[3]:
+            f.px(x, y, P_SURPLIS[6])
+
+
+def broderie(f):
+    """Etole : galon d'argent sur les bords, croix pattees et losanges brodes au fil d'argent."""
+    if f.name != 'north':
+        return
+    for y in range(2, f.h - 4, 5):                               # croix brodees au fil d'argent
+        f.px(0, y, P_ARGENT[5])
+        f.px(1, y + 1, P_ARGENT[6])
+        f.px(0, y + 1, P_ARGENT[4])
+        f.px(1, y, P_ETOLE[5])
+    for x in range(f.w):                                         # galon puis franges d'argent
+        f.px(x, f.h - 3, P_ARGENT[5])
+        f.px(x, f.h - 2, P_ARGENT[3] if x % 2 else P_ETOLE[1])
+        if x % 2:
+            f.clear(x, f.h - 1)
+        else:
+            f.px(x, f.h - 1, P_ARGENT[4])
+
+
+def os_use(f):
+    """Os : fines fissures brunes, porosites, aretes polies."""
+    r = f.rng
+    for _ in range(max(1, (f.w * f.h) // 30)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randrange(1, 4)):
+            f.px(x + (k if r.random() < 0.5 else 0), y + k, P_OS[1])
+    for _ in range(max(0, f.w * f.h // 25)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_OS[2])
+
+
+def filets_ame(f):
+    """Brume d'ame : filets clairs qui descendent, de plus en plus effiloches vers le bas (trous)."""
+    r = f.rng
+    for x in range(f.w):
+        if r.random() < 0.4:
+            for y in range(r.randrange(max(1, f.h))):
+                f.px(x, y, P_SPECTRE[3 + (y == 0)], glow=True)
+    if not f.side:
+        if f.name == 'down':
+            for x in range(f.w):
+                for y in range(f.h):
+                    if r.random() < 0.5:
+                        f.clear(x, y)
+        return
+    for x in range(f.w):
+        for y in range(f.h):
+            if r.random() < 0.55 * (y + 1) / f.h:
+                f.clear(x, y)
+
+
+def neumes(f):
+    """Pages d'antiphonaire : portee rouge a 4 lignes, neumes carres noirs, lettrine bleue."""
+    if f.name != 'up':
+        return
+    r = f.rng
+    for y in range(1, f.h - 1, 3):
+        for x in range(f.w):
+            f.px(x, y, P_ROUGE[2] if (x + y) % 2 else P_ROUGE[3])
+        x = r.randrange(f.w)
+        for k in range(r.randrange(1, 3)):
+            if f.ok(x + k, y - 1):
+                f.px(x + k, y - 1, P_SOUTANE[1])
+    if f.w >= 3 and f.h >= 3:
+        f.px(0, 0, P_SPECTRE[3])
+        f.px(1, 0, P_SPECTRE[2])
+
+
+def ferrures(f):
+    """Reliure : coins de laiton terni, nervures du dos."""
+    if f.w < 2 or f.h < 1:
+        return
+    for (x, y) in ((0, 0), (f.w - 1, 0), (0, f.h - 1), (f.w - 1, f.h - 1)):
+        f.px(x, y, P_ARGENT[4])
+    if f.name in ('up', 'down') and f.w >= 4:
+        f.px(f.w // 2, f.h // 2, P_ARGENT[5])
+        f.px(f.w // 2 - 1, f.h // 2, P_ARGENT[3])
+
+
+# ---------------------------------------------------------------------------------------------- Chantre
+SOUTANE = Mat(P_SOUTANE, level=0.5, noise=0.12, scale=(2, 4), grad=0.35, up=0.2, down=-0.3, rim=0.08, decos=[plis(2)])
+SOUTANE_BAS = Mat(P_SOUTANE, level=0.48, noise=0.15, scale=(2, 4), grad=0.3, up=0.15, rim=0.06, decos=[plis(2), tatter(4, 3, 0.08)])
+SURPLIS = Mat(P_SURPLIS, level=0.55, noise=0.1, scale=(2, 4), grad=0.3, up=0.2, down=-0.35, rim=0.1, decos=[plis(1), lin_use])
+SURPLIS_DENTELLE = Mat(P_SURPLIS, level=0.55, noise=0.1, scale=(2, 4), grad=0.3, up=0.2, down=-0.35, rim=0.06, decos=[plis(1), lin_use, dentelle])
+ETOLE = Mat(P_ETOLE, level=0.5, noise=0.12, scale=2.0, grad=0.25, up=0.2, rim=0.05, decos=[broderie])
+CRANE = Mat(P_OS, level=0.62, noise=0.14, scale=1.5, grad=0.35, up=0.25, down=-0.3, rim=0.12, decos=[os_use])
+OS = Mat(P_OS, level=0.6, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.1, decos=[os_use])
+CAPUCHON = Mat(P_SOUTANE, level=0.55, noise=0.1, scale=(2, 3), grad=0.4, up=0.25, down=-0.4, rim=0.12, decos=[plis(1), tatter(2, 5, 0.03)])
+ARGENT = Mat(P_ARGENT, level=0.55, noise=0.25, scale=1.0, grad=0.3, up=0.2, rim=0.2, speck=0.05)
+AME = Mat(P_SPECTRE, level=0.22, noise=0.25, scale=1.5, grad=0.6, glow=True, decos=[filets_ame])
+GORGE = Mat(P_SPECTRE, level=0.85, noise=0.1, scale=1.0, grad=0.1, glow=True)
+CUIR = Mat(P_CUIR, level=0.5, noise=0.2, scale=1.5, grad=0.25, up=0.15, rim=0.15, decos=[ferrures])
+PAGES = Mat(P_PARCHEMIN, level=0.65, noise=0.12, scale=1.5, grad=0.2, up=0.25, rim=0.08, decos=[neumes])
+SIGNET = Mat(P_ETOLE, level=0.6, noise=0.1, scale=1.0, grad=0.2)

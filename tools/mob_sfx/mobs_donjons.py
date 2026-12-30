@@ -2141,8 +2141,74 @@ def horakhet(rng):
     write(m, 'ambiance2', layer((0, lp(falcon(2.4, 0.7, -1.0), 3500), 0)), 'ambiance')
 
 
+# ================================================================================================ Catacombes
+
+def gc(grp, sid, t=0.0, d=0.6, st=0.0, a=0.005, r=0.15):
+    return T('mdj_cata_' + grp, sid, t, d, st, a, r)                       # vraie prise des catacombes (groupe court)
+
+
+def gregorian(i=0, d=1.6, st=0.0):
+    t = (0.2, 3.6, 7.7)[i]
+    return gc('gregorian', 787598, t, d, st, 0.04, min(0.5, d / 3))       # vrai chant gregorien dans une eglise
+
+
+def choir_ah(i=0, d=1.4, st=0.0):
+    t = (1.7, 2.6, 6.4)[i]
+    return gc('aah', 763910, t, d, st, 0.03, min(0.5, d / 3))             # vrai choeur qui tient un « ah »
+
+
+def female_choir(i=0, d=1.2, st=0.0):
+    t = (0.7, 1.6, 2.2)[i]
+    return gc('soprano2', 207809, t, d, st, 0.03, min(0.4, d / 3))        # vrai choeur de femmes
+
+
+def deep_chant(i=0, d=1.4, st=0.0):
+    t = (0.3, 3.1, 6.4)[i]
+    return gc('monk', 533203, t, d, st, 0.04, min(0.4, d / 3))            # vraie voix grave qui psalmodie
+
+
+def chantre(rng):
+    m = 'chantre'
+    # flotte (2) : la soutane bruisse
+    write(m, 'flotte1', layer((0, cloth(0, 0.6, -2.0), 0)), 'pas')
+    write(m, 'flotte2', layer((0, cloth(2, 0.6, -3.0), 0)), 'pas')
+    # chant (3) : bribes de l'office des morts
+    write(m, 'chant1', space(layer((0, gregorian(0, 1.6), 0)), 'cave', -8), 'voix')
+    write(m, 'chant2', space(layer((0, gregorian(1, 1.5, -1.0), 0)), 'cave', -8), 'voix')
+    write(m, 'chant3', space(layer((0, deep_chant(1, 1.4), 0), (0.2, female_choir(0, 1.0, -12.0), -12)), 'cave', -8), 'voix')
+    # inspire : grande inspiration avant le psaume
+    write(m, 'inspire', layer((0, gc('inhale', 352398, 0.0, 0.75, 0.0, 0.02, 0.2), 0), (0.0, cloth(1, 0.5, 2.0), -10)), 'voix')
+    # psaume : le choeur entier chante a pleine voix
+    write(m, 'psaume', space(layer((0, choir_ah(0, 1.3, 0.0), 0), (0.0, female_choir(1, 1.1, 0.0), -3), (0.0, deep_chant(1, 1.2, 0.0), -4)), 'cave', -6),
+          'attaque')
+    # onde : la voix frappe (souffle grave)
+    write(m, 'onde', layer((0, deep_whoosh(0.9, -2.0), 0), (0.0, ghost_woosh(0.0, 0.9, 0.0), -4)), 'impact')
+    # page (2)
+    write(m, 'page1', layer((0, gc('page', 397550, 0.0, 0.8, 0.0, 0.003, 0.15), 0)), 'detail')
+    write(m, 'page2', layer((0, gc('page', 840192, 0.0, 0.8, 0.0, 0.003, 0.15), 0)), 'detail')
+    # neume : notes chantees qui s'echappent du livre
+    write(m, 'neume', space(layer((0, glide(choir_ah(2, 0.6, 3.0), 0.95, 1.15), 0), (0.0, ghost_woosh(0.3, 0.5, 4.0), -9)), 'cave', -8), 'attaque')
+    # touche (2) : une note frappe et eclate
+    write(m, 'touche1', layer((0, female_choir(0, 0.3, 5.0), 0), (0.0, ghost_woosh(0.0, 0.35, 5.0), -4)), 'impact')
+    write(m, 'touche2', layer((0, female_choir(1, 0.3, 4.0), 0), (0.0, ghost_woosh(0.2, 0.35, 6.0), -4)), 'impact')
+    # requiem : il entonne et tient la note, le choeur des morts monte
+    write(m, 'requiem', space(layer((0, swell(choir_ah(1, 2.0, -2.0), 0.6), 0), (0.0, swell(deep_chant(2, 2.0, -2.0), 0.6), -4),
+                                    (0.3, swell(female_choir(0, 1.6, 0.0), 0.8), -6)), 'cave', -5), 'attaque')
+    # hurle : les visages hurlent
+    write(m, 'hurle', layer((0, gc('wail', 718952, 0.0, 0.7, 0.0, 0.01, 0.2), 0), (0.0, ghost(4, 0.8, 1.0), -4)), 'impact')
+    # cri (2)
+    write(m, 'cri1', space(layer((0, gc('groan', 754438, 0.2, 0.6, 0.0, 0.01, 0.15), 0)), 'cave', -10), 'voix')
+    write(m, 'cri2', space(layer((0, gc('inhale', 252225, 0.0, 0.5, 1.0, 0.01, 0.15), 0)), 'cave', -10), 'voix')
+    # mort : derniere note qui descend, le livre tombe, les os s'entrechoquent
+    write(m, 'mort', space(layer((0, glide(choir_ah(2, 1.4, 0.0), 1.0, 0.7), 0), (1.1, gc('book', 319809, 0.0, 0.4, 0.0, 0.002, 0.1), -2),
+                                 (1.25, gc('bones', 623701, 0.6, 0.6, 0.0, 0.005, 0.2), -4)), 'cave', -8), 'mort')
+    # ambiance (2) : chant lointain sous les voutes
+    write(m, 'ambiance1', space(layer((0, lp(gregorian(2, 1.8, -1.0), 2600), 0)), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(female_choir(1, 1.6, -1.0), 2600), 0)), 'cave', -4), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre}

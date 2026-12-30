@@ -2221,5 +2221,20 @@
   "subtitles.mmorpg.horakhet.touche": "Une plume d'or se plante",
   "subtitles.mmorpg.horakhet.blesse": "Horakhet glapit",
   "subtitles.mmorpg.horakhet.mort": "Horakhet s'abat",
-  "subtitles.mmorpg.horakhet.ambiance": "Un cri de rapace au loin"
+  "subtitles.mmorpg.horakhet.ambiance": "Un cri de rapace au loin",
+  "entity.mmorpg.chantre": "Chantre",
+  "item.mmorpg.chantre_spawn_egg": "Œuf d'apparition de Chantre",
+  "subtitles.mmorpg.chantre.flotte": "La soutane bruisse",
+  "subtitles.mmorpg.chantre.chant": "Le Chantre psalmodie",
+  "subtitles.mmorpg.chantre.inspire": "Le Chantre inspire",
+  "subtitles.mmorpg.chantre.psaume": "Le Chantre chante à pleine voix",
+  "subtitles.mmorpg.chantre.onde": "Une onde sonore renverse tout",
+  "subtitles.mmorpg.chantre.page": "Une page tourne",
+  "subtitles.mmorpg.chantre.neume": "Des notes s’échappent du livre",
+  "subtitles.mmorpg.chantre.touche": "Une note frappe",
+  "subtitles.mmorpg.chantre.requiem": "Le Chantre entonne le requiem",
+  "subtitles.mmorpg.chantre.hurle": "Le chœur des morts hurle",
+  "subtitles.mmorpg.chantre.cri": "Le Chantre gémit",
+  "subtitles.mmorpg.chantre.mort": "Le chant s’éteint",
+  "subtitles.mmorpg.chantre.ambiance": "Un chant lointain"
 }
