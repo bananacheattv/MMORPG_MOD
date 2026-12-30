@@ -471,6 +471,125 @@ def fleur():
     save(img, 'fleur.png')
 
 
+EAU_P = [(8, 40, 56), (14, 74, 92), (28, 118, 132), (52, 166, 172), (98, 208, 206), (164, 236, 232), (226, 252, 250)]
+
+
+def jet():
+    """Jet d'eau sous pression (256 x 32, additif) : coeur blanc-turquoise tendu, stries d'ecume qui filent, bords
+    qui s'effilochent en gouttelettes ; u le long du jet (0 = bouche, 1 = bout)."""
+    w, h = 256, 32
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    nz = noise(w, h, 10, 3401, 3)
+    streak = noise(w, h, 3, 3402, 2)
+    streak = np.asarray(Image.fromarray((streak * 255).astype(np.uint8), 'L').resize((w // 8, h), Image.BICUBIC).resize((w, h), Image.BICUBIC), np.float32) / 255
+    half = 3.0 + 9.0 * u ** 0.8                                                           # le jet s'evase
+    d = np.abs(y - 15.5) / half
+    core = np.clip(1 - d, 0, 1) ** 0.8
+    stri = np.clip((np.sin((y - 15.5) / half * 9 + streak * 9) * 0.5 + 0.5) - 0.3, 0, 1) * np.clip(1 - d, 0, 1)
+    rnd = np.random.default_rng(3403)
+    drops = np.zeros((h, w), np.float32)
+    for _ in range(90):
+        cx, cy = rnd.uniform(40, 255), 15.5 + rnd.normal(0, 1) * (4 + 9 * rnd.random())
+        rr = rnd.uniform(0.8, 1.8)
+        drops = np.maximum(drops, np.clip(1 - np.hypot(x - cx, (y - cy) * 1.4) / rr, 0, 1))
+    v = np.clip(core * (0.75 + 0.35 * nz) + stri * 0.5 + drops * 0.9, 0, 1) * np.clip((1 - u) * 6, 0, 1) * np.clip(u * 12 + 0.3, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(EAU_P, 2.0 + v * 4.9)
+    out[..., 3] = np.clip(v * 1.15, 0, 1) * 255
+    save_add(out, 'jet.png')
+
+
+def gouttes():
+    """Bande de 4 images (256 x 64, translucide) : goutte, gerbe, eclaboussure en couronne, filet d'ecume."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    rnd = np.random.default_rng(3410)
+    for f in range(4):
+        img = np.zeros((n, n), np.float32)
+        hi = np.zeros((n, n), np.float32)
+        if f == 0:                                                                        # goutte
+            dx, dy = (x - 32) / 13, (y - 36) / 16
+            r = np.hypot(dx, np.where(dy < 0, dy * (1 + (-dy) * 0.9), dy))
+            img = (r < 1).astype(np.float32)
+            hi = np.clip(1 - np.hypot(x - 27, y - 32) / 5, 0, 1)
+        else:
+            k = 7 if f == 1 else 11 if f == 2 else 16
+            for _ in range(k):
+                a = rnd.uniform(-np.pi, 0) if f != 3 else rnd.uniform(-np.pi, np.pi)
+                ln = rnd.uniform(10, 26)
+                cx, cy = 32 + np.cos(a) * ln, (44 if f == 2 else 32) + np.sin(a) * ln * (0.8 if f == 2 else 1)
+                rr = rnd.uniform(3, 6) if f != 3 else rnd.uniform(2, 4)
+                img = np.maximum(img, (np.hypot(x - cx, y - cy) < rr).astype(np.float32))
+                hi = np.maximum(hi, np.clip(1 - np.hypot(x - cx + rr * 0.35, y - cy + rr * 0.35) / (rr * 0.45), 0, 1))
+            if f == 2:
+                img = np.maximum(img, ((np.abs(np.hypot((x - 32) / 26, (y - 46) / 7) - 0.8) < 0.22)).astype(np.float32))
+        tone = 4.1 + 1.8 * hi + 0.5 * noise(n, n, 6, 3411 + f, 2)
+        c = pal_idx(EAU_P, tone)
+        sl = out[:, f * n:(f + 1) * n]
+        sl[..., :3] = c
+        sl[..., 3] = img * 220
+    save(out, 'gouttes.png')
+
+
+def geyser():
+    """Colonne de geyser (64 x 256, additif, v = 0 en haut) : stries verticales d'eau qui jaillit, pied blanc d'ecume,
+    tete qui s'effiloche ; u tout autour de la colonne (raccord en boucle)."""
+    w, h = 64, 256
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = y / (h - 1)
+    ang = x / w * 2 * np.pi
+    streak = sum(np.sin(ang * k + p) for k, p in ((3, 0.4), (5, 1.7), (8, 2.9), (13, 0.2))) / 4
+    nz = noise(w, h, 8, 3420, 3)
+    body = np.clip(0.55 + 0.45 * streak + 0.3 * (nz - 0.5), 0, 1)
+    top = np.clip((v - 0.05) * 3.0, 0, 1) * np.clip(1 - (0.3 - v) * 3 * (nz > 0.45), 0, 1)
+    foot = np.clip((v - 0.75) * 4, 0, 1)
+    a = np.clip(body * top * (0.7 + 0.3 * v) + foot * 0.6, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(EAU_P, 2.2 + a * 3.2 + foot * 1.4)
+    out[..., 3] = np.clip(a * 1.1, 0, 1) * 255
+    save_add(out, 'geyser.png')
+
+
+def ecume():
+    """Anneau d'ecume (256 x 256, additif) : vague circulaire, crete blanche cotee exterieur, eau turquoise qui s'etire
+    vers l'interieur, bouillons d'ecume."""
+    n = 256
+    r, a = polar(n)
+    nz = noise(n, n, 10, 3430, 3)
+    lumps = 0.5 + 0.5 * np.sin(a * 23 + nz * 6)
+    crest = np.clip(1 - np.abs(r - 0.9 + 0.03 * lumps) / 0.06, 0, 1)
+    trail = np.clip((r - 0.45) / 0.45, 0, 1) ** 2 * (r < 0.93)
+    foam = (nz > 0.55) * trail * 0.8
+    v = np.clip(crest * 1.0 + trail * 0.45 * (0.6 + 0.4 * nz) + foam, 0, 1) * (r < 1)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(EAU_P, 2.0 + v * 4.9)
+    out[..., 3] = np.clip(v * 1.1, 0, 1) * 255
+    save_add(out, 'ecume.png')
+
+
+def flaque():
+    """Flaque (256 x 256, translucide) : nappe d'eau turquoise aux bords decoupes, reflets clairs, eclats de marbre."""
+    n = 256
+    r, a = polar(n)
+    nz = noise(n, n, 5, 3440, 3)
+    edge = 0.72 + 0.22 * (nz - 0.5) * 2 + 0.06 * np.sin(a * 5)
+    m = r < edge
+    out = np.zeros((n, n, 4), np.float32)
+    shine = np.clip(noise(n, n, 14, 3441, 2) - 0.55, 0, 1) * 4
+    out[..., :3] = pal_idx(EAU_P, 3.2 + 1.4 * (r / np.maximum(edge, 0.01)) + shine * 2)
+    out[..., 3] = np.where(m, 120 + 70 * np.clip((edge - r) * 8, 0, 1), 0)
+    rnd = np.random.default_rng(3442)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    for _ in range(14):                                                                   # eclats de marbre
+        cx, cy, rr = rnd.uniform(40, 216), rnd.uniform(40, 216), rnd.uniform(3, 8)
+        sh = np.abs(x - cx) + np.abs(y - cy) * rnd.uniform(0.7, 1.4) < rr
+        out[sh, :3] = rnd.choice([216, 232, 244]) - np.array([0, 4, 14])
+        out[sh, 3] = 255
+    save(out, 'flaque.png')
+
+
 def oeufs():
     markt = [(x, y, (63, 118, 49)) for x in range(4, 12) for y in range(2, 9) if (x - 7.5) ** 2 + (y - 5.5) ** 2 < 13] + [(6, 5, (255, 192, 74)), (9, 5, (255, 192, 74))]
     markt += [(x, y, (167, 90, 41)) for x in range(5, 11) for y in (10, 11)] + [(5, 1, (207, 52, 72)), (8, 1, (207, 52, 72)), (10, 2, (207, 52, 72))]
@@ -484,6 +603,10 @@ def oeufs():
     markm = [(x, 9, (252, 240, 246)) for x in range(3, 13)] + [(x, 10, (226, 191, 210)) for x in range(4, 12)] + [(7, y, (252, 240, 246)) for y in range(3, 9)]
     markm += [(6, 2, (232, 98, 162)), (8, 2, (232, 98, 162)), (5, 4, (130, 180, 76)), (9, 4, (130, 180, 76)), (4, 5, (130, 180, 76)), (10, 5, (130, 180, 76))]
     oeuf('mantaflore', [(198, 154, 178), (226, 191, 210), (244, 223, 234), (252, 240, 246)], [(232, 98, 162), (130, 180, 76), (246, 224, 96)], markm)
+    markf = [(x, y, (232, 228, 218)) for x in range(4, 12) for y in range(6, 13)] + [(x, 5, (98, 208, 206)) for x in range(3, 13)]
+    markf += [(x, 4, (98, 208, 206)) for x in (3, 4, 11, 12)] + [(6, y, (98, 208, 206)) for y in range(8, 14)] + [(10, y, (98, 208, 206)) for y in range(9, 14)]
+    markf += [(7, 8, (60, 120, 92)), (8, 8, (60, 120, 92)), (7, 9, (60, 120, 92)), (8, 9, (60, 120, 92)), (8, 11, (164, 236, 232))]
+    oeuf('fontainier', [(176, 172, 164), (206, 202, 192), (226, 222, 212), (242, 240, 234)], [(98, 208, 206), (60, 120, 92), (164, 236, 232)], markf)
     oeuf('topiaire', [(24, 52, 24), (34, 72, 31), (47, 94, 39), (63, 118, 49)], [(167, 90, 41), (207, 52, 72), (235, 152, 192)], markt)
 
 
@@ -504,5 +627,10 @@ if __name__ == '__main__':
     petales()
     faux()
     fleur()
+    jet()
+    gouttes()
+    geyser()
+    ecume()
+    flaque()
     oeufs()
     print('textures jardins_vfx ecrites')

@@ -375,3 +375,75 @@ OEIL_MANTE = Mat(P_ORCHIDEE, level=0.7, noise=0.05, decos=[yeux_mante])
 FAUX = Mat(P_TIGE, level=0.6, noise=0.15, scale=1, grad=0.3, up=0.2, rim=0.2, decos=[epines_faux])
 FUCHSIA = Mat(P_FUCHSIA, level=0.6, noise=0.1, scale=1, grad=0.2, rim=0.1)
 POLLEN = Mat(P_POLLEN, level=0.7, noise=0.1, glow=True)
+
+
+# ------------------------------------------------------------------------------------------------ Fontainier
+# Fontaine de marbre animee : corps de marbre blanc veine de gris, ceintures et masque de bronze vert-de-gris, vasque sur
+# les epaules qui deborde ; filets d'eau turquoise qui ruissellent sur le corps ; yeux et coeur d'eau qui luisent.
+P_BRONZE = pal('#0e2420', '#18392f', '#25503f', '#356a50', '#4c8a62', '#6aa878', '#98c89a')
+P_EAU = pal('#0a3a48', '#126272', '#1e8c98', '#3fc0b8', '#7ae0d4', '#c0f6ee', '#f0fffc')
+P_MOUSSE_F = pal('#14200c', '#223614', '#34501c', '#4a6c26')
+
+
+def veines_marbre(f):
+    """Marbre blanc : veines grises fines et sinueuses, quelques taches de mousse dans les creux."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 6)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for _ in range(r.randrange(3, 8)):
+            f.px(x, y, P_MARBRE[1] if r.random() < 0.3 else P_MARBRE[2])
+            x += r.choice((-1, 0, 1))
+            y += 1
+            if not (0 <= x < f.w and 0 <= y < f.h):
+                break
+    if f.name != 'up':
+        for _ in range(max(0, f.w * f.h // 40)):
+            f.px(r.randrange(f.w), f.h - 1 - r.randrange(max(1, f.h // 3)), P_MOUSSE_F[r.choice((2, 3))])
+
+
+def vert_de_gris(f):
+    """Bronze patine : fond vert-de-gris, aretes plus claires usees, coulures sombres."""
+    r = f.rng
+    for x in range(f.w):
+        if r.random() < 0.35:
+            for y in range(r.randrange(1, max(2, f.h))):
+                f.px(x, y, P_BRONZE[2])
+    for x in range(f.w):
+        f.px(x, 0, P_BRONZE[5])
+
+
+def ruisselle(f):
+    """Filet d'eau : bandes claires qui descendent, ecume blanche en haut, reflets."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = 3 + ((y + x * 2) % 4 == 0) + (y % 5 == 0)
+            f.px(x, y, P_EAU[min(6, k)], glow=k >= 4)
+    for x in range(f.w):
+        f.px(x, 0, P_EAU[6], glow=True)
+
+
+def mascaron(f):
+    """Masque de lion en bronze : arcades lourdes, yeux d'eau lumineux, gueule ouverte sombre ou l'eau jaillit."""
+    if f.name != 'north':
+        return
+    cx = f.w // 2
+    for dx in (-3, -2, 1, 2):
+        f.px(cx + dx, 1, P_BRONZE[1])
+    for dx in (-3, 2):
+        f.px(cx + dx, 2, P_EAU[5], glow=True)
+        f.px(cx + dx + 1 if dx < 0 else cx + dx - 1, 2, P_EAU[4], glow=True)
+    for dx in range(-1, 1):
+        f.px(cx + dx, 3, P_BRONZE[4])
+    for dx in range(-2, 2):
+        f.px(cx + dx, f.h - 2, P_BRONZE[0])
+        f.px(cx + dx, f.h - 1, P_EAU[4], glow=True)
+    for y in range(0, f.h):
+        f.px(0, y, P_BRONZE[2])
+        f.px(f.w - 1, y, P_BRONZE[2])
+
+
+MARBRE = Mat(P_MARBRE, level=0.62, noise=0.15, scale=2, grad=0.3, up=0.2, down=-0.35, rim=0.12, decos=[veines_marbre])
+BRONZE = Mat(P_BRONZE, level=0.55, noise=0.2, scale=1, grad=0.3, up=0.25, down=-0.3, rim=0.2, decos=[vert_de_gris])
+MASQUE = Mat(P_BRONZE, level=0.55, noise=0.15, scale=1, grad=0.3, up=0.2, rim=0.15, decos=[vert_de_gris, mascaron])
+EAU = Mat(P_EAU, level=0.6, noise=0.1, glow=True, decos=[ruisselle])
+EAU_CALME = Mat(P_EAU, level=0.55, noise=0.15, scale=2, glow=True)

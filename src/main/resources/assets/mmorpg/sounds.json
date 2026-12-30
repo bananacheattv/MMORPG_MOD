@@ -10008,5 +10008,131 @@
         "name": "mmorpg:libellame/ambiance2"
       }
     ]
+  },
+  "mantaflore.pas": {
+    "subtitle": "subtitles.mmorpg.mantaflore.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/pas1"
+      },
+      {
+        "name": "mmorpg:mantaflore/pas2"
+      },
+      {
+        "name": "mmorpg:mantaflore/pas3"
+      },
+      {
+        "name": "mmorpg:mantaflore/pas4"
+      }
+    ]
+  },
+  "mantaflore.cliquette": {
+    "subtitle": "subtitles.mmorpg.mantaflore.cliquette",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/cliquette1"
+      },
+      {
+        "name": "mmorpg:mantaflore/cliquette2"
+      },
+      {
+        "name": "mmorpg:mantaflore/cliquette3"
+      }
+    ]
+  },
+  "mantaflore.deplie": {
+    "subtitle": "subtitles.mmorpg.mantaflore.deplie",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/deplie"
+      }
+    ]
+  },
+  "mantaflore.faux": {
+    "subtitle": "subtitles.mmorpg.mantaflore.faux",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/faux1"
+      },
+      {
+        "name": "mmorpg:mantaflore/faux2"
+      }
+    ]
+  },
+  "mantaflore.touche": {
+    "subtitle": "subtitles.mmorpg.mantaflore.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/touche"
+      }
+    ]
+  },
+  "mantaflore.eclot": {
+    "subtitle": "subtitles.mmorpg.mantaflore.eclot",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/eclot"
+      }
+    ]
+  },
+  "mantaflore.petale": {
+    "subtitle": "subtitles.mmorpg.mantaflore.petale",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/petale1"
+      },
+      {
+        "name": "mmorpg:mantaflore/petale2"
+      },
+      {
+        "name": "mmorpg:mantaflore/petale3"
+      }
+    ]
+  },
+  "mantaflore.bond": {
+    "subtitle": "subtitles.mmorpg.mantaflore.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/bond"
+      }
+    ]
+  },
+  "mantaflore.saisit": {
+    "subtitle": "subtitles.mmorpg.mantaflore.saisit",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/saisit"
+      }
+    ]
+  },
+  "mantaflore.cri": {
+    "subtitle": "subtitles.mmorpg.mantaflore.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/cri1"
+      },
+      {
+        "name": "mmorpg:mantaflore/cri2"
+      }
+    ]
+  },
+  "mantaflore.mort": {
+    "subtitle": "subtitles.mmorpg.mantaflore.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/mort"
+      }
+    ]
+  },
+  "mantaflore.ambiance": {
+    "subtitle": "subtitles.mmorpg.mantaflore.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/ambiance1"
+      },
+      {
+        "name": "mmorpg:mantaflore/ambiance2"
+      }
+    ]
   }
 }

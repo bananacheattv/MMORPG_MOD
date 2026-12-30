@@ -526,6 +526,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Combust.wav » par GrimGrum : https://freesound.org/people/GrimGrum/sounds/412558/
 - « Iron-Wood Slam » par Hakren : https://freesound.org/people/Hakren/sounds/372877/
 - « chain links heavy.wav » par har2h : https://freesound.org/people/har2h/sounds/561756/
+- « UnsheathingSmallKnife.wav » par Harrisando : https://freesound.org/people/Harrisando/sounds/466216/
 - « ELECArc_Sparking Electricity Bed » par harrisonlace : https://freesound.org/people/harrisonlace/sounds/871766/
 - « Suction tube with fade in and pop » par Hazelr1ver : https://freesound.org/people/Hazelr1ver/sounds/855977/
 - « Footsteps Gravel 3.wav » par HenKonen : https://freesound.org/people/HenKonen/sounds/682131/

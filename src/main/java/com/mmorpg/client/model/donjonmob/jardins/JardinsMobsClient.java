@@ -10,6 +10,8 @@ import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.MobHazard;
 import com.mmorpg.entity.donjonmob.jardins.JardinsMobs;
 import com.mmorpg.entity.donjonmob.jardins.LibellameAnims;
+import com.mmorpg.entity.donjonmob.jardins.MantafloreAnims;
+import com.mmorpg.entity.donjonmob.jardins.MantafloreEntity;
 import com.mmorpg.entity.donjonmob.jardins.LibellameEntity;
 import com.mmorpg.entity.donjonmob.jardins.RoncelineAnims;
 import com.mmorpg.entity.donjonmob.jardins.RoncelineEntity;
@@ -30,7 +32,8 @@ import java.util.Random;
 public final class JardinsMobsClient {
     private static final Identifier FEUILLES = tex("feuilles"), HAIES = tex("haies"), TERRE = tex("terre"), COUPE = tex("coupe"),
             TOURBILLON = tex("tourbillon"), ECLAT = tex("eclat"), RONCES = tex("ronces"), EPINE = tex("epine"), FOUET = tex("fouet"),
-            ENTRAVE = tex("entrave"), LAME = tex("lame"), SILLAGE = tex("sillage");
+            ENTRAVE = tex("entrave"), LAME = tex("lame"), SILLAGE = tex("sillage"),
+            PETALES = tex("petales"), FAUX = tex("faux"), FLEUR = tex("fleur");
 
     private JardinsMobsClient() {
     }
@@ -69,12 +72,22 @@ public final class JardinsMobsClient {
         MobFxStyles.hazard(LibellameEntity.STYLE_TOUCHE, JardinsMobsClient::shardHit);
         MobFxStyles.hazard(LibellameEntity.STYLE_PIQUE, JardinsMobsClient::stingDive);
         MobFxStyles.hazard(LibellameEntity.STYLE_BRIS, JardinsMobsClient::wingShatter);
+        event.registerEntityRenderer(JardinsMobs.MANTAFLORE.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(MantafloreModel.LAYER), MantafloreModel.animations(), MantafloreAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "mantaflore", MantafloreAnims.COUNT, 0.8F, MantafloreEntity.RENDER_SCALE));
+        MobFxStyles.hazard(MantafloreEntity.STYLE_FAUX, JardinsMobsClient::scytheArc);
+        MobFxStyles.shot(MantafloreEntity.STYLE_PETALE, JardinsMobsClient::petalShot);
+        MobFxStyles.hazard(MantafloreEntity.STYLE_ECLOSION, JardinsMobsClient::bloomFlower);
+        MobFxStyles.hazard(MantafloreEntity.STYLE_SAISIE, JardinsMobsClient::grabSnap);
+        MobFxStyles.hazard(MantafloreEntity.STYLE_FANE, JardinsMobsClient::petalFall);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TopiaireModel.LAYER, TopiaireModel::createBodyLayer);
         event.registerLayerDefinition(RoncelineModel.LAYER, RoncelineModel::createBodyLayer);
         event.registerLayerDefinition(LibellameModel.LAYER, LibellameModel::createBodyLayer);
+        event.registerLayerDefinition(MantafloreModel.LAYER, MantafloreModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -534,6 +547,103 @@ public final class JardinsMobsClient {
         out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
             float k = Mth.clamp(1.0F - t / 8.0F, 0.0F, 1.0F);
             FxDraw.billboard(b, p, cam, 0, 0, 0, 0.6F + 0.8F * (1 - k), s.seed, FxDraw.col(JardinsMobs.EAU, 0.8F * k));
+        });
+    }
+
+
+    // ------------------------------------------------------------------------------------------ peintres : Mantaflore
+
+    /** Coup de faux : un croissant nacre qui descend en diagonale (droite ou gauche), traine fuchsia, petales arraches. */
+    private static void scytheArc(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD, side = s.delay == 0 ? 1.0F : -1.0F;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        Vector3f c = new Vector3f(fwd).mul(-0.6F);
+        Vector3f e1 = new Vector3f(fwd), e2 = new Vector3f(0, 1, 0).add(new Vector3f(right).mul(0.7F * side)).normalize();
+        float a0 = 1.7F, a1 = -0.6F, end = a0 + (a1 - a0) * sweep;
+        out.submitCustomGeometry(ps, FxDraw.additive(FAUX), (p, b) -> {
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.6F, s.radius, end, a0, 12, FxDraw.col(0xFFFFFF, fade));
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.55F, s.radius * 1.05F, end, a0, 12, FxDraw.col(JardinsMobs.AZALEE, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(PETALES), (p, b) -> {
+            float u = Math.max(0.0F, t - 1.5F);
+            if (u <= 0) return;
+            Random rnd = new Random(s.seed * 211L);
+            Vector3f tip = new Vector3f(e1).mul(Mth.cos(a1) * s.radius).add(new Vector3f(e2).mul(Mth.sin(a1) * s.radius)).add(c);
+            for (int i = 0; i < 6; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.04F + rnd.nextFloat() * 0.06F, vy = 0.05F + rnd.nextFloat() * 0.07F;
+                frame4(b, p, cam, tip.x + Mth.cos(a) * sp * u, tip.y + 0.3F + vy * u - 0.01F * u * u, tip.z + Mth.sin(a) * sp * u,
+                        0.13F + rnd.nextFloat() * 0.06F, rnd.nextInt(3), u * 0.5F + i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Petale tranchant : petale nacre qui tournoie a plat en filant, fine lueur rose derriere lui. */
+    private static void petalShot(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.4F, 0, FxDraw.col(JardinsMobs.AZALEE, 0.35F));
+            for (int i = 0; i < Math.min(5, s.trail.size()); i++) {
+                Vector3f q = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, q.x, q.y, q.z, 0.25F - i * 0.04F, 0, FxDraw.col(JardinsMobs.AZALEE, 0.3F * (1.0F - i / 5.0F)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(PETALES), (p, b) -> frame4(b, p, cam, 0, 0, 0, 0.32F, s.seed % 3, s.age * 1.1F, 0xFFFFFFFF));
+    }
+
+    /** Eclosion : une grande orchidee s'ouvre au sol sous elle, onde rose, petales souffles tout autour. */
+    private static void bloomFlower(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, R = s.radius, open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FLEUR), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, R * (0.3F + 0.8F * open), s.yaw * Mth.DEG_TO_RAD + t * 0.02F, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            float g = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), k = Mth.clamp(1.0F - t / 10.0F, 0.0F, 1.0F);
+            FxDraw.ground(b, p, 0, 0.07F, 0, R * (0.5F + 1.6F * g), s.seed, FxDraw.col(JardinsMobs.AZALEE, 0.8F * k));
+            FxDraw.ground(b, p, 0, 0.08F, 0, R * (0.3F + 1.0F * g), -s.seed, FxDraw.col(0xFFFFFF, 0.5F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(PETALES), (p, b) -> {
+            Random rnd = new Random(s.seed * 223L);
+            for (int i = 0; i < 20; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.08F + rnd.nextFloat() * 0.1F, vy = 0.06F + rnd.nextFloat() * 0.1F;
+                float y = 0.6F + vy * t - 0.006F * t * t;
+                if (y < 0.05F) continue;
+                frame4(b, p, cam, Mth.cos(a) * (0.4F + sp * t), y, Mth.sin(a) * (0.4F + sp * t), 0.14F + rnd.nextFloat() * 0.08F, rnd.nextInt(3),
+                        t * 0.4F + i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Saisie : les deux faux se referment en X devant elle, eclair blanc-rose. */
+    private static void grabSnap(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, close = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        out.submitCustomGeometry(ps, FxDraw.additive(FAUX), (p, b) -> {
+            for (int k = -1; k <= 1; k += 2) {
+                Vector3f c = new Vector3f(right).mul(k * 0.9F);
+                Vector3f e1 = new Vector3f(right).mul(-k), e2 = new Vector3f(fwd);
+                float a1 = 1.4F * close;
+                FxDraw.arc(b, p, c, e1, e2, s.radius * 0.55F, s.radius * 0.9F, -0.2F, a1, 10, FxDraw.col(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            float k = Mth.clamp(1.0F - Math.abs(t - 2.0F) / 4.0F, 0.0F, 1.0F);
+            FxDraw.billboard(b, p, cam, fwd.x * 0.6F, 0, fwd.z * 0.6F, 0.5F + 0.6F * k, s.seed, FxDraw.col(0xFFFFFF, 0.9F * k));
+            FxDraw.billboard(b, p, cam, fwd.x * 0.6F, 0, fwd.z * 0.6F, 1.0F + 0.4F * k, -s.seed, FxDraw.col(JardinsMobs.AZALEE, 0.6F * k));
+        });
+    }
+
+    /** Mort : la fleur se fane, petales qui tombent en voletant. */
+    private static void petalFall(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(PETALES), (p, b) -> {
+            Random rnd = new Random(s.seed * 227L);
+            for (int i = 0; i < 22; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.015F + rnd.nextFloat() * 0.03F, y0 = 0.3F + rnd.nextFloat() * 1.2F, vy = 0.02F + rnd.nextFloat() * 0.04F;
+                float y = Math.max(0.03F, y0 + vy * t - 0.002F * t * t);
+                float r = sp * t + 0.15F, sway = 0.15F * Mth.sin(t * 0.3F + i);
+                frame4(b, p, cam, Mth.cos(a) * r + sway, y, Mth.sin(a) * r, 0.13F + rnd.nextFloat() * 0.06F, rnd.nextInt(4), t * 0.12F + i,
+                        FxDraw.colA(i % 3 == 0 ? 0xE8C8D8 : 0xFFFFFF, fade));
+            }
         });
     }
 }

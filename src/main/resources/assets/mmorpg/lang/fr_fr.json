@@ -2081,5 +2081,19 @@
   "subtitles.mmorpg.libellame.impact": "Le dard frappe le sol",
   "subtitles.mmorpg.libellame.cri": "La Libellame grince",
   "subtitles.mmorpg.libellame.mort": "Les ailes de la Libellame se brisent",
-  "subtitles.mmorpg.libellame.ambiance": "Un bourdonnement"
+  "subtitles.mmorpg.libellame.ambiance": "Un bourdonnement",
+  "entity.mmorpg.mantaflore": "Mantaflore",
+  "item.mmorpg.mantaflore_spawn_egg": "Œuf d'apparition de Mantaflore",
+  "subtitles.mmorpg.mantaflore.pas": "Des pattes fines tapotent",
+  "subtitles.mmorpg.mantaflore.cliquette": "La Mantaflore cliquette",
+  "subtitles.mmorpg.mantaflore.deplie": "Des faux se deplient",
+  "subtitles.mmorpg.mantaflore.faux": "Des faux tranchent",
+  "subtitles.mmorpg.mantaflore.touche": "Les faux entaillent",
+  "subtitles.mmorpg.mantaflore.eclot": "La Mantaflore eclot",
+  "subtitles.mmorpg.mantaflore.petale": "Un petale tranche",
+  "subtitles.mmorpg.mantaflore.bond": "La Mantaflore bondit",
+  "subtitles.mmorpg.mantaflore.saisit": "Les faux se referment",
+  "subtitles.mmorpg.mantaflore.cri": "La Mantaflore stridule",
+  "subtitles.mmorpg.mantaflore.mort": "La Mantaflore se fane",
+  "subtitles.mmorpg.mantaflore.ambiance": "Un froissement de petales"
 }

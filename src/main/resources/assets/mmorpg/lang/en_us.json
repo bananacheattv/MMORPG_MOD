@@ -2081,5 +2081,19 @@
   "subtitles.mmorpg.libellame.impact": "The stinger strikes the ground",
   "subtitles.mmorpg.libellame.cri": "The Bladefly screeches",
   "subtitles.mmorpg.libellame.mort": "The Bladefly's wings shatter",
-  "subtitles.mmorpg.libellame.ambiance": "A buzzing"
+  "subtitles.mmorpg.libellame.ambiance": "A buzzing",
+  "entity.mmorpg.mantaflore": "Orchid Mantis",
+  "item.mmorpg.mantaflore_spawn_egg": "Orchid Mantis Spawn Egg",
+  "subtitles.mmorpg.mantaflore.pas": "Thin legs tap",
+  "subtitles.mmorpg.mantaflore.cliquette": "The Orchid Mantis clicks",
+  "subtitles.mmorpg.mantaflore.deplie": "Scythes unfold",
+  "subtitles.mmorpg.mantaflore.faux": "Scythes slash",
+  "subtitles.mmorpg.mantaflore.touche": "The scythes cut",
+  "subtitles.mmorpg.mantaflore.eclot": "The Orchid Mantis blooms",
+  "subtitles.mmorpg.mantaflore.petale": "A petal slices",
+  "subtitles.mmorpg.mantaflore.bond": "The Orchid Mantis pounces",
+  "subtitles.mmorpg.mantaflore.saisit": "The scythes snap shut",
+  "subtitles.mmorpg.mantaflore.cri": "The Orchid Mantis stridulates",
+  "subtitles.mmorpg.mantaflore.mort": "The Orchid Mantis wilts",
+  "subtitles.mmorpg.mantaflore.ambiance": "Petals rustle"
 }

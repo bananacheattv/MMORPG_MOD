@@ -83,6 +83,28 @@ public final class JardinsMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_DEATH = sound("libellame.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_AMBIENT = sound("libellame.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Mantaflore
+    public static final DeferredHolder<EntityType<?>, EntityType<MantafloreEntity>> MANTAFLORE = mob("mantaflore", MantafloreEntity::new, 1.3F, 2.1F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 95)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.ARMOR, 4)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_STEP = sound("mantaflore.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_CLICK = sound("mantaflore.cliquette");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_UNFOLD = sound("mantaflore.deplie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_SLASH = sound("mantaflore.faux");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_CUT = sound("mantaflore.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_BLOOM = sound("mantaflore.eclot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_PETAL = sound("mantaflore.petale");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_POUNCE = sound("mantaflore.bond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_SNAP = sound("mantaflore.saisit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_HURT = sound("mantaflore.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_DEATH = sound("mantaflore.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAN_AMBIENT = sound("mantaflore.ambiance");
+
     private JardinsMobs() {
     }
 

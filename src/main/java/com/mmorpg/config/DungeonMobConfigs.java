@@ -160,5 +160,9 @@ public final class DungeonMobConfigs {
         MobConfig lbl = mob(m, "libellame", "Libellame", 25, Role.RAPIDE, 0.25);
         drop(lbl, "piece_or", 0.85, 3, 8);
         drop(lbl, "pierre_amelioration", 0.08, 1, 1);
+
+        MobConfig mtf = mob(m, "mantaflore", "Mantaflore", 25, Role.BRUTE, 0.2);
+        drop(mtf, "piece_or", 0.9, 3, 9);
+        drop(mtf, "pierre_amelioration", 0.09, 1, 1);
     }
 }
