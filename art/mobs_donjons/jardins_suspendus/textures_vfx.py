@@ -201,10 +201,204 @@ def eclat():
     save_add(out, 'eclat.png')
 
 
+RONCE = [(58, 20, 22), (88, 32, 30), (120, 46, 38), (152, 64, 48), (184, 88, 62), (214, 120, 84)]
+SEVE = [(20, 60, 10), (50, 110, 20), (100, 170, 40), (160, 220, 80), (210, 250, 150), (245, 255, 220)]
+
+
+def _stroke(img, pts, w0, w1, cols, thorns, rnd, leaf=0):
+    """Tige epaisse le long de pts (polyligne), largeur w0 -> w1, epines claires sur les flancs, feuilles eventuelles."""
+    h, w = img.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    n = len(pts) - 1
+    for i in range(n):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        dx, dy = x1 - x0, y1 - y0
+        L = max(1e-3, np.hypot(dx, dy))
+        t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / (L * L), 0, 1)
+        d = np.hypot(xx - (x0 + t * dx), yy - (y0 + t * dy))
+        ww = w0 + (w1 - w0) * (i + t) / n
+        m = d < ww
+        side = ((xx - x0) * dy - (yy - y0) * dx) / L
+        shade = 2.4 + np.clip(side / np.maximum(ww, 0.5), -1, 1) * 1.6
+        img[m, :3] = pal_idx(cols, shade[m])
+        img[m, 3] = 255
+        if thorns and rnd.random() < 0.8:
+            sgn = 1 if rnd.random() < 0.5 else -1
+            px, py = x0 + dx * 0.5, y0 + dy * 0.5
+            nx, ny = -dy / L * sgn, dx / L * sgn
+            wd = w0 + (w1 - w0) * (i + 0.5) / n
+            for k in range(4):
+                qx, qy = int(round(px + nx * (wd + k * 0.8) - dx / L * k * 0.5)), int(round(py + ny * (wd + k * 0.8) - dy / L * k * 0.5))
+                if 0 <= qx < w and 0 <= qy < h:
+                    img[qy, qx, :3] = (226, 206, 170) if k > 1 else cols[-1]
+                    img[qy, qx, 3] = 255
+        if leaf and i % leaf == leaf - 1:
+            ang = np.arctan2(dy, dx) + (0.9 if i % 2 else -0.9)
+            _leaf(img, x1 + np.cos(ang) * 3, y1 + np.sin(ang) * 3, ang, 3.5, 2.0, FEUILLE, rnd)
+
+
+def _curl(x0, y0, h, lean, curl, steps=10):
+    """Polyligne d'une ronce qui monte de (x0, y0) puis s'enroule en crosse au sommet."""
+    pts, a = [], -np.pi / 2 + lean
+    x, y = x0, y0
+    seg = h / steps
+    for i in range(steps + 1):
+        pts.append((x, y))
+        a += curl * (i / steps) ** 2
+        x += np.cos(a) * seg
+        y += np.sin(a) * seg
+    return pts
+
+
+def ronces():
+    """Ronces qui jaillissent (4 images de 32 x 64 en bande, translucide) : deux ou trois tiges epineuses qui montent du
+    sol et se recourbent en crosse, quelques feuilles, une mure ; motte de terre au pied."""
+    w, h, f = 32, 64, 4
+    out = np.zeros((h, w * f, 4), np.float32)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    for k in range(f):
+        rnd = np.random.default_rng(1001 + k)
+        img = np.zeros((h, w, 4), np.float32)
+        for j in range(2 + (k % 2)):
+            x0 = 10 + j * 6 + rnd.uniform(-2, 2)
+            pts = _curl(x0, 62, rnd.uniform(58, 72), rnd.uniform(-0.25, 0.25), rnd.choice((-1, 1)) * rnd.uniform(0.45, 0.8), steps=12)
+            pts = [(min(w - 2.5, max(2.5, px)), max(2.5, py)) for px, py in pts]
+            _stroke(img, pts, 2.6, 1.0, RONCE, True, rnd, leaf=3)
+        if k % 2 == 0:
+            sy, sx = np.nonzero(img[..., 3] > 0)
+            i = rnd.integers(len(sy))
+            for dy in range(-1, 2):
+                for dx in range(-1, 2):
+                    y0, x0 = sy[i] + dy, sx[i] + dx
+                    if 0 <= y0 < h and 0 <= x0 < w:
+                        img[y0, x0, :3] = (44, 16, 58) if (dx + dy) % 2 else (96, 50, 120)
+                        img[y0, x0, 3] = 255
+        nz = noise(w, h, 8, 1011 + k, 2)
+        base = (yy >= 58) & (np.abs(xx - 15.5) < 13 - (yy - 58) * 0.8) & (nz > 0.3)
+        img[base, :3] = pal_idx(TERRE, 1 + nz[base] * 3)
+        img[base, 3] = 255
+        out[:, k * w:(k + 1) * w] = img
+    save(out, 'ronces.png')
+
+
+def epine():
+    """Epine lancee (64 x 16, translucide) : grosse epine courbe rouge-brun, pointe ivoire a droite, brin vert a la base."""
+    w, h = 64, 16
+    img = np.zeros((h, w, 4), np.float32)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = xx / (w - 1)
+    centre = 8 + 2.5 * np.sin(u * np.pi * 0.9) - 1.5
+    half = 5.5 * (1 - u) ** 0.8 + 0.4
+    m = np.abs(yy - centre) < half
+    shade = 1.6 + (centre - yy) / np.maximum(half, 0.5) * 1.5 + u * 1.5
+    img[m, :3] = pal_idx(RONCE, shade[m])
+    tip = m & (u > 0.72)
+    img[tip, :3] = pal_idx([(150, 120, 90), (196, 170, 130), (232, 214, 180), (250, 240, 220)], ((u[tip] - 0.72) / 0.28 * 3.2))
+    img[m, 3] = 255
+    rnd = np.random.default_rng(1021)
+    _leaf(img, 6, 4, -0.6, 5, 2.6, FEUILLE, rnd)
+    save(img, 'epine.png')
+
+
+def fouet():
+    """Claquement du fouet (128 x 32, additif) : trait de seve vif, stries vertes qui s'effilochent vers la gauche."""
+    w, h = 128, 32
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    nz = noise(w, h, 10, 1031, 3)
+    core = np.clip(1 - np.abs(y - 15.5) / (1.4 + 5 * u), 0, 1) ** 1.6
+    streak = np.clip((noise(w, h, 3, 1041, 1) * 0 + np.sin(y * 1.7 + nz * 5) - 0.3) / 0.7, 0, 1) * np.clip(1 - np.abs(y - 15.5) / 14, 0, 1)
+    v = np.clip(core * (0.5 + 0.5 * u) + streak * 0.45 * (1 - u) * nz, 0, 1) * np.clip(u * 3, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(SEVE, 1.4 + v * 4.6)
+    out[..., 3] = np.clip(v * 1.2, 0, 1) * 255
+    save_add(out, 'fouet.png')
+
+
+def entrave():
+    """Fourre de l'entrave (256 x 256, translucide) : couronne de ronces enchevetrees au sol, centre degage, mures."""
+    n = 256
+    img = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(1051)
+    for k in range(22):
+        a0 = k / 22 * 2 * np.pi + rnd.uniform(-0.15, 0.15)
+        r0 = rnd.uniform(0.6, 0.86) * n / 2
+        pts = []
+        for i in range(14):
+            a = a0 + i * 0.09 * (1 if k % 2 else -1)
+            r = r0 + 10 * np.sin(i * 0.7 + k)
+            pts.append((n / 2 + np.cos(a) * r, n / 2 + np.sin(a) * r))
+        _stroke(img, pts, 4.5, 2.0, RONCE, True, rnd, leaf=4)
+    sy, sx = np.nonzero(img[..., 3] > 0)
+    for _ in range(14):
+        i = rnd.integers(len(sy))
+        for dy in range(-2, 3):
+            for dx in range(-2, 3):
+                if dx * dx + dy * dy <= 5:
+                    y0, x0 = sy[i] + dy, sx[i] + dx
+                    img[y0, x0, :3] = (40, 14, 54) if (dx + dy) % 2 else (100, 52, 128)
+                    img[y0, x0, 3] = 255
+    save(img, 'entrave.png')
+
+
+TURQ = [(10, 60, 64), (22, 110, 112), (42, 168, 168), (90, 212, 200), (168, 244, 232), (236, 255, 252)]
+
+
+def lame():
+    """Eclat d'aile-lame (4 images de 32 x 32 en bande, translucide) : fragment d'aile triangulaire, cellules acier pale
+    irise, nervures sombres, bord affute blanc, pointe turquoise."""
+    n, f = 32, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    for k in range(f):
+        rnd = np.random.default_rng(1101 + k)
+        a = rnd.uniform(0, np.pi)
+        u = (xx - 15.5) * np.cos(a) + (yy - 15.5) * np.sin(a)
+        v = -(xx - 15.5) * np.sin(a) + (yy - 15.5) * np.cos(a)
+        L = 13.5
+        half = np.clip((L - u) / (2 * L), 0, 1) * rnd.uniform(9.0, 12.0)
+        m = (np.abs(u) < L) & (v > -half * 0.3) & (v < half)
+        img = np.zeros((n, n, 4), np.float32)
+        cells = ((np.floor((u + 20) / 4) + (v > half * 0.45)) % 3).astype(int)
+        base = np.array([(150, 200, 210), (176, 214, 222), (140, 196, 186)], np.float32)[cells]
+        img[..., :3] = base
+        vein = (np.abs(((u + 20) % 4) - 2) < 0.5) | (np.abs(v - half * 0.45) < 0.5)
+        img[vein, :3] = (70, 96, 104)
+        edge = m & (v < -half * 0.3 + 1.3)
+        img[edge, :3] = (240, 252, 252)
+        tip = m & (u > L - 4)
+        img[tip, :3] = pal_idx(TURQ, 3 + (u[tip] - (L - 4)) / 4 * 2)
+        img[m, 3] = 255
+        img[~m] = 0
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'lame.png')
+
+
+def sillage():
+    """Sillage des ailes (128 x 16, additif) : trait turquoise vif a droite, fines stries d'air qui s'effilochent a gauche."""
+    w, h = 128, 16
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    nz = noise(w, h, 12, 1111, 2)
+    core = np.clip(1 - np.abs(y - 7.5) / (1.0 + 2.5 * u), 0, 1) ** 1.5
+    lines = (np.abs(((y + nz * 3) % 4) - 2) < 0.6) * np.clip(1 - np.abs(y - 7.5) / 7.5, 0, 1) * 0.5
+    v = np.clip(core * u ** 0.5 * 1.4 + lines * (1 - u) * nz * u * 4, 0, 1) * np.clip(u * 4, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(TURQ, 1.5 + v * 4.4)
+    out[..., 3] = np.clip(v * 1.2, 0, 1) * 255
+    save_add(out, 'sillage.png')
+
+
 def oeufs():
     markt = [(x, y, (63, 118, 49)) for x in range(4, 12) for y in range(2, 9) if (x - 7.5) ** 2 + (y - 5.5) ** 2 < 13] + [(6, 5, (255, 192, 74)), (9, 5, (255, 192, 74))]
     markt += [(x, y, (167, 90, 41)) for x in range(5, 11) for y in (10, 11)] + [(5, 1, (207, 52, 72)), (8, 1, (207, 52, 72)), (10, 2, (207, 52, 72))]
     markt += [(12, y, (168, 178, 188)) for y in range(6, 12)]
+    markr = [(x, y, (78, 56, 36)) for x in range(6, 10) for y in range(3, 13)] + [(7, 5, (160, 220, 80)), (8, 5, (160, 220, 80))]
+    markr += [(x, 3 + (x % 3), (98, 38, 30)) for x in range(2, 14)] + [(4, 2, (96, 50, 120)), (11, 2, (235, 152, 192)), (12, 9, (160, 220, 80))]
+    oeuf('ronceline', [(46, 14, 16), (70, 24, 22), (78, 56, 36), (106, 80, 54)], [(143, 190, 80), (96, 50, 120), (235, 152, 192)], markr)
+    markl = [(x, 7, (36, 104, 140)) for x in range(3, 14)] + [(x, 8, (36, 104, 140)) for x in range(5, 12)] + [(13, 6, (90, 212, 200)), (14, 6, (90, 212, 200))]
+    markl += [(x, 5, (220, 236, 238)) for x in range(4, 11)] + [(x, 10, (220, 236, 238)) for x in range(4, 11)] + [(7, 7, (244, 212, 90)), (10, 7, (244, 212, 90))]
+    oeuf('libellame', [(12, 50, 80), (26, 76, 112), (42, 127, 92), (70, 160, 112)], [(90, 212, 200), (244, 212, 90), (220, 236, 238)], markl)
     oeuf('topiaire', [(24, 52, 24), (34, 72, 31), (47, 94, 39), (63, 118, 49)], [(167, 90, 41), (207, 52, 72), (235, 152, 192)], markt)
 
 
@@ -216,5 +410,11 @@ if __name__ == '__main__':
     coupe()
     tourbillon()
     eclat()
+    ronces()
+    epine()
+    fouet()
+    entrave()
+    lame()
+    sillage()
     oeufs()
     print('textures jardins_vfx ecrites')

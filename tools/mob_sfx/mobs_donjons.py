@@ -1778,8 +1778,54 @@ def topiaire(rng):
     write(m, 'ambiance2', layer((0, gj('tree', 848983, 0.7, 0.7, -5.0, 0.05, 0.3), 0), (0.2, gj('bush', 106114, 1.3, 0.6, -2.0, 0.05, 0.25), -6)), 'ambiance')
 
 
+def ronceline(rng):
+    m = 'ronceline'
+    # pas (4) : pas legers dans la terre, les feuilles de la jupe frolent le sol
+    for k, st in enumerate((1.0, 0.0, 1.5, 0.5)):
+        write(m, f'pas{k + 1}', layer((0, squish_step(0.02, 0.3, st + 1.5), -2), (0.02, rustle(0.66 + 0.3 * k, 0.3, 2.0), -8)), 'pas')
+
+    # souffle (3) : souffle sifflant de la dryade avant l'attaque
+    write(m, 'souffle1', layer((0, gj('witch', 553374, 0.3, 0.6, 1.0, 0.02, 0.2), 0)), 'voix')
+    write(m, 'souffle2', layer((0, gj('sigh', 318089, 1.2, 0.6, 2.0, 0.02, 0.2), 0)), 'voix')
+    write(m, 'souffle3', layer((0, gj('sigh', 318089, 0.1, 0.5, 3.0, 0.02, 0.2), 0), (0.05, gj('witch', 241562, 0.1, 0.5, 2.0, 0.02, 0.2), -6)), 'voix')
+
+    # fouet (2) : le fouet de ronce fend l'air et claque
+    write(m, 'fouet1', layer((0, swish(0, 0.4, 2.0), 0), (0.12, gj('whip', 399183, 0.1, 0.35, 0.0, 0.002, 0.15), 0)), 'attaque')
+    write(m, 'fouet2', layer((0, swish(1, 0.4, 3.0), 0), (0.12, gj('whip', 615761, 0.2, 0.35, 0.0, 0.002, 0.15), 0)), 'attaque')
+
+    # touche : les epines du fouet accrochent et tirent
+    write(m, 'touche', layer((0, gj('bush', 327894, 0.0, 0.45, 1.0, 0.002, 0.15), 0), (0.0, gsquelch(649982, 0.0, 0.3, 3.0), -6)), 'attaque')
+
+    # lance : gerbe d'epines lancee d'un revers
+    write(m, 'lance', layer((0, gj('throw', 394873, 0.0, 0.4, 1.0, 0.002, 0.15), 0), (0.04, gj('throw', 523230, 0.0, 0.35, 3.0, 0.002, 0.15), -5)), 'attaque')
+
+    # epine (3) : une epine se plante
+    for k, (sid, t, st) in enumerate(((205938, 0.1, 1.0), (205938, 0.1, 3.0), (534956, 0.1, 0.0))):
+        write(m, f'epine{k + 1}', layer((0, gj('dart', sid, t, 0.3, st, 0.002, 0.12), 0)), 'impact')
+
+    # entrave : elle plaque les mains au sol en sifflant
+    write(m, 'entrave', layer((0, gj('witch', 553374, 0.3, 0.8, 1.0, 0.02, 0.3), 0), (0.25, dirt_hit(0.27, 0.4, 2.0), -4), (0.3, gj('vine', 538152, 0.0, 0.6, 0.0, 0.02, 0.2), -6)), 'attaque')
+
+    # jaillit : les ronces crevent la terre
+    write(m, 'jaillit', layer((0, fork_dig(0.48, 0.45, 1.0), 0), (0.0, gj('branch', 354103, 2.2, 0.35, 1.0, 0.005, 0.15), -4), (0.03, gj('vine', 635053, 0.0, 0.6, 0.0, 0.02, 0.2), -4)), 'attaque')
+
+    # serre : les tiges se resserrent en grincant
+    write(m, 'serre', layer((0, gj('tree', 848982, 1.2, 0.7, 4.0, 0.02, 0.2), 0), (0.05, gj('vine', 106114, 1.3, 0.6, 1.0, 0.03, 0.2), -6)), 'attaque')
+
+    # cri (2) : halete de douleur
+    write(m, 'cri1', layer((0, gj('sigh', 491813, 0.2, 0.45, 3.0, 0.005, 0.15), 0), (0.0, gj('bush', 327894, 0.0, 0.3, 2.0), -10)), 'voix')
+    write(m, 'cri2', layer((0, gj('sigh', 446651, 0.1, 0.45, 2.0, 0.005, 0.15), 0)), 'voix')
+
+    # mort : long soupir, le bois se fend, les ronces se couchent
+    write(m, 'mort', layer((0, gj('sigh', 663651, 0.7, 1.0, 1.0, 0.01, 0.35), 0), (0.5, gj('tree', 354104, 1.9, 0.8, 2.0, 0.005, 0.3), -5), (0.7, gj('vine', 538152, 0.0, 0.9, -2.0, 0.02, 0.3), -6)), 'mort')
+
+    # ambiance (2) : murmure sifflant, frisson des feuilles
+    write(m, 'ambiance1', layer((0, gj('sigh', 384992, 0.0, 0.8, 3.0, 0.05, 0.3), 0), (0.1, gj('vine', 364712, 0.0, 0.8, 0.0, 0.05, 0.3), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gj('sigh', 491813, 0.6, 0.6, 4.0, 0.03, 0.3), 0), (0.15, gj('vine', 635053, 0.5, 0.8, -1.0, 0.05, 0.3), -8)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire}
+        'topiaire': topiaire, 'ronceline': ronceline}

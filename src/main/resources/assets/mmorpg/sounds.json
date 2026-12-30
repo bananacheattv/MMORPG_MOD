@@ -9630,5 +9630,131 @@
         "name": "mmorpg:topiaire/ambiance2"
       }
     ]
+  },
+  "ronceline.pas": {
+    "subtitle": "subtitles.mmorpg.ronceline.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/pas1"
+      },
+      {
+        "name": "mmorpg:ronceline/pas2"
+      },
+      {
+        "name": "mmorpg:ronceline/pas3"
+      },
+      {
+        "name": "mmorpg:ronceline/pas4"
+      }
+    ]
+  },
+  "ronceline.souffle": {
+    "subtitle": "subtitles.mmorpg.ronceline.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/souffle1"
+      },
+      {
+        "name": "mmorpg:ronceline/souffle2"
+      },
+      {
+        "name": "mmorpg:ronceline/souffle3"
+      }
+    ]
+  },
+  "ronceline.fouet": {
+    "subtitle": "subtitles.mmorpg.ronceline.fouet",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/fouet1"
+      },
+      {
+        "name": "mmorpg:ronceline/fouet2"
+      }
+    ]
+  },
+  "ronceline.touche": {
+    "subtitle": "subtitles.mmorpg.ronceline.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/touche"
+      }
+    ]
+  },
+  "ronceline.lance": {
+    "subtitle": "subtitles.mmorpg.ronceline.lance",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/lance"
+      }
+    ]
+  },
+  "ronceline.epine": {
+    "subtitle": "subtitles.mmorpg.ronceline.epine",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/epine1"
+      },
+      {
+        "name": "mmorpg:ronceline/epine2"
+      },
+      {
+        "name": "mmorpg:ronceline/epine3"
+      }
+    ]
+  },
+  "ronceline.entrave": {
+    "subtitle": "subtitles.mmorpg.ronceline.entrave",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/entrave"
+      }
+    ]
+  },
+  "ronceline.jaillit": {
+    "subtitle": "subtitles.mmorpg.ronceline.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/jaillit"
+      }
+    ]
+  },
+  "ronceline.serre": {
+    "subtitle": "subtitles.mmorpg.ronceline.serre",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/serre"
+      }
+    ]
+  },
+  "ronceline.cri": {
+    "subtitle": "subtitles.mmorpg.ronceline.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/cri1"
+      },
+      {
+        "name": "mmorpg:ronceline/cri2"
+      }
+    ]
+  },
+  "ronceline.mort": {
+    "subtitle": "subtitles.mmorpg.ronceline.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/mort"
+      }
+    ]
+  },
+  "ronceline.ambiance": {
+    "subtitle": "subtitles.mmorpg.ronceline.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ronceline/ambiance1"
+      },
+      {
+        "name": "mmorpg:ronceline/ambiance2"
+      }
+    ]
   }
 }

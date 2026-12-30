@@ -2053,5 +2053,19 @@
   "subtitles.mmorpg.topiaire.feuilles": "Un tourbillon de feuilles",
   "subtitles.mmorpg.topiaire.cri": "Le Topiaire craque",
   "subtitles.mmorpg.topiaire.mort": "Le Topiaire s’effondre",
-  "subtitles.mmorpg.topiaire.ambiance": "Le Topiaire grince"
+  "subtitles.mmorpg.topiaire.ambiance": "Le Topiaire grince",
+  "entity.mmorpg.ronceline": "Ronceline",
+  "item.mmorpg.ronceline_spawn_egg": "Œuf d'apparition de Ronceline",
+  "subtitles.mmorpg.ronceline.pas": "Des pas legers dans les feuilles",
+  "subtitles.mmorpg.ronceline.souffle": "La Ronceline souffle",
+  "subtitles.mmorpg.ronceline.fouet": "Le fouet de ronce cingle",
+  "subtitles.mmorpg.ronceline.touche": "Le fouet ecorche",
+  "subtitles.mmorpg.ronceline.lance": "La Ronceline lance des epines",
+  "subtitles.mmorpg.ronceline.epine": "Une epine se plante",
+  "subtitles.mmorpg.ronceline.entrave": "La Ronceline invoque les ronces",
+  "subtitles.mmorpg.ronceline.jaillit": "Des ronces jaillissent",
+  "subtitles.mmorpg.ronceline.serre": "Les ronces enserrent",
+  "subtitles.mmorpg.ronceline.cri": "La Ronceline siffle",
+  "subtitles.mmorpg.ronceline.mort": "La Ronceline se fane",
+  "subtitles.mmorpg.ronceline.ambiance": "La Ronceline fredonne"
 }

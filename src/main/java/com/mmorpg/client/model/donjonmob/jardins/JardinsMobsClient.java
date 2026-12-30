@@ -6,8 +6,11 @@ import com.mmorpg.client.model.donjonmob.DungeonMobModel;
 import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
+import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.MobHazard;
 import com.mmorpg.entity.donjonmob.jardins.JardinsMobs;
+import com.mmorpg.entity.donjonmob.jardins.RoncelineAnims;
+import com.mmorpg.entity.donjonmob.jardins.RoncelineEntity;
 import com.mmorpg.entity.donjonmob.jardins.TopiaireAnims;
 import com.mmorpg.entity.donjonmob.jardins.TopiaireEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -24,7 +27,8 @@ import java.util.Random;
 /** Client des mobs des Jardins Suspendus : rendus, couches de modele et peintres des tirs et des zones. */
 public final class JardinsMobsClient {
     private static final Identifier FEUILLES = tex("feuilles"), HAIES = tex("haies"), TERRE = tex("terre"), COUPE = tex("coupe"),
-            TOURBILLON = tex("tourbillon"), ECLAT = tex("eclat");
+            TOURBILLON = tex("tourbillon"), ECLAT = tex("eclat"), RONCES = tex("ronces"), EPINE = tex("epine"), FOUET = tex("fouet"),
+            ENTRAVE = tex("entrave");
 
     private JardinsMobsClient() {
     }
@@ -43,10 +47,20 @@ public final class JardinsMobsClient {
         MobFxStyles.hazard(TopiaireEntity.STYLE_HAIES, JardinsMobsClient::hedgeLine);
         MobFxStyles.hazard(TopiaireEntity.STYLE_TONTE, JardinsMobsClient::leafWhirl);
         MobFxStyles.hazard(TopiaireEntity.STYLE_CHUTE, JardinsMobsClient::leafFall);
+        event.registerEntityRenderer(JardinsMobs.RONCELINE.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(RoncelineModel.LAYER), RoncelineModel.animations(), RoncelineAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "ronceline", RoncelineAnims.COUNT, 0.5F, RoncelineEntity.RENDER_SCALE));
+        MobFxStyles.hazard(RoncelineEntity.STYLE_FOUET, JardinsMobsClient::whipLash);
+        MobFxStyles.shot(RoncelineEntity.STYLE_EPINE, JardinsMobsClient::thornDart);
+        MobFxStyles.hazard(RoncelineEntity.STYLE_ENTRAVE, JardinsMobsClient::brambleSnare);
+        MobFxStyles.hazard(RoncelineEntity.STYLE_APPEL, JardinsMobsClient::groundCall);
+        MobFxStyles.hazard(RoncelineEntity.STYLE_FANE, JardinsMobsClient::witherFall);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TopiaireModel.LAYER, TopiaireModel::createBodyLayer);
+        event.registerLayerDefinition(RoncelineModel.LAYER, RoncelineModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -209,6 +223,145 @@ public final class JardinsMobsClient {
                 float sway = 0.15F * Mth.sin(t * 0.3F + i);
                 float r = sp * t + 0.2F;
                 frame4(b, p, cam, Mth.cos(a) * r + sway, y, Mth.sin(a) * r, 0.15F + rnd.nextFloat() * 0.08F, f, t * 0.15F + i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+
+    // ------------------------------------------------------------------------------------------ peintres : Ronceline
+
+    /** Bande texturee de a vers c, tournee vers la camera. */
+    static void strip(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, Vector3f a, Vector3f c, float w, int col) {
+        Vector3f view = cam.transform(new Vector3f(0, 0, 1));
+        Vector3f side = new Vector3f(c).sub(a).cross(view);
+        if (side.lengthSquared() < 1e-6F) side.set(0, 1, 0);
+        side.normalize(w);
+        FxDraw.quad(b, p, new Vector3f(a).sub(side), new Vector3f(c).sub(side), new Vector3f(c).add(side), new Vector3f(a).add(side), 0, 0, 1, 1, col);
+    }
+
+    /**
+     * Coup de fouet : traine de seve qui decrit un grand arc vertical d'au-dessus d'elle jusque devant, claquement
+     * (eclat blanc-vert) au bout, epines et feuilles arrachees.
+     */
+    private static void whipLash(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, R = s.radius, sweep = FxDraw.ease(Mth.clamp(t / 2.5F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), up = new Vector3f(0, 1, 0);
+        Vector3f c = new Vector3f(0, 0, 0);
+        float a0 = 1.95F, a1 = -0.38F, head = a0 + (a1 - a0) * sweep, tail = Math.min(a0, head + 1.3F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FOUET), (p, b) -> {
+            if (tail - head > 0.02F) {
+                FxDraw.arc(b, p, c, fwd, up, R * 0.9F, R * 1.02F, tail, head, 14, FxDraw.col(0xFFFFFF, fade));
+                FxDraw.arc(b, p, c, fwd, up, R * 0.8F, R * 1.08F, tail, head, 14, FxDraw.col(JardinsMobs.FEUILLE, 0.35F * fade));
+            }
+        });
+        Vector3f tip = new Vector3f(fwd).mul(Mth.cos(a1) * R).add(new Vector3f(up).mul(Mth.sin(a1) * R)).add(c);
+        float crack = Mth.clamp(1.0F - Math.abs(t - 2.8F) / 2.6F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            if (crack > 0) {
+                FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.35F + 0.75F * crack, s.seed, FxDraw.col(0xFFFFFF, 0.9F * crack));
+                FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.9F + 0.6F * crack, -s.seed, FxDraw.col(JardinsMobs.FEUILLE, 0.5F * crack));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FEUILLES), (p, b) -> {
+            Random rnd = new Random(s.seed * 163L);
+            float u = Math.max(0.0F, t - 2.5F);
+            if (u <= 0) return;
+            for (int i = 0; i < 8; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.05F + rnd.nextFloat() * 0.07F, vy = 0.05F + rnd.nextFloat() * 0.08F;
+                float y = tip.y + vy * u - 0.012F * u * u;
+                frame4(b, p, cam, tip.x + Mth.cos(a) * sp * u, y, tip.z + Mth.sin(a) * sp * u, 0.14F + rnd.nextFloat() * 0.08F, rnd.nextInt(3), u * 0.5F + i,
+                        FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Epine lancee : grosse epine courbe qui file pointe en avant, fine lueur de seve derriere elle. */
+    private static void thornDart(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        Vector3f tip = new Vector3f(s.dir).mul(0.3F), tail = new Vector3f(s.dir).mul(-0.38F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(EPINE), (p, b) -> strip(b, p, cam, tail, tip, 0.1F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F, 0, FxDraw.col(JardinsMobs.FEUILLE, 0.35F));
+            for (int i = 0; i < Math.min(5, s.trail.size()); i++) {
+                Vector3f q = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, q.x, q.y, q.z, 0.2F - i * 0.03F, 0, FxDraw.col(JardinsMobs.FEUILLE, 0.3F * (1.0F - i / 5.0F)));
+            }
+        });
+    }
+
+    /**
+     * Entrave : un fourre de ronces gagne le sol sous la cible (annonce), puis une couronne de tiges epineuses jaillit et
+     * se recourbe sur elle, tient serre en ondulant, et rentre en terre.
+     */
+    private static void brambleSnare(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, R = s.radius;
+        float pre = Mth.clamp(t / d, 0.0F, 1.0F), u = t - d, end = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float grow = 0.35F + 0.65F * FxDraw.ease(pre);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ENTRAVE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, R * 1.15F * grow, s.seed * 0.7F + t * 0.01F, FxDraw.colA(0xFFFFFF, (u < 0 ? 0.35F + 0.5F * pre : 1.0F) * end)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            if (u < 0) {
+                float pulse = 0.5F + 0.5F * Mth.sin(t * 1.4F);
+                FxDraw.ground(b, p, 0, 0.06F, 0, R * (1.25F - 0.25F * pre), s.seed, FxDraw.col(JardinsMobs.ROSE, (0.35F + 0.35F * pulse) * pre));
+            } else if (u < 8) {
+                FxDraw.ground(b, p, 0, 0.07F, 0, R * (1.0F + 0.12F * u), s.seed, FxDraw.col(JardinsMobs.FEUILLE, 0.7F * (1.0F - u / 8.0F)));
+            }
+        });
+        if (u < 0) return;
+        out.submitCustomGeometry(ps, FxDraw.translucent(RONCES), (p, b) -> {
+            Random rnd = new Random(s.seed * 167L);
+            for (int i = 0; i < 13; i++) {
+                boolean inner = i >= 9;
+                float a = (inner ? (i - 9) / 4.0F : i / 9.0F) * Mth.TWO_PI + rnd.nextFloat() * 0.4F;
+                float r = R * (inner ? 0.35F : 0.78F + rnd.nextFloat() * 0.18F);
+                float lag = rnd.nextFloat() * 2.0F + (inner ? 2.0F : 0.0F), h0 = (inner ? 1.2F : 1.75F) + rnd.nextFloat() * 0.4F;
+                int f = rnd.nextInt(4);
+                float rise = FxDraw.ease(Mth.clamp((u - lag) / 3.0F, 0.0F, 1.0F)) * (1.0F + 0.12F * Mth.sin(Mth.clamp((u - lag) / 4.0F, 0.0F, 1.0F) * Mth.PI));
+                float sink = 1.0F - end;
+                float h = h0 * rise * (1.0F - sink) * (1.0F + 0.04F * Mth.sin(t * 0.5F + i));
+                if (h > 0.03F) upright(b, p, cam, Mth.cos(a) * r, -0.15F - 0.5F * sink, Mth.sin(a) * r, h * 0.27F, h, f * 0.25F, f * 0.25F + 0.25F, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(TERRE), (p, b) -> {
+            if (u > 10) return;
+            Random rnd = new Random(s.seed * 173L);
+            float k = 1.0F - u / 10.0F;
+            for (int i = 0; i < 9; i++) {
+                float a = i / 9.0F * Mth.TWO_PI + rnd.nextFloat() * 0.5F, r = R * 0.8F + 0.05F * u;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.15F + 0.05F * u, Mth.sin(a) * r, 0.5F + 0.05F * u, i & 3, a, FxDraw.colA(0xFFFFFF, 0.85F * k * k));
+            }
+        });
+    }
+
+    /** Appel au sol : anneau vert qui part de ses mains plaquees au sol, terre soulevee. */
+    private static void groundCall(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), g = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, 0.3F + s.radius * g, s.seed, FxDraw.col(JardinsMobs.FEUILLE, 0.7F * k));
+            FxDraw.ground(b, p, 0, 0.06F, 0, 0.2F + s.radius * 0.6F * g, -s.seed, FxDraw.col(JardinsMobs.ROSE, 0.4F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(TERRE), (p, b) -> {
+            Random rnd = new Random(s.seed * 179L);
+            for (int i = 0; i < 6; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = 0.25F + 0.06F * t;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.12F + 0.02F * t, Mth.sin(a) * r, 0.35F + 0.04F * t, i & 3, a, FxDraw.colA(0xFFFFFF, 0.8F * k * k));
+            }
+        });
+    }
+
+    /** Mort : la dryade se fane, feuilles brunies qui tombent en voletant, ronces seches couchees au sol. */
+    private static void witherFall(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F), on = Mth.clamp(t / 6.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ENTRAVE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * (0.6F + 0.4F * on), s.seed, FxDraw.colA(0xC8A890, 0.9F * on * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(FEUILLES), (p, b) -> {
+            Random rnd = new Random(s.seed * 181L);
+            for (int i = 0; i < 24; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.015F + rnd.nextFloat() * 0.03F, y0 = 0.4F + rnd.nextFloat() * 1.4F, vy = 0.02F + rnd.nextFloat() * 0.04F;
+                float y = Math.max(0.03F, y0 + vy * t - 0.002F * t * t);
+                float r = sp * t + 0.15F, sway = 0.15F * Mth.sin(t * 0.3F + i);
+                int tint = i % 3 == 0 ? 0xFFFFFF : 0xD8A860;
+                frame4(b, p, cam, Mth.cos(a) * r + sway, y, Mth.sin(a) * r, 0.14F + rnd.nextFloat() * 0.06F, rnd.nextInt(3), t * 0.12F + i, FxDraw.colA(tint, fade));
             }
         });
     }
