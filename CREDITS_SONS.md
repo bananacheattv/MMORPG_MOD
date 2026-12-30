@@ -812,3 +812,49 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « ratSqueak.wav » par Zabuhailo : https://freesound.org/people/Zabuhailo/sounds/143125/
 - « catHisses1.wav » par Zabuhailo : https://freesound.org/people/Zabuhailo/sounds/146963/
 - « bee beat.wav » par zedkah : https://freesound.org/people/zedkah/sounds/134813/
+- « Glass Shattering and Falling » par 221Beimesche : https://freesound.org/people/221Beimesche/sounds/336425/
+- « sagrada familia cathedral mass gloria.wav » par addiofbaddi : https://freesound.org/people/addiofbaddi/sounds/241686/
+- « stonehit1.wav » par aerror : https://freesound.org/people/aerror/sounds/350750/
+- « funeral bell-cloche funèbre.wav » par aoristos : https://freesound.org/people/aoristos/sounds/329324/
+- « Fantasy Sword Swing Whoosh (Game SFX) » par Assetsmith : https://freesound.org/people/Assetsmith/sounds/876166/
+- « Pipe Organ Intro.wav » par BaDoink : https://freesound.org/people/BaDoink/sounds/544386/
+- « Cathedral Organ » par Beetlemuse : https://freesound.org/people/Beetlemuse/sounds/527206/
+- « Bone Cracking.wav » par bewareofkites20 : https://freesound.org/people/bewareofkites20/sounds/147993/
+- « Cathedral organ (Stephansdom, Vienna) » par Breviceps : https://freesound.org/people/Breviceps/sounds/462340/
+- « Sagrada Familia Barcelona Ambience.WAV » par freesoundjon01 : https://freesound.org/people/freesoundjon01/sounds/325150/
+- « Metal Pipe Drop 2 » par gamer500 : https://freesound.org/people/gamer500/sounds/682736/
+- « Footsteps stone floor » par HenKonen : https://freesound.org/people/HenKonen/sounds/757207/
+- « impact-stone-heavy.wav » par kasparsj : https://freesound.org/people/kasparsj/sounds/513694/
+- « KleAudio_CrackingBone2_msST.wav » par kleanthism : https://freesound.org/people/kleanthism/sounds/145363/
+- « Swinging staff whoosh (strong) 04.wav » par Nightflame : https://freesound.org/people/Nightflame/sounds/422513/
+- « Barcelona Cathedral del Mar indoor ambiance » par Nimlos : https://freesound.org/people/Nimlos/sounds/524630/
+- « chain » par Nireesa : https://freesound.org/people/Nireesa/sounds/871608/
+- « SZ_Zombies_05.wav » par PaulMorek : https://freesound.org/people/PaulMorek/sounds/196723/
+- « groaning.mp3 » par Philip_Daniels : https://freesound.org/people/Philip_Daniels/sounds/244320/
+- « Dying breath » par randbsoundbites : https://freesound.org/people/randbsoundbites/sounds/843573/
+- « blowing into an organ pipe » par rubberduck9999 : https://freesound.org/people/rubberduck9999/sounds/672939/
+- « Cracking bone while sleeping » par Sadiquecat : https://freesound.org/people/Sadiquecat/sounds/774962/
+- « TOLLING BELL » par SamuelGremaud : https://freesound.org/people/SamuelGremaud/sounds/454855/
+- « daytripper__tollbell-2times » par sdroliasnick : https://freesound.org/people/sdroliasnick/sounds/731272/
+- « CHOIR_Serbian_Orthodox_Ambience_9 » par SignatureSoundsOrg : https://freesound.org/people/SignatureSoundsOrg/sounds/869841/
+- « Ghost Moan 1.wav » par SirBedlam : https://freesound.org/people/SirBedlam/sounds/329519/
+- « Ghostly Moan.mp3 » par SnowFightStudios : https://freesound.org/people/SnowFightStudios/sounds/643741/
+- « footstops - stone tile floor.wav » par soundmary : https://freesound.org/people/soundmary/sounds/117631/
+- « scary_moan2.wav » par titsher : https://freesound.org/people/titsher/sounds/204965/
+- « creepy moan.wav » par titsher : https://freesound.org/people/titsher/sounds/204966/
+- « Footsteps Metallic Muffled Louder.wav » par RutgerMuller : https://freesound.org/people/RutgerMuller/sounds/50724/
+- « Forge - Coal burning with fan on short » par ldezem : https://freesound.org/people/ldezem/sounds/386149/
+- « Hammer hitting an anvil » par draftcraft : https://freesound.org/people/draftcraft/sounds/434339/
+- « machine metal cutter grinder rollers switch on spark really cool.flac » par kyles : https://freesound.org/people/kyles/sounds/453327/
+- « Hot Bubbling Mud » par Breviceps : https://freesound.org/people/Breviceps/sounds/456806/
+- « Blacksmith Hammer » par Kastenfrosch : https://freesound.org/people/Kastenfrosch/sounds/521972/
+- « chain links heavy.wav » par har2h : https://freesound.org/people/har2h/sounds/561756/
+- « Heavy Metal Impact » par magnuswaker : https://freesound.org/people/magnuswaker/sounds/614062/
+- « drop-item-heavy2.mp3 » par rottako : https://freesound.org/people/rottako/sounds/693582/
+- « Metal Being Struck » par cera.stes : https://freesound.org/people/cera.stes/sounds/727426/
+- « DOORMet_metal door rusty creak high-pitched long creaking rumbling » par sabrinaaiuijijiji : https://freesound.org/people/sabrinaaiuijijiji/sounds/828392/
+- « Loud Bang Crashing Metal Chunk Dropped in Metal Dumpster » par qubodup : https://freesound.org/people/qubodup/sounds/859154/
+- « Boom with Rumble » par Qvantor : https://freesound.org/people/Qvantor/sounds/879263/
+- « Metal Door Open and Close 01 (OLD) » par MalikArsYasakani : https://freesound.org/people/MalikArsYasakani/sounds/880543/
+- « Weapon Overheat Vent » par Qvantor : https://freesound.org/people/Qvantor/sounds/881270/
+- « Heavy metal door slowly creaking with mechnical humming in background (Take 2) » par ZireaeltheSwallow : https://freesound.org/people/ZireaeltheSwallow/sounds/882559/

@@ -50,6 +50,12 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "vesperal", com.mmorpg.entity.donjon.VesperalAnims.COUNT, com.mmorpg.entity.donjon.VesperalEntity.RENDER_SCALE, 1.4F, 72,
                 com.mmorpg.entity.donjon.VesperalEntity.SOUL));
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_ANVIL.get(), DungeonWeakPointRenderer::anvil);
+        event.registerEntityRenderer(DungeonBossRegistry.FORNAX.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(FornaxModel.LAYER), FornaxModel.animations(), com.mmorpg.entity.donjon.FornaxAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "fornax", com.mmorpg.entity.donjon.FornaxAnims.COUNT, com.mmorpg.entity.donjon.FornaxEntity.RENDER_SCALE, 1.4F, 72,
+                com.mmorpg.entity.donjon.FornaxEntity.EMBER));
     }
 
     @SubscribeEvent
@@ -64,6 +70,8 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(LysSolaireModel.LAYER, LysSolaireModel::createBodyLayer);
         event.registerLayerDefinition(VesperalModel.LAYER, VesperalModel::createBodyLayer);
         event.registerLayerDefinition(TuyauOrgueModel.LAYER, TuyauOrgueModel::createBodyLayer);
+        event.registerLayerDefinition(FornaxModel.LAYER, FornaxModel::createBodyLayer);
+        event.registerLayerDefinition(EnclumeRuniqueModel.LAYER, EnclumeRuniqueModel::createBodyLayer);
     }
 
     @SubscribeEvent

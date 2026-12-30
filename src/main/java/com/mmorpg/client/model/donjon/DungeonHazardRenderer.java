@@ -8,6 +8,7 @@ import com.mmorpg.entity.donjon.MorvranEntity;
 import com.mmorpg.entity.donjon.MycorhizeEntity;
 import com.mmorpg.entity.donjon.RonceraineEntity;
 import com.mmorpg.entity.donjon.VesperalEntity;
+import com.mmorpg.entity.donjon.FornaxEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -46,6 +47,8 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
     private static final Identifier VES_CHORD = tex("vesperal/onde_accord"), VES_KNELL = tex("vesperal/cercle_glas"), VES_COLUMN = tex("vesperal/colonne_ame"),
             VES_SMOKE = tex("vesperal/fumee"), VES_NOTE = tex("vesperal/note"), VES_FUGUE = tex("vesperal/ligne_fugue"),
             VES_CANDLES = tex("vesperal/cercle_cierges"), VES_REQUIEM = tex("vesperal/requiem");
+    private static final Identifier FOR_CIRCLE = tex("fornax/cercle_forge"), FOR_CRACKS = tex("fornax/failles"), FOR_FLOW = tex("fornax/coulee"),
+            FOR_POOL = tex("fornax/flaque"), FOR_WAVE = tex("fornax/onde_chaleur"), FOR_ANVIL = tex("fornax/enclume");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -117,6 +120,13 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.VES_NOTE -> fallingNote(s, ps, out, camera.orientation);
             case DungeonHazardEntity.VES_CIERGES -> candleCircle(s, ps, out);
             case DungeonHazardEntity.VES_DIES -> diesIrae(s, ps, out);
+            case DungeonHazardEntity.FOR_FAILLE -> cracks(s, ps, out, FOR_CRACKS, FornaxEntity.EMBER, FornaxEntity.HOT);
+            case DungeonHazardEntity.FOR_COULEE -> moltenFlow(s, ps, out, camera.orientation, 0.95F, false);
+            case DungeonHazardEntity.FOR_FOURNAISE -> moltenFlow(s, ps, out, camera.orientation, 0.6F, true);
+            case DungeonHazardEntity.FOR_FLAQUE -> moltenPool(s, ps, out);
+            case DungeonHazardEntity.FOR_CHALEUR -> heatWave(s, ps, out, 1.0F);
+            case DungeonHazardEntity.FOR_FRAPPE -> heatWave(s, ps, out, 0.7F);
+            case DungeonHazardEntity.FOR_ENCLUME -> fallingAnvil(s, ps, out);
             default -> {
             }
         }
@@ -878,5 +888,118 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
                 FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.4F, 0, FxDraw.col(VesperalEntity.LILAC, 0.85F * flash)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
                 FxDraw.cylinder(b, p, 0, 0, 0, r * (0.3F + 0.7F * FxDraw.ease(k)), 4.0F * flash, 48, t * 0.05F, FxDraw.col(VesperalEntity.SOUL, 0.8F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Fornax
+
+    /** Coulee de metal (ou faille de la fournaise) : la ligne s'annonce faiblement, puis le metal avance et l'allume derriere lui,
+     *  lueur et bouillonnement a la tete ; la faille est plus etroite, plus rouge, et jaillit en gerbes. */
+    private void moltenFlow(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam, float w, boolean crack) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        int n = Math.max(1, (int) (s.radius / DungeonHazardEntity.LINE_STEP));
+        float reach = Math.min(n, Math.max(0, (int) (s.life - d)));
+        float len = (float) (1.2 + reach * DungeonHazardEntity.LINE_STEP);
+        float head = t < d ? 0 : Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        float y = 0.04F + (s.seed % 5) * 0.002F;
+        out.submitCustomGeometry(ps, FxDraw.additive(FOR_FLOW), (p, b) -> {
+            float a = (crack ? 0.25F + 0.3F * warn : 0.15F) * (0.7F + 0.3F * Mth.sin(t * 0.7F)) * fade;
+            FxDraw.quad(b, p, new Vector3f(sx * w * 0.6F, y, sz * w * 0.6F), new Vector3f(-sx * w * 0.6F, y, -sz * w * 0.6F),
+                    new Vector3f(dx * len - sx * w * 0.6F, y, dz * len - sz * w * 0.6F), new Vector3f(dx * len + sx * w * 0.6F, y, dz * len + sz * w * 0.6F),
+                    0, 0, 1, 1, FxDraw.col(crack ? 0xE0400A : FornaxEntity.EMBER, a));
+            if (head > 0) FxDraw.quad(b, p, new Vector3f(sx * w, y + 0.01F, sz * w), new Vector3f(-sx * w, y + 0.01F, -sz * w),
+                    new Vector3f(dx * head - sx * w, y + 0.01F, dz * head - sz * w), new Vector3f(dx * head + sx * w, y + 0.01F, dz * head + sz * w),
+                    0, 1 - head / len, 1, 1, FxDraw.col(0xFFFFFF, 0.95F * fade));
+        });
+        if (t >= d && head < len) {
+            float hx = dx * head, hz = dz * head;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                FxDraw.ground(b, p, hx, 0.07F, hz, crack ? 1.4F : 1.9F, 0, FxDraw.col(FornaxEntity.EMBER, 0.85F));
+                FxDraw.billboard(b, p, cam, hx, crack ? 0.9F : 0.5F, hz, crack ? 0.9F : 0.7F, t * 0.2F, FxDraw.col(FornaxEntity.HOT, 0.8F));
+            });
+            if (crack) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, hx, 0, hz, 0.45F, 1.8F, 10, t * 0.1F, FxDraw.col(FornaxEntity.EMBER, 0.75F)));
+        }
+    }
+
+    /** Flaque de metal en fusion : croute craquelee qui s'etale, lueur qui palpite dans les fissures. */
+    private void moltenPool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, rot = (s.seed % 13) * 0.48F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(FOR_POOL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.15F, 0, FxDraw.col(FornaxEntity.EMBER, (0.4F + 0.15F * Mth.sin(t * 0.25F + s.seed)) * fade)));
+    }
+
+    /** Onde de chaleur : anneau de braise qui court au ras du sol (a sauter), rideau orange, eclair au centre. */
+    private void heatWave(State s, PoseStack ps, SubmitNodeCollector out, float tall) {
+        float t = s.age, d = Math.max(1, s.delay);
+        boolean visual = s.kind == DungeonHazardEntity.VISUAL;
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k), hgt = (visual ? 0.5F : 0.9F) * tall;
+        out.submitCustomGeometry(ps, FxDraw.additive(FOR_WAVE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.4F * tall, 0, r * 0.97F, -t * 0.03F, FxDraw.col(0xFFFFFF, 0.3F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(FornaxEntity.EMBER, 0.85F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, hgt * 0.5F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(FornaxEntity.HOT, 0.35F * fade));
+        });
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F * tall, 0, FxDraw.col(FornaxEntity.HOT, 0.75F * (1 - t / 8.0F))));
+    }
+
+    /** Pave texture (6 faces) centre en (x, y, z), demi-tailles hx, hy, hz, tourne de rot autour de y. */
+    private static void box(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float hx, float hy, float hz,
+                            float rot, int col) {
+        float c = Mth.cos(rot), sn = Mth.sin(rot);
+        Vector3f[] v = new Vector3f[8];
+        for (int i = 0; i < 8; i++) {
+            float lx = (i & 1) == 0 ? -hx : hx, ly = (i & 2) == 0 ? -hy : hy, lz = (i & 4) == 0 ? -hz : hz;
+            v[i] = new Vector3f(x + lx * c - lz * sn, y + ly, z + lx * sn + lz * c);
+        }
+        int[][] f = {{0, 1, 3, 2}, {5, 4, 6, 7}, {4, 0, 2, 6}, {1, 5, 7, 3}, {2, 3, 7, 6}, {4, 5, 1, 0}};
+        for (int[] q : f) FxDraw.quad(b, p, v[q[0]], v[q[1]], v[q[2]], v[q[3]], 0, 0, 1, 1, col);
+    }
+
+    /** Enclume qui tombe : cercle de forge qui tourne et clignote, ombre qui grossit ; l'enclume tombe du plafond les 8 derniers
+     *  ticks (table, taille, pied, bigorne), se fiche dans les dalles, failles de lave, puis s'enfonce. */
+    private void fallingAnvil(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), rot = (s.seed % 8) * 0.785F;
+        float y;
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(FOR_CIRCLE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F + (s.seed % 4) * 0.002F, 0, r * open, t * 0.03F, FxDraw.col(FornaxEntity.EMBER, (0.45F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.55F * warn)));
+            float fall = d - 8;
+            if (t < fall) return;
+            float k = (t - fall) / 8.0F;
+            y = 12.0F * (1 - k * k);
+        } else {
+            float k = Mth.clamp((t - d) / 6.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            float sink = Mth.clamp((t - d - 14) / 16.0F, 0.0F, 1.0F);
+            y = -0.25F - 1.6F * sink;
+            float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FOR_CRACKS), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, r * 1.2F, rot, FxDraw.col(FornaxEntity.EMBER, (0.5F + 0.5F * flash) * fade)));
+            if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(FornaxEntity.HOT, 0.7F * flash)));
+        }
+        float yy = y;
+        out.submitCustomGeometry(ps, FxDraw.translucent(FOR_ANVIL), (p, b) -> {
+            box(b, p, 0, yy + 0.25F, 0, 0.55F, 0.25F, 0.4F, rot, 0xFFFFFFFF);            // pied
+            box(b, p, 0, yy + 0.65F, 0, 0.32F, 0.18F, 0.25F, rot, 0xFFFFFFFF);           // taille
+            box(b, p, 0, yy + 1.05F, 0, 0.85F, 0.22F, 0.42F, rot, 0xFFFFFFFF);           // table
+            float bx = -1.1F * Mth.cos(rot), bz = -1.1F * Mth.sin(rot);
+            box(b, p, bx, yy + 1.08F, bz, 0.3F, 0.15F, 0.22F, rot, 0xFFFFFFFF);          // bigorne
+        });
     }
 }

@@ -58,6 +58,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_PIPE =
             ENTITIES.registerEntityType("tuyau_orgue", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.2F, 2.8F).clientTrackingRange(16).fireImmune().noSave());
+    /** Enclume runique (Fornax) : meme comportement, autre modele ; protegee tant que son marteau est leve. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_ANVIL =
+            ENTITIES.registerEntityType("enclume_runique", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.6F, 2.2F).clientTrackingRange(16).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -177,6 +181,27 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_DEATH = sound("vesperal.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_AMBIENT = sound("vesperal.ambiance");
     public static final DeferredItem<SpawnEggItem> VESPERAL_EGG = ITEMS.registerItem("vesperal_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VESPERAL.get())));
+    // ---------------------------------------------------------------------------------------------- Fornax (Forge des Profondeurs)
+    public static final DeferredHolder<EntityType<?>, EntityType<FornaxEntity>> FORNAX =
+            ENTITIES.registerEntityType("fornax", FornaxEntity::new, MobCategory.MONSTER, b -> b.sized(2.4F, 4.4F).fireImmune().clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_WAKE = sound("fornax.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_GRIND = sound("fornax.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_ROAR = sound("fornax.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_HAMMER = sound("fornax.marteau");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_TONGS = sound("fornax.tenailles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_POUR = sound("fornax.coulee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_SPARKS = sound("fornax.etincelles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_RIVET = sound("fornax.rivet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_BELLOWS = sound("fornax.soufflet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_ANVIL = sound("fornax.enclume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_FURNACE = sound("fornax.fournaise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_FORGE = sound("fornax.forge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_RUNE_STRIKE = sound("fornax.frappe_runique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_ANVIL_BREAK = sound("fornax.enclume_brisee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_STEP = sound("fornax.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_DEATH = sound("fornax.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_AMBIENT = sound("fornax.ambiance");
+    public static final DeferredItem<SpawnEggItem> FORNAX_EGG = ITEMS.registerItem("fornax_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(FORNAX.get())));
 
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
@@ -184,6 +209,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("mycorhize", MYCORHIZE);
         ModEntities.SPAWNABLE.put("ronceraine", RONCERAINE);
         ModEntities.SPAWNABLE.put("vesperal", VESPERAL);
+        ModEntities.SPAWNABLE.put("fornax", FORNAX);
     }
 
     private DungeonBossRegistry() {
@@ -257,6 +283,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 13)
                 .build());
+        event.put(FORNAX.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2000)
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 14)
+                .build());
+        event.put(WEAK_POINT_ANVIL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_PIPE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -286,6 +323,7 @@ public final class DungeonBossRegistry {
             event.accept(MYCORHIZE_EGG.get());
             event.accept(RONCERAINE_EGG.get());
             event.accept(VESPERAL_EGG.get());
+            event.accept(FORNAX_EGG.get());
         }
     }
 }

@@ -730,4 +730,139 @@ def vesperal(rng):
     write(m, 'ambiance2', layer((0, lp(crypt(4.0, 8.0, 325150), 5000), 0), (0.5, lp(mass(2.0, 0, 6.0), 3000), -16)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal}
+
+# ------------------------------------------------------------------------------------------------ briques Fornax
+
+def anvil(v=0, st=0.0, d=1.3):
+    t = (0.2, 2.36, 4.14, 7.56)[v % 4]
+    return T('for_anvil', 434339, t, d, st, 0.001, 0.5)                  # vrai marteau de forgeron sur une vraie enclume
+
+
+def struck(v=0, st=0.0, d=1.1):
+    t = (0.42, 1.6, 2.82, 5.22)[v % 4]
+    return T('for_smith', 727426, t, d, st, 0.001, 0.4)                  # vraie piece de metal frappee (grosse resonance)
+
+
+def clang(st=0.0, d=1.6, sid=614062):
+    return T('for_clang', sid, 0.0, d, st, 0.001, 0.5)                    # vrai impact de metal lourd
+
+
+def crash(st=0.0, d=1.8):
+    return T('for_drop', 859154, 0.98, d, st, 0.001, 0.6)                 # vrai bloc de metal lache dans une benne
+
+
+def debris_fall(st=0.0, d=1.6, sid=703247):
+    return T('for_drop', sid, 0.0, d, st, 0.002, 0.5)                     # vrais gravats qui tombent
+
+
+def flame(v=0, st=0.0, d=1.0):
+    sid, t = ((244926, 0.06), (260555, 0.2), (412558, 0.8))[v % 3]
+    return T('for_fire', sid, t, d, st, 0.01, 0.35)                       # vrai souffle de feu
+
+
+def furnace(d=2.0, st=0.0):
+    return lp(T('for_smith', 386149, 1.0, d, st, 0.1, 0.5), 2600)        # vrai foyer de forge (charbon + ventilation) : le coeur du colosse
+
+
+def boom(d=2.5, st=0.0):
+    return lp(T('for_rumble', 879263, 0.0, d, st, 0.002, 0.8), 2000)      # vraie detonation qui roule
+
+
+def quake2(d=2.0, st=-1.0, t=0.2):
+    return lp(T('for_rumble', 222521, t, d, st, 0.03, 0.6), 1800)        # vraie terre qui craque et tremble
+
+
+def lava(d=1.5, st=-2.0, t=5.4):
+    return lp(T('for_lava', 456806, t, d, st, 0.05, 0.4), 3000)          # vraie boue brulante qui bouillonne
+
+
+def hiss(d=1.2, st=0.0, sid=398077):
+    return T('for_steam', sid, 0.2, d, st, 0.02, 0.4)                     # vraie vapeur qui siffle
+
+
+def bellows(d=1.6, st=0.0, t=1.9):
+    return T('for_bellows', 368498, t, d, st, 0.02, 0.35)                 # vrai soufflet de forge
+
+
+def sparks(d=1.2, st=0.0):
+    return T('for_grinder', 453327, 1.36, d, st, 0.002, 0.4)              # vraie meuleuse qui crache des etincelles
+
+
+def creak(d=1.4, st=-1.0, t=1.0):
+    return T('for_creak', 882559, t, d, st, 0.05, 0.4)                    # vraie lourde porte de fer qui grince
+
+
+def chain(st=0.0, d=0.9):
+    return T('for_chain', 561756, 0.0, d, st, 0.002, 0.3)                 # vraie chaine lourde
+
+
+def fornax(rng):
+    m = 'fornax'
+    # eveil (3 s) : la chaudiere se reveille, la porte du foyer grince, le feu s'embrase (2,4 s) ; marteau a 3 s
+    x = layer((0, swell(furnace(3.0, -1), 1.6), -6), (0.6, T('for_door', 880543, 0.4, 1.4, -3, 0.02, 0.4), -6), (2.3, flame(1, -1, 1.0), 0))
+    write(m, 'eveil', x, 'charge')
+
+    # cri (2) : le metal du colosse grince, souffle de vapeur
+    write(m, 'cri1', layer((0, creak(0.9, 0, 2.2), 0), (0.05, hiss(0.6, 0, 234782), -8)), 'voix')
+    write(m, 'cri2', layer((0, T('for_creak', 828392, 0.2, 1.0, -2, 0.02, 0.3), 0), (0.0, hiss(0.7, -1, 881270), -9)), 'voix')
+
+    # rugissement (2) : un haut fourneau qui rugit (feu force) et une bete enorme dessous
+    write(m, 'rugissement1', layer((0, flame(1, -1, 1.5), 0), (0.05, loudest('geo_lion_roar', 567803, 1.5, -1, 0.02, 0.4), -6),
+                                   (0.0, furnace(1.6, -2), -9)), 'voix')
+    write(m, 'rugissement2', layer((0, flame(0, -1, 1.4), 0), (0.05, loudest('geo_bear_roar', 445983, 1.2, -1, 0.02, 0.4), -5)), 'voix')
+
+    # marteau : joue 0,1 s avant l'impact : le marteau fend l'air, frappe la dalle (enclume + bloc de metal), la pierre se fend
+    write(m, 'marteau', layer((0, flame(0, -2, 0.3), -6), (0.1, anvil(0, -3, 1.4), 0),
+                              (0.1, crash(-2, 1.4), -4)), 'attaque')
+
+    # tenailles : les machoires de fer claquent, la chaine suit
+    write(m, 'tenailles', layer((0, flame(1, -2, 0.5), -4), (0.25, T('for_drop', 693582, 0.0, 0.8, -2, 0.001, 0.3), 0),
+                                (0.3, chain(-1), -6)), 'attaque')
+
+    # coulee : la poche bascule (grincement), le metal se deverse en sifflant et bouillonne
+    write(m, 'coulee', layer((0, creak(0.6, -1, 3.0), -4), (0.2, flame(2, -2, 1.2), -2), (0.25, lava(2.0, -1), 0)), 'attaque')
+
+    # etincelles : gerbe de rivets chauffes (meuleuse), petit tintement
+    write(m, 'etincelles', layer((0, sparks(1.1, 0), 0), (0.0, T('for_anvil', 521972, 0.0, 0.5, 2, 0.001, 0.2), -8)), 'attaque')
+
+    # rivet (3) : un rivet ardent frappe le sol et siffle
+    for v, st in enumerate((0, 1.5, -1)):
+        write(m, f'rivet{v + 1}', layer((0, T('for_drop', 693582, 0.0, 0.35, st + 5, 0.001, 0.15), 0),
+                                       (0.02, hiss(0.4, st, 234782), -10)), 'impact')
+
+    # soufflet : les soufflets aspirent puis expirent (joue 0,2 s avant l'onde), le feu ronfle
+    write(m, 'soufflet', layer((0, bellows(1.5, -2), 0), (0.15, flame(0, -2, 1.2), -2), (0.2, furnace(1.2, -3), -8)), 'attaque')
+
+    # enclume (3) : une enclume tombe du plafond et s'ecrase (enclume + metal lourd + gravats)
+    for v in range(3):
+        write(m, f'enclume{v + 1}', layer((0, struck(v, -2, 1.2), 0), (0.0, crash(-1 - v * 0.5, 1.4), -3),
+                                         (0.02, debris_fall(0, 1.0, (703247, 703248, 703247)[v]), -9)), 'impact')
+
+    # fournaise : la montagne tremble (detonation + seisme), le feu jaillit des failles
+    write(m, 'fournaise', layer((0, boom(2.6, -1), 0), (0.0, quake2(2.4, -1), -4), (0.1, flame(2, -2, 1.6), -5)), 'impact')
+
+    # forge : les enclumes runiques s'eveillent (grand coup d'enclume, resonance, chaudiere qui monte)
+    write(m, 'forge', layer((0, anvil(0, -3, 1.0), 0), (0.0, swell(furnace(3.0, -1), 0.8), -6), (0.7, flame(1, -2, 1.4), -3)), 'charge')
+
+    # frappe runique (3) : le marteau spectral frappe l'enclume
+    for v, st in enumerate((0, 1, -1)):
+        write(m, f'frappe_runique{v + 1}', layer((0, anvil(v + 1, st, 1.2), 0), (0.0, struck(v + 1, st - 2, 0.9), -8)), 'impact')
+
+    # enclume brisee : l'enclume runique se fend et s'effondre
+    write(m, 'enclume_brisee', layer((0, crash(-2, 1.6), 0), (0.05, debris_fall(-1, 1.6, 703247), -4), (0.0, hiss(1.0, -1), -10)), 'impact')
+
+    # pas (4) : vraie marche lourde sur du metal, sol qui encaisse
+    for v, t in enumerate((0.66, 1.78, 3.44, 4.62)):
+        x = layer((0, lp(lowshelf(T('for_steps', 50724, t, 0.45, -2, 0.004, 0.16), 120, 4), 3000), 0),
+                  (0.0, lp(debris_fall(-3, 0.4, 693582), 900), -10))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # mort (3,6 s) : la chaudiere s'etouffe, la vapeur s'echappe, le colosse s'effondre (gravats a 2,2 s)
+    x = layer((0, furnace(1.8, -3), -4), (0.4, hiss(2.0, -2, 365071), -4), (1.8, creak(1.0, -3, 4.0), -6), (2.2, crash(-3, 1.4), 0))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : la forge gronde, marteaux au loin
+    write(m, 'ambiance1', layer((0, T('for_smith', 386149, 1.0, 6.0, 0, 0.5, 1.0), 0), (1.2, lp(anvil(1, -1, 1.0), 1500), -16)), 'ambiance')
+    write(m, 'ambiance2', layer((0, T('for_smith', 386149, 5.0, 6.0, -1, 0.5, 1.0), 0), (2.8, lp(struck(2, -2, 1.0), 1400), -18)), 'ambiance')
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax}

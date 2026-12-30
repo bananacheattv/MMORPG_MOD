@@ -219,6 +219,37 @@ public final class DungeonBossFx {
                     }
                 }
             }
+            case DungeonHazardEntity.FOR_FAILLE -> {
+                if (t < h.life() - 10 && r.nextInt(2) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
+                    level.addParticle(p(GLINT, FornaxEntity.EMBER), h.getX() + Math.cos(a) * k, h.getY() + 0.1, h.getZ() + Math.sin(a) * k, 0, 0.06, 0);
+                }
+                if (t < 6) for (int i = 0; i < 3; i++) level.addParticle(p(SPARK, FornaxEntity.HOT), h.getX() + j(r, rad * 0.5), h.getY() + 0.2,
+                        h.getZ() + j(r, rad * 0.5), j(r, 0.3), 0.25 + r.nextDouble() * 0.2, j(r, 0.3));
+            }
+            case DungeonHazardEntity.FOR_FLAQUE -> {
+                if (t < h.life() - 10 && r.nextInt(4) == 0) {
+                    double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad * 0.8;
+                    level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, h.getX() + Math.cos(a) * k, h.getY() + 0.15,
+                            h.getZ() + Math.sin(a) * k, 0, 0.03, 0);
+                }
+            }
+            case DungeonHazardEntity.FOR_ENCLUME -> {
+                if (t < d && r.nextInt(3) == 0) level.addParticle(p(GLINT, FornaxEntity.EMBER), h.getX() + j(r, rad), h.getY() + 0.1,
+                        h.getZ() + j(r, rad), 0, 0.03, 0);
+                if (t >= d && t < d + 3) for (int i = 0; i < 6; i++) level.addParticle(p(SPARK, FornaxEntity.HOT), h.getX() + j(r, 0.6),
+                        h.getY() + 0.3, h.getZ() + j(r, 0.6), j(r, 0.35), 0.2 + r.nextDouble() * 0.25, j(r, 0.35));
+            }
+            case DungeonHazardEntity.FOR_CHALEUR, DungeonHazardEntity.FOR_FRAPPE -> {
+                if (t <= d) {
+                    double rr = rad * t / (double) Math.max(1, d);
+                    for (int i = 0; i < 2; i++) {
+                        double a = r.nextDouble() * Math.PI * 2;
+                        level.addParticle(p(GLINT, FornaxEntity.EMBER), h.getX() + Math.cos(a) * rr, h.getY() + 0.3 + r.nextDouble() * 0.5,
+                                h.getZ() + Math.sin(a) * rr, 0, 0.02, 0);
+                    }
+                }
+            }
             case DungeonHazardEntity.VES_FUMEE -> {
                 if (t < h.life() - 10 && r.nextInt(3) == 0) {
                     double a = r.nextDouble() * Math.PI * 2, k = Math.sqrt(r.nextDouble()) * rad;
@@ -500,6 +531,47 @@ public final class DungeonBossFx {
         if ((m.singing() || atk == VesperalAnims.ACCORD || atk == VesperalAnims.NOTES || atk == VesperalAnims.DIES_IRAE) && t % 2 == 0) {
             Vec3 c = m.organ(1.0F);
             level.addParticle(p(GLINT, VesperalEntity.LILAC), c.x + j(r, 0.8), c.y + j(r, 0.3), c.z + j(r, 0.8), 0, 0.05, 0);
+        }
+    }
+
+    static void fornaxTick(FornaxEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // le foyer s'eteint : fumee noire de la cheminee, dernieres braises qui tombent
+            if (t % 2 == 0) {
+                Vec3 c = m.chimney(1.0F);
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, c.x + j(r, 0.2), c.y, c.z + j(r, 0.2), 0, 0.06, 0);
+                Vec3 f = m.furnace(1.0F);
+                if (m.deathTime < 40) level.addParticle(p(GLINT, FornaxEntity.EMBER), f.x + j(r, 0.4), f.y + j(r, 0.4), f.z + j(r, 0.4), 0, -0.04, 0);
+            }
+            return;
+        }
+        // cheminee qui fume (plus fort pendant la forge), braises du foyer, lingot chauffe a blanc, escarbilles
+        Vec3 c = m.chimney(1.0F);
+        if (t % (m.forging() ? 1 : 3) == 0) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, c.x + j(r, 0.15), c.y + 0.1, c.z + j(r, 0.15), j(r, 0.01), 0.07, j(r, 0.01));
+        }
+        if (t % 4 == 0) level.addParticle(p(GLINT, FornaxEntity.EMBER), c.x + j(r, 0.15), c.y + 0.1, c.z + j(r, 0.15), j(r, 0.03), 0.1, j(r, 0.03));
+        if (t % 3 == 0) {
+            Vec3 f = m.furnace(1.0F);
+            level.addParticle(p(SPARK, FornaxEntity.HOT), f.x + j(r, 0.3), f.y + j(r, 0.25), f.z + j(r, 0.3), j(r, 0.03), 0.06, j(r, 0.03));
+        }
+        if (t % 5 == 0) {
+            Vec3 g = m.ingot(1.0F);
+            level.addParticle(p(GLINT, FornaxEntity.HOT), g.x + j(r, 0.15), g.y + 0.05, g.z + j(r, 0.15), 0, 0.03, 0);
+        }
+        int atk = m.clientAttack();
+        if ((atk == FornaxAnims.SOUFFLET || atk == FornaxAnims.FORGE || m.forging()) && t % 2 == 0) {
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 b = m.bellows(1.0F, s);
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, b.x, b.y, b.z, j(r, 0.04), -0.05, j(r, 0.04));
+            }
+        }
+        if (atk == FornaxAnims.COULEE && t % 1 == 0) {
+            Vec3 f = m.furnace(1.0F);
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.LAVA, f.x, f.y - 0.3, f.z, 0, 0, 0);
         }
     }
 }

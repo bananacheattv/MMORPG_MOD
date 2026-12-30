@@ -71,6 +71,7 @@ public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, Dunge
     public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
         if (s.style == DungeonShotEntity.GEODE_SHARD) geodeShard(s, ps, out, camera.orientation);
         else if (s.style == DungeonShotEntity.ANCHOR) anchor(s, ps, out, camera.orientation);
+        else if (s.style == DungeonShotEntity.RIVET) rivet(s, ps, out, camera.orientation);
         super.submit(s, ps, out, camera);
     }
 
@@ -96,6 +97,20 @@ public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, Dunge
                 Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
                 float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
                 FxDraw.ribbon(b, p, cam, a, c, 0.11F * k0, 0.11F * k1, 0, 1, FxDraw.col(GeodraxEntity.PALE, 0.5F * k0), FxDraw.col(GeodraxEntity.DEEP, 0.3F * k1));
+            }
+        });
+    }
+
+    /** Rivet chauffe a blanc de Fornax : point blanc-jaune, halo de braise, trainee orange qui s'eteint. */
+    private void rivet(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.42F, 0, FxDraw.col(com.mmorpg.entity.donjon.FornaxEntity.EMBER, 0.7F));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.16F, 0, FxDraw.col(com.mmorpg.entity.donjon.FornaxEntity.HOT, 1.0F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, c, 0.1F * k0, 0.1F * k1, 0, 1, FxDraw.col(com.mmorpg.entity.donjon.FornaxEntity.HOT, 0.7F * k0),
+                        FxDraw.col(com.mmorpg.entity.donjon.FornaxEntity.EMBER, 0.3F * k1));
             }
         });
     }
