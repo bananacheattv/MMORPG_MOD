@@ -130,5 +130,15 @@ public final class DungeonMobConfigs {
         drop(tru, "cuir_renforce", 0.3, 1, 1);
         drop(tru, "piece_or", 0.85, 2, 7);
         drop(tru, "pierre_amelioration", 0.06, 1, 1);
+
+        MobConfig spl = mob(m, "sporelin", "Sporelin", 20, Role.SPECIAL, 0.25);
+        drop(spl, "mucus_acide", 0.3, 1, 2);
+        drop(spl, "piece_or", 0.8, 2, 6);
+        drop(spl, "pierre_amelioration", 0.06, 1, 1);
+
+        MobConfig fil = mob(m, "filandre", "Filandre", 20, Role.RAPIDE, 0.31);
+        drop(fil, "venin_marais", 0.35, 1, 2);
+        drop(fil, "piece_or", 0.85, 2, 7);
+        drop(fil, "pierre_amelioration", 0.07, 1, 1);
     }
 }

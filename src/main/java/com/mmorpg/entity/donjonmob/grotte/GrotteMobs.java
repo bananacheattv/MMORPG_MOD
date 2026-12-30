@@ -64,6 +64,53 @@ public final class GrotteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_DEATH = sound("truffard.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_AMBIENT = sound("truffard.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Sporelin
+    public static final DeferredHolder<EntityType<?>, EntityType<SporelinEntity>> SPORELIN = mob("sporelin", SporelinEntity::new, 1.0F, 1.5F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 60)
+                    .add(Attributes.MOVEMENT_SPEED, 0.25)
+                    .add(Attributes.FLYING_SPEED, 0.25)
+                    .add(Attributes.ARMOR, 2)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                    .add(Attributes.FOLLOW_RANGE, 26)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_FLOAT = sound("sporelin.flotte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_WHEEZE = sound("sporelin.siffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_INFLATE = sound("sporelin.gonfle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_PUFF = sound("sporelin.bouffee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_SPIT = sound("sporelin.crache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_SPROUT = sound("sporelin.germe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_BURST = sound("sporelin.eclate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_DROP = sound("sporelin.chute");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_SLAM = sound("sporelin.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_HURT = sound("sporelin.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_DEATH = sound("sporelin.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_AMBIENT = sound("sporelin.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Filandre
+    public static final DeferredHolder<EntityType<?>, EntityType<FilandreEntity>> FILANDRE = mob("filandre", FilandreEntity::new, 1.6F, 0.9F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 75)
+                    .add(Attributes.MOVEMENT_SPEED, 0.31)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_STEP = sound("filandre.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_HISS = sound("filandre.siffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_REAR = sound("filandre.cabre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_BITE = sound("filandre.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_PIERCE = sound("filandre.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_SPIN = sound("filandre.file");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_WEB = sound("filandre.toile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_STICK = sound("filandre.colle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_LEAP = sound("filandre.bond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_LAND = sound("filandre.reception");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_HURT = sound("filandre.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_DEATH = sound("filandre.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FIL_AMBIENT = sound("filandre.ambiance");
+
     private GrotteMobs() {
     }
 

@@ -278,3 +278,133 @@ TRUFFE = Mat(P_TRUFFE, level=0.4, noise=0.25, scale=1.0, grad=0.4, up=0.3, rim=0
 DEFENSE = Mat(P_DEFENSE, level=0.6, noise=0.15, scale=(1, 2), grad=0.45, up=0.25, rim=0.12)
 SOIE = Mat(P_SOIE, level=0.55, noise=0.15, scale=(1, 2), grad=0.6, up=0.3, rim=0.0, decos=[only(('up',), lambda f: [f.px(x, y, P_BIOLUM[4], glow=True) for y in range(f.h) for x in range(f.w)])])
 SABOT = Mat(P_TRUFFE, level=0.45, noise=0.15, scale=1.0, grad=0.3, up=0.2, rim=0.15)
+
+
+# ---------------------------------------------------------------------------------------------- Sporelin (vesse-de-loup)
+P_PERIDIE = pal('#4d4335', '#73664f', '#9a8b6d', '#bfb08e', '#dcd0ae', '#eee6cc', '#faf6e6')       # peau creme de la vesse
+P_PERIDIE_MUR = pal('#2c2117', '#473624', '#634b31', '#82653f', '#a0814f', '#bc9d66')       # sommet brunissant (mur)
+P_GLEBE = pal('#1a1f0a', '#2f3812', '#4a581c', '#6b7d27', '#93a835', '#c4d95a')                    # chair a spores olive
+
+
+def perles(n=1.0, mur=False):
+    """Peridie perlee : petits aiguillons coniques (point clair, ombre dessous), plus gros et bruns vers le sommet."""
+    def d(f):
+        r = f.rng
+        if f.name == 'down':
+            return
+        pal_ = P_PERIDIE_MUR if mur else P_PERIDIE
+        for _ in range(max(1, int(n * f.w * f.h / 14.0))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            f.px(x, y, pal_[r.choice((4, 5, 5))])
+            if f.side and y + 1 < f.h:
+                f.px(x, y + 1, pal_[1])
+            elif not f.side and x + 1 < f.w:
+                f.px(x + 1, y, pal_[1])
+        for _ in range(max(0, int(n * f.w * f.h / 60.0 + r.random()))):            # gros aiguillons bruns, cernes de clair
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            f.px(x, y, P_PERIDIE_MUR[2])
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if r.random() < 0.6:
+                    f.px(x + dx, y + dy, P_PERIDIE[5])
+    return d
+
+
+def craquelures(f):
+    """Fines craquelures sombres sur la peau qui seche (quelques fissures qui luisent faiblement de la glebe)."""
+    r = f.rng
+    if f.name == 'down' or f.w * f.h < 20:
+        return
+    for _ in range(max(0, f.w * f.h // 200)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for _ in range(r.randint(3, 6)):
+            f.px(x, y, P_PERIDIE[1])
+            x += r.choice((-1, 0, 1))
+            y += r.choice((0, 1)) if f.side else r.choice((-1, 1))
+        if r.random() < 0.35:
+            f.px(x, y, P_GLEBE[4], glow=True)
+
+
+def ostiole(f):
+    """Pore du sommet : bouche ronde dechiquetee, la glebe luisante au fond."""
+    if f.name != 'up':
+        return
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            q = math.hypot(x - cx, y - cy)
+            if q < 1.2:
+                f.px(x, y, P_GLEBE[5], glow=True)
+            elif q < 2.0:
+                f.px(x, y, P_GLEBE[3], glow=True)
+            elif q < 2.9:
+                f.px(x, y, P_PERIDIE_MUR[0])
+
+
+PERIDIE = Mat(P_PERIDIE, level=0.64, noise=0.07, scale=3, grad=0.12, up=0.12, down=-0.3, rim=0.04, decos=[perles(0.5), craquelures])
+PERIDIE_HAUT = Mat(P_PERIDIE, level=0.56, noise=0.08, scale=3, grad=0.1, up=0.15, down=-0.3, rim=0.04, decos=[perles(0.8, mur=True), craquelures])
+PERIDIE_BAS = Mat(P_PERIDIE, level=0.5, noise=0.08, scale=(1, 3), grad=0.4, up=0.1, down=-0.4, rim=0.1, decos=[fibres, perles(0.25)])
+OSTIOLE = Mat(P_PERIDIE_MUR, level=0.5, noise=0.15, scale=1, grad=0.0, up=0.1, decos=[ostiole, perles(0.6, mur=True)])
+GLEBE = Mat(P_GLEBE, level=0.6, noise=0.3, scale=1, grad=0.2, glow=True)
+
+
+# ---------------------------------------------------------------------------------------------- Filandre (araignee de mycelium)
+P_FIL = pal('#2a2430', '#433b4c', '#655b70', '#8a8096', '#b0a8ba', '#d6d0de', '#f0ecf4')            # mycelium tisse, lilas pale
+P_CHITINE = pal('#120e16', '#1f1926', '#2f2738', '#41384c', '#564c62', '#6d6279')                  # articulations, dessous
+
+
+def soies_araignee(f):
+    """Fines soies claires plantees de travers sur les pattes et le corps (texture duveteuse)."""
+    r = f.rng
+    if f.name == 'down':
+        return
+    for _ in range(max(1, f.w * f.h // 6)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_FIL[r.choice((4, 5, 5, 6))])
+        if f.side and y + 1 < f.h and r.random() < 0.5:
+            f.px(x, y + 1, P_FIL[2])
+
+
+def bandes_pattes(f):
+    """Anneaux sombres aux articulations (bas de chaque segment)."""
+    if not f.side:
+        return
+    for y in range(max(0, f.h - 2), f.h):
+        for x in range(f.w):
+            f.px(x, y, P_CHITINE[3])
+
+
+def yeux_araignee(f):
+    """Grappe de huit yeux verts luisants sur la face avant de la tete (deux gros, six petits)."""
+    if f.name != 'north':
+        return
+    cx = f.w // 2
+    for (dx, dy, big) in ((-2, 1, True), (1, 1, True), (-3, 0, False), (3, 0, False), (-1, 0, False), (0, 0, False), (-4, 2, False), (4, 2, False)):
+        x, y = cx + dx, dy + 1
+        f.px(x, y, P_BIOLUM[5], glow=True)
+        if big:
+            f.px(x + 1, y, P_BIOLUM[4], glow=True)
+            f.px(x, y + 1, P_BIOLUM[4], glow=True)
+            f.px(x + 1, y + 1, P_BIOLUM[3], glow=True)
+
+
+def chevrons(f):
+    """Dos de l'abdomen : chevrons sombres cernes de vert pale (le dessin d'une epeire), le long de l'axe avant-arriere."""
+    if f.name != 'up' or f.w < 6:
+        return
+    cx = (f.w - 1) / 2
+    for y0 in range(1, f.h - 1, 3):
+        for x in range(f.w):
+            dy = int(abs(x - cx) * 0.6)
+            y = y0 + dy
+            if 0 <= y < f.h and abs(x - cx) < f.w * 0.42:
+                f.px(x, y, P_CHITINE[3])
+                if y - 1 >= 0:
+                    f.px(x, y - 1, P_BIOLUM[3] if abs(x - cx) < 1.5 else P_FIL[5], glow=abs(x - cx) < 1.5)
+
+
+FIL = Mat(P_FIL, level=0.55, noise=0.15, scale=(1, 2), grad=0.25, up=0.2, down=-0.35, rim=0.08, decos=[soies_araignee, mycelium(0.5)])
+FIL_PATTE = Mat(P_FIL, level=0.6, noise=0.12, scale=(1, 2), grad=0.35, up=0.2, down=-0.3, rim=0.0, decos=[soies_araignee, bandes_pattes])
+ABDOMEN = Mat(P_FIL, level=0.55, noise=0.2, scale=2, grad=0.25, up=0.2, down=-0.35, rim=0.06, decos=[mycelium(1.4), veines(0.55), chevrons, soies_araignee])
+CHITINE = Mat(P_CHITINE, level=0.5, noise=0.15, scale=1, grad=0.3, up=0.2, rim=0.1)
+TETE_ARAIGNEE = Mat(P_FIL, level=0.45, noise=0.12, scale=1, grad=0.2, up=0.2, down=-0.3, rim=0.08, decos=[soies_araignee, yeux_araignee])
+CROC = Mat(P_LAMELLE, level=0.55, noise=0.1, scale=1, grad=0.6, glow=False)

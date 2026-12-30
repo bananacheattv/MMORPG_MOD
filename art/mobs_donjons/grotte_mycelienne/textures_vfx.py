@@ -313,6 +313,130 @@ def mottes():
     save(out, 'mottes.png')
 
 
+PERIDIE = [(77, 67, 53), (115, 102, 79), (154, 139, 109), (191, 176, 142), (220, 208, 174), (238, 230, 204), (250, 246, 230)]
+GLEBE = [(26, 31, 10), (47, 56, 18), (74, 88, 28), (107, 125, 39), (147, 168, 53), (196, 217, 90)]
+
+
+def vesse():
+    """Petite vesse (2 images de 32 x 32, translucide) : boule creme perlee, ombre brune dessous, pore au sommet ;
+    image 2 = gonflee, la peau tendue et fendue, la glebe qui luit dans les fentes."""
+    n = 32
+    out = np.zeros((n, n * 2, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    for k in range(2):
+        cx, cy, rx, ry = 15.5, 17.5 - k, 12.5 + k, 11.5 + k * 1.5
+        q = np.hypot((xx - cx) / rx, (yy - cy) / ry)
+        nz = noise(n, n, 6, 611 + k, 2)
+        perl = noise(n, n, 16, 621 + k, 1)
+        shade = np.clip(1.2 - np.hypot(xx - cx + 4, yy - cy + 5) / 13, 0, 1.2)
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(PERIDIE, 1.2 + shade * 4.2 + (perl > 0.62) * 0.8 - (perl < 0.3) * 0.6 + nz * 0.5)
+        top = np.hypot(xx - cx, yy - (cy - ry + 2.5)) < 1.8
+        img[..., :3][top] = np.array(GLEBE[4], np.float32)
+        if k == 1:
+            crack = (np.abs(noise(n, n, 5, 631, 2) - 0.5) < 0.035) & (q < 0.9)
+            img[..., :3][crack] = np.array(GLEBE[5], np.float32)
+        img[..., 3] = (q < 1.0) * 255
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'vesse.png')
+
+
+def bouffee():
+    """Bouffee de spores (4 images de 64 x 64 en bande, translucide) : nuage creme-olive dense, volutes, coeur plus vert."""
+    n, f = 64, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    r, a = polar(n)
+    for k in range(f):
+        nz = noise(n, n, 4, 641 + k, 4)
+        nz2 = noise(n, n, 12, 651 + k, 2)
+        v = np.clip(1 - r / (0.48 + 0.42 * nz), 0, 1) ** 1.0 * (0.6 + 0.4 * nz2)
+        img = np.zeros((n, n, 4), np.float32)
+        core = np.clip(1 - r * 1.6, 0, 1)[..., None]
+        img[..., :3] = pal_idx(PERIDIE, 2.5 + nz * 3.0) * (1 - core * 0.6) + pal_idx(GLEBE, 2.5 + nz2 * 2.5) * core * 0.6
+        img[..., 3] = np.clip(v * 1.8, 0, 1) * 215
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'bouffee.png')
+
+
+FIL = [(42, 36, 48), (67, 59, 76), (101, 91, 112), (138, 128, 150), (176, 168, 186), (214, 208, 222), (240, 236, 244)]
+
+
+def _line(img, x0, y0, x1, y1, col, a, w=1.0):
+    n = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 1
+    H, W = img.shape[:2]
+    for k in range(n + 1):
+        t = k / n
+        x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                xi, yi = int(round(x)) + dx, int(round(y)) + dy
+                if 0 <= xi < W and 0 <= yi < H:
+                    q = max(0.0, 1.0 - np.hypot(xi - x, yi - y) / (0.5 + w))
+                    if q * a > img[yi, xi, 3] / 255.0:
+                        img[yi, xi, :3] = col
+                        img[yi, xi, 3] = q * a * 255
+
+
+def toile():
+    """Toile au sol (256 x 256, translucide) : rayons et spirale de soie pale un peu irreguliere, gouttes vertes qui luisent,
+    centre plus dense ; les fils s'effacent vers le bord."""
+    n = 256
+    img = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(701)
+    c = (n - 1) / 2
+    rays = 14
+    angs = [k * 2 * np.pi / rays + rnd.uniform(-0.12, 0.12) for k in range(rays)]
+    for a in angs:
+        _line(img, c, c, c + np.cos(a) * n * 0.48, c + np.sin(a) * n * 0.48, FIL[5], 0.95, 0.8)
+    r = 10.0
+    k = 0
+    while r < n * 0.46:
+        a0, a1 = angs[k % rays], angs[(k + 1) % rays] + (2 * np.pi if (k + 1) % rays == 0 else 0)
+        r1 = r + 1.25
+        fade = 1.0 - 0.5 * (r / (n * 0.46))
+        _line(img, c + np.cos(a0) * r, c + np.sin(a0) * r, c + np.cos(a1) * r1, c + np.sin(a1) * r1, FIL[4] if k % 3 else FIL[6], 0.85 * fade, 0.5)
+        r, k = r1, k + 1
+    for _ in range(40):                                                            # gouttes de rosee verte
+        a, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(8, n * 0.45)
+        x, y = int(c + np.cos(a) * rr), int(c + np.sin(a) * rr)
+        img[y - 1:y + 2, x - 1:x + 2, :3] = BIOLUM[4]
+        img[y - 1:y + 2, x - 1:x + 2, 3] = 230
+        img[y, x, :3] = BIOLUM[5]
+    save(img, 'toile.png')
+
+
+def boule_soie():
+    """Boule de soie (32 x 32, translucide) : pelote de fils pales emmeles, coeur vert qui luit."""
+    n = 32
+    img = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(711)
+    c = (n - 1) / 2
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    q = np.hypot(xx - c, yy - c) / (n * 0.42)
+    img[..., :3] = np.array(FIL[4], np.float32)
+    img[..., 3] = np.clip(1.2 - q, 0, 1) ** 0.7 * 200
+    core = q < 0.35
+    img[..., :3][core] = np.array(BIOLUM[4], np.float32)
+    for _ in range(26):
+        a, b = rnd.uniform(0, 2 * np.pi), rnd.uniform(0, 2 * np.pi)
+        r1, r2 = rnd.uniform(4, 13), rnd.uniform(4, 13)
+        _line(img, c + np.cos(a) * r1, c + np.sin(a) * r1, c + np.cos(b) * r2, c + np.sin(b) * r2, FIL[rnd.integers(5, 7)], 1.0, 0.3)
+    save(img, 'boule_soie.png')
+
+
+def fil():
+    """Fil de mycelium tendu (64 x 8, additif) : ligne fine pale au coeur vert, qui s'amincit aux deux bouts."""
+    w, h = 64, 8
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    half = 0.6 + 1.6 * np.sin(u * np.pi)
+    v = np.clip(1 - np.abs(y - 3.5) / half, 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(FIL, 3 + v * 3.9) * 0.6 + pal_idx(BIOLUM, 2 + v * 3.9) * 0.4
+    out[..., 3] = v * 255
+    save_add(out, 'fil.png')
+
+
 def oeufs():
     marks = [(x, 3, (31, 94, 106)) for x in range(4, 12)] + [(x, 2, (42, 124, 128)) for x in range(5, 11)] + [(x, 1, (69, 164, 154)) for x in range(6, 10)]
     marks += [(x, 4, (124, 58, 164)) for x in range(4, 12)] + [(6, 6, (220, 255, 154)), (9, 6, (220, 255, 154)), (6, 2, (220, 255, 154)), (9, 1, (162, 228, 78))]
@@ -320,6 +444,12 @@ def oeufs():
     markt = [(x, y, (176, 124, 116)) for x in (11, 12, 13) for y in (8, 9)] + [(12, 8, (60, 30, 30)), (10, 6, (162, 228, 78)), (13, 10, (222, 209, 180)),
              (13, 11, (222, 209, 180))] + [(x, 3, (185, 207, 207)) for x in range(3, 10)] + [(x, 2, (162, 228, 78)) for x in range(4, 9, 2)]
     oeuf('truffard', [(33, 23, 18), (52, 38, 28), (77, 58, 42), (104, 82, 60)], [(18, 14, 12), (212, 206, 222), (67, 55, 51)], markt)
+    marksp = [(x, y, (238, 230, 204)) for x in range(5, 11) for y in range(2, 9) if (x - 7.5) ** 2 + (y - 5.5) ** 2 < 11] + [(7, 2, (147, 168, 53)),
+              (8, 2, (147, 168, 53)), (6, 6, (220, 255, 154)), (9, 6, (220, 255, 154))] + [(x, 11, (170, 162, 180)) for x in (5, 7, 9, 11)] + [(x, 12, (162, 228, 78)) for x in (5, 7, 9, 11)]
+    oeuf('sporelin', [(154, 139, 109), (191, 176, 142), (220, 208, 174), (238, 230, 204)], [(107, 125, 39), (115, 102, 79), (196, 217, 90)], marksp)
+    markf = [(x, y, (176, 168, 186)) for x in range(4, 12) for y in range(3, 9) if (x - 7.5) ** 2 / 16 + (y - 5.5) ** 2 / 9 < 1] + [(7, 4, (106, 187, 44)), (8, 5, (106, 187, 44)),
+             (7, 6, (106, 187, 44))] + [(x, 10, (65, 56, 76)) for x in (3, 5, 10, 12)] + [(x, 11, (65, 56, 76)) for x in (2, 4, 11, 13)] + [(6, 9, (220, 255, 154)), (9, 9, (220, 255, 154))]
+    oeuf('filandre', [(67, 59, 76), (101, 91, 112), (138, 128, 150), (176, 168, 186)], [(31, 25, 38), (162, 228, 78), (124, 58, 164)], markf)
     oeuf('sporgeon', [(94, 80, 66), (130, 114, 96), (168, 152, 126), (203, 190, 162)], [(106, 187, 44), (62, 52, 44), (42, 124, 128)], marks)
 
 
@@ -337,5 +467,10 @@ if __name__ == '__main__':
     puanteur()
     soie()
     mottes()
+    vesse()
+    bouffee()
+    toile()
+    boule_soie()
+    fil()
     oeufs()
     print('textures grotte_vfx ecrites')

@@ -9,6 +9,10 @@ import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.grotte.GrotteMobs;
 import com.mmorpg.entity.donjonmob.grotte.SporgeonAnims;
+import com.mmorpg.entity.donjonmob.grotte.FilandreAnims;
+import com.mmorpg.entity.donjonmob.grotte.FilandreEntity;
+import com.mmorpg.entity.donjonmob.grotte.SporelinAnims;
+import com.mmorpg.entity.donjonmob.grotte.SporelinEntity;
 import com.mmorpg.entity.donjonmob.grotte.SporgeonEntity;
 import com.mmorpg.entity.donjonmob.grotte.TruffardAnims;
 import com.mmorpg.entity.donjonmob.grotte.TruffardEntity;
@@ -27,7 +31,9 @@ import java.util.Random;
 public final class GrotteMobsClient {
     private static final Identifier FISSURES = tex("fissures_sol"), FISSURES_LUEUR = tex("fissures_lueur"), SPORES = tex("spores"),
             POUSSIERE = tex("poussiere"), POUSSES = tex("pousses"), ONDE = tex("onde_spores"), ECLAT = tex("eclat"),
-            ARC_DEFENSE = tex("arc_defense"), TRUFFE = tex("truffe"), PUANTEUR = tex("puanteur"), SOIE = tex("soie"), MOTTES = tex("mottes");
+            ARC_DEFENSE = tex("arc_defense"), TRUFFE = tex("truffe"), PUANTEUR = tex("puanteur"), SOIE = tex("soie"), MOTTES = tex("mottes"),
+            VESSE = tex("vesse"), BOUFFEE = tex("bouffee"),
+            TOILE = tex("toile"), BOULE_SOIE = tex("boule_soie"), FIL = tex("fil");
 
     private GrotteMobsClient() {
     }
@@ -57,11 +63,31 @@ public final class GrotteMobsClient {
         MobFxStyles.hazard(TruffardEntity.STYLE_PUANTEUR, GrotteMobsClient::stinkCloud);
         MobFxStyles.shot(TruffardEntity.STYLE_SOIE, GrotteMobsClient::quill);
         MobFxStyles.hazard(TruffardEntity.STYLE_HERISSE, GrotteMobsClient::bristleBurst);
+        event.registerEntityRenderer(GrotteMobs.SPORELIN.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(SporelinModel.LAYER), SporelinModel.animations(), SporelinAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "corps", 0.0F),
+                "sporelin", SporelinAnims.COUNT, 0.5F, SporelinEntity.RENDER_SCALE));
+        MobFxStyles.hazard(SporelinEntity.STYLE_JET, GrotteMobsClient::sporeJet);
+        MobFxStyles.shot(SporelinEntity.STYLE_VESSE, GrotteMobsClient::flyingPuffball);
+        MobFxStyles.hazard(SporelinEntity.STYLE_GERME, GrotteMobsClient::sproutingPuffball);
+        MobFxStyles.hazard(SporelinEntity.STYLE_ONDE, GrotteMobsClient::slamWave);
+        MobFxStyles.hazard(SporelinEntity.STYLE_NUAGE, GrotteMobsClient::deathPuff);
+        event.registerEntityRenderer(GrotteMobs.FILANDRE.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(FilandreModel.LAYER), FilandreModel.animations(), FilandreAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "filandre", FilandreAnims.COUNT, 0.8F, FilandreEntity.RENDER_SCALE));
+        MobFxStyles.hazard(FilandreEntity.STYLE_MORSURE, GrotteMobsClient::fangSnap);
+        MobFxStyles.shot(FilandreEntity.STYLE_BOULE, GrotteMobsClient::silkGlob);
+        MobFxStyles.hazard(FilandreEntity.STYLE_TOILE, GrotteMobsClient::groundWeb);
+        MobFxStyles.hazard(FilandreEntity.STYLE_FILS, GrotteMobsClient::threadBurst);
+        MobFxStyles.hazard(FilandreEntity.STYLE_ENVOL, GrotteMobsClient::leapDust);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(SporgeonModel.LAYER, SporgeonModel::createBodyLayer);
         event.registerLayerDefinition(TruffardModel.LAYER, TruffardModel::createBodyLayer);
+        event.registerLayerDefinition(SporelinModel.LAYER, SporelinModel::createBodyLayer);
+        event.registerLayerDefinition(FilandreModel.LAYER, FilandreModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -343,5 +369,207 @@ public final class GrotteMobsClient {
             FxDraw.ground(b, p, 0, 0.1F, 0, 0.4F + s.radius * 1.6F * g, -s.seed, FxDraw.col(GrotteMobs.SPORE, 0.5F * k));
         });
         out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.95F, 0, 1.0F + 0.8F * g, s.seed, FxDraw.col(0xFFFFFF, 0.8F * k)));
+    }
+
+
+    // ------------------------------------------------------------------------------------------ peintres : Sporelin
+
+    /** Bouffees de spores qui roulent les unes derriere les autres le long du jet, en grossissant et en retombant. */
+    private static void puffTrain(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float t, float life, float len, float fx, float fz, int seed, int col, float alpha) {
+        for (int j = 0; j < 11; j++) {
+            float aj = t - j * 0.7F;
+            if (aj <= 0) continue;
+            float u = Mth.clamp(aj / 11.0F, 0.0F, 1.0F), d = 0.3F + len * FxDraw.ease(u) * (0.55F + 0.45F * ((j * 7 + seed) % 5) / 4.0F);
+            float side = 0.25F * Mth.sin(j * 2.1F + seed) * u * len / 3;
+            float fade = Mth.clamp(1.0F - aj / (life - j * 0.7F + 0.01F), 0.0F, 1.0F);
+            float x = fx * d - fz * side, z = fz * d + fx * side, y = -0.22F * d + 0.15F * u;
+            frame4(b, p, cam, x, y, z, 0.35F + 0.75F * u, (j + seed) & 3, j * 1.3F + aj * 0.03F, FxDraw.colA(col, alpha * fade * Mth.clamp(aj / 1.5F, 0, 1)));
+        }
+    }
+
+    /** Jet de la bouffee : un train de bouffees creme-olive qui jaillit vers l'avant et s'etale. */
+    private static void sporeJet(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD, fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
+        out.submitCustomGeometry(ps, FxDraw.translucent(BOUFFEE), (p, b) -> puffTrain(b, p, cam, t, s.life, s.radius, fx, fz, s.seed, 0xFFFFFF, 0.85F));
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) -> {
+            for (int j = 0; j < 8; j++) {
+                float aj = t - j * 0.9F;
+                if (aj <= 0) continue;
+                float u = Mth.clamp(aj / 10.0F, 0.0F, 1.0F), d = 0.4F + s.radius * FxDraw.ease(u) * 0.9F;
+                frame4(b, p, cam, fx * d, -0.2F * d + 0.2F, fz * d, 0.5F + 0.6F * u, j & 3, j + aj * 0.05F, FxDraw.col(0xFFFFFF, 0.5F * (1.0F - u)));
+            }
+        });
+    }
+
+    /** Petite vesse en vol : elle tourne sur elle-meme, laisse une fine traine de spores. */
+    private static void flyingPuffball(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(VESSE), (p, b) ->
+                FxDraw.billboardUV(b, p, cam, 0, 0, 0, 0.36F, s.age * 0.35F, 0.0F, 0, 0.5F, 1, 0xFFFFFFFF, FxDraw.FULL));
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) -> {
+            int n = Math.min(s.trail.size(), 6);
+            for (int i = 1; i < n; i++) {
+                Vector3f q = s.trail.get(i);
+                frame4(b, p, cam, q.x, q.y, q.z, 0.22F + 0.03F * i, i & 3, i * 1.7F, FxDraw.col(0xFFFFFF, 0.4F * (1.0F - i / (float) n)));
+            }
+        });
+    }
+
+    /** Vesse plantee : cercle au sol des le crachat, puis la vesse sort de terre, gonfle de plus en plus vite, se fend et eclate. */
+    private static void sproutingPuffball(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, land = s.delay - SporelinEntity.SPROUT, d = s.delay;
+        float warn = Mth.clamp(t / Math.max(1, land), 0.0F, 1.0F);
+        if (t < d) {
+            float g = Mth.clamp((t - land) / (float) SporelinEntity.SPROUT, 0.0F, 1.0F);
+            float pulse = 0.5F + 0.5F * Mth.sin(t * (0.3F + 0.9F * g));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (1.0F - 0.1F * g), t * 0.05F, FxDraw.col(GrotteMobs.SPORE, (0.25F + 0.45F * g * pulse) * warn)));
+            if (t < land) return;
+            float grow = FxDraw.ease(Mth.clamp((t - land) / 6.0F, 0.0F, 1.0F)), w = (0.22F + 0.22F * g + 0.05F * pulse * g) * grow;
+            boolean split = g > 0.7F;
+            out.submitCustomGeometry(ps, FxDraw.translucent(VESSE), (p, b) ->
+                    upright(b, p, cam, 0, -0.05F, 0, w, w * 2.0F * (0.95F + 0.05F * pulse), split ? 0.5F : 0.0F, split ? 1.0F : 0.5F, 0xFFFFFFFF));
+            if (split) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.billboard(b, p, cam, 0, w, 0, w * 3.2F, 0, FxDraw.col(GrotteMobs.SPORE, 0.35F * pulse)));
+            return;
+        }
+        float u = t - d, k = Mth.clamp(1.0F - u / Math.max(1, s.life - d), 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(BOUFFEE), (p, b) -> {
+            for (int i = 0; i < 7; i++) {
+                float a = i / 7.0F * Mth.TWO_PI + s.seed, r = 0.15F + 0.11F * u * (0.7F + 0.3F * (i % 3));
+                frame4(b, p, cam, Mth.cos(a) * r, 0.3F + 0.04F * u + 0.1F * (i % 2), Mth.sin(a) * r, 0.5F + 0.08F * u, i & 3, a + u * 0.03F, FxDraw.colA(0xFFFFFF, 0.85F * k));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            if (u < 5) FxDraw.billboard(b, p, cam, 0, 0.3F, 0, 0.8F + 0.25F * u, s.seed, FxDraw.col(0xFFFFFF, 0.8F * (1.0F - u / 5.0F)));
+        });
+    }
+
+    /** Onde de la chute : l'anneau de spores du Sporgeon, avec un bourrelet de bouffees qui roule au ras du sol. */
+    private static void slamWave(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        sporeWave(s, ps, out, cam);
+        float t = s.age, d = Math.max(1, s.delay), u = Mth.clamp(t / d, 0.0F, 1.0F), r = s.radius * FxDraw.ease(u);
+        float fade = t < d ? 1.0F : Mth.clamp(1.0F - (t - d) / Math.max(1.0F, s.life - d), 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(BOUFFEE), (p, b) -> {
+            int n = 10 + (int) (s.radius * 2);
+            for (int i = 0; i < n; i++) {
+                float a = i / (float) n * Mth.TWO_PI + s.seed * 0.21F, rr = r * (0.88F + 0.12F * Mth.sin(i * 2.9F));
+                frame4(b, p, cam, Mth.cos(a) * rr, 0.25F, Mth.sin(a) * rr, 0.6F + 0.5F * u, i & 3, a, FxDraw.colA(0xFFFFFF, 0.75F * fade));
+            }
+        });
+    }
+
+    /** Mort : la vesse creve, un gros nuage de spores s'eleve, s'etale et retombe lentement. */
+    private static void deathPuff(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, rise = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), k = Mth.clamp((s.life - t) / 24.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(BOUFFEE), (p, b) -> {
+            Random rnd = new Random(s.seed * 59L);
+            for (int i = 0; i < 12; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * Mth.sqrt(rnd.nextFloat()) * (0.25F + 0.75F * rise);
+                float y = 0.3F + rnd.nextFloat() * 1.4F * rise + 0.008F * t;
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.7F + 0.6F * rnd.nextFloat() + 0.012F * t, i & 3, a + t * 0.01F,
+                        FxDraw.colA(0xFFFFFF, 0.8F * k * Mth.clamp(t / 2.0F, 0, 1)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) -> {
+            Random rnd = new Random(s.seed * 61L);
+            for (int i = 0; i < 8; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * 0.8F * rnd.nextFloat() * rise;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.5F + rnd.nextFloat() * 1.2F * rise, Mth.sin(a) * r, 0.6F, i & 3, t * 0.03F + i, FxDraw.col(0xFFFFFF, 0.35F * k));
+            }
+        });
+        if (t < 6) out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0.5F, 0, 1.6F + 0.4F * t, s.seed, FxDraw.col(0xFFFFFF, 0.7F * (1.0F - t / 6.0F))));
+    }
+
+
+    // ------------------------------------------------------------------------------------------ peintres : Filandre
+
+    /** Morsure : deux crochets de lumiere pale qui se referment devant elle. */
+    private static void fangSnap(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = FxDraw.ease(Mth.clamp(t / 2.5F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        out.submitCustomGeometry(ps, FxDraw.additive(ARC_DEFENSE), (p, b) -> {
+            for (int sd = -1; sd <= 1; sd += 2) {
+                Vector3f c = new Vector3f(fwd).mul(-0.35F).add(new Vector3f(right).mul(0.45F * sd));
+                Vector3f e1 = new Vector3f(fwd), e2 = new Vector3f(right).mul(-sd).add(0, -0.35F, 0).normalize();
+                FxDraw.arc(b, p, c, e1, e2, 0.5F, 0.95F, -0.3F, -0.3F + 1.7F * k, 10, FxDraw.col(0xF2ECF8, fade));
+                FxDraw.arc(b, p, c, e1, e2, 0.58F, 0.86F, -0.3F, -0.3F + 1.7F * k, 10, FxDraw.col(GrotteMobs.SPORE, 0.55F * fade));
+            }
+        });
+        if (t > 2 && t < 6) out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) ->
+                FxDraw.billboard(b, p, cam, fwd.x * 0.35F, -0.05F, fwd.z * 0.35F, 0.5F + 0.1F * t, s.seed, FxDraw.col(0xFFFFFF, 0.6F * (1.0F - (t - 2) / 4.0F))));
+    }
+
+    /** Boule de soie : pelote qui tourne, retenue par un fil tendu vers l'araignee. */
+    private static void silkGlob(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(BOULE_SOIE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.38F, s.age * 0.3F, 0xFFFFFFFF));
+        if (s.trail.size() > 1) out.submitCustomGeometry(ps, FxDraw.additive(FIL), (p, b) -> {
+            Vector3f prev = new Vector3f();
+            int n = Math.min(s.trail.size(), 8);
+            for (int i = 1; i < n; i++) {
+                Vector3f q = s.trail.get(i);
+                strip(b, p, cam, q, prev, 0.05F, 0, 1, FxDraw.col(0xFFFFFF, 0.8F * (1.0F - i / (float) n)));
+                prev = q;
+            }
+        });
+    }
+
+    /** Toile au sol : cercle au sol tant que la boule vole, puis la toile se deploie d'un coup et luit doucement, puis s'efface. */
+    private static void groundWeb(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay;
+        if (t < d) {
+            float k = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (1.25F - 0.25F * k), t * 0.06F, FxDraw.col(0xD6D0DE, 0.45F * k)));
+            return;
+        }
+        float u = t - d, open = FxDraw.ease(Mth.clamp(u / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float wob = 1.0F + 0.06F * (1.0F - open) * Mth.sin(u * 2.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(TOILE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * 1.15F * open * wob, s.seed * 0.7F, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 0.9F * open, 0, FxDraw.col(GrotteMobs.SPORE, (0.12F + 0.06F * Mth.sin(u * 0.2F)) * fade)));
+        if (u < 6) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, s.radius * (0.6F + 0.15F * u), 0, FxDraw.col(0xE8E0F0, 0.6F * (1.0F - u / 6.0F))));
+    }
+
+    /** Reception du bond : des fils de mycelium jaillissent en etoile au ras du sol, vibrent et retombent. */
+    private static void threadBurst(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, u = t - s.delay;
+        if (u < 0) return;
+        float grow = FxDraw.ease(Mth.clamp(u / 3.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FIL), (p, b) -> {
+            int n = 12;
+            for (int i = 0; i < n; i++) {
+                float a = i / (float) n * Mth.TWO_PI + s.seed * 0.3F, len = s.radius * grow * (0.75F + 0.25F * Mth.sin(i * 2.7F + s.seed));
+                float vib = 0.08F * Mth.sin(u * 2.4F + i) * (1.0F - grow * 0.5F);
+                Vector3f a0 = new Vector3f(Mth.cos(a) * 0.3F, 0.15F, Mth.sin(a) * 0.3F);
+                Vector3f mid = new Vector3f(Mth.cos(a) * len * 0.55F, 0.45F + vib, Mth.sin(a) * len * 0.55F);
+                Vector3f a1 = new Vector3f(Mth.cos(a) * len, 0.05F, Mth.sin(a) * len);
+                strip(b, p, cam, a0, mid, 0.06F, 0, 0.5F, FxDraw.col(0xFFFFFF, 0.9F * fade));
+                strip(b, p, cam, mid, a1, 0.06F, 0.5F, 1, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, 0.4F + s.radius * grow, s.seed, FxDraw.col(GrotteMobs.SPORE, 0.28F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) -> {
+            if (u > 10) return;
+            for (int i = 0; i < 7; i++) {
+                float a = i / 7.0F * Mth.TWO_PI + s.seed, r = 0.6F + 0.12F * u;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.15F, Mth.sin(a) * r, 0.55F + 0.05F * u, i & 3, a, FxDraw.colA(0xFFFFFF, 0.6F * (1.0F - u / 10.0F)));
+            }
+        });
+    }
+
+    /** Envol du bond : bouffee de terre sous les pattes. */
+    private static void leapDust(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) -> {
+            for (int i = 0; i < 6; i++) {
+                float a = i / 6.0F * Mth.TWO_PI + s.seed, r = 0.4F + 0.1F * t;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.12F + 0.02F * t, Mth.sin(a) * r, 0.5F + 0.05F * t, i & 3, a, FxDraw.colA(0xFFFFFF, 0.7F * k * k));
+            }
+        });
     }
 }
