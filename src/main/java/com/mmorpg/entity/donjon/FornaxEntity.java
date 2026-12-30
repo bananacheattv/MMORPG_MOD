@@ -360,7 +360,7 @@ public class FornaxEntity extends DungeonBoss {
         lastHit.clear();
         setBarShield(true);
         immobile(FORGE_TICKS);
-        warn(level, "La forge s'embrase ! Frappez le foyer de Fornax quand sa porte s'ouvre !");
+        setBarHint("La forge s'embrase ! Frappez le foyer de Fornax quand sa porte s'ouvre !");
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.FOR_FAILLE, position(), 5.0F, FORGE_TICKS, 0, 0);
     }
 

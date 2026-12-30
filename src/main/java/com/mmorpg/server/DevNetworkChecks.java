@@ -98,7 +98,7 @@ public final class DevNetworkChecks {
                 RpgPlayers.selectClass(p, cls);
                 check(RpgPlayers.get(p).classChosenOnce, "starter only once " + cls);
                 for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-                    check(p.getItemBySlot(slot).isEmpty(), "no starter armor offered (tutorial quests craft it) " + cls + ":" + slot);
+                    check(p.getItemBySlot(slot).isEmpty(), "starter armor goes to the inventory " + cls + ":" + slot);
                 }
                 long count = 0;
                 for (ItemStack item : p.getInventory()) if (!item.isEmpty()) count += item.getCount();
@@ -128,11 +128,6 @@ public final class DevNetworkChecks {
             check(!ForgeProgression.unlocked(d, ForgeRecipes.get("epee_berserker")), "higher tier still locked");
             var copy = new PlayerData(); copy.load(d.save());
             check(copy.forgeRecipes.contains(recipe.id()), "scroll unlock persistence");
-            for (int tier = 1; tier <= 5; tier++) {
-                final String scrollId = ForgeProgression.scroll(tier);
-                var q = com.mmorpg.config.ConfigManager.quests().get("parchemin_forge_" + tier);
-                check(q != null && q.rewards.items.stream().anyMatch(i -> i.item.endsWith(scrollId)), "quest scroll reward " + tier);
-            }
             var bank = com.mmorpg.economy.BankData.get(server).account(p.getUUID()); bank.gold = 999;
             bank.items.set(0, new ItemStack(ModItems.PIECE_OR.get(), 23));
             d.cooldowns.put("test", p.level().getGameTime() + 200);

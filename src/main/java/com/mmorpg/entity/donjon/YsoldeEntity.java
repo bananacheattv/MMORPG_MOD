@@ -354,7 +354,7 @@ public class YsoldeEntity extends DungeonBoss {
         lastHit.clear();
         setBarShield(true);
         immobile(BAL_TICKS);
-        warn(level, "Le bal des spectres ! Trouvez la vraie Ysolde parmi ses doubles : seule la vraie soupire !");
+        setBarHint("Le bal des spectres ! Trouvez la vraie Ysolde parmi ses doubles : seule la vraie soupire !");
         int n = combatPhase() >= 4 ? 5 : 4;
         realSlot = random.nextInt(n + 1);
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.YSO_BAL, balCenter, (float) RING, BAL_TICKS, 0, 0);

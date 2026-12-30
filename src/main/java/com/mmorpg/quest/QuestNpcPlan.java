@@ -59,32 +59,8 @@ public final class QuestNpcPlan {
     // ------------------------------------------------------------------ chaine de decouverte
 
     public static final String[] DISCOVERY_IDS = {"spawn_bienvenue", "spawn_artisans", "spawn_economie", "spawn_expeditions", "spawn_premiere_chasse"};
-    private static final String[] TITLES = {"Bienvenue dans la cité", "Les mains des artisans", "L’économie d’Aeloria", "Au-delà des remparts", "Votre première mission"};
-    private static final String[] LORE = {
-            "Bienvenue au spawn d’Aeloria. Rencontrez Orin, l’artisan : la flèche violette indique votre objectif. Le journal garde vos quêtes et leurs récompenses.",
-            "Vos minerais deviennent des lingots, puis des équipements dans les forges. Les recettes et parchemins se débloquent progressivement. Rencontrez l’intendante pour découvrir le commerce.",
-            "L’or sert aux marchands, à la banque et à l’hôtel des ventes. Les crédits de boutique sont une monnaie distincte. Parlez à l’éclaireur pour préparer votre première sortie.",
-            "Les plaines accueillent les premières chasses ; les mines se débloquent par niveau. Les donjons sont privés pour votre groupe et annoncent leurs dangers. Le capitaine vous attend.",
-            "Éliminez trois monstres dans les plaines puis revenez au capitaine. Gardez quelques potions : en expédition, le butin de session peut être perdu à la mort. Ensuite, Brenn le garde-chasse vous confiera les vraies missions."};
-
+    /** Chaine de decouverte du spawn (vide : les quetes ont ete supprimees). */
     public static Map<String, QuestDef> discoveryDefinitions() {
-        var map = new LinkedHashMap<String, QuestDef>();
-        for (int i = 0; i < DISCOVERY_IDS.length; i++) {
-            var q = new QuestDef();
-            q.name = TITLES[i];
-            q.description = LORE[i];
-            q.giver = GIVERS.get(i).group();
-            q.npc = uuid(i).toString();
-            q.minLevel = 1;
-            q.revision = DefaultQuests.REVISION;
-            if (i > 0) q.requires.add(DISCOVERY_IDS[i - 1]);
-            else q.requires.add("tuto_fin");                  // la chaîne de découverte suit le tutoriel de la Mascotte
-            q.objectives.add(new QuestDef.Objective(i == 4 ? "kill" : "visit", i == 4 ? "*" : GIVERS.get(i + 1).name(), i == 4 ? 3 : 1));
-            q.rewards.xp = 80 + i * 40;
-            q.rewards.gold = 10 + i * 5;
-            q.rewards.items.add(new QuestDef.ItemReward("mmorpg:potion_soin_mineure", i == 4 ? 3 : 1));
-            map.put(DISCOVERY_IDS[i], q);
-        }
-        return map;
+        return new LinkedHashMap<>();
     }
 }

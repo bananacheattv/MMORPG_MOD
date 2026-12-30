@@ -202,6 +202,7 @@ public final class StyledDungeon {
             var template = setup ? null : DungeonTemplate.get(t);
             if (template != null) {
                 DungeonTemplate.fillChests(level, o, template, t, bonus);
+                DungeonPlacements.applyChests(level, o, t, bonus);
                 return;
             }
             var r = level.getRandom();
@@ -216,6 +217,7 @@ public final class StyledDungeon {
                 var face = net.minecraft.core.Direction.byName(c.get(3).getAsString());
                 if (face != null && s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) level.setBlock(at, s.setValue(BlockStateProperties.HORIZONTAL_FACING, face), Block.UPDATE_CLIENTS);
             }
+            DungeonPlacements.applyChests(level, o, t, bonus);
         }
     }
 

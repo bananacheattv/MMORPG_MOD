@@ -28,7 +28,7 @@ public final class DungeonSetupScreen extends MmoScreen {
 
     @Override
     protected int panelHeight() {
-        return Math.min(height - 12, 200);
+        return Math.min(height - 12, 224);
     }
 
     private void act(String what) {
@@ -45,6 +45,8 @@ public final class DungeonSetupScreen extends MmoScreen {
         Ui.inset(g, left + 8, top + 24, pw - 16, 40);
         Ui.wrap(g, "Modifiez blocs, générateurs de monstres et coffres : le modèle enregistré est copié dans les exemplaires créés ensuite.", left + 14, top + 28, pw - 28, 0xFFB8B0C8);
         int y = top + 72, w = pw - 24;
+        button(g, left + 12, y, w, 20, "Outil : placer monstres et coffres", true, 0xFF4A3A6A, () -> act("tool_open"));
+        y += 24;
         button(g, left + 12, y, w, 20, "Enregistrer le modèle", true, 0xFF2E6A3A, () -> act("save"));
         button(g, left + 12, y + 24, w, 20, "Butins des coffres (contenu aléatoire)", true, 0xFF7A5A1A, () -> act("loot"));
         button(g, left + 12, y + 48, w, 18, "Supprimer le modèle (génération d'origine)", data.getBooleanOr("template", false), 0xFF6A2E2E, () -> act("delete"));

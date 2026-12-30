@@ -41,34 +41,8 @@ public final class WeeklyQuests {
     private record Template(String name, String description, Obj... objectives) {
     }
 
-    private static Obj kill(String target, int n) {
-        return new Obj("kill", target, n);
-    }
-
-    private static Obj collect(String item, int n) {
-        return new Obj("collect", item, n);
-    }
-
-    private static final Template[][] TEMPLATES = {
-            {
-                    new Template("Chasseur de la semaine", "Éliminez 60 monstres, quels qu'ils soient.", kill("*", 60)),
-                    new Template("Ferraille de gobelins", "Rapportez 36 ferrailles gobelines pour les forges d'Aeloria.", collect("mmorpg:ferraille_gobeline", 36)),
-                    new Template("Verdite pour les armuriers", "Rapportez 24 lingots de verdite.", collect("mmorpg:lingot_verdite", 24)),
-                    new Template("Patrouille et ravitaillement", "Éliminez 45 monstres et rapportez 18 ferrailles gobelines.", kill("*", 45), collect("mmorpg:ferraille_gobeline", 18)),
-            },
-            {
-                    new Template("Grande battue", "Éliminez 200 monstres.", kill("*", 200)),
-                    new Template("Chasseur de boss", "Vainquez 2 boss.", kill("boss", 2)),
-                    new Template("Commande de la forge", "Rapportez 96 lingots de verdite et 32 lingots d'argentite.", collect("mmorpg:lingot_verdite", 96), collect("mmorpg:lingot_argentite", 32)),
-                    new Template("Brigade d'élite", "Éliminez 120 monstres et vainquez 1 boss.", kill("*", 120), kill("boss", 1)),
-            },
-            {
-                    new Template("Fléau des ténèbres", "Éliminez 500 monstres.", kill("*", 500)),
-                    new Template("Tueur de titans", "Vainquez 5 boss.", kill("boss", 5)),
-                    new Template("Trésor de la couronne", "Rapportez 12 gemmes brutes.", collect("mmorpg:gemme_brute", 12)),
-                    new Template("Campagne légendaire", "Éliminez 300 monstres et vainquez 3 boss.", kill("*", 300), kill("boss", 3)),
-            },
-    };
+    /** Vide : les quetes hebdomadaires ont ete supprimees. */
+    private static final Template[][] TEMPLATES = {};
 
     private static final long[] GOLD = {150, 450, 1200};
     private static final double[] XP_PERCENT = {40, 110, 260};
@@ -178,6 +152,10 @@ public final class WeeklyQuests {
             return;
         }
         purge(d);
+        if (TEMPLATES.length == 0) {
+            p.sendOverlayMessage(Component.literal("Aucune quête pour le moment."));
+            return;
+        }
         long w = week();
         CompoundTag t = new CompoundTag();
         t.putLong("pos", pos.asLong());
