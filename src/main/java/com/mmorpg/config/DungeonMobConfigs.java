@@ -151,5 +151,10 @@ public final class DungeonMobConfigs {
         drop(top, "ecorce_ancienne", 0.35, 1, 2);
         drop(top, "piece_or", 0.9, 3, 9);
         drop(top, "pierre_amelioration", 0.09, 1, 1);
+
+        MobConfig rcl = mob(m, "ronceline", "Ronceline", 25, Role.RAPIDE, 0.31);
+        drop(rcl, "defense_ronce", 0.35, 1, 2);
+        drop(rcl, "piece_or", 0.85, 3, 8);
+        drop(rcl, "pierre_amelioration", 0.08, 1, 1);
     }
 }

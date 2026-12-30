@@ -38,6 +38,28 @@ public final class JardinsMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_TOP_DEATH = sound("topiaire.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_TOP_AMBIENT = sound("topiaire.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Ronceline
+    public static final DeferredHolder<EntityType<?>, EntityType<RoncelineEntity>> RONCELINE = mob("ronceline", RoncelineEntity::new, 0.8F, 2.0F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 85)
+                    .add(Attributes.MOVEMENT_SPEED, 0.31)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                    .add(Attributes.FOLLOW_RANGE, 30)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_STEP = sound("ronceline.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_BREATH = sound("ronceline.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_WHIP = sound("ronceline.fouet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_LASH = sound("ronceline.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_THROW = sound("ronceline.lance");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_THORN = sound("ronceline.epine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_CALL = sound("ronceline.entrave");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_BURST = sound("ronceline.jaillit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_TIGHTEN = sound("ronceline.serre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_HURT = sound("ronceline.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_DEATH = sound("ronceline.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_AMBIENT = sound("ronceline.ambiance");
+
     private JardinsMobs() {
     }
 

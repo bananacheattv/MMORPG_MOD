@@ -318,6 +318,12 @@ QUERIES = {
     'mdj_jardins_pot': ('flower pot', 6, 3), 'mdj_jardins_bush': ('bush rustle', 6, 6), 'mdj_jardins_shears': ('garden shears', 6, 4),
     'mdj_jardins_branch': ('branch snap', 5, 3), 'mdj_jardins_leaves': ('leaves whoosh', 5, 5), 'mdj_jardins_tree': ('tree creaking', 5, 8),
     'mdj_jardins_scissors': ('scissors cut', 5, 3),
+    'mdj_jardins_whip': ('whip crack', 5, 3), 'mdj_jardins_hiss': ('creature hiss', 5, 4), 'mdj_jardins_rope': ('rope creak', 5, 6),
+    'mdj_jardins_dart': ('arrow impact wood', 5, 3), 'mdj_jardins_breathf': ('female breath', 5, 4), 'mdj_jardins_vine': ('foliage rustle', 5, 8),
+    'mdj_jardins_dragonfly': ('dragonfly', 5, 8), 'mdj_jardins_buzz': ('insect buzz', 5, 6), 'mdj_jardins_sword': ('sword swing', 5, 3),
+    'mdj_jardins_shing': ('sword unsheath', 5, 3), 'mdj_jardins_cicada': ('cicada', 5, 8), 'mdj_jardins_glass': ('glass shatter', 5, 4),
+    'mdj_jardins_clink': ('metal clink', 5, 3), 'mdj_jardins_spin': ('blade spinning', 5, 6),
+    'mdj_jardins_throw': ('throw whoosh', 5, 2), 'mdj_jardins_witch': ('snake hiss', 5, 4), 'mdj_jardins_sigh': ('woman sigh', 5, 4),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),
 }
 

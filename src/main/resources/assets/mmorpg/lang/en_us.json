@@ -2053,5 +2053,19 @@
   "subtitles.mmorpg.topiaire.feuilles": "Leaves whirl",
   "subtitles.mmorpg.topiaire.cri": "The Topiary creaks",
   "subtitles.mmorpg.topiaire.mort": "The Topiary collapses",
-  "subtitles.mmorpg.topiaire.ambiance": "The Topiary groans"
+  "subtitles.mmorpg.topiaire.ambiance": "The Topiary groans",
+  "entity.mmorpg.ronceline": "Bramble Dryad",
+  "item.mmorpg.ronceline_spawn_egg": "Bramble Dryad Spawn Egg",
+  "subtitles.mmorpg.ronceline.pas": "Light footsteps in leaves",
+  "subtitles.mmorpg.ronceline.souffle": "The Bramble Dryad breathes",
+  "subtitles.mmorpg.ronceline.fouet": "The bramble whip cracks",
+  "subtitles.mmorpg.ronceline.touche": "The whip lashes",
+  "subtitles.mmorpg.ronceline.lance": "The Bramble Dryad hurls thorns",
+  "subtitles.mmorpg.ronceline.epine": "A thorn sticks",
+  "subtitles.mmorpg.ronceline.entrave": "The Bramble Dryad calls the brambles",
+  "subtitles.mmorpg.ronceline.jaillit": "Brambles burst out",
+  "subtitles.mmorpg.ronceline.serre": "Brambles tighten",
+  "subtitles.mmorpg.ronceline.cri": "The Bramble Dryad hisses",
+  "subtitles.mmorpg.ronceline.mort": "The Bramble Dryad withers",
+  "subtitles.mmorpg.ronceline.ambiance": "The Bramble Dryad murmurs"
 }
