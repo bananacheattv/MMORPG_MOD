@@ -87,6 +87,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {230, 0.86}, {320, 0.8}, {420, 0.72}, {520, 0.62}, {700, 0.49}},
                     "bal", 1600, 45, "minecraft:mangrove_planks", "minecraft:soul_lantern");
         }
+        if (key.equals("jadeon")) {
+            return new Plan(new String[][]{{"110", "paume"}, {"180", "disques"}, {"270", "sceptre"}, {"360", "dragon"}, {"470", "portes"},
+                    {"580", "lotus"}, {"680", "_retour"}},
+                    new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {440, 0.72}, {550, 0.62}, {700, 0.49}},
+                    "regard", 1600, 50, "minecraft:polished_deepslate", "minecraft:lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

@@ -244,6 +244,11 @@ public abstract class RpgBoss extends RpgMonster {
         actionEnd = this.tickCount;
     }
 
+    /** Les mecaniques du boss (bossTick) tournent-elles aussi pendant une immobilisation ? */
+    protected boolean tickWhileImmobile() {
+        return false;
+    }
+
     /** Le boss reste sur place pendant la duree indiquee. */
     protected void immobile(int ticks) {
         immobileEnd = Math.max(immobileEnd, this.tickCount + ticks);
@@ -423,6 +428,8 @@ public abstract class RpgBoss extends RpgMonster {
         if (this.tickCount < immobileEnd) {
             this.getNavigation().stop();
             this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
+            // les mecaniques longues (boss de donjon) immobilisent le boss : elles doivent continuer a tourner
+            if (tickWhileImmobile() && this.getTarget() != null && this.getTarget().isAlive()) bossTick(level);
             return;
         }
         updatePhase(level);

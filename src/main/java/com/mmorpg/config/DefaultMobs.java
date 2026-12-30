@@ -210,6 +210,14 @@ public final class DefaultMobs {
         drop(comtesse, "pierre_amelioration", 1.0, 2, 5);
         comtesse.abilities.put("leashRadius", 17.0);
         m.put("ysolde", comtesse);
+        // Jadeon, l'Empereur de Jade : boss du Temple de Jade (le Regard : frapper le sceau dans son dos sans bouger sous son regard)
+        MobConfig empereur = boss(50, 3500, 420, 25, 5.0, 3.6, 0.24, 1.0);
+        empereur.displayName = "Jadéon, l'Empereur de Jade";
+        drop(empereur, "cristal_arcanique", 0.9, 1, 2);
+        drop(empereur, "piece_or", 1.0, 52, 96);
+        drop(empereur, "pierre_amelioration", 1.0, 3, 6);
+        empereur.abilities.put("leashRadius", 18.0);
+        m.put("jadeon", empereur);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

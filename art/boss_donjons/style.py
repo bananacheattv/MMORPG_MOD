@@ -920,3 +920,178 @@ GLACE = Mat(P_GLACE, level=0.5, noise=0.05, grad=0.2, decos=[glace_miroir])
 C_YSO = {'K': (4, 3, 6), 'k': P_VELOURS[3], 'S': P_SPECTRE[7], 's': P_SPECTRE[5], 'e': P_SPECTRE[4], 'g': P_OR[4], 'G': P_OR[6],
          'l': P_SOIE[4], 'L': P_SOIE[6], 'p': P_PEAU_S[3], 'w': P_DENTELLE[6]}
 GLOW_YSO = 'Sse'
+
+
+# ================================================================================================ Temple de Jade (Jadeon)
+P_JADE = pal('#03140c', '#062418', '#0b3a26', '#125436', '#1c7048', '#2a8e5c', '#43ad74', '#6ccb92', '#a4e8bc')
+P_JADE_PALE = pal('#1e2e26', '#344a3e', '#4e6a5a', '#6c8c7a', '#8eae9a', '#b2ccba', '#d4e8d8', '#f0faf0')
+P_SOIE_J = pal('#030c09', '#061612', '#0a221b', '#0f3026', '#153f32', '#1d5040', '#27644f')
+P_CRAMOISI = pal('#1e0306', '#3a070c', '#5a0c14', '#7e141c', '#a42026', '#c83a34', '#e8604c')
+P_ESPRIT_J = pal('#06301e', '#0e5a36', '#1c8e54', '#38c47a', '#7aeaaa', '#c4ffde', '#f2fff8')
+
+
+def veines_jade(f):
+    """Jade veine : longues veines claires sinueuses et nuages plus sombres dans la pierre, eclats translucides."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 9)):
+        x, y = r.uniform(0, f.w), r.uniform(0, f.h)
+        ang = r.uniform(0, math.pi)
+        for k in range(r.randint(5, 14)):
+            ang += r.uniform(-0.5, 0.5)
+            x += math.cos(ang)
+            y += math.sin(ang)
+            xi, yi = int(x), int(y)
+            if 0 <= xi < f.w and 0 <= yi < f.h:
+                f.px(xi, yi, P_JADE[7] if k % 3 else P_JADE[8])
+    for _ in range(max(0, f.w * f.h // 60)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_JADE[2])
+
+
+def veines_pales(f):
+    """Jade blanc (nephrite) : veines vert d'eau tres douces, quelques points verts."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 12)):
+        x, y = r.uniform(0, f.w), r.uniform(0, f.h)
+        ang = r.uniform(0, math.pi)
+        for k in range(r.randint(4, 10)):
+            ang += r.uniform(-0.4, 0.4)
+            x += math.cos(ang)
+            y += math.sin(ang)
+            if 0 <= int(x) < f.w and 0 <= int(y) < f.h:
+                f.px(int(x), int(y), P_JADE[6] if k % 4 == 0 else P_JADE_PALE[6])
+
+
+def ecailles_jade(f):
+    """Armure de lamelles de jade : rangees d'ecailles arrondies (bord clair, ombre dessous), rivets d'or."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            row = y // 3
+            u = (x + (2 if row % 2 else 0)) % 4
+            v = y % 3
+            if v == 2:
+                f.px(x, y, P_JADE[1])
+            elif v == 0 and u in (1, 2):
+                f.px(x, y, P_JADE[7])
+            elif u == 0:
+                f.px(x, y, P_JADE[2])
+    for x in range(2, f.w - 1, 6):
+        f.px(x, 0, P_OR[5])
+
+
+def nuages(f):
+    """Soie imperiale : nuages porte-bonheur brodes d'or (spirales doubles) en semis, fond de damas."""
+    if not f.side or f.w < 6 or f.h < 6:
+        return
+    cloud = ('.gg.gg.', 'g..g..g', 'g.gg.gg', '.g....g', '..gggg.')
+    for oy in range(1, f.h - 5, 9):
+        for ox in range(1 + (4 if (oy // 9) % 2 else 0), f.w - 6, 11):
+            for dy, row in enumerate(cloud):
+                for dx, ch in enumerate(row):
+                    if ch == 'g':
+                        f.px(ox + dx, oy + dy, P_OR[5] if (dx + dy) % 3 else P_OR[4])
+
+
+def grecque(f):
+    """Galon d'or a la grecque (meandre) sur l'ourlet, filet cramoisi au-dessus."""
+    if not f.side or f.h < 6:
+        return
+    y0 = f.h - 4
+    for x in range(f.w):
+        f.px(x, y0 - 1, P_CRAMOISI[4])
+        for dy in range(4):
+            f.px(x, y0 + dy, P_OR[2])
+        u = x % 6
+        if u in (0, 1, 2, 3):
+            f.px(x, y0, P_OR[5])
+        if u == 3:
+            for dy in range(4):
+                f.px(x, y0 + dy, P_OR[5])
+        if u in (3, 4, 5):
+            f.px(x, y0 + 3, P_OR[5])
+        if u == 0:
+            f.px(x, y0 + 1, P_OR[5])
+            f.px(x, y0 + 2, P_OR[5])
+        if u == 1:
+            f.px(x, y0 + 2, P_OR[5])
+
+
+def perles_jade(f):
+    """Cordon de perles : perles de jade et d'or en alternance, reflet sur chaque perle."""
+    for y in range(f.h):
+        k = y // 2
+        c = (P_JADE[6], P_JADE[4]) if k % 3 else (P_OR[5], P_OR[3])
+        for x in range(f.w):
+            f.px(x, y, c[0] if y % 2 == 0 else c[1])
+        if y % 2 == 0 and f.w > 1:
+            f.px(0, y, P_JADE[8] if k % 3 else P_OR[6])
+
+
+def petale_lotus(f):
+    """Petale de lotus taille dans le jade : nervure centrale claire, pointe rosee, base sombre."""
+    cx = f.w // 2
+    for y in range(f.h):
+        t = y / max(1, f.h - 1)
+        for x in range(f.w):
+            if abs(x - cx) <= 0 and f.side:
+                f.px(x, y, P_JADE[7])
+        if f.side and t < 0.25:
+            for x in range(f.w):
+                f.px(x, y, P_JADE_PALE[6] if (x + y) % 2 else P_CRAMOISI[6])
+
+
+def disque_bi(f):
+    """Disque bi : anneaux concentriques graves, semis de grains en relief, trou central sombre."""
+    if f.side and f.name not in ('north', 'south'):
+        return
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    R = min(f.w, f.h) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            d = math.hypot(x - cx, y - cy) / R
+            if d < 0.3:
+                f.px(x, y, P_JADE[0])
+            elif d < 0.38:
+                f.px(x, y, P_OR[5])
+            elif abs(d - 0.7) < 0.06 or d > 0.92:
+                f.px(x, y, P_JADE[7])
+            elif (x + y) % 3 == 0 and 0.45 < d < 0.88:
+                f.px(x, y, P_JADE[6])
+
+
+def cachet(f):
+    """Dessous du sceau : caracteres graves qui luisent d'un vert d'esprit dans le jade rouge sombre."""
+    if f.name != 'down':
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            e = min(x, y, f.w - 1 - x, f.h - 1 - y)
+            if e == 1:
+                f.px(x, y, P_ESPRIT_J[4], glow=True)
+    glyphs = [((0, 0), (1, 0), (2, 0), (1, 1), (1, 2), (0, 3), (1, 3), (2, 3)), ((0, 0), (0, 1), (0, 2), (1, 1), (2, 1), (2, 2), (2, 3)),
+              ((0, 1), (1, 0), (2, 1), (1, 2), (0, 3), (2, 3)), ((0, 0), (2, 0), (0, 1), (1, 1), (2, 1), (1, 2), (1, 3))]
+    k = 0
+    for oy in range(3, f.h - 5, 5):
+        for ox in range(3, f.w - 4, 5):
+            for dx, dy in glyphs[k % 4]:
+                f.px(ox + dx, oy + dy, P_ESPRIT_J[5], glow=True)
+            k += 1
+
+
+JADE = Mat(P_JADE, level=0.55, noise=0.25, scale=2, grad=0.3, up=0.2, down=-0.25, rim=0.25, decos=[veines_jade])
+JADE_SOMBRE = Mat(P_JADE, level=0.38, noise=0.25, scale=2, grad=0.3, up=0.2, down=-0.25, rim=0.22, decos=[veines_jade])
+JADE_PALE = Mat(P_JADE_PALE, level=0.6, noise=0.12, scale=2, grad=0.25, up=0.15, down=-0.2, rim=0.18, decos=[veines_pales])
+JADE_ECAILLES = Mat(P_JADE, level=0.52, noise=0.15, scale=(1, 2), grad=0.3, up=0.2, rim=0.22, decos=[ecailles_jade])
+SOIE_JADE = Mat(P_SOIE_J, level=0.5, noise=0.2, scale=(2, 4), grad=0.3, up=0.18, down=-0.25, rim=0.2, decos=[nuages, grecque])
+SOIE_JADE_NUE = Mat(P_SOIE_J, level=0.48, noise=0.22, scale=(2, 4), grad=0.3, up=0.18, down=-0.25, rim=0.18, decos=[nuages])
+CRAMOISI = Mat(P_CRAMOISI, level=0.55, noise=0.18, scale=(1, 3), grad=0.3, up=0.2, rim=0.22)
+PERLES_JADE = Mat(P_JADE, level=0.6, noise=0.0, grad=0.0, decos=[perles_jade])
+LOTUS = Mat(P_JADE, level=0.56, noise=0.15, scale=(1, 2), grad=-0.35, up=0.2, rim=0.22, decos=[petale_lotus, veines_jade])
+DISQUE_BI = Mat(P_JADE, level=0.5, noise=0.12, scale=1, grad=0.0, up=0.15, rim=0.25, decos=[disque_bi])
+ESPRIT_J = Mat(P_ESPRIT_J, level=0.62, noise=0.2, scale=1.5, grad=0.25, glow=True)
+SCEAU = Mat(P_JADE, level=0.5, noise=0.25, scale=2, grad=0.3, up=0.2, down=-0.6, rim=0.25, decos=[veines_jade, cachet])
+
+C_JAD = {'K': (2, 8, 5), 'k': P_JADE[1], 'G': P_OR[6], 'g': P_OR[4], 'E': P_ESPRIT_J[6], 'e': P_ESPRIT_J[4], 'j': P_JADE[3],
+         'J': P_JADE_PALE[3], 'r': P_CRAMOISI[4]}
+GLOW_JAD = 'GEe'

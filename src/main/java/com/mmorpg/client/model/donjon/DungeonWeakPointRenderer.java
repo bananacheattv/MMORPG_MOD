@@ -96,6 +96,15 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
         return r;
     }
 
+    /** Sceau imperial de Jadeon : flotte dans le dos de l'empereur. */
+    public static DungeonWeakPointRenderer jadeSeal(EntityRendererProvider.Context c) {
+        DungeonWeakPointRenderer r = new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(SceauJadeModel.LAYER), SceauJadeModel.animations(),
+                com.mmorpg.entity.donjon.SceauJadeAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "sceau_jade",
+                com.mmorpg.entity.donjon.SceauJadeAnims.COUNT);
+        r.shadowRadius = 0.6F;
+        return r;
+    }
+
     public DungeonWeakPointRenderer(EntityRendererProvider.Context c, EndCreatureModel model, String key, int count) {
         super(c, model, 0.7F);
         this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");

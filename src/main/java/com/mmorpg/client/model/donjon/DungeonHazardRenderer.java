@@ -10,6 +10,7 @@ import com.mmorpg.entity.donjon.RonceraineEntity;
 import com.mmorpg.entity.donjon.VesperalEntity;
 import com.mmorpg.entity.donjon.FornaxEntity;
 import com.mmorpg.entity.donjon.YsoldeEntity;
+import com.mmorpg.entity.donjon.JadeonEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -53,6 +54,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
     private static final Identifier YSO_CIRCLE = tex("ysolde/cercle_lustre"), YSO_WALTZ = tex("ysolde/valse"), YSO_MIST = tex("ysolde/brume"),
             YSO_SIGH = tex("ysolde/onde_soupir"), YSO_CURTAIN = tex("ysolde/rideau"), YSO_FAN = tex("ysolde/eventail"), YSO_CHANDELIER = tex("ysolde/lustre"),
             YSO_DANCER = tex("ysolde/danseur"), YSO_HAND = tex("ysolde/ombre");
+    private static final Identifier JAD_PALM = tex("jadeon/paume"), JAD_HEAD = tex("jadeon/dragon_tete"), JAD_SCALES = tex("jadeon/ecailles"),
+            JAD_GATE = tex("jadeon/porte"), JAD_RING = tex("jadeon/anneau"), JAD_PETAL = tex("jadeon/petale"), JAD_GAZE = tex("jadeon/regard"),
+            JAD_CRUST = tex("jadeon/petrif"), JAD_MANDALA = tex("jadeon/mandala");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -142,6 +146,16 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.YSO_BRUME -> spectralMist(s, ps, out, camera.orientation);
             case DungeonHazardEntity.YSO_OMBRE -> shadowHand(s, ps, out, camera.orientation);
             case DungeonHazardEntity.YSO_BAL -> ballFloor(s, ps, out);
+            case DungeonHazardEntity.JAD_PAUME -> jadePalm(s, ps, out);
+            case DungeonHazardEntity.JAD_DRAGON -> jadeDragon(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.JAD_PORTE -> moonGate(s, ps, out, false);
+            case DungeonHazardEntity.JAD_PORTE_SURE -> moonGate(s, ps, out, true);
+            case DungeonHazardEntity.JAD_ANNEAU -> jadeRing(s, ps, out);
+            case DungeonHazardEntity.JAD_PETALE -> petalLine(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.JAD_REGARD -> emperorGaze(s, ps, out);
+            case DungeonHazardEntity.JAD_PETRIF -> jadeCrust(s, ps, out);
+            case DungeonHazardEntity.JAD_MANDALA -> mandala(s, ps, out);
+            case DungeonHazardEntity.JAD_GONG -> gongWave(s, ps, out);
             default -> {
             }
         }
@@ -1144,6 +1158,192 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
                 FxDraw.ground(b, p, 0, 0.03F, 0, r, t * 0.006F, FxDraw.col(YsoldeEntity.SPECTRE, 0.55F * beat * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.035F, 0, r * 1.2F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.18F * beat * fade)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Jadeon
+
+    /** Paume de jade : l'empreinte d'or s'allume au sol, une paume geante de jade descend du ciel et s'abat ; eclair et anneau. */
+    private void jadePalm(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        float rot = -s.yaw * Mth.DEG_TO_RAD + Mth.PI;
+        if (t < d) {
+            float blink = 0.7F + 0.3F * Mth.sin(t * (0.4F + warn));
+            out.submitCustomGeometry(ps, FxDraw.additive(JAD_PALM), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r, rot, FxDraw.col(JadeonEntity.GOLD, (0.35F + 0.6F * warn) * blink)));
+            float y = 7.0F * (1 - FxDraw.ease(warn)) + 0.3F;
+            out.submitCustomGeometry(ps, FxDraw.additive(JAD_PALM), (p, b) ->
+                    FxDraw.ground(b, p, 0, y, 0, r * (0.9F + 0.2F * warn), rot, FxDraw.col(JadeonEntity.SPIRIT, 0.25F + 0.5F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.4F + 0.7F * warn), 0, FxDraw.colA(0x000000, 0.4F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_PALM), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, rot, FxDraw.col(JadeonEntity.PALE, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 1.6F * FxDraw.ease(k)), 0, FxDraw.col(JadeonEntity.GOLD, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.7F + 0.8F * k), 1.4F * flash, 28, t * 0.05F, FxDraw.col(JadeonEntity.SPIRIT, 0.7F * flash)));
+    }
+
+    /** Dragon d'esprit : la travee s'annonce en vert pale, puis un long dragon de jade ondule le long de la ligne (tete, corps
+     *  d'ecailles qui serpente, lueur au sol sous la tete). */
+    private void jadeDragon(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(JAD_SCALES), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.9F, 0.05F, sz * 0.9F),
+                    new Vector3f(-sx * 0.9F, 0.05F, -sz * 0.9F), new Vector3f(dx * len - sx * 0.9F, 0.05F, dz * len - sz * 0.9F),
+                    new Vector3f(dx * len + sx * 0.9F, 0.05F, dz * len + sz * 0.9F), 0, 0, 1, len / 4.0F, FxDraw.col(JadeonEntity.SPIRIT, 0.12F + 0.3F * warn)));
+            return;
+        }
+        float head = (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP);
+        if (head > len + 9) return;
+        int n = 18;
+        Vector3f[] pts = new Vector3f[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float k = head - i * 0.5F;
+            float wig = Mth.sin(k * 0.55F - t * 0.25F) * 1.1F, up = 1.3F + Mth.sin(k * 0.4F - t * 0.2F) * 0.5F;
+            pts[i] = new Vector3f(dx * k + sx * wig, up, dz * k + sz * wig);
+        }
+        Vector3f look = cam.transform(new Vector3f(0, 0, -1));
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_SCALES), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                Vector3f a = pts[i + 1], c = pts[i];
+                float w0 = 0.75F * (1 - (i + 1) / (float) (n + 2)), w1 = 0.75F * (1 - i / (float) (n + 2));
+                Vector3f side = new Vector3f(c).sub(a).cross(look);
+                if (side.lengthSquared() < 1e-6F) side.set(1, 0, 0);
+                side.normalize();
+                FxDraw.quad(b, p, new Vector3f(a).sub(new Vector3f(side).mul(w0)), new Vector3f(a).add(new Vector3f(side).mul(w0)),
+                        new Vector3f(c).add(new Vector3f(side).mul(w1)), new Vector3f(c).sub(new Vector3f(side).mul(w1)),
+                        0, (i + 1) * 0.12F, 1, i * 0.12F, FxDraw.col(0xFFFFFF, 0.95F * (1 - i / (float) (n + 4))));
+            }
+        });
+        Vector3f h = pts[0];
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_HEAD), (p, b) ->
+                FxDraw.billboard(b, p, cam, h.x, h.y + 0.2F, h.z, 1.3F, 0, FxDraw.col(0xFFFFFF, 1.0F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, h.x, 0.07F, h.z, 2.0F, 0, FxDraw.col(JadeonEntity.SPIRIT, 0.6F));
+            FxDraw.billboard(b, p, cam, h.x, h.y, h.z, 2.2F, 0, FxDraw.col(JadeonEntity.SPIRIT, 0.35F));
+        });
+    }
+
+    /** Porte de lune : cercle de treillis qui tourne et clignote de plus en plus vite ; elle se referme dans un eclair et une
+     *  colonne de jade. La porte sure est doree, calme, une colonne de lumiere d'or au-dessus. */
+    private void moonGate(State s, PoseStack ps, SubmitNodeCollector out, boolean safe) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        float open = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        if (safe) {
+            float beat = 0.8F + 0.2F * Mth.sin(t * 0.15F);
+            out.submitCustomGeometry(ps, FxDraw.additive(JAD_GATE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r * open, t * 0.01F, FxDraw.col(JadeonEntity.GOLD, 0.9F * beat * fade)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * 0.85F * open, 3.0F, 24, t * 0.02F, FxDraw.col(JadeonEntity.GOLD, 0.35F * beat * fade)));
+            return;
+        }
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.3F + warn * 1.6F));
+            out.submitCustomGeometry(ps, FxDraw.additive(JAD_GATE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F + (s.seed % 4) * 0.002F, 0, r * open, -t * 0.02F, FxDraw.col(JadeonEntity.SPIRIT, (0.4F + 0.5F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_GATE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, 0, FxDraw.col(JadeonEntity.PALE, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 4.0F * flash + 0.5F, 24, t * 0.06F, FxDraw.col(JadeonEntity.SPIRIT, 0.8F * flash)));
+    }
+
+    /** Anneau de jade : anneau grave a la grecque qui s'elargit au ras du sol (a sauter), rideau vert. */
+    private void jadeRing(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_RING), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.86F, 0.8F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(JadeonEntity.SPIRIT, 0.8F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.84F, 0.45F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(JadeonEntity.GOLD, 0.35F * fade));
+        });
+    }
+
+    /** Petales tranchants : la ligne s'annonce en rose pale, puis trois petales de jade fusent en tournoyant, trainee rose. */
+    private void petalLine(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.35F, 0.05F, sz * 0.35F),
+                    new Vector3f(-sx * 0.35F, 0.05F, -sz * 0.35F), new Vector3f(dx * len - sx * 0.35F, 0.05F, dz * len - sz * 0.35F),
+                    new Vector3f(dx * len + sx * 0.35F, 0.05F, dz * len + sz * 0.35F), 0, 0, 1, 1, FxDraw.col(0xFF9CB8, 0.15F + 0.4F * warn)));
+            return;
+        }
+        float head = (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP * 1.2);
+        if (head > len + 1) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_PETAL), (p, b) -> {
+            for (int i = 0; i < 3; i++) {
+                float k = head - i * 0.7F, off = (i - 1) * 0.35F;
+                FxDraw.billboard(b, p, cam, dx * k + sx * off, 0.6F + 0.1F * i, dz * k + sz * off, 0.55F, t * 0.6F + i * 2, FxDraw.col(0xFFFFFF, 1.0F));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float tail = Math.max(0, head - 3.0F);
+            FxDraw.quad(b, p, new Vector3f(dx * tail + sx * 0.3F, 0.06F, dz * tail + sz * 0.3F), new Vector3f(dx * tail - sx * 0.3F, 0.06F, dz * tail - sz * 0.3F),
+                    new Vector3f(dx * head - sx * 0.3F, 0.06F, dz * head - sz * 0.3F), new Vector3f(dx * head + sx * 0.3F, 0.06F, dz * head + sz * 0.3F),
+                    0, 0, 1, 1, FxDraw.col(0xFF9CB8, 0.6F));
+        });
+    }
+
+    /** Regard de l'Empereur : secteur de rayons d'or qui part de lui et suit sa rotation, bord net qui palpite. */
+    private void emperorGaze(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 20.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD, r = s.radius * open;
+        float dx = -Mth.sin(yaw) * r, dz = Mth.cos(yaw) * r, sx = Mth.cos(yaw) * r, sz = Mth.sin(yaw) * r;
+        float beat = 0.75F + 0.25F * Mth.sin(t * 0.2F);
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_GAZE), (p, b) -> {
+            FxDraw.quad(b, p, new Vector3f(-sx, 0.09F, -sz), new Vector3f(sx, 0.09F, sz), new Vector3f(dx + sx, 0.09F, dz + sz),
+                    new Vector3f(dx - sx, 0.09F, dz - sz), 0, 0, 1, 1, FxDraw.col(0xFFE6A0, 0.7F * beat * fade));
+            FxDraw.quad(b, p, new Vector3f(-sx, 1.2F, -sz), new Vector3f(sx, 1.2F, sz), new Vector3f(dx + sx, 1.2F, dz + sz),
+                    new Vector3f(dx - sx, 1.2F, dz - sz), 0, 0, 1, 1, FxDraw.col(JadeonEntity.GOLD, 0.12F * fade));
+        });
+    }
+
+    /** Gangue de jade : des cristaux de jade jaillissent du sol autour de la victime et l'enserrent, puis se brisent. */
+    private void jadeCrust(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        float r = s.radius * 0.7F, h = 2.1F * grow * (0.5F + 0.5F * fade);
+        out.submitCustomGeometry(ps, FxDraw.translucent(JAD_CRUST), (p, b) -> {
+            for (int i = 0; i < 6; i++) {
+                float a0 = Mth.TWO_PI * i / 6 + 0.3F, a1 = Mth.TWO_PI * (i + 1) / 6 + 0.3F;
+                FxDraw.quad(b, p, new Vector3f(Mth.cos(a0) * r, 0, Mth.sin(a0) * r), new Vector3f(Mth.cos(a1) * r, 0, Mth.sin(a1) * r),
+                        new Vector3f(Mth.cos(a1) * r * 0.8F, h, Mth.sin(a1) * r * 0.8F), new Vector3f(Mth.cos(a0) * r * 0.8F, h, Mth.sin(a0) * r * 0.8F),
+                        0, 0, 1, 1, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 2.2F, 0, FxDraw.col(JadeonEntity.SPIRIT, 0.5F * fade)));
+    }
+
+    /** Mandala de meditation : lotus et trigrammes d'or qui tournent lentement sous l'empereur, halo qui palpite. */
+    private void mandala(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 20.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.8F + 0.2F * Mth.sin(t * 0.08F);
+        out.submitCustomGeometry(ps, FxDraw.additive(JAD_MANDALA), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F, 0, r, t * 0.006F, FxDraw.col(0xFFFFFF, 0.8F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.035F, 0, r * 0.6F, -t * 0.01F, FxDraw.col(JadeonEntity.SPIRIT, 0.4F * fade));
+        });
+    }
+
+    /** Onde du gong : anneau d'or qui s'elargit, rideau dore. */
+    private void gongWave(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = Mth.clamp(1.0F - t / (float) Math.max(1, s.life), 0.0F, 1.0F);
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r, 0, FxDraw.col(JadeonEntity.GOLD, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.95F, 1.6F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(JadeonEntity.GOLD, 0.5F * fade)));
     }
 
     // ------------------------------------------------------------------------------------------ Fornax

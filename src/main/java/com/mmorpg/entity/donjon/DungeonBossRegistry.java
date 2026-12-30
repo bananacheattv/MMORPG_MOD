@@ -66,6 +66,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_DOUBLE =
             ENTITIES.registerEntityType("double_ysolde", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.6F, 4.0F).clientTrackingRange(24).fireImmune().noSave());
+    /** Sceau imperial de Jadeon : flotte dans son dos ; on ne le frappe qu'hors de son regard. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_SEAL =
+            ENTITIES.registerEntityType("sceau_jade", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 1.8F).clientTrackingRange(24).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -230,6 +234,30 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_DEATH = sound("ysolde.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_AMBIENT = sound("ysolde.ambiance");
     public static final DeferredItem<SpawnEggItem> YSOLDE_EGG = ITEMS.registerItem("ysolde_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(YSOLDE.get())));
+    // ---------------------------------------------------------------------------------------------- Jadeon (Temple de Jade)
+    public static final DeferredHolder<EntityType<?>, EntityType<JadeonEntity>> JADEON =
+            ENTITIES.registerEntityType("jadeon", JadeonEntity::new, MobCategory.MONSTER, b -> b.sized(2.0F, 3.8F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_WAKE = sound("jadeon.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_CRY = sound("jadeon.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_ROAR = sound("jadeon.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_LAUGH = sound("jadeon.rire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_PALM = sound("jadeon.paume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_DISCS = sound("jadeon.disques");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_DISC = sound("jadeon.disque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_DRAGON = sound("jadeon.dragon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_GATES = sound("jadeon.portes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_GATE = sound("jadeon.porte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_SCEPTER = sound("jadeon.sceptre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_LOTUS = sound("jadeon.lotus");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_GAZE = sound("jadeon.regard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_GONG = sound("jadeon.gong");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_STONE = sound("jadeon.petrifie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_CRACK = sound("jadeon.fissure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_SEAL_BREAK = sound("jadeon.sceau_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_STEP = sound("jadeon.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_DEATH = sound("jadeon.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_AMBIENT = sound("jadeon.ambiance");
+    public static final DeferredItem<SpawnEggItem> JADEON_EGG = ITEMS.registerItem("jadeon_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(JADEON.get())));
 
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
@@ -239,6 +267,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("vesperal", VESPERAL);
         ModEntities.SPAWNABLE.put("fornax", FORNAX);
         ModEntities.SPAWNABLE.put("ysolde", YSOLDE);
+        ModEntities.SPAWNABLE.put("jadeon", JADEON);
     }
 
     private DungeonBossRegistry() {
@@ -326,6 +355,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 15)
                 .build());
+        event.put(JADEON.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2300)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 16)
+                .build());
+        event.put(WEAK_POINT_SEAL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_DOUBLE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -365,6 +405,7 @@ public final class DungeonBossRegistry {
             event.accept(VESPERAL_EGG.get());
             event.accept(FORNAX_EGG.get());
             event.accept(YSOLDE_EGG.get());
+            event.accept(JADEON_EGG.get());
         }
     }
 }

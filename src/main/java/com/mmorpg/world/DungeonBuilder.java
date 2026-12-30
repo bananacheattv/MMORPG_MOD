@@ -103,11 +103,11 @@ public final class DungeonBuilder {
 
         /** Boss propres a un donjon (un par donjon, faits un par un). */
         private static final class BossPropre {   // classe a part : un enum ne peut pas lire ses statiques dans son constructeur
-            static final java.util.Map<String, String> MAP = java.util.Map.of(
-                    "mine_amethyste", "geodrax",
-                    "galion_brumes", "morvran", "grotte_mycelienne", "mycorhize",
-                    "jardins_suspendus", "ronceraine", "catacombes", "vesperal",
-                    "forge_naine", "fornax", "manoir_hante", "ysolde");
+            static final java.util.Map<String, String> MAP = java.util.Map.ofEntries(      // ofEntries : plus de 10 donjons
+                    java.util.Map.entry("mine_amethyste", "geodrax"), java.util.Map.entry("galion_brumes", "morvran"),
+                    java.util.Map.entry("grotte_mycelienne", "mycorhize"), java.util.Map.entry("jardins_suspendus", "ronceraine"),
+                    java.util.Map.entry("catacombes", "vesperal"), java.util.Map.entry("forge_naine", "fornax"),
+                    java.util.Map.entry("manoir_hante", "ysolde"), java.util.Map.entry("temple_jade", "jadeon"));
         }
 
         /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */

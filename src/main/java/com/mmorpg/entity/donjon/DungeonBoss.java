@@ -99,6 +99,12 @@ public abstract class DungeonBoss extends RpgBoss {
 
     // ------------------------------------------------------------------------------------------ acteur de vitrine
 
+    /** Les mecaniques des boss de donjon (bal, communion, floraison...) immobilisent le boss : elles doivent continuer. */
+    @Override
+    protected boolean tickWhileImmobile() {
+        return true;
+    }
+
     /** Etiquette du figurant de la vitrine (porte-armure) : compte comme un joueur pour les mecaniques quand il n'y a personne. */
     public static final String ACTOR_TAG = "mmorpg_actor";
 

@@ -48,6 +48,8 @@ THEMES = {
                    orn='forge', portrait=('boss_donjons', 'fornax', 340, 4, 3.0, (0.45, 0.24, 0.55)), sky='#2a1206'),
     'ysolde': dict(rim=('#140c12', '#4a3444', '#c8ccd8', '#f4f8ff'), gem='#72d6d6', plate='#0c080c', bar=('#4a0e30', '#ae447e', '#ffc8e0'),
                    orn='bal', portrait=('boss_donjons', 'ysolde', 340, 4, 3.4, (0.5, 0.33, 0.66)), sky='#1a1028'),
+    'jadeon': dict(rim=('#06140e', '#1c4a34', '#b68424', '#f4d170'), gem='#6ceba6', plate='#06100c', bar=('#0b3a26', '#2a9a5e', '#c8ffde'),
+                   orn='jade', portrait=('boss_donjons', 'jadeon', 340, 4, 3.0, (0.5, 0.28, 0.6)), sky='#0e2a1e'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -309,6 +311,33 @@ def ornament(im, th, rim, gem, rnd):
         d.line([(S(hx - 18), S(hy + 14)), (S(hx - 2), S(hy - 2))], fill=cu, width=S(2))
         d.polygon([(S(hx - 9), S(hy - 13)), (S(hx + 6), S(hy + 2)), (S(hx - 1), S(hy + 9)), (S(hx - 16), S(hy - 6))], fill=iron, outline=iron_d)
         d.line([(S(hx - 8), S(hy - 11)), (S(hx + 4), S(hy + 1))], fill=iron_l, width=S(1))
+    elif o == 'jade':
+        # toit de pagode en tuiles vertes au-dessus de la plaque (coins releves), clochettes d'or qui pendent dessous,
+        # disque bi au bout, nuages d'or sur le bord
+        tile, tile_d, tile_l = hexc('#2a8e5c'), hexc('#06241a'), hexc('#6ccb92')
+        au, au_d, au_l = hexc('#dcac3c'), hexc('#56380c'), hexc('#fff0b4')
+        for x in range(112, 512, 8):                                   # rang de tuiles sur le bord haut
+            d.rectangle([S(x - 3.6), S(3), S(x + 3.6), S(10)], fill=tile, outline=tile_d)
+            d.line([(S(x - 2.6), S(4)), (S(x - 2.6), S(9))], fill=tile_l, width=S(1))
+        for (cx, sx) in ((108, -1), (516, 1)):                          # coins releves
+            d.polygon([(S(cx), S(3)), (S(cx + sx * 14), S(-2)), (S(cx + sx * 16), S(1)), (S(cx + sx * 4), S(10))], fill=tile, outline=tile_d)
+            d.ellipse([S(cx + sx * 15 - 2), S(-3), S(cx + sx * 15 + 2), S(1)], fill=au, outline=au_d)
+        for x in range(140, 512, 54):                                  # clochettes
+            d.line([(S(x), S(102)), (S(x), S(106))], fill=au_d, width=S(1))
+            d.polygon([(S(x - 3), S(110)), (S(x - 2), S(106)), (S(x + 2), S(106)), (S(x + 3), S(110))], fill=au, outline=au_d)
+            d.ellipse([S(x - 1), S(110), S(x + 1), S(112)], fill=gem)
+        for x in range(160, 512, 90):                                  # nuages d'or sur le bord bas
+            for k in range(3):
+                d.arc([S(x - 6 + k * 4), S(96), S(x + k * 4), S(104)], 180, 360, fill=au_l, width=S(1))
+        bx, by = 566, 52                                               # disque bi
+        d.ellipse([S(bx - 30), S(by - 30), S(bx + 30), S(by + 30)], fill=tile, outline=tile_d, width=S(2))
+        d.ellipse([S(bx - 24), S(by - 24), S(bx + 24), S(by + 24)], outline=tile_l, width=S(1))
+        for k in range(16):
+            a = k * math.pi / 8
+            d.ellipse([S(bx + math.cos(a) * 18 - 1.5), S(by + math.sin(a) * 18 - 1.5), S(bx + math.cos(a) * 18 + 1.5), S(by + math.sin(a) * 18 + 1.5)],
+                      fill=tile_l)
+        d.ellipse([S(bx - 11), S(by - 11), S(bx + 11), S(by + 11)], fill=au, outline=au_d, width=S(2))
+        d.ellipse([S(bx - 7), S(by - 7), S(bx + 7), S(by + 7)], fill=hexc('#06100c'))
     elif o == 'bal':
         # dentelle d'argent festonnee sous la plaque, rang de perles sur le bord haut, bougies spectrales,
         # eventail de soie ouvert au bout et loup de bal pose dessus
