@@ -192,6 +192,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Knight Left Footstep Forest/Grass 5 (With Chainmail) » par Ali_6868 : https://freesound.org/people/Ali_6868/sounds/384901/
 - « Crossbow Firing and Hitting Target » par Ali_6868 : https://freesound.org/people/Ali_6868/sounds/384919/
 - « death whistle9 » par Alpaca_Audio : https://freesound.org/people/Alpaca_Audio/sounds/876650/
+- « Fly_Buzzing_Edited.wav » par AmberdeMeillon : https://freesound.org/people/AmberdeMeillon/sounds/443059/
 - « Boiling Rice.wav » par amy2018 : https://freesound.org/people/amy2018/sounds/415928/
 - « Large bird wing flutter.wav » par anebulafont : https://freesound.org/people/anebulafont/sounds/651753/
 - « ANI - Wine glass - Rubbing 1a » par ani_music : https://freesound.org/people/ani_music/sounds/198403/
@@ -437,6 +438,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « SFX_stone_scrap_massive_01.wav » par EricsSoundschmiede : https://freesound.org/people/EricsSoundschmiede/sounds/669449/
 - « Two pot-bellied pigs » par erlend_alstead : https://freesound.org/people/erlend_alstead/sounds/581442/
 - « sword slash.wav » par ethanchase7744 : https://freesound.org/people/ethanchase7744/sounds/441666/
+- « Sword Fast Unsheath.wav » par ethanchase7744 : https://freesound.org/people/ethanchase7744/sounds/468695/
 - « PuffOfSmoke.wav » par euanmj : https://freesound.org/people/euanmj/sounds/442873/
 - « LongWhisper » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832739/
 - « Whisper1 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832742/
@@ -489,6 +491,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Bees buzzing 2 » par fthgurdy : https://freesound.org/people/fthgurdy/sounds/528934/
 - « Bees buzzing 1 » par fthgurdy : https://freesound.org/people/fthgurdy/sounds/528935/
 - « Raven Croak or Crow Caw » par fudgealtoid : https://freesound.org/people/fudgealtoid/sounds/716962/
+- « Buzzing Insect Short.mp3 » par FunWithSound : https://freesound.org/people/FunWithSound/sounds/390733/
 - « Game Rustle Leaves » par Fupicat : https://freesound.org/people/Fupicat/sounds/538152/
 - « whispers and screams » par Fyodore : https://freesound.org/people/Fyodore/sounds/211872/
 - « Metal Pipe Drop 2 » par gamer500 : https://freesound.org/people/gamer500/sounds/682736/
@@ -526,6 +529,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « ELECArc_Sparking Electricity Bed » par harrisonlace : https://freesound.org/people/harrisonlace/sounds/871766/
 - « Suction tube with fade in and pop » par Hazelr1ver : https://freesound.org/people/Hazelr1ver/sounds/855977/
 - « Footsteps Gravel 3.wav » par HenKonen : https://freesound.org/people/HenKonen/sounds/682131/
+- « Metallic Clink 1.wav » par HenKonen : https://freesound.org/people/HenKonen/sounds/682152/
 - « Footsteps stone floor » par HenKonen : https://freesound.org/people/HenKonen/sounds/757207/
 - « Footsteps stone floor » par HenKonen : https://freesound.org/people/HenKonen/sounds/757207/
 - « FOL-gas-leak-02.wav » par henrikcederblad : https://freesound.org/people/henrikcederblad/sounds/615667/
@@ -679,6 +683,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Tumbleweed Firestarter Torch Ignite Denoised 02 » par loganzsound : https://freesound.org/people/loganzsound/sounds/872960/
 - « whoosh 1 short » par Logicogonist : https://freesound.org/people/Logicogonist/sounds/803773/
 - « Basic Fire Whoosh 2 » par LookIMadeAThing : https://freesound.org/people/LookIMadeAThing/sounds/260555/
+- « Sword Unsheath » par lucabia : https://freesound.org/people/lucabia/sounds/276872/
 - « insectoid monster clicking » par LucasDuff : https://freesound.org/people/LucasDuff/sounds/467700/
 - « Rat Nibbling_1-2.aif » par lucaslara : https://freesound.org/people/lucaslara/sounds/154477/
 - « dogskitter.wav » par luckylittleraven : https://freesound.org/people/luckylittleraven/sounds/208654/
@@ -756,6 +761,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « hit-tap-strike-cardboard-box-13-times.wav » par newagesoup : https://freesound.org/people/newagesoup/sounds/364932/
 - « BookFallingFromShelf.wav » par nicholasdaryl : https://freesound.org/people/nicholasdaryl/sounds/563457/
 - « Phantoms' Whispers » par NicknameLarry : https://freesound.org/people/NicknameLarry/sounds/489897/
+- « MetalDrop.wav » par nickronk123 : https://freesound.org/people/nickronk123/sounds/489767/
 - « Scream.wav » par nicktermer : https://freesound.org/people/nicktermer/sounds/320247/
 - « Woman Sigh » par Nicolas4677 : https://freesound.org/people/Nicolas4677/sounds/446651/
 - « Gull.wav » par nigelcoop : https://freesound.org/people/nigelcoop/sounds/73497/
@@ -906,6 +912,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Various growls & roars for monster or beast enemies attacking or taking damage in CRPG game » par randbsoundbites : https://freesound.org/people/randbsoundbites/sounds/868444/
 - « Various groans & moans for goblin or imp enemies attacking or taking damage in CRPG game » par randbsoundbites : https://freesound.org/people/randbsoundbites/sounds/868445/
 - « Creepy Whispering » par RaspberryTickle : https://freesound.org/people/RaspberryTickle/sounds/234044/
+- « Dragonfly Flying By.wav » par RatBird : https://freesound.org/people/RatBird/sounds/570203/
 - « Fast swish » par razzia1967 : https://freesound.org/people/razzia1967/sounds/886416/
 - « fire_explosion.wav » par ReadeOnly : https://freesound.org/people/ReadeOnly/sounds/186932/
 - « rocket-whistle.wav » par ReadeOnly : https://freesound.org/people/ReadeOnly/sounds/186933/
@@ -1102,6 +1109,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wheeze 5.mp3 » par TheJaguar55 : https://freesound.org/people/TheJaguar55/sounds/610950/
 - « Insects - Madagascar Hissing Cockroach, Several Hisses » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/811205/
 - « Rodents - Brown Rats; Several Babies Squeaking, Close Perspective » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/841571/
+- « Insects - Bee; Honeybee, Buzz, Close Perspective » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/846433/
 - « Rodents - Eastern Gray Squirrel; Chatter, Close Perspective » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/852386/
 - « Horses - Snort; Distant » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/868302/
 - « House Cats - Hiss, Medium Perspective » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/874259/
@@ -1141,6 +1149,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Deep Monster Growl » par uagadugu : https://freesound.org/people/uagadugu/sounds/222523/
 - « rock hitting icy lake » par ultraaxvii : https://freesound.org/people/ultraaxvii/sounds/591152/
 - « Bamboo Whip Sound Effect » par UnderlinedDesigns : https://freesound.org/people/UnderlinedDesigns/sounds/191766/
+- « Glass Break » par unfa : https://freesound.org/people/unfa/sounds/221528/
 - « Firecracker Explosion » par unfa : https://freesound.org/people/unfa/sounds/609588/
 - « ECG real human heartbeat » par unfa : https://freesound.org/people/unfa/sounds/860298/
 - « ECG real human heartbeat » par unfa : https://freesound.org/people/unfa/sounds/860298/

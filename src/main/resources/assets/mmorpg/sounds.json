@@ -9891,5 +9891,122 @@
         "name": "mmorpg:ronceline/ambiance2"
       }
     ]
+  },
+  "libellame.bourdon": {
+    "subtitle": "subtitles.mmorpg.libellame.bourdon",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/bourdon1"
+      },
+      {
+        "name": "mmorpg:libellame/bourdon2"
+      },
+      {
+        "name": "mmorpg:libellame/bourdon3"
+      }
+    ]
+  },
+  "libellame.crisse": {
+    "subtitle": "subtitles.mmorpg.libellame.crisse",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/crisse1"
+      },
+      {
+        "name": "mmorpg:libellame/crisse2"
+      }
+    ]
+  },
+  "libellame.fonce": {
+    "subtitle": "subtitles.mmorpg.libellame.fonce",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/fonce"
+      }
+    ]
+  },
+  "libellame.tranche": {
+    "subtitle": "subtitles.mmorpg.libellame.tranche",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/tranche1"
+      },
+      {
+        "name": "mmorpg:libellame/tranche2"
+      }
+    ]
+  },
+  "libellame.vibre": {
+    "subtitle": "subtitles.mmorpg.libellame.vibre",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/vibre"
+      }
+    ]
+  },
+  "libellame.lames": {
+    "subtitle": "subtitles.mmorpg.libellame.lames",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/lames"
+      }
+    ]
+  },
+  "libellame.touche": {
+    "subtitle": "subtitles.mmorpg.libellame.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/touche1"
+      },
+      {
+        "name": "mmorpg:libellame/touche2"
+      }
+    ]
+  },
+  "libellame.pique": {
+    "subtitle": "subtitles.mmorpg.libellame.pique",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/pique"
+      }
+    ]
+  },
+  "libellame.impact": {
+    "subtitle": "subtitles.mmorpg.libellame.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/impact"
+      }
+    ]
+  },
+  "libellame.cri": {
+    "subtitle": "subtitles.mmorpg.libellame.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/cri1"
+      },
+      {
+        "name": "mmorpg:libellame/cri2"
+      }
+    ]
+  },
+  "libellame.mort": {
+    "subtitle": "subtitles.mmorpg.libellame.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/mort"
+      }
+    ]
+  },
+  "libellame.ambiance": {
+    "subtitle": "subtitles.mmorpg.libellame.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:libellame/ambiance1"
+      },
+      {
+        "name": "mmorpg:libellame/ambiance2"
+      }
+    ]
   }
 }

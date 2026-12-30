@@ -2067,5 +2067,19 @@
   "subtitles.mmorpg.ronceline.serre": "Brambles tighten",
   "subtitles.mmorpg.ronceline.cri": "The Bramble Dryad hisses",
   "subtitles.mmorpg.ronceline.mort": "The Bramble Dryad withers",
-  "subtitles.mmorpg.ronceline.ambiance": "The Bramble Dryad murmurs"
+  "subtitles.mmorpg.ronceline.ambiance": "The Bramble Dryad murmurs",
+  "entity.mmorpg.libellame": "Bladefly",
+  "item.mmorpg.libellame_spawn_egg": "Bladefly Spawn Egg",
+  "subtitles.mmorpg.libellame.bourdon": "Wings buzz",
+  "subtitles.mmorpg.libellame.crisse": "The Bladefly chitters",
+  "subtitles.mmorpg.libellame.fonce": "The Bladefly darts",
+  "subtitles.mmorpg.libellame.tranche": "Wings slice",
+  "subtitles.mmorpg.libellame.vibre": "Wings vibrate",
+  "subtitles.mmorpg.libellame.lames": "Blades whirl",
+  "subtitles.mmorpg.libellame.touche": "A blade shard hits",
+  "subtitles.mmorpg.libellame.pique": "The Bladefly dives",
+  "subtitles.mmorpg.libellame.impact": "The stinger strikes the ground",
+  "subtitles.mmorpg.libellame.cri": "The Bladefly screeches",
+  "subtitles.mmorpg.libellame.mort": "The Bladefly's wings shatter",
+  "subtitles.mmorpg.libellame.ambiance": "A buzzing"
 }

@@ -2067,5 +2067,19 @@
   "subtitles.mmorpg.ronceline.serre": "Les ronces enserrent",
   "subtitles.mmorpg.ronceline.cri": "La Ronceline siffle",
   "subtitles.mmorpg.ronceline.mort": "La Ronceline se fane",
-  "subtitles.mmorpg.ronceline.ambiance": "La Ronceline fredonne"
+  "subtitles.mmorpg.ronceline.ambiance": "La Ronceline fredonne",
+  "entity.mmorpg.libellame": "Libellame",
+  "item.mmorpg.libellame_spawn_egg": "Œuf d'apparition de Libellame",
+  "subtitles.mmorpg.libellame.bourdon": "Des ailes bourdonnent",
+  "subtitles.mmorpg.libellame.crisse": "La Libellame crisse",
+  "subtitles.mmorpg.libellame.fonce": "La Libellame fonce",
+  "subtitles.mmorpg.libellame.tranche": "Des ailes tranchent",
+  "subtitles.mmorpg.libellame.vibre": "Des ailes vibrent",
+  "subtitles.mmorpg.libellame.lames": "Des lames tournoient",
+  "subtitles.mmorpg.libellame.touche": "Un eclat de lame frappe",
+  "subtitles.mmorpg.libellame.pique": "La Libellame pique",
+  "subtitles.mmorpg.libellame.impact": "Le dard frappe le sol",
+  "subtitles.mmorpg.libellame.cri": "La Libellame grince",
+  "subtitles.mmorpg.libellame.mort": "Les ailes de la Libellame se brisent",
+  "subtitles.mmorpg.libellame.ambiance": "Un bourdonnement"
 }

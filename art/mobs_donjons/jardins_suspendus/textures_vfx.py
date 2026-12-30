@@ -389,6 +389,88 @@ def sillage():
     save_add(out, 'sillage.png')
 
 
+ORCHI = [(150, 100, 128), (198, 154, 178), (226, 191, 210), (244, 223, 234), (252, 240, 246), (255, 250, 253)]
+FUCH = [(106, 20, 64), (154, 34, 94), (200, 56, 126), (232, 98, 162), (248, 156, 200)]
+
+
+def _petal(img, cx, cy, ang, ln, wd, rnd, spots=True):
+    """Petale d'orchidee : ovale arrondi nacre, nervures roses en eventail depuis la base, bord rose, points fuchsia."""
+    h, w = img.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = (xx - cx) * np.cos(ang) + (yy - cy) * np.sin(ang)
+    v = -(xx - cx) * np.sin(ang) + (yy - cy) * np.cos(ang)
+    t = np.clip((u + ln) / (2 * ln), 0, 1)
+    prof = np.sqrt(np.clip(t, 0, 1)) * np.sqrt(np.clip(1.05 - t, 0, 1)) * 1.9
+    m = (np.abs(u) < ln) & (np.abs(v) < wd * prof)
+    edge = m & (np.abs(v) > wd * prof - 1.2)
+    vein = m & (np.abs(np.sin(np.arctan2(v, u + ln) * 9)) < 0.18)
+    img[m, :3] = pal_idx(ORCHI, 3.4 + t[m] * 1.5)
+    img[vein, :3] = ORCHI[2]
+    img[edge, :3] = ORCHI[2]
+    img[m, 3] = 255
+    if spots:
+        for _ in range(3):
+            k = rnd.integers(m.sum())
+            yy0, xx0 = np.nonzero(m)
+            img[yy0[k], xx0[k], :3] = FUCH[rnd.integers(2, 4)]
+
+
+def petales():
+    """Petales d'orchidee (4 images de 32 x 32 en bande, translucide) : un, deux, un petale courbe, un bouton rose."""
+    n, f = 32, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    rnd = np.random.default_rng(1201)
+    for k in range(f):
+        img = np.zeros((n, n, 4), np.float32)
+        if k == 0:
+            _petal(img, 15.5, 15.5, 0.5, 13, 7, rnd)
+        elif k == 1:
+            _petal(img, 12, 14, -0.6, 10, 5.5, rnd)
+            _petal(img, 19, 18, 1.0, 10, 5.5, rnd)
+        elif k == 2:
+            _petal(img, 15.5, 15.5, 1.9, 12, 5, rnd)
+        else:
+            _petal(img, 15.5, 15.5, 1.2, 9, 8, rnd, spots=False)
+            img[13:18, 14:18, :3] = FUCH[3]
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'petales.png')
+
+
+def faux():
+    """Coup de faux (128 x 64, additif) : croissant rose nacre au bord vif, traine fuchsia qui s'effiloche."""
+    w, h = 128, 64
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    cx, cy = 63.5, 70.0
+    r = np.hypot(x - cx, y - cy) / 62.0
+    ang = np.arctan2(y - cy, x - cx)
+    u = np.clip((ang + np.pi * 0.95) / (np.pi * 0.9), 0, 1)
+    band = np.clip(1 - np.abs(r - 0.82) / (0.03 + 0.09 * u), 0, 1) ** 1.3
+    nz = noise(w, h, 8, 1211, 3)
+    v = band * np.clip(u * 1.3, 0, 1) * (0.7 + 0.3 * nz) * (y < 62)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(ORCHI, 1 + v * 4.9) * (0.4 + 0.6 * u[..., None]) + pal_idx(FUCH, 1 + v * 3.9) * (0.6 - 0.6 * u[..., None])
+    out[..., 3] = np.clip(v * 1.3, 0, 1) * 255
+    save_add(out, 'faux.png')
+
+
+def fleur():
+    """Orchidee au sol (256 x 256, translucide) : cinq grands petales nacres en etoile et un labelle fuchsia, coeur dore."""
+    n = 256
+    img = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(1221)
+    for k in range(5):
+        a = k / 5 * 2 * np.pi - np.pi / 2
+        _petal(img, 128 + np.cos(a) * 62, 128 + np.sin(a) * 62, a, 62, 36, rnd)
+    r, a = polar(n)
+    lab = (r < 0.34) & (np.sin(a) > -0.3)
+    img[lab, :3] = pal_idx(FUCH, 1.5 + (0.34 - r[lab]) * 8)
+    img[lab, 3] = 255
+    core = r < 0.12
+    img[core, :3] = (246, 224, 96)
+    img[core, 3] = 255
+    save(img, 'fleur.png')
+
+
 def oeufs():
     markt = [(x, y, (63, 118, 49)) for x in range(4, 12) for y in range(2, 9) if (x - 7.5) ** 2 + (y - 5.5) ** 2 < 13] + [(6, 5, (255, 192, 74)), (9, 5, (255, 192, 74))]
     markt += [(x, y, (167, 90, 41)) for x in range(5, 11) for y in (10, 11)] + [(5, 1, (207, 52, 72)), (8, 1, (207, 52, 72)), (10, 2, (207, 52, 72))]
@@ -399,6 +481,9 @@ def oeufs():
     markl = [(x, 7, (36, 104, 140)) for x in range(3, 14)] + [(x, 8, (36, 104, 140)) for x in range(5, 12)] + [(13, 6, (90, 212, 200)), (14, 6, (90, 212, 200))]
     markl += [(x, 5, (220, 236, 238)) for x in range(4, 11)] + [(x, 10, (220, 236, 238)) for x in range(4, 11)] + [(7, 7, (244, 212, 90)), (10, 7, (244, 212, 90))]
     oeuf('libellame', [(12, 50, 80), (26, 76, 112), (42, 127, 92), (70, 160, 112)], [(90, 212, 200), (244, 212, 90), (220, 236, 238)], markl)
+    markm = [(x, 9, (252, 240, 246)) for x in range(3, 13)] + [(x, 10, (226, 191, 210)) for x in range(4, 12)] + [(7, y, (252, 240, 246)) for y in range(3, 9)]
+    markm += [(6, 2, (232, 98, 162)), (8, 2, (232, 98, 162)), (5, 4, (130, 180, 76)), (9, 4, (130, 180, 76)), (4, 5, (130, 180, 76)), (10, 5, (130, 180, 76))]
+    oeuf('mantaflore', [(198, 154, 178), (226, 191, 210), (244, 223, 234), (252, 240, 246)], [(232, 98, 162), (130, 180, 76), (246, 224, 96)], markm)
     oeuf('topiaire', [(24, 52, 24), (34, 72, 31), (47, 94, 39), (63, 118, 49)], [(167, 90, 41), (207, 52, 72), (235, 152, 192)], markt)
 
 
@@ -416,5 +501,8 @@ if __name__ == '__main__':
     entrave()
     lame()
     sillage()
+    petales()
+    faux()
+    fleur()
     oeufs()
     print('textures jardins_vfx ecrites')

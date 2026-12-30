@@ -60,6 +60,29 @@ public final class JardinsMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_DEATH = sound("ronceline.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_AMBIENT = sound("ronceline.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Libellame
+    public static final DeferredHolder<EntityType<?>, EntityType<LibellameEntity>> LIBELLAME = mob("libellame", LibellameEntity::new, 1.3F, 0.8F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 70)
+                    .add(Attributes.MOVEMENT_SPEED, 0.32)
+                    .add(Attributes.FLYING_SPEED, 0.5)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
+                    .add(Attributes.FOLLOW_RANGE, 32)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_BUZZ = sound("libellame.bourdon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_CHITTER = sound("libellame.crisse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_DART = sound("libellame.fonce");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_SLICE = sound("libellame.tranche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_VIBRATE = sound("libellame.vibre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_BLADES = sound("libellame.lames");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_HIT = sound("libellame.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_DIVE = sound("libellame.pique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_IMPACT = sound("libellame.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_HURT = sound("libellame.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_DEATH = sound("libellame.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_LIB_AMBIENT = sound("libellame.ambiance");
+
     private JardinsMobs() {
     }
 

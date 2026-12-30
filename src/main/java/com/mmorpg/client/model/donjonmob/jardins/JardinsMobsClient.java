@@ -9,6 +9,8 @@ import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.MobHazard;
 import com.mmorpg.entity.donjonmob.jardins.JardinsMobs;
+import com.mmorpg.entity.donjonmob.jardins.LibellameAnims;
+import com.mmorpg.entity.donjonmob.jardins.LibellameEntity;
 import com.mmorpg.entity.donjonmob.jardins.RoncelineAnims;
 import com.mmorpg.entity.donjonmob.jardins.RoncelineEntity;
 import com.mmorpg.entity.donjonmob.jardins.TopiaireAnims;
@@ -28,7 +30,7 @@ import java.util.Random;
 public final class JardinsMobsClient {
     private static final Identifier FEUILLES = tex("feuilles"), HAIES = tex("haies"), TERRE = tex("terre"), COUPE = tex("coupe"),
             TOURBILLON = tex("tourbillon"), ECLAT = tex("eclat"), RONCES = tex("ronces"), EPINE = tex("epine"), FOUET = tex("fouet"),
-            ENTRAVE = tex("entrave");
+            ENTRAVE = tex("entrave"), LAME = tex("lame"), SILLAGE = tex("sillage");
 
     private JardinsMobsClient() {
     }
@@ -56,11 +58,23 @@ public final class JardinsMobsClient {
         MobFxStyles.hazard(RoncelineEntity.STYLE_ENTRAVE, JardinsMobsClient::brambleSnare);
         MobFxStyles.hazard(RoncelineEntity.STYLE_APPEL, JardinsMobsClient::groundCall);
         MobFxStyles.hazard(RoncelineEntity.STYLE_FANE, JardinsMobsClient::witherFall);
+        event.registerEntityRenderer(JardinsMobs.LIBELLAME.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(LibellameModel.LAYER), LibellameModel.animations(), LibellameAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "libellame", LibellameAnims.COUNT, 0.45F, LibellameEntity.RENDER_SCALE));
+        MobFxStyles.hazard(LibellameEntity.STYLE_SILLAGE, JardinsMobsClient::wingWake);
+        MobFxStyles.hazard(LibellameEntity.STYLE_ENTAILLE, JardinsMobsClient::bladeCut);
+        MobFxStyles.hazard(LibellameEntity.STYLE_VIBRE, JardinsMobsClient::wingHum);
+        MobFxStyles.shot(LibellameEntity.STYLE_LAME, JardinsMobsClient::bladeShard);
+        MobFxStyles.hazard(LibellameEntity.STYLE_TOUCHE, JardinsMobsClient::shardHit);
+        MobFxStyles.hazard(LibellameEntity.STYLE_PIQUE, JardinsMobsClient::stingDive);
+        MobFxStyles.hazard(LibellameEntity.STYLE_BRIS, JardinsMobsClient::wingShatter);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TopiaireModel.LAYER, TopiaireModel::createBodyLayer);
         event.registerLayerDefinition(RoncelineModel.LAYER, RoncelineModel::createBodyLayer);
+        event.registerLayerDefinition(LibellameModel.LAYER, LibellameModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -363,6 +377,163 @@ public final class JardinsMobsClient {
                 int tint = i % 3 == 0 ? 0xFFFFFF : 0xD8A860;
                 frame4(b, p, cam, Mth.cos(a) * r + sway, y, Mth.sin(a) * r, 0.14F + rnd.nextFloat() * 0.06F, rnd.nextInt(3), t * 0.12F + i, FxDraw.colA(tint, fade));
             }
+        });
+    }
+
+
+    // ------------------------------------------------------------------------------------------ peintres : Libellame
+
+    /** Sillage de la fauche : deux traits d'air turquoise au bout des ailes, qui s'etirent derriere elle et s'effacent. */
+    private static void wingWake(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        out.submitCustomGeometry(ps, FxDraw.additive(SILLAGE), (p, b) -> {
+            for (int sx = -1; sx <= 1; sx += 2) {
+                Vector3f tip = new Vector3f(right).mul(sx * 0.95F);
+                Vector3f tail = new Vector3f(tip).sub(new Vector3f(fwd).mul(1.6F + 0.15F * t));
+                strip(b, p, cam, tail, tip, 0.07F, FxDraw.col(0xFFFFFF, 0.9F * k * k));
+            }
+            strip(b, p, cam, new Vector3f(fwd).mul(-1.3F), new Vector3f(fwd).mul(0.2F), 0.18F, FxDraw.col(JardinsMobs.EAU, 0.4F * k * k));
+        });
+    }
+
+    /** Entaille : deux traits d'acier croises sur la cible, eclair blanc-turquoise. */
+    private static void bladeCut(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), g = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F));
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        out.submitCustomGeometry(ps, FxDraw.additive(SILLAGE), (p, b) -> {
+            for (int n = 0; n < 2; n++) {
+                float tilt = n == 0 ? 0.55F : -0.55F, L = 0.9F * g;
+                Vector3f d = new Vector3f(fwd).add(0, tilt, 0).normalize(L);
+                strip(b, p, cam, new Vector3f(d).negate(), d, 0.09F, FxDraw.col(0xFFFFFF, k));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F + 0.4F * g, s.seed, FxDraw.col(0xFFFFFF, 0.8F * k));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F + 0.3F * g, -s.seed, FxDraw.col(JardinsMobs.EAU, 0.6F * k));
+        });
+    }
+
+    /** Vibration des ailes : halo d'ailes floues qui palpite autour d'elle, de plus en plus vite, et etincelles d'acier. */
+    private static void wingHum(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, on = Mth.clamp(t / 4.0F, 0.0F, 1.0F), off = Mth.clamp((s.life - t) / 3.0F, 0.0F, 1.0F), k = on * off;
+        float yaw = s.yaw * Mth.DEG_TO_RAD, R = s.radius;
+        Vector3f right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw)), fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float flick = 0.6F + 0.4F * Mth.sin(t * (2.0F + t * 0.25F));
+            for (int sx = -1; sx <= 1; sx += 2) {
+                for (int n = 0; n < 3; n++) {
+                    float a = (n - 1) * 0.5F + 0.3F * Mth.sin(t * 3.1F + n + sx);
+                    Vector3f d = new Vector3f(right).mul(sx * Mth.cos(a)).add(0, Mth.sin(a), 0).mul(R * 0.6F);
+                    FxDraw.billboard(b, p, cam, d.x, d.y, d.z, R * 0.55F, t + n, FxDraw.col(JardinsMobs.EAU, 0.3F * k * flick));
+                }
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            float ph = (t * 0.35F) % 1.0F;
+            FxDraw.ground(b, p, 0, -0.1F, 0, R * (0.6F + 0.8F * ph), s.seed, FxDraw.col(JardinsMobs.EAU, 0.6F * k * (1.0F - ph)));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            Random rnd = new Random(s.seed * 191L + (long) t);
+            for (int i = 0; i < 3; i++) {
+                float sx = rnd.nextBoolean() ? 1 : -1, r = R * (0.4F + rnd.nextFloat() * 0.6F);
+                FxDraw.billboard(b, p, cam, right.x * sx * r - fwd.x * 0.2F, (rnd.nextFloat() - 0.3F) * 0.5F, right.z * sx * r - fwd.z * 0.2F,
+                        0.15F + rnd.nextFloat() * 0.15F, rnd.nextFloat() * 6, FxDraw.col(0xFFFFFF, 0.8F * k));
+            }
+        });
+    }
+
+    /** Eclat de lame : fragment d'aile qui tournoie sur lui-meme, lueur turquoise et petite traine. */
+    private static void bladeShard(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F, 0, FxDraw.col(JardinsMobs.EAU, 0.45F));
+            for (int i = 0; i < Math.min(6, s.trail.size()); i++) {
+                Vector3f q = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, q.x, q.y, q.z, 0.3F - i * 0.04F, 0, FxDraw.col(JardinsMobs.EAU, 0.35F * (1.0F - i / 6.0F)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(LAME), (p, b) -> frame4(b, p, cam, 0, 0, 0, 0.42F, s.seed & 3, s.age * 0.9F, 0xFFFFFFFF));
+    }
+
+    /** Eclat qui touche : etincelle blanche et anneau turquoise. */
+    private static void shardHit(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), g = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.3F + 0.6F * g, s.seed, FxDraw.col(0xFFFFFF, 0.9F * k)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.2F + 0.7F * g, 0, FxDraw.col(JardinsMobs.EAU, 0.7F * k)));
+    }
+
+    /**
+     * Pique : un cercle turquoise se resserre sur la cible avec une mire (annonce) ; a l'impact, etoile de fissures, onde
+     * turquoise, mottes et feuilles soufflees.
+     */
+    private static void stingDive(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, R = s.radius, u = t - d;
+        float pre = Mth.clamp(t / d, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            if (u < 0) {
+                float pulse = 0.6F + 0.4F * Mth.sin(t * 1.6F);
+                FxDraw.ground(b, p, 0, 0.06F, 0, R * (1.6F - 0.6F * pre), s.seed, FxDraw.col(JardinsMobs.EAU, 0.7F * pre * pulse));
+                FxDraw.ground(b, p, 0, 0.07F, 0, R * 0.35F, -s.seed, FxDraw.col(0xFFFFFF, 0.5F * pre));
+            } else {
+                float g = FxDraw.ease(Mth.clamp(u / 7.0F, 0.0F, 1.0F)), k = Mth.clamp(1.0F - u / 10.0F, 0.0F, 1.0F);
+                FxDraw.ground(b, p, 0, 0.08F, 0, R * (0.5F + 1.3F * g), s.seed, FxDraw.col(JardinsMobs.EAU, 0.85F * k));
+                FxDraw.ground(b, p, 0, 0.09F, 0, R * (0.3F + 0.8F * g), -s.seed, FxDraw.col(0xFFFFFF, 0.6F * k));
+            }
+        });
+        if (u < 0) {
+            out.submitCustomGeometry(ps, FxDraw.additive(SILLAGE), (p, b) -> {
+                for (int n = 0; n < 4; n++) {
+                    float a = n * Mth.HALF_PI + t * 0.05F, r0 = R * (1.05F - 0.25F * pre), r1 = r0 + 0.45F;
+                    strip(b, p, cam, new Vector3f(Mth.cos(a) * r1, 0.08F, Mth.sin(a) * r1), new Vector3f(Mth.cos(a) * r0, 0.08F, Mth.sin(a) * r0), 0.05F,
+                            FxDraw.col(0xFFFFFF, 0.7F * pre));
+                }
+            });
+            return;
+        }
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            float k = Mth.clamp(1.0F - u / 6.0F, 0.0F, 1.0F);
+            FxDraw.ground(b, p, 0, 0.1F, 0, R * 1.1F, s.seed, FxDraw.col(0xFFFFFF, 0.9F * k));
+            FxDraw.billboard(b, p, cam, 0, 0.4F, 0, 0.8F + 0.5F * (1 - k), s.seed, FxDraw.col(JardinsMobs.EAU, 0.8F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(TERRE), (p, b) -> {
+            if (u > 10) return;
+            float k = 1.0F - u / 10.0F;
+            Random rnd = new Random(s.seed * 193L);
+            for (int i = 0; i < 6; i++) {
+                float a = i / 6.0F * Mth.TWO_PI + rnd.nextFloat() * 0.5F, r = 0.3F + 0.09F * u;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.15F + 0.06F * u - 0.006F * u * u, Mth.sin(a) * r, 0.4F + 0.04F * u, i & 3, a, FxDraw.colA(0xFFFFFF, 0.85F * k * k));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FEUILLES), (p, b) -> {
+            Random rnd = new Random(s.seed * 197L);
+            for (int i = 0; i < 10; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.06F + rnd.nextFloat() * 0.06F, vy = 0.1F + rnd.nextFloat() * 0.1F;
+                float y = 0.1F + vy * u - 0.01F * u * u;
+                if (y < 0) continue;
+                frame4(b, p, cam, Mth.cos(a) * sp * u, y, Mth.sin(a) * sp * u, 0.14F, rnd.nextInt(3), u * 0.4F + i, 0xFFFFFFFF);
+            }
+        });
+    }
+
+    /** Mort : les ailes se brisent, eclats d'acier qui tombent en tournoyant et luisent. */
+    private static void wingShatter(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(LAME), (p, b) -> {
+            Random rnd = new Random(s.seed * 199L);
+            for (int i = 0; i < 12; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.03F + rnd.nextFloat() * 0.05F, vy = 0.06F + rnd.nextFloat() * 0.08F;
+                float y = Math.max(-0.55F, vy * t - 0.008F * t * t);
+                frame4(b, p, cam, Mth.cos(a) * sp * t, y, Mth.sin(a) * sp * t, 0.18F + rnd.nextFloat() * 0.12F, rnd.nextInt(4),
+                        y > -0.55F ? t * (0.4F + rnd.nextFloat() * 0.4F) : i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> {
+            float k = Mth.clamp(1.0F - t / 8.0F, 0.0F, 1.0F);
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.6F + 0.8F * (1 - k), s.seed, FxDraw.col(JardinsMobs.EAU, 0.8F * k));
         });
     }
 }

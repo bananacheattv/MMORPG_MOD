@@ -156,5 +156,9 @@ public final class DungeonMobConfigs {
         drop(rcl, "defense_ronce", 0.35, 1, 2);
         drop(rcl, "piece_or", 0.85, 3, 8);
         drop(rcl, "pierre_amelioration", 0.08, 1, 1);
+
+        MobConfig lbl = mob(m, "libellame", "Libellame", 25, Role.RAPIDE, 0.25);
+        drop(lbl, "piece_or", 0.85, 3, 8);
+        drop(lbl, "pierre_amelioration", 0.08, 1, 1);
     }
 }

@@ -309,3 +309,69 @@ OEIL = Mat(P_OEIL, level=0.6, noise=0.1, decos=[facettes])
 PATTE = Mat(P_PATTE, level=0.5, noise=0.2, scale=1, grad=0.2, rim=0.2)
 OR = Mat(P_OR, level=0.6, noise=0.15, scale=1, grad=0.2, up=0.2, rim=0.2)
 DARD = Mat(pal('#3c4248', '#58606a', '#7c8692', '#a8b2bc', '#d2dae2', '#f0f6fa'), level=0.65, noise=0.1, scale=1, grad=0.3, up=0.3, rim=0.3)
+
+
+# ------------------------------------------------------------------------------------------------ Mantaflore
+# Mante orchidee : tout le corps imite une fleur d'orchidee. Blanc nacre lave de rose, nervures roses, bords des petales
+# fuchsia, lobes des cuisses en petales, yeux coniques roses a pupille sombre, faux epineuses vert tendre a pointes roses.
+P_ORCHIDEE = pal('#6a4458', '#9a7088', '#c69ab2', '#e2bfd2', '#f4dfea', '#fcf0f6', '#fffafd')
+P_FUCHSIA = pal('#3e0a26', '#6a1440', '#9a225e', '#c8387e', '#e862a2', '#f89cc8')
+P_TIGE = pal('#1e3410', '#2e5018', '#447024', '#5e9234', '#82b44c', '#b0d878')
+P_POLLEN = pal('#6a5208', '#a88a14', '#dcbc2a', '#f6e060', '#fff4a8')
+
+
+def nervures_petale(f):
+    """Petale d'orchidee : nervures roses qui partent de la base en eventail, bord fuchsia, coeur nacre."""
+    r = f.rng
+    for x in range(f.w):
+        for y in range(f.h):
+            if (x * 3 + y) % 5 == 0 and r.random() < 0.7:
+                f.px(x, y, P_ORCHIDEE[3])
+    if f.side:
+        for x in range(f.w):
+            if (x + f.h) % 3:
+                f.px(x, 0, P_ORCHIDEE[3])
+    else:
+        for x in range(f.w):
+            f.px(x, 0, P_ORCHIDEE[3])
+            f.px(x, f.h - 1, P_ORCHIDEE[3])
+        for y in range(f.h):
+            f.px(0, y, P_ORCHIDEE[3])
+            f.px(f.w - 1, y, P_ORCHIDEE[3])
+        for _ in range(max(1, f.w * f.h // 14)):
+            f.px(r.randrange(f.w), r.randrange(f.h), P_FUCHSIA[4])
+
+
+def taches_pollen(f):
+    """Ventre de la mante : quelques points de pollen dores (le coeur de la fleur)."""
+    r = f.rng
+    if f.name not in ('up', 'down'):
+        return
+    for _ in range(max(1, f.w * f.h // 10)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_POLLEN[r.choice((2, 3, 4))], glow=r.random() < 0.3)
+
+
+def yeux_mante(f):
+    """Oeil conique de mante : rose nacre, pupille sombre (pseudopupille) au centre, reflet."""
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_ORCHIDEE[4] if (x + y) % 2 else P_ORCHIDEE[5])
+    f.px(f.w // 2, f.h // 2, P_FUCHSIA[1])
+    if f.w > 1:
+        f.px(0, 0, P_ORCHIDEE[6])
+
+
+def epines_faux(f):
+    """Faux de la mante : rangee d'epines roses sur l'arete interieure."""
+    for x in range(f.w):
+        if x % 2 == 0:
+            f.px(x, f.h - 1, P_FUCHSIA[4])
+
+
+PETALE = Mat(P_ORCHIDEE, level=0.74, noise=0.12, scale=1, grad=0.3, up=0.2, down=-0.25, rim=0.1, decos=[nervures_petale])
+NACRE = Mat(P_ORCHIDEE, level=0.72, noise=0.1, scale=1, grad=0.25, up=0.2, down=-0.3, rim=0.1)
+VENTRE_FLEUR = Mat(P_ORCHIDEE, level=0.6, noise=0.15, scale=1, grad=0.2, decos=[taches_pollen])
+OEIL_MANTE = Mat(P_ORCHIDEE, level=0.7, noise=0.05, decos=[yeux_mante])
+FAUX = Mat(P_TIGE, level=0.6, noise=0.15, scale=1, grad=0.3, up=0.2, rim=0.2, decos=[epines_faux])
+FUCHSIA = Mat(P_FUCHSIA, level=0.6, noise=0.1, scale=1, grad=0.2, rim=0.1)
+POLLEN = Mat(P_POLLEN, level=0.7, noise=0.1, glow=True)

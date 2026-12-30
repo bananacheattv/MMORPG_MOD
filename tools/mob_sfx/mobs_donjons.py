@@ -1824,8 +1824,101 @@ def ronceline(rng):
     write(m, 'ambiance2', layer((0, gj('sigh', 491813, 0.6, 0.6, 4.0, 0.03, 0.3), 0), (0.15, gj('vine', 635053, 0.5, 0.8, -1.0, 0.05, 0.3), -8)), 'ambiance')
 
 
+def libellame(rng):
+    m = 'libellame'
+    # bourdon (3) : battement d'ailes grave de grosse libellule
+    for k, (sid, t, st) in enumerate(((846433, 0.3, -1.5), (846433, 1.4, -0.5), (846433, 1.9, -1.0))):
+        write(m, f'bourdon{k + 1}', layer((0, gj('buzz', sid, t, 0.7, st, 0.05, 0.25), 0)), 'ambiance')
+
+    # crisse (2) : cliquetis sec de mandibules et d'ailes
+    write(m, 'crisse1', layer((0, gj('dragonfly', 570203, 0.4, 0.5, 3.0, 0.01, 0.15), 0), (0.05, gj('buzz', 390733, 0.0, 0.4, 2.0, 0.02, 0.15), -8)), 'voix')
+    write(m, 'crisse2', layer((0, gj('dragonfly', 570203, 0.4, 0.45, 6.0, 0.01, 0.15), 0)), 'voix')
+
+    # fonce : elle part d'un trait, l'air siffle dans les ailes
+    write(m, 'fonce', layer((0, swish(0, 0.45, 0.0), 0), (0.0, gj('buzz', 642010, 2.1, 0.5, 1.0, 0.02, 0.2), -3)), 'attaque')
+
+    # tranche (2) : les ailes-lames entaillent
+    write(m, 'tranche1', layer((0, gj('shing', 107589, 0.2, 0.45, 0.0, 0.002, 0.2), 0), (0.0, swish(0, 0.3, 3.0), -6)), 'attaque')
+    write(m, 'tranche2', layer((0, gj('shing', 468695, 0.1, 0.45, 1.0, 0.002, 0.2), 0), (0.0, swish(1, 0.3, 3.0), -6)), 'attaque')
+
+    # vibre : bourdonnement qui monte et s'emballe
+    write(m, 'vibre', layer((0, gj('buzz', 642010, 2.1, 0.9, 3.0, 0.15, 0.2), 0), (0.1, gj('buzz', 846433, 1.4, 0.8, 5.0, 0.15, 0.2), -4)), 'attaque')
+
+    # lames : les eclats s'arrachent et tournoient
+    write(m, 'lames', layer((0, gj('shing', 276872, 0.3, 0.6, 2.0, 0.002, 0.3), 0), (0.0, swish(1, 0.4, 2.0), -5),
+                            (0.08, gj('glass', 825803, 0.5, 0.4, 3.0, 0.005, 0.2), -10)), 'attaque')
+
+    # touche (2) : un eclat se plante
+    write(m, 'touche1', layer((0, gj('clink', 489767, 0.5, 0.35, 0.0, 0.002, 0.15), 0)), 'impact')
+    write(m, 'touche2', layer((0, gj('clink', 682152, 0.4, 0.35, 2.0, 0.002, 0.15), 0)), 'impact')
+
+    # pique : elle tombe, l'air hurle
+    write(m, 'pique', layer((0, deep_whoosh(0.7, 0.0), 0), (0.0, gj('buzz', 846433, 0.3, 0.6, -1.5, 0.02, 0.2), -6)), 'attaque')
+
+    # impact : le dard frappe le sol
+    write(m, 'impact', layer((0, dirt_hit(0.27, 0.45, 0.0), 0), (0.0, gj('clink', 682152, 0.4, 0.4, -3.0, 0.002, 0.2), -4), (0.02, rustle(0.66, 0.4, 0.0), -8)), 'impact')
+
+    # cri (2) : grincement aigu
+    write(m, 'cri1', layer((0, gj('dragonfly', 570203, 0.4, 0.4, 8.0, 0.005, 0.15), 0), (0.0, gj('shing', 468695, 0.4, 0.3, 4.0, 0.002, 0.15), -12)), 'voix')
+    write(m, 'cri2', layer((0, gj('dragonfly', 570203, 0.45, 0.4, 7.0, 0.005, 0.15), 0), (0.0, gj('buzz', 390733, 0.0, 0.4, 3.0, 0.005, 0.15), -8)), 'voix')
+
+    # mort : les ailes se brisent, le bourdonnement retombe
+    write(m, 'mort', layer((0, gj('glass', 221528, 0.1, 1.0, 2.0, 0.002, 0.4), 0), (0.0, gj('buzz', 846433, 1.9, 0.8, -3.0, 0.02, 0.4), -8)), 'mort')
+
+    # ambiance (2) : bourdonnement lointain
+    write(m, 'ambiance1', layer((0, gj('buzz', 443059, 2.3, 1.0, -1.0, 0.1, 0.4), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gj('buzz', 846433, 1.4, 1.0, -2.0, 0.1, 0.4), 0)), 'ambiance')
+
+
+def mantaflore(rng):
+    m = 'mantaflore'
+    # pas (4) : pointes de pattes fines qui tapotent
+    for k, (t, st) in enumerate(((0.1, 2.0), (0.47, 1.0), (0.69, 2.5), (0.95, 1.5))):
+        write(m, f'pas{k + 1}', layer((0, g('tap', 431535, t, 0.25, st, 0.002, 0.08), 0)), 'pas')
+
+    # cliquette (3) : cliquetis sec de mante, froissement de petales
+    write(m, 'cliquette1', layer((0, g('click', 467700, 0.28, 0.4, 2.0, 0.005, 0.12), 0), (0.05, gj('bush', 106114, 1.3, 0.3, 3.0, 0.02, 0.15), -10)), 'voix')
+    write(m, 'cliquette2', layer((0, g('click', 467700, 0.86, 0.4, 3.0, 0.005, 0.12), 0)), 'voix')
+    write(m, 'cliquette3', layer((0, g('click', 467700, 1.2, 0.45, 1.5, 0.005, 0.12), 0), (0.1, gj('dragonfly', 570203, 0.4, 0.3, 4.0), -10)), 'voix')
+
+    # deplie : les faux se deplient en raclant
+    write(m, 'deplie', layer((0, g('click', 467700, 0.6, 0.35, 0.0, 0.002, 0.1), 0), (0.05, gj('shing', 466216, 0.1, 0.4, 2.0, 0.002, 0.2), -10)), 'attaque')
+
+    # faux (2) : la faux fend l'air
+    write(m, 'faux1', layer((0, swipe(2.0, 0.4), 0), (0.02, gj('shing', 107589, 0.2, 0.35, 4.0, 0.002, 0.15), -10)), 'attaque')
+    write(m, 'faux2', layer((0, swipe(3.5, 0.4), 0), (0.02, gj('shing', 468695, 0.1, 0.35, 5.0, 0.002, 0.15), -10)), 'attaque')
+
+    # touche : les faux entaillent
+    write(m, 'touche', layer((0, g('crunch', 528962, 0.02, 0.35, 2.0, 0.001, 0.1), 0), (0.0, gj('bush', 327894, 0.0, 0.35, 2.0), -6)), 'attaque')
+
+    # eclot : la fleur s'ouvre d'un coup, souffle et froissement de petales
+    write(m, 'eclot', layer((0, gj('leaves', 459999, 0.0, 0.9, 2.0, 0.02, 0.3), 0), (0.0, deep_whoosh(0.8, 3.0), -6), (0.05, gj('bush', 764900, 0.5, 0.8, 2.0, 0.02, 0.3), -4)), 'attaque')
+
+    # petale (3) : un petale tranchant se plante
+    for k, st in enumerate((3.0, 5.0, 4.0)):
+        write(m, f'petale{k + 1}', layer((0, gj('shing', 107589, 0.2, 0.25, st + 2, 0.002, 0.1), -4), (0.0, gj('dart', 205938, 0.1, 0.25, st, 0.002, 0.1), 0)), 'impact')
+
+    # bond : detente des pattes
+    write(m, 'bond', layer((0, g('tap', 431535, 0.35, 0.35, 0.0), 0), (0.0, swipe(1.0, 0.45), -4), (0.0, gj('bush', 560261, 1.9, 0.4, 2.0, 0.02, 0.2), -8)), 'attaque')
+
+    # saisit : les faux claquent sur la proie
+    write(m, 'saisit', layer((0, g('crunch', 816237, 0.02, 0.35, 1.0, 0.001, 0.1), 0), (0.0, gj('scissors', 669297, 0.6, 0.3, 0.0, 0.002, 0.1), -4)), 'attaque')
+
+    # cri (2) : stridulation aigue
+    write(m, 'cri1', layer((0, g('shiss', 485952, 0.03, 0.45, 6.0, 0.005, 0.15), 0), (0.0, g('click', 467700, 0.28, 0.3, 4.0), -8)), 'voix')
+    write(m, 'cri2', layer((0, g('screech', 502211, 0.02, 0.35, 2.0, 0.005, 0.15), 0)), 'voix')
+
+    # mort : stridulation qui s'eteint, petales qui tombent
+    write(m, 'mort', layer((0, g('shiss', 146963, 0.23, 0.9, 4.0, 0.02, 0.4), 0), (0.5, gj('bush', 106114, 1.3, 0.8, 0.0, 0.02, 0.4), -6),
+                           (0.8, g('tap', 406662, 0.51, 0.4, 0.0), -8)), 'mort')
+
+    # ambiance (2) : petales dans le vent, cliquetis lointain
+    write(m, 'ambiance1', layer((0, gj('bush', 764900, 0.5, 1.0, 3.0, 0.1, 0.4), 0), (0.3, g('click', 467700, 2.5, 0.5, 2.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gj('vine', 364712, 0.0, 1.0, 2.0, 0.1, 0.4), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore}
