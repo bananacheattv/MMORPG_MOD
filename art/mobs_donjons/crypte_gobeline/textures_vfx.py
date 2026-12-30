@@ -423,6 +423,64 @@ def goutte_cire():
     save(out, 'goutte_cire.png')
 
 
+# ---------------------------------------------------------------------------------------------- Malletier
+OR = [(74, 48, 8), (122, 82, 16), (168, 119, 26), (212, 161, 42), (240, 201, 74), (255, 240, 160)]
+LANGUE = [(58, 14, 20), (94, 24, 32), (134, 38, 46), (168, 57, 62), (201, 85, 86), (228, 124, 120)]
+
+
+def langue():
+    """Langue (64 x 16, translucide, u = le long, v = en travers ; se repete) : chair rose, sillon sombre au milieu,
+    bords arrondis, reflets mouilles."""
+    w, h = 64, 16
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = np.abs(y - 7.5) / 8.0
+    al = np.clip((1.0 - d) / 0.18, 0, 1)
+    nz = noise(64, 8, 101, 2)[:h, :w]
+    k = np.clip(((1 - d) * 3.2 + nz * 1.6).astype(int), 0, 5)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = np.array(LANGUE, np.float32)[k]
+    out[(np.abs(y - 7.5) < 0.8), :3] = LANGUE[1]
+    rnd = np.random.default_rng(102)
+    for _ in range(40):
+        px, py = rnd.integers(0, w), rnd.integers(3, h - 3)
+        out[py, px, :3] = LANGUE[5] if rnd.random() < 0.5 else LANGUE[2]
+    out[..., 3] = al * 255
+    save(out, 'langue.png')
+
+
+def piece():
+    """Piece d'or gobeline (16 x 16, translucide) : disque bombe, rebord clair, tete de gobelin grossiere frappee."""
+    n = 16
+    r, a = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    k = np.clip(((1 - r) * 3.5 + 0.8 * np.cos(a + 2.3) * r + 1).astype(int), 0, 5)
+    out[..., :3] = np.array(OR, np.float32)[k]
+    out[(r > 0.72) & (r < 0.9), :3] = OR[5]
+    for x, y in ((6, 6), (9, 6), (7, 9), (8, 9), (5, 5), (10, 5)):
+        out[y, x, :3] = OR[1]
+    out[..., 3] = np.clip((0.95 - r) / 0.08, 0, 1) * 255
+    save(out, 'piece.png')
+
+
+def tas_pieces():
+    """Pieces eparpillees au sol (128 x 128, translucide) : pieces a plat qui se chevauchent, plus serrees au centre."""
+    n = 128
+    out = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(111)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    for _ in range(70):
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0, 1) ** 1.6 * 0.85
+        cx, cy = 63.5 + rr * 64 * np.cos(ang), 63.5 + rr * 64 * np.sin(ang)
+        s = rnd.uniform(3.0, 4.5)
+        d = np.hypot((x - cx), (y - cy) * 1.0)
+        m = d < s
+        k = np.clip((3 + (cx - x) / s * 1.5 + (cy - y) / s).astype(int), 1, 5)
+        out[m, :3] = np.array(OR, np.float32)[k[m]]
+        out[m & (d > s - 1.0), :3] = OR[2]
+        out[m, 3] = 255
+    save(out, 'tas_pieces.png')
+
+
 def oeufs():
     mark = [(x, y, SPORE[3]) for x, y in ((6, 6), (9, 6))] + [(x, y, PIERRE[0]) for x, y in ((5, 6), (7, 6), (8, 6), (10, 6))]
     mark += [(x, y, PIERRE[5]) for x, y in ((5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4))]
@@ -435,6 +493,9 @@ def oeufs():
     mark3 += [(x, y, CIRE[5]) for x, y in ((4, 2), (8, 1), (11, 3))] + [(x, y, FLAMME[3]) for x, y in ((4, 1), (8, 0), (11, 2))]
     mark3 += [(x, y, CIRE[2]) for x, y in ((6, 10), (6, 11), (9, 10), (9, 11), (9, 12))]
     oeuf('chandeleur', [CIRE[1], CIRE[3], CIRE[4], CIRE[5]], [(98, 106, 67), (127, 136, 87), FLAMME[2]], mark3)
+    mark4 = [(x, y, (60, 40, 20)) for x in range(3, 13) for y in (7,)] + [(x, 8, (230, 225, 210)) for x in (4, 6, 8, 10)]
+    mark4 += [(6, 5, (255, 106, 42)), (9, 5, (255, 106, 42)), (7, 11, OR[4]), (8, 11, OR[5])]
+    oeuf('malletier', [(51, 35, 15), (70, 49, 23), (92, 65, 32), (116, 83, 43)], [(74, 70, 64), (133, 125, 112), OR[4]], mark4)
     oeuf('mousserain', [PIERRE[1], PIERRE[3], PIERRE[4], PIERRE[5]], [MOUSSE[3], MOUSSE[5], ROUGE[4]], mark)
 
 
@@ -455,5 +516,8 @@ if __name__ == '__main__':
     flammes()
     fumee()
     goutte_cire()
+    langue()
+    piece()
+    tas_pieces()
     oeufs()
     print('textures crypte_vfx ecrites')

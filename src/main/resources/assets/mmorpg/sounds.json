@@ -6313,7 +6313,6 @@
       },
       {
         "name": "mmorpg:fornax/ambiance2"
-
       }
     ]
   },
@@ -6547,6 +6546,135 @@
       },
       {
         "name": "mmorpg:chandeleur/ambiance2"
+      }
+    ]
+  },
+  "malletier.pas": {
+    "subtitle": "subtitles.mmorpg.malletier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/pas1"
+      },
+      {
+        "name": "mmorpg:malletier/pas2"
+      },
+      {
+        "name": "mmorpg:malletier/pas3"
+      },
+      {
+        "name": "mmorpg:malletier/pas4"
+      }
+    ]
+  },
+  "malletier.grince": {
+    "subtitle": "subtitles.mmorpg.malletier.grince",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/grince1"
+      },
+      {
+        "name": "mmorpg:malletier/grince2"
+      }
+    ]
+  },
+  "malletier.morsure": {
+    "subtitle": "subtitles.mmorpg.malletier.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/morsure1"
+      },
+      {
+        "name": "mmorpg:malletier/morsure2"
+      }
+    ]
+  },
+  "malletier.claque": {
+    "subtitle": "subtitles.mmorpg.malletier.claque",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/claque1"
+      },
+      {
+        "name": "mmorpg:malletier/claque2"
+      }
+    ]
+  },
+  "malletier.langue": {
+    "subtitle": "subtitles.mmorpg.malletier.langue",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/langue"
+      }
+    ]
+  },
+  "malletier.happe": {
+    "subtitle": "subtitles.mmorpg.malletier.happe",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/happe"
+      }
+    ]
+  },
+  "malletier.tresor": {
+    "subtitle": "subtitles.mmorpg.malletier.tresor",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/tresor"
+      }
+    ]
+  },
+  "malletier.pieces": {
+    "subtitle": "subtitles.mmorpg.malletier.pieces",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/pieces1"
+      },
+      {
+        "name": "mmorpg:malletier/pieces2"
+      },
+      {
+        "name": "mmorpg:malletier/pieces3"
+      }
+    ]
+  },
+  "malletier.grogne": {
+    "subtitle": "subtitles.mmorpg.malletier.grogne",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/grogne1"
+      },
+      {
+        "name": "mmorpg:malletier/grogne2"
+      }
+    ]
+  },
+  "malletier.cri": {
+    "subtitle": "subtitles.mmorpg.malletier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/cri1"
+      },
+      {
+        "name": "mmorpg:malletier/cri2"
+      }
+    ]
+  },
+  "malletier.mort": {
+    "subtitle": "subtitles.mmorpg.malletier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/mort"
+      }
+    ]
+  },
+  "malletier.ambiance": {
+    "subtitle": "subtitles.mmorpg.malletier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:malletier/ambiance1"
+      },
+      {
+        "name": "mmorpg:malletier/ambiance2"
       }
     ]
   }

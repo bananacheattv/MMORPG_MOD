@@ -713,20 +713,20 @@ def chandeleur(rng):
     write(m, 'griffe2', layer((0, low_swoosh(1.0, 0.5), -1), (0.1, tear(-2.0, 0.6, 762900, 0.05), -4), (0.08, fire_burst(2, 0.5, -1.0), -10)), 'attaque')
 
     # puise : la main s'enfonce dans la poitrine de cire, ca colle et ca grésille
-    write(m, 'puise1', layer((0, glop(0, 0.0, 0.8, -2.0), 0), (0.15, hot_oil(0.0, 0.7, -1.0), -8)), 'attaque')
+    write(m, 'puise', layer((0, glop(0, 0.0, 0.8, -2.0), 0), (0.15, hot_oil(0.0, 0.7, -1.0), -8)), 'attaque')
 
     # jet : le bras jette la poignee, elle part en filant et en fumant
-    write(m, 'jet1', layer((0, swoosh(-1.0, 0.7), 0), (0.02, glop(1, 0.0, 0.4, -1.0), -4), (0.05, fire_burst(2, 0.6, 1.0), -10)), 'attaque')
+    write(m, 'jet', layer((0, swoosh(-1.0, 0.7), 0), (0.02, glop(1, 0.0, 0.4, -1.0), -4), (0.05, fire_burst(2, 0.6, 1.0), -10)), 'attaque')
 
     # flaque (2) : la cire s'ecrase et frit au sol
     write(m, 'flaque1', layer((0, glop(1, 0.38, 0.4, -2.0), 0), (0.03, fry(0, 0.6, 1.3, 0.0), -2)), 'attaque')
     write(m, 'flaque2', layer((0, fry(1, 1.0, 1.4, 0.0), 0), (0.0, hot_oil(1.1, 0.8, -1.0), -6)), 'attaque')
 
     # souffle : il souffle toutes ses bougies, les meches fument
-    write(m, 'souffle1', layer((0, snuff(0, 1.1, -2.0), 0), (0.1, snuff(1, 0.6, -1.0), -3), (0.35, moan(2, 1.0, -3.0), -14)), 'attaque')
+    write(m, 'souffle', layer((0, snuff(0, 1.1, -2.0), 0), (0.1, snuff(1, 0.6, -1.0), -3), (0.35, moan(2, 1.0, -3.0), -14)), 'attaque')
 
     # embrase : tout se rallume d'un coup, un souffle de feu deferle, il rugit
-    write(m, 'embrase1', layer((0, fire_burst(0, 2.0, -1.0), 0), (0.0, ignite(-2.0), -4), (0.15, ghoul(2, 1.4, -2.0), -6)), 'attaque')
+    write(m, 'embrase', layer((0, fire_burst(0, 2.0, -1.0), 0), (0.0, ignite(-2.0), -4), (0.15, ghoul(2, 1.4, -2.0), -6)), 'attaque')
 
     # gemit (2) : rale de goule, plainte qui traine
     write(m, 'gemit1', layer((0, ghoul(0, 1.0, -2.0), 0)), 'voix')
@@ -744,5 +744,103 @@ def chandeleur(rng):
     write(m, 'ambiance1', layer((0, crackle(0, 0.0, 2.6, 0.0), 0), (0.4, drips(2.3, 2.0, 0.0), -8)), 'ambiance')
     write(m, 'ambiance2', layer((0, crackle(1, 1.6, 2.2, -1.0), 0), (0.5, moan(2, 1.6, -3.0, 0.2), -13)), 'ambiance')
 
+
+# ------------------------------------------------------------------------------------------------ Malletier (malle mimique)
+def creak(i=0, t=None, d=0.7, st=0.0):
+    sid, t0 = ((647646, 0.0), (377552, 0.02), (647648, 0.2))[i]
+    return T('mdj_crypte_creak', sid, t0 if t is None else t, d, st, 0.01, 0.2)     # vraie charniere qui grince
+
+
+def lid(i=0, d=0.5, st=0.0):
+    sid, t = ((707341, 0.55), (573650, 0.12), (647645, 0.0), (707341, 1.09))[i]
+    return T('mdj_crypte_lid', sid, t, d, st, 0.002, 0.2)                   # vrai couvercle de coffre qui claque
+
+
+def coins(i=0, t=0.0, d=0.8, st=0.0):
+    sid, t0 = ((324760, 0.0), (510735, 0.25), (233410, 0.18), (211447, 0.64))[i]
+    return T('mdj_crypte_coins', sid, t0 + t, d, st, 0.002, 0.25)           # vraies pieces qui tombent
+
+
+def coin_pour(t=0.0, d=1.6, st=0.0, sid=334969):
+    return T('mdj_crypte_coinpour', sid, t, d, st, 0.01, 0.4)               # vrai tas de pieces deverse
+
+
+def jingle(i=0, t=None, d=1.0, st=0.0):
+    sid, t0 = ((713447, 0.3), (336585, 0.05), (336580, 0.08))[i]
+    return T('mdj_crypte_jingle', sid, t0 if t is None else t, d, st, 0.02, 0.3)   # vraies pieces qui tintent
+
+
+def bones(t=0.0, d=0.3, st=0.0):
+    return T('mdj_crypte_bones', 473526, t, d, st, 0.002, 0.1)              # vrais os qui s'entrechoquent
+
+
+def slurp(i=0, d=0.5, st=0.0):
+    sid, t = ((617417, 0.0), (426324, 0.0), (326467, 0.0))[i]
+    return T('mdj_crypte_slurp', sid, t, d, st, 0.002, 0.15)                # vraie bouche qui aspire
+
+
+def whip(st=0.0, d=0.5):
+    return T('mdj_crypte_whip', 707014, 0.0, d, st, 0.002, 0.2)             # vrai fouet qui fend l'air
+
+
+def growl(i=0, t=None, d=1.0, st=0.0):
+    sid, t0 = ((262431, 0.0), (686721, 0.0), (722985, 0.0))[i]
+    return T('mdj_crypte_growl', sid, t0 if t is None else t, d, st, 0.02, 0.3)    # vrai grognement de bete
+
+
+def wood_crash(i=0, d=1.0, st=0.0):
+    sid, t = ((372877, 0.0), (343164, 0.0), (553886, 0.0))[i]
+    return T('mdj_crypte_woodcrash', sid, t, d, st, 0.002, 0.3)             # vrai bois qui s'ecrase
+
+
+def malletier(rng):
+    m = 'malletier'
+    # pas (4) : os de jambe qui tapent la dalle, les pieces tintent dans la malle
+    for v in range(4):
+        x = layer((0, hp(bones(0.05 + v * 0.37, 0.22, -1.0 - v * 0.4), 300), 0), (0.0, lp(step(2 + v, -1.0), 3500), -8), (0.02, jingle(2, 0.08 + v * 0.25, 0.25, 0.0), -16))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # grince (2) : le couvercle s'entrouvre
+    write(m, 'grince1', layer((0, creak(0, d=0.9, st=-2.0), 0)), 'detail')
+    write(m, 'grince2', layer((0, creak(2, d=1.0, st=-1.0), 0), (0.2, jingle(1, d=0.5), -14)), 'detail')
+
+    # morsure (2) : crocs qui broient, grondement
+    write(m, 'morsure1', layer((0, bone_crunch(0.0, 0.35, -2.0), 0), (0.0, growl(0, 0.05, 0.5, 0.0), -6)), 'attaque')
+    write(m, 'morsure2', layer((0, bone_crunch(0.0, 0.4, -2.5, 680329), 0), (0.0, growl(1, None, 0.5, -1.0), -6)), 'attaque')
+
+    # claque (2) : le couvercle se referme d'un coup, les pieces sautent
+    write(m, 'claque1', layer((0, lid(0, 0.5, -2.0), 0), (0.0, lowshelf(lid(1, 0.4, -3.0), 120, 5), -4), (0.04, coins(0, 0.0, 0.5, 0.0), -10)), 'attaque')
+    write(m, 'claque2', layer((0, lid(3, 0.5, -2.5), 0), (0.02, jingle(1, d=0.5), -10)), 'attaque')
+
+    # langue : fouet mouille qui part
+    write(m, 'langue', layer((0, whip(-1.0, 0.5), 0), (0.03, slurp(0, 0.4, -3.0), -3)), 'attaque')
+
+    # happe : la langue ramene sa proie en aspirant
+    write(m, 'happe', layer((0, slurp(2, 0.9, -3.0), 0), (0.0, slurp(1, 0.5, -2.0), -5)), 'attaque')
+
+    # tresor : la malle vomit son or, grondement
+    write(m, 'tresor', layer((0, coin_pour(0.0, 1.8, 0.0), 0), (0.0, growl(2, None, 1.2, -1.0), -5), (0.1, creak(1, d=0.6, st=-3.0), -8)), 'attaque')
+
+    # pieces (3) : une piece qui tombe sur la dalle
+    write(m, 'pieces1', layer((0, coins(0, 0.0, 0.7, 0.0), 0)), 'detail')
+    write(m, 'pieces2', layer((0, coins(2, 0.0, 0.6, 1.0), 0)), 'detail')
+    write(m, 'pieces3', layer((0, coins(1, 0.0, 0.8, -1.0), 0)), 'detail')
+
+    # grogne (2)
+    write(m, 'grogne1', layer((0, growl(0, None, 1.2, 0.0), 0), (0.1, creak(1, d=0.6, st=-2.0), -12)), 'voix')
+    write(m, 'grogne2', layer((0, growl(1, None, 1.0, 1.0), 0)), 'voix')
+
+    # cri (2) : glapissement, le bois craque
+    write(m, 'cri1', layer((0, growl(2, 1.5, 0.6, 3.0), 0), (0.0, creak(0, 0.3, 0.4, 0.0), -6)), 'voix')
+    write(m, 'cri2', layer((0, growl(0, 1.1, 0.5, 2.0), 0), (0.0, wood_crash(0, 0.3, 2.0), -10)), 'voix')
+
+    # mort : la malle s'effondre sur le flanc, le couvercle s'ouvre, l'or se repand
+    x = layer((0, glide(growl(1, None, 1.0, 0.0), 1.0, 0.8), 0), (0.55, wood_crash(1, 1.2, -2.0), -2), (0.7, coin_pour(0.4, 1.5, 0.0), -4))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : les pieces tintent a l'interieur, la charniere grince
+    write(m, 'ambiance1', layer((0, jingle(0, d=1.4, st=0.0), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, creak(2, d=1.2, st=-3.0), 0), (0.5, jingle(2, d=0.6), -8)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
-        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur}
+        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier}

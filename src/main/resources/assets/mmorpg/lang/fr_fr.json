@@ -1714,5 +1714,19 @@
   "subtitles.mmorpg.chandeleur.gemit": "La Chandeleur gémit",
   "subtitles.mmorpg.chandeleur.cri": "La Chandeleur hurle",
   "subtitles.mmorpg.chandeleur.mort": "La Chandeleur fond",
-  "subtitles.mmorpg.chandeleur.ambiance": "La cire crépite et goutte"
+  "subtitles.mmorpg.chandeleur.ambiance": "La cire crépite et goutte",
+  "entity.mmorpg.malletier": "Malletier",
+  "item.mmorpg.malletier_spawn_egg": "Œuf d'apparition de Malletier",
+  "subtitles.mmorpg.malletier.pas": "Des os de jambe claquent sur la pierre",
+  "subtitles.mmorpg.malletier.grince": "Le couvercle de la malle grince",
+  "subtitles.mmorpg.malletier.morsure": "Le Malletier mord",
+  "subtitles.mmorpg.malletier.claque": "Le couvercle claque",
+  "subtitles.mmorpg.malletier.langue": "Une langue fouette l’air",
+  "subtitles.mmorpg.malletier.happe": "La langue ramene sa proie",
+  "subtitles.mmorpg.malletier.tresor": "Le Malletier vomit son trésor",
+  "subtitles.mmorpg.malletier.pieces": "Des pièces pleuvent",
+  "subtitles.mmorpg.malletier.grogne": "Le Malletier grogne",
+  "subtitles.mmorpg.malletier.cri": "Le Malletier glapit",
+  "subtitles.mmorpg.malletier.mort": "La malle s’effondre",
+  "subtitles.mmorpg.malletier.ambiance": "Des pièces tintent dans la malle"
 }

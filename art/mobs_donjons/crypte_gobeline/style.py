@@ -257,3 +257,51 @@ CIERGE = Mat(P_CIRE_V, level=0.72, noise=0.1, scale=1.5, grad=0.35, up=0.15, rim
 CIERGE_IVOIRE = Mat(P_CIRE, level=0.74, noise=0.1, scale=1.5, grad=0.35, up=0.15, rim=0.08, decos=[drips_of(P_CIRE)])
 MECHE = Mat(P_MECHE, level=0.5, noise=0.1, grad=0.2)
 FLAMME = Mat(P_FLAMME, level=0.7, noise=0.1, grad=0.2, glow=True, decos=[flame_core])
+
+
+# ------------------------------------------------------------------------------------------------ Malletier (malle mimique)
+P_OR = pal('#4a3008', '#7a5210', '#a8771a', '#d4a12a', '#f0c94a', '#fff0a0')
+P_LANGUE = pal('#3a0e14', '#5e1820', '#86262e', '#a8393e', '#c95556', '#e47c78')
+P_OEIL_M = pal('#5a3a00', '#c08a10', '#ffd040', '#fff4b0')
+C.update({'Y': P_OEIL_M[3], 'y': P_OEIL_M[2], 'n': (8, 6, 4), 'E': (255, 106, 42), 'e': (194, 42, 20)})
+
+
+def planks(f):
+    """Planches de la malle : joints horizontaux sombres tous les 4 px, clous aux bouts, noeuds du bois."""
+    r = f.rng
+    if not f.side and f.name != 'up':
+        return
+    for y in range(3, f.h, 4):
+        for x in range(f.w):
+            f.px(x, y, P_BOIS[0])
+        if f.w > 4:
+            f.px(1, y - 1, P_FER[4])
+            f.px(f.w - 2, y - 1, P_FER[4])
+    for _ in range(max(1, f.w * f.h // 60)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_BOIS[1])
+
+
+def coins(f):
+    """Tas de pieces : disques brillants serres, reflets blancs, quelques trous sombres."""
+    r = f.rng
+    for _ in range(f.w * f.h // 3):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_OR[r.choice((3, 4, 4, 5))])
+    for _ in range(max(1, f.w * f.h // 14)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_OR[1])
+
+
+def wet(f):
+    """Chair mouillee : reflets clairs en petits traits, papilles plus sombres."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 6)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_LANGUE[r.choice((1, 5))])
+
+
+BOIS_MALLE = Mat(P_BOIS, level=0.58, noise=0.22, scale=(1, 5), grad=0.3, up=0.15, rim=0.18, decos=[wood_grain, planks])
+OR = Mat(P_OR, level=0.62, noise=0.3, scale=1.0, grad=0.2, up=0.25, rim=0.05, decos=[coins])
+LANGUE = Mat(P_LANGUE, level=0.55, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.1, decos=[wet])
+GENCIVE = Mat(P_LANGUE, level=0.35, noise=0.25, scale=1.5, grad=0.25, decos=[wet])
+OEIL_M = Mat(P_CIRE, level=0.78, noise=0.08, grad=0.25, up=0.1, rim=0.12)
+DENT_M = Mat(P_OS, level=0.78, noise=0.12, scale=1.0, grad=0.4, up=0.2)

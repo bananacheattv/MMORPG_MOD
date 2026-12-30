@@ -1714,5 +1714,19 @@
   "subtitles.mmorpg.chandeleur.gemit": "Waxghoul moans",
   "subtitles.mmorpg.chandeleur.cri": "Waxghoul shrieks",
   "subtitles.mmorpg.chandeleur.mort": "Waxghoul melts",
-  "subtitles.mmorpg.chandeleur.ambiance": "Wax crackles and drips"
+  "subtitles.mmorpg.chandeleur.ambiance": "Wax crackles and drips",
+  "entity.mmorpg.malletier": "Trunk Mimic",
+  "item.mmorpg.malletier_spawn_egg": "Trunk Mimic Spawn Egg",
+  "subtitles.mmorpg.malletier.pas": "Bony legs clatter",
+  "subtitles.mmorpg.malletier.grince": "The trunk lid creaks",
+  "subtitles.mmorpg.malletier.morsure": "The Trunk Mimic bites",
+  "subtitles.mmorpg.malletier.claque": "The lid slams",
+  "subtitles.mmorpg.malletier.langue": "A tongue lashes out",
+  "subtitles.mmorpg.malletier.happe": "The tongue reels its prey in",
+  "subtitles.mmorpg.malletier.tresor": "The Trunk Mimic spews its hoard",
+  "subtitles.mmorpg.malletier.pieces": "Coins rain down",
+  "subtitles.mmorpg.malletier.grogne": "The Trunk Mimic growls",
+  "subtitles.mmorpg.malletier.cri": "The Trunk Mimic yelps",
+  "subtitles.mmorpg.malletier.mort": "The trunk collapses",
+  "subtitles.mmorpg.malletier.ambiance": "Coins jingle inside the trunk"
 }

@@ -10,6 +10,8 @@ import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.crypte.ChandeleurAnims;
 import com.mmorpg.entity.donjonmob.crypte.ChandeleurEntity;
 import com.mmorpg.entity.donjonmob.crypte.CrypteMobs;
+import com.mmorpg.entity.donjonmob.crypte.MalletierAnims;
+import com.mmorpg.entity.donjonmob.crypte.MalletierEntity;
 import com.mmorpg.entity.donjonmob.crypte.MousserainAnims;
 import com.mmorpg.entity.donjonmob.crypte.MousserainEntity;
 import com.mmorpg.entity.donjonmob.crypte.RatelierAnims;
@@ -30,7 +32,8 @@ public final class CrypteMobsClient {
             NUAGE = tex("nuage"), VOILE = tex("voile"),
             RATS = tex("rats"), TRAINEE = tex("trainee"), CROCS = tex("crocs"),
             GRIFFES = tex("griffes"), FLAQUE = tex("flaque"), LUEUR_CIRE = tex("lueur_cire"), FLAMMES = tex("flammes"), FUMEE = tex("fumee"),
-            GOUTTE = tex("goutte_cire");
+            GOUTTE = tex("goutte_cire"),
+            LANGUE = tex("langue"), PIECE = tex("piece"), TAS_PIECES = tex("tas_pieces");
 
     private CrypteMobsClient() {
     }
@@ -65,12 +68,22 @@ public final class CrypteMobsClient {
         MobFxStyles.hazard(ChandeleurEntity.STYLE_FLAQUE, CrypteMobsClient::waxPool);
         MobFxStyles.hazard(ChandeleurEntity.STYLE_TENEBRES, CrypteMobsClient::snuffDark);
         MobFxStyles.hazard(ChandeleurEntity.STYLE_EMBRASE, CrypteMobsClient::fireRing);
+        event.registerEntityRenderer(CrypteMobs.MALLETIER.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(MalletierModel.LAYER), MalletierModel.animations(), MalletierAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "yeux", 0.3F),
+                "malletier", MalletierAnims.COUNT, 0.6F, MalletierEntity.RENDER_SCALE));
+        MobFxStyles.hazard(MalletierEntity.STYLE_CLAQUE, CrypteMobsClient::bite);
+        MobFxStyles.hazard(MalletierEntity.STYLE_LANGUE, CrypteMobsClient::tongue);
+        MobFxStyles.shot(MalletierEntity.STYLE_PIECE, CrypteMobsClient::coin);
+        MobFxStyles.hazard(MalletierEntity.STYLE_CHUTE, CrypteMobsClient::coinDrop);
+        MobFxStyles.hazard(MalletierEntity.STYLE_TAS, CrypteMobsClient::coinPile);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MousserainModel.LAYER, MousserainModel::createBodyLayer);
         event.registerLayerDefinition(RatelierModel.LAYER, RatelierModel::createBodyLayer);
         event.registerLayerDefinition(ChandeleurModel.LAYER, ChandeleurModel::createBodyLayer);
+        event.registerLayerDefinition(MalletierModel.LAYER, MalletierModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres : Mousserain
@@ -443,6 +456,111 @@ public final class CrypteMobsClient {
                 FxDraw.billboard(b, p, cam, Mth.cos(ang) * rr, y + 0.2F, Mth.sin(ang) * rr, 0.06F, 0, FxDraw.col(CrypteMobs.FLAMME, 0.9F * fadeEnd * (1 - y / 1.8F)));
             }
             FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.15F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.18F * fadeEnd));
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Malletier
+
+    /**
+     * Langue : jaillit de la gueule jusqu'au rayon en 2 ticks (en ondulant), se tend, puis rentre ; si elle a attrape
+     * quelque chose ({@code delay} = 1), le bout reste colle et revient lentement, comme s'il tirait.
+     */
+    private static void tongue(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        boolean caught = s.delay == 1;
+        float ext = t < 2 ? FxDraw.ease(t / 2.0F) : t < 5 ? 1.0F : Mth.clamp(1.0F - (t - 5) / (caught ? 8.0F : 5.0F), 0.0F, 1.0F);
+        if (ext <= 0.01F) return;
+        float len = s.radius * ext;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        int n = 12;
+        Vector3f[] pts = new Vector3f[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float u = (float) i / n, d = len * u;
+            float wave = Mth.sin(u * 7.0F - t * 2.2F) * 0.12F * (1.0F - ext * 0.6F) * u;
+            float sag = -0.18F * Mth.sin(u * Mth.PI) * (t > 4 ? 1.0F : 0.4F);
+            pts[i] = new Vector3f(dx * d - dz * wave, sag, dz * d + dx * wave);
+        }
+        out.submitCustomGeometry(ps, FxDraw.translucent(LANGUE), (p, b) -> {
+            // chapelet serre de pastilles de chair : lisible sous tous les angles
+            int steps = Math.max(4, (int) (len / 0.06F));
+            for (int k = 0; k <= steps; k++) {
+                float u = (float) k / steps, f = u * n;
+                int i = Math.min(n - 1, (int) f);
+                float fr = f - i;
+                Vector3f a = pts[i], c = pts[i + 1];
+                float x = a.x + (c.x - a.x) * fr, y = a.y + (c.y - a.y) * fr, z = a.z + (c.z - a.z) * fr;
+                float w = 0.14F - 0.05F * u;
+                FxDraw.billboardUV(b, p, cam, x, y, z, w, k * 0.7F, 0.3F + (k % 3) * 0.1F, 0.2F, 0.45F + (k % 3) * 0.1F, 0.8F, 0xFFFFFFFF, FxDraw.FULL);
+            }
+            Vector3f tip = pts[n];
+            FxDraw.billboardUV(b, p, cam, tip.x, tip.y, tip.z, 0.17F, t * 0.3F, 0.1F, 0.0F, 0.9F, 1.0F, 0xFFFFFFFF, FxDraw.FULL);
+        });
+        float flash = t > 1.5F && t < 4 ? 1.0F - Math.abs(t - 2.2F) / 1.8F : 0.0F;
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            Vector3f tip = pts[n];
+            FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.5F, 0, FxDraw.col(0xFF8A80, 0.45F * flash));
+        });
+    }
+
+    /** Piece en vol : elle tourne sur elle-meme (disque qui s'amincit), luit et laisse un fil d'or. */
+    private static void coin(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float spin = s.age * 0.9F + s.seed, k = Math.abs(Mth.cos(spin));
+        out.submitCustomGeometry(ps, FxDraw.translucent(PIECE), (p, b) -> {
+            Vector3f r = cam.transform(new Vector3f(1, 0, 0)).mul(0.14F * (0.15F + 0.85F * k));
+            Vector3f u = cam.transform(new Vector3f(0, 1, 0)).mul(0.14F);
+            FxDraw.quad(b, p, new Vector3f(-r.x - u.x, -r.y - u.y, -r.z - u.z), new Vector3f(r.x - u.x, r.y - u.y, r.z - u.z),
+                    new Vector3f(r.x + u.x, r.y + u.y, r.z + u.z), new Vector3f(-r.x + u.x, -r.y + u.y, -r.z + u.z), 0, 1, 1, 0, 0xFFFFFFFF);
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.3F + 0.12F * k, 0, FxDraw.col(CrypteMobs.OR, 0.5F));
+            Vector3f prev = new Vector3f();
+            int n = Math.min(s.trail.size(), 7);
+            for (int i = 0; i < n; i++) {
+                Vector3f h = s.trail.get(i);
+                float k0 = 1.0F - i / (float) n, k1 = 1.0F - (i + 1) / (float) n;
+                FxDraw.ribbon(b, p, cam, prev, h, 0.035F * k0, 0.035F * k1, 0, 1, FxDraw.col(CrypteMobs.OR, 0.7F * k0), FxDraw.col(CrypteMobs.OR, 0.7F * k1));
+                prev = h;
+            }
+        });
+    }
+
+    /**
+     * Point de chute d'une piece : un cercle dore se resserre jusqu'a l'impact (annonce lisible), puis eclat d'or et petite
+     * onde au sol.
+     */
+    private static void coinDrop(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay);
+        if (t < d) {
+            float u = t / d, a = Mth.clamp(t / 3.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * (1.6F - 0.6F * u), t * 0.08F, FxDraw.col(CrypteMobs.OR, 0.55F * a));
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 0.9F, 0, FxDraw.col(CrypteMobs.OR, 0.25F * a * u));
+            });
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, s.radius * 0.8F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.3F * a * u)));
+            return;
+        }
+        float k = (t - d) / Math.max(1, s.life - d), fade = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (0.6F + 1.0F * k), 0, FxDraw.col(CrypteMobs.OR, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0.25F, 0, 0.7F * fade + 0.2F, 0, FxDraw.col(0xFFF0A0, 0.8F * fade)));
+    }
+
+    /** Pieces restees au sol : eparpillees a plat, quelques reflets qui scintillent, elles s'effacent a la fin. */
+    private static void coinPile(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, in = Mth.clamp(t / 2.0F, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float rot = s.yaw * Mth.DEG_TO_RAD;
+        out.submitCustomGeometry(ps, FxDraw.translucent(TAS_PIECES), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.8F + 0.2F * in), rot, FxDraw.colA(0xFFFFFF, fade)));
+        Random rnd = new Random(s.seed * 43L);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (int i = 0; i < 4; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, rr = rnd.nextFloat() * s.radius * 0.8F, ph = rnd.nextFloat() * 30;
+                float tw = Math.max(0.0F, Mth.sin((t + ph) * 0.3F));
+                tw = tw * tw * tw * tw;
+                if (tw > 0.05F) FxDraw.billboard(b, p, cam, Mth.cos(ang) * rr, 0.08F, Mth.sin(ang) * rr, 0.12F * tw, 0, FxDraw.col(0xFFF6C8, 0.9F * tw * fade));
+            }
         });
     }
 }

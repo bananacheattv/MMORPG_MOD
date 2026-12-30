@@ -220,6 +220,11 @@ QUERIES = {
     'mdj_crypte_moan': ('ghost moan', 8, 6), 'mdj_crypte_shriek': ('creature scream', 4, 6),
     'mdj_crypte_tear': ('flesh tear', 4, 6), 'mdj_crypte_swipe': ('swish', 5, 3),
     'mdj_crypte_fry': ('frying', 6, 8), 'mdj_crypte_hotoil': ('hot oil', 5, 8),
+    # Crypte Gobeline : Malletier (malle mimique)
+    'mdj_crypte_creak': ('chest creak', 5, 6), 'mdj_crypte_lid': ('chest close', 5, 4),
+    'mdj_crypte_coins': ('coins drop', 6, 4), 'mdj_crypte_coinpour': ('coins pouring', 5, 6), 'mdj_crypte_jingle': ('coins jingle', 5, 5),
+    'mdj_crypte_bones': ('bones rattle', 5, 5), 'mdj_crypte_slurp': ('slurp', 5, 4), 'mdj_crypte_whip': ('whip', 5, 3),
+    'mdj_crypte_growl': ('monster growl', 6, 5), 'mdj_crypte_woodcrash': ('wood crash', 5, 5),
 }
 
 

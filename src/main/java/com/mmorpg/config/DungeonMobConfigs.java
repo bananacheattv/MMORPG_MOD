@@ -88,5 +88,9 @@ public final class DungeonMobConfigs {
         MobConfig cha = mob(m, "chandeleur", "Chandeleur", 10, Role.LANCEUR, 0.25);
         drop(cha, "os_maudit", 0.3, 1, 2);
         drop(cha, "piece_or", 0.85, 2, 6);
+
+        MobConfig mal = mob(m, "malletier", "Malletier", 10, Role.SPECIAL, 0.2);
+        drop(mal, "piece_or", 1.0, 4, 12);
+        drop(mal, "pierre_amelioration", 0.1, 1, 1);
     }
 }

@@ -15,6 +15,8 @@ public final class CrypteMobs {
     public static final int MOUSSE = 0x57882E, SPORE = 0x9BE36A, PALE = 0xC8FF9A, PIERRE = 0x62645B, ROUGE = 0xA33A2A, CIRE = 0xE2D9AD;
     /** Flammes des cierges : coeur, bord. */
     public static final int FLAMME = 0xFFC864, BRAISE = 0xE89A32;
+    /** Or des pieces, bois de la malle, chair de la langue. */
+    public static final int OR = 0xF0C94A, BOIS = 0x5C4120, LANGUE = 0xA8393E;
 
     // ---------------------------------------------------------------------------------------------- Mousserain
     public static final DeferredHolder<EntityType<?>, EntityType<MousserainEntity>> MOUSSERAIN = mob("mousserain", MousserainEntity::new, 1.2F, 2.4F,
@@ -84,6 +86,29 @@ public final class CrypteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_HURT = sound("chandeleur.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_DEATH = sound("chandeleur.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_AMBIENT = sound("chandeleur.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Malletier
+    public static final DeferredHolder<EntityType<?>, EntityType<MalletierEntity>> MALLETIER = mob("malletier", MalletierEntity::new, 1.0F, 1.2F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 75)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.ARMOR, 8)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                    .add(Attributes.FOLLOW_RANGE, 24)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_STEP = sound("malletier.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_CREAK = sound("malletier.grince");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_BITE = sound("malletier.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_SLAM = sound("malletier.claque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_TONGUE = sound("malletier.langue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_REEL = sound("malletier.happe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_HOARD = sound("malletier.tresor");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_COINS = sound("malletier.pieces");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_GROWL = sound("malletier.grogne");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_HURT = sound("malletier.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_DEATH = sound("malletier.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MAL_AMBIENT = sound("malletier.ambiance");
 
     private CrypteMobs() {
     }
