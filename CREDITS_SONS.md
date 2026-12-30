@@ -283,6 +283,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « SHIPBELL.wav » par chenzo55 : https://freesound.org/people/chenzo55/sounds/665100/
 - « Coin Jingling » par chridopher : https://freesound.org/people/chridopher/sounds/713447/
 - « 16_2_Gaviotas_peleando.wav » par ChristianAnd : https://freesound.org/people/ChristianAnd/sounds/468836/
+- « 43_campanas_de_barco.wav » par ChristianAnd : https://freesound.org/people/ChristianAnd/sounds/468847/
 - « Beast Snarling » par Christopherderp : https://freesound.org/people/Christopherderp/sounds/342204/
 - « Zombie Groan » par ChuckChuckGoof : https://freesound.org/people/ChuckChuckGoof/sounds/559558/
 - « Evil Laugh » par ckvoiceover : https://freesound.org/people/ckvoiceover/sounds/401332/
@@ -415,6 +416,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Bees buzzing 2 » par fthgurdy : https://freesound.org/people/fthgurdy/sounds/528934/
 - « Bees buzzing 1 » par fthgurdy : https://freesound.org/people/fthgurdy/sounds/528935/
 - « Raven Croak or Crow Caw » par fudgealtoid : https://freesound.org/people/fudgealtoid/sounds/716962/
+- « whispers and screams » par Fyodore : https://freesound.org/people/Fyodore/sounds/211872/
 - « Metal Pipe Drop 2 » par gamer500 : https://freesound.org/people/gamer500/sounds/682736/
 - « Metal Pipe Drop 2 » par gamer500 : https://freesound.org/people/gamer500/sounds/682736/
 - « Spit_Good_Quality.mp3 » par Gandalf244442 : https://freesound.org/people/Gandalf244442/sounds/520960/
@@ -553,6 +555,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Closeup Thunder Strike 01 » par loganzsound : https://freesound.org/people/loganzsound/sounds/840628/
 - « Concrete Breaks Several Denoised » par loganzsound : https://freesound.org/people/loganzsound/sounds/843339/
 - « Tumbleweed Firestarter Torch Ignite Denoised 02 » par loganzsound : https://freesound.org/people/loganzsound/sounds/872960/
+- « whoosh 1 short » par Logicogonist : https://freesound.org/people/Logicogonist/sounds/803773/
 - « Basic Fire Whoosh 2 » par LookIMadeAThing : https://freesound.org/people/LookIMadeAThing/sounds/260555/
 - « Rat Nibbling_1-2.aif » par lucaslara : https://freesound.org/people/lucaslara/sounds/154477/
 - « dogskitter.wav » par luckylittleraven : https://freesound.org/people/luckylittleraven/sounds/208654/
@@ -609,6 +612,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Stretch - Short » par NearTheAtmoshphere : https://freesound.org/people/NearTheAtmoshphere/sounds/676988/
 - « finger-snap-stereo-10.wav » par newagesoup : https://freesound.org/people/newagesoup/sounds/364730/
 - « hit-tap-strike-cardboard-box-13-times.wav » par newagesoup : https://freesound.org/people/newagesoup/sounds/364932/
+- « Phantoms' Whispers » par NicknameLarry : https://freesound.org/people/NicknameLarry/sounds/489897/
 - « Scream.wav » par nicktermer : https://freesound.org/people/nicktermer/sounds/320247/
 - « Gull.wav » par nigelcoop : https://freesound.org/people/nigelcoop/sounds/73497/
 - « crow.wav » par nigelcoop : https://freesound.org/people/nigelcoop/sounds/75162/
@@ -818,6 +822,8 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Monster Moan Groan Growl.mp3 » par SnowFightStudios : https://freesound.org/people/SnowFightStudios/sounds/643766/
 - « Monster Moan Groan Growl.mp3 » par SnowFightStudios : https://freesound.org/people/SnowFightStudios/sounds/643766/
 - « footsteps snow -20 degrees C.aif » par Snstro : https://freesound.org/people/Snstro/sounds/614052/
+- « Ship Bell Two Chimes » par Sojan : https://freesound.org/people/Sojan/sounds/353232/
+- « Ship Bell Single Ring » par Sojan : https://freesound.org/people/Sojan/sounds/353233/
 - « Cricket Chirp » par Sojan : https://freesound.org/people/Sojan/sounds/400663/
 - « Glass Marbles Rolling on Wood.wav » par Solar01 : https://freesound.org/people/Solar01/sounds/661650/
 - « snap dry.wav » par Sorinious_Genious : https://freesound.org/people/Sorinious_Genious/sounds/559973/
@@ -849,6 +855,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Match Sizzle 01 » par squareal : https://freesound.org/people/squareal/sounds/237402/
 - « Match Sizzle 02 » par squareal : https://freesound.org/people/squareal/sounds/237407/
 - « iron whoosh » par squidge316 : https://freesound.org/people/squidge316/sounds/443466/
+- « cloth flap » par ssierra1202 : https://freesound.org/people/ssierra1202/sounds/391945/
 - « ropes » par ssierra1202 : https://freesound.org/people/ssierra1202/sounds/391946/
 - « Seagull single call » par steaq : https://freesound.org/people/steaq/sounds/263786/
 - « Work boots on wood floor » par Stefan021 : https://freesound.org/people/Stefan021/sounds/798871/
@@ -871,6 +878,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Strong Melee Swing » par SypherZent : https://freesound.org/people/SypherZent/sounds/420670/
 - « Laugh Creaures Laughter Fantasy Mastered 200614_0003_01.wav » par szegvari : https://freesound.org/people/szegvari/sounds/522114/
 - « Girl_Scream.wav » par tcrocker68 : https://freesound.org/people/tcrocker68/sounds/235592/
+- « Bell ringing & dropping.wav » par Techienanna : https://freesound.org/people/Techienanna/sounds/396551/
 - « human roar 2 » par th3romeo : https://freesound.org/people/th3romeo/sounds/528838/
 - « human roar 1 » par th3romeo : https://freesound.org/people/th3romeo/sounds/528839/
 - « Reindeer Sound Mating Male Park Japan » par thabigm : https://freesound.org/people/thabigm/sounds/758377/

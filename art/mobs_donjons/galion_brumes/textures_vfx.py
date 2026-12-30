@@ -517,6 +517,57 @@ def vent():
     save_add(out, 'vent.png')
 
 
+# ---------------------------------------------------------------------------------------------- Brumelin
+LINCEUL = [(29, 37, 41), (44, 55, 60), (63, 77, 83), (86, 102, 108), (112, 129, 135), (142, 159, 164), (180, 195, 198)]
+
+
+def griffes_arc():
+    """Taillade (128 x 32, additif) : trois entailles paralleles le long de l'arc (u), effilees aux deux bouts."""
+    w, h = 128, 32
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    v = np.zeros((h, w), np.float32)
+    for k, yy in enumerate((7, 16, 25)):
+        env = np.clip(np.sin(np.clip((u - 0.04 * k) / 0.9, 0, 1) * np.pi), 0, 1) ** 0.8
+        v = np.maximum(v, np.clip(1 - np.abs(y - yy) / (0.6 + 2.6 * env), 0, 1) * env * (1.0 if k == 1 else 0.8))
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(BRUME, 2 + v * 2.9)
+    out[..., 3] = np.clip(v * 1.4, 0, 1) * 255
+    save_add(out, 'griffes_arc.png')
+
+
+def lambeau():
+    """Lambeaux de linceul (4 images de 32 x 32 en bande, translucide) : morceaux de toile dechires aux bords effiloches."""
+    n, f = 32, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    for k in range(f):
+        nz = noise(n, n, 5, 191 + k, 3)
+        rr = np.random.default_rng(201 + k)
+        ax, ay, ang = rr.uniform(8, 12), rr.uniform(5, 9), rr.uniform(0, np.pi)
+        xr = (x - 15.5) * np.cos(ang) + (y - 15.5) * np.sin(ang)
+        yr = -(x - 15.5) * np.sin(ang) + (y - 15.5) * np.cos(ang)
+        m = (np.hypot(xr / ax, yr / ay) + (nz - 0.5) * 0.7) < 1.0
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(LINCEUL, 2 + nz * 3 + 0.6 * np.sin(xr * 0.9))
+        img[..., 3] = m * 240
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'lambeau.png')
+
+
+def brouillard_sol():
+    """Banc de brouillard au sol (256 x 256, translucide) : nappe laiteuse en volutes, bord tres doux, quelques trouees."""
+    n = 256
+    r, a = polar(n)
+    nz = noise(n, n, 6, 211, 4)
+    nz2 = noise(n, n, 14, 223, 3)
+    v = np.clip(1 - r / (0.7 + 0.25 * nz), 0, 1) ** 0.8 * (0.55 + 0.45 * nz2)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(BRUME, 1.6 + v * 2.6) * 0.55 + np.array((200, 214, 220), np.float32) * 0.45
+    out[..., 3] = np.clip(v * 1.1, 0, 1) * 215
+    save(out, 'brouillard_sol.png')
+
+
 def oeufs():
     mark = [(x, 2, (126, 53, 37)) for x in range(4, 12)] + [(x, 1, (126, 53, 37)) for x in range(6, 10)]
     mark += [(6, 6, (150, 210, 234)), (9, 6, (30, 40, 40)), (10, 6, (194, 191, 172)), (10, 5, (194, 191, 172))]
@@ -532,6 +583,9 @@ def oeufs():
     markg = [(x, 4, (201, 168, 67)) for x in range(9, 13)] + [(12, 5, (154, 70, 51)), (7, 4, (150, 210, 234))]
     markg += [(x, y, (14, 19, 23)) for x in range(2, 5) for y in (10, 11)] + [(x, y, (14, 19, 23)) for x in range(12, 15) for y in (10, 11)]
     oeuf('goelande', [(95, 114, 128), (138, 158, 169), (181, 199, 207), (214, 227, 232)], [(60, 78, 90), (83, 104, 117), (201, 168, 67)], markg)
+    markb = [(x, y, (8, 10, 12)) for x in range(5, 11) for y in range(4, 9)] + [(6, 6, (150, 210, 234)), (9, 6, (150, 210, 234))]
+    markb += [(12, y, (85, 144, 122)) for y in range(9, 13)] + [(11, 12, (85, 144, 122)), (13, 12, (85, 144, 122))]
+    oeuf('brumelin', [(44, 55, 60), (63, 77, 83), (86, 102, 108), (112, 129, 135)], [(29, 37, 41), (142, 159, 164), (150, 210, 234)], markb)
     oeuf('noyeur', [(52, 66, 60), (74, 92, 83), (98, 119, 107), (126, 148, 133)], [(34, 47, 64), (61, 78, 102), (154, 70, 51)], mark)
 
 
@@ -558,5 +612,8 @@ if __name__ == '__main__':
     plume()
     onde_cri()
     vent()
+    griffes_arc()
+    lambeau()
+    brouillard_sol()
     oeufs()
     print('textures galion_vfx ecrites')

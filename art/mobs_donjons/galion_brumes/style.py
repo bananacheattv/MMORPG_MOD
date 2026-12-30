@@ -314,3 +314,47 @@ MANTEAU = Mat(P_MANTEAU, level=0.55, noise=0.14, scale=2.0, grad=0.3, up=0.2, ri
 POINTE = Mat(P_POINTE, level=0.5, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.15)
 BEC = Mat(P_BEC, level=0.6, noise=0.12, scale=1.0, grad=0.35, up=0.25, rim=0.15)
 PALME = Mat(P_PALME, level=0.55, noise=0.15, scale=1.0, grad=0.3, up=0.2, rim=0.12)
+
+# ---------------------------------------------------------------------------------------------- Brumelin
+P_LINCEUL = pal('#1d2529', '#2c373c', '#3f4d53', '#56666c', '#708187', '#8e9fa4', '#b4c3c6')     # toile a voile delavee, bleuie
+
+
+def plis(f):
+    """Linceul : grands plis verticaux de toile (bandes claires et sombres qui ondulent), une couture, quelques taches de
+    sel ; un rare fil de brume luisant qui s'echappe d'un trou."""
+    r = f.rng
+    if f.side:
+        ph = r.uniform(0, 6.28)
+        for x in range(f.w):
+            v = math.sin(x * 0.85 + ph) + 0.5 * math.sin(x * 2.1 + ph * 2)
+            for y in range(f.h):
+                w = v + 0.25 * math.sin(y * 0.5 + x)
+                if w > 0.9:
+                    f.px(x, y, P_LINCEUL[4])
+                elif w < -0.9:
+                    f.px(x, y, P_LINCEUL[1])
+        if f.w > 6:
+            cx = f.w // 2 + r.randint(-2, 2)
+            for y in range(0, f.h, 2):
+                f.px(cx, y, P_LINCEUL[2])
+    for _ in range(max(1, f.w * f.h // 70)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_LINCEUL[5])
+    if r.random() < 0.5:
+        f.px(r.randrange(f.w), r.randrange(f.h), P_BRUME[3], glow=True)
+
+
+def ourlet_brume(f):
+    """Bas du linceul : la toile se defait en brume (texels du bas de plus en plus clairs et luisants)."""
+    if not f.side:
+        return
+    r = f.rng
+    for x in range(f.w):
+        n = r.randint(1, max(1, f.h // 3))
+        for k in range(n):
+            if r.random() < 0.6:
+                f.px(x, f.h - 1 - k, P_BRUME[2 + (k == 0)], glow=True)
+
+
+LINCEUL = Mat(P_LINCEUL, level=0.5, noise=0.09, scale=(2, 4), grad=0.35, up=0.2, down=-0.3, rim=0.1, decos=[plis, tatter(3, 5, 0.05)])
+LINCEUL_BAS = Mat(P_LINCEUL, level=0.45, noise=0.1, scale=(2, 4), grad=0.35, up=0.15, rim=0.1, decos=[plis, ourlet_brume, tatter(5, 9, 0.08)])
+CAPUCHE = Mat(P_LINCEUL, level=0.5, noise=0.08, scale=(2, 3), grad=0.4, up=0.25, down=-0.4, rim=0.12, decos=[plis, tatter(2, 3, 0.03)])

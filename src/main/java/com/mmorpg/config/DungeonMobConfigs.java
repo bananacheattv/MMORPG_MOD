@@ -115,5 +115,9 @@ public final class DungeonMobConfigs {
         MobConfig goe = mob(m, "goelande", "Goélande", 15, Role.RAPIDE, 0.25);
         drop(goe, "piece_or", 0.85, 2, 6);
         drop(goe, "algues_enchevetrees", 0.25, 1, 1);
+
+        MobConfig bru = mob(m, "brumelin", "Brumelin", 15, Role.SPECIAL, 0.2);
+        drop(bru, "piece_or", 0.85, 2, 7);
+        drop(bru, "pierre_amelioration", 0.07, 1, 1);
     }
 }

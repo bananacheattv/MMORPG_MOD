@@ -1292,6 +1292,73 @@ def goelande(rng):
     write(m, 'ambiance2', layer((0, lp(gulls(0, 3.0, 2.0, 0.0), 3000), 0)), 'ambiance')
 
 
+# ---------------------------------------------------------------------------------------------- Galion : Brumelin
+def ship_bell(i=0, d=2.0, st=0.0):
+    sid, t = ((353233, 0.05), (468847, 0.5), (665100, 0.0), (468847, 2.05), (353232, 0.33))[i]
+    return T('mdj_galion_bell', sid, t, d, st, 0.002, min(0.6, d / 3))       # vraie cloche de navire
+
+
+def bell_drop(d=1.2, st=0.0):
+    return T('mdj_galion_handbell', 396551, 1.95, d, st, 0.004, 0.3)       # vraie cloche qui tombe et roule
+
+
+def whisper(i=0, t=None, d=1.4, st=0.0):
+    sid, t0 = ((489897, 0.1), (234044, 0.25), (570851, 2.2), (211872, 1.05))[i]
+    return T('mdj_galion_whisper', sid, t0 if t is None else t, d, st, 0.03, 0.3)   # vrais chuchotements
+
+
+def cloth(i=0, d=0.7, st=0.0):
+    sid, t = ((391945, 0.0), (877979, 0.0), (494797, 0.0))[i]
+    return T('mdj_galion_cloth', sid, t, d, st, 0.003, 0.15)                # vraie toile qui claque
+
+
+def ghost_woosh(t=0.0, d=1.2, st=0.0):
+    return T('mdj_galion_ghostwoosh', 856169, t, d, st, 0.02, 0.3)         # vrai souffle de brume
+
+
+def brumelin(rng):
+    m = 'brumelin'
+    # flotte (2) : le linceul bruisse
+    write(m, 'flotte1', layer((0, cloth(0, 0.7, -1.0), 0)), 'pas')
+    write(m, 'flotte2', layer((0, cloth(1, 0.8, -2.0), 0)), 'pas')
+
+    # griffe (3) : griffes d'os qui fendent l'air
+    write(m, 'griffe1', layer((0, swipe(0.0, 0.45), 0), (0.0, T('mdj_galion_ghostwoosh', 803773, 0.0, 0.22, 0.0, 0.002, 0.08), -6)), 'attaque')
+    write(m, 'griffe2', layer((0, swish(0, 0.45, -1.0), 0)), 'attaque')
+    write(m, 'griffe3', layer((0, swipe(-1.5, 0.45), 0), (0.0, swish(1, 0.35, 1.0), -5)), 'attaque')
+
+    # touche (2)
+    write(m, 'touche1', layer((0, tear(0.0, 0.4), 0), (0.0, claws(1), -4)), 'attaque')
+    write(m, 'touche2', layer((0, tear(-1.5, 0.45), 0)), 'attaque')
+
+    # dissout : se dechire en brume ; surgit : s'en reforme
+    write(m, 'dissout', layer((0, ghost_woosh(0.0, 1.2, 0.0), 0), (0.15, cloth(1, 0.8, 0.0), -6)), 'attaque')
+    write(m, 'surgit', layer((0, ghost_woosh(1.3, 0.9, 1.0), 0), (0.0, whisper(1, 0.0, 0.6, 0.0), -6), (0.05, cloth(0, 0.6, 0.0), -4)), 'attaque')
+
+    # cloche (3) : la cloche de brume du galion
+    write(m, 'cloche1', layer((0, ship_bell(0, 2.2, 0.0), 0)), 'attaque')
+    write(m, 'cloche2', layer((0, ship_bell(1, 1.5, 0.0), 0)), 'attaque')
+    write(m, 'cloche3', layer((0, ship_bell(2, 2.0, -1.0), 0)), 'attaque')
+
+    # brouillard : le banc monte, souffle sourd et vent
+    write(m, 'brouillard', layer((0, lp(wind(1.8, -2.0), 2500), 0), (0.0, gust_wind(1, 0.0, 1.2, -2.0), -5), (0.2, ghost(4, 1.6, 0.0), -11)), 'attaque')
+
+    # murmure (2)
+    write(m, 'murmure1', layer((0, whisper(0, None, 1.6, 0.0), 0)), 'voix')
+    write(m, 'murmure2', layer((0, whisper(1, None, 1.4, 0.0), 0)), 'voix')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, ghost(0, 0.8, 0.0), 0), (0.0, whisper(3, None, 0.6, 0.0), -9)), 'voix')
+    write(m, 'cri2', layer((0, ghost(5, 0.9, -1.0), 0)), 'voix')
+
+    # mort : long gemissement, le linceul retombe, la cloche tombe et roule
+    write(m, 'mort', layer((0, glide(ghost(2, 1.6, 0.0), 1.0, 0.9), 0), (0.9, cloth(0, 0.6, -2.0), -4), (1.2, bell_drop(1.2, 0.0), -3)), 'mort')
+
+    # ambiance (2) : une cloche au loin dans la brume, des chuchotements
+    write(m, 'ambiance1', layer((0, lp(ship_bell(3, 2.4, 0.0), 2500), 0), (0.0, wind(2.2, -1.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(whisper(2, None, 2.0, 0.0), 4000), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
-        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande}
+        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin}
