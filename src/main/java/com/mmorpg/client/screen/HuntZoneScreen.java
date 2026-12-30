@@ -122,9 +122,9 @@ public class HuntZoneScreen extends MmoScreen {
     private void stepper(GuiGraphicsExtractor g, int x, int y, String label, int value, int lo, int hi, int step, java.util.function.IntConsumer set) {
         g.text(font, label, x, y + 4, Ui.TEXT, false);
         int bx = x + 72;
-        button(g, bx, y, 16, 14, "-", value > lo, Ui.GOLD, () -> set.accept(Math.max(lo, value - step)));
+        goldButton(g, bx, y, 16, 14, "-", value > lo, Ui.GOLD, () -> set.accept(Math.max(lo, value - step)));
         g.centeredText(font, Component.literal(String.valueOf(value)), bx + 33, y + 4, Ui.GOLD_LIGHT);
-        button(g, bx + 50, y, 16, 14, "+", value < hi, Ui.GOLD, () -> set.accept(Math.min(hi, value + step)));
+        goldButton(g, bx + 50, y, 16, 14, "+", value < hi, Ui.GOLD, () -> set.accept(Math.min(hi, value + step)));
     }
 
     @Override
@@ -145,9 +145,9 @@ public class HuntZoneScreen extends MmoScreen {
             g.text(font, font.plainSubstrByWidth(z.nom, lw - 12), lx + 8, y + 3, Ui.TEXT, false);
             g.text(font, "niv. " + z.min + "-" + z.max, lx + 8, y + 13, Ui.MUTED, false);
             String zid = z.id;
-            button(g, lx + lw - 56, y + 11, 16, 11, "●", true, z.actif ? Ui.GREEN : Ui.RED, () -> send("toggle", zid));
-            button(g, lx + lw - 38, y + 11, 16, 11, "TP", true, Ui.BLUE, () -> send("tp", zid));
-            button(g, lx + lw - 20, y + 11, 16, 11, "x", true, Ui.RED, () -> send("delete", zid));
+            goldButton(g, lx + lw - 56, y + 11, 16, 11, "●", true, z.actif ? 0xFF3A8A4A : 0xFFA03A3A, () -> send("toggle", zid));
+            goldButton(g, lx + lw - 38, y + 11, 16, 11, "TP", true, 0xFF3A6AA0, () -> send("tp", zid));
+            goldButton(g, lx + lw - 20, y + 11, 16, 11, "x", true, 0xFFA03A3A, () -> send("delete", zid));
         }
         // ---- creation
         int rx = left + 144, rw = pw - 150;
@@ -166,7 +166,7 @@ public class HuntZoneScreen extends MmoScreen {
         stepper(g, rx, y, "Monstres max", cap, 1, 200, 2, v -> cap = v);
         stepper(g, rx + 150, y, "Zone sûre", safe, 0, 500, 5, v -> safe = v);
         y += 18;
-        button(g, rx, y, 150, 14, "Récolte des cultures : " + (harvest ? "OUI" : "non"), true, harvest ? Ui.GREEN : Ui.GOLD_DARK, () -> harvest = !harvest);
+        goldButton(g, rx, y, 150, 14, "Récolte des cultures : " + (harvest ? "OUI" : "non"), true, harvest ? 0xFF3A8A4A : 0xFF4A3A6A, () -> harvest = !harvest);
         g.text(font, picked.size() + " monstre(s) choisi(s)", rx + 156, y + 4, picked.isEmpty() ? Ui.RED : Ui.GREEN, false);
         // ---- monstres
         y += 20;
@@ -182,15 +182,15 @@ public class HuntZoneScreen extends MmoScreen {
                 String k = mobKeys.get(idx);
                 boolean on = picked.contains(k);
                 int bx = rx + c * (cw + 3), by = y + r * (ch + 2);
-                button(g, bx, by, cw, ch, font.plainSubstrByWidth(k, cw - 8), true, on ? Ui.GREEN : Ui.GOLD_DARK, () -> {
+                goldButton(g, bx, by, cw, ch, font.plainSubstrByWidth(k, cw - 8), true, on ? 0xFF3A8A4A : 0xFF4A3A6A, () -> {
                     if (!picked.remove(k)) picked.add(k);
                 });
             }
         }
         // ---- validation
         int by = top + ph - 32;
-        button(g, rx, by, 120, 18, "Créer la zone", selection && !picked.isEmpty() && !id.getValue().isBlank(), 0xFF3A8A4A, this::create);
-        button(g, rx + 126, by, 80, 18, "Effacer coins", selection, Ui.GOLD_DARK, () -> send("clear", ""));
+        goldButton(g, rx, by, 120, 18, "Créer la zone", selection && !picked.isEmpty() && !id.getValue().isBlank(), 0xFF3A8A4A, this::create);
+        goldButton(g, rx + 126, by, 80, 18, "Effacer coins", selection, 0xFF4A3A6A, () -> send("clear", ""));
         g.text(font, font.plainSubstrByWidth(message.isEmpty() ? "Molette : défiler les monstres." : message, rw), rx, top + ph - 10, message.isEmpty() ? Ui.MUTED : messageColor, false);
     }
 

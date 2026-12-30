@@ -120,15 +120,64 @@ final class DevUiFrames {
             return new HuntZoneScreen(t).preview();
         });
         add("jobs", JobsScreen::new);
-        add("achievements", AchievementsScreen::new);
-        add("skills", SkillsScreen::new);
-        add("quests", QuestLogScreen::new);
-        add("party", PartyScreen::new);
+        add("achievements", () -> {
+            var d = ClientData.DATA;
+            d.counters.put("level", 27L);
+            int n = 0;
+            for (var ach : com.mmorpg.achievement.Achievement.all().values()) if (n++ % 2 == 0 && ach.target() <= 25) d.achievements.put(ach.id(), System.currentTimeMillis());
+            AchievementsScreen.previewTitles(false);
+            return new AchievementsScreen();
+        });
+        add("achievements_titres", () -> { AchievementsScreen.previewTitles(true); return new AchievementsScreen(); });
+        add("skills", () -> {
+            var d = ClientData.DATA;
+            d.playerClass = com.mmorpg.rpg.PlayerClass.MAGE;
+            d.level = 34;
+            ClientData.skillPoints = 2;
+            int n = 0;
+            for (var sk : com.mmorpg.skill.Skills.forClass(d.playerClass)) { if (d.level >= sk.unlockLevel) d.skillRanks.put(sk.id, 1 + (n++ % 3)); }
+            var list = com.mmorpg.skill.Skills.forClass(d.playerClass);
+            for (int i = 0; i < Math.min(4, list.size()); i++) if (!list.get(i).passive) d.skillBar[i] = list.get(i).id;
+            return new SkillsScreen();
+        });
+        add("talents", () -> { TalentsScreen.previewSpec = false; return new TalentsScreen(); });
+        add("talents_spec", () -> { TalentsScreen.previewSpec = true; return new TalentsScreen(); });
+        add("journal", JournalScreen::new);
+        add("job_detail", () -> new JobDetailScreen(com.mmorpg.job.Job.values()[0], 1));
+        add("quests", () -> { ClientData.quests = sampleQuests(); return new QuestLogScreen(); });
+        add("party", () -> { ClientData.party = new CompoundTag(); return new PartyScreen(); });
+        add("party_groupe", () -> {
+            var t = new CompoundTag();
+            t.putBoolean("isLeader", true);
+            var l = new net.minecraft.nbt.ListTag();
+            Object[][] ms = {{"VisualChecks", 2, 42, true, true}, {"Lyra", 3, 38, true, false}, {"Borin", 1, 45, true, false}, {"Kael", 4, 40, false, false}};
+            for (var m : ms) {
+                var e = new CompoundTag();
+                e.putString("name", (String) m[0]); e.putInt("class", (int) m[1]); e.putInt("level", (int) m[2]);
+                e.putBoolean("online", (boolean) m[3]); e.putBoolean("leader", (boolean) m[4]);
+                e.putFloat("hp", 0.4f + 0.15f * (int) m[1]); e.putFloat("mana", 0.9f - 0.1f * (int) m[1]);
+                l.add(e);
+            }
+            t.put("members", l);
+            ClientData.party = t;
+            return new PartyScreen();
+        });
         add("pets", PetsScreen::new);
         add("mounts", MountsScreen::new);
         add("cosmetics", CosmeticsScreen::new);
-        add("bestiary", BestiaryScreen::new);
+        add("bestiary", () -> {
+            if (ClientData.mobInfo.isEmpty()) ClientData.mobInfo = com.mmorpg.server.BestiaryInfo.build();
+            var keys = new java.util.ArrayList<>(ClientData.mobInfo.keySet());
+            java.util.Collections.sort(keys);
+            for (int i = 0; i < keys.size(); i++) if (i % 3 != 2) ClientData.DATA.kills.put(keys.get(i), 3 + i * 7);
+            String best = null;
+            for (String k : keys) if (ClientData.DATA.kills.containsKey(k) && !ClientData.mobInfo.getCompoundOrEmpty(k).getBooleanOr("boss", false)
+                    && (best == null || ClientData.mobInfo.getCompoundOrEmpty(k).getListOrEmpty("drops").size() > ClientData.mobInfo.getCompoundOrEmpty(best).getListOrEmpty("drops").size())) best = k;
+            if (best != null) BestiaryScreen.select(best);
+            return new BestiaryScreen();
+        });
         add("wiki", WikiScreen::new);
+        add("wiki_fiche", () -> new WikiScreen("catalogue-armes"));
         add("class_select", ClassSelectScreen::new);
         add("weekly", () -> {
             var data = new CompoundTag();
@@ -260,6 +309,16 @@ final class DevUiFrames {
             data.putInt("bracket", 2);
             return new ArenaScreen(data);
         });
+        add("arena_file", () -> {
+            var data = new CompoundTag();
+            data.putInt("bracket", 1);
+            data.putBoolean("queued", true);
+            data.putString("queueKind", "FEU");
+            data.putInt("FEU", 7);
+            data.putInt("DUNES", 2);
+            data.putString("status", "Inscrit à l'Arène de feu : 7 / 10 joueurs, départ dès que c'est complet.");
+            return new ArenaScreen(data);
+        });
         add("guild", () -> {
             var guild = new com.mmorpg.guild.GuildStore.Guild();
             guild.name = "Les Veilleurs d’Aeloria";
@@ -272,7 +331,7 @@ final class DevUiFrames {
             data.putString("guild", new com.google.gson.Gson().toJson(guild));
             return new GuildScreen(data);
         });
-        for (int tab : new int[]{0, 2, 3, 4, 6, 8, 9}) add("guild_tab" + tab, () -> {
+        for (int tab : new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}) add("guild_tab" + tab, () -> {
             var guild = new com.mmorpg.guild.GuildStore.Guild();
             guild.name = "Les Veilleurs d’Aeloria"; guild.level = 4; guild.gold = 25000; guild.hallLevel = 2; guild.bosses = 7;
             guild.motd = "Raid Yggdrasil samedi 20h"; guild.pins.add("Aeloria : Pas de PvP en hall"); guild.pins.add("Aeloria : Dons de matériaux ouverts");
@@ -280,6 +339,10 @@ final class DevUiFrames {
             guild.trophies.addAll(java.util.List.of("BOSS0", "BOSS1", "BOSS2", "QUESTS_10", "MEMBERS_10"));
             var self = new java.util.UUID(0, 1);
             guild.members.put(self, new com.mmorpg.guild.GuildStore.Member(self, "Aeloria", "CHEF"));
+            String[][] more = {{"Lyra", "OFFICIER"}, {"Borin", "MEMBRE"}, {"Kael", "MEMBRE"}, {"Mira", "OFFICIER"}, {"Thorn", "MEMBRE"}};
+            for (int i = 0; i < more.length; i++) { var id = new java.util.UUID(0, 10 + i); guild.members.put(id, new com.mmorpg.guild.GuildStore.Member(id, more[i][0], more[i][1])); }
+            guild.history.add("2026-11-03T18:20:00Z · Lyra est promue officière");
+            guild.history.add("2026-11-02T21:05:00Z · Gardien 3 vaincu (Orméa, Voile des Cieux)");
             guild.activity.put(self, new com.mmorpg.guild.GuildStore.Activity());
             guild.activity.get(self).lastSeen = System.currentTimeMillis(); guild.activity.get(self).gold = 15000; guild.activity.get(self).kills = 340; guild.activity.get(self).quests = 5;
             com.mmorpg.guild.GuildExtras.roll(guild);
@@ -300,6 +363,49 @@ final class DevUiFrames {
             var reqs = new net.minecraft.nbt.ListTag(); var r = new CompoundTag(); r.putString("id", java.util.UUID.randomUUID().toString()); r.putString("name", "Thorn"); reqs.add(r); data.put("requests", reqs);
             return new FriendsScreen(data);
         });
+    }
+
+    /** Quetes de vitrine : une de chaque categorie, objectifs a moitie faits, une a rendre. */
+    static net.minecraft.nbt.ListTag sampleQuests() {
+        var list = new net.minecraft.nbt.ListTag();
+        Object[][] qs = {
+                {"principale", "La Flamme d'Aeloria", 12, true, false, "Flammèche vous a confié une mission : rallumer les trois brasiers du Val d'Ambre avant que la brume ne recouvre le village.", new Object[][]{{"action", "Rallumer un brasier", 3, 2}, {"kill", "*", 10, 10}, {"talk", "Parler à l'Ancien Maelis", 1, 0}}, 2400L, 750L, new String[]{"mmorpg:verdite", "minecraft:golden_apple"}},
+                {"secondaire", "Des peaux pour l'hiver", 8, false, true, "Le tanneur Orvald manque de peaux pour habiller les gardes du rempart nord.", new Object[][]{{"collect", "minecraft:leather", 12, 12}}, 800L, 220L, new String[]{"minecraft:leather_chestplate"}},
+                {"reputation", "Serment des Gardiens", 20, false, false, "Prouvez votre valeur à l'Ordre des Gardiens en nettoyant les ruines de Kael-Dor.", new Object[][]{{"kill", "*", 25, 9}, {"visit", "Ruines de Kael-Dor", 1, 1}}, 3600L, 1200L, new String[]{}},
+                {"journaliere", "Contrat du jour : minerai", 5, false, false, "La guilde des mineurs paie bien pour du minerai frais.", new Object[][]{{"collect", "minecraft:iron_ore", 20, 6}}, 500L, 150L, new String[]{"minecraft:iron_pickaxe"}},
+        };
+        for (int i = 0; i < qs.length; i++) {
+            Object[] q = qs[i];
+            var t = new CompoundTag();
+            t.putString("id", "vitrine:" + i);
+            t.putString("qkind", (String) q[0]);
+            t.putString("name", (String) q[1]);
+            t.putInt("minLevel", (Integer) q[2]);
+            t.putBoolean("tracked", (Boolean) q[3]);
+            t.putBoolean("completable", (Boolean) q[4]);
+            t.putBoolean("active", true);
+            t.putString("desc", (String) q[5]);
+            t.putString("giver", i == 1 ? "Orvald le tanneur" : "");
+            var objs = new net.minecraft.nbt.ListTag();
+            for (Object[] o : (Object[][]) q[6]) {
+                var ot = new CompoundTag();
+                ot.putString("type", (String) o[0]);
+                if (o[0].equals("talk") || o[0].equals("action")) ot.putString("label", (String) o[1]); else ot.putString("target", (String) o[1]);
+                ot.putInt("count", (Integer) o[2]);
+                ot.putInt("progress", (Integer) o[3]);
+                objs.add(ot);
+            }
+            t.put("objectives", objs);
+            var rw = new CompoundTag();
+            rw.putLong("xp", (Long) q[7]);
+            rw.putLong("gold", (Long) q[8]);
+            var items = new net.minecraft.nbt.ListTag();
+            for (String it : (String[]) q[9]) { var e = new CompoundTag(); e.putString("item", it); e.putInt("count", it.contains("verdite") ? 3 : 1); items.add(e); }
+            rw.put("items", items);
+            t.put("rewards", rw);
+            list.add(t);
+        }
+        return list;
     }
 
     private static CompoundTag auctionData() {
@@ -527,7 +633,40 @@ final class DevUiFrames {
             d.put("list", l);
             return new TeleporterScreen(d);
         });
-        add("pnj_pvp_store", () -> new PvpStoreScreen(new CompoundTag()));
+        for (int cat = 0; cat < 3; cat++) {
+            final int c = cat;
+            add(cat == 0 ? "pnj_pvp_store" : cat == 1 ? "pnj_pvp_store_equipement" : "pnj_pvp_store_titres", () -> {
+                var d = new CompoundTag();
+                d.putLong("points", 2350);
+                var products = new net.minecraft.nbt.ListTag();
+                for (var p : com.mmorpg.competition.PvpProgression.products()) {
+                    if (p.cls() >= 0 && p.cls() != com.mmorpg.rpg.PlayerClass.TANK.ordinal()) continue;
+                    var t = new CompoundTag();
+                    t.putString("id", p.id()); t.putString("label", p.label()); t.putString("item", p.item()); t.putString("unlock", p.unlock());
+                    t.putLong("price", p.price()); t.putInt("count", p.count()); t.putInt("level", p.level());
+                    products.add(t);
+                }
+                d.put("products", products);
+                var screen = new PvpStoreScreen(d);
+                screen.selectCategory(c);
+                return screen;
+            });
+        }
+        add("pnj_quest_giver_liste", () -> {
+            var d = new CompoundTag();
+            d.putString("name", "Borin · Maître artisan");
+            d.putInt("completed", 5);
+            var all = sampleQuests();
+            var active = new net.minecraft.nbt.ListTag();
+            var av = new net.minecraft.nbt.ListTag();
+            for (int i = 0; i < all.size(); i++) {
+                var q = all.getCompoundOrEmpty(i).copy();
+                if (i >= 2) { q.putBoolean("active", false); q.putBoolean("completable", false); av.add(q); } else active.add(q);
+            }
+            d.put("active", active);
+            d.put("available", av);
+            return new QuestGiverScreen(d);
+        });
         add("pnj_bank", () -> {
             var d = new CompoundTag();
             d.putLong("bank", 12500);

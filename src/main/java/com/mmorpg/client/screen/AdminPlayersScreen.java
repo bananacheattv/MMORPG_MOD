@@ -314,7 +314,7 @@ public class AdminPlayersScreen extends MmoScreen {
         for (Page p : Page.values()) {
             int tx = rx + p.ordinal() * (tw + 3);
             boolean on = p == page;
-            button(g, tx, top + 26, tw, 14, p.label, true, on ? Ui.GOLD : Ui.LINE, () -> {
+            goldButton(g, tx, top + 26, tw, 14, p.label, true, on ? Ui.GOLD : 0xFF4A3A6A, () -> {
                 page = p;
                 scroll = 0;
                 selKey = null;
@@ -416,7 +416,7 @@ public class AdminPlayersScreen extends MmoScreen {
             int bx = sx + col * (cw + 3), by = y0 + 10 + row * 15;
             if (by + 14 > y1) break;
             String k = SHORTCUTS[i][1];
-            button(g, bx, by, cw, 13, SHORTCUTS[i][0], true, Ui.LINE, () -> {
+            goldButton(g, bx, by, cw, 13, SHORTCUTS[i][0], true, 0xFF4A3A6A, () -> {
                 page = Page.DONNEES;
                 path.clear();
                 if (cur.getCompoundOrEmpty("data").get(k) != null && isContainer(cur.getCompoundOrEmpty("data").get(k))) path.add(k);
@@ -428,7 +428,7 @@ public class AdminPlayersScreen extends MmoScreen {
             bar(g, rx, rw, selKey.equals("@bank") ? "Or en banque (joueur connecté à ce serveur)" : "Nouvelle valeur pour « " + label(selKey) + " »");
             placeBoxes(rx, rw, rw - 160, false);
             boolean bank = selKey.equals("@bank");
-            button(g, rx + rw - 72, top + ph - 31, 72, 15, "Appliquer", true, Ui.GREEN, () -> {
+            goldButton(g, rx + rw - 72, top + ph - 31, 72, 15, "Appliquer", true, 0xFF3A8A4A, () -> {
                 if (bank) action("bankgold", value.getValue());
                 else send(editRequest("set", fullPath(selKey)));
             });
@@ -445,7 +445,7 @@ public class AdminPlayersScreen extends MmoScreen {
         for (String p : path) crumb.append(" › ").append(label(p));
         g.text(font, font.plainSubstrByWidth(crumb.toString(), rw - 60), rx, y0 - 1, Ui.GOLD, false);
         if (!path.isEmpty()) {
-            button(g, rx + rw - 54, y0 - 3, 54, 12, "◀ Retour", true, Ui.LINE, () -> {
+            goldButton(g, rx + rw - 54, y0 - 3, 54, 12, "◀ Retour", true, 0xFF4A3A6A, () -> {
                 path.remove(path.size() - 1);
                 selKey = null;
                 scroll = 0;
@@ -483,9 +483,9 @@ public class AdminPlayersScreen extends MmoScreen {
         if (selKey != null) {
             bar(g, rx, rw, "Valeur de « " + label(selKey) + " »");
             placeBoxes(rx, rw, rw - 150, false);
-            button(g, rx + rw - 72, top + ph - 31, 72, 15, "Appliquer", true, Ui.GREEN, () -> send(editRequest("set", fullPath(selKey))));
+            goldButton(g, rx + rw - 72, top + ph - 31, 72, 15, "Appliquer", true, 0xFF3A8A4A, () -> send(editRequest("set", fullPath(selKey))));
             if (map || list) {
-                button(g, rx + rw - 144, top + ph - 31, 70, 15, "Supprimer", true, Ui.RED, () -> {
+                goldButton(g, rx + rw - 144, top + ph - 31, 70, 15, "Supprimer", true, 0xFFA03A3A, () -> {
                     if (confirmed("del" + selKey)) {
                         send(editRequest("del", fullPath(selKey)));
                         selKey = null;
@@ -496,8 +496,8 @@ public class AdminPlayersScreen extends MmoScreen {
         } else if (map || list) {
             bar(g, rx, rw, map ? "Ajouter : nom de l'entrée puis valeur" : "Ajouter une valeur à la liste");
             placeBoxes(rx, rw, map ? rw - 84 - 140 : rw - 140, map);
-            button(g, rx + rw - 136, top + ph - 31, 66, 15, "Ajouter", !path.isEmpty() || map, Ui.GREEN, () -> send(editRequest("add", fullPath(null))));
-            button(g, rx + rw - 68, top + ph - 31, 68, 15, "Vider", !path.isEmpty(), Ui.RED, () -> {
+            goldButton(g, rx + rw - 136, top + ph - 31, 66, 15, "Ajouter", !path.isEmpty() || map, 0xFF3A8A4A, () -> send(editRequest("add", fullPath(null))));
+            goldButton(g, rx + rw - 68, top + ph - 31, 68, 15, "Vider", !path.isEmpty(), 0xFFA03A3A, () -> {
                 if (confirmed("clear" + path)) send(editRequest("clear", fullPath(null)));
             });
         }
@@ -537,7 +537,7 @@ public class AdminPlayersScreen extends MmoScreen {
             int y = y0 + i * ROW;
             if (hovered(rx, y, rw, ROW)) g.fill(rx, y, rx + rw, y + ROW, 0x25FFFFFF);
             g.text(font, font.plainSubstrByWidth(r.text, rw - 60), rx + 3, y + 3, Ui.TEXT, false);
-            button(g, rx + rw - 54, y + 1, 54, ROW - 2, r.button, true, Ui.RED, () -> {
+            goldButton(g, rx + rw - 54, y + 1, 54, ROW - 2, r.button, true, 0xFFA03A3A, () -> {
                 if (r.where.equals("auction")) {
                     CompoundTag t = base("act");
                     t.putString("what", "cancelauction");
@@ -558,12 +558,12 @@ public class AdminPlayersScreen extends MmoScreen {
         key.setWidth(40);
         value.setX(rx + 44);
         value.setWidth(rw - 44 - 158);
-        button(g, rx + rw - 154, top + ph - 31, 80, 15, "Choisir…", true, Ui.GOLD, () ->
+        goldButton(g, rx + rw - 154, top + ph - 31, 80, 15, "Choisir…", true, Ui.GOLD, () ->
                 minecraft.gui.setScreen(new ItemPickerScreen(this, "Donner un objet", true, 64, List.of(), (id, qty) -> {
                     value.setValue(id);
                     key.setValue(Integer.toString(qty));
                 })));
-        button(g, rx + rw - 70, top + ph - 31, 70, 15, "Donner", true, Ui.GREEN, () -> {
+        goldButton(g, rx + rw - 70, top + ph - 31, 70, 15, "Donner", true, 0xFF3A8A4A, () -> {
             CompoundTag t = base("act");
             t.putString("what", "give");
             t.putString("arg", value.getValue().strip());
@@ -592,7 +592,7 @@ public class AdminPlayersScreen extends MmoScreen {
             String label = a[0];
             boolean pending = confirm.equals(what) && System.currentTimeMillis() < confirmUntil;
             int accent = a[2].equals("1") ? Ui.RED : Ui.GREEN;
-            button(g, bx, by, bw, bh, pending ? "Confirmer ?" : label, enabled, accent, () -> {
+            goldButton(g, bx, by, bw, bh, pending ? "Confirmer ?" : label, enabled, accent, () -> {
                 if (a[2].equals("1") && !confirmed(what)) return;
                 action(what, value.getValue().strip());
             });

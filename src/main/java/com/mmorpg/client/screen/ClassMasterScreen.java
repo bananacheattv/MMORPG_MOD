@@ -122,13 +122,9 @@ public class ClassMasterScreen extends MmoScreen {
         float v = hover.getOrDefault(id, 0F);
         v += ((over ? 1F : 0F) - v) * (1F - (float) Math.exp(-dt * 14F));
         hover.put(id, v);
-        int top = enabled ? Ui.lighter(accent, 0.1F + 0.3F * v) : 0xFF3A3436;
-        int bottom = enabled ? Ui.darker(accent, 0.42F + 0.2F * v) : 0xFF242024;
-        g.fillGradient(x, y, x + w, y + h, top, bottom);
-        Ui.border(g, x, y, w, h, enabled ? (v > 0.5F ? Ui.GOLD_LIGHT : Ui.GOLD_DARK) : 0xFF4A4448);
-        g.fill(x + 1, y + 1, x + w - 1, y + 2, 0x50FFFFFF);
-        if (v > 0.02F) g.fill(x + 1, y + h - 3, x + 1 + (int) ((w - 2) * v), y + h - 1, Ui.alpha(Ui.GOLD_LIGHT, 0.7F * v));
-        g.centeredText(font, Component.literal(label), x + w / 2, y + (h - 8) / 2, enabled ? (v > 0.5F ? 0xFFFFFFFF : Ui.TEXT) : 0xFF807878);
+        int base = Ui.mix(accent, Ui.GOLD, 0.15F) | 0xFF000000;
+        Ui.goldButton(g, x, y, w, h, label, enabled, mouseX, mouseY, base);
+        if (v > 0.02F) Ui.rounded(g, x + 4, y + h - 3, Math.max(2, (int) ((w - 8) * v)), 2, 1, Ui.alpha(Ui.GOLD_LIGHT, 0.8F * v));
         if (enabled) click(x, y, w, h, () -> {
             sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F);
             action.run();
@@ -170,7 +166,9 @@ public class ClassMasterScreen extends MmoScreen {
         g.pose().scale(1.5F, 1.5F);
         g.centeredText(font, com.mmorpg.client.AeloriaFont.of(title), 0, 0, 0xFF000000 | (kind < 4 ? cls.color : Ui.GOLD_LIGHT));
         g.pose().popMatrix();
-        g.fill(left + 8, top + 22, left + pw - 8, top + 23, Ui.GOLD_DARK);
+        Ui.headerBand(g, left, top, pw, 22);
+        Ui.diamond(g, left + 12, top + 23, 2, Ui.GOLD);
+        Ui.diamond(g, left + pw - 12, top + 23, 2, Ui.GOLD);
         if (inTrial) {
             String t = "ESSAI EN COURS — " + PlayerClass.byId(trialClass).label + ", niveau " + trialLevel + " : rien n'est conservé";
             g.centeredText(font, Component.literal(t), left + pw / 2, top + 26, 0xFFFFC060);
@@ -182,9 +180,10 @@ public class ClassMasterScreen extends MmoScreen {
         int py = top + 38;
         int w = 128;
         int h = ph - 52;
-        Ui.inset(g, px, py, w, h);
         float flash = 1F - easeOutCubic(since(classChangedAt, 0.5F));
-        g.fillGradient(px + 1, py + 1, px + w - 1, py + h - 1, Ui.withAlpha(cls.color, 0x30 + (int) (0x50 * flash)), 0x00000000);
+        Ui.rounded(g, px, py, w, h, 8, 0x90120C1E);
+        Ui.rounded(g, px + 1, py + 1, w - 2, h / 2, 8, Ui.withAlpha(cls.color, 0x28 + (int) (0x50 * flash)));
+        Ui.roundedOutline(g, px, py, w, h, 8, Ui.withAlpha(cls.color, 0xC0));
         ClassMasterEntity e = portrait(selectedClass);
         if (e != null) {
             int size = Math.min(h - 26, 118);
@@ -227,8 +226,8 @@ public class ClassMasterScreen extends MmoScreen {
             int cy = ty + (i / 2) * 10;
             g.text(font, RATINGS[i], cx, cy, Ui.TEXT, false);
             for (int p = 0; p < 5; p++) {
-                int dx = cx + half - 8 - (4 - p) * 7;
-                Ui.diamond(g, dx, cy + 4, 2, p < cls.ratings[i] ? (i == 4 ? 0xFFFF7050 : Ui.GOLD) : 0xFF3A3030);
+                int dx = cx + half - 8 - (4 - p) * 8 - 3;
+                Ui.rounded(g, dx, cy + 1, 7, 6, 2, p < cls.ratings[i] ? (i == 4 ? 0xFFFF7050 : (cls.color | 0xFF000000)) : 0x80201832);
             }
         }
         ty += 32;
@@ -286,7 +285,7 @@ public class ClassMasterScreen extends MmoScreen {
         int x = left + 150;
         int w = pw - 162;
         int y = top + ph - 66;
-        g.fill(x, y - 6, x + w, y - 5, Ui.GOLD_DARK);
+        g.fill(x, y - 6, x + w, y - 5, Ui.LINE);
         // choix de la classe (Gardien de l'epreuve) : quatre pastilles
         if (kind == 4) {
             int cw = (w - 3 * 4) / 4;

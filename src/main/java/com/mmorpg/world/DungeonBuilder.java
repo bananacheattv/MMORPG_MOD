@@ -47,45 +47,45 @@ public final class DungeonBuilder {
      * tools/aeloria_worlds/moxel/donjons. Nouveau donjon : l'ajouter a la fin (la place des exemplaires depend de l'ordre).
      */
     public enum DungeonType {
-        MINE_AMETHYSTE("mine_amethyste", "Mine d'Améthyste", 5, Famille.GOBELINS, "gobelin_cogneur", 0xB57BFF, "Les gobelins ont creusé trop loin, là où la pierre chante", "crypte_gobeline",
+        MINE_AMETHYSTE("mine_amethyste", "Mine d'Améthyste", 5, Famille.GOBELINS, "gobelin_cogneur", 0xB57BFF, "Les gobelins ont creusé trop loin, là où la pierre chante",
                 List.of("oreille_gobelin", "ferraille_gobeline", "croc_loup")),
-        CRYPTE_GOBELINE("crypte_gobeline", "Crypte Gobeline", 10, Famille.GOBELINS, "gobelin_chaman", 0x7FBF5A, "Un tertre royal pillé, étayé et transformé en repaire", "crypte_gobeline",
+        CRYPTE_GOBELINE("crypte_gobeline", "Crypte Gobeline", 10, Famille.GOBELINS, "gobelin_chaman", 0x7FBF5A, "Un tertre royal pillé, étayé et transformé en repaire",
                 List.of("oreille_gobelin", "ferraille_gobeline", "croc_loup")),
-        GALION_BRUMES("galion_brumes", "Galion des Brumes", 15, Famille.GOBELINS, "gobelin_artificier", 0x5FA8C8, "Un navire échoué dans une grotte marine, encore plein de poudre", "crypte_gobeline",
+        GALION_BRUMES("galion_brumes", "Galion des Brumes", 15, Famille.GOBELINS, "gobelin_artificier", 0x5FA8C8, "Un navire échoué dans une grotte marine, encore plein de poudre",
                 List.of("ferraille_gobeline", "croc_loup", "acier_orc")),
-        GROTTE_MYCELIENNE("grotte_mycelienne", "Grotte Mycélienne", 20, Famille.ACIDE, "bourdastre", 0x5FE0C0, "Une forêt de champignons lumineux que rien n'a jamais fauchée", "catacombes",
+        GROTTE_MYCELIENNE("grotte_mycelienne", "Grotte Mycélienne", 20, Famille.ACIDE, "bourdastre", 0x5FE0C0, "Une forêt de champignons lumineux que rien n'a jamais fauchée",
                 List.of("croc_loup", "poussiere_ame", "os_maudit")),
-        JARDINS_SUSPENDUS("jardins_suspendus", "Jardins Suspendus", 25, Famille.ACIDE, "veneflore", 0x8FD86A, "Des serres royales rendues aux ronces et aux essaims", "sanctuaire_glace",
+        JARDINS_SUSPENDUS("jardins_suspendus", "Jardins Suspendus", 25, Famille.ACIDE, "veneflore", 0x8FD86A, "Des serres royales rendues aux ronces et aux essaims",
                 List.of("croc_loup", "poussiere_ame", "acier_orc")),
-        TOMBEAU_SABLES("tombeau_sables", "Tombeau des Sables", 30, Famille.DESERT, "embaumos", 0xE8C060, "Un roi y pose ses questions depuis trois mille ans", "catacombes",
+        TOMBEAU_SABLES("tombeau_sables", "Tombeau des Sables", 30, Famille.DESERT, "embaumos", 0xE8C060, "Un roi y pose ses questions depuis trois mille ans",
                 List.of("os_maudit", "poussiere_ame", "acier_orc")),
-        CATACOMBES("catacombes", "Catacombes de la Liche", 35, Famille.NEANT, "necrith", 0xA070E0, "Une cathédrale sous la terre, où les morts tiennent l'orgue", "catacombes",
+        CATACOMBES("catacombes", "Catacombes de la Liche", 35, Famille.NEANT, "necrith", 0xA070E0, "Une cathédrale sous la terre, où les morts tiennent l'orgue",
                 List.of("os_maudit", "poussiere_ame", "acier_orc")),
-        FORGE_NAINE("forge_naine", "Forge des Profondeurs", 40, Famille.FEU, "magmasaure", 0xFF9A40, "Les marteaux battent toujours, mais plus aucun nain ne les tient", "forteresse_infernale",
+        FORGE_NAINE("forge_naine", "Forge des Profondeurs", 40, Famille.FEU, "magmasaure", 0xFF9A40, "Les marteaux battent toujours, mais plus aucun nain ne les tient",
                 List.of("acier_orc", "defense_orc", "noyau_flamme")),
-        MANOIR_HANTE("manoir_hante", "Manoir des Soupirs", 45, Famille.NEANT, "javelith", 0x9A6BB0, "Les invités du dernier bal n'ont jamais quitté la salle", "catacombes",
+        MANOIR_HANTE("manoir_hante", "Manoir des Soupirs", 45, Famille.NEANT, "javelith", 0x9A6BB0, "Les invités du dernier bal n'ont jamais quitté la salle",
                 List.of("poussiere_ame", "os_maudit", "cristal_arcanique")),
-        TEMPLE_JADE("temple_jade", "Temple de Jade", 50, Famille.DESERT, "vautros", 0x55C98A, "Mille marches, neuf portes et une seule réponse juste", "sanctuaire_glace",
+        TEMPLE_JADE("temple_jade", "Temple de Jade", 50, Famille.DESERT, "vautros", 0x55C98A, "Mille marches, neuf portes et une seule réponse juste",
                 List.of("defense_orc", "acier_orc", "cristal_arcanique")),
-        LABORATOIRE_ACIDE("laboratoire_acide", "Laboratoire Corrompu", 55, Famille.ACIDE, "scolastre", 0xA8E030, "L'expérience a réussi ; les alchimistes, eux, ont fondu", "citadelle_neant",
+        LABORATOIRE_ACIDE("laboratoire_acide", "Laboratoire Corrompu", 55, Famille.ACIDE, "scolastre", 0xA8E030, "L'expérience a réussi ; les alchimistes, eux, ont fondu",
                 List.of("poussiere_ame", "cristal_arcanique", "acier_orc")),
-        FORTERESSE_INFERNALE("forteresse_infernale", "Forteresse Infernale", 60, Famille.FEU, "djinnar", 0xFF6A30, "Une citadelle de braise suspendue au-dessus de la fournaise", "forteresse_infernale",
+        FORTERESSE_INFERNALE("forteresse_infernale", "Forteresse Infernale", 60, Famille.FEU, "djinnar", 0xFF6A30, "Une citadelle de braise suspendue au-dessus de la fournaise",
                 List.of("noyau_flamme", "defense_orc", "acier_orc")),
-        TEMPLE_ENGLOUTI("temple_englouti", "Temple Englouti", 65, Famille.GLACE, "hermigel", 0x40C0D0, "La mer garde le temple, et le temple garde la mer", "sanctuaire_glace",
+        TEMPLE_ENGLOUTI("temple_englouti", "Temple Englouti", 65, Famille.GLACE, "hermigel", 0x40C0D0, "La mer garde le temple, et le temple garde la mer",
                 List.of("eclat_givre", "cristal_arcanique", "poussiere_ame")),
-        BIBLIOTHEQUE_ARCANIQUE("bibliotheque_arcanique", "Bibliothèque Arcanique", 70, Famille.NEANT, "necrith", 0x7080FF, "Les livres s'y lisent entre eux et n'aiment pas les visiteurs", "citadelle_neant",
+        BIBLIOTHEQUE_ARCANIQUE("bibliotheque_arcanique", "Bibliothèque Arcanique", 70, Famille.NEANT, "necrith", 0x7080FF, "Les livres s'y lisent entre eux et n'aiment pas les visiteurs",
                 List.of("cristal_arcanique", "poussiere_ame", "essence_neant")),
-        COLISEE_MARBRE("colisee_marbre", "Colisée des Champions", 75, Famille.DESERT, "chacalos", 0xFFD890, "Le public est parti depuis des siècles, les jeux continuent", "forteresse_infernale",
+        COLISEE_MARBRE("colisee_marbre", "Colisée des Champions", 75, Famille.DESERT, "chacalos", 0xFFD890, "Le public est parti depuis des siècles, les jeux continuent",
                 List.of("defense_orc", "acier_orc", "cristal_arcanique")),
-        SANCTUAIRE_GLACE("sanctuaire_glace", "Sanctuaire Glacé", 80, Famille.GLACE, "yetigel", 0x8FD8FF, "Un palais de givre où le rayon de lune sert de clé", "sanctuaire_glace",
+        SANCTUAIRE_GLACE("sanctuaire_glace", "Sanctuaire Glacé", 80, Famille.GLACE, "yetigel", 0x8FD8FF, "Un palais de givre où le rayon de lune sert de clé",
                 List.of("eclat_givre", "cristal_arcanique")),
-        TOUR_HORLOGE("tour_horloge", "Tour de l'Horloge", 85, Famille.FEU, "molossard", 0xE0A050, "Chaque rouage est un piège, chaque heure une porte", "forteresse_infernale",
+        TOUR_HORLOGE("tour_horloge", "Tour de l'Horloge", 85, Famille.FEU, "molossard", 0xE0A050, "Chaque rouage est un piège, chaque heure une porte",
                 List.of("noyau_flamme", "acier_orc", "cristal_arcanique")),
-        TEMPLE_TEMPETES("temple_tempetes", "Temple des Tempêtes", 90, Famille.GLACE, "harfangel", 0xB0C8FF, "Des îles de marbre tenues ensemble par la foudre", "sanctuaire_glace",
+        TEMPLE_TEMPETES("temple_tempetes", "Temple des Tempêtes", 90, Famille.GLACE, "harfangel", 0xB0C8FF, "Des îles de marbre tenues ensemble par la foudre",
                 List.of("eclat_givre", "cristal_arcanique", "essence_neant")),
-        CITE_SILENCE("cite_silence", "Cité du Silence", 95, Famille.NEANT, "fendith", 0x30A0A0, "Personne ne parle dans la cité engloutie sous la roche", "citadelle_neant",
+        CITE_SILENCE("cite_silence", "Cité du Silence", 95, Famille.NEANT, "fendith", 0x30A0A0, "Personne ne parle dans la cité engloutie sous la roche",
                 List.of("essence_neant", "cristal_arcanique", "poussiere_ame")),
-        CITADELLE_NEANT("citadelle_neant", "Citadelle du Néant", 100, Famille.NEANT, "golith", 0xC080FF, "Au bord du monde, une couronne flotte au-dessus du vide", "citadelle_neant",
+        CITADELLE_NEANT("citadelle_neant", "Citadelle du Néant", 100, Famille.NEANT, "golith", 0xC080FF, "Au bord du monde, une couronne flotte au-dessus du vide",
                 List.of("essence_neant", "cristal_arcanique"));
 
         public final String id;
@@ -97,7 +97,7 @@ public final class DungeonBuilder {
         public final String boss;
         public final int color;
         public final String lore;
-        /** Piste d'ambiance (une des cinq musiques de donjon). */
+        /** Piste d'ambiance propre au donjon (assets/mmorpg/sounds/music/donjon_<id>.ogg, voir tools/build_music.py). */
         public final String music;
         public final List<String> loot;
 
@@ -121,7 +121,8 @@ public final class DungeonBuilder {
                     "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
                     "crypte_gobeline", List.of("mousserain", "ratelier", "chandeleur", "malletier", "fossoyeur"),
                     "galion_brumes", List.of("noyeur", "crabesque", "mortier", "goelande", "brumelin"),
-                    "grotte_mycelienne", List.of("sporgeon", "truffard", "sporelin", "filandre", "morillon"));
+                    "grotte_mycelienne", List.of("sporgeon", "truffard", "sporelin", "filandre", "morillon"),
+                    "jardins_suspendus", List.of("topiaire", "ronceline", "libellame"));
 
             static List<String> of(String id, List<String> famille) {
                 List<String> own = MAP.get(id);
@@ -132,7 +133,7 @@ public final class DungeonBuilder {
             }
         }
 
-        DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, String music, List<String> loot) {
+        DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {
             this.id = id;
             this.label = label;
             this.level = level;
@@ -141,7 +142,7 @@ public final class DungeonBuilder {
             this.elite = elite;
             this.color = color;
             this.lore = lore;
-            this.music = music;
+            this.music = id;
             this.loot = loot;
         }
 
