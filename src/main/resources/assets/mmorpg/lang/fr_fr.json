@@ -2195,5 +2195,17 @@
   "subtitles.mmorpg.ushabti.eclats": "La faience eclate",
   "subtitles.mmorpg.ushabti.cri": "La glacure se fele",
   "subtitles.mmorpg.ushabti.mort": "L'Ushabti se brise",
-  "subtitles.mmorpg.ushabti.ambiance": "Un cliquetis de faience"
+  "subtitles.mmorpg.ushabti.ambiance": "Un cliquetis de faience",
+  "entity.mmorpg.uraeus": "Uraeus",
+  "item.mmorpg.uraeus_spawn_egg": "Œuf d'apparition de Uraeus",
+  "subtitles.mmorpg.uraeus.pas": "Des anneaux glissent",
+  "subtitles.mmorpg.uraeus.siffle": "L'Uraeus siffle",
+  "subtitles.mmorpg.uraeus.morsure": "L'Uraeus mord",
+  "subtitles.mmorpg.uraeus.crache": "L'Uraeus crache le feu",
+  "subtitles.mmorpg.uraeus.embrase": "Le sol s'embrase",
+  "subtitles.mmorpg.uraeus.capuchon": "Le capuchon se deploie",
+  "subtitles.mmorpg.uraeus.regard": "Un regard hypnotique",
+  "subtitles.mmorpg.uraeus.cri": "L'Uraeus se tord",
+  "subtitles.mmorpg.uraeus.mort": "L'Uraeus s'effondre",
+  "subtitles.mmorpg.uraeus.ambiance": "Un sifflement"
 }

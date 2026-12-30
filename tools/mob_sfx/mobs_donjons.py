@@ -2070,8 +2070,40 @@ def ushabti(rng):
     write(m, 'ambiance2', layer((0, clink(128286, 0.0, 0.45, -4.0), 0), (0.3, knock(368614, -3.0, 0.3), -8)), 'ambiance')
 
 
+def uraeus(rng):
+    m = 'uraeus'
+    hiss = lambda d=0.7, st=0.0, t=1.4: gt('hiss', 819958, t, d, st, 0.01, min(0.3, d / 2))     # vrai serpent qui siffle
+    bowl_t = lambda d=2.0, st=0.0, sid=271370, t=0.0: T('jad_bowl', sid, t, d, st, 0.003, 1.0)       # vrai bol chantant
+    # pas (4) : les anneaux glissent sur le sable
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, gt('sand', 362024, (1.3, 3.0, 3.5, 1.6)[k], 0.3, 3.0 + k, 0.02, 0.15), 0), (0.0, rustle(0.66, 0.3, -2.0 + k), -10)), 'pas')
+    # siffle (2)
+    write(m, 'siffle1', layer((0, hiss(0.7, 0.0), 0)), 'voix')
+    write(m, 'siffle2', layer((0, hiss(0.6, 1.5), 0)), 'voix')
+    # morsure (2) : la gueule claque
+    write(m, 'morsure1', layer((0, swish(0, 0.3, 2.0), -2), (0.06, rock(3.0, 0.3), 0), (0.0, hiss(0.25, 3.0), -6)), 'impact')
+    write(m, 'morsure2', layer((0, swipe(2.0, 0.3), -2), (0.06, chip(0.0), 0), (0.0, hiss(0.25, 4.0), -6)), 'impact')
+    # crache : un globe de feu jaillit de la gueule
+    write(m, 'crache', layer((0, fire_burst(1, 0.8, 2.0), 0), (0.0, hiss(0.3, 2.0), -6)), 'attaque')
+    # embrase (2) : le globe s'ecrase et le sol s'embrase
+    write(m, 'embrase1', layer((0, fire_burst(0, 1.0, 0.0), 0), (0.0, dirt_hit(0.27, 0.3, 0.0), -8)), 'impact')
+    write(m, 'embrase2', layer((0, fire_burst(2, 1.0, -1.0), 0), (0.0, dirt_hit(0.27, 0.3, -2.0), -8)), 'impact')
+    # capuchon : le capuchon claque en s'ouvrant, long sifflement
+    write(m, 'capuchon', layer((0, swish(1, 0.4, -4.0), -4), (0.05, hiss(1.0, -1.0, 1.35), 0)), 'attaque')
+    # regard : resonance hypnotique (vrai bol chantant), souffle grave
+    write(m, 'regard', layer((0, bowl_t(1.8, -3.0), 0), (0.0, hiss(1.0, -2.0, 1.35), -10)), 'attaque')
+    # cri (2) : sifflement aigu, il se tord
+    write(m, 'cri1', layer((0, hiss(0.35, 3.0), 0), (0.0, swish(0, 0.3, 3.0), -10)), 'voix')
+    write(m, 'cri2', layer((0, hiss(0.35, 4.5), 0)), 'voix')
+    # mort : long sifflement qui retombe, le cou s'abat sur le sable
+    write(m, 'mort', layer((0, hiss(1.2, -2.0, 1.35), 0), (0.7, body_fall(0.0, 0.6, 3.0), -4), (0.8, gt('pour', 467301, 1.3, 0.8, 1.0, 0.05, 0.4), -6)), 'mort')
+    # ambiance (2) : sifflements tenus, a peine
+    write(m, 'ambiance1', layer((0, hiss(0.9, -1.0, 1.35), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gt('snake', 553374, 2.1, 0.8, 0.0, 0.05, 0.3), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus}

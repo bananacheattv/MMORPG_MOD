@@ -181,5 +181,9 @@ public final class DungeonMobConfigs {
         drop(ush, "bandelette_ancienne", 0.3, 1, 2);
         drop(ush, "piece_or", 0.9, 3, 8);
         drop(ush, "pierre_amelioration", 0.09, 1, 1);
+        MobConfig ura = mob(m, "uraeus", "Uraeus", 30, Role.DISTANCE, 0.28);
+        drop(ura, "or_ouvrage", 0.25, 1, 1);
+        drop(ura, "piece_or", 0.9, 3, 8);
+        drop(ura, "pierre_amelioration", 0.08, 1, 1);
     }
 }

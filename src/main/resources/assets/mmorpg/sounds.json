@@ -11184,5 +11184,109 @@
         "name": "mmorpg:ushabti/ambiance2"
       }
     ]
+  },
+  "uraeus.pas": {
+    "subtitle": "subtitles.mmorpg.uraeus.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/pas1"
+      },
+      {
+        "name": "mmorpg:uraeus/pas2"
+      },
+      {
+        "name": "mmorpg:uraeus/pas3"
+      },
+      {
+        "name": "mmorpg:uraeus/pas4"
+      }
+    ]
+  },
+  "uraeus.siffle": {
+    "subtitle": "subtitles.mmorpg.uraeus.siffle",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/siffle1"
+      },
+      {
+        "name": "mmorpg:uraeus/siffle2"
+      }
+    ]
+  },
+  "uraeus.morsure": {
+    "subtitle": "subtitles.mmorpg.uraeus.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/morsure1"
+      },
+      {
+        "name": "mmorpg:uraeus/morsure2"
+      }
+    ]
+  },
+  "uraeus.crache": {
+    "subtitle": "subtitles.mmorpg.uraeus.crache",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/crache"
+      }
+    ]
+  },
+  "uraeus.embrase": {
+    "subtitle": "subtitles.mmorpg.uraeus.embrase",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/embrase1"
+      },
+      {
+        "name": "mmorpg:uraeus/embrase2"
+      }
+    ]
+  },
+  "uraeus.capuchon": {
+    "subtitle": "subtitles.mmorpg.uraeus.capuchon",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/capuchon"
+      }
+    ]
+  },
+  "uraeus.regard": {
+    "subtitle": "subtitles.mmorpg.uraeus.regard",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/regard"
+      }
+    ]
+  },
+  "uraeus.cri": {
+    "subtitle": "subtitles.mmorpg.uraeus.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/cri1"
+      },
+      {
+        "name": "mmorpg:uraeus/cri2"
+      }
+    ]
+  },
+  "uraeus.mort": {
+    "subtitle": "subtitles.mmorpg.uraeus.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/mort"
+      }
+    ]
+  },
+  "uraeus.ambiance": {
+    "subtitle": "subtitles.mmorpg.uraeus.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:uraeus/ambiance1"
+      },
+      {
+        "name": "mmorpg:uraeus/ambiance2"
+      }
+    ]
   }
 }

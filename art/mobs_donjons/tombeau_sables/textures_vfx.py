@@ -320,6 +320,44 @@ def eclats():
     save(out, 'eclats.png')
 
 
+def feu():
+    """Bande de 4 images (256 x 64, additif, pied en bas) : flammes du soleil, coeur blanc-or, langues orangees qui
+    s'effilent vers le haut."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    v = 1.0 - y / (n - 1)                                    # 0 en bas, 1 en haut
+    for f in range(4):
+        nz = noise(n, n, 4, 300 + f, 3)
+        wob = (nz - 0.5) * 18 * v
+        cx = (n - 1) / 2 + wob
+        width = 22 * (1 - v) ** 0.7 + 2
+        d = np.abs(x - cx) / width
+        a = np.clip(1 - d, 0, 1) * np.clip((1 - v) * 1.4 + nz * 0.5 - 0.15, 0, 1)
+        a = np.clip(a * 1.6, 0, 1) ** 1.2
+        heat = np.clip(a * 1.2 - v * 0.3, 0, 1)
+        col = np.stack([np.full_like(heat, 255), 80 + 160 * heat ** 1.3, 10 + 150 * heat ** 3], -1)
+        out[:, f * n:(f + 1) * n, :3] = col
+        out[:, f * n:(f + 1) * n, 3] = a * 255
+    save_add(out, 'feu.png')
+
+
+def regard():
+    """Anneau hypnotique (128 x 128, additif) : cercles concentriques or et lapis, rayons fins, oeil d'Horus stylise au
+    centre ; bord doux."""
+    n = 128
+    r, th = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    rings = np.clip(1 - np.abs(((r * 5) % 1.0) - 0.5) * 6, 0, 1) * (r < 0.98)
+    rays = np.clip(1 - np.abs(((th / (2 * np.pi) * 24) % 1.0) - 0.5) * 10, 0, 1) * ((r > 0.55) & (r < 0.9))
+    a = np.maximum(rings, rays * 0.6) * np.clip((1 - r) * 6, 0, 1)
+    band = ((r * 5).astype(int) % 2)
+    col = np.where(band[..., None] == 0, np.array(OR[5], np.float32), np.array((110, 150, 240), np.float32))
+    out[..., :3] = col
+    out[..., 3] = a * 255
+    save_add(out, 'regard.png')
+
+
 def oeufs():
     marks = [(x, y, (246, 204, 88)) for x in range(4, 12) for y in range(4, 11) if (x - 7.5) ** 2 / 16 + (y - 7) ** 2 / 12 < 1]
     marks += [(7, y, (40, 60, 140)) for y in range(5, 11)] + [(8, y, (40, 60, 140)) for y in range(5, 11)]
@@ -332,6 +370,9 @@ def oeufs():
     marks3 += [(x, 8, (20, 18, 16)) for x in range(4, 12)] + [(7, y, (20, 18, 16)) for y in range(10, 14)] + [(8, 11, (20, 18, 16))]
     marks3 += [(3, y, (134, 86, 42)) for y in range(4, 12)] + [(12, y, (134, 86, 42)) for y in range(4, 12)] + [(2, 4, (168, 116, 64)), (13, 4, (168, 116, 64))]
     oeuf('ushabti', [(12, 80, 72), (22, 118, 106), (38, 160, 140), (72, 200, 176)], [(20, 22, 40), (134, 86, 42), (208, 255, 244)], marks3)
+    marks4 = [(x, y, (44, 78, 160)) for x in range(5, 11) for y in range(6, 13) if (x + y) % 3] + [(x, y, (226, 170, 44)) for x in range(6, 10) for y in range(2, 5)]
+    marks4 += [(6, 3, (255, 122, 78)), (9, 3, (255, 122, 78))] + [(4, y, (72, 200, 176)) for y in range(5, 11)] + [(11, y, (72, 200, 176)) for y in range(5, 11)]
+    oeuf('uraeus', [(30, 54, 126), (44, 78, 160), (74, 112, 196), (226, 170, 44)], [(226, 170, 44), (212, 72, 42), (72, 200, 176)], marks4)
     oeuf('sphinxet', [(126, 90, 52), (160, 122, 74), (192, 154, 100), (220, 188, 132)], [(44, 78, 160), (226, 170, 44), (72, 200, 176)], marks2)
     oeuf('scarabor', [(90, 58, 16), (140, 90, 16), (191, 132, 24), (226, 170, 44)], [(44, 78, 160), (72, 200, 176), (240, 122, 78)], marks)
 
@@ -349,5 +390,7 @@ if __name__ == '__main__':
     fente()
     epis()
     eclats()
+    feu()
+    regard()
     oeufs()
     print('textures tombeau_vfx ecrites')

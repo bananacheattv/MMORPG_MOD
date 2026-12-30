@@ -335,7 +335,7 @@ QUERIES = {
     'mdj_tombeau_sand': ('sand footsteps', 5, 6), 'mdj_tombeau_dig': ('digging sand', 5, 6), 'mdj_tombeau_roll': ('stone rolling', 5, 6),
     'mdj_tombeau_beetle': ('insect clicking', 5, 6), 'mdj_tombeau_wind': ('strong wind gust', 5, 8), 'mdj_tombeau_pour': ('sand pouring', 5, 6),
     'mdj_tombeau_shell': ('crunch', 5, 3),
-    'mdj_tombeau_growl': ('lion growl', 5, 6), 'mdj_tombeau_purr': ('cat purr', 5, 6), 'mdj_tombeau_hiss': ('cat hiss', 5, 4), 'mdj_tombeau_ceramic': ('ceramic break', 5, 4), 'mdj_tombeau_pottery': ('ceramic clink', 5, 3), 'mdj_tombeau_hoe': ('shovel dirt', 5, 4), 'mdj_jardins_hose': ('water spray', 5, 6), 'mdj_jardins_geyser': ('water burst', 5, 6),
+    'mdj_tombeau_growl': ('lion growl', 5, 6), 'mdj_tombeau_purr': ('cat purr', 5, 6), 'mdj_tombeau_hiss': ('cat hiss', 5, 4), 'mdj_tombeau_ceramic': ('ceramic break', 5, 4), 'mdj_tombeau_pottery': ('ceramic clink', 5, 3), 'mdj_tombeau_hoe': ('shovel dirt', 5, 4), 'mdj_tombeau_snake': ('snake hiss', 5, 4), 'mdj_tombeau_slither': ('slither', 5, 4), 'mdj_jardins_hose': ('water spray', 5, 6), 'mdj_jardins_geyser': ('water burst', 5, 6),
     'mdj_jardins_stonestep': ('stone golem footsteps', 5, 6), 'mdj_jardins_pour': ('water pouring', 5, 6),
     'mdj_jardins_throw': ('throw whoosh', 5, 2), 'mdj_jardins_witch': ('snake hiss', 5, 4), 'mdj_jardins_sigh': ('woman sigh', 5, 4),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),

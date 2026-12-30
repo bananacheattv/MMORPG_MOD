@@ -2195,5 +2195,17 @@
   "subtitles.mmorpg.ushabti.eclats": "Faience shatters",
   "subtitles.mmorpg.ushabti.cri": "The glaze cracks",
   "subtitles.mmorpg.ushabti.mort": "The Ushabti shatters",
-  "subtitles.mmorpg.ushabti.ambiance": "A rattle of faience"
+  "subtitles.mmorpg.ushabti.ambiance": "A rattle of faience",
+  "entity.mmorpg.uraeus": "Uraeus",
+  "item.mmorpg.uraeus_spawn_egg": "Uraeus Spawn Egg",
+  "subtitles.mmorpg.uraeus.pas": "Coils slither",
+  "subtitles.mmorpg.uraeus.siffle": "The Uraeus hisses",
+  "subtitles.mmorpg.uraeus.morsure": "The Uraeus bites",
+  "subtitles.mmorpg.uraeus.crache": "The Uraeus spits fire",
+  "subtitles.mmorpg.uraeus.embrase": "The ground bursts into flame",
+  "subtitles.mmorpg.uraeus.capuchon": "The hood flares",
+  "subtitles.mmorpg.uraeus.regard": "A hypnotic gaze",
+  "subtitles.mmorpg.uraeus.cri": "The Uraeus writhes",
+  "subtitles.mmorpg.uraeus.mort": "The Uraeus collapses",
+  "subtitles.mmorpg.uraeus.ambiance": "A faint hiss"
 }

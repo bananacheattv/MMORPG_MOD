@@ -276,3 +276,78 @@ BRONZE = Mat(pal('#1c1006', '#3a220c', '#5e3a16', '#86562a', '#a87440', '#c89660
              grad=0.3, up=0.25, rim=0.25)
 MANCHE = Mat(P_ARGILE, level=0.5, noise=0.2, scale=1, grad=0.25, up=0.2, rim=0.15)
 PANIER = Mat(P_LIN, level=0.5, noise=0.05, decos=[tressage])
+
+
+# ------------------------------------------------------------------------------------------------ Uraeus
+# Cobra royal dresse, gardien du front du roi : ecailles de lapis serties d'or en ecailles de poisson, ventre de plaques
+# d'or et de cornaline, grand capuchon cloisonne (lapis, faience, cornaline, filets d'or), tete d'or aux yeux de
+# cornaline qui brulent ; il crache le feu du soleil.
+
+def ecailles(f):
+    """Ecailles en ecusson : lapis profond, chaque ecaille marquee d'un filet d'or en bas et d'un reflet clair en haut,
+    rangs decales de trois pixels."""
+    for y in range(f.h):
+        for x in range(f.w):
+            xx = (x + (y // 3) * 2) % 4
+            yy = y % 3
+            if yy == 2 and xx in (1, 2):
+                f.px(x, y, P_OR[4])
+            elif yy == 2 and xx == 0:
+                f.px(x, y, P_OR[2])
+            elif yy == 0 and xx == 1:
+                f.px(x, y, P_LAPIS[5])
+
+
+def plaques(f):
+    """Plaques ventrales : bandes d'or, une sur quatre de cornaline, joints sombres."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = (x if f.name in ('up', 'down') else y) % 4
+            f.px(x, y, P_OR[1] if k == 0 else (P_CORNALINE[4] if (x if f.name in ('up', 'down') else y) % 8 == 2 else P_OR[4 + (k == 2)]))
+
+
+def cloisonne(f):
+    """Capuchon cloisonne : rangs de cellules lapis / faience / cornaline sertis d'or, comme un pectoral royal."""
+    if f.name != 'north':
+        for y in range(f.h):
+            for x in range(f.w):
+                if (x + y) % 5 == 0:
+                    f.px(x, y, P_OR[5])
+        if f.name == 'south' and f.w >= 3:
+            cx, cy = f.w // 2, f.h // 3
+            for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
+                f.px(cx + dx, cy + dy, P_LAPIS[2])
+            f.px(cx, cy, P_FAIENCE[5], glow=True)
+        return
+    cols = [P_LAPIS[4], P_FAIENCE[4], P_LAPIS[3], P_CORNALINE[4]]
+    for y in range(f.h):
+        for x in range(f.w):
+            if y % 3 == 0 or x % 2 == 0 and y % 3 != 1:
+                f.px(x, y, P_OR[5])
+            else:
+                c = cols[(y // 3 + x // 2) % 4]
+                f.px(x, y, c, glow=c is P_FAIENCE[4])
+
+
+def yeux_cobra(f):
+    """Tete de cobra d'or : yeux de cornaline qui brulent sur les cotes, narines, ecailles de la tete en lapis."""
+    if f.side and f.name in ('east', 'west'):
+        x = 1 if f.name == 'west' else f.w - 2
+        f.px(x, 0, P_CORNALINE[6], glow=True)
+        f.px(x + (1 if f.name == 'west' else -1), 0, P_CORNALINE[5], glow=True)
+        f.px(x, 1, P_BITUME[1])
+    if f.name == 'up':
+        for y in range(1, f.h - 1, 2):
+            for x in range(1, f.w - 1, 2):
+                f.px(x, y, P_LAPIS[4])
+    if f.name == 'north':
+        f.px(1, 1, P_BITUME[1])
+        f.px(f.w - 2, 1, P_BITUME[1])
+
+
+ECAILLES = Mat(P_LAPIS, level=0.55, noise=0.1, scale=1, grad=0.3, up=0.25, down=-0.4, rim=0.2, decos=[ecailles])
+PLAQUES = Mat(P_OR, level=0.6, noise=0.05, decos=[plaques])
+CAPUCHON = Mat(P_OR, level=0.6, noise=0.05, decos=[cloisonne])
+TETE_CO = Mat(P_OR, level=0.6, noise=0.12, scale=1, grad=0.3, up=0.25, down=-0.35, rim=0.22, decos=[poli_or, yeux_cobra])
+CROC = Mat(pal('#8a8070', '#c8c0b0', '#f4f0e6', '#ffffff'), level=0.7, noise=0.0)
+LANGUE = Mat(P_CORNALINE, level=0.5, noise=0.0)

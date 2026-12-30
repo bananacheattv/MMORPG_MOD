@@ -81,6 +81,27 @@ public final class TombeauMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_DEATH = sound("ushabti.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_AMBIENT = sound("ushabti.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Uraeus
+    public static final DeferredHolder<EntityType<?>, EntityType<UraeusEntity>> URAEUS = mob("uraeus", UraeusEntity::new, 1.1F, 2.0F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 85)
+                    .add(Attributes.MOVEMENT_SPEED, 0.28)
+                    .add(Attributes.ARMOR, 5)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 32)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_STEP = sound("uraeus.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_HISS = sound("uraeus.siffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_BITE = sound("uraeus.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_SPIT = sound("uraeus.crache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_FLARE = sound("uraeus.embrase");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_HOOD = sound("uraeus.capuchon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_GAZE = sound("uraeus.regard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_HURT = sound("uraeus.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_DEATH = sound("uraeus.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_URA_AMBIENT = sound("uraeus.ambiance");
+
     private TombeauMobs() {
     }
 
