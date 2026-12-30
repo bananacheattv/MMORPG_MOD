@@ -72,7 +72,7 @@ public final class SpawnDiscovery {
         if(l.getEntity(merchantId)==null&&com.mmorpg.world.NpcDirectory.get(l.getServer()).entry(merchantId.toString())==null){var at=safe(l,player.blockPosition(),5);if(at!=null){var n=com.mmorpg.registry.ModEntities.NPC.get().create(l,net.minecraft.world.entity.EntitySpawnReason.COMMAND);n.setUUID(merchantId);n.setup(NpcEntity.Role.BOUTIQUE,"Céliane · Boutique d’Aeloria",8,"");n.snapTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);n.setPersistenceRequired();l.addFreshEntity(n);}}
         installMascot(l,origin);
         bindDefaults(l.getServer());refreshNavigation(l.getServer());
-        if(actors[0]!=null&&!RpgPlayers.get(player).completedQuests.contains(IDS[0]))player.sendSystemMessage(Component.literal("Découvrez la cité avec Maëlys, l’accueil du spawn. Ses quêtes vous présentent Aeloria.").withColor(0xD5B0FF));
+        if(actors[0]!=null&&ConfigManager.quests().containsKey(IDS[0])&&!RpgPlayers.get(player).completedQuests.contains(IDS[0]))player.sendSystemMessage(Component.literal("Découvrez la cité avec Maëlys, l’accueil du spawn. Ses quêtes vous présentent Aeloria.").withColor(0xD5B0FF));
     }
     /** Decalage de la Mascotte (est, sud) depuis le point d'arrivee du spawn : a cote de la sortie, en x +5 / z -2. */
     public static final int MASCOT_DX=5,MASCOT_DZ=-2;

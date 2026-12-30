@@ -59,6 +59,8 @@ public final class DungeonRun extends SavedData {
         public boolean hasBonus;
         public long bonusPos;
         public List<String> party = new ArrayList<>();
+        /** Placements de monstres deja apparus pendant cette expedition. */
+        public List<String> placed = new ArrayList<>();
 
         Run(String pool, int index, String owner, long start) {
             this.pool = pool;
@@ -77,11 +79,13 @@ public final class DungeonRun extends SavedData {
                 Codec.BOOL.optionalFieldOf("done", false).forGetter(r -> r.done),
                 Codec.BOOL.optionalFieldOf("hasBonus", false).forGetter(r -> r.hasBonus),
                 Codec.LONG.optionalFieldOf("bonusPos", 0L).forGetter(r -> r.bonusPos),
-                Codec.STRING.listOf().optionalFieldOf("party", List.of()).forGetter(r -> r.party)
-        ).apply(i, (pool, index, owner, start, deaths, seen, done, bonus, bonusPos, party) -> {
+                Codec.STRING.listOf().optionalFieldOf("party", List.of()).forGetter(r -> r.party),
+                Codec.STRING.listOf().optionalFieldOf("placed", List.of()).forGetter(r -> r.placed)
+        ).apply(i, (pool, index, owner, start, deaths, seen, done, bonus, bonusPos, party, placed) -> {
             Run r = new Run(pool, index, owner, start);
             r.deaths = deaths; r.seen = seen; r.done = done; r.hasBonus = bonus; r.bonusPos = bonusPos;
             r.party = new ArrayList<>(party);
+            r.placed = new ArrayList<>(placed);
             return r;
         }));
     }
