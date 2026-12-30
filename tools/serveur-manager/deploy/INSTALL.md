@@ -59,3 +59,15 @@ Ouvrir ensuite `http://IP-PANEL:8090` **tout de suite** : le premier visiteur ch
 - Le tableau de bord affiche les 5 services. « serveurs injoignables » : vérifier `agentUrl`, le jeton et le pare-feu.
 
 Chaque service démarre seulement si son dossier contient le serveur installé.
+
+## 3. Installer les serveurs Minecraft
+
+Sur la machine des serveurs, en root, après l'étape 1 (Java 25 et l'utilisateur `minecraft` présents) :
+
+```bash
+apt install -y curl jq
+git -C /tmp/mod pull || git clone --depth 1 -b feat/panel-agent-distant https://github.com/bananacheattv/MMORPG_MOD /tmp/mod
+bash /tmp/mod/tools/serveur-manager/deploy/install-serveurs.sh
+```
+
+Le script installe Velocity et les sept serveurs de `RESEAU_AELORIA.md`, puis les déclare à l'agent. Il demande l'acceptation de l'EULA et, en option, l'accès MariaDB. Démarrer ensuite tout depuis le panel.
