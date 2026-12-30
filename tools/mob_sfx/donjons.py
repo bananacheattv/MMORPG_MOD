@@ -1182,4 +1182,51 @@ def alchimere(rng):
     write(m, 'ambiance2', layer((0, boil(3.2, 0, 11.0, 456382), 0), (1.0, boil(3.0, 0, 0.25, 415928), -6)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere}
+def thalassar(rng):
+    m = 'thalassar'
+    sea_ = lambda d=2.0, st=0.0, t=2.0: T('gal_ocean', 619424, t, d, st, 0.1, 0.6)                     # vraie vague qui deferle
+    spl = lambda sid=442773, d=1.4, st=0.0, t=0.0: T('tha_splash', sid, t, d, st, 0.002, 0.4)       # vraies grosses eclaboussures
+    bub = lambda d=1.2, st=0.0, t=0.5: T('gal_bubbles', 539823, t, d, st, 0.02, 0.4)                  # vraies bulles
+    pop = lambda sid=683587, d=0.5, st=0.0: T('tha_bubble', sid, 0.0, d, st, 0.002, 0.15)            # vraie bulle qui creve
+    hiss = lambda sid=553374, d=1.4, st=0.0, t=0.0: T('tha_hiss', sid, t, d, st, 0.01, 0.3)          # vrai serpent qui siffle
+    scream = lambda d=2.4, st=0.0, t=0.0: T('tha_roar', 478180, t, d, st, 0.01, 0.6)                  # vrai cri de « monstre marin »
+    growl = lambda sid=344903, d=1.6, st=-1.0: loudest('gal_monster_growl', sid, d, st, 0.02, 0.35)  # vrai grognement grave
+    dragon = lambda sid=442964, d=2.0, st=0.0, t=0.0: T('jad_dragon', sid, t, d, st, 0.01, 0.6)       # vrai rugissement
+    slap = lambda sid=495117, d=0.5, st=0.0: T('tha_slap', sid, 0.0, d, st, 0.002, 0.15)             # vraie claque d'eau
+    rock = lambda sid=332058, d=0.9, st=0.0: T('tha_rock', sid, 0.0, d, st, 0.002, 0.3)              # vraie collision de pierre
+    deep = lambda d=4.0, st=0.0, t=3.0: T('gal_underwater', 705058, t, d, st, 0.3, 0.8)               # vraie mer, sous l'eau
+    # eveil : la mer bouillonne et tourne, le leviathan creve la surface en ruisselant, siffle puis hurle
+    x = layer((0, sea_(3.0, -1, 5.0), 0), (0.2, bub(1.6, -1), -8), (1.6, spl(442773, 1.6, -2), 0), (2.2, hiss(553374, 1.4, -1), -4))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', layer((0, hiss(540162, 1.0, 0, 0.5), 0), (0.05, slap(495117, 0.4, -1), -10)), 'voix')
+    write(m, 'cri2', layer((0, hiss(553374, 1.1, -1, 1.8), 0), (0.0, pop(411462, 0.5, -2), -10)), 'voix')
+    write(m, 'rugissement1', layer((0, space(scream(2.6, -1), 'cave', -8), 0), (0.1, lp(bub(1.4, -2, 1.0), 2500), -12)), 'voix')
+    write(m, 'rugissement2', layer((0, space(dragon(442964, 2.2, -1), 'cave', -8), 0), (0.2, lp(sea_(1.6, -1, 9.0), 1800), -10)), 'voix')
+    write(m, 'chant', layer((0, space(growl(722984, 2.6, -1), 'cave', -6), 0), (0.0, lp(deep(3.0, 0, 6.0), 1500), -6)), 'charge')
+    # morsure : souffle, les machoires claquent, gerbe d'eau
+    write(m, 'morsure', layer((0, T('jad_whoosh', 459941, 0.0, 0.5, -2, 0.003, 0.2), -4), (0.18, T('tha_bite', 841350, 0.0, 0.5, -2, 0.001, 0.15), 0),
+                              (0.2, spl(469608, 1.0, 0), -4)), 'attaque')
+    write(m, 'trombe', layer((0, T('tha_slap', 679390, 0.3, 2.0, 0, 0.03, 0.5), 0), (0.0, sea_(2.0, 0, 9.0), -4)), 'attaque')
+    write(m, 'tourbillon', layer((0, T('tha_slap', 679390, 0.5, 1.8, -2, 0.05, 0.5), 0), (0.0, lp(bub(1.6, -2, 0.2), 2500), -6)), 'charge')
+    for v, (sid, st) in enumerate(((442773, -1), (676380, 0), (469608, -2))):
+        write(m, f'queue{v + 1}', layer((0, spl(sid, 1.3, st), 0), (0.02, rock(332058, 0.8, -2), -6)), 'impact')
+    for v, (sid, st) in enumerate(((385938, 0), (452622, -1), (489924, 1))):
+        write(m, f'corail{v + 1}', layer((0, T('geo_rock_impact', sid, 0.0, 1.0, st, 0.002, 0.3), 0), (0.0, slap(495117, 0.4, st), -8)), 'impact')
+    write(m, 'raz', layer((0, swell(sea_(2.6, -1, 8.0), 0.5), 0), (0.0, spl(560886, 2.2, -1), -2)), 'attaque')
+    write(m, 'plongee', layer((0, spl(676380, 1.6, -2), 0), (0.3, bub(2.0, -2, 0.5), -4), (0.4, lp(deep(2.0, 0, 3.0), 1500), -8)), 'charge')
+    write(m, 'bulle', layer((0, T('tha_gulp', 403935, 0.0, 0.8, -1, 0.005, 0.2), 0), (0.1, bub(0.8, 0, 1.0), -6)), 'attaque')
+    for v, (sid, st) in enumerate(((683587, 0), (762781, -1), (411462, 1))):
+        write(m, f'renvoi{v + 1}', layer((0, slap(429722, 0.2, st), 0), (0.0, pop(sid, 0.5, st), -2), (0.02, T('jad_whoosh', 459941, 0.0, 0.5, 2, 0.003, 0.2), -8)), 'impact')
+    write(m, 'eclate', layer((0, pop(683587, 0.6, -2), 0), (0.0, spl(469608, 1.0, 1), -3)), 'impact')
+    for v, (sid, st) in enumerate(((442773, 0), (676380, -1), (469608, 1))):
+        write(m, f'touche{v + 1}', layer((0, spl(sid, 1.2, st), 0), (0.05, hiss(343928, 0.8, st), -4)), 'impact')
+    write(m, 'carapace', layer((0, spl(560886, 2.4, -1), 0), (0.1, space(scream(2.0, 0, 1.0), 'cave', -8), -4)), 'impact')
+    for v, sid in enumerate((679390, 495117, 166986, 429723)):
+        write(m, f'pas{v + 1}', T('tha_slap', sid, 0.0 if sid != 679390 else 1.0, 0.4, (0, -1, 1, -2)[v], 0.003, 0.15), 'pas')
+    x = layer((0, space(dragon(203105, 2.4, -1), 'cave', -8), 0), (1.2, spl(442773, 2.0, -2), -2), (1.8, bub(2.4, -2, 0.5), -6))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', layer((0, deep(6.0, 0, 3.0), 0), (1.5, T('tha_drip', 607071, 1.0, 4.0, 0, 0.1, 0.5), -6)), 'ambiance')
+    write(m, 'ambiance2', layer((0, deep(6.0, 0, 12.0), 0), (0.5, lp(bub(2.0, -1, 2.0), 2500), -10)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar}

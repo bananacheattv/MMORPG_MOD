@@ -67,6 +67,12 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
                 "alchimere", com.mmorpg.entity.donjon.AlchimereAnims.COUNT, com.mmorpg.entity.donjon.AlchimereEntity.RENDER_SCALE, 1.8F, 72,
                 com.mmorpg.entity.donjon.AlchimereEntity.ACID));
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_BUBBLE.get(), DungeonWeakPointRenderer::abyssBubble);
+        event.registerEntityRenderer(DungeonBossRegistry.THALASSAR.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(ThalassarModel.LAYER), ThalassarModel.animations(), com.mmorpg.entity.donjon.ThalassarAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "thalassar", com.mmorpg.entity.donjon.ThalassarAnims.COUNT, com.mmorpg.entity.donjon.ThalassarEntity.RENDER_SCALE, 2.0F, 72,
+                com.mmorpg.entity.donjon.ThalassarEntity.CYAN));
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_DOUBLE.get(), DungeonWeakPointRenderer::ysoldeDouble);
         event.registerEntityRenderer(DungeonBossRegistry.YSOLDE.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(YsoldeModel.LAYER), YsoldeModel.animations(), com.mmorpg.entity.donjon.YsoldeAnims.LENGTH_TICKS,
@@ -105,6 +111,8 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(JadeonModel.LAYER, JadeonModel::createBodyLayer);
         event.registerLayerDefinition(AlchimereModel.LAYER, AlchimereModel::createBodyLayer);
         event.registerLayerDefinition(SceauJadeModel.LAYER, SceauJadeModel::createBodyLayer);
+        event.registerLayerDefinition(ThalassarModel.LAYER, ThalassarModel::createBodyLayer);
+        event.registerLayerDefinition(BulleAbysseModel.LAYER, BulleAbysseModel::createBodyLayer);
     }
 
     @SubscribeEvent

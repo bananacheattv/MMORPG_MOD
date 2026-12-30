@@ -99,6 +99,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {440, 0.72}, {550, 0.62}, {700, 0.49}},
                     "neutralisation", 1600, 55, "minecraft:polished_deepslate", "minecraft:soul_lantern");
         }
+        if (key.equals("thalassar")) {
+            return new Plan(new String[][]{{"110", "morsure"}, {"170", "trombe"}, {"250", "tourbillons"}, {"340", "queue"}, {"430", "corail"},
+                    {"510", "raz"}, {"590", "_retour"}},
+                    new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {420, 0.77}, {600, 0.72}, {700, 0.49}},
+                    "abysses", 1600, 65, "minecraft:polished_deepslate", "minecraft:sea_lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

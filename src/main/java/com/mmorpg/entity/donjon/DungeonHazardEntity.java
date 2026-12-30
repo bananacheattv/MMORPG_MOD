@@ -82,6 +82,11 @@ public class DungeonHazardEntity extends Entity {
      *  acide / basique (visuel suivi, aux pieds), neutralisation (visuel, vapeur blanche), reaction violente (visuel). */
     public static final int ALC_PINCE = 65, ALC_JET = 66, ALC_FLAQUE = 67, ALC_GEYSER = 68, ALC_BULLE = 69, ALC_VAGUE = 70, ALC_BAIN_A = 71,
             ALC_BAIN_B = 72, ALC_DOME_A = 73, ALC_DOME_B = 74, ALC_ENDUIT_A = 75, ALC_ENDUIT_B = 76, ALC_NEUTRE = 77, ALC_EXPLO = 78;
+    /** Aspects de Thalassar : morsure (impact, gerbe d'eau), trombe d'eau (ligne), tourbillon qui aspire (flaque), queue qui
+     *  jaillit du sol (impact), bloc de corail qui tombe (impact), raz-de-maree (onde), gouffre des abysses (visuel), eclat de
+     *  bulle (visuel), bulle renvoyee qui lui eclate dessus (visuel). */
+    public static final int THA_MORSURE = 79, THA_TROMBE = 80, THA_TOURBILLON = 81, THA_QUEUE = 82, THA_CORAIL = 83, THA_RAZ = 84, THA_ABYSSE = 85,
+            THA_ECLAT = 86, THA_RENVOI = 87;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

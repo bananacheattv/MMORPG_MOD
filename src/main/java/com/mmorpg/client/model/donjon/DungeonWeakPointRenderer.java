@@ -21,6 +21,8 @@ import net.minecraft.util.Mth;
 public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndCreatureRenderState, EndCreatureModel> {
     private final Identifier texture;
     private final int count;
+    /** Echelle du modele (0,5 = taille des modeles entity_kit des points faibles). */
+    protected float modelScale = 0.5F;
 
     /** Cristal resonnant de Geodrax. */
     public static DungeonWeakPointRenderer geode(EntityRendererProvider.Context c) {
@@ -105,6 +107,31 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
         return r;
     }
 
+    private static final Identifier THA_FILM = MMORPG.id("textures/entity/thalassar/bulle_film.png");
+
+    /** Bulle d'abysse de Thalassar : sans ombre portee (elle flotte) ; une pellicule d'eau translucide l'enveloppe et luit. */
+    public static DungeonWeakPointRenderer abyssBubble(EntityRendererProvider.Context c) {
+        DungeonWeakPointRenderer r = new DungeonWeakPointRenderer(c, new EndCreatureModel(c.bakeLayer(BulleAbysseModel.LAYER), BulleAbysseModel.animations(),
+                com.mmorpg.entity.donjon.BulleAbysseAnims.LENGTH_TICKS, EndCreatureModel.Move.WALK, "racine", 0.0F), "bulle_abysse",
+                com.mmorpg.entity.donjon.BulleAbysseAnims.COUNT) {
+            @Override
+            public void submit(EndCreatureRenderState s, PoseStack ps, net.minecraft.client.renderer.SubmitNodeCollector out,
+                               net.minecraft.client.renderer.state.level.CameraRenderState camera) {
+                super.submit(s, ps, out, camera);
+                if (s.deathTime > 0) return;
+                float t = s.ageInTicks, pulse = 1.0F + 0.05F * Mth.sin(t * 0.3F);
+                out.submitCustomGeometry(ps, com.mmorpg.client.fx.FxDraw.additive(THA_FILM), (p, b) ->
+                        com.mmorpg.client.fx.FxDraw.sphere(b, p, 0, 0.62F, 0, 0.78F * pulse, 8, 12, t * 0.04F, com.mmorpg.client.fx.FxDraw.col(0xFFFFFF, 0.75F)));
+                out.submitCustomGeometry(ps, com.mmorpg.client.fx.FxDraw.additive(com.mmorpg.client.fx.FxDraw.GLOW), (p, b) ->
+                        com.mmorpg.client.fx.FxDraw.billboard(b, p, camera.orientation, 0, 0.62F, 0, 1.6F * pulse, 0,
+                                com.mmorpg.client.fx.FxDraw.col(com.mmorpg.entity.donjon.ThalassarEntity.CYAN, 0.45F)));
+            }
+        };
+        r.shadowRadius = 0.0F;
+        r.modelScale = 0.85F;
+        return r;
+    }
+
     public DungeonWeakPointRenderer(EntityRendererProvider.Context c, EndCreatureModel model, String key, int count) {
         super(c, model, 0.7F);
         this.texture = MMORPG.id("textures/entity/" + key + "/" + key + ".png");
@@ -133,7 +160,7 @@ public class DungeonWeakPointRenderer extends MobRenderer<DungeonWeakPoint, EndC
 
     @Override
     protected void scale(EndCreatureRenderState state, PoseStack poseStack) {
-        poseStack.scale(0.5F, 0.5F, 0.5F);
+        poseStack.scale(modelScale, modelScale, modelScale);
     }
 
     @Override

@@ -1215,7 +1215,7 @@ def veines_chair(f):
         f.px(x, y + 1, P_CHAIR[1])
 
 
-def coulures(f):
+def coulures_acide(f):
     """Coulures d'acide : filets verts luisants qui descendent depuis le haut, goutte plus claire au bout."""
     if not f.side:
         return
@@ -1265,8 +1265,8 @@ LAITON_RIVETS = Mat(P_LAITON, level=0.52, noise=0.2, scale=2, grad=0.35, up=0.2,
                     decos=[blotches(0.4, ((60, 110, 90), (40, 90, 80)), (0.5, 1.1)), rivets])
 LAITON_SYMBOLES = Mat(P_LAITON, level=0.5, noise=0.2, scale=2, grad=0.35, up=0.2, rim=0.3, decos=[symboles, rivets])
 LAITON_SALE = Mat(P_LAITON, level=0.45, noise=0.25, scale=2, grad=0.35, up=0.2, rim=0.28,
-                  decos=[blotches(0.8, ((60, 110, 90), (40, 90, 80), P_VITRIOL[3]), (0.6, 1.4)), coulures])
-FER_ALC = Mat(P_FER, level=0.48, noise=0.22, scale=2, grad=0.3, rim=0.25, decos=[blotches(0.6, (P_VITRIOL[2], P_VITRIOL[3]), (0.6, 1.4)), coulures])
+                  decos=[blotches(0.8, ((60, 110, 90), (40, 90, 80), P_VITRIOL[3]), (0.6, 1.4)), coulures_acide])
+FER_ALC = Mat(P_FER, level=0.48, noise=0.22, scale=2, grad=0.3, rim=0.25, decos=[blotches(0.6, (P_VITRIOL[2], P_VITRIOL[3]), (0.6, 1.4)), coulures_acide])
 RESERVOIR_A = Mat(P_VITRIOL, level=0.52, noise=0.2, scale=2, grad=0.35, up=0.25, glow=True, decos=[bulles, reflets_verre, jauge])
 RESERVOIR_B = Mat(P_BASE_V, level=0.52, noise=0.2, scale=2, grad=0.35, up=0.25, glow=True, decos=[bulles_base, reflets_verre, jauge])
 FIOLES = Mat(P_VITRIOL, level=0.5, noise=0.0, grad=0.0, decos=[etiquettes])
@@ -1275,3 +1275,130 @@ LENTILLE = Mat(P_VITRIOL, level=0.8, noise=0.1, scale=1, grad=0.3, glow=True)
 C_ALC = {'K': (6, 10, 4), 'k': P_LAITON[1], 'L': P_LAITON[6], 'l': P_LAITON[4], 'Y': P_VITRIOL[7], 'y': P_VITRIOL[5], 'v': P_VITRIOL[3],
          'r': (200, 40, 30), 'c': P_CHAIR[2], 'C': P_CHAIR[5], 'w': (230, 236, 220)}
 GLOW_ALC = 'Yyv'
+
+
+# ================================================================================================ Temple Englouti (Thalassar)
+P_ABYSSE = pal('#020a12', '#04141f', '#08202f', '#0e3042', '#164358', '#205870', '#2e7088', '#4890a6')
+P_VENTRE = pal('#1a2a2c', '#2e4446', '#46605e', '#647e78', '#86a096', '#aac2b2', '#d0e2d0')
+P_BIOLUM = pal('#022a30', '#05505a', '#0a8090', '#1ab4c4', '#52e2ee', '#a8fcff', '#ecffff')
+P_NAGEOIRE = pal('#06121c', '#0c2232', '#14364a', '#1e4c64', '#2c6680', '#40849c', '#64a8bc')
+P_DENT = pal('#4a4636', '#7a7460', '#aaa48c', '#d2ccb2', '#f2eedc')
+
+
+def ecailles_abysse(f):
+    """Ecailles de leviathan : ecailles imbriquees (arc clair en haut, ombre en croissant dessous), semis rare de points
+    bioluminescents."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            row = y // 3
+            u = (x + (2 if row % 2 else 0)) % 4
+            v = y % 3
+            c = f.get(x, y)
+            if v == 0 and u in (1, 2):
+                f.px(x, y, ek.mul(c, 1.28))
+            elif (v == 2 and u in (0, 3)) or (v == 1 and u == 0):
+                f.px(x, y, ek.mul(c, 0.72))
+    r = f.rng
+    for _ in range(f.w * f.h // 160):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_BIOLUM[4], glow=True)
+
+
+def lignes_laterales(f):
+    """Ligne laterale : rangee de points lumineux cyan le long du flanc (comme les poissons des abysses)."""
+    if not f.side or f.name in ('north', 'south'):
+        return
+    y = f.h // 2
+    for x in range(1, f.w - 1, 4):
+        f.px(x, y, P_BIOLUM[4], glow=True)
+
+
+def ventre_plaques(f):
+    """Ventre : plaques transversales claires (comme un serpent), striees."""
+    for y in range(f.h):
+        if y % 4 == 3:
+            for x in range(f.w):
+                f.px(x, y, P_VENTRE[1])
+        elif y % 4 == 0:
+            for x in range(f.w):
+                f.px(x, y, P_VENTRE[5])
+
+
+def rayons_nageoire(f):
+    """Nageoire : rayons osseux un peu plus sombres, membrane translucide entre eux, liseré luminescent sur le seul bord
+    exterieur (face du haut)."""
+    if not f.side:
+        if f.name == 'up':
+            for x in range(f.w):
+                for y in range(f.h):
+                    f.px(x, y, P_BIOLUM[3], glow=True)
+        return
+    for x in range(f.w):
+        if x % 3 == 0:
+            for y in range(f.h):
+                f.px(x, y, ek.mul(f.get(x, y), 0.7))
+
+
+def dents(f):
+    """Rangee de crocs : pointes claires sur fond sombre."""
+    for x in range(f.w):
+        for y in range(f.h):
+            if (x % 3 == 1 and y < f.h) or (x % 3 != 1 and y < f.h // 2):
+                f.px(x, y, P_DENT[4 if y < f.h // 2 else 3])
+            else:
+                f.px(x, y, (8, 4, 6))
+
+
+def gueule(f):
+    """Interieur de la gueule : chair sombre rouge, lueur au fond."""
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, (60, 12, 20) if (x + y) % 3 else (90, 20, 30))
+    f.px(f.w // 2, f.h // 2, P_BIOLUM[5], glow=True)
+
+
+def gravures_temple(f):
+    """Or du temple englouti : frise de vagues gravee, perles de nacre, vert-de-gris dans les creux."""
+    if not f.side or f.h < 5:
+        return
+    for x in range(f.w):
+        y = 2 + round(math.sin(x * 0.9) * 1.2)
+        f.px(x, y, P_OR[2])
+        f.px(x, y + 1, P_OR[6])
+    for x in range(1, f.w - 1, 5):
+        f.px(x, f.h - 2, (226, 236, 232))
+    for x in range(0, f.w, 7):
+        f.px(x, f.h - 1, (60, 120, 100))
+
+
+ABYSSE = Mat(P_ABYSSE, level=0.55, noise=0.2, scale=(1, 2), grad=0.35, up=0.25, down=-0.3, rim=0.25, decos=[ecailles_abysse, lignes_laterales])
+ABYSSE_DOS = Mat(P_ABYSSE, level=0.42, noise=0.22, scale=(1, 2), grad=0.3, up=0.25, down=-0.3, rim=0.22, decos=[ecailles_abysse, barnacles(0.5)])
+VENTRE = Mat(P_VENTRE, level=0.55, noise=0.15, scale=(1, 2), grad=0.25, up=0.15, rim=0.15, decos=[ventre_plaques])
+NAGEOIRE = Mat(P_NAGEOIRE, level=0.55, noise=0.15, scale=(1, 3), grad=0.4, up=0.2, rim=0.25, decos=[rayons_nageoire])
+BIOLUM_T = Mat(P_BIOLUM, level=0.62, noise=0.2, scale=1.5, grad=0.25, glow=True)
+DENTS = Mat(P_DENT, level=0.6, noise=0.0, grad=0.0, decos=[dents])
+GUEULE = Mat(P_DENT, level=0.5, noise=0.0, grad=0.0, decos=[gueule])
+OR_TEMPLE = Mat(P_OR, level=0.58, noise=0.18, scale=1, grad=0.35, up=0.25, rim=0.3, decos=[gravures_temple, blotches(0.4, ((60, 120, 100), (40, 96, 84)), (0.5, 1.0))])
+CORAIL_T = Mat(P_CORAIL_ROUGE, level=0.6, noise=0.3, scale=1, grad=0.3, up=0.25, rim=0.2)
+
+C_THA = {'K': (2, 6, 10), 'k': P_ABYSSE[1], 'E': P_BIOLUM[6], 'e': P_BIOLUM[4], 'b': P_BIOLUM[2], 'G': P_OR[6], 'g': P_OR[4], 'w': P_DENT[4]}
+GLOW_THA = 'Eeb'
+
+
+def remous(f):
+    """Bulle d'abysse : volutes d'eau sombre qui tournent, ecume claire, points lumineux en suspension."""
+    for y in range(f.h):
+        for x in range(f.w):
+            v = math.sin(x * 0.55 + y * 0.35) + math.sin(y * 0.8 - x * 0.2)
+            if v > 1.55:
+                f.px(x, y, P_BIOLUM[4], glow=True)
+            elif v > 1.25:
+                f.px(x, y, P_BIOLUM[2], glow=True)
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 90)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_BIOLUM[6], glow=True)
+
+
+EAU_ABYSSE = Mat(P_ABYSSE, level=0.65, noise=0.25, scale=2, grad=0.3, up=0.25, rim=0.35, decos=[remous])
+COEUR_ABYSSE = Mat(P_BIOLUM, level=0.75, noise=0.15, scale=1.5, grad=0.2, glow=True)

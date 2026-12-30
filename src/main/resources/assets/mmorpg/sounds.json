@@ -8167,6 +8167,200 @@
       }
     ]
   },
+  "thalassar.eveil": {
+    "subtitle": "subtitles.mmorpg.thalassar.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/eveil"
+      }
+    ]
+  },
+  "thalassar.cri": {
+    "subtitle": "subtitles.mmorpg.thalassar.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/cri1"
+      },
+      {
+        "name": "mmorpg:thalassar/cri2"
+      }
+    ]
+  },
+  "thalassar.rugissement": {
+    "subtitle": "subtitles.mmorpg.thalassar.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/rugissement1"
+      },
+      {
+        "name": "mmorpg:thalassar/rugissement2"
+      }
+    ]
+  },
+  "thalassar.chant": {
+    "subtitle": "subtitles.mmorpg.thalassar.chant",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/chant"
+      }
+    ]
+  },
+  "thalassar.morsure": {
+    "subtitle": "subtitles.mmorpg.thalassar.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/morsure"
+      }
+    ]
+  },
+  "thalassar.trombe": {
+    "subtitle": "subtitles.mmorpg.thalassar.trombe",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/trombe"
+      }
+    ]
+  },
+  "thalassar.tourbillon": {
+    "subtitle": "subtitles.mmorpg.thalassar.tourbillon",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/tourbillon"
+      }
+    ]
+  },
+  "thalassar.queue": {
+    "subtitle": "subtitles.mmorpg.thalassar.queue",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/queue1"
+      },
+      {
+        "name": "mmorpg:thalassar/queue2"
+      },
+      {
+        "name": "mmorpg:thalassar/queue3"
+      }
+    ]
+  },
+  "thalassar.corail": {
+    "subtitle": "subtitles.mmorpg.thalassar.corail",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/corail1"
+      },
+      {
+        "name": "mmorpg:thalassar/corail2"
+      },
+      {
+        "name": "mmorpg:thalassar/corail3"
+      }
+    ]
+  },
+  "thalassar.raz": {
+    "subtitle": "subtitles.mmorpg.thalassar.raz",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/raz"
+      }
+    ]
+  },
+  "thalassar.plongee": {
+    "subtitle": "subtitles.mmorpg.thalassar.plongee",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/plongee"
+      }
+    ]
+  },
+  "thalassar.bulle": {
+    "subtitle": "subtitles.mmorpg.thalassar.bulle",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/bulle"
+      }
+    ]
+  },
+  "thalassar.renvoi": {
+    "subtitle": "subtitles.mmorpg.thalassar.renvoi",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/renvoi1"
+      },
+      {
+        "name": "mmorpg:thalassar/renvoi2"
+      },
+      {
+        "name": "mmorpg:thalassar/renvoi3"
+      }
+    ]
+  },
+  "thalassar.eclate": {
+    "subtitle": "subtitles.mmorpg.thalassar.eclate",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/eclate"
+      }
+    ]
+  },
+  "thalassar.touche": {
+    "subtitle": "subtitles.mmorpg.thalassar.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/touche1"
+      },
+      {
+        "name": "mmorpg:thalassar/touche2"
+      },
+      {
+        "name": "mmorpg:thalassar/touche3"
+      }
+    ]
+  },
+  "thalassar.carapace": {
+    "subtitle": "subtitles.mmorpg.thalassar.carapace",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/carapace"
+      }
+    ]
+  },
+  "thalassar.pas": {
+    "subtitle": "subtitles.mmorpg.thalassar.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/pas1"
+      },
+      {
+        "name": "mmorpg:thalassar/pas2"
+      },
+      {
+        "name": "mmorpg:thalassar/pas3"
+      },
+      {
+        "name": "mmorpg:thalassar/pas4"
+      }
+    ]
+  },
+  "thalassar.mort": {
+    "subtitle": "subtitles.mmorpg.thalassar.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/mort"
+      }
+    ]
+  },
+  "thalassar.ambiance": {
+    "subtitle": "subtitles.mmorpg.thalassar.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:thalassar/ambiance1"
+      },
+      {
+        "name": "mmorpg:thalassar/ambiance2"
+      }
+    ]
+  },
   "truffard.pas": {
     "subtitle": "subtitles.mmorpg.truffard.pas",
     "sounds": [

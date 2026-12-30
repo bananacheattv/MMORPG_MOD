@@ -282,6 +282,33 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_DEATH = sound("alchimere.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_AMBIENT = sound("alchimere.ambiance");
     public static final DeferredItem<SpawnEggItem> ALCHIMERE_EGG = ITEMS.registerItem("alchimere_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ALCHIMERE.get())));
+    // ---------------------------------------------------------------------------------------------- Thalassar (Temple Englouti)
+    public static final DeferredHolder<EntityType<?>, EntityType<ThalassarEntity>> THALASSAR =
+            ENTITIES.registerEntityType("thalassar", ThalassarEntity::new, MobCategory.MONSTER, b -> b.sized(3.6F, 5.6F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_WAKE = sound("thalassar.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_CRY = sound("thalassar.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_ROAR = sound("thalassar.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_SONG = sound("thalassar.chant");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_BITE = sound("thalassar.morsure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_SPOUT = sound("thalassar.trombe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_SWIRL = sound("thalassar.tourbillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_TAIL = sound("thalassar.queue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_CORAL = sound("thalassar.corail");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_WAVE = sound("thalassar.raz");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_DIVE = sound("thalassar.plongee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_BUBBLE = sound("thalassar.bulle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_RETURN = sound("thalassar.renvoi");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_BURST = sound("thalassar.eclate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_HIT = sound("thalassar.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_GUARD = sound("thalassar.carapace");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_STEP = sound("thalassar.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_DEATH = sound("thalassar.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_THA_AMBIENT = sound("thalassar.ambiance");
+    public static final DeferredItem<SpawnEggItem> THALASSAR_EGG = ITEMS.registerItem("thalassar_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(THALASSAR.get())));
+    /** Bulle d'abysse (Thalassar) : crachee vers un joueur ; frappee, elle repart vers lui. Deplacee chaque tick par le boss. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_BUBBLE =
+            ENTITIES.registerEntityType("bulle_abysse", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.3F, 1.3F).clientTrackingRange(24).updateInterval(1).fireImmune().noSave());
 
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
@@ -293,6 +320,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("ysolde", YSOLDE);
         ModEntities.SPAWNABLE.put("jadeon", JADEON);
         ModEntities.SPAWNABLE.put("alchimere", ALCHIMERE);
+        ModEntities.SPAWNABLE.put("thalassar", THALASSAR);
     }
 
     private DungeonBossRegistry() {
@@ -394,6 +422,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 17)
                 .build());
+        event.put(THALASSAR.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2600)
+                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 18)
+                .build());
+        event.put(WEAK_POINT_BUBBLE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_SEAL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -439,6 +478,7 @@ public final class DungeonBossRegistry {
             event.accept(YSOLDE_EGG.get());
             event.accept(JADEON_EGG.get());
             event.accept(ALCHIMERE_EGG.get());
+            event.accept(THALASSAR_EGG.get());
         }
     }
 }

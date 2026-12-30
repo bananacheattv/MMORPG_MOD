@@ -52,6 +52,8 @@ THEMES = {
                    orn='jade', portrait=('boss_donjons', 'jadeon', 340, 4, 3.0, (0.5, 0.28, 0.6)), sky='#0e2a1e'),
     'alchimere': dict(rim=('#0c1206', '#2e3a10', '#8c6a1e', '#dfbb5a'), gem='#9ee034', plate='#080c04', bar=('#24400a', '#74b41e', '#e6ffaa'),
                       orn='alambic', portrait=('boss_donjons', 'alchimere', 330, 4, 3.4, (0.5, 0.2, 0.62)), sky='#142008'),
+    'thalassar': dict(rim=('#020a12', '#164358', '#8c6a1e', '#e8c060'), gem='#52e2ee', plate='#02080e', bar=('#05404a', '#1ab4c4', '#a8fcff'),
+                      orn='abysse', portrait=('boss_donjons', 'thalassar', 25, 6, 3.0, (0.6, 0.22, 0.7)), sky='#04141f'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -335,6 +337,35 @@ def ornament(im, th, rim, gem, rnd):
         for (cx, cy, rr) in ((-10, 14, 4), (6, 20, 3), (12, 8, 2), (-4, 24, 2)):
             d.ellipse([S(bx + cx - rr), S(by + cy - rr), S(bx + cx + rr), S(by + cy + rr)], outline=ac_l, width=S(1))
         d.arc([S(bx - 22), S(by - 20), S(bx + 10), S(by + 14)], 200, 260, fill=hexc('#c0e0d8'), width=S(2))
+    elif o == 'abysse':
+        # frise d'or du temple englouti en vagues le long du bord haut (perles de nacre), algues qui pendent sous la plaque
+        # semees de points luminescents, branche de corail et coquille d'or au bout
+        au, au_d, au_l = hexc('#d8a838'), hexc('#4a3008'), hexc('#fff0b4')
+        cy_, cy_d = hexc('#52e2ee'), hexc('#0a5060')
+        d.rectangle([S(110), S(3), S(514), S(9)], fill=au_d)
+        pts = [(S(x), S(6 + 2.6 * math.sin(x * 0.12))) for x in range(110, 515, 2)]
+        d.line(pts, fill=au, width=S(3))
+        d.line([(x, y - S(1)) for x, y in pts], fill=au_l, width=S(1))
+        for x in range(128, 512, 26):                                  # perles de nacre
+            d.ellipse([S(x - 2), S(8), S(x + 2), S(12)], fill=hexc('#e8f2ee'), outline=hexc('#5a7a74'))
+        for k, x in enumerate(range(140, 512, 44)):                     # algues qui pendent
+            ln = (12, 8, 15, 9, 11, 7, 13, 10, 9)[k % 9]
+            pts = [(S(x + 2.0 * math.sin(j * 0.9 + k)), S(100 + j)) for j in range(0, ln + 1)]
+            d.line(pts, fill=hexc('#1e6a50'), width=S(2))
+            d.ellipse([S(x - 1.2), S(100 + ln - 1), S(x + 1.2), S(100 + ln + 1.4)], fill=cy_)
+        bx, by = 566, 54                                               # coquille d'or et corail
+        for k in range(5):                                             # branches de corail derriere
+            a = math.radians(-60 + k * 30)
+            d.line([(S(bx), S(by + 20)), (S(bx + 34 * math.sin(a)), S(by + 20 - 40 * math.cos(a)))], fill=hexc('#c04a3a'), width=S(4))
+            d.ellipse([S(bx + 34 * math.sin(a) - 3), S(by + 20 - 40 * math.cos(a) - 3), S(bx + 34 * math.sin(a) + 3), S(by + 20 - 40 * math.cos(a) + 3)],
+                      fill=hexc('#f07a5e'))
+        d.pieslice([S(bx - 28), S(by - 26), S(bx + 28), S(by + 30)], 180, 360, fill=au, outline=au_d, width=S(2))
+        for k in range(7):                                             # cotes de la coquille
+            a = math.radians(180 + 12 + k * 26)
+            d.line([(S(bx), S(by + 2)), (S(bx + 27 * math.cos(a)), S(by + 2 + 27 * math.sin(a)))], fill=au_d, width=S(1))
+        d.rectangle([S(bx - 8), S(by + 2), S(bx + 8), S(by + 10)], fill=au, outline=au_d)
+        d.ellipse([S(bx - 6), S(by - 10), S(bx + 6), S(by + 2)], fill=cy_, outline=cy_d, width=S(1))
+        d.ellipse([S(bx - 3), S(by - 7), S(bx), S(by - 4)], fill=hexc('#ecffff'))
     elif o == 'jade':
         # toit de pagode en tuiles vertes au-dessus de la plaque (coins releves), clochettes d'or qui pendent dessous,
         # disque bi au bout, nuages d'or sur le bord
