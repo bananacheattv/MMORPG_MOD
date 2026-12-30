@@ -242,6 +242,14 @@ public final class DefaultMobs {
         drop(grimoire, "pierre_amelioration", 1.0, 3, 8);
         grimoire.abilities.put("leashRadius", 18.0);
         m.put("palimpseste", grimoire);
+        // Invictus, le Champion Eternel : boss du Colisee des Champions (les jeux : esquiver ses epreuves pour retourner la foule)
+        MobConfig champion = boss(75, 4700, 540, 33, 6.2, 4.0, 0.27, 1.0);
+        champion.displayName = "Invictus, le Champion Éternel";
+        drop(champion, "cristal_arcanique", 0.95, 1, 2);
+        drop(champion, "piece_or", 1.0, 68, 124);
+        drop(champion, "pierre_amelioration", 1.0, 4, 8);
+        champion.abilities.put("leashRadius", 18.0);
+        m.put("invictus", champion);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

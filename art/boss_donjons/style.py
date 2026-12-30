@@ -1533,3 +1533,163 @@ FLAMME_ARC = Mat(P_ARCANE, level=0.7, noise=0.1, grad=0.0, glow=True, decos=[fla
 
 C_PAL = {'K': (4, 4, 12), 'E': P_ARCANE[6], 'e': P_ARCANE[4], 'b': P_ARCANE[2], 'G': P_OR[6], 'g': P_OR[4], 'r': P_RELIURE_R[4], 'w': P_PAGE[6]}
 GLOW_PAL = 'Eeb'
+
+
+# ================================================================================================ Colisee de Marbre (Invictus)
+P_MARBRE = pal('#3e3a36', '#625c56', '#87807a', '#aba49c', '#c9c2b8', '#e0dad0', '#f0ece4', '#fbf8f2')
+P_MARBRE_V = pal('#5a5450', '#7a726c', '#9a928a')
+P_KINTSUGI = pal('#5a3a08', '#a06c14', '#e0a830', '#ffd860', '#fff4c0')
+P_POURPRE = pal('#1c0406', '#34080c', '#520e14', '#741a1e', '#962a28', '#b84034', '#d65c48')
+P_SABLE = pal('#5a4628', '#7e6640', '#a08458', '#c0a476', '#dcc494')
+
+
+def veines_marbre(f):
+    """Marbre de Carrare : veines grises qui serpentent, certaines doublees, quelques points plus sombres."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 10)):
+        x, y = r.uniform(0, f.w), r.uniform(0, f.h)
+        ang = r.uniform(0, math.pi)
+        col = P_MARBRE_V[r.randrange(3)]
+        for k in range(r.randint(5, 14)):
+            ang += r.uniform(-0.45, 0.45)
+            x += math.cos(ang)
+            y += math.sin(ang)
+            if 0 <= int(x) < f.w and 0 <= int(y) < f.h:
+                f.px(int(x), int(y), col)
+
+
+def kintsugi(n=1.0):
+    """Felures du marbre recousues d'or qui luit (l'ichor du champion) : traits brises en zigzag, eclats aux noeuds."""
+    def deco(f):
+        r = f.rng
+        for _ in range(int(max(0, (f.w * f.h) / 130 * n + r.random()))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            dx, dy = r.choice(((1, 0), (0, 1), (1, 1), (1, -1)))
+            for k in range(r.randint(3, 9)):
+                if not (0 <= x < f.w and 0 <= y < f.h):
+                    break
+                f.px(x, y, P_KINTSUGI[3] if k % 3 else P_KINTSUGI[4], glow=True)
+                if r.random() < 0.35:
+                    dx, dy = (dy, dx) if r.random() < 0.5 else (dx, -dy if dy else 1)
+                x += dx
+                y += dy
+    return deco
+
+
+def muscles(f):
+    """Torse sculpte : sillons des pectoraux et des abdominaux (ombre sous chaque relief, arete claire au-dessus)."""
+    if f.name != 'north' or f.w < 12 or f.h < 12:
+        return
+    cx = f.w // 2
+    for y in range(f.h):
+        f.px(cx, y, P_MARBRE[3])
+    py = f.h // 3
+    for x in range(2, f.w - 2):
+        f.px(x, py, P_MARBRE[3])
+        f.px(x, py - 1, P_MARBRE[6])
+    for k in range(3):
+        y = py + 4 + k * 4
+        if y < f.h - 2:
+            for x in list(range(cx - 6, cx - 1)) + list(range(cx + 2, cx + 7)):
+                if 0 <= x < f.w:
+                    f.px(x, y, P_MARBRE[3])
+
+
+def lamelles_bronze(f):
+    """Manica : brassard de lamelles de bronze qui se chevauchent (bord clair, ombre dessous), rivets."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        v = y % 3
+        for x in range(f.w):
+            if v == 2:
+                f.px(x, y, P_BRONZE[1])
+            elif v == 0:
+                f.px(x, y, P_BRONZE[6])
+    for y in range(0, f.h, 3):
+        for x in range(1, f.w, 4):
+            f.px(x, y + 1 if y + 1 < f.h else y, P_BRONZE[7])
+
+
+def crin(f):
+    """Cimier de crin teint en pourpre : meches verticales, pointes plus claires."""
+    r = f.rng
+    for x in range(f.w):
+        tone = r.choice((3, 4, 4, 5))
+        for y in range(f.h):
+            f.px(x, y, P_POURPRE[tone - (1 if y > f.h * 0.7 else 0)])
+        if r.random() < 0.4:
+            f.px(x, 0, P_POURPRE[6])
+
+
+def grille_casque(f):
+    """Visiere a grille du casque de murmillon : barreaux de bronze, trous sombres, deux yeux d'or qui brulent."""
+    if f.name != 'north':
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            if x % 3 == 0 or y % 3 == 0:
+                f.px(x, y, P_BRONZE[5])
+            else:
+                f.px(x, y, (12, 8, 6))
+    ey = f.h // 2 - 1
+    for cx in (f.w // 2 - 3, f.w // 2 + 2):
+        for dx in (0, 1):
+            f.px(cx + dx, ey, P_KINTSUGI[4], glow=True)
+            f.px(cx + dx, ey + 1, P_KINTSUGI[3], glow=True)
+
+
+def bouclier_lion(f):
+    """Scutum : planches peintes de pourpre, bordure de bronze, eclairs d'or croises et rivets (le blason est un tampon)."""
+    if f.name not in ('north', 'south'):
+        return
+    for x in range(f.w):
+        for y in (0, 1, f.h - 2, f.h - 1):
+            f.px(x, y, P_BRONZE[5] if y in (0, f.h - 1) else P_BRONZE[3])
+    for y in range(f.h):
+        for x in (0, 1, f.w - 2, f.w - 1):
+            f.px(x, y, P_BRONZE[5] if x in (0, f.w - 1) else P_BRONZE[3])
+    if f.name == 'north' and f.h > 16:
+        for y in (5, f.h - 6):                                         # bandes d'or en travers, haut et bas
+            for x in range(2, f.w - 2):
+                f.px(x, y, P_OR[4])
+                f.px(x, y + 1, P_OR[2])
+
+
+def drape(f):
+    """Cape pourpre dechiree : plis verticaux, ourlet effiloche (quelques pixels retires en bas)."""
+    r = f.rng
+    for x in range(f.w):
+        if x % 4 == 0:
+            for y in range(f.h):
+                f.px(x, y, ek.mul(f.get(x, y), 0.8))
+    for x in range(f.w):
+        for y in range(f.h - r.choice((0, 0, 1, 2, 3)), f.h):
+            f.clear(x, y)
+
+
+def lanieres(f):
+    """Lanieres de cuir (sandales, bracelets) : bandes croisees, coutures claires."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                f.px(x, y, P_CUIR[5])
+
+
+MARBRE = Mat(P_MARBRE, level=0.66, noise=0.12, scale=3, grad=0.3, up=0.15, rim=0.2, decos=[veines_marbre, kintsugi(0.8)])
+MARBRE_TORSE = Mat(P_MARBRE, level=0.66, noise=0.12, scale=3, grad=0.3, up=0.15, rim=0.2, decos=[veines_marbre, muscles, kintsugi(1.2)])
+MARBRE_LISSE = Mat(P_MARBRE, level=0.7, noise=0.1, scale=3, grad=0.25, up=0.15, rim=0.2, decos=[veines_marbre])
+BRONZE_LAM = Mat(P_BRONZE, level=0.55, noise=0.18, scale=2, grad=0.3, up=0.2, rim=0.3, decos=[lamelles_bronze])
+BRONZE_POLI = Mat(P_BRONZE, level=0.6, noise=0.15, scale=2, grad=0.35, up=0.25, rim=0.35)
+CASQUE_GRILLE = Mat(P_BRONZE, level=0.55, noise=0.15, scale=2, grad=0.3, up=0.2, rim=0.3, decos=[grille_casque])
+CRIN = Mat(P_POURPRE, level=0.55, noise=0.1, grad=0.2, decos=[crin])
+POURPRE = Mat(P_POURPRE, level=0.5, noise=0.2, scale=(1, 3), grad=0.25, up=0.15, rim=0.2, decos=[drape])
+SCUTUM = Mat(P_POURPRE, level=0.52, noise=0.18, scale=(4, 1), grad=0.2, up=0.15, rim=0.2, decos=[bouclier_lion])
+CUIR_SANGLE = Mat(P_CUIR, level=0.5, noise=0.2, scale=(2, 1), grad=0.2, up=0.1, rim=0.15, decos=[lanieres])
+LAME = Mat(pal('#3a3c42', '#5e626a', '#8c9098', '#b8bcc4', '#dfe2e8', '#f6f8fc'), level=0.62, noise=0.08, scale=(1, 4), grad=0.35, up=0.3, rim=0.35)
+KINTSUGI = Mat(P_KINTSUGI, level=0.7, noise=0.15, grad=0.2, glow=True)
+
+C_INV = {'K': (10, 6, 4), 'G': P_OR[6], 'g': P_OR[4], 'd': P_OR[2], 'L': P_KINTSUGI[4], 'l': P_KINTSUGI[3], 'r': P_POURPRE[4], 'w': P_MARBRE[7]}
+GLOW_INV = 'Ll'

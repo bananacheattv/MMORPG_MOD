@@ -1278,4 +1278,60 @@ def palimpseste(rng):
     write(m, 'ambiance2', layer((0, lib(6.0, 0, 4.0), 0), (2.0, pages(725433, 2.0, -2, 3.0), -12)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste}
+def invictus(rng):
+    m = 'invictus'
+    L = lambda g, sid, d, st=0.0, a=0.01, r=0.2: loudest(g, sid, d, st, a, r)                         # passage le plus fort d'une prise
+    crowd = lambda sid=830415, d=2.5, st=0.0, t=1.0: T('inv_cheer', sid, t, d, st, 0.15, 0.6)        # vraie foule qui acclame
+    boo = lambda sid=778104, d=2.2, st=0.0, t=0.0: T('inv_boo', sid, t, d, st, 0.08, 0.5)            # vraie foule qui hue
+    horn = lambda sid=539956, d=2.6, st=0.0, t=0.0: T('inv_horn', sid, t, d, st, 0.05, 0.6)          # vrai cor de guerre
+    slash = lambda sid=441666, d=0.6, st=0.0, t=0.0: T('inv_slash', sid, t, d, st, 0.002, 0.2)       # vraie lame qui tranche
+    sheath = lambda sid=107589, d=0.9, st=0.0, t=0.0: T('inv_unsheath', sid, t, d, st, 0.003, 0.2)   # vraie lame degainee
+    thud = lambda sid=325274, d=0.6, st=0.0, t=0.0: T('inv_thud', sid, t, d, st, 0.001, 0.2)         # vrai choc sur bois (scutum)
+    clang = lambda sid=614062, d=0.8, st=0.0, t=0.0: T('for_clang', sid, t, d, st, 0.001, 0.3)       # vrai choc de metal
+    arrow = lambda sid=205938, d=0.5, st=0.0, t=0.0: T('inv_arrow', sid, t, d, st, 0.001, 0.15)      # vraie fleche qui se fiche
+    sand = lambda sid=326304, d=1.4, st=0.0, t=0.3: T('inv_sand', sid, t, d, st, 0.02, 0.4)          # vrai sable qui tombe
+    gate = lambda sid=623063, d=2.0, st=0.0, t=0.0: T('inv_gate', sid, t, d, st, 0.02, 0.4)          # vraie grille de fer
+    lion = lambda sid=567803, d=1.8, st=0.0: L('geo_lion_roar', sid, d, st, 0.02, 0.3)               # vrai lion
+    crack = lambda sid=866169, d=0.7, st=0.0, t=0.0: T('jad_crack', sid, t, d, st, 0.001, 0.2)       # vraie pierre qui se fend
+    debris = lambda sid=703248, d=2.0, st=0.0, t=0.0: T('jad_crack', sid, t, d, st, 0.002, 0.5)      # vrais gravats
+    rock = lambda sid=385938, d=0.7, st=0.0, t=0.0: T('geo_rock_impact', sid, t, d, st, 0.001, 0.2)  # vrai choc de roche
+    grind = lambda d=3.0, st=0.0, t=1.0: T('geo_stone_grind', 578491, t, d, st, 0.1, 0.6)            # vraie porte de pierre qui frotte
+    cry = lambda sid=243382, d=1.2, st=0.0, t=0.0: T('inv_scream', sid, t, d, st, 0.02, 0.4)         # vraie voix d'homme
+    whoosh = lambda sid=876166, d=0.4, st=0.0, t=0.0: T('gal_sword_whoosh', sid, t, d, st, 0.003, 0.15)
+    E = lambda x: space(x, 'exterieur', -10)
+    # eveil : la pierre frotte (il se releve), le cor sonne, la foule fantome rugit, choc du scutum
+    x = layer((0, E(grind(3.2, -2, 1.0)), -2), (0.4, crack(866169, 0.6, -3), -6), 
+              (2.9, E(thud(325274, 0.7, -4)), 0), (2.9, rock(385938, 0.6, -3), -4), (3.0, E(crowd(830415, 2.6, 0, 1.0)), -4))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', layer((0, E(cry(720132, 1.2, -3, 0.5)), 0), (0.0, crack(539973, 0.5, -3), -10)), 'voix')
+    write(m, 'cri2', layer((0, E(cry(219654, 1.1, -3)), 0), (0.05, rock(385938, 0.5, -3), -10)), 'voix')
+    write(m, 'rugissement1', layer((0, E(T('inv_warcry', 620472, 0.0, 1.8, -2, 0.02, 0.5)), 0), (0.3, E(crowd(852097, 2.0, 0, 2.0)), -8)), 'voix')
+    write(m, 'rugissement2', layer((0, E(cry(257691, 1.6, -3)), 0), (0.1, rock(385938, 0.6, -3), -8), (0.4, E(crowd(830415, 1.8, 0, 3.0)), -8)), 'voix')
+    write(m, 'foule1', E(crowd(830415, 3.0, 0, 1.0)), 'charge')
+    write(m, 'foule2', E(T('inv_arena', 397434, 3.0, 3.0, 0, 0.2, 0.7)), 'charge')
+    write(m, 'huee', layer((0, E(boo(778104, 2.4, 0)), 0), (0.3, E(boo(130328, 2.0, 0, 0.5)), -5)), 'charge')
+    # taille : souffle de la lame, tranchant, sable souleve
+    write(m, 'taille', layer((0, whoosh(876166, 0.4, -2), -2), (0.08, slash(441666, 0.6, -2), 0), (0.2, sand(467301, 0.7, 0, 0.5), -10)), 'attaque')
+    write(m, 'bouclier', layer((0, thud(325274, 0.6, -3), 0), (0.0, thud(336485, 0.6, -2), -4), (0.1, sand(326304, 1.0, 0, 0.2), -10)), 'attaque')
+    for v, (sid, st) in enumerate(((205938, 0), (534956, -1), (534956, 1))):
+        write(m, f'pilum{v + 1}', layer((0, arrow(sid, 0.5, st), 0), (0.02, sand(611353, 0.5, st), -8)), 'impact')
+    write(m, 'appel', layer((0, E(horn(720204, 2.0, 0, 0.5)), 0), (0.2, sheath(107589, 0.8, -1), -6)), 'charge')
+    write(m, 'sable', layer((0, whoosh(367182, 0.5, -3), -3), (0.05, sand(467301, 1.6, 0, 0.4), 0), (0.1, sand(326304, 1.2, 1, 0.6), -4)), 'attaque')
+    write(m, 'lions', layer((0, E(gate(623063, 2.0, -1)), 0), (0.9, E(lion(567803, 1.8, -1)), -2)), 'attaque')
+    write(m, 'lion1', E(lion(567803, 1.8, 0)), 'impact')
+    write(m, 'lion2', E(L('inv_lion', 420466, 1.6, -1, 0.02, 0.3)), 'impact')
+    write(m, 'saut', layer((0, rock(385938, 0.7, -3), 0), (0.0, E(debris(703248, 2.0, -2)), -3), (0.05, sand(326304, 1.2, -1, 0.2), -6)), 'impact')
+    write(m, 'cor', E(horn(720202, 3.0, 0, 0.4)), 'charge')
+    write(m, 'epreuve', layer((0, sheath(107589, 0.9, 0), 0), (0.2, E(T('inv_arena', 494362, 1.0, 1.6, 0, 0.2, 0.5)), -6)), 'charge')
+    write(m, 'pouce', layer((0, E(boo(778104, 2.6, 0)), 0), (0.2, E(boo(130328, 2.4, 0, 0.3)), -3)), 'charge')
+    for v, (sid, st) in enumerate(((866169, -2), (539973, -3), (385938, -2))):
+        write(m, f'touche{v + 1}', layer((0, crack(sid, 0.5, st) if v < 2 else rock(sid, 0.5, st), 0), (0.0, clang(812592, 0.4, st - 2), -10)), 'impact')
+    for v, (sid, t0) in enumerate(((580286, 0.5), (580286, 2.1), (580286, 4.0), (682131, 0.6))):
+        write(m, f'pas{v + 1}', layer((0, T('inv_gravel_steps', sid, t0, 0.42, -3, 0.003, 0.15), 0), (0.0, rock(843547, 0.3, -4), -12)), 'pas')
+    x = layer((0, E(cry(243382, 1.4, -4)), -2), (0.4, crack(866169, 0.7, -3), 0), (0.9, T('gal_metal_clang', 703247, 0.0, 2.6, -2, 0.002, 0.5), 0), (1.6, E(crowd(852097, 3.0, 0, 1.5)), -6))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', lp(E(T('inv_arena', 274516, 1.0, 6.0, 0, 0.5, 1.0)), 3500), 'ambiance')
+    write(m, 'ambiance2', lp(E(T('inv_arena', 494362, 2.0, 6.0, 0, 0.5, 1.0)), 3000), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus}

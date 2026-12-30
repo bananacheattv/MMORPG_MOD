@@ -1150,3 +1150,29 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « put shovel under boulder.wav » par zepurple : https://freesound.org/people/zepurple/sounds/540274/
 - « Heavy metal door slowly creaking with mechnical humming in background (Take 2) » par ZireaeltheSwallow : https://freesound.org/people/ZireaeltheSwallow/sounds/882559/
 - « Book slamming shut 1 » par zmobie : https://freesound.org/people/zmobie/sounds/319809/
+- « Angry Crowd » par donut-kiss : https://freesound.org/people/donut-kiss/sounds/130328/
+- « Booga Booga War Horn Variant 1 » par Palaniru : https://freesound.org/people/Palaniru/sounds/720202/
+- « Booga Booga War Horn Variant 4 » par Palaniru : https://freesound.org/people/Palaniru/sounds/720204/
+- « Cheer & Applause » par qubodup : https://freesound.org/people/qubodup/sounds/830415/
+- « Clang » par qubodup : https://freesound.org/people/qubodup/sounds/812592/
+- « Crowd Cheer » par FoolBoyMedia : https://freesound.org/people/FoolBoyMedia/sounds/397434/
+- « Crowd boo » par YannSauvin : https://freesound.org/people/YannSauvin/sounds/778104/
+- « DoorHit_02.wav » par Faulkin : https://freesound.org/people/Faulkin/sounds/336485/
+- « Footsteps Gravel 3.wav » par HenKonen : https://freesound.org/people/HenKonen/sounds/682131/
+- « Heavy Cheering from Students in a School Auditorium » par ElevatorFan2020 : https://freesound.org/people/ElevatorFan2020/sounds/852097/
+- « High Pitch Guy Scream Sound effect » par Mastersoundboy2005 : https://freesound.org/people/Mastersoundboy2005/sounds/720132/
+- « Iron door is opened and closed » par Marschal : https://freesound.org/people/Marschal/sounds/623063/
+- « ROCK_IMPACT_GALETS_OUTDOORS_260128 48 » par kevinklang : https://freesound.org/people/kevinklang/sounds/843547/
+- « Roar.m4a » par tahirahg1991 : https://freesound.org/people/tahirahg1991/sounds/420466/
+- « S020_Rock_Impact_Mono.wav » par Pól : https://freesound.org/people/Pól/sounds/385938/
+- « SCREAM.wav » par vmgraw : https://freesound.org/people/vmgraw/sounds/257691/
+- « Sand slidding out of shovel slowly.wav » par XfiXy8 : https://freesound.org/people/XfiXy8/sounds/467301/
+- « Sandy Footsteps on Gravel.mp3 » par kmmediafactory : https://freesound.org/people/kmmediafactory/sounds/580286/
+- « Soccer stadium Oehh.wav » par Sandermotions : https://freesound.org/people/Sandermotions/sounds/494362/
+- « Stadium Crowd » par stomachache : https://freesound.org/people/stomachache/sounds/274516/
+- « Wood impact 2.wav » par deleted_user_2104797 : https://freesound.org/people/deleted_user_2104797/sounds/325274/
+- « Young Male Scream » par annatabernero : https://freesound.org/people/annatabernero/sounds/219654/
+- « human male scream 5 » par JohnsonBrandEditing : https://freesound.org/people/JohnsonBrandEditing/sounds/243382/
+- « soldier shouts "germans!" high » par JD_Brick_Productions : https://freesound.org/people/JD_Brick_Productions/sounds/620472/
+- « unsheath_sword.wav » par Qat : https://freesound.org/people/Qat/sounds/107589/
+- « Đổ Muối » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/611353/

@@ -56,6 +56,8 @@ THEMES = {
                       orn='abysse', portrait=('boss_donjons', 'thalassar', 25, 6, 3.0, (0.6, 0.22, 0.7)), sky='#04141f'),
     'palimpseste': dict(rim=('#0a0614', '#2c1a4e', '#8c6a1e', '#e8c060'), gem='#7080ff', plate='#06040e', bar=('#1c1a5a', '#5a64e8', '#c8d2ff'),
                         orn='grimoire', portrait=('boss_donjons', 'palimpseste', 20, 4, 2.6, (0.5, 0.2, 0.62)), sky='#0a0818'),
+    'invictus': dict(rim=('#140a06', '#5a4a3a', '#a88a4a', '#fff0b0'), gem='#ffd860', plate='#0e0806', bar=('#5a1410', '#b84034', '#ffd0a0'),
+                     orn='arene', portrait=('boss_donjons', 'invictus', 20, 4, 3.0, (0.5, 0.16, 0.6)), sky='#2a1a10'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -378,6 +380,49 @@ def ornament(im, th, rim, gem, rnd):
         d.ellipse([S(bx - 5), S(by - 32), S(bx - 2), S(by - 29)], fill=hexc('#e4ecff'))
         d.line([(S(bx + 14), S(by + 30)), (S(bx + 40), S(by - 22))], fill=hexc('#d8d0c0'), width=S(2))   # plume
         d.polygon([(S(bx + 40), S(by - 22)), (S(bx + 30), S(by - 8)), (S(bx + 26), S(by - 12)), (S(bx + 37), S(by - 26))], fill=hexc('#eee8f4'), outline=hexc('#8a8498'))
+    elif o == 'arene':
+        # corniche de marbre a meandre d'or sur le bord haut, branches de laurier aux deux bouts, draperie pourpre en festons
+        # sous la plaque (glands d'or), scutum pourpre au laurier d'or et glaive croise au bout
+        au, au_d, au_l = hexc('#d8a838'), hexc('#4a3008'), hexc('#fff0b4')
+        mar, mar_d, mar_l = hexc('#d8d2c6'), hexc('#6a6458'), hexc('#f8f4ec')
+        pou, pou_d = hexc('#8a2a22'), hexc('#3a0c08')
+        d.rectangle([S(110), S(2), S(514), S(11)], fill=mar, outline=mar_d)                 # corniche
+        d.line([(S(111), S(3)), (S(513), S(3))], fill=mar_l, width=S(1))
+        for x0 in range(114, 508, 8):                                                       # meandre (grecque)
+            d.line([(S(x0), S(9)), (S(x0), S(5)), (S(x0 + 5), S(5)), (S(x0 + 5), S(8)), (S(x0 + 2.5), S(8)), (S(x0 + 2.5), S(6.5))], fill=au_d, width=S(1))
+        for side in (-1, 1):                                                                # laurier sous la corniche
+            for j in range(11):
+                lx = 312 + side * (10 + j * 8.5)
+                ly = 15 + 0.012 * (j * 8.5) ** 1.35
+                d.line([(S(lx - side * 8.5), S(ly - 0.3)), (S(lx), S(ly))], fill=au_d, width=S(1))
+                for up in (-1, 1):
+                    cx, cy = lx + side * 2.5, ly + up * 2.6
+                    ang = side * (35 if up < 0 else -35)
+                    pts = []
+                    for t in range(12):
+                        a = t / 11 * math.pi * 2
+                        px, py = math.cos(a) * 3.6, math.sin(a) * 1.4
+                        ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+                        pts.append((S(cx + px * ca - py * sa), S(cy + px * sa + py * ca)))
+                    d.polygon(pts, fill=au if (j + up) % 2 else au_l, outline=au_d)
+        d.ellipse([S(306), S(10), S(318), S(22)], fill=au, outline=au_d, width=S(1))
+        d.ellipse([S(309), S(13), S(315), S(19)], fill=hexc('#b84034'), outline=au_d)
+        for x0 in range(132, 500, 46):                                                      # festons de draperie
+            d.chord([S(x0), S(88), S(x0 + 46), S(112)], 0, 180, fill=pou, outline=pou_d)
+            d.arc([S(x0 + 4), S(92), S(x0 + 42), S(108)], 10, 170, fill=hexc('#b84034'), width=S(1))
+            d.line([(S(x0), S(98)), (S(x0), S(106))], fill=au, width=S(1))
+            d.ellipse([S(x0 - 2), S(105), S(x0 + 2), S(110)], fill=au, outline=au_d)
+        bx, by = 548, 20                                                                    # glaive croise derriere le scutum
+        d.line([(S(bx - 24), S(by + 14)), (S(bx + 26), S(by - 14))], fill=hexc('#cfd4dc'), width=S(3))
+        d.line([(S(bx - 24), S(by + 14)), (S(bx + 26), S(by - 14))], fill=hexc('#f4f6fa'), width=S(1))
+        d.polygon([(S(bx + 26), S(by - 15.5)), (S(bx + 33), S(by - 19)), (S(bx + 27.5), S(by - 12.5))], fill=hexc('#f4f6fa'))
+        d.line([(S(bx - 27), S(by + 8)), (S(bx - 20), S(by + 19))], fill=au, width=S(3))
+        d.line([(S(bx - 24), S(by + 14)), (S(bx - 31), S(by + 18))], fill=hexc('#5a3018'), width=S(4))
+        d.rounded_rectangle([S(bx - 11), S(by - 15), S(bx + 11), S(by + 15)], radius=S(4), fill=pou, outline=au_d, width=S(2))   # scutum
+        d.rounded_rectangle([S(bx - 8.5), S(by - 12.5), S(bx + 8.5), S(by + 12.5)], radius=S(3), outline=au, width=S(1))
+        d.line([(S(bx - 8.5), S(by)), (S(bx + 8.5), S(by))], fill=au, width=S(1))
+        d.line([(S(bx), S(by - 12.5)), (S(bx), S(by + 12.5))], fill=au, width=S(1))
+        d.ellipse([S(bx - 3.5), S(by - 3.5), S(bx + 3.5), S(by + 3.5)], fill=au, outline=au_d, width=S(1))
     elif o == 'abysse':
         # frise d'or du temple englouti en vagues le long du bord haut (perles de nacre), algues qui pendent sous la plaque
         # semees de points luminescents, branche de corail et coquille d'or au bout

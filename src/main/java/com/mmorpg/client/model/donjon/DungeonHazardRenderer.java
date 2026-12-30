@@ -14,6 +14,7 @@ import com.mmorpg.entity.donjon.JadeonEntity;
 import com.mmorpg.entity.donjon.AlchimereEntity;
 import com.mmorpg.entity.donjon.ThalassarEntity;
 import com.mmorpg.entity.donjon.PalimpsesteEntity;
+import com.mmorpg.entity.donjon.InvictusEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -67,6 +68,10 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             THA_TAIL = tex("thalassar/queue"), THA_CORAL = tex("thalassar/corail"), THA_WAVE = tex("thalassar/vague"), THA_ABYSS = tex("thalassar/abysse");
     private static final Identifier PAL_SLAM = tex("palimpseste/claque"), PAL_PAGE = tex("palimpseste/page"), PAL_INK = tex("palimpseste/encre"),
             PAL_RUNE = tex("palimpseste/rune"), PAL_BOOK = tex("palimpseste/livre"), PAL_STORM = tex("palimpseste/tempete");
+    private static final Identifier INV_SLASH = tex("invictus/taille"), INV_TRAIL = tex("invictus/sillon"), INV_PILUM_TEX = tex("invictus/pilum"),
+            INV_TARGET = tex("invictus/cible"), INV_SAND = tex("invictus/sable"), INV_LION_TEX = tex("invictus/lion"), INV_CRATER = tex("invictus/cratere"),
+            INV_TRIAL = tex("invictus/epreuve"), INV_GHOST_SWORD = tex("invictus/glaive_fantome"), INV_CROWD = tex("invictus/foule"),
+            INV_LAUREL = tex("invictus/laurier"), INV_THUMB = tex("invictus/pouce");
     private static final Identifier[] PAL_SIGILS = {tex("palimpseste/sceau_0"), tex("palimpseste/sceau_1"), tex("palimpseste/sceau_2"), tex("palimpseste/sceau_3")};
 
     public static class State extends EntityRenderState {
@@ -201,6 +206,18 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.PAL_JUSTE -> rightReading(s, ps, out, camera.orientation);
             case DungeonHazardEntity.PAL_FAUX -> inkEruption(s, ps, out, camera.orientation);
             case DungeonHazardEntity.PAL_GRIMOIRE -> grimoireCircle(s, ps, out);
+            case DungeonHazardEntity.INV_TAILLE -> gladiusSlash(s, ps, out);
+            case DungeonHazardEntity.INV_CHARGE -> scutumCharge(s, ps, out);
+            case DungeonHazardEntity.INV_PILUM -> pilumFall(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.INV_SABLE -> sandThrow(s, ps, out);
+            case DungeonHazardEntity.INV_LION -> lionRun(s, ps, out);
+            case DungeonHazardEntity.INV_SAUT -> championLeap(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.INV_EPREUVE, DungeonHazardEntity.INV_EPREUVE_LION -> arenaTrial(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.INV_FOULE -> ghostCrowd(s, ps, out);
+            case DungeonHazardEntity.INV_FAVEUR -> crowdFavor(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.INV_POUCE -> thumbDown(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.INV_ACCLAME -> crowdCheer(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.INV_HUEE -> crowdBoo(s, ps, out, camera.orientation);
             default -> {
             }
         }
@@ -2033,4 +2050,260 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RUNES), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * 0.8F, -t * 0.02F, FxDraw.col(PalimpsesteEntity.PALE, 0.6F * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 2.0F, 0, FxDraw.col(PalimpsesteEntity.ARCANE, 0.35F * fade)));
     }
+
+    // ------------------------------------------------------------------------------------------ Invictus
+
+    /** Quad debout, tourne vers la camera autour de l'axe vertical : bas (v = 1) en y0, haut en y0 + h. */
+    private static void upright(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float x, float y0, float z, float h, float w,
+                                float lean, int col) {
+        Vector3f r = cam.transform(new Vector3f(1, 0, 0));
+        float l = Mth.sqrt(r.x * r.x + r.z * r.z);
+        float rx = l < 1.0E-3F ? w : r.x / l * w, rz = l < 1.0E-3F ? 0 : r.z / l * w;
+        FxDraw.quad(b, p, new Vector3f(x - rx, y0, z - rz), new Vector3f(x + rx, y0, z + rz), new Vector3f(x + rx + lean * rx / w, y0 + h, z + rz + lean * rz / w),
+                new Vector3f(x - rx + lean * rx / w, y0 + h, z - rz + lean * rz / w), 0, 0, 1, 1, col);
+    }
+
+    /** Lion spectral de profil, dans le plan vertical de sa course (vu de l'autre cote, l'image se retourne d'elle-meme). */
+    private static void lionSide(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float dx, float dz, float len, int col) {
+        float h = len * 0.75F, hx = dx * len * 0.5F, hz = dz * len * 0.5F;
+        FxDraw.quad(b, p, new Vector3f(x - hx, y, z - hz), new Vector3f(x + hx, y, z + hz), new Vector3f(x + hx, y + h, z + hz), new Vector3f(x - hx, y + h, z - hz),
+                0, 0, 1, 1, col);
+    }
+
+    /** Taille : l'ombre de l'arc s'etend devant lui et l'or clignote, puis le croissant de la lame balaie le sable. */
+    private void gladiusSlash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F), yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), ox = -dx * 1.2F, oz = -dz * 1.2F, rot = yaw + Mth.HALF_PI;
+        if (t < d) {
+            float blink = 0.65F + 0.35F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.5F + 0.6F * warn), 0, FxDraw.colA(0x100804, 0.5F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(InvictusEntity.GOLD, (0.25F + 0.5F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        float sweep = rot - 0.9F + 0.9F * FxDraw.ease(Math.min(1.0F, k * 3.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(INV_SLASH), (p, b) -> {
+            FxDraw.ground(b, p, ox, 0.35F, oz, r * 1.35F, sweep, FxDraw.col(0xFFFFFF, 0.95F * flash));
+            FxDraw.ground(b, p, ox, 0.9F, oz, r * 1.2F, sweep - 0.15F, FxDraw.col(InvictusEntity.GOLD, 0.5F * flash));
+        });
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, dx * 1.2F, 0.06F, dz * 1.2F, r * (0.8F + 0.6F * k), s.seed % 5,
+                FxDraw.colA(InvictusEntity.SAND, 0.5F * flash)));
+    }
+
+    /** Charge du scutum : le sillon de sable s'allume devant lui ; en onde (atterrissage, foule) : mur de sable qui s'elargit. */
+    private void scutumCharge(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        if (s.kind == DungeonHazardEntity.WAVE) {
+            float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+            if (fade <= 0) return;
+            float r = Math.max(0.3F, s.radius * k);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, 0, FxDraw.col(InvictusEntity.GOLD, 0.8F * fade)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * 0.95F, 1.2F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.colA(InvictusEntity.SAND, 0.7F * fade)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 0.6F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(0xFFE8B0, 0.35F * fade)));
+            return;
+        }
+        float yaw = s.yaw * Mth.DEG_TO_RAD, dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx, len = s.radius, w = 1.5F;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float reach = t < d ? len : len * Mth.clamp((t - d) / 11.0F, 0.0F, 1.0F) + 0.01F;
+        float a = t < d ? (0.25F + 0.55F * warn) * (0.7F + 0.3F * Mth.sin(t * 0.6F)) : 0.9F * fade;
+        float ex = dx * (t < d ? len : reach), ez = dz * (t < d ? len : reach);
+        out.submitCustomGeometry(ps, t < d ? FxDraw.additive(INV_TRAIL) : FxDraw.smoky(INV_TRAIL), (p, b) -> FxDraw.quad(b, p,
+                new Vector3f(sx * w, 0.05F, sz * w), new Vector3f(-sx * w, 0.05F, -sz * w), new Vector3f(ex - sx * w, 0.05F, ez - sz * w), new Vector3f(ex + sx * w, 0.05F, ez + sz * w),
+                0, 0, 1, 1, t < d ? FxDraw.col(InvictusEntity.GOLD, a) : FxDraw.colA(0xFFFFFF, a)));
+        if (t >= d) out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, ex, 0.5F, ez, 1.8F, t * 0.1F,
+                FxDraw.colA(InvictusEntity.SAND, 0.6F * fade)));
+    }
+
+    /** Pilum : la cible rouge se resserre, l'ombre grossit, le javelot tombe des gradins et se plante, fiche dans le sable. */
+    private void pilumFall(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F), lean = ((s.seed % 7) - 3) * 0.05F;
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(INV_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * (1.4F - 0.4F * warn), t * 0.05F,
+                    FxDraw.col(0xFFFFFF, 0.35F + 0.6F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.3F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fall = Mth.clamp((t - (d - 10)) / 10.0F, 0.0F, 1.0F);
+            if (fall > 0) {
+                float y = 16.0F * (1 - fall * fall);
+                out.submitCustomGeometry(ps, FxDraw.translucent(INV_PILUM_TEX), (p, b) -> upright(b, p, cam, -lean * 4, y, 0, 3.8F, 0.5F, lean, 0xFFFFFFFF));
+            }
+            return;
+        }
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F), k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(INV_PILUM_TEX), (p, b) -> upright(b, p, cam, 0, -1.0F, 0, 3.8F, 0.5F, lean, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (0.5F + 1.2F * k), 0, FxDraw.col(0xFFE0A0, 0.8F * (1 - k))));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, 0, 0.3F, 0, r * (0.6F + 0.6F * k), s.seed, FxDraw.colA(InvictusEntity.SAND, 0.55F * (1 - k))));
+    }
+
+    /** Sable aux yeux : l'eventail se dessine devant lui, puis la gerbe de sable jaillit du scutum et s'etale. */
+    private void sandThrow(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), yaw = s.yaw * Mth.DEG_TO_RAD, dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), len = s.radius, half = 0.78F;
+        float reach = t < d ? len : len * FxDraw.ease(Mth.clamp((t - d) / 7.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float fx = dx * reach, fz = dz * reach, w = reach * half;
+        if (reach < 0.05F) return;
+        float y = t < d ? 0.05F : 0.08F + 0.6F * Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, t < d ? FxDraw.additive(INV_SAND) : FxDraw.smoky(INV_SAND), (p, b) -> FxDraw.quad(b, p,
+                new Vector3f(-sx * 0.3F, 0.05F, -sz * 0.3F), new Vector3f(sx * 0.3F, 0.05F, sz * 0.3F), new Vector3f(fx + sx * w, y, fz + sz * w), new Vector3f(fx - sx * w, y, fz - sz * w),
+                0, 0, 1, 1, t < d ? FxDraw.col(InvictusEntity.GOLD, 0.08F + 0.22F * warn) : FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        if (t >= d) {
+            float k = Mth.clamp((t - d) / 20.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+                for (int i = 0; i < 3; i++) {
+                    float a = (i - 1) * 0.45F, cx = (dx * Mth.cos(a) - sx * Mth.sin(a)) * reach * 0.65F, cz = (dz * Mth.cos(a) - sz * Mth.sin(a)) * reach * 0.65F;
+                    FxDraw.ground(b, p, cx, 0.9F + 0.8F * k, cz, 2.0F + 1.5F * k, t * 0.05F + i, FxDraw.colA(InvictusEntity.SAND, 0.5F * fade));
+                }
+            });
+        }
+    }
+
+    /** Lion spectral : la grille luit au bord de l'arene, puis le fauve traverse le sable en bondissant, poussiere dans son sillage. */
+    private void lionRun(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), yaw = s.yaw * Mth.DEG_TO_RAD, dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * 0.7F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, 1.6F + warn, 0, FxDraw.col(InvictusEntity.GHOST, 0.6F * blink)));
+            out.submitCustomGeometry(ps, FxDraw.additive(INV_TRAIL), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.9F, 0.05F, sz * 0.9F),
+                    new Vector3f(-sx * 0.9F, 0.05F, -sz * 0.9F), new Vector3f(dx * len - sx * 0.9F, 0.05F, dz * len - sz * 0.9F),
+                    new Vector3f(dx * len + sx * 0.9F, 0.05F, dz * len + sz * 0.9F), 0, 0, 1, 1, FxDraw.col(InvictusEntity.GHOST, 0.06F + 0.14F * warn)));
+            return;
+        }
+        float head = Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F) * Mth.clamp((len - head) / 3.0F + 0.2F, 0.0F, 1.0F);
+        float hop = Math.abs(Mth.sin((t - d) * 0.55F)), hx = dx * head, hz = dz * head;
+        out.submitCustomGeometry(ps, FxDraw.translucent(INV_LION_TEX), (p, b) ->
+                lionSide(b, p, hx, 0.1F + hop * 1.0F, hz, dx, dz, 3.6F, FxDraw.colA(0xFFE0A0, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(INV_LION_TEX), (p, b) -> {
+            lionSide(b, p, hx, 0.1F + hop * 1.0F, hz, dx, dz, 3.6F, FxDraw.col(0xFFF4D0, 0.8F * fade));
+            lionSide(b, p, hx - dx * 0.7F, 0.1F + hop * 1.0F, hz - dz * 0.7F, dx, dz, 3.7F, FxDraw.col(InvictusEntity.GHOST, 0.3F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+            for (int i = 1; i <= 3; i++)
+                FxDraw.ground(b, p, hx - dx * i * 1.6F, 0.2F + i * 0.15F, hz - dz * i * 1.6F, 0.8F + i * 0.4F, t * 0.1F + i, FxDraw.colA(InvictusEntity.SAND, 0.45F * fade / i));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, hx, 0.06F, hz, 1.6F, 0, FxDraw.col(InvictusEntity.GHOST, 0.35F * fade)));
+    }
+
+    /** Bond du champion : la cible et son ombre grossissent, puis il retombe : cratere, anneau d'or, mur de sable. */
+    private void championLeap(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        if (t < d) {
+            float warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F), blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.6F));
+            out.submitCustomGeometry(ps, FxDraw.additive(INV_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.1F, -t * 0.04F, FxDraw.col(0xFFFFFF, (0.4F + 0.55F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.3F + 0.8F * warn), 0, FxDraw.colA(0x000000, 0.6F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 16.0F, 0.0F, 1.0F), flash = 1.0F - k, fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(INV_CRATER), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.2F, s.seed % 7, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.6F + 1.8F * FxDraw.ease(k)), 0, FxDraw.col(InvictusEntity.GOLD, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.5F + 1.0F * k), 2.0F * flash, 28, t * 0.05F, FxDraw.colA(InvictusEntity.SAND, 0.7F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.0F, 0, r * (0.5F + 0.6F * k), s.seed, FxDraw.col(0xFFE8B0, 0.7F * flash)));
+    }
+
+    /** Epreuve : le cercle d'or tourne et clignote de plus en plus vite sous le joueur designe ; au dernier moment un glaive
+     *  fantome tombe du ciel (ou un lion bondit des gradins) et frappe le cercle. */
+    private void arenaTrial(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        boolean lion = s.style == DungeonHazardEntity.INV_EPREUVE_LION;
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        int tint = lion ? 0xFF9050 : InvictusEntity.GOLD;
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), blink = 0.6F + 0.4F * Mth.sin(t * (0.3F + warn * 1.8F));
+            out.submitCustomGeometry(ps, FxDraw.additive(INV_TRIAL), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open, t * 0.04F, FxDraw.col(tint, (0.5F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.055F, 0, r * open * (1.6F - 0.6F * warn), -t * 0.03F, FxDraw.col(tint, 0.25F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * open, 0.8F + 1.6F * warn, 24, t * 0.04F, FxDraw.col(tint, 0.25F * warn)));
+            float fall = Mth.clamp((t - (d - 12)) / 12.0F, 0.0F, 1.0F);
+            if (fall > 0 && !lion) {
+                float y = 18.0F * (1 - fall * fall);
+                out.submitCustomGeometry(ps, FxDraw.additive(INV_GHOST_SWORD), (p, b) -> upright(b, p, cam, 0, y, 0, 4.2F, 0.7F, 0, FxDraw.col(0xFFF0C0, 0.9F)));
+            } else if (fall > 0) {
+                float a = (s.seed % 360) * Mth.DEG_TO_RAD, ldx = Mth.cos(a), ldz = Mth.sin(a), dist = (r + 6.0F) * (1 - fall);
+                float y = 3.5F * Mth.sin(Mth.PI * fall) + 0.1F;
+                out.submitCustomGeometry(ps, FxDraw.translucent(INV_LION_TEX), (p, b) ->
+                        lionSide(b, p, -ldx * dist, y, -ldz * dist, ldx, ldz, 3.4F, FxDraw.colA(0xFFB080, 0.9F)));
+                out.submitCustomGeometry(ps, FxDraw.additive(INV_LION_TEX), (p, b) ->
+                        lionSide(b, p, -ldx * dist, y, -ldz * dist, ldx, ldz, 3.4F, FxDraw.col(0xFFE0B0, 0.8F)));
+            }
+            return;
+        }
+        float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k, fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        if (!lion) out.submitCustomGeometry(ps, FxDraw.additive(INV_GHOST_SWORD), (p, b) -> upright(b, p, cam, 0, -1.4F, 0, 4.2F, 0.7F, 0, FxDraw.col(0xFFF0C0, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(INV_CRATER), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.1F, s.seed % 7, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.7F + 1.5F * FxDraw.ease(k)), 0, FxDraw.col(tint, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.8F, 0, r * (0.5F + 0.6F * k), s.seed, FxDraw.col(tint, 0.8F * flash)));
+    }
+
+    /** La foule fantome : deux rangs de spectres bleutes tout autour de l'arene, qui ondulent. */
+    private void ghostCrowd(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, fade = Mth.clamp(t / 20.0F, 0.0F, 1.0F) * Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(INV_CROWD), (p, b) -> {
+            for (int tier = 0; tier < 2; tier++) {
+                int n = 16;
+                float r = s.radius + tier * 2.4F, y0 = 1.6F + tier * 2.6F, w = Mth.TWO_PI * r / n * 0.53F, h = w;
+                for (int k = 0; k < n; k++) {
+                    float a = (k + tier * 0.5F) * Mth.TWO_PI / n, cx = Mth.cos(a) * r, cz = Mth.sin(a) * r, tx = -Mth.sin(a) * w, tz = Mth.cos(a) * w;
+                    float y = y0 + 0.12F * Mth.sin(t * 0.35F + k * 1.7F + tier), flick = 0.75F + 0.25F * Mth.sin(t * 0.21F + k * 2.3F);
+                    FxDraw.quad(b, p, new Vector3f(cx - tx, y, cz - tz), new Vector3f(cx + tx, y, cz + tz), new Vector3f(cx + tx, y + h, cz + tz),
+                            new Vector3f(cx - tx, y + h, cz - tz), 0, 0, 1, 1, FxDraw.col(InvictusEntity.GHOST, (tier == 0 ? 0.85F : 0.6F) * fade * flick));
+                }
+            }
+        });
+    }
+
+    /** Faveur de la foule : couronne de laurier au-dessus de lui, une lueur d'or par esquive (nombre = lacet / 20). */
+    private void crowdFavor(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F));
+        int lit = Math.round(s.yaw / 20.0F);
+        Vector3f right = cam.transform(new Vector3f(1, 0, 0)), up = cam.transform(new Vector3f(0, 1, 0));
+        float y = 7.5F, size = 1.5F * open, pulse = 0.85F + 0.15F * Mth.sin(t * 0.2F);
+        out.submitCustomGeometry(ps, FxDraw.additive(INV_LAUREL), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size, 0,
+                FxDraw.col(InvictusEntity.GOLD, (0.6F + 0.1F * lit) * pulse)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (int i = 0; i < InvictusEntity.FAVOR_NEEDED; i++) {
+                float a = Mth.PI * (0.25F + 0.5F * i / (InvictusEntity.FAVOR_NEEDED - 1)), ox = -Mth.cos(a) * size * 0.62F, oy = -Mth.sin(a) * size * 0.62F + size * 0.1F;
+                boolean on = i < lit;
+                float px = right.x * ox + up.x * oy, py = y + right.y * ox + up.y * oy, pz = right.z * ox + up.z * oy;
+                FxDraw.billboard(b, p, cam, px, py, pz, (on ? 0.5F : 0.26F) * open, 0, on ? FxDraw.col(0xFFF0A0, 1.0F * pulse) : FxDraw.col(0x8890A8, 0.55F));
+            }
+        });
+    }
+
+    /** La foule baisse le pouce : grand pouce d'or qui se retourne au-dessus de lui, lueur pourpre. */
+    private void thumbDown(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, turn = FxDraw.ease(Mth.clamp((t - 6) / 16.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F) * Mth.clamp(t / 6.0F, 0.0F, 1.0F);
+        float y = 8.8F - 1.2F * turn, size = 2.0F, roll = Mth.PI * (1.0F - turn);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size * 2.2F, 0, FxDraw.col(InvictusEntity.PURPLE, 0.6F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(INV_THUMB), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size, roll, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(INV_THUMB), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size, roll, FxDraw.col(0xFFE8A0, 0.35F * fade)));
+        if (turn >= 1.0F) {
+            float k = Mth.clamp((t - 22) / 14.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (1.0F + 3.0F * k), 0, FxDraw.col(InvictusEntity.PURPLE, 0.9F * (1 - k))));
+        }
+    }
+
+    /** Esquive : la foule rugit : couronne de laurier qui monte au-dessus du joueur, eclat d'or. */
+    private void crowdCheer(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k * k;
+        out.submitCustomGeometry(ps, FxDraw.additive(INV_LAUREL), (p, b) -> FxDraw.billboard(b, p, cam, 0, 2.4F + 1.4F * k, 0, 0.7F + 0.2F * k, 0, FxDraw.col(InvictusEntity.GOLD, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.5F + 1.5F * FxDraw.ease(k)), 0, FxDraw.col(0xFFF0A0, 0.9F * (1 - k))));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.2F, 0, 1.2F + k, t * 0.1F, FxDraw.col(InvictusEntity.GOLD, 0.5F * (1 - k))));
+    }
+
+    /** Coup encaisse : la foule hue : petit pouce baisse au-dessus du joueur, anneau rouge. */
+    private void crowdBoo(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k * k;
+        float y = 3.2F - 0.8F * k;
+        out.submitCustomGeometry(ps, FxDraw.translucent(INV_THUMB), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 0.6F, 0, FxDraw.colA(0xFFB0A0, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 1.2F, 0, FxDraw.col(0xFF3020, 0.5F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.6F + 1.0F * k), 0, FxDraw.col(0xFF4030, 0.85F * (1 - k))));
+    }
+
 }
