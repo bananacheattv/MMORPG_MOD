@@ -19,17 +19,37 @@ public final class HubGuideScreen extends MmoScreen {
     };
     public HubGuideScreen(CompoundTag data){super("Conversation");guide=Math.clamp(data.getIntOr("guide",0),0,4);entity=data.getIntOr("entity",-1);completed=data.getIntOr("completed",0);hasClass=data.getBooleanOr("hasClass",false);}
     @Override protected void renderContent(GuiGraphicsExtractor g,int mx,int my,float partial){
-        Ui.panel(g,left,top,pw,ph);Ui.title(g,left+pw/2,top+12,HubGuides.NAMES[guide],Ui.GOLD);
-        int portraitW=Math.min(122,pw/3),x=left+portraitW+20,w=pw-portraitW-34;
-        Ui.inset(g,left+10,top+36,portraitW,ph-77);
+        if (AuctionScreen.previewNoHover) { mouseX = -10000; mouseY = -10000; mx = my = -10000; }
+        Ui.panel(g,left,top,pw,ph);
+        Ui.screenHeader(g,left,top,pw,30,HubGuides.NAMES[guide].toUpperCase(java.util.Locale.ROOT),"Conversation");
+        int portraitW=Math.min(122,pw/3),x=left+portraitW+30,w=pw-portraitW-42;
+        int ph2=ph-80;
+        Ui.rounded(g,left+10,top+38,portraitW,ph2,8,0x80120C1E);
+        Ui.rounded(g,left+12,top+38+ph2-30,portraitW-4,26,6,0x40D4AF37);
         if(portrait==null&&minecraft.level!=null){portrait=com.mmorpg.registry.ModEntities.HUB_GUIDE.get().create(minecraft.level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);portrait.setId(130000+guide);portrait.guide(guide);portrait.setCustomNameVisible(false);}
-        if(portrait!=null)com.mmorpg.client.ui.Ui.entityFollowsMouse(g,left+12,top+39,left+portraitW+8,top+ph-45,Math.max(15,(ph-105)/3),.0625f,mx,my,portrait);
-        var text=DIALOGUE[guide][page];Ui.wrap(g,text[0],x,top+42,w,Ui.GOLD_LIGHT);int y=top+66;
-        for(int i=1;i<text.length;i++){Ui.wrap(g,text[i],x,y,w,Ui.TEXT);y+=font.split(net.minecraft.network.chat.Component.literal(text[i]),w).size()*10+12;}
-        String footer=(Integer.bitCount(completed&31))+" / 5 guides rencontrés";g.text(font,footer,left+12,top+ph-14,Ui.MUTED,false);
-        if(page>0)button(g,x,top+ph-35,70,18,"Retour",true,Ui.GOLD,()->page--);
-        if(guide==3&&page>0){var t=new net.minecraft.nbt.CompoundTag();t.putString("action","open");button(g,x+74,top+ph-35,110,18,"Ma guilde",true,Ui.GOLD,()->com.mmorpg.client.ClientNet.send(new com.mmorpg.network.Payloads.SocialAction("guild",t)));}
-        button(g,left+pw-146,top+ph-35,134,18,page==0?"Continuer":"Merci, j’ai compris",true,Ui.GREEN,()->{if(page==0)page++;else{com.mmorpg.client.ClientNet.send(new com.mmorpg.network.Payloads.HubAction(com.mmorpg.network.Payloads.HubAction.GUIDE_COMPLETE,entity,0));onClose();}});
+        if(portrait!=null)com.mmorpg.client.ui.Ui.entityFollowsMouse(g,left+12,top+41,left+portraitW+8,top+38+ph2-6,Math.max(15,(ph-105)/3),.0625f,mx,my,portrait);
+        Ui.roundedOutline(g,left+10,top+38,portraitW,ph2,8,Ui.withAlpha(Ui.GOLD,0x90));
+        // bulle de dialogue
+        int bx=x-8,bw=w+8;
+        Ui.rounded(g,bx,top+38,bw,ph2,8,0xC01C1430);
+        Ui.roundedOutline(g,bx,top+38,bw,ph2,8,0x887D659D);
+        Ui.diamond(g,bx,top+38+ph2/2,4,Ui.GOLD);
+        var text=DIALOGUE[guide][page];
+        Ui.diamond(g,x+3,top+51,3,Ui.GOLD);
+        Ui.scaledText(g,Ui.fit(text[0],(int)((w-20)/1.2f)),x+12,top+46,1.2f,Ui.GOLD_LIGHT,false);
+        g.fill(x,top+60,x+w-12,top+61,Ui.LINE);
+        int y=top+68;
+        for(int i=1;i<text.length;i++){Ui.wrap(g,text[i],x,y,w-12,0xFFD8CFE8);y+=font.split(net.minecraft.network.chat.Component.literal(text[i]),w-12).size()*10+10;}
+        // pages
+        for(int i=0;i<DIALOGUE[guide].length;i++)Ui.diamond(g,bx+bw-14-(DIALOGUE[guide].length-1-i)*10,top+46,3,i==page?Ui.GOLD:0xFF4A4060);
+        int met=Integer.bitCount(completed&31);
+        String footer=met+" / 5 guides rencontrés";
+        g.text(font,footer,left+12,top+ph-26,Ui.MUTED,false);
+        Ui.miniBar(g,left+12,top+ph-15,portraitW,met/5f,Ui.GOLD);
+        int by=top+ph-32;
+        if(page>0)goldButton(g,x,by,74,20,"Retour",true,0xFF4A3A6A,()->page--);
+        if(guide==3&&page>0){var t=new net.minecraft.nbt.CompoundTag();t.putString("action","open");goldButton(g,x+80,by,110,20,"Ma guilde",true,0xFF4A3A6A,()->com.mmorpg.client.ClientNet.send(new com.mmorpg.network.Payloads.SocialAction("guild",t)));}
+        goldButton(g,left+pw-160,by,148,20,page==0?"Continuer":"Merci, j'ai compris",true,page==0?Ui.GOLD:0xFF3A8A4A,()->{if(page==0)page++;else{com.mmorpg.client.ClientNet.send(new com.mmorpg.network.Payloads.HubAction(com.mmorpg.network.Payloads.HubAction.GUIDE_COMPLETE,entity,0));onClose();}});
     }
     @Override public void tick(){if(portrait!=null)portrait.tickCount++;}
 }

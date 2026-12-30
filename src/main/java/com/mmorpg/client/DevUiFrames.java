@@ -633,7 +633,40 @@ final class DevUiFrames {
             d.put("list", l);
             return new TeleporterScreen(d);
         });
-        add("pnj_pvp_store", () -> new PvpStoreScreen(new CompoundTag()));
+        for (int cat = 0; cat < 3; cat++) {
+            final int c = cat;
+            add(cat == 0 ? "pnj_pvp_store" : cat == 1 ? "pnj_pvp_store_equipement" : "pnj_pvp_store_titres", () -> {
+                var d = new CompoundTag();
+                d.putLong("points", 2350);
+                var products = new net.minecraft.nbt.ListTag();
+                for (var p : com.mmorpg.competition.PvpProgression.products()) {
+                    if (p.cls() >= 0 && p.cls() != com.mmorpg.rpg.PlayerClass.TANK.ordinal()) continue;
+                    var t = new CompoundTag();
+                    t.putString("id", p.id()); t.putString("label", p.label()); t.putString("item", p.item()); t.putString("unlock", p.unlock());
+                    t.putLong("price", p.price()); t.putInt("count", p.count()); t.putInt("level", p.level());
+                    products.add(t);
+                }
+                d.put("products", products);
+                var screen = new PvpStoreScreen(d);
+                screen.selectCategory(c);
+                return screen;
+            });
+        }
+        add("pnj_quest_giver_liste", () -> {
+            var d = new CompoundTag();
+            d.putString("name", "Borin · Maître artisan");
+            d.putInt("completed", 5);
+            var all = sampleQuests();
+            var active = new net.minecraft.nbt.ListTag();
+            var av = new net.minecraft.nbt.ListTag();
+            for (int i = 0; i < all.size(); i++) {
+                var q = all.getCompoundOrEmpty(i).copy();
+                if (i >= 2) { q.putBoolean("active", false); q.putBoolean("completable", false); av.add(q); } else active.add(q);
+            }
+            d.put("active", active);
+            d.put("available", av);
+            return new QuestGiverScreen(d);
+        });
         add("pnj_bank", () -> {
             var d = new CompoundTag();
             d.putLong("bank", 12500);
