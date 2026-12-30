@@ -38,7 +38,7 @@ public final class MascotDialogClient {
         long now = System.currentTimeMillis();
         if (manual < 0) manual = shownPage;
         int n = manual + d;
-        if (n >= pages) { until = now; manual = -1; closed = true; return; }
+        if (n >= pages) { until = now; manual = -1; closed = true; VoiceClient.stop(); return; }
         manual = Math.max(0, n);
         until = Math.max(until, now + 6000);
     }
@@ -55,7 +55,8 @@ public final class MascotDialogClient {
         speaker = name.isEmpty() ? "Flammèche" : name;
         text = line;
         since = System.currentTimeMillis();
-        until = since + Math.max(8000, 5000 + 65L * line.length());
+        int voice = VoiceClient.say(speaker, line);
+        until = since + Math.max(voice + 2500L, Math.max(8000, 5000 + 65L * line.length()));
         manual = -1; pages = 1; shownPage = 0; closed = false;
         var mc = Minecraft.getInstance();
         world = mc.level; portrait = null; fallback = null;

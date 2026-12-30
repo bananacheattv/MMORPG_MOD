@@ -8,7 +8,7 @@ import java.util.function.IntFunction;
 /** Quetes par defaut : une campagne qui suit la progression des niveaux 1 a 100, plus des quetes journalieres. */
 public final class DefaultQuests {
     /** Incremente quand les quetes par defaut changent : les quetes d'un quests.json plus ancien sont alors remplacees une fois. */
-    public static final int REVISION = 14;
+    public static final int REVISION = 15;
 
     private DefaultQuests() {
     }
@@ -249,6 +249,7 @@ public final class DefaultQuests {
         m.putAll(QuestNpcPlan.discoveryDefinitions());
         m.putAll(classQuests());
         m.putAll(LoreQuests.all());
+        QuestLines.apply(m);
         m.values().forEach(d -> d.revision = REVISION);
         return m;
     }

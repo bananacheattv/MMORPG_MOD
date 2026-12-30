@@ -253,3 +253,10 @@ tasks.named('processResources') {
         into 'assets/mmorpg/wiki'
     }
 }
+
+// Catalogue des repliques a doubler : tools/voix/catalogue.json (voir tools/voix/voix.py)
+tasks.register('voiceCatalog', JavaExec) {
+    dependsOn 'classes'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.mmorpg.voice.VoiceCatalog'
+}

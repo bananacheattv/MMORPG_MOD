@@ -419,7 +419,7 @@ public final class QuestManager {
         } else if (available != null) {
             if (doAccept(p, available, npc.getId(), false)) GuidanceManager.refresh(p);
         } else {
-            MascotGuide.say(p, name, npc.dialogue().isEmpty()
+            MascotGuide.say(p, name, com.mmorpg.quest.WorldNpcs.GROUP.equals(npc.group()) ? com.mmorpg.quest.QuestLines.idle(name) : npc.dialogue().isEmpty()
                     ? npc instanceof com.mmorpg.entity.MascotEntity
                         ? "Tu connais déjà les premières étapes ! Consulte le Wiki pour découvrir les activités, puis suis tes quêtes. Donjons, guildes et arènes t'attendent sur le chemin du niveau 100."
                         : "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"

@@ -180,11 +180,14 @@ public final class LoreQuests {
             if (!first.act.equals(lastAct)) { act++; lastAct = first.act; }
             String title = e.getKey().replaceFirst("^Ch\\.\\d+\\s*[–-]\\s*", "");
             var lines = new java.util.ArrayList<String>();
-            String intro = qs.get(0).description.split("\n\n")[0];
-            if (!intro.startsWith("Objectif")) lines.add(intro);
-            if (qs.size() > 1) {
-                String next = qs.get(1).description.split("\n\n")[0];
-                if (!next.startsWith("Objectif") && !next.startsWith("Fin du chapitre")) lines.add(next);
+            lines.addAll(QuestLines.chapter(chapterSceneId(e.getKey())));
+            if (lines.isEmpty()) {
+                String intro = qs.get(0).description.split("\n\n")[0];
+                if (!intro.startsWith("Objectif")) lines.add(intro);
+                if (qs.size() > 1) {
+                    String next = qs.get(1).description.split("\n\n")[0];
+                    if (!next.startsWith("Objectif") && !next.startsWith("Fin du chapitre")) lines.add(next);
+                }
             }
             int lo = qs.stream().mapToInt(q -> q.minLevel).min().orElse(1), hi = qs.stream().mapToInt(q -> q.minLevel).max().orElse(lo);
             lines.add(first.region + " — niveaux " + lo + " à " + hi + ".");

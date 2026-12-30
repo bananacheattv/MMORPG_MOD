@@ -194,7 +194,23 @@ public class ClassMasterScreen extends MmoScreen {
         Ui.scaledText(g, cls.role, px + w / 2F, py + h - 11, rs, Ui.MUTED, true);
     }
 
+    private PlayerClass spoken;
+
+    /** Le maitre se presente quand on ouvre son ecran ou qu'on regarde une autre classe. */
+    private void present(PlayerClass cls) {
+        if (spoken == cls) return;
+        spoken = cls;
+        com.mmorpg.client.VoiceClient.say("Maître " + cls.label, cls.description);
+    }
+
+    @Override
+    public void removed() {
+        com.mmorpg.client.VoiceClient.stop();
+        super.removed();
+    }
+
     private void drawInfo(GuiGraphicsExtractor g, PlayerClass cls) {
+        present(cls);
         int x = left + 150;
         int y = top + 38;
         int w = pw - 162;

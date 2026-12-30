@@ -163,7 +163,7 @@ public final class MascotGuide {
             QuestDef q = ConfigManager.quests().get(id);
             LAST_REMINDER.put(p.getUUID(), now);
             if (d.activeQuests.containsKey(id)) say(p, QuestManager.completable(p, d, id) ? "Tu as réussi « " + q.name + " » ! Clique sur moi pour ta récompense." : q.speech.isEmpty() ? q.description : q.speech);
-            else say(p, q.speech.isEmpty() ? "J'ai une mission pour toi : « " + q.name + " ». Clique sur moi !" : q.speech + " Clique sur moi pour commencer.");
+            else say(p, q.speech.isEmpty() ? "J'ai une mission pour toi : « " + q.name + " ». Clique sur moi !" : q.speech + "\n\nClique sur moi pour commencer.");
             if (d.activeQuests.containsKey(id) && !d.questGuidanceMuted) {
                 d.trackedQuest = id; d.dirty = true; GuidanceManager.refresh(p);
             }
