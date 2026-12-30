@@ -574,4 +574,37 @@ public final class DungeonBossFx {
             level.addParticle(net.minecraft.core.particles.ParticleTypes.LAVA, f.x, f.y - 0.3, f.z, 0, 0, 0);
         }
     }
+    static void ysoldeTick(YsoldeEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // l'ame s'echappe du medaillon brise : givre qui monte, la robe retombe en brume
+            if (t % 2 == 0) {
+                Vec3 h = m.heart(1.0F);
+                level.addParticle(p(GLINT, YsoldeEntity.FROST), h.x + j(r, 0.3), h.y + j(r, 0.3), h.z + j(r, 0.3), 0, 0.06, 0);
+                level.addParticle(p(DUST, YsoldeEntity.SPECTRE), m.getX() + j(r, 1.0), m.getY() + 0.3, m.getZ() + j(r, 1.0), 0, 0.01, 0);
+            }
+            return;
+        }
+        if (m.balling()) return;                                         // au bal, rien ne doit la distinguer de ses doubles
+        // flammes fantomes du candelabre, brume qui s'effiloche au bas de la robe
+        if (t % 3 == 0) {
+            Vec3 c = m.candles(1.0F);
+            level.addParticle(p(GLINT, YsoldeEntity.SPECTRE), c.x + j(r, 0.25), c.y + 0.1, c.z + j(r, 0.25), 0, 0.03, 0);
+        }
+        if (t % 4 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(p(DUST, YsoldeEntity.SPECTRE), m.getX() + Math.cos(a) * 0.9, m.getY() + 0.2 + r.nextDouble() * 0.4,
+                    m.getZ() + Math.sin(a) * 0.9, Math.cos(a) * 0.02, 0.01, Math.sin(a) * 0.02);
+        }
+        int atk = m.clientAttack();
+        if (atk == YsoldeAnims.VALSE && t % 1 == 0) {
+            level.addParticle(p(GLINT, YsoldeEntity.FROST), m.getX() + j(r, 1.0), m.getY() + 0.5 + r.nextDouble(), m.getZ() + j(r, 1.0), 0, 0.02, 0);
+        }
+        if (atk == YsoldeAnims.SOUPIR && t % 2 == 0) {
+            Vec3 b = m.mouth(1.0F);
+            level.addParticle(p(GLINT, YsoldeEntity.FROST), b.x, b.y, b.z, j(r, 0.04), 0.02, j(r, 0.04));
+        }
+    }
 }

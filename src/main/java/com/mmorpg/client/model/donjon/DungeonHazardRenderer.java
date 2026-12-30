@@ -9,6 +9,7 @@ import com.mmorpg.entity.donjon.MycorhizeEntity;
 import com.mmorpg.entity.donjon.RonceraineEntity;
 import com.mmorpg.entity.donjon.VesperalEntity;
 import com.mmorpg.entity.donjon.FornaxEntity;
+import com.mmorpg.entity.donjon.YsoldeEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -49,6 +50,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             VES_CANDLES = tex("vesperal/cercle_cierges"), VES_REQUIEM = tex("vesperal/requiem");
     private static final Identifier FOR_CIRCLE = tex("fornax/cercle_forge"), FOR_CRACKS = tex("fornax/failles"), FOR_FLOW = tex("fornax/coulee"),
             FOR_POOL = tex("fornax/flaque"), FOR_WAVE = tex("fornax/onde_chaleur"), FOR_ANVIL = tex("fornax/enclume");
+    private static final Identifier YSO_CIRCLE = tex("ysolde/cercle_lustre"), YSO_WALTZ = tex("ysolde/valse"), YSO_MIST = tex("ysolde/brume"),
+            YSO_SIGH = tex("ysolde/onde_soupir"), YSO_CURTAIN = tex("ysolde/rideau"), YSO_FAN = tex("ysolde/eventail"), YSO_CHANDELIER = tex("ysolde/lustre"),
+            YSO_DANCER = tex("ysolde/danseur"), YSO_HAND = tex("ysolde/ombre");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -129,6 +133,15 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.FOR_ENCLUME -> fallingAnvil(s, ps, out);
             case DungeonHazardEntity.RON_LIEN -> vineTether(s, ps, out, camera.orientation);
             case DungeonHazardEntity.FOR_FOYER -> furnaceMouth(s, ps, out);
+            case DungeonHazardEntity.YSO_EVENTAIL -> fanSweep(s, ps, out);
+            case DungeonHazardEntity.YSO_VALSE -> waltzTrail(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.YSO_SOUPIR -> sighWave(s, ps, out);
+            case DungeonHazardEntity.YSO_LUSTRE -> chandelier(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.YSO_DANSEUR -> ghostDancers(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.YSO_RIDEAU -> curtain(s, ps, out);
+            case DungeonHazardEntity.YSO_BRUME -> spectralMist(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.YSO_OMBRE -> shadowHand(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.YSO_BAL -> ballFloor(s, ps, out);
             default -> {
             }
         }
@@ -942,6 +955,195 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
                 FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.4F, 0, FxDraw.col(VesperalEntity.LILAC, 0.85F * flash)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
                 FxDraw.cylinder(b, p, 0, 0, 0, r * (0.3F + 0.7F * FxDraw.ease(k)), 4.0F * flash, 48, t * 0.05F, FxDraw.col(VesperalEntity.SOUL, 0.8F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Ysolde
+
+    /** Coup d'eventail : secteur de dentelle de givre qui s'ouvre devant elle et s'efface. */
+    private void fanSweep(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD, open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), r = s.radius * (0.6F + 0.4F * open);
+        float dx = -Mth.sin(yaw) * r, dz = Mth.cos(yaw) * r, sx = dz, sz = -dx;
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_FAN), (p, b) -> FxDraw.quad(b, p,
+                new Vector3f(-dx - sx, 0.08F, -dz - sz), new Vector3f(-dx + sx, 0.08F, -dz + sz), new Vector3f(dx + sx, 0.08F, dz + sz),
+                new Vector3f(dx - sx, 0.08F, dz - sz), 0, 0, 1, 1, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, dx * 0.5F, 0.07F, dz * 0.5F, r * 0.8F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.35F * fade)));
+    }
+
+    /** Brume de valse : ruban de brume glacee qui se deroule derriere elle et reste au sol, volutes qui tournent. */
+    private void waltzTrail(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx, w = 1.1F;
+        float len = (float) (1.2 + s.radius);
+        float head = t < d ? 0 : Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        if (head <= 0) return;
+        float y = 0.06F + (s.seed % 5) * 0.002F, hd = head;
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_WALTZ), (p, b) -> {
+            FxDraw.quad(b, p, new Vector3f(sx * w, y, sz * w), new Vector3f(-sx * w, y, -sz * w), new Vector3f(dx * hd - sx * w, y, dz * hd - sz * w),
+                    new Vector3f(dx * hd + sx * w, y, dz * hd + sz * w), 0, 0, 1, Math.min(1.0F, hd / len), FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.quad(b, p, new Vector3f(sx * w * 0.6F, y + 0.5F, sz * w * 0.6F), new Vector3f(-sx * w * 0.6F, y + 0.5F, -sz * w * 0.6F),
+                    new Vector3f(dx * hd - sx * w * 0.6F, y + 0.5F, dz * hd - sz * w * 0.6F), new Vector3f(dx * hd + sx * w * 0.6F, y + 0.5F, dz * hd + sz * w * 0.6F),
+                    0, 0, 1, Math.min(1.0F, hd / len), FxDraw.col(YsoldeEntity.SPECTRE, 0.3F * fade));
+        });
+        Random rnd = new Random(s.seed * 13L);
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_MIST), (p, b) -> {
+            int n = (int) (hd / 1.6F);
+            for (int i = 0; i < n; i++) {
+                float k = (i + rnd.nextFloat()) * 1.6F, side = (rnd.nextFloat() - 0.5F) * 1.2F;
+                FxDraw.billboard(b, p, cam, dx * k + sx * side, 0.5F + rnd.nextFloat() * 0.6F, dz * k + sz * side, 1.3F + rnd.nextFloat(),
+                        t * 0.03F + i, FxDraw.col(YsoldeEntity.SPECTRE, 0.22F * fade));
+            }
+        });
+    }
+
+    /** Onde de soupir : anneau de volutes de brume qui s'etend au ras du sol (a sauter), rideau bleu-vert ; en petit, le soupir
+     *  de la vraie comtesse au bal. */
+    private void sighWave(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        boolean small = s.kind == DungeonHazardEntity.VISUAL;
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k), hgt = small ? 0.5F : 0.9F;
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_SIGH), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.35F, 0, r * 0.97F, -t * 0.03F, FxDraw.col(0xFFFFFF, 0.3F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(YsoldeEntity.SPECTRE, 0.8F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, hgt * 0.55F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(YsoldeEntity.FROST, 0.35F * fade));
+        });
+    }
+
+    /** Lustre qui tombe : rosace de bal qui tourne et clignote, ombre qui grossit ; le lustre de cristal tombe les 10 derniers
+     *  ticks (armature d'or, pampilles, bougies), eclate sur le parquet. */
+    private void chandelier(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), rot = (s.seed % 8) * 0.785F + t * 0.03F;
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(YSO_CIRCLE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F + (s.seed % 4) * 0.002F, 0, r * open, t * 0.03F, FxDraw.col(YsoldeEntity.SPECTRE, (0.45F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fall = d - 10;
+            float y = t < fall ? 11.0F : 11.0F * (1 - ((t - fall) / 10.0F) * ((t - fall) / 10.0F));
+            float yy = y + 0.6F;
+            out.submitCustomGeometry(ps, FxDraw.translucent(YSO_CHANDELIER), (p, b) -> {
+                box(b, p, 0, yy + 0.5F, 0, 0.12F, 0.6F, 0.12F, rot, 0xFFFFFFFF);            // tige
+                box(b, p, 0, yy, 0, 0.7F, 0.12F, 0.7F, rot, 0xFFFFFFFF);                    // couronne
+                for (int i = 0; i < 6; i++) {                                                // bras et bougies
+                    float a = rot + i * Mth.TWO_PI / 6, cx = Mth.cos(a) * 0.95F, cz = Mth.sin(a) * 0.95F;
+                    box(b, p, cx, yy + 0.1F, cz, 0.12F, 0.18F, 0.12F, a, 0xFFFFFFFF);
+                    box(b, p, cx * 0.7F, yy - 0.35F, cz * 0.7F, 0.06F, 0.25F, 0.06F, a, 0xFFFFFFFF);
+                }
+            });
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                for (int i = 0; i < 6; i++) {
+                    float a = rot + i * Mth.TWO_PI / 6;
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * 0.95F, yy + 0.45F, Mth.sin(a) * 0.95F, 0.45F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.8F));
+                }
+            });
+            return;
+        }
+        float k = Mth.clamp((t - d) / 8.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.2F + k), 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.6F + 1.4F * FxDraw.ease(k)), 0, FxDraw.col(YsoldeEntity.FROST, 0.8F * flash)));
+    }
+
+    /** Danseurs fantomes : la ligne s'annonce en brume pale, puis un couple spectral traverse la salle en valsant, trainee de brume. */
+    private void ghostDancers(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius);
+        float warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(YSO_WALTZ), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.6F, 0.05F, sz * 0.6F),
+                    new Vector3f(-sx * 0.6F, 0.05F, -sz * 0.6F), new Vector3f(dx * len - sx * 0.6F, 0.05F, dz * len - sz * 0.6F),
+                    new Vector3f(dx * len + sx * 0.6F, 0.05F, dz * len + sz * 0.6F), 0, 0, 1, 1, FxDraw.col(YsoldeEntity.SPECTRE, 0.15F + 0.35F * warn)));
+            return;
+        }
+        float head = (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP);
+        if (head > len + 2) return;
+        float hx = dx * head, hz = dz * head, tail = Math.max(0, head - 5.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_WALTZ), (p, b) -> FxDraw.quad(b, p, new Vector3f(dx * tail + sx * 0.8F, 0.06F, dz * tail + sz * 0.8F),
+                new Vector3f(dx * tail - sx * 0.8F, 0.06F, dz * tail - sz * 0.8F), new Vector3f(hx - sx * 0.8F, 0.06F, hz - sz * 0.8F),
+                new Vector3f(hx + sx * 0.8F, 0.06F, hz + sz * 0.8F), 0, 0, 1, 1, FxDraw.col(0xFFFFFF, 0.7F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_DANCER), (p, b) ->
+                FxDraw.billboard(b, p, cam, hx, 1.3F + 0.15F * Mth.sin(t * 0.5F), hz, 1.5F, 0.25F * Mth.sin(t * 0.4F), FxDraw.col(0xFFFFFF, 0.95F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, hx, 0.07F, hz, 1.6F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.6F));
+            FxDraw.billboard(b, p, cam, hx, 1.3F, hz, 2.0F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.35F));
+        });
+    }
+
+    /** Rideau d'ombre : la travee s'assombrit, puis des pans de velours tombent de haut l'un apres l'autre le long de la ligne. */
+    private void curtain(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        float fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.9F, 0.04F, sz * 0.9F),
+                new Vector3f(-sx * 0.9F, 0.04F, -sz * 0.9F), new Vector3f(dx * len - sx * 0.9F, 0.04F, dz * len - sz * 0.9F),
+                new Vector3f(dx * len + sx * 0.9F, 0.04F, dz * len + sz * 0.9F), 0, 0, 1, 1, FxDraw.colA(0x000000, 0.45F * warn * fade)));
+        if (t < d) return;
+        float head = Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        out.submitCustomGeometry(ps, FxDraw.translucent(YSO_CURTAIN), (p, b) -> {
+            for (float k = 0; k < head; k += 1.4F) {
+                float since = (head - k) / (float) DungeonHazardEntity.LINE_STEP;          // ticks depuis le passage de la tete
+                float drop = FxDraw.ease(Mth.clamp(since / 6.0F, 0.0F, 1.0F)), top = 3.4F, bot = top - 3.4F * drop;
+                float k1 = Math.min(head, k + 1.45F);
+                FxDraw.quad(b, p, new Vector3f(dx * k, bot, dz * k), new Vector3f(dx * k1, bot, dz * k1), new Vector3f(dx * k1, top, dz * k1),
+                        new Vector3f(dx * k, top, dz * k), 0, 0, 1, drop, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Nappe de brume spectrale : volutes bleu-vert qui montent et tournent, nappe au sol (le bal se brouille). */
+    private void spectralMist(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        Random rnd = new Random(s.seed * 37L);
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_MIST), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.08F, 0, r * 1.2F * open, t * 0.02F, FxDraw.col(YsoldeEntity.SPECTRE, 0.6F * fade));
+            int n = 8 + (int) (r * 2);
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.03F * (rnd.nextBoolean() ? 1 : -1);
+                float rr = (0.2F + 0.8F * rnd.nextFloat()) * r * open, h = 0.4F + rnd.nextFloat() * 3.0F + t * 0.02F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, 1.2F + rnd.nextFloat() * 1.4F, a + t * 0.03F,
+                        FxDraw.col(rnd.nextInt(3) == 0 ? YsoldeEntity.FROST : YsoldeEntity.SPECTRE, (0.3F + 0.2F * rnd.nextFloat()) * fade * open));
+            }
+        });
+    }
+
+    /** Main d'ombre : une tache noire s'etend sous la cible, puis une main griffue de fumee jaillit du parquet et se referme. */
+    private void shadowHand(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.4F + 0.8F * warn), 0, FxDraw.colA(0x000000, 0.7F * fade)));
+        if (t < d) return;
+        float k = Mth.clamp((t - d) / 5.0F, 0.0F, 1.0F), sink = Mth.clamp((t - d - 14) / 12.0F, 0.0F, 1.0F);
+        float y = -1.2F + 2.4F * FxDraw.ease(k) - 2.4F * sink;
+        out.submitCustomGeometry(ps, FxDraw.translucent(YSO_HAND), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, y + 0.2F, 0, 1.5F, 0, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.3F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.4F * (1 - sink) * fade)));
+    }
+
+    /** Piste du bal des spectres : grande rosace de parquet lumineuse sous la ronde, qui tourne lentement ; halo qui palpite. */
+    private void ballFloor(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 20.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = (s.radius + 1.8F) * open, beat = 0.8F + 0.2F * Mth.sin(t * 0.08F);
+        out.submitCustomGeometry(ps, FxDraw.additive(YSO_CIRCLE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, r, t * 0.006F, FxDraw.col(YsoldeEntity.SPECTRE, 0.55F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.035F, 0, r * 1.2F, 0, FxDraw.col(YsoldeEntity.SPECTRE, 0.18F * beat * fade)));
     }
 
     // ------------------------------------------------------------------------------------------ Fornax

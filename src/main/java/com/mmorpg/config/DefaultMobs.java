@@ -202,6 +202,14 @@ public final class DefaultMobs {
         drop(colosse, "pierre_amelioration", 1.0, 2, 5);
         colosse.abilities.put("leashRadius", 17.0);
         m.put("fornax", colosse);
+        // Ysolde, la Comtesse des Soupirs : boss du Manoir des Soupirs (bal des spectres : trouver la vraie parmi ses doubles)
+        MobConfig comtesse = boss(45, 3200, 380, 23, 4.5, 3.4, 0.26, 1.0);
+        comtesse.displayName = "Ysolde, la Comtesse des Soupirs";
+        drop(comtesse, "cristal_arcanique", 0.85, 1, 2);
+        drop(comtesse, "piece_or", 1.0, 48, 88);
+        drop(comtesse, "pierre_amelioration", 1.0, 2, 5);
+        comtesse.abilities.put("leashRadius", 17.0);
+        m.put("ysolde", comtesse);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

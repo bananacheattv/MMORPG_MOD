@@ -7062,6 +7062,194 @@
       }
     ]
   },
+  "ysolde.eveil": {
+    "subtitle": "subtitles.mmorpg.ysolde.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/eveil"
+      }
+    ]
+  },
+  "ysolde.cri": {
+    "subtitle": "subtitles.mmorpg.ysolde.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/cri1"
+      },
+      {
+        "name": "mmorpg:ysolde/cri2"
+      }
+    ]
+  },
+  "ysolde.rugissement": {
+    "subtitle": "subtitles.mmorpg.ysolde.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/rugissement1"
+      },
+      {
+        "name": "mmorpg:ysolde/rugissement2"
+      }
+    ]
+  },
+  "ysolde.rire": {
+    "subtitle": "subtitles.mmorpg.ysolde.rire",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/rire1"
+      },
+      {
+        "name": "mmorpg:ysolde/rire2"
+      }
+    ]
+  },
+  "ysolde.eventail": {
+    "subtitle": "subtitles.mmorpg.ysolde.eventail",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/eventail"
+      }
+    ]
+  },
+  "ysolde.valse": {
+    "subtitle": "subtitles.mmorpg.ysolde.valse",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/valse"
+      }
+    ]
+  },
+  "ysolde.lustres": {
+    "subtitle": "subtitles.mmorpg.ysolde.lustres",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/lustres"
+      }
+    ]
+  },
+  "ysolde.lustre": {
+    "subtitle": "subtitles.mmorpg.ysolde.lustre",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/lustre1"
+      },
+      {
+        "name": "mmorpg:ysolde/lustre2"
+      },
+      {
+        "name": "mmorpg:ysolde/lustre3"
+      }
+    ]
+  },
+  "ysolde.danseurs": {
+    "subtitle": "subtitles.mmorpg.ysolde.danseurs",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/danseurs"
+      }
+    ]
+  },
+  "ysolde.danseur": {
+    "subtitle": "subtitles.mmorpg.ysolde.danseur",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/danseur1"
+      },
+      {
+        "name": "mmorpg:ysolde/danseur2"
+      },
+      {
+        "name": "mmorpg:ysolde/danseur3"
+      }
+    ]
+  },
+  "ysolde.soupir": {
+    "subtitle": "subtitles.mmorpg.ysolde.soupir",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/soupir"
+      }
+    ]
+  },
+  "ysolde.rideau": {
+    "subtitle": "subtitles.mmorpg.ysolde.rideau",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/rideau"
+      }
+    ]
+  },
+  "ysolde.bal": {
+    "subtitle": "subtitles.mmorpg.ysolde.bal",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/bal"
+      }
+    ]
+  },
+  "ysolde.pas": {
+    "subtitle": "subtitles.mmorpg.ysolde.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/pas1"
+      },
+      {
+        "name": "mmorpg:ysolde/pas2"
+      },
+      {
+        "name": "mmorpg:ysolde/pas3"
+      },
+      {
+        "name": "mmorpg:ysolde/pas4"
+      }
+    ]
+  },
+  "ysolde.mort": {
+    "subtitle": "subtitles.mmorpg.ysolde.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/mort"
+      }
+    ]
+  },
+  "ysolde.ambiance": {
+    "subtitle": "subtitles.mmorpg.ysolde.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/ambiance1"
+      },
+      {
+        "name": "mmorpg:ysolde/ambiance2"
+      }
+    ]
+  },
+  "ysolde.double": {
+    "subtitle": "subtitles.mmorpg.ysolde.double",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/double1"
+      },
+      {
+        "name": "mmorpg:ysolde/double2"
+      }
+    ]
+  },
+  "ysolde.trouvee": {
+    "subtitle": "subtitles.mmorpg.ysolde.trouvee",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/trouvee"
+      }
+    ]
+  },
+  "ysolde.brume": {
+    "subtitle": "subtitles.mmorpg.ysolde.brume",
+    "sounds": [
+      {
+        "name": "mmorpg:ysolde/brume"
+      }
+    ]
+  },
   "mortier.flotte": {
     "subtitle": "subtitles.mmorpg.mortier.flotte",
     "sounds": [

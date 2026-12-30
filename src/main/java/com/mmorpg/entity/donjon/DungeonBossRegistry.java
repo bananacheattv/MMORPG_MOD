@@ -62,6 +62,10 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_ANVIL =
             ENTITIES.registerEntityType("enclume_runique", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.6F, 2.2F).clientTrackingRange(16).fireImmune().noSave());
+    /** Double spectral d'Ysolde : meme comportement, modele de la comtesse ; on ne le brise pas, on le demasque. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_DOUBLE =
+            ENTITIES.registerEntityType("double_ysolde", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.6F, 4.0F).clientTrackingRange(24).fireImmune().noSave());
     /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
     /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
@@ -203,6 +207,30 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_AMBIENT = sound("fornax.ambiance");
     public static final DeferredItem<SpawnEggItem> FORNAX_EGG = ITEMS.registerItem("fornax_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(FORNAX.get())));
 
+    // ---------------------------------------------------------------------------------------------- Ysolde (Manoir des Soupirs)
+    public static final DeferredHolder<EntityType<?>, EntityType<YsoldeEntity>> YSOLDE =
+            ENTITIES.registerEntityType("ysolde", YsoldeEntity::new, MobCategory.MONSTER, b -> b.sized(1.6F, 4.0F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_WAKE = sound("ysolde.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_CRY = sound("ysolde.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_ROAR = sound("ysolde.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_LAUGH = sound("ysolde.rire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_FAN = sound("ysolde.eventail");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_WALTZ = sound("ysolde.valse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_CHANDELIERS = sound("ysolde.lustres");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_CHANDELIER = sound("ysolde.lustre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_DANCERS = sound("ysolde.danseurs");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_DANCER = sound("ysolde.danseur");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_SIGH = sound("ysolde.soupir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_CURTAIN = sound("ysolde.rideau");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_BALL = sound("ysolde.bal");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_DOUBLE = sound("ysolde.double");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_FOUND = sound("ysolde.trouvee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_MIST = sound("ysolde.brume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_STEP = sound("ysolde.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_DEATH = sound("ysolde.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_YSO_AMBIENT = sound("ysolde.ambiance");
+    public static final DeferredItem<SpawnEggItem> YSOLDE_EGG = ITEMS.registerItem("ysolde_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(YSOLDE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
@@ -210,6 +238,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("ronceraine", RONCERAINE);
         ModEntities.SPAWNABLE.put("vesperal", VESPERAL);
         ModEntities.SPAWNABLE.put("fornax", FORNAX);
+        ModEntities.SPAWNABLE.put("ysolde", YSOLDE);
     }
 
     private DungeonBossRegistry() {
@@ -290,6 +319,17 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 14)
                 .build());
+        event.put(YSOLDE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2100)
+                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 15)
+                .build());
+        event.put(WEAK_POINT_DOUBLE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
         event.put(WEAK_POINT_ANVIL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -324,6 +364,7 @@ public final class DungeonBossRegistry {
             event.accept(RONCERAINE_EGG.get());
             event.accept(VESPERAL_EGG.get());
             event.accept(FORNAX_EGG.get());
+            event.accept(YSOLDE_EGG.get());
         }
     }
 }

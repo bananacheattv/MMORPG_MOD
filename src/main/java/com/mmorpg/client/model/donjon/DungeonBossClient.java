@@ -56,6 +56,23 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "fornax", com.mmorpg.entity.donjon.FornaxAnims.COUNT, com.mmorpg.entity.donjon.FornaxEntity.RENDER_SCALE, 1.4F, 72,
                 com.mmorpg.entity.donjon.FornaxEntity.EMBER));
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_DOUBLE.get(), DungeonWeakPointRenderer::ysoldeDouble);
+        event.registerEntityRenderer(DungeonBossRegistry.YSOLDE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(YsoldeModel.LAYER), YsoldeModel.animations(), com.mmorpg.entity.donjon.YsoldeAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "ysolde", com.mmorpg.entity.donjon.YsoldeAnims.COUNT, com.mmorpg.entity.donjon.YsoldeEntity.RENDER_SCALE, 1.4F, 72,
+                com.mmorpg.entity.donjon.YsoldeEntity.SPECTRE) {
+            @Override
+            public void extractRenderState(com.mmorpg.entity.donjon.YsoldeEntity e, com.mmorpg.client.model.end.EndCreatureRenderState s, float partial) {
+                super.extractRenderState(e, s, partial);
+                if (e.balling()) {                                  // au bal, rien ne doit la distinguer de ses doubles
+                    s.shield = false;
+                    s.charge = 0.0F;
+                    s.hasRedOverlay = false;
+                    s.walkAnimationSpeed = 0.0F;
+                }
+            }
+        });
     }
 
     @SubscribeEvent
@@ -72,6 +89,8 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(TuyauOrgueModel.LAYER, TuyauOrgueModel::createBodyLayer);
         event.registerLayerDefinition(FornaxModel.LAYER, FornaxModel::createBodyLayer);
         event.registerLayerDefinition(EnclumeRuniqueModel.LAYER, EnclumeRuniqueModel::createBodyLayer);
+        event.registerLayerDefinition(YsoldeModel.LAYER, YsoldeModel::createBodyLayer);
+        event.registerLayerDefinition(YsoldeDoubleModel.LAYER, YsoldeDoubleModel::createBodyLayer);
     }
 
     @SubscribeEvent
