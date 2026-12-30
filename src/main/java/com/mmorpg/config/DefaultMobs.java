@@ -250,6 +250,14 @@ public final class DefaultMobs {
         drop(champion, "pierre_amelioration", 1.0, 4, 8);
         champion.abilities.put("leashRadius", 18.0);
         m.put("invictus", champion);
+        // Le Grand Cadran : boss de la Tour de l'Horloge (l'heure juste : trainer les aiguilles du sol jusqu'a l'heure de son cadran)
+        MobConfig cadran = boss(85, 5200, 600, 36, 6.2, 4.0, 0.25, 1.0);
+        cadran.displayName = "Le Grand Cadran";
+        drop(cadran, "cristal_arcanique", 0.95, 1, 2);
+        drop(cadran, "piece_or", 1.0, 76, 140);
+        drop(cadran, "pierre_amelioration", 1.0, 4, 9);
+        cadran.abilities.put("leashRadius", 20.0);
+        m.put("cadran", cadran);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

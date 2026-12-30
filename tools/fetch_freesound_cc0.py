@@ -234,6 +234,13 @@ QUERIES = {
     'inv_arena': ('stadium crowd', 4, 30), 'inv_shield2': ('wooden shield', 6, 4), 'inv_thud': ('wood impact thud', 6, 3),
     'inv_javelin': ('javelin', 6, 4), 'inv_scream': ('male scream', 6, 4), 'inv_roar2': ('man growl', 6, 4), 'inv_lion': ('lion roar', 6, 6),
     'inv_chant': ('crowd chanting', 5, 20), 'inv_cheer': ('applause cheering', 6, 10),
+    'cad_tick': ('clock ticking', 6, 12), 'cad_gears': ('clockwork mechanism', 6, 8), 'cad_winding': ('clock winding', 6, 8),
+    'cad_chime': ('clock chime', 6, 15), 'cad_bell': ('church bell single', 6, 12), 'cad_ratchet': ('ratchet', 6, 4),
+    'cad_spring': ('metal spring', 6, 3), 'cad_click': ('mechanical click', 6, 2), 'cad_steam': ('steam hiss', 6, 4),
+    'cad_rewind': ('tape rewind', 6, 4), 'cad_cuckoo': ('cuckoo clock', 6, 10), 'cad_gong': ('grandfather clock strike', 6, 20),
+    'cad_metal_scrape': ('metal scrape', 6, 4), 'cad_cog': ('gear rolling metal', 6, 5), 'cad_machine': ('old machine mechanical', 6, 12),
+    'cad_creak': ('wood creak', 6, 3), 'cad_crash': ('metal crash debris', 6, 4), 'cad_ice': ('ice crack freeze', 6, 3),
+    'cad_swoosh': ('metal swoosh', 6, 2),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

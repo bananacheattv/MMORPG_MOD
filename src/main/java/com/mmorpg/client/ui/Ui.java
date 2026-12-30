@@ -231,20 +231,161 @@ public final class Ui {
         border(g, x, y, w, h, highlight ? lighter(color, 0.2f) : mix(LINE, 0xFF000000 | (color & 0xFFFFFF), 0.3f));
     }
 
-    /** Titre centre entre deux filets. */
+    /** Titre d'ecran (style hotel des ventes) : lettres dorees un peu agrandies entre deux filets dores termines par des losanges. */
     public static void title(GuiGraphicsExtractor g, int cx, int y, String text, int color) {
         Font f = font();
-        int w = f.width(text);
-        g.fill(cx - w / 2 - 30, y + 4, cx - w / 2 - 6, y + 5, LINE);
-        g.fill(cx + w / 2 + 6, y + 4, cx + w / 2 + 30, y + 5, LINE);
-        g.centeredText(f, Component.literal(text), cx, y, color);
+        float k = 1.1f;
+        int half = Math.round(f.width(text) * k) / 2;
+        int ly = y + 4;
+        g.fill(cx - half - 40, ly, cx - half - 7, ly + 1, GOLD);
+        g.fill(cx + half + 7, ly, cx + half + 40, ly + 1, GOLD);
+        diamond(g, cx - half - 42, ly, 2, GOLD);
+        diamond(g, cx + half + 42, ly, 2, GOLD);
+        scaledText(g, text, cx, y - 1, k, color, true);
     }
 
-    /** Titre de section : barre doree puis texte, filet fin dessous. */
+    /** Titre de section (style hotel des ventes) : losange dore, texte dore, filet fin qui prolonge la ligne. */
     public static void header(GuiGraphicsExtractor g, int x, int y, int w, String text) {
-        g.fill(x, y, x + 2, y + 9, GOLD);
-        g.text(font(), text, x + 6, y, GOLD, false);
-        g.fill(x, y + 11, x + w, y + 12, LINE);
+        Font f = font();
+        diamond(g, x + 3, y + 3, 2, GOLD);
+        g.text(f, text, x + 9, y, GOLD, false);
+        int tx = x + 13 + f.width(text);
+        if (tx < x + w) g.fill(tx, y + 3, x + w, y + 4, LINE);
+    }
+
+    // ------------------------------------------------------------------ briques du style « hotel des ventes »
+
+    /** 54475 -> « 54 475 ». */
+    public static String gold(long v) {
+        String s = Long.toString(Math.abs(v));
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            if (i > 0 && (s.length() - i) % 3 == 0) b.append(' ');
+            b.append(s.charAt(i));
+        }
+        return (v < 0 ? "-" : "") + b;
+    }
+
+    /** Objet dessine a la taille donnee (icone de liste, de categorie, d'onglet). */
+    public static void smallItem(GuiGraphicsExtractor g, net.minecraft.world.item.ItemStack stack, int x, int y, float size) {
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(size / 16f, size / 16f);
+        g.item(stack, 0, 0);
+        g.pose().popMatrix();
+    }
+
+    /** Piece d'or du mod. */
+    public static void coin(GuiGraphicsExtractor g, int x, int y, float size) {
+        smallItem(g, new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.PIECE_OR.get()), x, y, size);
+    }
+
+    /** Montant aligne a droite precede d'une piece ; renvoie la largeur occupee. */
+    public static int priceTag(GuiGraphicsExtractor g, long value, int right, int y, int color) {
+        Font f = font();
+        String t = gold(value);
+        int w = f.width(t);
+        g.text(f, t, right - w, y, color, true);
+        coin(g, right - w - 11, y - 1, 10);
+        return w + 12;
+    }
+
+    /** Pastille de bourse (piece + montant) alignee a droite ; renvoie son abscisse gauche. */
+    public static int walletChip(GuiGraphicsExtractor g, long value, int right, int y) {
+        Font f = font();
+        String wl = gold(value);
+        int ww = f.width(wl) + 26, wx = right - ww;
+        rounded(g, wx, y, ww, 17, 6, 0xC02A2112);
+        roundedOutline(g, wx, y, ww, 17, 6, 0x90E2B85A);
+        coin(g, wx + 4, y + 2, 13);
+        g.text(f, wl, wx + 20, y + 5, 0xFFFFD040, true);
+        return wx;
+    }
+
+    /** Rarete d'un objet (equipement et materiaux du mod, rarete vanilla sinon). */
+    public static com.mmorpg.rpg.Rarity rarity(net.minecraft.world.item.ItemStack stack) {
+        return com.mmorpg.economy.AuctionFilter.rarity(stack);
+    }
+
+    /** Case d'objet a bordure de la couleur de sa rarete (halo pulse pour epique et plus). */
+    public static void rarityBox(GuiGraphicsExtractor g, net.minecraft.world.item.ItemStack stack, int x, int y, int box) {
+        com.mmorpg.rpg.Rarity r = rarity(stack);
+        int rgb = 0xFF000000 | r.rgb();
+        if (!stack.isEmpty() && r.ordinal() >= com.mmorpg.rpg.Rarity.EPIQUE.ordinal()) {
+            float pulse = 0.5f + 0.5f * (float) Math.sin(com.mmorpg.client.ShowClock.nanos() / 4.0e8);
+            rounded(g, x - 2, y - 2, box + 4, box + 4, 6, withAlpha(rgb, (int) (40 + 40 * pulse)));
+        }
+        itemBox(g, font(), stack, x, y, box);
+        if (!stack.isEmpty()) border(g, x, y, box, box, withAlpha(rgb, 0xD0));
+    }
+
+    /** Case vide (emplacement libre). */
+    public static void emptySlot(GuiGraphicsExtractor g, int x, int y, int box) {
+        rounded(g, x, y, box, box, 4, 0x80120C1E);
+        roundedOutline(g, x, y, box, box, 4, 0xFF2A2438);
+    }
+
+    /** Bouton principal dore (ou de la couleur d'accent) avec reflet ; renvoie vrai si survole. */
+    public static boolean goldButton(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, boolean enabled, int mx, int my, int accent) {
+        boolean hover = enabled && in(mx, my, x, y, w, h);
+        int base = enabled ? accent : 0xFF2A2536;
+        rounded(g, x, y + 2, w, h, 6, 0x50050010);
+        rounded(g, x, y, w, h, 6, hover ? lighter(base, 0.18f) : base);
+        rounded(g, x + 2, y + 1, w - 4, h / 2 - 1, 5, enabled ? 0x30FFFFFF : 0x10FFFFFF);
+        roundedOutline(g, x, y, w, h, 6, enabled ? lighter(base, 0.45f) : 0xFF3A3448);
+        int col = enabled ? (accent == GOLD ? 0xFF2A1A08 : 0xFFFFFFFF) : 0xFF8D829E;
+        Font f = font();
+        int tw = f.width(label);
+        if (tw > w - 6 && tw > 0) {
+            float k = Math.max(0.55f, (w - 6) / (float) tw);
+            g.pose().pushMatrix();
+            g.pose().translate(x + w / 2f, y + h / 2f - 4 * k);
+            g.pose().scale(k, k);
+            g.text(f, label, -tw / 2, 0, col, false);
+            g.pose().popMatrix();
+        } else g.text(f, label, x + (w - tw) / 2, y + (h - 8) / 2, col, false);
+        return hover;
+    }
+
+    /** Onglet « pilule » avec icone d'objet (facultative) ; renvoie sa largeur. */
+    public static int tabPill(GuiGraphicsExtractor g, int x, int y, String label, net.minecraft.world.item.ItemStack icon, boolean on, int mx, int my) {
+        Font f = font();
+        int w = f.width(label) + (icon == null ? 16 : 28);
+        boolean hov = in(mx, my, x, y, w, 16);
+        rounded(g, x, y, w, 16, 5, on ? 0xE0382550 : hov ? 0xB0302040 : 0x80201832);
+        roundedOutline(g, x, y, w, 16, 5, on ? GOLD : 0x887D659D);
+        if (on) g.fill(x + 6, y + 15, x + w - 6, y + 17, GOLD);
+        if (icon != null) smallItem(g, icon, x + 5, y + 3, 11);
+        g.text(f, label, x + (icon == null ? 8 : 20), y + 4, on ? GOLD_LIGHT : TEXT, false);
+        return w;
+    }
+
+    /** Ligne « libelle ........ valeur ». */
+    public static void recapLine(GuiGraphicsExtractor g, int x, int y, int w, String label, String value, int color) {
+        Font f = font();
+        g.text(f, label, x, y, MUTED, false);
+        g.text(f, value, x + w - f.width(value), y, color, false);
+    }
+
+    /** Petite jauge fine (temps restant, progression). */
+    public static void miniBar(GuiGraphicsExtractor g, int x, int y, int w, float frac, int color) {
+        frac = Math.max(0, Math.min(1, frac));
+        rounded(g, x, y, w, 3, 1, 0x90100B20);
+        int fw = Math.round(w * frac);
+        if (fw > 0) rounded(g, x, y, fw, 3, 1, color);
+    }
+
+    /** En-tete d'ecran complet : bandeau sombre, titre orne et sous-titre (null : aucun). */
+    public static void screenHeader(GuiGraphicsExtractor g, int x, int y, int w, int bandH, String title, String subtitle) {
+        headerBand(g, x, y, w, bandH);
+        title(g, x + w / 2, y + 7, title, GOLD_LIGHT);
+        if (subtitle != null) g.centeredText(font(), Component.literal(subtitle), x + w / 2, y + 19, MUTED);
+    }
+
+    /** Bandeau d'en-tete sombre sous le titre (hauteur donnee), avec filet. */
+    public static void headerBand(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+        rounded(g, x + 1, y + 1, w - 2, h, 9, 0x50120A24);
+        g.fill(x + 8, y + h, x + w - 8, y + h + 1, LINE);
     }
 
     /** Barre de progression plate. */

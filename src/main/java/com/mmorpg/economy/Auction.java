@@ -63,17 +63,33 @@ public final class Auction {
     }
 
     /** Envoie la page demandee des annonces (filtrees par nom), les annonces du joueur et ce qui l'attend au comptoir. */
+    /** Derniers filtres choisis par joueur (categorie, tri, rarete) : gardes apres un achat ou une annulation. */
+    private static final java.util.Map<java.util.UUID, AuctionFilter.Filter> FILTERS = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static void open(ServerPlayer p, BlockPos pos, String query, int page) {
         MinecraftServer server = p.level().getServer();
         AuctionData data = AuctionData.get(server);
         expire(data);
+        AuctionFilter.Filter filter = FILTERS.getOrDefault(p.getUUID(), AuctionFilter.Filter.ALL);
+        var rp = RpgPlayers.get(p);
         String q = query == null ? "" : query.toLowerCase(Locale.ROOT).strip();
         List<AuctionData.Listing> found = new ArrayList<>();
+        int[] counts = new int[AuctionFilter.Category.values().length];
         for (AuctionData.Listing l : data.listings()) {
             if (!q.isEmpty() && !l.stack().getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) continue;
+            if (AuctionFilter.matches(filter.withCategory(0), l.stack(), rp.playerClass, rp.level)) {
+                counts[0]++;
+                counts[AuctionFilter.category(l.stack()).ordinal()]++;
+            }
+            if (!AuctionFilter.matches(filter, l.stack(), rp.playerClass, rp.level)) continue;
             found.add(l);
         }
-        found.sort((a, b) -> Long.compare(b.id(), a.id()));
+        switch (filter.sort()) {
+            case 1 -> found.sort(java.util.Comparator.comparingLong(AuctionData.Listing::price).thenComparingLong(l -> -l.id()));
+            case 2 -> found.sort(java.util.Comparator.comparingLong(AuctionData.Listing::price).reversed().thenComparingLong(l -> -l.id()));
+            case 3 -> found.sort(java.util.Comparator.comparingLong(AuctionData.Listing::expires));
+            default -> found.sort((a, b) -> Long.compare(b.id(), a.id()));
+        }
         int pages = Math.max(1, (found.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         page = Math.max(0, Math.min(page, pages - 1));
         CompoundTag t = new CompoundTag();
@@ -82,6 +98,9 @@ public final class Auction {
         t.putInt("page", page);
         t.putInt("pages", pages);
         t.putInt("total", found.size());
+        t.putLong("filter", filter.encode());
+        t.putIntArray("counts", counts);
+        t.putInt("maxListings", MAX_LISTINGS);
         ListTag shown = new ListTag();
         for (int i = page * PAGE_SIZE; i < Math.min(found.size(), (page + 1) * PAGE_SIZE); i++) shown.add(entry(server, found.get(i), p));
         t.put("listings", shown);
@@ -113,8 +132,7 @@ public final class Auction {
         expire(data);
         String query = s == null ? "" : s;
         switch (action) {
-            case ACT_BROWSE -> {
-            }
+            case ACT_BROWSE -> FILTERS.put(p.getUUID(), AuctionFilter.Filter.decode(a));
             case ACT_BUY -> buy(p, data, a);
             case ACT_SELL -> {
                 int slot=p.getInventory().getSelectedSlot();String fingerprint="";

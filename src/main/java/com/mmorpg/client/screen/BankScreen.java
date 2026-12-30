@@ -41,44 +41,63 @@ public class BankScreen extends MmoScreen {
     @Override
     protected void renderContent(GuiGraphicsExtractor g, int mx, int my, float a) {
         Ui.panel(g, left, top, pw, ph);
-        Ui.title(g, left + pw / 2, top + 8, "BANQUE D'AELORIA", Ui.GOLD_LIGHT);
-        g.centeredText(font, Component.literal("Votre or en banque ne se perd jamais, même à la mort"), left + pw / 2, top + 19, Ui.MUTED);
-        int x0 = left + 8;
-        int y0 = top + 34;
-        int half = (pw - 24) / 2;
-        // portefeuille et solde
-        Ui.inset(g, x0, y0, half, 46);
-        g.item(new ItemStack(ModItems.PIECE_OR.get()), x0 + 8, y0 + 6);
-        g.text(font, "PORTE-MONNAIE", x0 + 30, y0 + 6, Ui.MUTED, false);
-        g.text(font, wallet + " or", x0 + 30, y0 + 20, 0xFFFFD040, true);
-        Ui.inset(g, x0 + half + 8, y0, half, 46);
-        g.item(new ItemStack(ModItems.PIECE_OR.get()), x0 + half + 16, y0 + 6);
-        g.text(font, "SOLDE EN BANQUE", x0 + half + 38, y0 + 6, Ui.MUTED, false);
-        g.text(font, bank + " or", x0 + half + 38, y0 + 20, 0xFF7CE08A, true);
+        Ui.screenHeader(g, left, top, pw, 32, "BANQUE D'AELORIA", "Votre or en banque ne se perd jamais, même à la mort");
+        int x0 = left + 8, y0 = top + 40, half = (pw - 22) / 2;
+        // porte-monnaie et solde : deux grandes cartes
+        balanceCard(g, x0, y0, half, 50, "PORTE-MONNAIE", wallet, 0xFFFFD040, "Perdu en partie à la mort");
+        balanceCard(g, x0 + half + 6, y0, half, 50, "SOLDE EN BANQUE", bank, 0xFF7CE08A, "Toujours en sécurité");
+        Ui.diamond(g, x0 + half + 3, y0 + 25, 3, Ui.GOLD);
         // depot et retrait
-        int by = y0 + 56;
-        Ui.header(g, x0, by, half, "DÉPOSER");
-        Ui.header(g, x0 + half + 8, by, half, "RETIRER");
+        int by = y0 + 58;
+        Ui.inset(g, x0, by, half, 44);
+        Ui.inset(g, x0 + half + 6, by, half, 44);
+        Ui.header(g, x0 + 6, by + 6, half - 12, "DÉPOSER");
+        Ui.header(g, x0 + half + 12, by + 6, half - 12, "RETIRER");
         long[] steps = {100, 1000, 10000, -1};
         String[] names = {"100", "1 000", "10 000", "Tout"};
-        int bw = (half - 9) / 4;
+        int bw = (half - 12 - 9) / 4;
         for (int i = 0; i < 4; i++) {
             final long amount = steps[i];
-            button(g, x0 + i * (bw + 3), by + 18, bw, 18, names[i], wallet > 0, 0xFF2A6A3A, () -> send(Bank.ACT_DEPOSIT, amount, 0));
-            button(g, x0 + half + 8 + i * (bw + 3), by + 18, bw, 18, names[i], bank > 0, 0xFF6A4A2A, () -> send(Bank.ACT_WITHDRAW, amount, 0));
+            int bx = x0 + 6 + i * (bw + 3), wx = x0 + half + 12 + i * (bw + 3);
+            if (i == 3) {
+                goldButton(g, bx, by + 20, bw, 17, names[i], wallet > 0, 0xFF3AA05A, () -> send(Bank.ACT_DEPOSIT, amount, 0));
+                goldButton(g, wx, by + 20, bw, 17, names[i], bank > 0, Ui.GOLD, () -> send(Bank.ACT_WITHDRAW, amount, 0));
+            } else {
+                button(g, bx, by + 20, bw, 17, "+" + names[i], wallet > 0, 0xFF3AA05A, () -> send(Bank.ACT_DEPOSIT, amount, 0));
+                button(g, wx, by + 20, bw, 17, "-" + names[i], bank > 0, 0xFFE2B85A, () -> send(Bank.ACT_WITHDRAW, amount, 0));
+            }
         }
-        // coffre
-        int cy = by + 48;
-        Ui.header(g, x0, cy, pw - 16, "COFFRE");
-        int cw = (pw - 16 - 12) / 3;
+        // coffres
+        int cy = by + 52;
+        Ui.header(g, x0, cy, pw - 16, "COFFRES DE BANQUE");
+        int cw = (pw - 16 - 12) / 3, ch = top + ph - 8 - (cy + 14);
+        ch = Math.min(ch, 84);
+        ItemStack[] icons = {new ItemStack(net.minecraft.world.item.Items.CHEST), new ItemStack(net.minecraft.world.item.Items.BARREL), new ItemStack(net.minecraft.world.item.Items.ENDER_CHEST)};
         for (int i = 0; i < 3; i++) {
             final int page = i;
             boolean open = level >= Bank.PAGE_LEVEL[i];
-            int cx = x0 + i * (cw + 6);
-            Ui.frame(g, cx, cy + 18, cw, 38, open ? 0xFFC8A040 : 0xFF50484A, hovered(cx, cy + 18, cw, 38) && open);
-            g.text(font, "Coffre " + (i + 1), cx + 8, cy + 24, open ? Ui.GOLD_LIGHT : Ui.MUTED, true);
-            g.text(font, open ? "54 emplacements" : "Niveau " + Bank.PAGE_LEVEL[i] + " requis", cx + 8, cy + 38, open ? Ui.TEXT : Ui.RED, false);
-            if (open) click(cx, cy + 18, cw, 38, () -> send(Bank.ACT_OPEN_PAGE, 0, page));
+            int cx = x0 + i * (cw + 6), yy = cy + 14;
+            boolean hov = open && hovered(cx, yy, cw, ch);
+            Ui.rounded(g, cx, yy, cw, ch, 7, hov ? Ui.CARD_HOVER : open ? 0xB5221738 : 0x90150F22);
+            Ui.roundedOutline(g, cx, yy, cw, ch, 7, hov ? Ui.GOLD : open ? 0xFF7D659D : 0xFF2A2438);
+            Ui.itemBox(g, font, icons[i], cx + 7, yy + 7, 26);
+            if (!open) Ui.rounded(g, cx + 7, yy + 7, 26, 26, 5, 0xA0100B18);
+            g.text(font, "Coffre " + (i + 1), cx + 39, yy + 9, open ? Ui.GOLD_LIGHT : Ui.MUTED, true);
+            g.text(font, open ? "54 emplacements" : "Niveau " + Bank.PAGE_LEVEL[i], cx + 39, yy + 21, open ? Ui.MUTED : Ui.RED, false);
+            if (ch >= 56) {
+                if (open) goldButton(g, cx + 7, yy + ch - 21, cw - 14, 15, "Ouvrir", true, () -> send(Bank.ACT_OPEN_PAGE, 0, page));
+                else g.centeredText(font, Component.literal("Verrouillé"), cx + cw / 2, yy + ch - 17, 0xFF6E6486);
+            } else if (open) click(cx, yy, cw, ch, () -> send(Bank.ACT_OPEN_PAGE, 0, page));
         }
+    }
+
+    private void balanceCard(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, long value, int color, String hint) {
+        Ui.rounded(g, x, y, w, h, 8, 0xB5221738);
+        Ui.roundedOutline(g, x, y, w, h, 8, Ui.withAlpha(color, 0x90));
+        g.fill(x + 10, y, x + w - 10, y + 2, color);
+        Ui.coin(g, x + 8, y + 12, 26);
+        g.text(font, label, x + 42, y + 8, Ui.MUTED, false);
+        Ui.scaledText(g, Ui.gold(value) + " or", x + 42, y + 20, 1.35f, color, false);
+        g.text(font, Ui.fit(hint, w - 50), x + 42, y + h - 11, 0xFF6E6486, false);
     }
 }

@@ -1693,3 +1693,122 @@ KINTSUGI = Mat(P_KINTSUGI, level=0.7, noise=0.15, grad=0.2, glow=True)
 
 C_INV = {'K': (10, 6, 4), 'G': P_OR[6], 'g': P_OR[4], 'd': P_OR[2], 'L': P_KINTSUGI[4], 'l': P_KINTSUGI[3], 'r': P_POURPRE[4], 'w': P_MARBRE[7]}
 GLOW_INV = 'Ll'
+
+
+# ================================================================================================ Tour de l'Horloge (le Grand Cadran)
+P_NOYER = pal('#140a06', '#22120a', '#341c10', '#482818', '#5e3620', '#76482a', '#8e5c36')
+P_EMAIL = pal('#7e7664', '#a29a84', '#c4bca4', '#ded6be', '#efe8d2', '#fbf6e6')
+P_AMBRE = pal('#5a1c02', '#a03a06', '#e06a10', '#ff9a28', '#ffc85a', '#fff0b0')
+
+
+def marqueterie(f):
+    """Caisse d'horloge en noyer laque : veinage vertical, filet de laiton incruste a 2 px du bord (faces laterales)."""
+    r = f.rng
+    for x in range(f.w):
+        if r.random() < 0.3:
+            for y in range(f.h):
+                if r.random() < 0.8:
+                    f.px(x, y, ek.mul(f.get(x, y), 0.86))
+    if f.side and f.w >= 8 and f.h >= 8:
+        for x in range(2, f.w - 2):
+            f.px(x, 2, P_LAITON[5])
+            f.px(x, f.h - 3, P_LAITON[4])
+        for y in range(2, f.h - 2):
+            f.px(2, y, P_LAITON[5])
+            f.px(f.w - 3, y, P_LAITON[4])
+
+
+def cadran_email(f):
+    """Cadran d'email ivoire : cercle des minutes, douze index des heures (doubles a XII, III, VI, IX), petit cadran des
+    secondes en bas, deux yeux de braise qui brulent dans les guichets des phases de lune."""
+    if f.name != 'north':
+        return
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    R = min(f.w, f.h) / 2 - 0.6
+    for y in range(f.h):
+        for x in range(f.w):
+            d = math.hypot(x - cx, y - cy)
+            if d > R + 0.4:
+                f.px(x, y, P_LAITON[3])
+            elif d > R - 0.8:
+                f.px(x, y, (34, 26, 20))
+            elif abs(d - (R - 2.4)) < 0.45:
+                f.px(x, y, P_EMAIL[1])
+    for k in range(12):
+        a = math.radians(k * 30 - 90)
+        big = k % 3 == 0
+        for t in ([R - 2.0, R - 3.0, R - 4.0, R - 5.0] if big else [R - 2.0, R - 3.0]):
+            x, y = cx + math.cos(a) * t, cy + math.sin(a) * t
+            f.px(round(x), round(y), (28, 22, 18))
+            if big:
+                ox, oy = -math.sin(a), math.cos(a)
+                f.px(round(x + ox), round(y + oy), (28, 22, 18))
+    sx, sy = cx, cy + R * 0.48
+    for k in range(16):
+        a = k / 16 * math.pi * 2
+        f.px(round(sx + math.cos(a) * 2.2), round(sy + math.sin(a) * 2.2), P_EMAIL[1])
+    for ex in (cx - R * 0.42, cx + R * 0.42):
+        ey = cy - R * 0.22
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0):
+                f.px(round(ex + dx), round(ey + dy), P_AMBRE[4] if dy == 0 and dx == 0 else P_AMBRE[3], glow=True)
+        f.px(round(ex - 2), round(ey - 1), (40, 28, 20))
+        f.px(round(ex + 2), round(ey - 1), (40, 28, 20))
+
+
+def dents_engrenage(f):
+    """Laiton d'engrenage : bord des dents plus sombre, traces d'usure claires."""
+    r = f.rng
+    if f.side:
+        for x in range(f.w):
+            f.px(x, 0, P_LAITON[6])
+            f.px(x, f.h - 1, P_LAITON[1])
+    for _ in range(max(1, f.w * f.h // 40)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_LAITON[6])
+
+
+def braises(f):
+    """Ouies de la chaudiere : fentes horizontales ou rougeoie le feu qui fait tourner le mecanisme."""
+    if not f.side or f.h < 6:
+        return
+    for y in range(3, f.h - 3, 3):
+        for x in range(2, f.w - 2):
+            f.px(x, y, P_AMBRE[3] if (x + y) % 5 else P_AMBRE[4], glow=True)
+            f.px(x, y + 1, (20, 10, 6))
+
+
+def anneaux(f):
+    """Tube de laiton cercle de bagues sombres tous les 3 px."""
+    if not f.side:
+        return
+    for y in range(1, f.h, 3):
+        for x in range(f.w):
+            f.px(x, y, P_FER[2])
+            if y + 1 < f.h:
+                f.px(x, y - 1 if y else y, P_LAITON[6])
+
+
+def cloche_bronze(f):
+    """Bronze de cloche : deux filets en relief, patine verte par taches."""
+    r = f.rng
+    if f.side:
+        for y in (1, f.h - 2):
+            if 0 <= y < f.h:
+                for x in range(f.w):
+                    f.px(x, y, P_BRONZE[7])
+    for _ in range(max(1, f.w * f.h // 18)):
+        f.px(r.randrange(f.w), r.randrange(f.h), (74, 120, 96))
+
+
+NOYER = Mat(P_NOYER, level=0.5, noise=0.2, scale=(1, 4), grad=0.25, up=0.15, rim=0.2, decos=[marqueterie])
+NOYER_BRAISES = Mat(P_NOYER, level=0.5, noise=0.2, scale=(1, 4), grad=0.25, up=0.15, rim=0.2, decos=[marqueterie, braises])
+EMAIL = Mat(P_EMAIL, level=0.75, noise=0.06, scale=3, grad=0.1, up=0.1, rim=0.0, decos=[cadran_email])
+LAITON = Mat(P_LAITON, level=0.62, noise=0.15, scale=2, grad=0.35, up=0.25, rim=0.35)
+LAITON_DENTS = Mat(P_LAITON, level=0.6, noise=0.12, scale=2, grad=0.3, up=0.2, rim=0.25, decos=[dents_engrenage])
+LAITON_TUBE = Mat(P_LAITON, level=0.6, noise=0.12, scale=2, grad=0.3, up=0.25, rim=0.3, decos=[anneaux])
+FER_NOIR = Mat(P_FER, level=0.45, noise=0.18, scale=2, grad=0.3, up=0.2, rim=0.3)
+CLOCHE = Mat(P_BRONZE, level=0.58, noise=0.15, scale=2, grad=0.4, up=0.25, rim=0.3, decos=[cloche_bronze])
+AMBRE = Mat(P_AMBRE, level=0.7, noise=0.15, grad=0.2, glow=True)
+
+C_CAD = {'K': (24, 16, 10), 'G': P_OR[6], 'g': P_OR[4], 'd': P_OR[2], 'A': P_AMBRE[5], 'a': P_AMBRE[3], 'w': P_EMAIL[5]}
+GLOW_CAD = 'Aa'

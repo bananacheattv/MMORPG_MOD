@@ -361,6 +361,32 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_AMBIENT = sound("invictus.ambiance");
     public static final DeferredItem<SpawnEggItem> INVICTUS_EGG = ITEMS.registerItem("invictus_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(INVICTUS.get())));
 
+    // ---------------------------------------------------------------------------------------------- Le Grand Cadran (Tour de l'Horloge)
+    public static final DeferredHolder<EntityType<?>, EntityType<CadranEntity>> CADRAN =
+            ENTITIES.registerEntityType("cadran", CadranEntity::new, MobCategory.MONSTER, b -> b.sized(3.0F, 6.2F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_WAKE = sound("cadran.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_CRY = sound("cadran.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_ROAR = sound("cadran.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_TICK = sound("cadran.tictac");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_SLASH = sound("cadran.aiguille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_PENDULUM = sound("cadran.pendule");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_GEARS = sound("cadran.engrenages");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_GEAR = sound("cadran.rouage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_CHIME = sound("cadran.carillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_TOLL = sound("cadran.glas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_STOP = sound("cadran.arret");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_FREEZE = sound("cadran.fige");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_REWIND = sound("cadran.rembobine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_CLOCK = sound("cadran.cadran");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_LOCK = sound("cadran.clac");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_MIDNIGHT = sound("cadran.minuit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_SWEEP = sound("cadran.trotteuse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_HIT = sound("cadran.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_STEP = sound("cadran.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_DEATH = sound("cadran.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_AMBIENT = sound("cadran.ambiance");
+    public static final DeferredItem<SpawnEggItem> CADRAN_EGG = ITEMS.registerItem("cadran_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CADRAN.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
@@ -374,6 +400,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("thalassar", THALASSAR);
         ModEntities.SPAWNABLE.put("palimpseste", PALIMPSESTE);
         ModEntities.SPAWNABLE.put("invictus", INVICTUS);
+        ModEntities.SPAWNABLE.put("cadran", CADRAN);
     }
 
     private DungeonBossRegistry() {
@@ -496,6 +523,13 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 20)
                 .build());
+        event.put(CADRAN.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 3000)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 14)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 22)
+                .build());
         event.put(WEAK_POINT_BUBBLE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -548,6 +582,7 @@ public final class DungeonBossRegistry {
             event.accept(THALASSAR_EGG.get());
             event.accept(PALIMPSESTE_EGG.get());
             event.accept(INVICTUS_EGG.get());
+            event.accept(CADRAN_EGG.get());
         }
     }
 }

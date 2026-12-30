@@ -169,6 +169,29 @@ final class DevUiFrames {
             data.putLong("wallet", 1800);
             return new TradeScreen(data);
         });
+        add("trade_offres", () -> {
+            hdvStock();
+            var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, Minecraft.getInstance().level.registryAccess());
+            var inv = Minecraft.getInstance().player.getInventory();
+            var data = new CompoundTag();
+            data.putString("partner", "Lyra");
+            data.putLong("myGold", 2500);
+            data.putLong("theirGold", 12000);
+            data.putLong("wallet", 54475);
+            data.putBoolean("theirReady", true);
+            for (String key : new String[]{"mine", "theirs"}) {
+                var list = new net.minecraft.nbt.ListTag();
+                for (int i = 0; i < (key.equals("mine") ? 3 : 5); i++) {
+                    int slot = key.equals("mine") ? 10 + i * 2 : 12 + i;
+                    var e = new CompoundTag();
+                    e.putInt("slot", slot);
+                    e.put("stack", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, inv.getItem(slot)).getOrThrow());
+                    list.add(e);
+                }
+                data.put(key, list);
+            }
+            return new TradeScreen(data);
+        });
         add("bank", () -> {
             var data = new CompoundTag();
             data.putLong("bank", 12500);
@@ -249,7 +272,7 @@ final class DevUiFrames {
             data.putString("guild", new com.google.gson.Gson().toJson(guild));
             return new GuildScreen(data);
         });
-        for (int tab : new int[]{0, 2, 3, 4, 6, 8, 9}) add("guild_tab" + tab, () -> {
+        for (int tab : new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}) add("guild_tab" + tab, () -> {
             var guild = new com.mmorpg.guild.GuildStore.Guild();
             guild.name = "Les Veilleurs d’Aeloria"; guild.level = 4; guild.gold = 25000; guild.hallLevel = 2; guild.bosses = 7;
             guild.motd = "Raid Yggdrasil samedi 20h"; guild.pins.add("Aeloria : Pas de PvP en hall"); guild.pins.add("Aeloria : Dons de matériaux ouverts");
@@ -257,6 +280,10 @@ final class DevUiFrames {
             guild.trophies.addAll(java.util.List.of("BOSS0", "BOSS1", "BOSS2", "QUESTS_10", "MEMBERS_10"));
             var self = new java.util.UUID(0, 1);
             guild.members.put(self, new com.mmorpg.guild.GuildStore.Member(self, "Aeloria", "CHEF"));
+            String[][] more = {{"Lyra", "OFFICIER"}, {"Borin", "MEMBRE"}, {"Kael", "MEMBRE"}, {"Mira", "OFFICIER"}, {"Thorn", "MEMBRE"}};
+            for (int i = 0; i < more.length; i++) { var id = new java.util.UUID(0, 10 + i); guild.members.put(id, new com.mmorpg.guild.GuildStore.Member(id, more[i][0], more[i][1])); }
+            guild.history.add("2026-11-03T18:20:00Z · Lyra est promue officière");
+            guild.history.add("2026-11-02T21:05:00Z · Gardien 3 vaincu (Orméa, Voile des Cieux)");
             guild.activity.put(self, new com.mmorpg.guild.GuildStore.Activity());
             guild.activity.get(self).lastSeen = System.currentTimeMillis(); guild.activity.get(self).gold = 15000; guild.activity.get(self).kills = 340; guild.activity.get(self).quests = 5;
             com.mmorpg.guild.GuildExtras.roll(guild);
@@ -319,6 +346,127 @@ final class DevUiFrames {
         CONFIGS = new int[][]{{854, 480, 2}, {854, 480, 0}, {1280, 720, 2}, {1280, 720, 3}, {1280, 720, 4}, {1920, 1080, 2}, {1920, 1080, 4}};
     }
 
+    /** Mode « ui=nom1+nom2 » : seulement les ecrans nommes (prefixes acceptes), en 1280x720 echelle 2 et 854x480 auto, tous captures. */
+    static void onlyMode(String spec) {
+        pnjOnly = true;
+        AuctionScreen.previewNoHover = true;
+        hdvScreens();
+        pnjScreens();
+        String[] want = spec.split("\\+");
+        for (int i = NAMES.size() - 1; i >= 0; i--) {
+            boolean keep = false;
+            for (String w : want) keep |= NAMES.get(i).equals(w) || (w.endsWith("*") && NAMES.get(i).startsWith(w.substring(0, w.length() - 1)));
+            if (!keep) { NAMES.remove(i); SCREENS.remove(i); }
+        }
+        CONFIGS = new int[][]{{1280, 720, 2}, {854, 480, 0}};
+    }
+
+    /** Mode hdv_ui : seulement l'hotel des ventes (onglets, fiche, tri, vente), a trois resolutions, toutes capturees. */
+    static void hdvMode() {
+        pnjOnly = true;
+        AuctionScreen.previewNoHover = true;
+        hdvScreens();
+        for (int i = NAMES.size() - 1; i >= 0; i--) if (!NAMES.get(i).startsWith("hdv_")) { NAMES.remove(i); SCREENS.remove(i); }
+        CONFIGS = new int[][]{{1280, 720, 2}, {1920, 1080, 0}, {854, 480, 0}};
+    }
+
+    /** Annonces de vitrine : vrais objets RPG du mod de toutes raretes, plus quelques objets vanilla. */
+    private static CompoundTag hdvData(long filterCode, boolean withEarnings) {
+        var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, Minecraft.getInstance().level.registryAccess());
+        List<net.minecraft.world.item.ItemStack> picks = new ArrayList<>();
+        var seen = new java.util.HashSet<String>();
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgEquipment eq) {
+                String key = eq.rpgDef().slot() + ":" + eq.rpgDef().rarity();
+                if (seen.add(key) && picks.size() < 9) picks.add(new net.minecraft.world.item.ItemStack(item));
+            }
+        }
+        int mats = 0;
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgMaterialItem m && !(item instanceof com.mmorpg.item.RpgConsumableItem) && !(item instanceof com.mmorpg.item.ForgeScrollItem) && m.rarity().ordinal() >= 2 && mats < 2) { picks.add(new net.minecraft.world.item.ItemStack(item, 12 + mats * 20)); mats++; }
+        }
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgConsumableItem) { picks.add(new net.minecraft.world.item.ItemStack(item, 8)); break; }
+        }
+        picks.add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE, 4));
+        String[] sellers = {"Lyra", "Borin", "Kael", "Mira", "Aldric", "Thorn", "1Touchable", "Sylas"};
+        var data = new CompoundTag();
+        data.putLong("wallet", 54475);
+        data.putInt("pages", 3);
+        data.putInt("page", 0);
+        data.putInt("total", 27);
+        data.putLong("filter", filterCode);
+        data.putIntArray("counts", new int[]{27, 9, 8, 3, 5, 2});
+        data.putInt("maxListings", 12);
+        if (withEarnings) { data.putLong("earnings", 18240); data.putInt("returns", 1); }
+        for (String key : new String[]{"listings", "mine"}) {
+            var list = new net.minecraft.nbt.ListTag();
+            int n = key.equals("mine") ? 4 : Math.min(10, picks.size());
+            for (int i = 0; i < n; i++) {
+                var st = picks.get(key.equals("mine") ? picks.size() - 1 - i * 2 : i);
+                var e = new CompoundTag();
+                e.putLong("id", i + 1 + (key.equals("mine") ? 100 : 0));
+                e.putString("seller", sellers[i % sellers.length]);
+                long rar = com.mmorpg.economy.AuctionFilter.rarity(st).ordinal() + 1;
+                e.putLong("price", rar * rar * 1250L + 75L * i);
+                e.putLong("left", (47L - i * 5) * 3_600_000L - i * 1_500_000L);
+                e.put("stack", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, st).getOrThrow());
+                list.add(e);
+            }
+            data.put(key, list);
+        }
+        return data;
+    }
+
+    private static void hdvStock() {
+        var inv = Minecraft.getInstance().player.getInventory();
+        int k = 0, m = 0;
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgEquipment && k < 18 && (k == 0 || ((com.mmorpg.item.RpgEquipment) item).rpgDef().rarity().ordinal() != ((com.mmorpg.item.RpgEquipment) inv.getItem(8 + k).getItem()).rpgDef().rarity().ordinal()))
+                inv.setItem(9 + k++, new net.minecraft.world.item.ItemStack(item));
+        }
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgMaterialItem mat && !(item instanceof com.mmorpg.item.ForgeScrollItem) && m < 7 && mat.rarity().ordinal() >= m % 4)
+                inv.setItem(9 + k + m++, new net.minecraft.world.item.ItemStack(item, 8 + m * 5));
+        }
+    }
+
+    private static CompoundTag mailData() {
+        var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, Minecraft.getInstance().level.registryAccess());
+        var data = new CompoundTag();
+        data.putLong("wallet", 54475);
+        var list = new net.minecraft.nbt.ListTag();
+        String[][] l = {{"Hôtel des ventes", "1", "Achat : Lame Runique x1 (vendeur Borin)", "0"}, {"Lyra", "0", "Merci pour le coup de main au donjon ! Voici ta part.", "2500"},
+                {"Aeloria", "1", "Récompense de la quête hebdomadaire « Chasseur de la semaine ».", "1500"}, {"Kael", "0", "On se retrouve samedi pour le raid ?", "0"}};
+        var items = new java.util.ArrayList<net.minecraft.world.item.ItemStack>();
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) if (item instanceof com.mmorpg.item.RpgEquipment && items.size() < 3) items.add(new net.minecraft.world.item.ItemStack(item));
+        for (int i = 0; i < l.length; i++) {
+            var e = new CompoundTag();
+            e.putLong("id", i + 1);
+            e.putString("from", l[i][0]);
+            e.putBoolean("system", l[i][1].equals("1"));
+            e.putString("message", l[i][2]);
+            e.putLong("gold", Long.parseLong(l[i][3]));
+            e.putLong("sent", System.currentTimeMillis() - (i * 5 + 2) * 3_600_000L);
+            var its = new net.minecraft.nbt.ListTag();
+            if (i < 2) its.add(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, items.get(i)).getOrThrow());
+            if (i == 1) its.add(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE, 3)).getOrThrow());
+            e.put("items", its);
+            list.add(e);
+        }
+        data.put("letters", list);
+        return data;
+    }
+
+    private static void hdvScreens() {
+        add("mail", () -> { var s = new MailScreen(mailData()); s.previewTab(0); return s; });
+        add("mail_ecrire", () -> { hdvStock(); var s = new MailScreen(mailData()); s.previewTab(1); return s; });
+        add("hdv_acheter", () -> { var s = new AuctionScreen(hdvData(0, true)); s.previewTab(0); s.previewSelect(3, -1, null); return s; });
+        add("hdv_armes_tri", () -> { var s = new AuctionScreen(hdvData(new com.mmorpg.economy.AuctionFilter.Filter(1, 1, 3, false).encode(), false)); s.previewTab(0); s.previewSelect(1, -1, null); return s; });
+        add("hdv_vendre", () -> { hdvStock(); var s = new AuctionScreen(hdvData(0, false)); s.previewTab(1); s.previewSelect(-1, 11, "4500"); return s; });
+        add("hdv_mes_annonces", () -> { var s = new AuctionScreen(hdvData(0, true)); s.previewTab(2); return s; });
+    }
+
     /** Mode pnj_ui : seulement les interfaces de PNJ, a trois resolutions, toutes capturees. */
     static void pnjMode() {
         pnjOnly = true;
@@ -347,8 +495,17 @@ final class DevUiFrames {
         add("pnj_shop", () -> {
             var d = new CompoundTag();
             d.putString("name", "Marchande");
-            d.putString("shop", "{}");
+            d.putString("shop", new com.google.gson.Gson().toJson(com.mmorpg.config.ShopConfig.defaults()));
             return new ShopScreen(d);
+        });
+        add("pnj_shop_vente", () -> {
+            hdvStock();
+            var d = new CompoundTag();
+            d.putString("name", "Marchande");
+            d.putString("shop", new com.google.gson.Gson().toJson(com.mmorpg.config.ShopConfig.defaults()));
+            var sc = new ShopScreen(d);
+            sc.showSellTab();
+            return sc;
         });
         add("pnj_hub_guide", () -> {
             var d = new CompoundTag();

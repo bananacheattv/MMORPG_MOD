@@ -98,6 +98,12 @@ public class DungeonHazardEntity extends Entity {
      *  fantome des gradins, faveur (couronne de laurier, esquives = lacet / 20), pouce baisse, acclamation, huee. */
     public static final int INV_TAILLE = 99, INV_CHARGE = 100, INV_PILUM = 101, INV_SABLE = 102, INV_LION = 103, INV_SAUT = 104, INV_EPREUVE = 105,
             INV_EPREUVE_LION = 106, INV_FOULE = 107, INV_FAVEUR = 108, INV_POUCE = 109, INV_ACCLAME = 110, INV_HUEE = 111;
+    /** Aspects du Grand Cadran : taille de l'aiguille-lame, fauche du balancier, roue dentee (ligne), onde du carillon, temps
+     *  fige, spirale du rembobinage, impact ; l'heure juste : cadran au sol, aiguilles couchees (angle en dixiemes de degre dans
+     *  le delai, +4000 si a l'heure), heure a atteindre (lacet = heure * 4 + quart), trotteuse (vitesse * 100 dans le delai),
+     *  aiguille qui s'enclenche, mecanisme grippe. */
+    public static final int CAD_TAILLE = 112, CAD_BALANCIER = 113, CAD_ROUAGE = 114, CAD_GLAS = 115, CAD_FIGE = 116, CAD_SPIRALE = 117, CAD_IMPACT = 118,
+            CAD_SOL = 119, CAD_AIG_H = 120, CAD_AIG_M = 121, CAD_HEURE = 122, CAD_TROTTEUSE = 123, CAD_CLAC = 124, CAD_GRIPPE = 125;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);
