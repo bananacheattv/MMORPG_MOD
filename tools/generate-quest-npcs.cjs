@@ -173,5 +173,6 @@ const NPCS={
  master_paladin:{skin:'skin_dark',hair:'hair_brown',style:'short',beard:'short',h:1.1,w:1.15,top:'cream',legs:'grey',armor:'steel',cape:'blue',hat:'helm',plume:'gold',gloves:'iron',items:['halberd'],
   extra:(B,{L})=>{B('shield',[L-1.8,14,-3],[7,10,1],'steel','arm_-1');B('shield_rim',[L-1.8,19.2,-3],[7.4,.8,1.3],'gold','arm_-1');B('shield_low',[L-1.8,8.4,-3],[4,1.6,1],'steel','arm_-1');B('shield_cross_v',[L-1.8,14,-3.7],[1.2,8,.4],'gold','arm_-1');B('shield_cross_h',[L-1.8,15.5,-3.7],[5,1.2,.4],'gold','arm_-1');}},
 };
-const reports=Object.entries(NPCS).map(([id,o])=>make(id,o));
+// Les personnages refaits en « héros » (tools/hero_npc/<id>.py) ne sont plus écrasés ici.
+const reports=Object.entries(NPCS).filter(([id])=>!fs.existsSync(path.join(__dirname,'hero_npc',id+'.py'))).map(([id,o])=>make(id,o));
 console.log(reports.map(r=>r.id+': '+r.meshes+' cubes').join('\n'));

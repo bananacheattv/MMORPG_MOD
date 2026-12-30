@@ -8,33 +8,41 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Planche des 20 PNJ de quête, dix par page (vitrine pnj_persos ; noms ajoutés au montage). Outil de développement. */
+/** Gros plan d'un PNJ de quête sous quatre angles (vitrine pnj_perso=<indice>). Outil de développement. */
 public final class DevQuestNpcGallery extends MmoScreen {
     private final List<NpcEntity> actors = new ArrayList<>();
-    public int page;
+    private final int index;
 
-    public DevQuestNpcGallery() {
+    public DevQuestNpcGallery(int index) {
         super("PNJ");
+        this.index = index;
     }
 
     @Override protected int panelWidth() { return width - 12; }
     @Override protected int panelHeight() { return height - 12; }
 
     @Override protected void renderContent(GuiGraphicsExtractor g, int mx, int my, float a) {
-        if (actors.isEmpty() && minecraft.level != null) for (int i = 0; i < NpcEntity.QUEST_IDS.length; i++) {
+        if (actors.isEmpty() && minecraft.level != null) for (int i = 0; i < 4; i++) {
             var actor = com.mmorpg.registry.ModEntities.NPC.get().create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-            actor.setup(NpcEntity.Role.QUETES, NpcEntity.QUEST_NAMES[i], NpcEntity.questSkin(i), "");
+            actor.setup(NpcEntity.Role.QUETES, NpcEntity.QUEST_NAMES[index], NpcEntity.questSkin(index), "");
             actor.setId(150000 + i);
             actor.setCustomNameVisible(false);
             actors.add(actor);
         }
         Ui.panel(g, left, top, pw, ph);
-        Ui.title(g, left + pw / 2, top + 8, "PERSONNAGES DE QUÊTE · " + (page + 1) + " / 2", Ui.GOLD);
-        int w = (pw - 16) / 5, h = (ph - 36) / 2;
-        for (int i = 0; i < 10 && page * 10 + i < actors.size(); i++) {
-            int index = page * 10 + i, x = left + 8 + i % 5 * w, y = top + 28 + i / 5 * h;
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 4, y + 16, x + w - 4, y + h - 8,
-                    (int) ((h - 30) / 2.6f), .0625f, x + w / 2f + 18, y + h / 2f, actors.get(index));
+        Ui.title(g, left + pw / 2, top + 8, NpcEntity.QUEST_NAMES[index], Ui.GOLD);
+        int w = (pw - 16) / 4;
+        float[] turn = {0, 45, -90, 180};
+        for (int i = 0; i < actors.size(); i++) {
+            var e = actors.get(i);
+            e.yBodyRot = e.yBodyRotO = 180 + turn[i];
+            e.setYRot(180 + turn[i]);
+            e.yHeadRot = e.yHeadRotO = 180 + turn[i];
+            int x = left + 8 + i * w;
+            var pose = new org.joml.Quaternionf().rotationZ((float) Math.PI);
+            int size = (int) ((ph - 50) / 2.35F);
+            var state = net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(e, 1F);
+            g.entity(state, size, new org.joml.Vector3f(0, 1.05F, 0), pose, null, x, top + 24, x + w, top + ph - 6);
         }
     }
 }
