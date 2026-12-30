@@ -316,7 +316,7 @@ public class PalimpsesteEntity extends DungeonBoss {
         if (riddleStart >= 0) return;
         immobile(PalimpsesteAnims.LENGTH_TICKS[PalimpsesteAnims.ENIGME] * 2);
         sound(DungeonBossRegistry.SND_PAL_RIDDLE.get(), 3.0F);
-        warn(level, "Palimpseste pose son énigme : tenez-vous sur le sceau qu'il vous montre !");
+        setBarHint("Palimpseste pose son énigme : tenez-vous sur le sceau qu'il vous montre !");
         playAnim(PalimpsesteAnims.ENIGME);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && riddleStart < 0) startRiddle(level);

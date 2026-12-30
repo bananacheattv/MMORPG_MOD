@@ -334,7 +334,7 @@ public class MorvranEntity extends DungeonBoss {
     private void startCall(ServerLevel level) {
         callStart = tickCount;
         setBarShield(true);
-        warn(level, "Morvran appelle ses noyés ! Restez près des cloches pour les sonner !");
+        setBarHint("Morvran appelle ses noyés ! Restez près des cloches pour les sonner !");
         sound(DungeonBossRegistry.SND_GAL_BELL.get(), 2.6F);
         Vec3 home = hasHome() ? Vec3.atBottomCenterOf(getHomePosition()) : position();
         int n = combatPhase() >= 4 ? 4 : 3;

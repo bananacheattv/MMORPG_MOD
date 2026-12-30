@@ -348,7 +348,7 @@ public class RonceraineEntity extends DungeonBoss {
         communionStart = tickCount;
         snapped = 0;
         setBarShield(true);
-        warn(level, "Ronceraine vous lie à elle ! Éloignez-vous pour arracher ses lianes !");
+        setBarHint("Ronceraine vous lie à elle ! Éloignez-vous pour arracher ses lianes !");
         sunbeam = hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_RAYON, position(), 2.2F, COMMUNION_TICKS + 20, 0, 0);
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.RON_RONCIER, position(), 5.0F, COMMUNION_TICKS, 0, 0);
         immobile(COMMUNION_TICKS);

@@ -64,6 +64,7 @@ public abstract class RpgBoss extends RpgMonster {
     private static final EntityDataAccessor<Integer> CAST = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.INT);
     /** Etats affiches par la barre de boss : 1 = protege (invulnerable), 2 = enrage. */
     private static final EntityDataAccessor<Byte> BAR_FLAGS = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<String> BAR_HINT = SynchedEntityData.defineId(RpgBoss.class, EntityDataSerializers.STRING);
     private int castSeq;
     /** Client : attaque annoncee par la barre de boss (indice de {@link #moves()}, -1 = aucune) et tick local de son debut. */
     public int clientCastIndex = -1, clientCastStart;
@@ -125,6 +126,7 @@ public abstract class RpgBoss extends RpgMonster {
         builder.define(ALT_MODE, false);
         builder.define(CAST, 0);
         builder.define(BAR_FLAGS, (byte) 0);
+        builder.define(BAR_HINT, "");
     }
 
     @Override
@@ -160,10 +162,20 @@ public abstract class RpgBoss extends RpgMonster {
         return (this.entityData.get(BAR_FLAGS) & 2) != 0;
     }
 
+    /** Explication de la mecanique en cours, affichee sous la barre de vie tant qu'elle dure (vide : aucune). */
+    public String barHint() {
+        return this.entityData.get(BAR_HINT);
+    }
+
+    protected void setBarHint(String text) {
+        this.entityData.set(BAR_HINT, text);
+    }
+
     /** Montre (ou retire) la protection du boss sur sa barre de vie. */
     protected void setBarShield(boolean on) {
         byte f = this.entityData.get(BAR_FLAGS);
         this.entityData.set(BAR_FLAGS, (byte) (on ? f | 1 : f & ~1));
+        if (!on) setBarHint("");
     }
 
     /** Mode alternatif (ex. furie du Roi gobelin) : change les animations de repos et de marche. */
