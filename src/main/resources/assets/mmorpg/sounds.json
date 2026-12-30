@@ -11533,5 +11533,128 @@
         "name": "mmorpg:chantre/ambiance2"
       }
     ]
+  },
+  "gargouillard.pas": {
+    "subtitle": "subtitles.mmorpg.gargouillard.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/pas1"
+      },
+      {
+        "name": "mmorpg:gargouillard/pas2"
+      },
+      {
+        "name": "mmorpg:gargouillard/pas3"
+      },
+      {
+        "name": "mmorpg:gargouillard/pas4"
+      }
+    ]
+  },
+  "gargouillard.gronde": {
+    "subtitle": "subtitles.mmorpg.gargouillard.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/gronde1"
+      },
+      {
+        "name": "mmorpg:gargouillard/gronde2"
+      }
+    ]
+  },
+  "gargouillard.griffe": {
+    "subtitle": "subtitles.mmorpg.gargouillard.griffe",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/griffe1"
+      },
+      {
+        "name": "mmorpg:gargouillard/griffe2"
+      }
+    ]
+  },
+  "gargouillard.touche": {
+    "subtitle": "subtitles.mmorpg.gargouillard.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/touche1"
+      },
+      {
+        "name": "mmorpg:gargouillard/touche2"
+      }
+    ]
+  },
+  "gargouillard.ailes": {
+    "subtitle": "subtitles.mmorpg.gargouillard.ailes",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/ailes1"
+      },
+      {
+        "name": "mmorpg:gargouillard/ailes2"
+      }
+    ]
+  },
+  "gargouillard.bond": {
+    "subtitle": "subtitles.mmorpg.gargouillard.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/bond"
+      }
+    ]
+  },
+  "gargouillard.impact": {
+    "subtitle": "subtitles.mmorpg.gargouillard.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/impact"
+      }
+    ]
+  },
+  "gargouillard.gargouille": {
+    "subtitle": "subtitles.mmorpg.gargouillard.gargouille",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/gargouille"
+      }
+    ]
+  },
+  "gargouillard.flaque": {
+    "subtitle": "subtitles.mmorpg.gargouillard.flaque",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/flaque"
+      }
+    ]
+  },
+  "gargouillard.cri": {
+    "subtitle": "subtitles.mmorpg.gargouillard.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/cri1"
+      },
+      {
+        "name": "mmorpg:gargouillard/cri2"
+      }
+    ]
+  },
+  "gargouillard.mort": {
+    "subtitle": "subtitles.mmorpg.gargouillard.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/mort"
+      }
+    ]
+  },
+  "gargouillard.ambiance": {
+    "subtitle": "subtitles.mmorpg.gargouillard.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gargouillard/ambiance1"
+      },
+      {
+        "name": "mmorpg:gargouillard/ambiance2"
+      }
+    ]
   }
 }

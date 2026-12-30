@@ -170,3 +170,101 @@ GORGE = Mat(P_SPECTRE, level=0.85, noise=0.1, scale=1.0, grad=0.1, glow=True)
 CUIR = Mat(P_CUIR, level=0.5, noise=0.2, scale=1.5, grad=0.25, up=0.15, rim=0.15, decos=[ferrures])
 PAGES = Mat(P_PARCHEMIN, level=0.65, noise=0.12, scale=1.5, grad=0.2, up=0.25, rim=0.08, decos=[neumes])
 SIGNET = Mat(P_ETOLE, level=0.6, noise=0.1, scale=1.0, grad=0.2)
+
+
+# ---------------------------------------------------------------------------------------------- Gargouillard
+P_LICHEN = pal('#2a3316', '#3e4a1e', '#56642a', '#728238', '#90a04a', '#b0bc66')
+P_PLOMB = pal('#10221e', '#1a3a32', '#28584a', '#3a7a66', '#56a088', '#86c8ae')                 # plomb vert-de-gris
+P_ROCHE = pal('#1e1e22', '#302f34', '#454448', '#5c5b5e', '#757375', '#8f8c8b', '#aba7a2', '#c8c3ba')     # calcaire gris
+
+
+def coulures(f):
+    """Coulures d'eau de pluie : trainees verticales sombres qui partent du haut, un peu de vert au bout."""
+    if not f.side:
+        return
+    r = f.rng
+    for _ in range(max(1, f.w // 3)):
+        x = r.randrange(f.w)
+        n = r.randrange(f.h // 3 + 1, f.h + 1)
+        for y in range(n):
+            c0 = f.get(x, y)
+            if c0[3] == 0:
+                continue
+            k = 0.86 if y < n - 2 else 0.92
+            f.px(x, y, tuple(int(v * k) for v in c0[:3]))
+        if n < f.h and r.random() < 0.5:
+            f.px(x, n, P_LICHEN[2])
+
+
+def lichen(f):
+    """Lichen et mousse : amas jaune-vert plus denses sur le dessus et le haut des faces."""
+    r = f.rng
+    dens = 0.035 if f.name == 'up' else 0.01 if f.side else 0.0
+    for _ in range(int(f.w * f.h * dens) + (1 if f.name == 'up' else 0)):
+        x, y = r.randrange(f.w), r.randrange(max(1, f.h if f.name == 'up' else f.h // 2 + 1))
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0)):
+            if r.random() < 0.7:
+                f.px(x + dx, y + dy, P_LICHEN[r.randrange(2, 6)])
+
+
+def eclats_pierre(f):
+    """Pierre ebrechee : aretes claires usees, petits eclats sombres, quelques fissures."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 10)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_ROCHE[2])
+        if r.random() < 0.5:
+            f.px(x + 1, y, P_ROCHE[6])
+    if f.side and f.w * f.h >= 30:
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randrange(3, 7)):
+            f.px(x, y, P_ROCHE[0])
+            x += r.choice((-1, 0, 1))
+            y += 1
+
+
+def nervures(f):
+    """Aile de chauve-souris sculptee : trois nervures saillantes en eventail depuis le coin avant-haut, membrane creusee
+    entre elles, bord de fuite festonne (decoupe entre les nervures)."""
+    if f.name in ('up', 'down'):
+        return
+    (x0, y0, z0), (w, h, d) = f.cube.frm, f.cube.size
+    top, front, back = y0 + h, z0, z0 + d
+    ribs = [front + d * k for k in (0.3, 0.62, 0.95)]
+    for i in range(f.w):
+        for j in range(f.h):
+            _, wy, wz = f.world(i, j)
+            u = (top - wy) / h                                   # 0 en haut, 1 en bas
+            if u < 0.08:
+                continue
+            best = min(abs(wz - (front + (rz - front) * u)) for rz in ribs)
+            if best < 0.55:
+                f.px(i, j, P_ROCHE[6] if best < 0.3 else P_ROCHE[5])
+            elif best < 1.3:
+                c0 = f.get(i, j)
+                if c0[3]:
+                    f.px(i, j, tuple(int(v * 0.8) for v in c0[:3]))
+            # feston : entre deux nervures, le bas est decoupe en arc
+            rz_at = sorted([front + (rz - front) * u for rz in ribs])
+            gaps = [(a, b) for a, b in zip([front] + rz_at, rz_at)]
+            for a_, b_ in gaps:
+                if a_ < wz < b_:
+                    mid = 1 - abs((wz - (a_ + b_) / 2) / max(0.5, (b_ - a_) / 2))
+                    if u > 1 - 0.32 * mid:
+                        f.clear(i, j)
+
+
+def plomb_use(f):
+    """Plomb vert-de-gris : taches claires de vert-de-gris, coulures blanchatres."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 8)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_PLOMB[r.randrange(3, 6)])
+
+
+PIERRE = Mat(P_ROCHE, level=0.6, noise=0.14, scale=2.5, grad=0.35, up=0.2, down=-0.3, rim=0.12, speck=0.015, decos=[eclats_pierre, coulures, lichen])
+PIERRE_TETE = Mat(P_ROCHE, level=0.62, noise=0.12, scale=2.0, grad=0.4, up=0.25, down=-0.35, rim=0.15, speck=0.015, decos=[eclats_pierre, coulures, lichen])
+PIERRE_SOMBRE = Mat(P_ROCHE, level=0.42, noise=0.12, scale=1.5, grad=0.3, up=0.15, rim=0.12, speck=0.01)
+AILE_PIERRE = Mat(P_ROCHE, level=0.5, noise=0.1, scale=2.0, grad=0.3, up=0.2, rim=0.05, decos=[coulures, nervures])
+PLOMB = Mat(P_PLOMB, level=0.45, noise=0.2, scale=1.0, grad=0.25, up=0.2, rim=0.2, decos=[plomb_use])
+CROC = Mat(P_OS, level=0.55, noise=0.1, scale=1.0, grad=0.3, up=0.2, rim=0.1)
+GRIFFE_P = Mat(P_ROCHE, level=0.3, noise=0.15, scale=1.0, grad=0.4, up=0.3, rim=0.2)

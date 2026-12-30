@@ -2236,5 +2236,19 @@
   "subtitles.mmorpg.chantre.hurle": "Le chœur des morts hurle",
   "subtitles.mmorpg.chantre.cri": "Le Chantre gémit",
   "subtitles.mmorpg.chantre.mort": "Le chant s’éteint",
-  "subtitles.mmorpg.chantre.ambiance": "Un chant lointain"
+  "subtitles.mmorpg.chantre.ambiance": "Un chant lointain",
+  "entity.mmorpg.gargouillard": "Gargouillard",
+  "item.mmorpg.gargouillard_spawn_egg": "Œuf d'apparition de Gargouillard",
+  "subtitles.mmorpg.gargouillard.pas": "Des griffes de pierre raclent la dalle",
+  "subtitles.mmorpg.gargouillard.gronde": "Le Gargouillard gronde",
+  "subtitles.mmorpg.gargouillard.griffe": "Des griffes de pierre fendent l’air",
+  "subtitles.mmorpg.gargouillard.touche": "Des griffes de pierre lacèrent",
+  "subtitles.mmorpg.gargouillard.ailes": "Des ailes de pierre battent",
+  "subtitles.mmorpg.gargouillard.bond": "Le Gargouillard bondit",
+  "subtitles.mmorpg.gargouillard.impact": "La dalle éclate sous la gargouille",
+  "subtitles.mmorpg.gargouillard.gargouille": "Le Gargouillard vomit un jet d’eau croupie",
+  "subtitles.mmorpg.gargouillard.flaque": "L’eau croupie gicle",
+  "subtitles.mmorpg.gargouillard.cri": "La pierre se fend",
+  "subtitles.mmorpg.gargouillard.mort": "Le Gargouillard s’écroule en gravats",
+  "subtitles.mmorpg.gargouillard.ambiance": "La pierre craque"
 }

@@ -418,6 +418,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « ManGroaning » par dvdiso : https://freesound.org/people/dvdiso/sounds/786286/
 - « ManGrunting » par dvdiso : https://freesound.org/people/dvdiso/sounds/786287/
 - « Body fall.wav » par DylanTheFish : https://freesound.org/people/DylanTheFish/sounds/417994/
+- « Monster Growl.wav » par DylanTheFish : https://freesound.org/people/DylanTheFish/sounds/449820/
 - « Wham n Shatter » par eben-frostey : https://freesound.org/people/eben-frostey/sounds/608685/
 - « Distant Explosion.wav » par ecfike : https://freesound.org/people/ecfike/sounds/132861/
 - « Distant Explosion.wav » par ecfike : https://freesound.org/people/ecfike/sounds/132861/
@@ -541,6 +542,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « ice cracking » par getwecked : https://freesound.org/people/getwecked/sounds/764657/
 - « Owl Hooting with far away dog barking » par gfrog : https://freesound.org/people/gfrog/sounds/159726/
 - « Pig Scream Loud Oink » par gibarroule : https://freesound.org/people/gibarroule/sounds/365141/
+- « Ice Splash 5 » par giwake : https://freesound.org/people/giwake/sounds/666549/
 - « gong_brown_80cm_felt_mallet » par glenm8 : https://freesound.org/people/glenm8/sounds/853153/
 - « Icicles breaking.wav » par GodofPH : https://freesound.org/people/GodofPH/sounds/114253/
 - « Female Wilhelm Scream » par Goodsjemes : https://freesound.org/people/Goodsjemes/sounds/543914/
@@ -634,6 +636,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Water Bubbling or Gargling » par Jofae : https://freesound.org/people/Jofae/sounds/363150/
 - « Sword_Clash (7).wav » par JohnBuhr : https://freesound.org/people/JohnBuhr/sounds/326868/
 - « FX Snow Crunch.wav » par Johnnie_Holiday : https://freesound.org/people/Johnnie_Holiday/sounds/586989/
+- « MonsterSynthesizedGrowl_04 » par Johnny25225 : https://freesound.org/people/Johnny25225/sounds/718009/
 - « human male scream 5 » par JohnsonBrandEditing : https://freesound.org/people/JohnsonBrandEditing/sounds/243382/
 - « Crunch » par JoMungus : https://freesound.org/people/JoMungus/sounds/717619/
 - « Small animal growls » par JoMungus : https://freesound.org/people/JoMungus/sounds/719670/
@@ -915,6 +918,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Carving Stone » par qubodup : https://freesound.org/people/qubodup/sounds/743232/
 - « Carving Stone » par qubodup : https://freesound.org/people/qubodup/sounds/743232/
 - « Grinding Sound » par qubodup : https://freesound.org/people/qubodup/sounds/743236/
+- « Metal Grinding 2 » par qubodup : https://freesound.org/people/qubodup/sounds/743239/
 - « Rusty Grind Sound » par qubodup : https://freesound.org/people/qubodup/sounds/743250/
 - « Short Grind Sound 2 » par qubodup : https://freesound.org/people/qubodup/sounds/743256/
 - « Short Grind Sound » par qubodup : https://freesound.org/people/qubodup/sounds/743257/

@@ -2236,5 +2236,19 @@
   "subtitles.mmorpg.chantre.hurle": "The choir of the dead screams",
   "subtitles.mmorpg.chantre.cri": "The Cantor moans",
   "subtitles.mmorpg.chantre.mort": "The chant fades",
-  "subtitles.mmorpg.chantre.ambiance": "A distant chant"
+  "subtitles.mmorpg.chantre.ambiance": "A distant chant",
+  "entity.mmorpg.gargouillard": "Gargoyle",
+  "item.mmorpg.gargouillard_spawn_egg": "Gargoyle Spawn Egg",
+  "subtitles.mmorpg.gargouillard.pas": "Stone claws scrape",
+  "subtitles.mmorpg.gargouillard.gronde": "The Gargoyle growls",
+  "subtitles.mmorpg.gargouillard.griffe": "Stone claws slash",
+  "subtitles.mmorpg.gargouillard.touche": "Stone claws rend",
+  "subtitles.mmorpg.gargouillard.ailes": "Stone wings beat",
+  "subtitles.mmorpg.gargouillard.bond": "The Gargoyle leaps",
+  "subtitles.mmorpg.gargouillard.impact": "The flagstone shatters",
+  "subtitles.mmorpg.gargouillard.gargouille": "The Gargoyle spews foul water",
+  "subtitles.mmorpg.gargouillard.flaque": "Foul water splashes",
+  "subtitles.mmorpg.gargouillard.cri": "Stone cracks",
+  "subtitles.mmorpg.gargouillard.mort": "The Gargoyle crumbles",
+  "subtitles.mmorpg.gargouillard.ambiance": "Stone creaks"
 }

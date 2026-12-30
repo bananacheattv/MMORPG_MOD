@@ -2207,8 +2207,55 @@ def chantre(rng):
     write(m, 'ambiance2', space(layer((0, lp(female_choir(1, 1.6, -1.0), 2600), 0)), 'cave', -4), 'ambiance')
 
 
+def gargoyle(i=0, d=0.9, st=0.0):
+    sid, t = ((449820, 0.0), (686721, 0.8), (718009, 1.8))[i]
+    return gc('gargoyle', sid, t, d, st, 0.02, 0.3)                       # vraie bete qui rugit (grondement de gargouille)
+
+
+def stone_scrape(d=0.5, st=0.0):
+    return gc('stone_grind', 743239, 0.0, d, st, 0.004, 0.15)            # vraie pierre qui racle la pierre
+
+
+def gargouillard(rng):
+    m = 'gargouillard'
+    # pas (4) : griffes de pierre sur la dalle
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(step(k, -4.0 + k * 0.5), 3500), 0), (0.0, lp(chip(-6.0 - k), 3000), -12)), 'pas')
+    # gronde (2)
+    write(m, 'gronde1', space(layer((0, gargoyle(0, 1.0, -2.0), 0), (0.0, stone_scrape(0.8, -6.0), -12)), 'cave', -9), 'voix')
+    write(m, 'gronde2', space(layer((0, lowshelf(gargoyle(1, 0.9, -3.0), 200, 4), 0), (0.0, stone_scrape(0.6, -5.0), -12)), 'cave', -9), 'voix')
+    # griffe (2) : griffes de pierre qui fendent l'air
+    write(m, 'griffe1', layer((0, swipe(-1.0, 0.4), 0), (0.0, stone_scrape(0.3, 3.0), -8)), 'attaque')
+    write(m, 'griffe2', layer((0, swipe(-2.0, 0.4), 0), (0.0, stone_scrape(0.3, 1.0), -8)), 'attaque')
+    # touche (2) : la pierre lacere
+    write(m, 'touche1', layer((0, swipe(-1.0, 0.35), -2), (0.03, rock(1.0, 0.35), 0), (0.03, chip(-3.0), -6)), 'impact')
+    write(m, 'touche2', layer((0, swipe(-2.0, 0.35), -2), (0.03, rock(-1.0, 0.35), 0), (0.03, chip(-5.0), -6)), 'impact')
+    # ailes (2) : de lourdes ailes de pierre battent
+    write(m, 'ailes1', layer((0, big_wing(0, 0.45, -3.0), 0), (0.0, stone_scrape(0.35, -4.0), -10)), 'detail')
+    write(m, 'ailes2', layer((0, big_wing(1, 0.45, -2.0), 0), (0.0, stone_scrape(0.35, -3.0), -10)), 'detail')
+    # bond : il se detend d'un coup
+    write(m, 'bond', layer((0, gargoyle(2, 0.5, -1.0), 0), (0.0, deep_whoosh(0.7, -2.0), -4)), 'attaque')
+    # impact : il retombe de tout son poids, la dalle eclate
+    write(m, 'impact', space(layer((0, rock(-4.0, 0.8), 0), (0.0, quake(1.0), -3), (0.0, thud(-3.0, 0.9), -2), (0.02, crack(-1.0, 0.9), -4), (0.05, rubble(-2.0, 0.8), -6)), 'cave', -8),
+          'impact')
+    # gargouille : il vomit l'eau croupie
+    write(m, 'gargouille', space(layer((0, gargoyle(0, 0.5, -6.0), -4), (0.1, T('mdj_jardins_pour', 151895, 0.7, 1.2, -3.0, 0.03, 0.3), 0),
+                                       (0.1, T('mdj_galion_bigsplash', 666549, 0.2, 1.0, -2.0, 0.02, 0.3), -4)), 'cave', -9), 'attaque')
+    # flaque : l'eau croupie gicle au sol
+    write(m, 'flaque', layer((0, splash(3, 0.7, -2.0), 0), (0.0, T('mdj_galion_bigsplash', 666549, 0.2, 0.6, -1.0, 0.002, 0.2), -4)), 'impact')
+    # cri (2) : la pierre se fend, il grogne
+    write(m, 'cri1', layer((0, crack(1.0, 0.5), 0), (0.0, gargoyle(2, 0.4, 1.0), -4)), 'voix')
+    write(m, 'cri2', layer((0, crack(0.0, 0.5, 0.3), 0), (0.0, gargoyle(0, 0.4, -1.0), -4)), 'voix')
+    # mort : dernier grondement, il s'ecroule en gravats
+    write(m, 'mort', space(layer((0, glide(gargoyle(0, 1.0, -3.0), 1.0, 0.8), 0), (0.7, crack(-2.0, 1.0), -2), (0.75, rubble(-1.0, 0.9), -4), (0.8, quake(1.2), -4),
+                                 (0.7, thud(-4.0, 0.8), -2)), 'cave', -8), 'mort')
+    # ambiance (2) : la pierre craque, l'eau goutte du goulot
+    write(m, 'ambiance1', space(layer((0, lp(stone_scrape(0.8, -8.0), 2500), 0), (0.3, drip(0, 0.5, 0.0), -8)), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(gargoyle(1, 0.8, -6.0), 1800), 0), (0.5, drip(1, 0.5, 0.0), -8)), 'cave', -6), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard}

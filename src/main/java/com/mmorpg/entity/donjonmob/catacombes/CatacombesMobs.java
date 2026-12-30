@@ -13,7 +13,7 @@ import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 public final class CatacombesMobs {
     /** Couleurs des catacombes : ame (bleu pale), os ivoire, etole violette, cierge, argent terni, pierre, rubrique. */
     public static final int AME = 0xA2BCE8, AME_VIVE = 0xDBE8FF, OS = 0xDDD2B0, ETOLE = 0x783C9A, CIERGE = 0xFFC850, ARGENT = 0xC3CBD0,
-            PIERRE = 0x5A5F66, ROUGE = 0x9E221A;
+            PIERRE = 0x8F8C8B, ROUGE = 0x9E221A, EAU = 0x4A6A3A, LICHEN = 0x90A04A, PLOMB = 0x56A088;
 
     // ---------------------------------------------------------------------------------------------- Chantre
     public static final DeferredHolder<EntityType<?>, EntityType<ChantreEntity>> CHANTRE = mob("chantre", ChantreEntity::new, 0.8F, 1.9F,
@@ -38,6 +38,29 @@ public final class CatacombesMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_HURT = sound("chantre.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_DEATH = sound("chantre.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_AMBIENT = sound("chantre.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Gargouillard
+    public static final DeferredHolder<EntityType<?>, EntityType<GargouillardEntity>> GARGOUILLARD = mob("gargouillard", GargouillardEntity::new, 1.1F, 1.4F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 110)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.ARMOR, 9)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_STEP = sound("gargouillard.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_GROWL = sound("gargouillard.gronde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_SLASH = sound("gargouillard.griffe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_REND = sound("gargouillard.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_WINGS = sound("gargouillard.ailes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_LEAP = sound("gargouillard.bond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_SLAM = sound("gargouillard.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_SPEW = sound("gargouillard.gargouille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_SPLASH = sound("gargouillard.flaque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_HURT = sound("gargouillard.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_DEATH = sound("gargouillard.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAR_AMBIENT = sound("gargouillard.ambiance");
 
     private CatacombesMobs() {
     }

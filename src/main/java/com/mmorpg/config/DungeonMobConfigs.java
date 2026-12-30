@@ -195,5 +195,9 @@ public final class DungeonMobConfigs {
         drop(cht, "poussiere_ame", 0.35, 1, 2);
         drop(cht, "piece_or", 0.9, 3, 9);
         drop(cht, "pierre_amelioration", 0.09, 1, 1);
+        MobConfig grg = mob(m, "gargouillard", "Gargouillard", 35, Role.BRUTE, 0.3);
+        drop(grg, "os_maudit", 0.25, 1, 2);
+        drop(grg, "piece_or", 0.9, 3, 9);
+        drop(grg, "pierre_amelioration", 0.1, 1, 1);
     }
 }
