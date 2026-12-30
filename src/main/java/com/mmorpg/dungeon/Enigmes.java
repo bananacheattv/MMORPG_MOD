@@ -854,7 +854,7 @@ final class Enigmes {
             }
             stop();
             int[] c = ints(s.x.get("speak"));
-            text(new double[]{c[0] + 0.5, c[1] + 1.6, c[2] + 0.5}, (good + 1) + " / " + num("count", 3) + "  " + Devinettes.ALL[question][0], 0xFFE6B0, 0.95F);
+            text(new double[]{c[0] + 0.5, c[1] + 2.6, c[2] + 0.5}, (good + 1) + " / " + num("count", 3) + "  " + Devinettes.ALL[question][0], 0xFFE6B0, 0.95F);
             for (int i = 0; i < 4; i++) {
                 int[] a = s.pads[i];
                 text(new double[]{a[0] + size()[0] / 2.0, a[1] + size()[1] + 0.35, a[2] + size()[2] / 2.0}, Devinettes.ALL[question][order[i]], 0xFFFFFF, 0.9F);
