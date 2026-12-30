@@ -56,6 +56,7 @@ function hall(x0, z0, roof, banner, sign) {
   wallBanner(mx - 2, 6, z2 + 2, banner, 'south'); wallBanner(mx + 2, 6, z2 + 2, banner, 'south');
   S(mx, 7, z2 + 1, sign);
   gable(x1, z1, x2, z2 + 2, H + 1, roof, { axis: 'x', overhang: 1, gable: LIGHT });
+  furnishRoom(x1 + 1, z1 + 1, x2 - 1, z2 - 1, 1, 'storage', { wood: 'dark_oak', door: [mx, z2] });
   for (let x = x1 + 3; x <= x2 - 3; x += 5) { S(x, H - 1, z1 + 3, 'iron_chain[axis=y]'); S(x, H - 2, z1 + 3, lantern(true)); }
 }
 hall(20, -54, ROOF.copper, 'yellow', 'gold_block');

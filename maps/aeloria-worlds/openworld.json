@@ -9,7 +9,10 @@
   2499
  ],
  "tuiles": 100,
- "blocs_lieux": 3475382,
+ "blocs_lieux": 3178278,
+ "flottants_retires": 208,
+ "ancres": 3282,
+ "temps_s": 1458.0,
  "blocs_mmorpg": [
   "mmorpg:cristal_arcane"
  ],

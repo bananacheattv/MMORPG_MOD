@@ -113,6 +113,7 @@ for (const x of [-3, 3]) wallBanner(x, 7, PZ2 + 1, 'blue', 'south');
 S(0, 15, PZ2 + 1, 'gold_block');
 // salle du trone (interieur)
 F(-2, 1, PZ1 + 3, 2, 1, PZ2 - 1, 'red_carpet 0%, blue_carpet');
+for (const [xa, xb] of [[PX1 + 2, -5], [5, PX2 - 2]]) furnishRoom(xa, PZ1 + 6, xb, PZ2 - 3, 2, 'hall', { wood: 'dark_oak' });
 F(-2, 0, PZ1 + 3, 2, 0, PZ2 - 1, 'polished_deepslate');
 F(-4, 2, PZ1 + 1, 4, 2, PZ1 + 4, 'polished_andesite'); F(-3, 3, PZ1 + 1, 3, 3, PZ1 + 3, 'blue_carpet');
 S(0, 3, PZ1 + 2, st('quartz', 'south')); F(-1, 4, PZ1 + 1, 1, 6, PZ1 + 1, 'gold_block'); S(0, 7, PZ1 + 1, 'gold_block');

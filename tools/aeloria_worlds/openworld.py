@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan  # noqa: E402
-from gen import connect, flora, moxel, states, surface, vegetation  # noqa: E402
+from gen import connect, flora, gravity, moxel, states, surface, vegetation  # noqa: E402
 from gen.canvas import Canvas, H as CH, Y0  # noqa: E402
 from gen.noise import fbm, rand01, ridged  # noqa: E402
 from gen.terrain import KEYS, Terrain, smoothstep, spline, polyline_field  # noqa: E402
@@ -30,6 +30,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LEVELS = os.path.join(ROOT, "maps", "aeloria-worlds", "openworld_niveaux.json")
 TILES = [(x0, z0) for x0 in range(-2560, 2560, 512) for z0 in range(-2560, 2560, 512)]
 POI = {p[0]: p for p in plan.POIS}
+# ile volante voulue (temple flottant) : exclue du controle des blocs flottants (audit.py), [x1, z1, x2, z2]
+FLOATING_OK = [(POI["temple_flottant"][4] - 60, POI["temple_flottant"][5] - 60, POI["temple_flottant"][4] + 60, POI["temple_flottant"][5] + 60)]
 NO_FLAT = {"volcan", "arene_demon_lord", "glacier", "grande_faille", "fissure_lumineuse", "pont_couronne"}
 VOLCANO = (-2100, 2200)
 RIFT = ((2200 - 110, 1700 - 60), (2200 + 110, 1700 + 60), 9)          # Grande faille : axe, demi-largeur
@@ -212,9 +214,8 @@ def poi_deck(T, x, z):
 
 
 # ------------------------------------------------------------------ tuile
-def build_tile(args):
-    x0, z0, world, lv = args
-    t0 = time.time()
+def make_tile(x0, z0, lv):
+    """Tuile complete en memoire (canvas, nombre de blocs de lieux)."""
     T = Terrain(x0, z0)
     sculpt(T)
     flats = [(p[4], p[5], p[6], lv[p[0]]) for p in plan.POIS if p[0] in lv]
@@ -231,7 +232,15 @@ def build_tile(args):
     forbid |= np.hypot(X - VOLCANO[0], Z - VOLCANO[1]) < 200
     vegetation.scatter(c, T, h, w, forbid)
     flora.scatter(c, T, h, w, forbid)
+    c.settled = gravity.settle(c, FLOATING_OK)
     connect.fix(c)
+    return c, n
+
+
+def build_tile(args):
+    x0, z0, world, lv = args
+    t0 = time.time()
+    c, n = make_tile(x0, z0, lv)
     unknown = states.check(c.pal.states)
     if unknown:
         raise RuntimeError(f"tuile {x0},{z0} : blocs inconnus {unknown}")
@@ -241,7 +250,7 @@ def build_tile(args):
     # apercu 1/4 de la tuile (couleur du bloc de surface + ombrage) pour la carte generale
     prev = preview(c)
     np.save(os.path.join(world, f"apercu_{x0}_{z0}.npy"), prev)
-    return {"tuile": [x0, z0], "blocs_lieux": n, "etats": len(c.pal.states), "s": round(time.time() - t0, 1),
+    return {"tuile": [x0, z0], "blocs_lieux": n, "ancres": int(c.settled[0]), "flottants_retires": int(c.settled[1]), "etats": len(c.pal.states), "s": round(time.time() - t0, 1),
             "mmorpg": sorted({s.split("[")[0] for s in c.pal.states if s.startswith("mmorpg:")})}
 
 
@@ -298,7 +307,8 @@ def main():
             big[(z0 + 2560) // 4:(z0 + 2560) // 4 + 128, (x0 + 2560) // 4:(x0 + 2560) // 4 + 128] = np.load(f)
     Image.fromarray(big[15:1265, 15:1265]).save(os.path.join(a.world, "carte_openworld.png"))
     stats = {"monde": "The Shattered Realms", "x": [plan.WORLD_MIN, plan.WORLD_MAX], "z": [plan.WORLD_MIN, plan.WORLD_MAX],
-             "tuiles": len(out), "blocs_lieux": sum(r["blocs_lieux"] for r in out), "temps_s": round(time.time() - t0, 1),
+             "tuiles": len(out), "blocs_lieux": sum(r["blocs_lieux"] for r in out),
+             "flottants_retires": sum(r["flottants_retires"] for r in out), "ancres": sum(r["ancres"] for r in out), "temps_s": round(time.time() - t0, 1),
              "blocs_mmorpg": sorted({b for r in out for b in r["mmorpg"]}), "spawn": [0, lv.get("aetherfall", 80) + 1, 30]}
     with open(os.path.join(a.world, "openworld.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=1)
