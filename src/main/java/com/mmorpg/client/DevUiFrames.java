@@ -272,7 +272,7 @@ final class DevUiFrames {
             data.putString("guild", new com.google.gson.Gson().toJson(guild));
             return new GuildScreen(data);
         });
-        for (int tab : new int[]{0, 2, 3, 4, 6, 8, 9}) add("guild_tab" + tab, () -> {
+        for (int tab : new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}) add("guild_tab" + tab, () -> {
             var guild = new com.mmorpg.guild.GuildStore.Guild();
             guild.name = "Les Veilleurs d’Aeloria"; guild.level = 4; guild.gold = 25000; guild.hallLevel = 2; guild.bosses = 7;
             guild.motd = "Raid Yggdrasil samedi 20h"; guild.pins.add("Aeloria : Pas de PvP en hall"); guild.pins.add("Aeloria : Dons de matériaux ouverts");
@@ -280,6 +280,10 @@ final class DevUiFrames {
             guild.trophies.addAll(java.util.List.of("BOSS0", "BOSS1", "BOSS2", "QUESTS_10", "MEMBERS_10"));
             var self = new java.util.UUID(0, 1);
             guild.members.put(self, new com.mmorpg.guild.GuildStore.Member(self, "Aeloria", "CHEF"));
+            String[][] more = {{"Lyra", "OFFICIER"}, {"Borin", "MEMBRE"}, {"Kael", "MEMBRE"}, {"Mira", "OFFICIER"}, {"Thorn", "MEMBRE"}};
+            for (int i = 0; i < more.length; i++) { var id = new java.util.UUID(0, 10 + i); guild.members.put(id, new com.mmorpg.guild.GuildStore.Member(id, more[i][0], more[i][1])); }
+            guild.history.add("2026-11-03T18:20:00Z · Lyra est promue officière");
+            guild.history.add("2026-11-02T21:05:00Z · Gardien 3 vaincu (Orméa, Voile des Cieux)");
             guild.activity.put(self, new com.mmorpg.guild.GuildStore.Activity());
             guild.activity.get(self).lastSeen = System.currentTimeMillis(); guild.activity.get(self).gold = 15000; guild.activity.get(self).kills = 340; guild.activity.get(self).quests = 5;
             com.mmorpg.guild.GuildExtras.roll(guild);

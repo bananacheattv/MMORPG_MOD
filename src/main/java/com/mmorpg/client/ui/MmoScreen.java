@@ -250,6 +250,27 @@ public abstract class MmoScreen extends Screen {
         return goldButton(g, x, y, w, h, label, enabled, Ui.GOLD, action);
     }
 
+    /** Champ de saisie sans bordure vanilla, place dans un cadre arrondi (libelle dore au-dessus si non nul). Renvoie la hauteur. */
+    protected int inputFrame(GuiGraphicsExtractor g, net.minecraft.client.gui.components.EditBox e, int x, int y, int w, String label) {
+        int fy = y;
+        if (label != null) {
+            g.text(this.font, label, x, y, Ui.GOLD, false);
+            fy += 10;
+        }
+        boolean focus = e.isFocused();
+        Ui.rounded(g, x, fy, w, 18, 6, 0xC0120C1E);
+        Ui.roundedOutline(g, x, fy, w, 18, 6, focus ? Ui.GOLD : 0xFF3B3350);
+        e.setBordered(false);
+        e.setX(x + 6);
+        e.setY(fy + 5);
+        e.setWidth(w - 12);
+        e.setHeight(10);
+        e.visible = true;
+        e.active = true;
+        click(x, fy, w, 18, () -> setFocused(e));
+        return fy - y + 18;
+    }
+
     protected boolean hovered(int x, int y, int w, int h) {
         return Ui.in(mouseX, mouseY, x, y, w, h);
     }
