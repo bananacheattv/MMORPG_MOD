@@ -1204,3 +1204,23 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wood Creak Single V10 » par Rudmer_Rotteveel : https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/
 - « ratchet.wav » par Nomadyag : https://freesound.org/people/Nomadyag/sounds/193058/
 - « windingOldAlarmClock.wav » par tenkism : https://freesound.org/people/tenkism/sounds/414260/
+- « destruction of tree branch.wav » par 13GPanska_Langerova_Lucie : https://freesound.org/people/13GPanska_Langerova_Lucie/sounds/378292/
+- « Clock Wind.wav » par adeluc4 : https://freesound.org/people/adeluc4/sounds/125320/
+- « Metal spring bounce » par draftcraft : https://freesound.org/people/draftcraft/sounds/434335/
+- « Tesla Tower Zap - Electric Zap Short - Game SFX » par el_boss : https://freesound.org/people/el_boss/sounds/853286/
+- « Tear/Skin Gore » par Err0rC0de : https://freesound.org/people/Err0rC0de/sounds/704771/
+- « thunder rumble 1.wav » par FenrirFangs : https://freesound.org/people/FenrirFangs/sounds/234736/
+- « Tape Rewind #1 » par Hajisounds : https://freesound.org/people/Hajisounds/sounds/679970/
+- « ICEImpt_Small Ice Piece Impact On Ice Surface_Jaku5.wav » par jakubp.jp : https://freesound.org/people/jakubp.jp/sounds/554046/
+- « Cracking wood 2 » par JappeHallunken : https://freesound.org/people/JappeHallunken/sounds/501303/
+- « Whoosh in » par jriches1 : https://freesound.org/people/jriches1/sounds/817958/
+- « Whoosh away » par jriches1 : https://freesound.org/people/jriches1/sounds/817959/
+- « Metallic Scrape 2 (sharp, slight clipping) » par magnuswaker : https://freesound.org/people/magnuswaker/sounds/641048/
+- « Heavy Hail » par maksinkster : https://freesound.org/people/maksinkster/sounds/334247/
+- « Lightning Gun Shot » par Qvantor : https://freesound.org/people/Qvantor/sounds/881279/
+- « Thunder Clap » par roboroo : https://freesound.org/people/roboroo/sounds/436790/
+- « Thunder Clap2 » par roboroo : https://freesound.org/people/roboroo/sounds/436794/
+- « Clock Ticks (Loopable!) » par se2001 : https://freesound.org/people/se2001/sounds/511967/
+- « Wind5.mp3 » par vandale : https://freesound.org/people/vandale/sounds/379472/
+- « ice_cracking_01.flac » par wwstudioswastaken : https://freesound.org/people/wwstudioswastaken/sounds/624163/
+- « Fast whoosh, bamboo swoosh through air, version 1 » par zapsplat.com : https://freesound.org/people/zapsplat.com/sounds/719636/

@@ -123,6 +123,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {220, 0.87}, {300, 0.82}, {380, 0.79}, {470, 0.76}, {600, 0.72}, {700, 0.49}},
                     "cadran", 1600, 85, "minecraft:dark_oak_planks", "minecraft:lantern");
         }
+        if (key.equals("cyclone")) {
+            return new Plan(new String[][]{{"110", "foudre"}, {"170", "rafale"}, {"240", "eclairs"}, {"320", "tornades"},
+                    {"400", "grele"}, {"480", "tonnerre"}, {"560", "_retour"}},
+                    new double[][]{{150, 0.93}, {220, 0.87}, {300, 0.82}, {380, 0.79}, {460, 0.76}, {600, 0.72}, {700, 0.49}},
+                    "oeil", 1700, 90, "minecraft:smooth_basalt", "minecraft:lightning_rod");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 
@@ -329,6 +335,10 @@ public final class DevDungeonBossShowcase {
         }
         if (stunTick < 0 && s > 70 && !boss.barShielded()) {
             stunTick = rel;
+            if (Boolean.getBoolean("mmorpg.donjon.mecaback"))                 // le boss retombe au sol : camera remise au cadrage normal
+                scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.1f %.1f 0 %s", mc.level.dimension().identifier(), bx + 0.5,
+                        by + Float.parseFloat(System.getProperty("mmorpg.donjon.camy", "3.6")), bz - Float.parseFloat(System.getProperty("mmorpg.donjon.camz", "3.5")),
+                        System.getProperty("mmorpg.donjon.pitch", "12")));
             com.mmorpg.MMORPG.LOGGER.info("[DJSND] {} etourdi", tick);
         }
         if (stunTick > 0 && rel == stunTick + 6) DevShowcase.shot(mc, key + "_etourdi");
@@ -357,6 +367,8 @@ public final class DevDungeonBossShowcase {
         double len = d.length();
         Vec3 next = len < 0.45 ? new Vec3(spot.x, cur.y, spot.z) : cur.add(d.scale(0.45 / len));
         float yaw = (float) (Math.atan2(boss.getZ() - next.z, boss.getX() - next.x) * 180.0 / Math.PI) - 90.0F;
+        actor.setNoGravity(true);                                         // sa hauteur vient de la place indiquee (courant ascendant...)
+        actor.setDeltaMovement(Vec3.ZERO);
         actor.snapTo(next.x, spot.y, next.z, yaw, 0.0F);
     }
 

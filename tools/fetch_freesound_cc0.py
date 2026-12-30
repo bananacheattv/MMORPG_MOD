@@ -241,6 +241,10 @@ QUERIES = {
     'cad_metal_scrape': ('metal scrape', 6, 4), 'cad_cog': ('gear rolling metal', 6, 5), 'cad_machine': ('old machine mechanical', 6, 12),
     'cad_creak': ('wood creak', 6, 3), 'cad_crash': ('metal crash debris', 6, 4), 'cad_ice': ('ice crack freeze', 6, 3),
     'cad_swoosh': ('metal swoosh', 6, 2),
+    'cyc_thunder': ('thunder clap', 6, 8), 'cyc_thunder_roll': ('thunder rumble', 6, 14), 'cyc_lightning': ('lightning strike', 6, 5),
+    'cyc_zap': ('electric zap', 6, 2), 'cyc_wind': ('wind gust', 6, 6), 'cyc_storm': ('storm wind howling', 5, 20),
+    'cyc_tornado': ('tornado', 6, 12), 'cyc_hail': ('hail', 6, 12), 'cyc_whoosh': ('whoosh air', 6, 2), 'cyc_rumble': ('stone rumble', 6, 6),
+    'cyc_ice': ('ice impact', 6, 3), 'cyc_static': ('electric crackle', 6, 4), 'cyc_rain': ('rain storm', 5, 15),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

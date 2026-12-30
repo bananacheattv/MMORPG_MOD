@@ -42,6 +42,24 @@ public class DungeonBossRenderer<E extends DungeonBoss> extends MobRenderer<E, E
         this.addLayer(new Shield(this, 0xFF000000 | shieldColor));
     }
 
+    /** Effet dessine en plus du modele, dans le repere de l'entite (pieds, non tourne). */
+    public interface Extra {
+        void draw(EndCreatureRenderState s, PoseStack ps, SubmitNodeCollector out);
+    }
+
+    private Extra extra;
+
+    public DungeonBossRenderer<E> withExtra(Extra extra) {
+        this.extra = extra;
+        return this;
+    }
+
+    @Override
+    public void submit(EndCreatureRenderState s, PoseStack ps, SubmitNodeCollector out, net.minecraft.client.renderer.state.level.CameraRenderState camera) {
+        super.submit(s, ps, out, camera);
+        if (extra != null && !s.hidden && s.deathTime == 0) extra.draw(s, ps, out);
+    }
+
     /** Enveloppe d'energie (barriere levee : invulnerable). */
     static final class Shield extends RenderLayer<EndCreatureRenderState, EndCreatureModel> {
         private final int color;

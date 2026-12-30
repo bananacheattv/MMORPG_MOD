@@ -258,6 +258,14 @@ public final class DefaultMobs {
         drop(cadran, "pierre_amelioration", 1.0, 4, 9);
         cadran.abilities.put("leashRadius", 20.0);
         m.put("cadran", cadran);
+        // L'Oeil du Cyclone : boss du Temple des Tempetes (l'oeil du cyclone : monter par les courants ascendants frapper son oeil)
+        MobConfig cyclone = boss(90, 5600, 640, 38, 6.6, 4.0, 0.25, 1.0);
+        cyclone.displayName = "L'Œil du Cyclone";
+        drop(cyclone, "cristal_arcanique", 0.95, 1, 2);
+        drop(cyclone, "piece_or", 1.0, 80, 150);
+        drop(cyclone, "pierre_amelioration", 1.0, 4, 10);
+        cyclone.abilities.put("leashRadius", 22.0);
+        m.put("cyclone", cyclone);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

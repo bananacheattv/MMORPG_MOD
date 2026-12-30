@@ -104,6 +104,11 @@ public class DungeonHazardEntity extends Entity {
      *  aiguille qui s'enclenche, mecanisme grippe. */
     public static final int CAD_TAILLE = 112, CAD_BALANCIER = 113, CAD_ROUAGE = 114, CAD_GLAS = 115, CAD_FIGE = 116, CAD_SPIRALE = 117, CAD_IMPACT = 118,
             CAD_SOL = 119, CAD_AIG_H = 120, CAD_AIG_M = 121, CAD_HEURE = 122, CAD_TROTTEUSE = 123, CAD_CLAC = 124, CAD_GRIPPE = 125;
+    /** Aspects de l'Oeil du Cyclone : javelot de foudre (fourches au sol), cone de rafale, eclair (cible puis foudre), tornade
+     *  (ligne), grele (sol gele), onde de tonnerre, impact ; l'oeil du cyclone : mur de cyclone, courants ascendants (lacet = angle
+     *  de depart, vitesse * 100 dans le delai, rayon = orbite), oeil frappe, souffle de l'oeil, effondrement. */
+    public static final int CYC_FOUDRE = 126, CYC_RAFALE = 127, CYC_ECLAIR = 128, CYC_TORNADE = 129, CYC_GRELE = 130, CYC_TONNERRE = 131, CYC_IMPACT = 132,
+            CYC_MUR = 133, CYC_COURANT = 134, CYC_OEIL = 135, CYC_SOUFFLE = 136, CYC_CHUTE = 137;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

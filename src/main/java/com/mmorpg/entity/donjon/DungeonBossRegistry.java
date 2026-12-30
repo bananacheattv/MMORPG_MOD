@@ -387,6 +387,32 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CAD_AMBIENT = sound("cadran.ambiance");
     public static final DeferredItem<SpawnEggItem> CADRAN_EGG = ITEMS.registerItem("cadran_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CADRAN.get())));
 
+    // ---------------------------------------------------------------------------------------------- L'Oeil du Cyclone (Temple des Tempetes)
+    public static final DeferredHolder<EntityType<?>, EntityType<CycloneEntity>> CYCLONE =
+            ENTITIES.registerEntityType("cyclone", CycloneEntity::new, MobCategory.MONSTER, b -> b.sized(3.0F, 6.6F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_WAKE = sound("cyclone.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_CRY = sound("cyclone.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_ROAR = sound("cyclone.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_SPEAR = sound("cyclone.foudre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_GUST = sound("cyclone.rafale");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_CALL = sound("cyclone.eclairs");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_BOLT = sound("cyclone.eclair");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_TORNADOES = sound("cyclone.tornades");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_TORNADO = sound("cyclone.tornade");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_HAIL = sound("cyclone.grele");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_THUNDER = sound("cyclone.tonnerre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_EYE = sound("cyclone.oeil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_DRAFT = sound("cyclone.courant");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_BLOW = sound("cyclone.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_EYE_HIT = sound("cyclone.coup_oeil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_FALL = sound("cyclone.chute");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_STORM = sound("cyclone.orage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_HIT = sound("cyclone.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_STEP = sound("cyclone.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_DEATH = sound("cyclone.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_AMBIENT = sound("cyclone.ambiance");
+    public static final DeferredItem<SpawnEggItem> CYCLONE_EGG = ITEMS.registerItem("cyclone_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CYCLONE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
@@ -401,6 +427,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("palimpseste", PALIMPSESTE);
         ModEntities.SPAWNABLE.put("invictus", INVICTUS);
         ModEntities.SPAWNABLE.put("cadran", CADRAN);
+        ModEntities.SPAWNABLE.put("cyclone", CYCLONE);
     }
 
     private DungeonBossRegistry() {
@@ -523,6 +550,13 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 20)
                 .build());
+        event.put(CYCLONE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 3000)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 14)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 22)
+                .build());
         event.put(CADRAN.get(), RpgBoss.createBossAttributes()
                 .add(Attributes.MAX_HEALTH, 3000)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
@@ -583,6 +617,7 @@ public final class DungeonBossRegistry {
             event.accept(PALIMPSESTE_EGG.get());
             event.accept(INVICTUS_EGG.get());
             event.accept(CADRAN_EGG.get());
+            event.accept(CYCLONE_EGG.get());
         }
     }
 }

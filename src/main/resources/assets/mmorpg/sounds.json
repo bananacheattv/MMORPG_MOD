@@ -9504,5 +9504,209 @@
         "name": "mmorpg:cadran/ambiance2"
       }
     ]
+  },
+  "cyclone.eveil": {
+    "subtitle": "subtitles.mmorpg.cyclone.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/eveil"
+      }
+    ]
+  },
+  "cyclone.cri": {
+    "subtitle": "subtitles.mmorpg.cyclone.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/cri1"
+      },
+      {
+        "name": "mmorpg:cyclone/cri2"
+      }
+    ]
+  },
+  "cyclone.rugissement": {
+    "subtitle": "subtitles.mmorpg.cyclone.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/rugissement1"
+      },
+      {
+        "name": "mmorpg:cyclone/rugissement2"
+      }
+    ]
+  },
+  "cyclone.foudre": {
+    "subtitle": "subtitles.mmorpg.cyclone.foudre",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/foudre"
+      }
+    ]
+  },
+  "cyclone.rafale": {
+    "subtitle": "subtitles.mmorpg.cyclone.rafale",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/rafale"
+      }
+    ]
+  },
+  "cyclone.eclairs": {
+    "subtitle": "subtitles.mmorpg.cyclone.eclairs",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/eclairs"
+      }
+    ]
+  },
+  "cyclone.eclair": {
+    "subtitle": "subtitles.mmorpg.cyclone.eclair",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/eclair1"
+      },
+      {
+        "name": "mmorpg:cyclone/eclair2"
+      },
+      {
+        "name": "mmorpg:cyclone/eclair3"
+      }
+    ]
+  },
+  "cyclone.tornades": {
+    "subtitle": "subtitles.mmorpg.cyclone.tornades",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/tornades"
+      }
+    ]
+  },
+  "cyclone.tornade": {
+    "subtitle": "subtitles.mmorpg.cyclone.tornade",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/tornade1"
+      },
+      {
+        "name": "mmorpg:cyclone/tornade2"
+      }
+    ]
+  },
+  "cyclone.grele": {
+    "subtitle": "subtitles.mmorpg.cyclone.grele",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/grele"
+      }
+    ]
+  },
+  "cyclone.tonnerre": {
+    "subtitle": "subtitles.mmorpg.cyclone.tonnerre",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/tonnerre"
+      }
+    ]
+  },
+  "cyclone.oeil": {
+    "subtitle": "subtitles.mmorpg.cyclone.oeil",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/oeil"
+      }
+    ]
+  },
+  "cyclone.courant": {
+    "subtitle": "subtitles.mmorpg.cyclone.courant",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/courant"
+      }
+    ]
+  },
+  "cyclone.souffle": {
+    "subtitle": "subtitles.mmorpg.cyclone.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/souffle"
+      }
+    ]
+  },
+  "cyclone.coup_oeil": {
+    "subtitle": "subtitles.mmorpg.cyclone.coup_oeil",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/coup_oeil1"
+      },
+      {
+        "name": "mmorpg:cyclone/coup_oeil2"
+      }
+    ]
+  },
+  "cyclone.chute": {
+    "subtitle": "subtitles.mmorpg.cyclone.chute",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/chute"
+      }
+    ]
+  },
+  "cyclone.orage": {
+    "subtitle": "subtitles.mmorpg.cyclone.orage",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/orage"
+      }
+    ]
+  },
+  "cyclone.touche": {
+    "subtitle": "subtitles.mmorpg.cyclone.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/touche1"
+      },
+      {
+        "name": "mmorpg:cyclone/touche2"
+      },
+      {
+        "name": "mmorpg:cyclone/touche3"
+      }
+    ]
+  },
+  "cyclone.pas": {
+    "subtitle": "subtitles.mmorpg.cyclone.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/pas1"
+      },
+      {
+        "name": "mmorpg:cyclone/pas2"
+      },
+      {
+        "name": "mmorpg:cyclone/pas3"
+      },
+      {
+        "name": "mmorpg:cyclone/pas4"
+      }
+    ]
+  },
+  "cyclone.mort": {
+    "subtitle": "subtitles.mmorpg.cyclone.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/mort"
+      }
+    ]
+  },
+  "cyclone.ambiance": {
+    "subtitle": "subtitles.mmorpg.cyclone.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:cyclone/ambiance1"
+      },
+      {
+        "name": "mmorpg:cyclone/ambiance2"
+      }
+    ]
   }
 }

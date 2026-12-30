@@ -1812,3 +1812,98 @@ AMBRE = Mat(P_AMBRE, level=0.7, noise=0.15, grad=0.2, glow=True)
 
 C_CAD = {'K': (24, 16, 10), 'G': P_OR[6], 'g': P_OR[4], 'd': P_OR[2], 'A': P_AMBRE[5], 'a': P_AMBRE[3], 'w': P_EMAIL[5]}
 GLOW_CAD = 'Aa'
+
+
+# ================================================================================================ Temple des Tempetes (l'Oeil du Cyclone)
+P_ORAGE = pal('#20262e', '#323a46', '#48525e', '#606c78', '#7a8692', '#96a2ac', '#b6c0c8', '#d6dee4')
+P_NUAGE = pal('#4a5260', '#646c7a', '#808896', '#9ca4b0', '#b8bec8', '#d2d6dc', '#e6e9ee', '#f8f9fb')
+P_FOUDRE = pal('#0a2a6a', '#1a52c0', '#3a8aff', '#7cc0ff', '#bfe4ff', '#f4fbff')
+
+
+def fissures_foudre(n=1.0):
+    """Marbre d'orage fendu : la foudre court dans les felures (traits brises en zigzag d'un bleu qui luit)."""
+    def deco(f):
+        r = f.rng
+        for _ in range(int(max(0, (f.w * f.h) / 120 * n + r.random()))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            for k in range(r.randint(4, 10)):
+                if not (0 <= x < f.w and 0 <= y < f.h):
+                    break
+                f.px(x, y, P_FOUDRE[3] if k % 3 else P_FOUDRE[4], glow=True)
+                x += r.choice((-1, 0, 1))
+                y += 1 if r.random() < 0.7 else 0
+    return deco
+
+
+def volutes(f):
+    """Nuage d'orage : volutes claires sur le dessus, ventre sombre, quelques eclairs qui couvent dedans."""
+    r = f.rng
+    if f.name == 'up':
+        for _ in range(max(1, f.w * f.h // 10)):
+            f.px(r.randrange(f.w), r.randrange(f.h), P_NUAGE[7])
+    elif f.name == 'down':
+        for y in range(f.h):
+            for x in range(f.w):
+                f.px(x, y, ek.mul(f.get(x, y), 0.6))
+    else:
+        for y in range(f.h):
+            k = y / max(1, f.h - 1)
+            for x in range(f.w):
+                f.px(x, y, ek.mul(f.get(x, y), 1.08 - 0.4 * k))
+        if r.random() < 0.12 and f.w > 3 and f.h > 3:
+            x, y = r.randrange(1, f.w - 1), r.randrange(f.h // 2, f.h)
+            for k in range(3):
+                if 0 <= x < f.w and 0 <= y < f.h:
+                    f.px(x, y, P_FOUDRE[4], glow=True)
+                x += r.choice((-1, 1))
+                y -= 1
+
+
+def oeil_cyclone(f):
+    """L'Oeil : un seul grand oeil au milieu du front, iris en spirale de cyclone d'un bleu qui luit, pupille noire."""
+    if f.name != 'north':
+        return
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    R = min(f.w, f.h) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy) / R
+            if d > 1.0:
+                continue
+            if d > 0.86:
+                f.px(x, y, P_ORAGE[1])
+            elif d > 0.3:
+                a = math.atan2(dy, dx) + d * 5.0
+                band = 0.5 + 0.5 * math.sin(a * 3)
+                f.px(x, y, P_FOUDRE[2 + int(band * 2.5)], glow=True)
+            elif d > 0.16:
+                f.px(x, y, (6, 10, 20))
+            else:
+                f.px(x, y, P_FOUDRE[5], glow=True)
+
+
+def vents(f):
+    """Bronze de l'epauliere : une tete de dieu des vents en relief, joues gonflees, souffle en volutes (face exterieure)."""
+    if f.name not in ('east', 'west') or f.w < 6 or f.h < 5:
+        return
+    cx, cy = f.w // 2, f.h // 2
+    for (x, y) in ((cx - 1, cy - 1), (cx + 1, cy - 1)):
+        f.px(x, y, (20, 14, 8))
+    for x in range(cx - 2, cx + 3):
+        f.px(x, cy + 1, P_BRONZE[6])
+    for k in range(min(4, f.w - cx - 3)):
+        f.px(cx + 3 + k, cy + 1 - (k % 2), P_VERDET[3])
+
+
+MARBRE_ORAGE = Mat(P_ORAGE, level=0.62, noise=0.12, scale=3, grad=0.3, up=0.18, rim=0.2, decos=[veines_marbre, fissures_foudre(1.0)])
+MARBRE_ORAGE_CLAIR = Mat(P_ORAGE, level=0.75, noise=0.1, scale=3, grad=0.25, up=0.2, rim=0.2, decos=[veines_marbre, fissures_foudre(0.5)])
+NUAGE = Mat(P_NUAGE, level=0.86, noise=0.08, scale=3, grad=0.45, up=0.3, rim=0.05, decos=[volutes])
+NUAGE_SOMBRE = Mat(P_NUAGE, level=0.55, noise=0.1, scale=3, grad=0.45, up=0.25, rim=0.05, decos=[volutes])
+FOUDRE = Mat(P_FOUDRE, level=0.7, noise=0.12, grad=0.2, glow=True)
+OEIL = Mat(P_ORAGE, level=0.5, noise=0.05, scale=3, decos=[oeil_cyclone])
+BRONZE_VENTS = Mat(P_BRONZE, level=0.55, noise=0.18, scale=2, grad=0.35, up=0.25, rim=0.3,
+                   decos=[blotches(0.6, (P_VERDET[2], P_VERDET[1]), (0.5, 1.2)), vents])
+
+C_CYC = {'K': (6, 10, 20), 'B': P_FOUDRE[5], 'b': P_FOUDRE[3], 'd': P_FOUDRE[1], 'G': P_BRONZE[6], 'g': P_BRONZE[4], 'w': P_ORAGE[7]}
+GLOW_CYC = 'Bbd'
