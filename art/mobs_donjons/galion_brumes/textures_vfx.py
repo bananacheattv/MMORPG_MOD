@@ -300,6 +300,100 @@ def bulle():
     save(out, 'bulle.png')
 
 
+# ---------------------------------------------------------------------------------------------- Mortier
+FEU = [(90, 29, 6), (163, 65, 14), (224, 122, 30), (255, 179, 71), (255, 227, 154), (255, 250, 230)]
+SUIE = [(14, 12, 11), (28, 25, 23), (46, 42, 39), (68, 63, 58), (95, 89, 82), (126, 119, 110)]
+
+
+def bombe():
+    """Bombe de mortier (32 x 32, translucide) : boule de fonte noire, reflet, bouchon de bronze et meche courte."""
+    n = 32
+    out = np.zeros((n, n, 4), np.float32)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    d = np.hypot(x - 15.5, y - 17.5)
+    ball = d < 11
+    shade = np.clip(1 - np.hypot(x - 11, y - 12) / 16, 0, 1)
+    out[ball, :3] = pal_idx(FER, shade * 5.5)[ball]
+    out[ball, 3] = 255
+    out[(np.abs(x - 15.5) < 3) & (y > 4) & (y < 8), :3] = (58, 110, 93)
+    out[(np.abs(x - 15.5) < 3) & (y > 4) & (y < 8), 3] = 255
+    for k in range(5):
+        out[4 - k // 2, 16 + k, :3] = CORDE[3]
+        out[4 - k // 2, 16 + k, 3] = 255
+    save(out, 'bombe.png')
+
+
+def explosion():
+    """Explosion (4 images de 64 x 64 en bande, additif) : boule de feu qui gonfle, se dechire en flammeches et s'eteint."""
+    n, f = 64, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    for k in range(f):
+        t = (k + 1) / f
+        r, a = polar(n)
+        nz = noise(n, n, 5, 91 + k, 3)
+        edge = (0.45 + 0.45 * t) * (0.75 + 0.35 * nz)
+        v = np.clip((edge - r) / 0.25, 0, 1) * (1.15 - t * 0.6)
+        holes = np.clip((nz - (0.75 - t * 0.5)) * 3, 0, 1) * t
+        v = np.clip(v - holes, 0, 1)
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(FEU, v * 5.4 - t * 0.8)
+        img[..., 3] = np.clip(v * 1.3, 0, 1) * 255
+        out[:, k * n:(k + 1) * n] = img
+    save_add(out, 'explosion.png')
+
+
+def fumee_poudre():
+    """Fumee de poudre (4 images de 64 x 64, translucide) : volutes grises epaisses aux bords effiloches."""
+    n, f = 64, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    for k in range(f):
+        r, a = polar(n)
+        nz = noise(n, n, 4, 101 + k, 3)
+        edge = 0.72 + 0.25 * (nz - 0.5) * 2
+        al = np.clip((edge - r) / 0.25, 0, 1) * (0.55 + 0.45 * nz)
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(SUIE, 2 + nz * 3.5)
+        img[..., 3] = al * 230
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'fumee_poudre.png')
+
+
+def brulure():
+    """Brulure au sol (128 x 128, translucide) : etoile de suie rayonnante, braises au centre."""
+    n = 128
+    r, a = polar(n)
+    nz = noise(n, n, 6, 111, 3)
+    rays = 0.5 + 0.5 * np.sin(a * 9 + nz * 6)
+    edge = 0.45 + 0.4 * rays * (0.6 + 0.4 * nz)
+    al = np.clip((edge - r) / 0.2, 0, 1)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(SUIE, nz * 2.5 + r * 2)
+    out[..., 3] = al * 215
+    rnd = np.random.default_rng(113)
+    for _ in range(30):
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0, 0.35)
+        px, py = int(63.5 + rr * 64 * np.cos(ang)), int(63.5 + rr * 64 * np.sin(ang))
+        out[py, px, :3] = FEU[rnd.integers(2, 5)]
+        out[py, px, 3] = 255
+    save(out, 'brulure.png')
+
+
+def cible():
+    """Annonce d'impact (128 x 128, additif) : cercle double, quatre crans de visee, centre en croix."""
+    n = 128
+    r, a = polar(n)
+    v = np.clip(1 - np.abs(r - 0.9) / 0.05, 0, 1) + 0.5 * np.clip(1 - np.abs(r - 0.78) / 0.025, 0, 1)
+    ticks = (np.abs(np.angle(np.exp(1j * (a * 4)))) < 0.18) & (r > 0.55) & (r < 0.75)
+    v = np.maximum(v, ticks * 0.9)
+    cross = ((np.abs(np.sin(a * 2)) * r < 0.02) & (r < 0.18)) * 0.8
+    v = np.maximum(v, cross)
+    v = np.maximum(v, np.clip(1 - r / 0.95, 0, 1) ** 2 * 0.18)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(FEU, 2 + v * 3)
+    out[..., 3] = np.clip(v, 0, 1) * 255
+    save_add(out, 'cible.png')
+
+
 def oeufs():
     mark = [(x, 2, (126, 53, 37)) for x in range(4, 12)] + [(x, 1, (126, 53, 37)) for x in range(6, 10)]
     mark += [(6, 6, (150, 210, 234)), (9, 6, (30, 40, 40)), (10, 6, (194, 191, 172)), (10, 5, (194, 191, 172))]
@@ -309,6 +403,9 @@ def oeufs():
     markc += [(x, y, (60, 40, 25)) for x in range(3, 13) for y in (9, 12)] + [(x, 10, (90, 85, 80)) for x in range(3, 13)]
     markc += [(12, 6, (207, 113, 59)), (13, 6, (207, 113, 59)), (13, 7, (230, 154, 94))]
     oeuf('crabesque', [CARAPACE[2], CARAPACE[3], CARAPACE[4], CARAPACE[5]], [(42, 27, 17), (81, 54, 31), (230, 221, 210)], markc)
+    markm = [(6, 6, (150, 210, 234)), (9, 6, (150, 210, 234)), (6, 5, (126, 53, 37)), (7, 5, (126, 53, 37)), (8, 5, (126, 53, 37)), (9, 5, (126, 53, 37))]
+    markm += [(12, y, (85, 144, 122)) for y in range(2, 7)] + [(11, 2, (85, 144, 122)), (13, 2, (85, 144, 122)), (12, 1, (255, 179, 71))]
+    oeuf('mortier', [(31, 58, 71), (47, 84, 101), (68, 116, 133), (98, 151, 166)], [(67, 48, 31), (115, 87, 58), (255, 179, 71)], markm)
     oeuf('noyeur', [(52, 66, 60), (74, 92, 83), (98, 119, 107), (126, 148, 133)], [(34, 47, 64), (61, 78, 102), (154, 70, 51)], mark)
 
 
@@ -324,5 +421,10 @@ if __name__ == '__main__':
     claque()
     tourbillon()
     bulle()
+    bombe()
+    explosion()
+    fumee_poudre()
+    brulure()
+    cible()
     oeufs()
     print('textures galion_vfx ecrites')

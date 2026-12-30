@@ -7061,5 +7061,126 @@
         "name": "mmorpg:crabesque/ambiance2"
       }
     ]
+  },
+  "mortier.flotte": {
+    "subtitle": "subtitles.mmorpg.mortier.flotte",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/flotte1"
+      },
+      {
+        "name": "mmorpg:mortier/flotte2"
+      }
+    ]
+  },
+  "mortier.meche": {
+    "subtitle": "subtitles.mmorpg.mortier.meche",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/meche1"
+      },
+      {
+        "name": "mmorpg:mortier/meche2"
+      }
+    ]
+  },
+  "mortier.tir": {
+    "subtitle": "subtitles.mmorpg.mortier.tir",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/tir1"
+      },
+      {
+        "name": "mmorpg:mortier/tir2"
+      },
+      {
+        "name": "mmorpg:mortier/tir3"
+      }
+    ]
+  },
+  "mortier.sifflement": {
+    "subtitle": "subtitles.mmorpg.mortier.sifflement",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/sifflement1"
+      },
+      {
+        "name": "mmorpg:mortier/sifflement2"
+      }
+    ]
+  },
+  "mortier.explosion": {
+    "subtitle": "subtitles.mmorpg.mortier.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/explosion1"
+      },
+      {
+        "name": "mmorpg:mortier/explosion2"
+      },
+      {
+        "name": "mmorpg:mortier/explosion3"
+      }
+    ]
+  },
+  "mortier.fauche": {
+    "subtitle": "subtitles.mmorpg.mortier.fauche",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/fauche1"
+      },
+      {
+        "name": "mmorpg:mortier/fauche2"
+      }
+    ]
+  },
+  "mortier.brule": {
+    "subtitle": "subtitles.mmorpg.mortier.brule",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/brule"
+      }
+    ]
+  },
+  "mortier.ricane": {
+    "subtitle": "subtitles.mmorpg.mortier.ricane",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/ricane1"
+      },
+      {
+        "name": "mmorpg:mortier/ricane2"
+      }
+    ]
+  },
+  "mortier.cri": {
+    "subtitle": "subtitles.mmorpg.mortier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/cri1"
+      },
+      {
+        "name": "mmorpg:mortier/cri2"
+      }
+    ]
+  },
+  "mortier.mort": {
+    "subtitle": "subtitles.mmorpg.mortier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/mort"
+      }
+    ]
+  },
+  "mortier.ambiance": {
+    "subtitle": "subtitles.mmorpg.mortier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:mortier/ambiance1"
+      },
+      {
+        "name": "mmorpg:mortier/ambiance2"
+      }
+    ]
   }
 }

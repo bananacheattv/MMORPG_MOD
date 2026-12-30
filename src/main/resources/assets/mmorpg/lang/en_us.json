@@ -1770,5 +1770,18 @@
   "subtitles.mmorpg.crabesque.siffle": "The Barrel Crab hisses",
   "subtitles.mmorpg.crabesque.cri": "The Barrel Crab screeches",
   "subtitles.mmorpg.crabesque.mort": "The Barrel Crab collapses",
-  "subtitles.mmorpg.crabesque.ambiance": "The barrel creaks"
+  "subtitles.mmorpg.crabesque.ambiance": "The barrel creaks",
+  "entity.mmorpg.mortier": "Spectral Gunner",
+  "item.mmorpg.mortier_spawn_egg": "Spectral Gunner Spawn Egg",
+  "subtitles.mmorpg.mortier.flotte": "The spectre’s mist hisses",
+  "subtitles.mmorpg.mortier.meche": "A fuse sizzles",
+  "subtitles.mmorpg.mortier.tir": "The mortar booms",
+  "subtitles.mmorpg.mortier.sifflement": "A shell whistles down",
+  "subtitles.mmorpg.mortier.explosion": "A shell explodes",
+  "subtitles.mmorpg.mortier.fauche": "The linstock swings",
+  "subtitles.mmorpg.mortier.brule": "The match burns",
+  "subtitles.mmorpg.mortier.ricane": "The Spectral Gunner cackles",
+  "subtitles.mmorpg.mortier.cri": "The Spectral Gunner wails",
+  "subtitles.mmorpg.mortier.mort": "The Spectral Gunner fades away",
+  "subtitles.mmorpg.mortier.ambiance": "A moan in the mist"
 }

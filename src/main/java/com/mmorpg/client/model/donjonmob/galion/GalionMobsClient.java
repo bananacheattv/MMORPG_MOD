@@ -10,6 +10,8 @@ import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.galion.CrabesqueAnims;
 import com.mmorpg.entity.donjonmob.galion.CrabesqueEntity;
 import com.mmorpg.entity.donjonmob.galion.GalionMobs;
+import com.mmorpg.entity.donjonmob.galion.MortierAnims;
+import com.mmorpg.entity.donjonmob.galion.MortierEntity;
 import com.mmorpg.entity.donjonmob.galion.NoyeurAnims;
 import com.mmorpg.entity.donjonmob.galion.NoyeurEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -27,7 +29,8 @@ import java.util.Random;
 public final class GalionMobsClient {
     private static final Identifier ESTOC = tex("estoc"), GOUTTES = tex("gouttes"), HARPON = tex("harpon"), CORDE = tex("corde"),
             VAGUE = tex("vague"), ECUME = tex("ecume"), FLAQUE = tex("flaque_eau"),
-            CLAQUE = tex("claque"), TOURBILLON = tex("tourbillon"), BULLE = tex("bulle");
+            CLAQUE = tex("claque"), TOURBILLON = tex("tourbillon"), BULLE = tex("bulle"),
+            BOMBE = tex("bombe"), EXPLOSION = tex("explosion"), FUMEE = tex("fumee_poudre"), BRULURE = tex("brulure"), CIBLE = tex("cible");
 
     private GalionMobsClient() {
     }
@@ -56,11 +59,21 @@ public final class GalionMobsClient {
         MobFxStyles.hazard(CrabesqueEntity.STYLE_SILLAGE, GalionMobsClient::foamTrail);
         MobFxStyles.shot(CrabesqueEntity.STYLE_BULLE, GalionMobsClient::bubble);
         MobFxStyles.hazard(CrabesqueEntity.STYLE_ECLAT, GalionMobsClient::bubblePop);
+        event.registerEntityRenderer(GalionMobs.MORTIER.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(MortierModel.LAYER), MortierModel.animations(), MortierAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "mortier", MortierAnims.COUNT, 0.5F, MortierEntity.RENDER_SCALE));
+        MobFxStyles.shot(MortierEntity.STYLE_BOMBE, GalionMobsClient::shell);
+        MobFxStyles.hazard(MortierEntity.STYLE_CIBLE, GalionMobsClient::target);
+        MobFxStyles.hazard(MortierEntity.STYLE_EXPLOSION, GalionMobsClient::blast);
+        MobFxStyles.hazard(MortierEntity.STYLE_BOUCHE, GalionMobsClient::muzzle);
+        MobFxStyles.hazard(MortierEntity.STYLE_FAUCHE, GalionMobsClient::fireSwing);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(NoyeurModel.LAYER, NoyeurModel::createBodyLayer);
         event.registerLayerDefinition(CrabesqueModel.LAYER, CrabesqueModel::createBodyLayer);
+        event.registerLayerDefinition(MortierModel.LAYER, MortierModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -322,5 +335,116 @@ public final class GalionMobsClient {
                 FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * (0.3F + 0.7F * u), 0, FxDraw.col(GalionMobs.ECUME, 0.6F * fade)));
         out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) ->
                 drops(b, p, cam, 0, 0, 0, s.radius * 0.8F, (int) (t * 0.6F), s.seed, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Mortier
+
+    /** Image f (0..3) d'une planche de 4 en bande. */
+    static void frame4(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float x, float y, float z, float size, int f, float roll, int col) {
+        float u0 = Mth.clamp(f, 0, 3) * 0.25F;
+        FxDraw.billboardUV(b, p, cam, x, y, z, size, roll, u0, 0, u0 + 0.25F, 1, col, FxDraw.FULL);
+    }
+
+    /** Bombe en vol : boule de fonte qui tourne, meche qui crache des etincelles, fil de fumee derriere. */
+    private static void shell(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(BOMBE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.22F, s.age * 0.5F, 0xFFFFFFFF));
+        float flick = 0.7F + 0.3F * Mth.sin(s.age * 5.1F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.2F, 0, 0.3F * flick, 0, FxDraw.col(0xFFB347, 0.9F)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            int n = Math.min(s.trail.size(), 9);
+            for (int i = 1; i < n; i++) {
+                Vector3f h = s.trail.get(i);
+                float k = i / (float) n;
+                frame4(b, p, cam, h.x, h.y + 0.1F * k, h.z, 0.12F + 0.25F * k, (i + s.seed) % 4, i * 1.3F, FxDraw.colA(0xFFFFFF, 0.6F * (1.0F - k)));
+            }
+        });
+    }
+
+    /** Cercle de visee : s'allume, se resserre et clignote de plus en plus vite jusqu'a l'impact. */
+    private static void target(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), u = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t > d + 1) return;
+        float in = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), blink = 0.65F + 0.35F * Mth.sin(t * (0.6F + u * 2.2F));
+        float r = s.radius * (1.25F - 0.25F * u);
+        out.submitCustomGeometry(ps, FxDraw.additive(CIBLE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.05F, FxDraw.col(0xFFFFFF, in * blink));
+            FxDraw.ground(b, p, 0, 0.055F, 0, s.radius * u, 0, FxDraw.col(0xFF6A2A, 0.5F * in * u));
+        });
+    }
+
+    /** Explosion : boule de feu (4 images), eclair blanc, fumee qui monte et s'etale, brulure qui reste au sol. */
+    private static void blast(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(BRULURE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * 0.9F, s.yaw * Mth.DEG_TO_RAD, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+        if (t < 9) out.submitCustomGeometry(ps, FxDraw.additive(EXPLOSION), (p, b) -> {
+            float sz = s.radius * (0.55F + 0.12F * t);
+            frame4(b, p, cam, 0, 0.6F + 0.06F * t, 0, sz, (int) (t / 2.2F), s.seed, FxDraw.col(0xFFFFFF, 1.0F));
+            frame4(b, p, cam, 0.4F, 0.3F, 0.2F, sz * 0.6F, (int) (t / 2.2F), s.seed + 2, FxDraw.col(0xFFFFFF, 0.8F));
+            frame4(b, p, cam, -0.4F, 0.35F, -0.2F, sz * 0.55F, (int) (t / 2.0F), s.seed + 4, FxDraw.col(0xFFFFFF, 0.8F));
+        });
+        if (t < 4) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0.6F, 0, s.radius * 1.6F, 0, FxDraw.col(0xFFF0C8, 0.8F * (1.0F - t / 4.0F)));
+            FxDraw.ground(b, p, 0, 0.06F, 0, s.radius * 1.5F, 0, FxDraw.col(0xFF8A30, 0.6F * (1.0F - t / 4.0F)));
+        });
+        if (t < 5) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.4F + 0.35F * t), 0, FxDraw.col(0xFFD8A0, 0.6F * (1.0F - t / 5.0F))));
+        Random rnd = new Random(s.seed * 23L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 9; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, sp = 0.02F + rnd.nextFloat() * 0.03F, rise = 0.03F + rnd.nextFloat() * 0.03F;
+                float dl = 2 + rnd.nextFloat() * 4;
+                float u = t - dl;
+                if (u <= 0) continue;
+                float a = Mth.clamp(u / 4.0F, 0.0F, 1.0F) * Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+                float r = sp * u * 8, y = 0.5F + rise * u * 6;
+                frame4(b, p, cam, Mth.cos(ang) * r, Math.min(y, 2.6F), Mth.sin(ang) * r, 0.45F + 0.02F * u, i % 4, ang + u * 0.02F,
+                        FxDraw.colA(0xFFFFFF, 0.6F * a));
+            }
+        });
+    }
+
+    /** Flamme de bouche : eclair orange tourne vers l'avant-haut et bouffee de fumee. */
+    private static void muzzle(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age;
+        if (t < 3) out.submitCustomGeometry(ps, FxDraw.additive(EXPLOSION), (p, b) ->
+                frame4(b, p, cam, 0, 0.15F, 0, 0.55F * (1.0F + t * 0.3F), (int) t, s.seed, FxDraw.col(0xFFFFFF, 1.0F - t / 3.0F)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 4; i++) {
+                float u = Mth.clamp((t - i * 0.7F) / 10.0F, 0.0F, 1.0F);
+                if (u <= 0) continue;
+                frame4(b, p, cam, (i - 1.5F) * 0.12F, 0.2F + u * 0.9F, 0, 0.22F + 0.28F * u, (i + s.seed) % 4, i + u, FxDraw.colA(0xFFFFFF, 0.45F * (1.0F - u)));
+            }
+        });
+    }
+
+    /** Fauche du boutefeu : arc de feu horizontal devant lui, flammeches qui s'en detachent. */
+    private static void fireSwing(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 3.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) -> {
+            int n = 10;
+            for (int i = 0; i < n; i++) {
+                float a0 = -1.1F + 2.2F * i / n, a1 = -1.1F + 2.2F * (i + 1) / n;
+                if ((i + 1) / (float) n > sweep) break;
+                float r0 = s.radius * 0.45F, r1 = s.radius;
+                Vector3f p0 = new Vector3f(fwd).mul(Mth.cos(a0)).add(new Vector3f(right).mul(Mth.sin(a0)));
+                Vector3f p1 = new Vector3f(fwd).mul(Mth.cos(a1)).add(new Vector3f(right).mul(Mth.sin(a1)));
+                float y = 0.75F;
+                FxDraw.quad(b, p, new Vector3f(p0).mul(r0).add(0, y, 0), new Vector3f(p1).mul(r0).add(0, y, 0), new Vector3f(p1).mul(r1).add(0, y + 0.15F, 0),
+                        new Vector3f(p0).mul(r1).add(0, y + 0.15F, 0), i / (float) n, 0, (i + 1) / (float) n, 1, FxDraw.col(0xFF9A3A, 0.9F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(EXPLOSION), (p, b) -> {
+            Random rnd = new Random(s.seed * 29L);
+            for (int i = 0; i < 6; i++) {
+                float a = -1.1F + 2.2F * rnd.nextFloat();
+                if ((a + 1.1F) / 2.2F > sweep) continue;
+                float r = s.radius * (0.6F + 0.4F * rnd.nextFloat());
+                frame4(b, p, cam, (fwd.x * Mth.cos(a) + right.x * Mth.sin(a)) * r, 0.8F + 0.05F * t, (fwd.z * Mth.cos(a) + right.z * Mth.sin(a)) * r,
+                        0.25F, 2 + (i % 2), a, FxDraw.col(0xFFFFFF, 0.8F * fade));
+            }
+        });
     }
 }

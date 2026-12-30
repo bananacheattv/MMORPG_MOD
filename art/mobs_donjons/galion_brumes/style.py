@@ -182,3 +182,41 @@ PATTE = Mat(P_PATTE, level=0.55, noise=0.18, scale=1.0, grad=0.35, up=0.25, rim=
 NACRE = Mat(P_NACRE, level=0.55, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.1)
 TONNEAU = Mat(P_TONNEAU, level=0.55, noise=0.2, scale=(1, 4), grad=0.3, up=0.15, rim=0.15, decos=[douelles, algues(3)])
 TONNEAU_FOND = Mat(P_TONNEAU, level=0.5, noise=0.2, scale=(1, 4), grad=0.2, up=0.1, rim=0.15, decos=[douelles, crane_peint])
+
+# ---------------------------------------------------------------------------------------------- Mortier
+P_SPECTRE = pal('#14262f', '#1f3a47', '#2f5465', '#447485', '#6297a6', '#8cbcc8', '#c0e2ea')
+P_CUIR = pal('#1d130c', '#2e1f14', '#43301f', '#5a422c', '#73573a', '#8c6d4b')
+P_FEU = pal('#5a1d06', '#a3410e', '#e07a1e', '#ffb347', '#ffe39a')
+
+
+def spectre(f):
+    """Chair de spectre : marbrures plus claires qui ondulent, comme de la brume prise dans la peau."""
+    r = f.rng
+    for _ in range(max(1, f.w // 3)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randint(2, 5)):
+            f.px(x, min(f.h - 1, y + k), P_SPECTRE[5])
+            x = max(0, min(f.w - 1, x + r.choice((-1, 0, 1))))
+
+
+def suie(f):
+    """Suie de poudre : taches noires."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 16)):
+        f.px(r.randrange(f.w), r.randrange(f.h), (24, 20, 18))
+
+
+def filets_brume(f):
+    """Brume : filets plus clairs qui descendent."""
+    r = f.rng
+    for x in range(f.w):
+        if r.random() < 0.4:
+            for y in range(r.randrange(f.h)):
+                f.px(x, y, P_BRUME[4])
+
+
+SPECTRE = Mat(P_SPECTRE, level=0.55, noise=0.15, scale=2.0, grad=0.3, up=0.2, down=-0.25, rim=0.15, decos=[spectre])
+CUIR = Mat(P_CUIR, level=0.5, noise=0.2, scale=1.5, grad=0.3, up=0.15, rim=0.1, decos=[suie, tatter(2, 4, 0.04)])
+BRONZE_SUIE = Mat(P_BRONZE, level=0.5, noise=0.25, scale=1.5, grad=0.3, up=0.2, rim=0.2, speck=0.06, decos=[suie])
+FEU = Mat(P_FEU, level=0.7, noise=0.25, scale=1.0, grad=0.3, glow=True)
+BRUME_FILETS = Mat(P_BRUME, level=0.45, noise=0.25, scale=1.5, grad=0.5, glow=True, decos=[filets_brume])

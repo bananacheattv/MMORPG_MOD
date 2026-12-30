@@ -316,6 +316,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Heavy Footsteps on a Squeaky Floor » par deleted_user_7146007 : https://freesound.org/people/deleted_user_7146007/sounds/383731/
 - « Heavy Footsteps on a Squeaky Floor » par deleted_user_7146007 : https://freesound.org/people/deleted_user_7146007/sounds/383731/
 - « Heavy Footsteps on a Squeaky Floor » par deleted_user_7146007 : https://freesound.org/people/deleted_user_7146007/sounds/383731/
+- « Wind Howl.wav » par Dentrabert : https://freesound.org/people/Dentrabert/sounds/673323/
 - « Pop sound » par deraj : https://freesound.org/people/deraj/sounds/202230/
 - « Oil Drum Soft Impact.wav » par DeVern : https://freesound.org/people/DeVern/sounds/524817/
 - « Wings flapping.mp3 » par DigPro120 : https://freesound.org/people/DigPro120/sounds/395242/
@@ -386,6 +387,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Hiking Boot Footsteps on Grass » par Fission9 : https://freesound.org/people/Fission9/sounds/521587/
 - « Tile Breaking » par Fission9 : https://freesound.org/people/Fission9/sounds/583310/
 - « Drop Coins 1 » par FlatHill : https://freesound.org/people/FlatHill/sounds/211447/
+- « Explosion.mp3 » par florianreichelt : https://freesound.org/people/florianreichelt/sounds/563010/
 - « mutliple bubbles bursting » par florianreichelt : https://freesound.org/people/florianreichelt/sounds/683100/
 - « mutliple bubbles bursting » par florianreichelt : https://freesound.org/people/florianreichelt/sounds/683100/
 - « Falling In Dirt.wav » par FocusBay : https://freesound.org/people/FocusBay/sounds/210867/
@@ -675,6 +677,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Boom with Rumble » par Qvantor : https://freesound.org/people/Qvantor/sounds/879263/
 - « Weapon Overheat Vent » par Qvantor : https://freesound.org/people/Qvantor/sounds/881270/
 - « Cork Pop » par Qvantor : https://freesound.org/people/Qvantor/sounds/882264/
+- « Bomb Falling Whistle » par Qvantor : https://freesound.org/people/Qvantor/sounds/882286/
 - « Stomach Gurgle 9 » par R1nkata : https://freesound.org/people/R1nkata/sounds/720820/
 - « chimpanzee2.wav » par Radio_fragola_gorizia : https://freesound.org/people/Radio_fragola_gorizia/sounds/400084/
 - « chimpanzee.wav » par Radio_fragola_gorizia : https://freesound.org/people/Radio_fragola_gorizia/sounds/400085/
@@ -731,6 +734,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « horse gallop 2.wav » par SAMAMM101 : https://freesound.org/people/SAMAMM101/sounds/328819/
 - « Croaky Breathing - Monster Dying » par SamsCollegeAccount : https://freesound.org/people/SamsCollegeAccount/sounds/722983/
 - « Monster Growl #2 » par SamsCollegeAccount : https://freesound.org/people/SamsCollegeAccount/sounds/722985/
+- « Cannon explosion sound 4 » par SamsterBirdies : https://freesound.org/people/SamsterBirdies/sounds/621003/
 - « scary shrieking monsters in a cave » par SamsterBirdies : https://freesound.org/people/SamsterBirdies/sounds/621004/
 - « TOLLING BELL » par SamuelGremaud : https://freesound.org/people/SamuelGremaud/sounds/454855/
 - « TOLLING BELL » par SamuelGremaud : https://freesound.org/people/SamuelGremaud/sounds/454855/
@@ -743,6 +747,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « daytripper__tollbell-2times » par sdroliasnick : https://freesound.org/people/sdroliasnick/sounds/731272/
 - « daytripper__tollbell-2times » par sdroliasnick : https://freesound.org/people/sdroliasnick/sounds/731272/
 - « Footsteps - Stone, Rock, Concrete, Cement » par SecureSubset : https://freesound.org/people/SecureSubset/sounds/813622/
+- « FUSE.wav » par Seidolon : https://freesound.org/people/Seidolon/sounds/372186/
 - « squeak.wav » par semccab : https://freesound.org/people/semccab/sounds/154381/
 - « crows (in cherry tree) » par Setuniman : https://freesound.org/people/Setuniman/sounds/528871/
 - « Small Knife Whoosh.wav » par Shamewap : https://freesound.org/people/Shamewap/sounds/389690/
@@ -805,6 +810,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « WetFootsteps.wav » par sqeeeek : https://freesound.org/people/sqeeeek/sounds/326543/
 - « wind_gust_short_sqeeeek.wav » par sqeeeek : https://freesound.org/people/sqeeeek/sounds/381853/
 - « Match Sizzle 01 » par squareal : https://freesound.org/people/squareal/sounds/237402/
+- « Match Sizzle 02 » par squareal : https://freesound.org/people/squareal/sounds/237407/
 - « iron whoosh » par squidge316 : https://freesound.org/people/squidge316/sounds/443466/
 - « ropes » par ssierra1202 : https://freesound.org/people/ssierra1202/sounds/391946/
 - « Work boots on wood floor » par Stefan021 : https://freesound.org/people/Stefan021/sounds/798871/
@@ -838,6 +844,8 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « House Cats - Hiss, Medium Perspective » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/874259/
 - « SFX_HOT_BALL_LAVA_SHORT » par tiagusilva37 : https://freesound.org/people/tiagusilva37/sounds/737659/
 - « Ice cracking » par timbreknight : https://freesound.org/people/timbreknight/sounds/342546/
+- « CreepyMoan.wav » par titsher : https://freesound.org/people/titsher/sounds/204962/
+- « Scary_Breath.wav » par titsher : https://freesound.org/people/titsher/sounds/204963/
 - « scary_moan2.wav » par titsher : https://freesound.org/people/titsher/sounds/204965/
 - « scary_moan2.wav » par titsher : https://freesound.org/people/titsher/sounds/204965/
 - « creepy moan.wav » par titsher : https://freesound.org/people/titsher/sounds/204966/

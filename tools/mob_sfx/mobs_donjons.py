@@ -1116,6 +1116,96 @@ def crabesque(rng):
     write(m, 'ambiance2', layer((0, bubbling(2, 1.0, -1.0), 0), (0.5, pop(2, -2.0), -6)), 'ambiance')
 
 
+
+def cannon(i=0, d=1.2, st=0.0):
+    sid, g, t = ((184651, 'gal_cannon', 0.0), (621003, 'gal_cannon_real', 0.0))[i]
+    return T(g, sid, t, d, st, 0.001, 0.5)                                   # vrai coup de canon
+
+
+def blast(i=0, d=1.5, st=0.0):
+    sid, g, t = ((563010, 'gal_cannon_real', 0.75), (372086, 'gal_explosion', 0.0), (132861, 'gal_explosion', 0.1))[i]
+    return T(g, sid, t, d, st, 0.002, 0.6)                                   # vraie explosion
+
+
+def bomb_whistle(d=1.25, st=0.0):
+    return T('mdj_galion_whistle', 882286, 2.0, d, st, 0.05, 0.03)           # vraie bombe qui siffle en tombant
+
+
+def fuse(i=0, d=0.8, st=0.0):
+    sid, t = ((237407, 0.0), (372186, 0.3), (237402, 0.2))[i]
+    return T('mdj_galion_fuse', sid, t, d, st, 0.01, 0.2)                    # vraie meche qui grésille
+
+
+def fire_whoosh(i=0, d=0.6, st=0.0):
+    sid, t = ((244926, 0.2), (530355, 0.0))[i]
+    return T('mdj_crypte_fireburst', sid, t, d, st, 0.005, 0.25)             # vraie flamme qui fouette l'air
+
+
+def match_burn(d=0.8, st=0.0):
+    return T('mdj_crypte_crackle', 437547, 0.0, d, st, 0.02, 0.25)           # vraies allumettes qui brulent
+
+
+def ghost(i=0, d=1.0, st=0.0):
+    sid, g, t = ((329519, 'gal_ghost', 0.0), (643741, 'gal_ghost', 0.0), (204962, 'gal_ghost', 0.8), (204966, 'mdj_crypte_moan', 0.0),
+                 (204965, 'gal_ghost', 0.0), (204963, 'gal_ghost', 0.8))[i]
+    return T(g, sid, t, d, st, 0.03, 0.4)                                    # vraie plainte de spectre
+
+
+def ghost_laugh(t=0.3, d=1.2, st=0.0):
+    return T('gal_man_growl', 840341, t, d, st, 0.02, 0.3)                    # vrai ricanement d'outre-tombe
+
+
+def wind(d=0.9, st=0.0):
+    return T('gal_wind_howl', 673323, 2.1, d, st, 0.1, 0.3)                  # vrai vent qui siffle
+
+
+def mortier(rng):
+    m = 'mortier'
+    # flotte (2) : la brume siffle sous lui
+    write(m, 'flotte1', layer((0, wind(0.9, -1.0), 0)), 'pas')
+    write(m, 'flotte2', layer((0, ghost(5, 0.9, 0.0), 0)), 'pas')
+
+    # meche (2)
+    write(m, 'meche1', layer((0, fuse(0, 0.8, 0.0), 0)), 'detail')
+    write(m, 'meche2', layer((0, fuse(1, 0.9, -1.0), 0)), 'detail')
+
+    # tir (3) : le mortier tonne
+    write(m, 'tir1', layer((0, cannon(0, 1.3, 0.0), 0), (0.0, blast(2, 0.8, 2.0), -8)), 'attaque')
+    write(m, 'tir2', layer((0, cannon(1, 1.3, 0.0), 0)), 'attaque')
+    write(m, 'tir3', layer((0, cannon(0, 1.3, -1.5), 0), (0.0, cannon(1, 0.8, 1.0), -6)), 'attaque')
+
+    # sifflement (2) : la bombe tombe
+    write(m, 'sifflement1', layer((0, bomb_whistle(1.25, 0.0), 0)), 'attaque')
+    write(m, 'sifflement2', layer((0, bomb_whistle(1.25, 1.0), 0)), 'attaque')
+
+    # explosion (3)
+    write(m, 'explosion1', layer((0, blast(0, 1.6, 0.0), 0)), 'attaque')
+    write(m, 'explosion2', layer((0, blast(1, 1.5, -1.0), 0), (0.0, cannon(1, 0.5, -2.0), -6)), 'attaque')
+    write(m, 'explosion3', layer((0, cannon(1, 1.4, -3.0), 0), (0.05, blast(2, 1.0, 0.0), -4)), 'attaque')
+
+    # fauche (2) : la meche ardente fend l'air
+    write(m, 'fauche1', layer((0, fire_whoosh(0, 0.6, 0.0), 0), (0.0, swish(0, 0.4, -2.0), -6)), 'attaque')
+    write(m, 'fauche2', layer((0, fire_whoosh(1, 0.6, -1.0), 0), (0.0, swish(1, 0.4, -3.0), -6)), 'attaque')
+
+    # brule
+    write(m, 'brule', layer((0, match_burn(0.8, 0.0), 0), (0.1, fuse(2, 0.6, 0.0), -5)), 'attaque')
+
+    # ricane (2)
+    write(m, 'ricane1', layer((0, ghost_laugh(0.3, 1.2, 1.0), 0)), 'voix')
+    write(m, 'ricane2', layer((0, ghost_laugh(1.5, 1.0, 1.5), 0)), 'voix')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, ghost(0, 0.8, 1.0), 0)), 'voix')
+    write(m, 'cri2', layer((0, ghost(1, 0.8, 0.5), 0)), 'voix')
+
+    # mort : long gemissement qui s'eteint dans le vent
+    write(m, 'mort', layer((0, glide(ghost(2, 1.8, 0.0), 1.0, 0.85), 0), (0.5, wind(1.4, -1.0), -6)), 'mort')
+
+    # ambiance (2)
+    write(m, 'ambiance1', layer((0, ghost(3, 1.4, 0.0), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, ghost(4, 1.5, 0.0), 0), (0.4, fuse(0, 0.5, 0.0), -10)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
-        'noyeur': noyeur, 'crabesque': crabesque}
+        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier}

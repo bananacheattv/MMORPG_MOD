@@ -240,6 +240,8 @@ QUERIES = {
     'mdj_galion_insect': ('insect clicking', 5, 5),
     'mdj_galion_crabwalk': ('crab walking', 5, 8), 'mdj_galion_lobster': ('lobster', 5, 6), 'mdj_galion_woodroll': ('wooden barrel', 5, 8),
     'mdj_galion_snap': ('snap', 5, 2),
+    # Galion des Brumes : Mortier (canonnier spectral)
+    'mdj_galion_whistle': ('falling bomb whistle', 5, 6), 'mdj_galion_fuse': ('fuse burning', 5, 6),
 }
 
 

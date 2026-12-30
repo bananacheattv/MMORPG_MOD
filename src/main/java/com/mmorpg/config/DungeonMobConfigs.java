@@ -107,5 +107,9 @@ public final class DungeonMobConfigs {
         MobConfig cra = mob(m, "crabesque", "Crabesque", 15, Role.SPECIAL, 0.2);
         drop(cra, "piece_or", 0.9, 2, 8);
         drop(cra, "corail_ancien", 0.12, 1, 1);
+
+        MobConfig mor = mob(m, "mortier", "Mortier", 15, Role.LANCEUR, 0.2);
+        drop(mor, "piece_or", 0.85, 2, 7);
+        drop(mor, "pierre_amelioration", 0.07, 1, 1);
     }
 }
