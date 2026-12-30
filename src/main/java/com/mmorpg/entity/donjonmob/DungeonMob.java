@@ -403,7 +403,7 @@ public abstract class DungeonMob extends RpgMonster {
             clientDeathTick();
         } else if (this.deathTime >= deathTicks() && !this.isRemoved()) {
             if (this.level() instanceof ServerLevel level) dissolve(level);
-            this.level().broadcastEntityEvent(this, (byte) 60);
+            // pas de fumee blanche vanilla (evenement 60) : chaque mob se dissipe a sa facon
             this.remove(RemovalReason.KILLED);
         }
     }

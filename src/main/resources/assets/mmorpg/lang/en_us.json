@@ -1891,5 +1891,20 @@
   "subtitles.mmorpg.sporgeon.spores": "A wave of spores",
   "subtitles.mmorpg.sporgeon.cri": "The Sporebrute growls in pain",
   "subtitles.mmorpg.sporgeon.mort": "The Sporebrute collapses",
-  "subtitles.mmorpg.sporgeon.ambiance": "The Sporebrute puffs spores"
+  "subtitles.mmorpg.sporgeon.ambiance": "The Sporebrute puffs spores",
+  "entity.mmorpg.truffard": "Truffle Boar",
+  "item.mmorpg.truffard_spawn_egg": "Truffle Boar Spawn Egg",
+  "subtitles.mmorpg.truffard.pas": "Hooves trot",
+  "subtitles.mmorpg.truffard.grogne": "The Truffle Boar grunts",
+  "subtitles.mmorpg.truffard.renifle": "The Truffle Boar sniffs",
+  "subtitles.mmorpg.truffard.boutoir": "A tusk strike",
+  "subtitles.mmorpg.truffard.touche": "Tusks gore",
+  "subtitles.mmorpg.truffard.fouille": "The Truffle Boar roots in the dirt",
+  "subtitles.mmorpg.truffard.lance": "Truffles fly",
+  "subtitles.mmorpg.truffard.creve": "A truffle bursts",
+  "subtitles.mmorpg.truffard.herisse": "The Truffle Boar bristles",
+  "subtitles.mmorpg.truffard.soies": "Bristles whistle out",
+  "subtitles.mmorpg.truffard.cri": "The Truffle Boar squeals",
+  "subtitles.mmorpg.truffard.mort": "The Truffle Boar collapses",
+  "subtitles.mmorpg.truffard.ambiance": "The Truffle Boar snuffles"
 }

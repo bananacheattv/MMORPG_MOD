@@ -40,6 +40,30 @@ public final class GrotteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_DEATH = sound("sporgeon.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_AMBIENT = sound("sporgeon.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Truffard
+    public static final DeferredHolder<EntityType<?>, EntityType<TruffardEntity>> TRUFFARD = mob("truffard", TruffardEntity::new, 1.3F, 1.15F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 90)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.ARMOR, 4)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_STEP = sound("truffard.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_GRUNT = sound("truffard.grogne");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_SNIFF = sound("truffard.renifle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_GORE = sound("truffard.boutoir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_HIT = sound("truffard.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_DIG = sound("truffard.fouille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_THROW = sound("truffard.lance");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_BURST = sound("truffard.creve");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_BRISTLE = sound("truffard.herisse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_QUILLS = sound("truffard.soies");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_HURT = sound("truffard.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_DEATH = sound("truffard.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_AMBIENT = sound("truffard.ambiance");
+
     private GrotteMobs() {
     }
 

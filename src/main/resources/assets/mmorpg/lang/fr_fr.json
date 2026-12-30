@@ -1891,5 +1891,20 @@
   "subtitles.mmorpg.sporgeon.spores": "Une onde de spores",
   "subtitles.mmorpg.sporgeon.cri": "Le Sporgeon gronde de douleur",
   "subtitles.mmorpg.sporgeon.mort": "Le Sporgeon s’écroule",
-  "subtitles.mmorpg.sporgeon.ambiance": "Le Sporgeon souffle des spores"
+  "subtitles.mmorpg.sporgeon.ambiance": "Le Sporgeon souffle des spores",
+  "entity.mmorpg.truffard": "Truffard",
+  "item.mmorpg.truffard_spawn_egg": "Œuf d'apparition de Truffard",
+  "subtitles.mmorpg.truffard.pas": "Des sabots trottent",
+  "subtitles.mmorpg.truffard.grogne": "Le Truffard grogne",
+  "subtitles.mmorpg.truffard.renifle": "Le Truffard renifle",
+  "subtitles.mmorpg.truffard.boutoir": "Un coup de défenses",
+  "subtitles.mmorpg.truffard.touche": "Les défenses déchirent",
+  "subtitles.mmorpg.truffard.fouille": "Le Truffard fouille la terre",
+  "subtitles.mmorpg.truffard.lance": "Des truffes volent",
+  "subtitles.mmorpg.truffard.creve": "Une truffe crève",
+  "subtitles.mmorpg.truffard.herisse": "Le Truffard se hérisse",
+  "subtitles.mmorpg.truffard.soies": "Des soies sifflent",
+  "subtitles.mmorpg.truffard.cri": "Le Truffard couine",
+  "subtitles.mmorpg.truffard.mort": "Le Truffard s’effondre",
+  "subtitles.mmorpg.truffard.ambiance": "Le Truffard fouine en grognant"
 }

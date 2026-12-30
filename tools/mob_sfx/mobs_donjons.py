@@ -1482,7 +1482,94 @@ def sporgeon(rng):
     write(m, 'ambiance1', layer((0, pant(2.1, 1.2, -1.0), 0), (0.3, puff(-2, 0.8), -10)), 'ambiance')
     write(m, 'ambiance2', layer((0, groan(0.9, -1.5), 0), (0.0, pant(0.2, 1.0, -1.5), -6)), 'ambiance')
 
+
+def pig(sid=233181, t=0.2, d=0.6, st=-1.5):
+    g = {233181: 'mdj_grotte_squeal', 620080: 'mdj_grotte_squeal', 233182: 'mdj_grotte_snort'}.get(sid, 'mdj_grotte_pig')
+    return T(g, sid, t, d, st, 0.01, 0.15)                                  # vrai cochon qui grogne
+
+
+def pig_scream(sid=365141, t=0.02, d=0.6, st=-1.0):
+    return T('mdj_grotte_scream', sid, t, d, st, 0.005, 0.2)                # vrai cochon qui crie
+
+
+def sniff(t=1.5, d=0.8, st=-1.0):
+    return T('mdj_grotte_sniff', 446826, t, d, st, 0.02, 0.15)              # vrai museau qui renifle
+
+
+def fork_dig(t=0.48, d=0.4, st=0.0):
+    return T('mdj_grotte_dig', 707538, t, d, st, 0.003, 0.12)               # vraie terre fouillee
+
+
+def shovel(d=0.6, st=0.0):
+    return T('mdj_grotte_dig', 849840, 0.0, d, st, 0.003, 0.15)             # vraie pelletee de terre
+
+
+def splat(sid=495117, t=0.0, d=0.5, st=0.0):
+    return T('mdj_grotte_splat', sid, t, d, st, 0.002, 0.15)                # vraie chose molle qui s'ecrase
+
+
+def bamboo(sid=850168, d=0.5, st=0.0):
+    return T('mdj_grotte_swish', sid, 0.0, d, st, 0.002, 0.15)              # vraie baguette qui fend l'air
+
+
+def rustle(t=0.66, d=0.6, st=0.0):
+    return T('mdj_grotte_rustle', 734230, t, d, st, 0.01, 0.2)              # vraies herbes seches froissees
+
+
+def truffard(rng):
+    m = 'truffard'
+    # pas (4) : sabots dans la terre molle (fenetres d'une vraie marche dans la boue)
+    for k, (t, st) in enumerate(((0.16, 2.0), (0.69, 1.0), (1.59, 2.5), (2.51, 1.5))):
+        write(m, f'pas{k + 1}', layer((0, T('mdj_grotte_mudstep', 488068, t, 0.36, st, 0.003, 0.12), 0)), 'pas')
+
+    # grogne (3) : vrais grognements de cochon, un peu plus graves
+    write(m, 'grogne1', layer((0, pig(233169, 0.4, 0.55, -1.5), 0)), 'voix')
+    write(m, 'grogne2', layer((0, pig(233170, 0.4, 0.6, -2.0), 0)), 'voix')
+    write(m, 'grogne3', layer((0, pig(442907, 0.0, 0.38, -2.0), 0), (0.2, pig(233182, 0.4, 0.5, -1.5), -4)), 'voix')
+
+    # renifle (2) : il flaire la terre en ronflant
+    write(m, 'renifle1', layer((0, pig(233181, 0.2, 0.8, -1.5), 0), (0.1, sniff(1.5, 0.7, -1.0), -14)), 'voix')
+    write(m, 'renifle2', layer((0, pig(233181, 2.1, 0.75, -1.5), 0)), 'voix')
+
+    # boutoir (2) : la hure fend l'air vers le haut, un grognement sec
+    write(m, 'boutoir1', layer((0, bamboo(877976, 0.5, -3.0), 0), (0.0, pig(473519, 0.1, 0.4, -1.5), -5)), 'attaque')
+    write(m, 'boutoir2', layer((0, bamboo(850167, 0.5, -4.0), 0), (0.0, pig(442907, 0.0, 0.35, -1.0), -6)), 'attaque')
+
+    # touche (2) : les defenses cognent dans le corps
+    write(m, 'touche1', layer((0, body_fall(0.0, 0.45, 0.5), 0), (0.0, dirt_hit(0.27, 0.3, 1.0), -6)), 'attaque')
+    write(m, 'touche2', layer((0, body_fall(0.0, 0.45, -0.5), 0), (0.0, dirt_hit(0.71, 0.3, 0.0), -7)), 'attaque')
+
+    # fouille (2) : coups de groin dans la terre
+    write(m, 'fouille1', layer((0, fork_dig(0.48, 0.35, 0.0), 0), (0.0, pig(233181, 1.9, 0.3, -1.0), -8)), 'attaque')
+    write(m, 'fouille2', layer((0, fork_dig(1.86, 0.35, -0.5), 0), (0.0, pig(233182, 0.4, 0.3, -1.5), -9)), 'attaque')
+
+    # lance : la tete se releve, la terre et les truffes volent
+    write(m, 'lance', layer((0, shovel(0.6, 0.0), 0), (0.0, pig(620080, 1.2, 0.5, -1.5), -5), (0.05, bamboo(850165, 0.5, -2.0), -9)), 'attaque')
+
+    # creve (3) : la truffe s'ecrase et crache son nuage
+    write(m, 'creve1', layer((0, splat(495117, 0.0, 0.5, -1.0), 0), (0.03, puff(-2, 0.7), -5)), 'attaque')
+    write(m, 'creve2', layer((0, splat(515620, 0.0, 0.5, -1.0), 0), (0.03, puff(-3, 0.8, 442873), -6)), 'attaque')
+    write(m, 'creve3', layer((0, splat(719131, 0.0, 0.5, -0.5), 0), (0.02, hiss(0.7, -3), -7)), 'attaque')
+
+    # herisse : la crete se dresse dans un froissement, il gronde
+    write(m, 'herisse', layer((0, rustle(0.66, 0.8, -1.0), 0), (0.0, pig(620080, 0.8, 0.8, -2.0), -3)), 'attaque')
+
+    # soies : la crete se vide, les soies sifflent en eventail
+    write(m, 'soies', layer((0, rustle(1.18, 0.6, 1.0), 0), (0.03, bamboo(850168, 0.6, 1.0), -2), (0.09, bamboo(850166, 0.4, 2.5), -6)), 'attaque')
+
+    # cri (2) : il couine de douleur
+    write(m, 'cri1', layer((0, pig_scream(365141, 0.02, 0.55, -1.0), 0)), 'voix')
+    write(m, 'cri2', layer((0, pig_scream(233153, 0.05, 0.6, -1.5), 0)), 'voix')
+
+    # mort : long cri qui retombe, il tombe sur le flanc
+    write(m, 'mort', layer((0, glide(pig_scream(365141, 0.02, 0.85, -1.0), 1.0, 0.9), 0), (0.65, pig(620080, 1.2, 0.8, -2.5), -6),
+                           (0.9, body_fall(0.0, 0.8, -1.0), -3)), 'mort')
+
+    # ambiance (2) : il fouine en grognant
+    write(m, 'ambiance1', layer((0, pig(620080, 1.6, 1.0, -1.5), 0), (0.2, sniff(1.5, 0.6, -1.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, pig(233181, 2.2, 0.6, -1.5), 0), (0.5, pig(536746, 0.5, 0.6, -2.0), -4)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
-        'sporgeon': sporgeon}
+        'sporgeon': sporgeon, 'truffard': truffard}

@@ -6,9 +6,12 @@ import com.mmorpg.client.model.donjonmob.DungeonMobModel;
 import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
+import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.grotte.GrotteMobs;
 import com.mmorpg.entity.donjonmob.grotte.SporgeonAnims;
 import com.mmorpg.entity.donjonmob.grotte.SporgeonEntity;
+import com.mmorpg.entity.donjonmob.grotte.TruffardAnims;
+import com.mmorpg.entity.donjonmob.grotte.TruffardEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -23,7 +26,8 @@ import java.util.Random;
 /** Client des mobs de la Grotte Mycelienne : rendus, couches de modele et peintres des tirs et des zones. */
 public final class GrotteMobsClient {
     private static final Identifier FISSURES = tex("fissures_sol"), FISSURES_LUEUR = tex("fissures_lueur"), SPORES = tex("spores"),
-            POUSSIERE = tex("poussiere"), POUSSES = tex("pousses"), ONDE = tex("onde_spores"), ECLAT = tex("eclat");
+            POUSSIERE = tex("poussiere"), POUSSES = tex("pousses"), ONDE = tex("onde_spores"), ECLAT = tex("eclat"),
+            ARC_DEFENSE = tex("arc_defense"), TRUFFE = tex("truffe"), PUANTEUR = tex("puanteur"), SOIE = tex("soie"), MOTTES = tex("mottes");
 
     private GrotteMobsClient() {
     }
@@ -43,10 +47,21 @@ public final class GrotteMobsClient {
         MobFxStyles.hazard(SporgeonEntity.STYLE_CHOC, GrotteMobsClient::ramFlash);
         MobFxStyles.hazard(SporgeonEntity.STYLE_ONDE, GrotteMobsClient::sporeWave);
         MobFxStyles.hazard(SporgeonEntity.STYLE_NUAGE, GrotteMobsClient::sporeCloud);
+        event.registerEntityRenderer(GrotteMobs.TRUFFARD.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(TruffardModel.LAYER), TruffardModel.animations(), TruffardAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "truffard", TruffardAnims.COUNT, 0.6F, TruffardEntity.RENDER_SCALE));
+        MobFxStyles.hazard(TruffardEntity.STYLE_BOUTOIR, GrotteMobsClient::tuskArc);
+        MobFxStyles.hazard(TruffardEntity.STYLE_MOTTES, GrotteMobsClient::dirtClods);
+        MobFxStyles.shot(TruffardEntity.STYLE_TRUFFE, GrotteMobsClient::truffle);
+        MobFxStyles.hazard(TruffardEntity.STYLE_PUANTEUR, GrotteMobsClient::stinkCloud);
+        MobFxStyles.shot(TruffardEntity.STYLE_SOIE, GrotteMobsClient::quill);
+        MobFxStyles.hazard(TruffardEntity.STYLE_HERISSE, GrotteMobsClient::bristleBurst);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(SporgeonModel.LAYER, SporgeonModel::createBodyLayer);
+        event.registerLayerDefinition(TruffardModel.LAYER, TruffardModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -216,5 +231,117 @@ public final class GrotteMobsClient {
                 frame4(b, p, cam, Mth.cos(a) * r, 0.2F, Mth.sin(a) * r, 0.6F + 0.05F * u, i % 4, a, FxDraw.colA(0xFFFFFF, 0.7F * (1.0F - u / 14.0F)));
             }
         });
+    }
+
+
+    // ------------------------------------------------------------------------------------------ peintres : Truffard
+
+    /** Bande entre a et b, tournee vers la camera (u le long de a -> b). */
+    static void strip(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, Vector3f a, Vector3f c, float w, float u0, float u1, int col) {
+        Vector3f view = cam.transform(new Vector3f(0, 0, 1));
+        Vector3f side = new Vector3f(c).sub(a).cross(view);
+        if (side.lengthSquared() < 1e-6F) side.set(0, 1, 0);
+        side.normalize(w);
+        FxDraw.quad(b, p, new Vector3f(a).sub(side), new Vector3f(c).sub(side), new Vector3f(c).add(side), new Vector3f(a).add(side), u0, 0, u1, 1, col);
+    }
+
+    /** Coup de defenses : croissant ivoire qui monte du sol devant lui, un peu incline du cote du coup. */
+    private static void tuskArc(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 2.5F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        float tilt = s.delay == 0 ? 0.35F : -0.35F;
+        Vector3f c = new Vector3f(fwd).mul(-0.35F).add(0, -0.2F, 0);
+        Vector3f e1 = new Vector3f(fwd), e2 = new Vector3f(0, 1, 0).add(new Vector3f(right).mul(tilt)).normalize();
+        float a0 = -0.6F, a1 = 1.9F, end = a0 + (a1 - a0) * sweep;
+        out.submitCustomGeometry(ps, FxDraw.additive(ARC_DEFENSE), (p, b) -> {
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.55F, s.radius, a0, end, 12, FxDraw.col(0xFFFFFF, fade));
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.6F, s.radius * 0.95F, a0, end, 12, FxDraw.col(GrotteMobs.SPORE, 0.35F * fade));
+        });
+    }
+
+    /** Terre fouie : mottes qui sautent du groin et retombent, bouffee de poussiere. */
+    private static void dirtClods(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD, fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MOTTES), (p, b) -> {
+            Random rnd = new Random(s.seed * 61L);
+            for (int i = 0; i < 9; i++) {
+                float a = (rnd.nextFloat() - 0.5F) * 2.4F, sp = 0.05F + rnd.nextFloat() * 0.07F, vy = 0.16F + rnd.nextFloat() * 0.14F;
+                float dx = fx * Mth.cos(a) - fz * Mth.sin(a), dz = fz * Mth.cos(a) + fx * Mth.sin(a);
+                float y = vy * t - 0.03F * t * t;
+                if (y < -0.05F) continue;
+                frame4(b, p, cam, -dx * sp * t, y, -dz * sp * t, 0.14F + rnd.nextFloat() * 0.1F, i % 4, t * 0.4F + i, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) ->
+                frame4(b, p, cam, 0, 0.15F + 0.02F * t, 0, 0.5F + 0.05F * t, s.seed & 3, s.seed, FxDraw.colA(0xFFFFFF, 0.7F * k * k)));
+    }
+
+    /** Truffe en vol : boule noire qui tourne, fine traine de terre et de spores. */
+    private static void truffle(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(TRUFFE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F, s.age * 0.45F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.translucent(POUSSIERE), (p, b) -> {
+            int n = Math.min(s.trail.size(), 7);
+            for (int i = 1; i < n; i++) {
+                Vector3f q = s.trail.get(i);
+                frame4(b, p, cam, q.x, q.y, q.z, 0.18F + 0.04F * i, i % 4, i * 1.3F, FxDraw.colA(0xFFFFFF, 0.5F * (1.0F - i / (float) n)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) ->
+                frame4(b, p, cam, 0, 0, 0, 0.45F, (int) (s.age / 3) & 3, s.age * 0.2F, FxDraw.col(0xFFFFFF, 0.35F)));
+    }
+
+    /** Nuage puant : ombre qui grandit la ou la truffe va tomber, puis bouffees brun-vert epaisses qui roulent et s'eteignent. */
+    private static void stinkCloud(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay;
+        if (t < d + 1) {
+            float k = Mth.clamp(t / d, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.translucent(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, 0.3F + 0.5F * k, 0, FxDraw.colA(0x000000, 0.45F * k)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (1.2F - 0.2F * k), t * 0.08F, FxDraw.col(GrotteMobs.SPORE_SOMBRE, 0.5F * k)));
+            return;
+        }
+        float u = t - d, rise = FxDraw.ease(Mth.clamp(u / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F), k = rise * fade;
+        out.submitCustomGeometry(ps, FxDraw.translucent(PUANTEUR), (p, b) -> {
+            Random rnd = new Random(s.seed * 67L);
+            for (int i = 0; i < 9; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + u * 0.01F * (i % 2 == 0 ? 1 : -1), r = s.radius * Mth.sqrt(rnd.nextFloat()) * 0.8F * (0.4F + 0.6F * rise);
+                float y = 0.25F + rnd.nextFloat() * 0.6F * rise + 0.05F * Mth.sin(u * 0.1F + i);
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.8F + 0.5F * rnd.nextFloat(), i % 4, rnd.nextFloat() * 6 + u * 0.015F,
+                        FxDraw.colA(0xFFFFFF, 0.7F * k));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(SPORES), (p, b) -> {
+            Random rnd = new Random(s.seed * 71L);
+            for (int i = 0; i < 5; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * 0.7F * rnd.nextFloat();
+                frame4(b, p, cam, Mth.cos(a) * r, 0.4F + 0.5F * rnd.nextFloat(), Mth.sin(a) * r, 0.6F, i % 4, u * 0.03F + i, FxDraw.col(0xFFFFFF, 0.3F * k));
+            }
+        });
+        if (u < 6) out.submitCustomGeometry(ps, FxDraw.translucent(MOTTES), (p, b) -> {
+            for (int i = 0; i < 7; i++) {
+                float a = i / 7.0F * Mth.TWO_PI + s.seed, y = 0.22F * u - 0.035F * u * u;
+                if (y > -0.05F) frame4(b, p, cam, Mth.cos(a) * 0.09F * u, y + 0.1F, Mth.sin(a) * 0.09F * u, 0.14F, i % 4, u * 0.5F + i, 0xFFFFFFFF);
+            }
+        });
+    }
+
+    /** Soie de mycelium en vol : aiguille pale a pointe verte, alignee sur sa trajectoire. */
+    private static void quill(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        Vector3f tip = new Vector3f(s.dir).mul(0.35F), tail = new Vector3f(s.dir).mul(-0.75F);
+        out.submitCustomGeometry(ps, FxDraw.additive(SOIE), (p, b) -> strip(b, p, cam, tail, tip, 0.12F, 0, 1, FxDraw.col(0xFFFFFF, 1.0F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, tip.x, tip.y, tip.z, 0.25F, 0, FxDraw.col(GrotteMobs.SPORE, 0.6F)));
+    }
+
+    /** Herissement : eclair de la crete qui se vide, anneau pale qui file au ras du sol. */
+    private static void bristleBurst(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(1.0F - t / s.life, 0.0F, 1.0F), g = FxDraw.ease(Mth.clamp(t / s.life, 0.0F, 1.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.5F, 0, 0.6F + s.radius * 2.2F * g, s.seed, FxDraw.col(GrotteMobs.MYCELIUM, 0.6F * k));
+            FxDraw.ground(b, p, 0, 0.1F, 0, 0.4F + s.radius * 1.6F * g, -s.seed, FxDraw.col(GrotteMobs.SPORE, 0.5F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECLAT), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.95F, 0, 1.0F + 0.8F * g, s.seed, FxDraw.col(0xFFFFFF, 0.8F * k)));
     }
 }
