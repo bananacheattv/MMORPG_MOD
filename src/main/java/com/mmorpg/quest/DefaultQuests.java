@@ -139,8 +139,8 @@ public final class DefaultQuests {
         open(tq(m, "ferme", "marchand", "Les marchands", "Les marchands achètent le butin et vendent des fournitures.",
                 "Parle à un marchand : tu peux y vendre ton butin et acheter des potions, des graines et des outils.",
                 "Garde ton or : la banque et l'hôtel des ventes en ont aussi besoin.", 100, 30), "ShopScreen", "Parler à un marchand");
-        open(tq(m, "marchand", "banque", "La banque", "La banque garde votre or et vos objets en sécurité.",
-                "Passe à la banque d'Aeloria : tu y déposes ton or et tes objets, à l'abri des pertes en expédition.",
+        open(tq(m, "marchand", "banque", "La banque", "La banque garde votre or en sécurité.",
+                "Passe à la banque d'Aeloria : tu y déposes ton or, à l'abri des pertes en expédition.",
                 "Ta banque est partagée entre tous les serveurs du royaume.", 100, 10), "BankScreen", "Ouvrir la banque");
         open(tq(m, "banque", "hdv", "L'hôtel des ventes", "L'hôtel des ventes permet d'acheter et de vendre aux autres joueurs.",
                 "À l'hôtel des ventes, tu mets tes objets en vente aux autres joueurs et tu achètes les leurs. Va le visiter !",
