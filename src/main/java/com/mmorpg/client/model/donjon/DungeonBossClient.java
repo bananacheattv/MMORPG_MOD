@@ -73,6 +73,11 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
                 "thalassar", com.mmorpg.entity.donjon.ThalassarAnims.COUNT, com.mmorpg.entity.donjon.ThalassarEntity.RENDER_SCALE, 2.0F, 72,
                 com.mmorpg.entity.donjon.ThalassarEntity.CYAN));
+        event.registerEntityRenderer(DungeonBossRegistry.PALIMPSESTE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(PalimpsesteModel.LAYER), PalimpsesteModel.animations(), com.mmorpg.entity.donjon.PalimpsesteAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "palimpseste", com.mmorpg.entity.donjon.PalimpsesteAnims.COUNT, com.mmorpg.entity.donjon.PalimpsesteEntity.RENDER_SCALE, 1.8F, 72,
+                com.mmorpg.entity.donjon.PalimpsesteEntity.ARCANE));
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_DOUBLE.get(), DungeonWeakPointRenderer::ysoldeDouble);
         event.registerEntityRenderer(DungeonBossRegistry.YSOLDE.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(YsoldeModel.LAYER), YsoldeModel.animations(), com.mmorpg.entity.donjon.YsoldeAnims.LENGTH_TICKS,
@@ -112,6 +117,7 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(AlchimereModel.LAYER, AlchimereModel::createBodyLayer);
         event.registerLayerDefinition(SceauJadeModel.LAYER, SceauJadeModel::createBodyLayer);
         event.registerLayerDefinition(ThalassarModel.LAYER, ThalassarModel::createBodyLayer);
+        event.registerLayerDefinition(PalimpsesteModel.LAYER, PalimpsesteModel::createBodyLayer);
         event.registerLayerDefinition(BulleAbysseModel.LAYER, BulleAbysseModel::createBodyLayer);
     }
 

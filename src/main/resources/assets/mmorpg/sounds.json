@@ -8504,6 +8504,210 @@
       }
     ]
   },
+  "palimpseste.eveil": {
+    "subtitle": "subtitles.mmorpg.palimpseste.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/eveil"
+      }
+    ]
+  },
+  "palimpseste.cri": {
+    "subtitle": "subtitles.mmorpg.palimpseste.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/cri1"
+      },
+      {
+        "name": "mmorpg:palimpseste/cri2"
+      }
+    ]
+  },
+  "palimpseste.rugissement": {
+    "subtitle": "subtitles.mmorpg.palimpseste.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/rugissement1"
+      },
+      {
+        "name": "mmorpg:palimpseste/rugissement2"
+      }
+    ]
+  },
+  "palimpseste.murmure": {
+    "subtitle": "subtitles.mmorpg.palimpseste.murmure",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/murmure"
+      }
+    ]
+  },
+  "palimpseste.claque": {
+    "subtitle": "subtitles.mmorpg.palimpseste.claque",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/claque"
+      }
+    ]
+  },
+  "palimpseste.pages": {
+    "subtitle": "subtitles.mmorpg.palimpseste.pages",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/pages"
+      }
+    ]
+  },
+  "palimpseste.page": {
+    "subtitle": "subtitles.mmorpg.palimpseste.page",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/page1"
+      },
+      {
+        "name": "mmorpg:palimpseste/page2"
+      },
+      {
+        "name": "mmorpg:palimpseste/page3"
+      }
+    ]
+  },
+  "palimpseste.encre": {
+    "subtitle": "subtitles.mmorpg.palimpseste.encre",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/encre"
+      }
+    ]
+  },
+  "palimpseste.runes": {
+    "subtitle": "subtitles.mmorpg.palimpseste.runes",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/runes"
+      }
+    ]
+  },
+  "palimpseste.rune": {
+    "subtitle": "subtitles.mmorpg.palimpseste.rune",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/rune1"
+      },
+      {
+        "name": "mmorpg:palimpseste/rune2"
+      },
+      {
+        "name": "mmorpg:palimpseste/rune3"
+      }
+    ]
+  },
+  "palimpseste.rayonnages": {
+    "subtitle": "subtitles.mmorpg.palimpseste.rayonnages",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/rayonnages"
+      }
+    ]
+  },
+  "palimpseste.livre": {
+    "subtitle": "subtitles.mmorpg.palimpseste.livre",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/livre1"
+      },
+      {
+        "name": "mmorpg:palimpseste/livre2"
+      },
+      {
+        "name": "mmorpg:palimpseste/livre3"
+      }
+    ]
+  },
+  "palimpseste.tempete": {
+    "subtitle": "subtitles.mmorpg.palimpseste.tempete",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/tempete"
+      }
+    ]
+  },
+  "palimpseste.enigme": {
+    "subtitle": "subtitles.mmorpg.palimpseste.enigme",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/enigme"
+      }
+    ]
+  },
+  "palimpseste.tic": {
+    "subtitle": "subtitles.mmorpg.palimpseste.tic",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/tic"
+      }
+    ]
+  },
+  "palimpseste.juste": {
+    "subtitle": "subtitles.mmorpg.palimpseste.juste",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/juste"
+      }
+    ]
+  },
+  "palimpseste.faux": {
+    "subtitle": "subtitles.mmorpg.palimpseste.faux",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/faux"
+      }
+    ]
+  },
+  "palimpseste.brise": {
+    "subtitle": "subtitles.mmorpg.palimpseste.brise",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/brise"
+      }
+    ]
+  },
+  "palimpseste.pas": {
+    "subtitle": "subtitles.mmorpg.palimpseste.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/pas1"
+      },
+      {
+        "name": "mmorpg:palimpseste/pas2"
+      },
+      {
+        "name": "mmorpg:palimpseste/pas3"
+      },
+      {
+        "name": "mmorpg:palimpseste/pas4"
+      }
+    ]
+  },
+  "palimpseste.mort": {
+    "subtitle": "subtitles.mmorpg.palimpseste.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/mort"
+      }
+    ]
+  },
+  "palimpseste.ambiance": {
+    "subtitle": "subtitles.mmorpg.palimpseste.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:palimpseste/ambiance1"
+      },
+      {
+        "name": "mmorpg:palimpseste/ambiance2"
+      }
+    ]
+  },
   "sporelin.flotte": {
     "subtitle": "subtitles.mmorpg.sporelin.flotte",
     "sounds": [

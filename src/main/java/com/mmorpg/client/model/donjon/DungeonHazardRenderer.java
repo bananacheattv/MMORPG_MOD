@@ -13,6 +13,7 @@ import com.mmorpg.entity.donjon.YsoldeEntity;
 import com.mmorpg.entity.donjon.JadeonEntity;
 import com.mmorpg.entity.donjon.AlchimereEntity;
 import com.mmorpg.entity.donjon.ThalassarEntity;
+import com.mmorpg.entity.donjon.PalimpsesteEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -64,6 +65,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             ALC_CIRCLE = tex("alchimere/cercle"), ALC_DOME = tex("alchimere/dome"), ALC_COAT = tex("alchimere/enduit");
     private static final Identifier THA_IMPACT = tex("thalassar/impact"), THA_SPOUT = tex("thalassar/trombe"), THA_SWIRL = tex("thalassar/tourbillon"),
             THA_TAIL = tex("thalassar/queue"), THA_CORAL = tex("thalassar/corail"), THA_WAVE = tex("thalassar/vague"), THA_ABYSS = tex("thalassar/abysse");
+    private static final Identifier PAL_SLAM = tex("palimpseste/claque"), PAL_PAGE = tex("palimpseste/page"), PAL_INK = tex("palimpseste/encre"),
+            PAL_RUNE = tex("palimpseste/rune"), PAL_BOOK = tex("palimpseste/livre"), PAL_STORM = tex("palimpseste/tempete");
+    private static final Identifier[] PAL_SIGILS = {tex("palimpseste/sceau_0"), tex("palimpseste/sceau_1"), tex("palimpseste/sceau_2"), tex("palimpseste/sceau_3")};
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -186,6 +190,17 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.THA_ABYSSE -> abyssVortex(s, ps, out);
             case DungeonHazardEntity.THA_ECLAT -> bubbleBurst(s, ps, out, camera.orientation);
             case DungeonHazardEntity.THA_RENVOI -> returnBlast(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_CLAQUE -> bookSlam(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_PAGES -> pageBlades(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_ENCRE -> inkPool(s, ps, out);
+            case DungeonHazardEntity.PAL_RUNE -> runeCircle(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_LIVRE -> fallingBook(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_TEMPETE -> pageStorm(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_SCEAU -> floorSigil(s, ps, out);
+            case DungeonHazardEntity.PAL_ENONCE -> riddleSigil(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_JUSTE -> rightReading(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_FAUX -> inkEruption(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.PAL_GRIMOIRE -> grimoireCircle(s, ps, out);
             default -> {
             }
         }
@@ -1793,5 +1808,229 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.5F + 1.3F * k), 0, FxDraw.col(ThalassarEntity.FOAM, 0.9F * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
                 FxDraw.cylinder(b, p, 0, 0, 0, r * (0.4F + 0.5F * k), 3.5F * fade, 24, t * 0.08F, FxDraw.col(ThalassarEntity.CYAN, 0.6F * fade)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Palimpseste
+
+    @FunctionalInterface
+    private interface PaperDraw {
+        void draw(PoseStack.Pose p, com.mojang.blaze3d.vertex.VertexConsumer b, boolean add);
+    }
+
+    /** Pages volantes : passe translucide (le parchemin et l'encre) puis passe additive legere (le parchemin reste clair la nuit). */
+    private static void paper(PoseStack ps, SubmitNodeCollector out, PaperDraw d) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(PAL_PAGE), (p, b) -> d.draw(p, b, false));
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_PAGE), (p, b) -> d.draw(p, b, true));
+    }
+
+    private static int pc(boolean add, float alpha) {
+        return add ? FxDraw.col(0xFFF4E0, 0.45F * Mth.clamp(alpha, 0.0F, 1.0F)) : FxDraw.colA(0xFFFFFF, Mth.clamp(alpha, 0.0F, 1.0F));
+    }
+
+    private static int sigil(State s) {
+        return Math.floorMod(Math.round(s.yaw / 90.0F), 4);
+    }
+
+    /** Claque : l'ombre du livre s'etend devant lui et clignote, puis l'onde arcane eclate, pages projetees en couronne. */
+    private void bookSlam(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius, warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.65F + 0.35F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.5F + 0.7F * warn), 0, FxDraw.colA(0x04040C, 0.6F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0,
+                    FxDraw.col(PalimpsesteEntity.ARCANE, (0.3F + 0.5F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 16.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_SLAM), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (0.9F + 0.5F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 1.6F * FxDraw.ease(k)), 0,
+                FxDraw.col(PalimpsesteEntity.PALE, 0.85F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.5F + 0.9F * k), 1.8F * flash, 28, t * 0.05F, FxDraw.col(PalimpsesteEntity.ARCANE, 0.7F * flash)));
+        paper(ps, out, (p, b, add) -> {
+            for (int i = 0; i < 8; i++) {
+                float a = i * Mth.TWO_PI / 8 + s.seed, rr = r * (0.4F + 1.3F * k);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.4F + 1.6F * Mth.sin(Mth.PI * k), Mth.sin(a) * rr, 0.28F, a + t * 0.4F,
+                        pc(add, Math.min(1.0F, flash * 1.5F)));
+            }
+        });
+    }
+
+    /** Pages tranchantes : la travee luit faiblement, puis trois pages filent au ras du sol en tournoyant, traine arcane. */
+    private void pageBlades(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.5F, 0.05F, sz * 0.5F),
+                    new Vector3f(-sx * 0.5F, 0.05F, -sz * 0.5F), new Vector3f(dx * len - sx * 0.5F, 0.05F, dz * len - sz * 0.5F),
+                    new Vector3f(dx * len + sx * 0.5F, 0.05F, dz * len + sz * 0.5F), 0.3F, 0, 0.7F, 1, FxDraw.col(PalimpsesteEntity.ARCANE, 0.1F + 0.35F * warn)));
+            return;
+        }
+        float head = Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        if (head >= len && t - d > s.radius / DungeonHazardEntity.LINE_STEP + 3) fade = Math.min(fade, 0.0F);
+        if (fade <= 0) return;
+        float tail = Math.max(0.0F, head - 4.0F), w = 0.45F, f = fade;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.quad(b, p, new Vector3f(dx * tail + sx * w, 0.6F, dz * tail + sz * w),
+                new Vector3f(dx * tail - sx * w, 0.6F, dz * tail - sz * w), new Vector3f(dx * head - sx * w, 0.7F, dz * head - sz * w),
+                new Vector3f(dx * head + sx * w, 0.7F, dz * head + sz * w), 0.2F, 0, 0.8F, 1, FxDraw.col(PalimpsesteEntity.ARCANE, 0.55F * f)));
+        paper(ps, out, (p, b, add) -> {
+            for (int i = 0; i < 3; i++) {
+                float hd = head - i * 0.7F;
+                if (hd < 0.5F) continue;
+                float side = (i - 1) * 0.35F, roll = t * 0.9F + i * 2.1F + s.seed;
+                FxDraw.billboard(b, p, cam, dx * hd + sx * side, 0.7F + 0.15F * Mth.sin(t * 0.6F + i), dz * hd + sz * side, 0.34F, roll, pc(add, f));
+            }
+        });
+    }
+
+    /** Flaque d'encre : encre bleu-noir brillante qui s'etale, paillettes arcane qui luisent dessus. */
+    private void inkPool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), open = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        float r = s.radius * (0.25F + 0.75F * open), beat = 0.75F + 0.25F * Mth.sin(t * 0.15F + s.seed);
+        out.submitCustomGeometry(ps, FxDraw.translucent(PAL_INK), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r, s.seed % 6, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 0.95F, 0,
+                FxDraw.col(PalimpsesteEntity.ARCANE, 0.35F * beat * open * fade)));
+    }
+
+    /** Cercle de runes : il s'inscrit en tournant et s'illumine de plus en plus, puis explose (eclair, colonne). */
+    private void runeCircle(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float draw = FxDraw.ease(Math.min(1.0F, t / 8.0F)), blink = 0.7F + 0.3F * Mth.sin(t * (0.6F + warn * 1.2F));
+            out.submitCustomGeometry(ps, FxDraw.additive(PAL_RUNE), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * draw, t * 0.06F,
+                    FxDraw.col(PalimpsesteEntity.ARCANE, (0.35F + 0.6F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 0.5F + 0.8F * warn, 20, t * 0.05F, FxDraw.col(PalimpsesteEntity.ARCANE, 0.25F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.8F, 0, r * (0.7F + k), t * 0.1F,
+                FxDraw.col(PalimpsesteEntity.PALE, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_RUNE), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.0F + 0.5F * k), t * 0.06F,
+                FxDraw.col(PalimpsesteEntity.PALE, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.5F + 0.4F * k), 3.0F * flash, 20, t * 0.08F, FxDraw.col(PalimpsesteEntity.ARCANE, 0.7F * flash)));
+    }
+
+    /** Chute des rayonnages : une ombre grossit, le livre tombe de la voute en tournant, s'ecrase (poussiere, pages). */
+    private void fallingBook(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.4F + 0.7F * warn), 0, FxDraw.colA(0x000000, 0.6F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0,
+                    FxDraw.col(PalimpsesteEntity.GOLD, 0.25F + 0.5F * warn)));
+            float fall = Mth.clamp((t - (d - 14)) / 14.0F, 0.0F, 1.0F);
+            if (fall > 0) {
+                float y = 11.0F * (1 - fall * fall) + 0.5F, roll = t * 0.25F + s.seed;
+                out.submitCustomGeometry(ps, FxDraw.translucent(PAL_BOOK), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 0.85F, roll, 0xFFFFFFFF));
+            }
+            return;
+        }
+        float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_SLAM), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (0.8F + 0.4F * k), s.seed % 7,
+                FxDraw.col(PalimpsesteEntity.GOLD, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 1.2F * k), 0, FxDraw.col(0xFFE8C0, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(PAL_BOOK), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.45F - 0.3F * k, 0, 0.85F, s.seed, FxDraw.colA(0xFFFFFF, flash)));
+    }
+
+    /** Tempete de pages : front d'onde arcane au ras du sol (a sauter), pages qui tourbillonnent sur la crete. */
+    private void pageStorm(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_STORM), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.03F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 1.2F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(PalimpsesteEntity.ARCANE, 0.8F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.88F, 0.6F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(PalimpsesteEntity.PALE, 0.45F * fade));
+        });
+        int n = Math.max(12, (int) (r * 3.0F));
+        paper(ps, out, (p, b, add) -> {
+            for (int i = 0; i < n; i++) {
+                float a = i * Mth.TWO_PI / n + t * 0.04F + s.seed;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r * 0.9F, 0.5F + 0.6F * Mth.sin(t * 0.3F + i * 1.7F), Mth.sin(a) * r * 0.9F, 0.24F, a * 3 + t * 0.5F,
+                        pc(add, fade));
+            }
+        });
+    }
+
+    /** Sceau au sol : il s'inscrit en tournant, son symbole bien lisible ; l'anneau du compte se resserre sur lui et clignote
+     *  a la fin ; un voile de sa couleur monte du sol. */
+    private void floorSigil(State s, PoseStack ps, SubmitNodeCollector out) {
+        int sym = sigil(s), color = PalimpsesteEntity.SIGIL_COLORS[sym];
+        float t = s.age, len = Math.max(1, s.delay), open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), left = Mth.clamp(1.0F - t / len, 0.0F, 1.0F);
+        float r = s.radius * open, spin = (1.0F - open) * 3.0F;
+        float blink = left < 0.3F ? 0.6F + 0.4F * Mth.sin(t * 1.3F) : 1.0F;
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_SIGILS[sym]), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, spin, FxDraw.col(color, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.6F, 0, FxDraw.col(color, 0.35F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (1.02F + 0.7F * left), 0,
+                FxDraw.col(color, 0.8F * blink * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.95F, 1.2F + 0.8F * (1 - left), 24, t * 0.03F, FxDraw.col(color, 0.3F * fade)));
+    }
+
+    /** Enonce : le sceau a trouver s'allume au-dessus de lui, grand, face a la camera ; un anneau du compte se resserre. */
+    private void riddleSigil(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        int sym = sigil(s), color = PalimpsesteEntity.SIGIL_COLORS[sym];
+        float t = s.age, len = Math.max(1, s.delay), open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), left = Mth.clamp(1.0F - t / len, 0.0F, 1.0F);
+        float y = 6.4F + 0.12F * Mth.sin(t * 0.12F), size = s.radius * open, beat = 0.85F + 0.15F * Mth.sin(t * 0.25F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size * 1.9F, 0, FxDraw.col(color, 0.55F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_SIGILS[sym]), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size, 0, FxDraw.col(color, beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, size * (1.05F + 0.6F * left), 0,
+                FxDraw.col(PalimpsesteEntity.PALE, (left < 0.3F ? 0.6F + 0.4F * Mth.sin(t * 1.3F) : 0.8F) * fade)));
+    }
+
+    /** Lecture juste : colonne de lumiere de la couleur du sceau, eclair d'or, pages arrachees qui s'envolent. */
+    private void rightReading(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        int color = PalimpsesteEntity.SIGIL_COLORS[sigil(s)];
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k, r = s.radius;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BEAM), (p, b) -> FxDraw.cylinder(b, p, 0, 0, 0, r * (0.5F + 0.3F * k), 7.0F * fade + 1, 24, t * 0.05F,
+                FxDraw.col(color, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.2F, 0, r * (0.7F + 1.0F * k), t * 0.1F,
+                FxDraw.col(PalimpsesteEntity.GOLD, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.6F + 1.4F * k), 0, FxDraw.col(PalimpsesteEntity.PALE, 0.9F * fade)));
+        paper(ps, out, (p, b, add) -> {
+            for (int i = 0; i < 6; i++) {
+                float a = i * Mth.TWO_PI / 6 + s.seed;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r * 0.4F * (1 + k), 0.6F + k * 5.0F + i * 0.3F, Mth.sin(a) * r * 0.4F * (1 + k), 0.3F, a + t * 0.3F,
+                        pc(add, Math.min(1.0F, fade * 1.6F)));
+            }
+        });
+    }
+
+    /** Sceau faux : l'encre jaillit du sceau (flaque qui gicle, panache noir), eclair arcane. */
+    private void inkEruption(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.translucent(PAL_INK), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 0.6F * t / d, s.seed, FxDraw.colA(0xFFFFFF, 0.9F)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / (float) Math.max(1, s.life - d), 0.0F, 1.0F), fade = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.translucent(PAL_INK), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * (0.8F + 0.5F * k), s.seed, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+            for (int i = 0; i < 7; i++) {
+                float a = i * Mth.TWO_PI / 7 + s.seed;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r * 0.35F, 0.6F + k * 3.0F + (i % 3) * 0.5F, Mth.sin(a) * r * 0.35F, 0.8F + k * 1.4F, a,
+                        FxDraw.colA(0x0A0C22, 0.85F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.6F + 1.2F * k), 0, FxDraw.col(PalimpsesteEntity.ARCANE, 0.8F * fade)));
+    }
+
+    /** Grimoire ouvert sous lui : grand cercle de runes double qui tourne en sens contraires, lueur arcane. */
+    private void grimoireCircle(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 24.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.8F + 0.2F * Mth.sin(t * 0.12F);
+        out.submitCustomGeometry(ps, FxDraw.additive(PAL_RUNE), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.3F, t * 0.012F, FxDraw.col(PalimpsesteEntity.ARCANE, 0.85F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RUNES), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * 0.8F, -t * 0.02F, FxDraw.col(PalimpsesteEntity.PALE, 0.6F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 2.0F, 0, FxDraw.col(PalimpsesteEntity.ARCANE, 0.35F * fade)));
     }
 }

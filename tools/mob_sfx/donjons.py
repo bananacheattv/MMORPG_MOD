@@ -1229,4 +1229,53 @@ def thalassar(rng):
     write(m, 'ambiance2', layer((0, deep(6.0, 0, 12.0), 0), (0.5, lp(bub(2.0, -1, 2.0), 2500), -10)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar}
+def palimpseste(rng):
+    m = 'palimpseste'
+    growl = lambda sid=262431, d=1.6, st=0.0, t=0.0: T('pal_growl', sid, t, d, st, 0.01, 0.4)          # vrai grognement de bete
+    slam = lambda sid=573198, d=0.8, st=0.0, t=0.0: T('pal_book_slam', sid, t, d, st, 0.001, 0.2)     # vrai livre qui claque
+    drop = lambda sid=641760, d=0.6, st=0.0, t=0.0: T('pal_book_drop', sid, t, d, st, 0.001, 0.2)     # vrai livre qui tombe
+    flip = lambda sid=397550, d=0.6, st=0.0, t=0.0: T('pal_page_flip', sid, t, d, st, 0.003, 0.2)     # vraie page tournee
+    pages = lambda sid=725433, d=1.6, st=0.0, t=0.5: T('pal_pages', sid, t, d, st, 0.02, 0.4)         # vraies pages feuilletees
+    rip = lambda sid=629988, d=0.9, st=0.0, t=0.0: T('pal_paper_tear', sid, t, d, st, 0.002, 0.2)     # vrai papier dechire
+    slide = lambda sid=730078, d=0.6, st=0.0, t=0.0: T('pal_paper_whoosh', sid, t, d, st, 0.003, 0.2) # vrai papier qui glisse
+    whisper = lambda sid=193818, d=2.5, st=0.0, t=2.0: T('pal_whisper', sid, t, d, st, 0.2, 0.6)      # vraies voix qui chuchotent
+    wind = lambda sid=738085, d=1.6, st=0.0, t=0.0: T('pal_wind', sid, t, d, st, 0.05, 0.5)           # vraie bourrasque
+    candle = lambda sid=242867, d=0.7, st=0.0, t=0.0: T('pal_candle', sid, t, d, st, 0.005, 0.2)      # vraie flamme soufflee
+    chain = lambda sid=368995, d=1.0, st=0.0, t=0.0: T('pal_chain', sid, t, d, st, 0.01, 0.3)         # vraies chaines
+    ink = lambda sid=55234, d=0.8, st=0.0, t=0.0: T('pal_ink', sid, t, d, st, 0.002, 0.2)             # vrai liquide qui gicle
+    lib = lambda d=5.0, st=0.0, t=2.0: T('pal_library', 186451, t, d, st, 0.3, 0.8)                  # vraie salle de bibliotheque
+    # eveil : les pages s'arrachent et tournent dans une bourrasque, le grimoire s'ouvre d'un coup et gronde
+    x = layer((0, pages(725433, 2.6, -1, 0.3), 0), (0.6, T('gal_wind_howl', 573671, 1.0, 2.0, -1, 0.3, 0.5), -8), (2.5, slam(573198, 0.9, -3), 0), (2.7, space(growl(722985, 1.6, -1, 0.6), 'cave', -8), -2))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', layer((0, growl(686721, 1.0, 0, 0.2), 0), (0.0, flip(457767, 0.5, -1), -10)), 'voix')
+    write(m, 'cri2', layer((0, growl(171178, 1.1, -1, 0.3), 0), (0.0, T('pal_leather', 501015, 0.2, 0.8, -2, 0.01, 0.2), -10)), 'voix')
+    write(m, 'rugissement1', layer((0, space(growl(722985, 2.4, -1, 0.6), 'cave', -8), 0), (0.1, lp(pages(166193, 1.6, -1, 1.0), 2500), -12)), 'voix')
+    write(m, 'rugissement2', layer((0, space(T('jad_dragon', 442964, 0.0, 2.2, -2, 0.01, 0.6), 'cave', -8), 0), (0.0, slam(340310, 0.7, -2), -6)), 'voix')
+    write(m, 'murmure', layer((0, space(whisper(193818, 3.0, -1, 3.0), 'cave', -6), 0), (0.3, lp(pages(730910, 2.0, -2, 0.5), 2000), -12)), 'charge')
+    # claque : souffle, le livre se referme d'un coup, choc sourd
+    write(m, 'claque', layer((0, T('jad_whoosh', 459941, 0.0, 0.5, -3, 0.003, 0.2), -4), (0.14, slam(319809, 0.4, -3), 0), (0.16, slam(732669, 0.45, -5), -6)), 'attaque')
+    write(m, 'pages', layer((0, slide(730078, 0.8, 0), 0), (0.05, pages(732601, 1.2, 1, 0.3), -3)), 'attaque')
+    for v, (sid, st) in enumerate(((484968, 0), (730078, 1), (730078, -1))):
+        write(m, f'page{v + 1}', layer((0, slide(sid, 0.45, st), 0), (0.0, T('pal_pages', 676674, 0.0, 0.35, st, 0.003, 0.15) if v != 1 else flip(457767, 0.35, st), -6)), 'impact')
+    write(m, 'encre', layer((0, ink(411034, 1.0, -2), 0), (0.25, ink(55234, 0.9, -3), -3)), 'attaque')
+    write(m, 'runes', layer((0, T('pal_quill', 856167, 1.5, 1.8, 0, 0.05, 0.4), 0), (0.0, lp(whisper(193812, 1.8, 0, 4.0), 3000), -10)), 'charge')
+    for v, (sid, st) in enumerate(((242867, -2), (803296, -1), (656818, -3))):
+        write(m, f'rune{v + 1}', layer((0, candle(sid, 0.6, st), 0), (0.0, T('pal_wind', 688085, 0.0, 0.8, st - 1, 0.002, 0.3), -5)), 'impact')
+    write(m, 'rayonnages', layer((0, T('pal_books_fall', 394912, 0.2, 2.4, -1, 0.02, 0.5), 0), (0.0, chain(235960, 1.6, -2), -8)), 'attaque')
+    for v, (sid, g) in enumerate((('pal_book_drop', 178611), ('pal_books_fall', 185041), ('pal_books_fall', 563457))):
+        write(m, f'livre{v + 1}', T(sid, g, 0.0, 0.7, (0, -1, -2)[v], 0.001, 0.2), 'impact')
+    write(m, 'tempete', layer((0, wind(688085, 2.0, -1), 0), (0.1, pages(725433, 1.8, 0, 1.5), -3), (0.3, slide(464302, 1.0, -2), -6)), 'attaque')
+    write(m, 'enigme', layer((0, space(whisper(193812, 2.6, -1, 1.0), 'cave', -6), 0), (0.2, flip(840192, 1.2, -1), -4), (0.8, candle(826338, 1.2, -1), -8)), 'charge')
+    write(m, 'tic', T('pal_tick', 534094, 0.0, 0.3, -2, 0.001, 0.1), 'impact')
+    write(m, 'juste', layer((0, chain(368995, 0.9, 1, 0.3), 0), (0.05, flip(397552, 0.8, 0), -2)), 'impact')
+    write(m, 'faux', layer((0, ink(55234, 0.8, -2), 0), (0.1, growl(171178, 1.0, -1, 0.3), -4)), 'impact')
+    write(m, 'brise', layer((0, rip(272028, 1.4, -1), 0), (0.1, rip(342541, 0.8, -2), -3)), 'impact')
+    for v, (sid, t0) in enumerate(((676674, 0.0), (725433, 3.0), (725433, 2.2), (676674, 0.1))):
+        write(m, f'pas{v + 1}', T('pal_pages', sid, t0, 0.4, (0, 1, 1, -2)[v], 0.003, 0.15), 'pas')
+    x = layer((0, space(growl(868444, 2.2, -2, 0.0), 'cave', -8), 0), (1.0, T('pal_books_fall', 367064, 0.0, 2.2, -2, 0.01, 0.5), -2), (1.6, pages(166193, 2.0, -2, 1.0), -6))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', layer((0, lib(6.0, 0, 2.0), 0), (1.5, lp(whisper(143902, 3.0, -1, 5.0), 2500), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lib(6.0, 0, 4.0), 0), (2.0, pages(725433, 2.0, -2, 3.0), -12)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste}

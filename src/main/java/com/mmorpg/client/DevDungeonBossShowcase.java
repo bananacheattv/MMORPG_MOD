@@ -105,6 +105,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {420, 0.77}, {600, 0.72}, {700, 0.49}},
                     "abysses", 1600, 65, "minecraft:polished_deepslate", "minecraft:sea_lantern");
         }
+        if (key.equals("palimpseste")) {
+            return new Plan(new String[][]{{"110", "claque"}, {"170", "pages"}, {"240", "encre"}, {"330", "runes"}, {"430", "rayonnages"},
+                    {"510", "tempete"}, {"590", "_retour"}},
+                    new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {420, 0.77}, {600, 0.72}, {700, 0.49}},
+                    "enigme", 1600, 70, "minecraft:polished_deepslate", "minecraft:soul_lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

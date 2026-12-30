@@ -1402,3 +1402,134 @@ def remous(f):
 
 EAU_ABYSSE = Mat(P_ABYSSE, level=0.65, noise=0.25, scale=2, grad=0.3, up=0.25, rim=0.35, decos=[remous])
 COEUR_ABYSSE = Mat(P_BIOLUM, level=0.75, noise=0.15, scale=1.5, grad=0.2, glow=True)
+
+
+# ================================================================================================ Bibliotheque Arcanique (Palimpseste)
+P_RELIURE = pal('#12061c', '#220c32', '#34144a', '#4a1e64', '#60307e', '#7a4698', '#9864b2')
+P_RELIURE_B = pal('#060a1c', '#0c1434', '#16224e', '#22346a', '#304886', '#4460a2', '#6080bc')
+P_RELIURE_R = pal('#1a0606', '#320c0c', '#4c1414', '#661e1c', '#822c26', '#9e3e34', '#ba5848')
+P_PAGE = pal('#4a3e2a', '#6e604a', '#958668', '#b8a986', '#d4c7a4', '#e8dec2', '#f6f0de')
+P_ARCANE = pal('#0a0a30', '#16185e', '#2a2c96', '#4a4ccc', '#7080ff', '#a8b8ff', '#e4ecff')
+P_ENCRE = pal('#020208', '#06061a', '#0c0e2c', '#161a42', '#22285c')
+
+
+def tranche_pages(f):
+    """Tranche d'un livre : feuillets serres (lignes fines claires et sombres), bords un peu jaunis."""
+    if not f.side:
+        return
+    horiz = f.name in ('north', 'south', 'east', 'west')
+    for y in range(f.h):
+        for x in range(f.w):
+            c = f.get(x, y)
+            if y % 2 == 1:
+                f.px(x, y, ek.mul(c, 0.82))
+    for x in range(f.w):
+        f.px(x, 0, P_PAGE[2])
+        f.px(x, f.h - 1, P_PAGE[2])
+
+
+def reliure_or(f):
+    """Plat de reliure : cuir grene, filet d'or a 1 px du bord, fleurons d'or aux coins."""
+    if f.w < 5 or f.h < 4:
+        return
+    for x in range(1, f.w - 1):
+        f.px(x, 1, P_OR[4])
+        f.px(x, f.h - 2, P_OR[3])
+    for y in range(1, f.h - 1):
+        f.px(1, y, P_OR[4])
+        f.px(f.w - 2, y, P_OR[3])
+    for (x, y) in ((0, 0), (f.w - 1, 0), (0, f.h - 1), (f.w - 1, f.h - 1), (1, 0), (0, 1), (f.w - 2, 0), (f.w - 1, 1), (0, f.h - 2), (1, f.h - 1),
+                   (f.w - 1, f.h - 2), (f.w - 2, f.h - 1)):
+        f.px(x, y, P_OR[5])
+
+
+def dos_livre(f):
+    """Dos de livre : nerfs d'or en relief, petite piece de titre."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            if x % 6 in (0,):
+                f.px(x, y, P_OR[4] if y % 2 else P_OR[3])
+    if f.w > 10 and f.h > 4:
+        for x in range(f.w // 2 - 3, f.w // 2 + 3):
+            for y in range(1, f.h - 1):
+                f.px(x, y, P_RELIURE_R[3])
+            f.px(x, f.h // 2, P_OR[5])
+
+
+def lignes_texte(f):
+    """Page ecrite : lignes de texte a l'encre (traits courts irreguliers), lettrine rouge, quelques runes qui luisent."""
+    r = f.rng
+    for y in range(1, f.h - 1, 2):
+        x = 1
+        while x < f.w - 1:
+            ln = r.randrange(1, 4)
+            for k in range(ln):
+                if x + k < f.w - 1:
+                    f.px(x + k, y, P_ENCRE[3] if r.random() < 0.8 else P_PAGE[1])
+            x += ln + 1
+    if f.w > 4 and f.h > 4:
+        f.px(1, 1, P_RELIURE_R[5])
+        f.px(2, 1, P_RELIURE_R[4])
+    for _ in range(max(1, f.w * f.h // 120)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_ARCANE[5], glow=True)
+
+
+def runes_arcanes(f):
+    """Runes arcanes gravees qui luisent (petits glyphes)."""
+    if not f.side or f.w < 5:
+        return
+    r = f.rng
+    for gx in range(1, f.w - 3, 5):
+        gy = r.randrange(0, max(1, f.h - 3))
+        pts = r.choice([[(0, 0), (1, 0), (2, 0), (1, 1), (1, 2)], [(0, 0), (0, 1), (0, 2), (1, 1), (2, 0), (2, 2)], [(1, 0), (0, 1), (2, 1), (1, 2)],
+                        [(0, 0), (1, 1), (2, 2), (0, 2), (2, 0)]])
+        for (dx, dy) in pts:
+            f.px(gx + dx, gy + dy, P_ARCANE[5], glow=True)
+
+
+def ruban(f):
+    """Signet de soie rouge : brillance au milieu, bout fourchu."""
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_RELIURE_R[5] if x == f.w // 2 else P_RELIURE_R[4])
+    if f.h > 2:
+        f.clear(f.w // 2, f.h - 1)
+
+
+def encre_coulures(f):
+    """Encre qui coule : traits noirs-bleus qui descendent, gouttes qui brillent un peu."""
+    if not f.side:
+        return
+    r = f.rng
+    for _ in range(max(1, f.w // 3)):
+        x = r.randrange(f.w)
+        ln = r.randrange(1, max(2, f.h // 2))
+        for y in range(ln):
+            f.px(x, y, P_ENCRE[2])
+        f.px(x, ln, P_ARCANE[3], glow=True)
+
+
+def flamme_arcane(f):
+    """Flamme arcane des chandelles : coeur blanc bleute, bord bleu-violet."""
+    cx = (f.w - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_ARCANE[6] if abs(x - cx) < 0.6 and y > f.h // 3 else P_ARCANE[4], glow=True)
+
+
+RELIURE = Mat(P_RELIURE, level=0.5, noise=0.25, scale=1, grad=0.3, up=0.2, rim=0.25, decos=[reliure_or])
+RELIURE_B = Mat(P_RELIURE_B, level=0.5, noise=0.25, scale=1, grad=0.3, up=0.2, rim=0.25, decos=[reliure_or])
+RELIURE_R = Mat(P_RELIURE_R, level=0.5, noise=0.25, scale=1, grad=0.3, up=0.2, rim=0.25, decos=[reliure_or])
+RELIURE_DOS = Mat(P_RELIURE, level=0.5, noise=0.25, scale=1, grad=0.3, up=0.2, rim=0.25, decos=[dos_livre])
+RELIURE_RUNES = Mat(P_RELIURE_B, level=0.45, noise=0.25, scale=1, grad=0.3, up=0.2, rim=0.25, decos=[runes_arcanes, encre_coulures])
+PAGES = Mat(P_PAGE, level=0.62, noise=0.12, scale=(1, 2), grad=0.25, up=0.2, rim=0.1, decos=[tranche_pages])
+PAGE_ECRITE = Mat(P_PAGE, level=0.7, noise=0.1, scale=2, grad=0.2, up=0.1, decos=[lignes_texte])
+ARCANE = Mat(P_ARCANE, level=0.65, noise=0.2, scale=1.5, grad=0.25, glow=True)
+ENCRE = Mat(P_ENCRE, level=0.6, noise=0.2, scale=1, grad=0.2, rim=0.2, decos=[encre_coulures])
+RUBAN = Mat(P_RELIURE_R, level=0.6, noise=0.0, grad=0.0, decos=[ruban])
+FLAMME_ARC = Mat(P_ARCANE, level=0.7, noise=0.1, grad=0.0, glow=True, decos=[flamme_arcane])
+
+C_PAL = {'K': (4, 4, 12), 'E': P_ARCANE[6], 'e': P_ARCANE[4], 'b': P_ARCANE[2], 'G': P_OR[6], 'g': P_OR[4], 'r': P_RELIURE_R[4], 'w': P_PAGE[6]}
+GLOW_PAL = 'Eeb'
