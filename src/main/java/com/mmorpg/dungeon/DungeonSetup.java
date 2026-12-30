@@ -26,7 +26,8 @@ public final class DungeonSetup {
     public static boolean enter(ServerPlayer p, DungeonType t) {
         if (!QuestEditor.allowed(p)) return false;
         boolean ok = InstanceManager.enterLocal(p, InstanceManager.pool(t, InstanceManager.SETUP), false);
-        if (ok) p.sendSystemMessage(Component.literal("Donjon de setup « " + t.label + " » : modifiez-le puis /mmorpg donjonsetup menu pour enregistrer.").withColor(0xFFE080));
+        if (ok) DungeonPlacements.give(p);
+        if (ok) p.sendSystemMessage(Component.literal("Donjon de setup « " + t.label + " » : placez monstres et coffres avec l'outil de donjon (clic droit en l'air : menu).").withColor(0xFFE080));
         else p.sendSystemMessage(Component.literal("Setup indisponible ici (serveur de donjons requis).").withColor(0xFF6050));
         return ok;
     }
@@ -41,7 +42,7 @@ public final class DungeonSetup {
         if (!QuestEditor.allowed(p)) return;
         var slot = slotOf(p);
         if (slot == null) {
-            p.sendSystemMessage(Component.literal("Vous n'êtes pas dans un donjon de setup (/mmorpg donjonsetup <donjon>).").withColor(0xFF6050));
+            p.sendSystemMessage(Component.literal("Vous n'êtes pas dans un donjon de setup (/donjonsetup <donjon>).").withColor(0xFF6050));
             return;
         }
         send(p, InstanceManager.typeOf(slot.pool), "");
@@ -62,6 +63,10 @@ public final class DungeonSetup {
         if (slot == null) return;
         DungeonType t = InstanceManager.typeOf(slot.pool);
         String act = data.getStringOr("do", "");
+        if (act.startsWith("tool_")) {
+            DungeonPlacements.action(p, slot, data);
+            return;
+        }
         switch (act) {
             case "loot" -> LootEditor.open(p, List.of(LootTables.dungeonRooms(t.id), LootTables.dungeonTreasure(t.id)));
             case "leave" -> {

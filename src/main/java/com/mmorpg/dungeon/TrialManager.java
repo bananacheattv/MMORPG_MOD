@@ -111,6 +111,8 @@ public final class TrialManager {
             if (level == null || level.players().isEmpty()) continue;
             boolean clues = t.kind().equals("cadrans") || t.kind().equals("ordre");      // leurs indices se lisent dans tout le donjon
             if (!near(level, t, clues ? 200 : 40)) continue;
+            var at = InstanceManager.slotAt(server, level, t.pos().get(0), t.pos().get(2));
+            if (at != null && InstanceManager.isSetupSlot(at)) continue;           // setup : ni vagues ni enigmes pendant l'edition
             if (t.done()) {
                 if (t.kind().equals(TrialData.COURSE)) {
                     var s = spec(t);
