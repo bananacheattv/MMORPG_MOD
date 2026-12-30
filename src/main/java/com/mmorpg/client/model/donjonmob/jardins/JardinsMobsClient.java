@@ -9,6 +9,8 @@ import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
 import com.mmorpg.entity.donjonmob.MobHazard;
 import com.mmorpg.entity.donjonmob.jardins.JardinsMobs;
+import com.mmorpg.entity.donjonmob.jardins.FontainierAnims;
+import com.mmorpg.entity.donjonmob.jardins.FontainierEntity;
 import com.mmorpg.entity.donjonmob.jardins.LibellameAnims;
 import com.mmorpg.entity.donjonmob.jardins.MantafloreAnims;
 import com.mmorpg.entity.donjonmob.jardins.MantafloreEntity;
@@ -33,7 +35,8 @@ public final class JardinsMobsClient {
     private static final Identifier FEUILLES = tex("feuilles"), HAIES = tex("haies"), TERRE = tex("terre"), COUPE = tex("coupe"),
             TOURBILLON = tex("tourbillon"), ECLAT = tex("eclat"), RONCES = tex("ronces"), EPINE = tex("epine"), FOUET = tex("fouet"),
             ENTRAVE = tex("entrave"), LAME = tex("lame"), SILLAGE = tex("sillage"),
-            PETALES = tex("petales"), FAUX = tex("faux"), FLEUR = tex("fleur");
+            PETALES = tex("petales"), FAUX = tex("faux"), FLEUR = tex("fleur"),
+            JET = tex("jet"), GOUTTES = tex("gouttes"), GEYSER = tex("geyser"), ECUME = tex("ecume"), FLAQUE = tex("flaque");
 
     private JardinsMobsClient() {
     }
@@ -81,6 +84,15 @@ public final class JardinsMobsClient {
         MobFxStyles.hazard(MantafloreEntity.STYLE_ECLOSION, JardinsMobsClient::bloomFlower);
         MobFxStyles.hazard(MantafloreEntity.STYLE_SAISIE, JardinsMobsClient::grabSnap);
         MobFxStyles.hazard(MantafloreEntity.STYLE_FANE, JardinsMobsClient::petalFall);
+        event.registerEntityRenderer(JardinsMobs.FONTAINIER.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(FontainierModel.LAYER), FontainierModel.animations(), FontainierAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.25F),
+                "fontainier", FontainierAnims.COUNT, 1.0F, FontainierEntity.RENDER_SCALE));
+        MobFxStyles.hazard(FontainierEntity.STYLE_JET, JardinsMobsClient::waterJet);
+        MobFxStyles.hazard(FontainierEntity.STYLE_GEYSER, JardinsMobsClient::geyserBurst);
+        MobFxStyles.hazard(FontainierEntity.STYLE_RAZ, JardinsMobsClient::tideRing);
+        MobFxStyles.hazard(FontainierEntity.STYLE_POINGS, JardinsMobsClient::fistSplash);
+        MobFxStyles.hazard(FontainierEntity.STYLE_FLAQUE, JardinsMobsClient::fountainPuddle);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -88,6 +100,7 @@ public final class JardinsMobsClient {
         event.registerLayerDefinition(RoncelineModel.LAYER, RoncelineModel::createBodyLayer);
         event.registerLayerDefinition(LibellameModel.LAYER, LibellameModel::createBodyLayer);
         event.registerLayerDefinition(MantafloreModel.LAYER, MantafloreModel::createBodyLayer);
+        event.registerLayerDefinition(FontainierModel.LAYER, FontainierModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -644,6 +657,153 @@ public final class JardinsMobsClient {
                 frame4(b, p, cam, Mth.cos(a) * r + sway, y, Mth.sin(a) * r, 0.13F + rnd.nextFloat() * 0.06F, rnd.nextInt(4), t * 0.12F + i,
                         FxDraw.colA(i % 3 == 0 ? 0xE8C8D8 : 0xFFFFFF, fade));
             }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Fontainier
+
+    /**
+     * Jet d'eau : de la gueule du mascaron, un jet tendu qui s'allonge vite jusqu'a sa portee en s'affaissant un peu,
+     * gerbe de gouttes au bout, brume claire autour.
+     */
+    private static void waterJet(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, R = s.radius, grow = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        int n = 8;
+        Vector3f[] pts = new Vector3f[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float u = i / (float) n * grow, wob = 0.05F * Mth.sin(t * 2.1F + i * 1.3F);
+            pts[i] = new Vector3f(fwd).mul(u * R).add(0, -0.9F * u * u + wob, 0);
+        }
+        out.submitCustomGeometry(ps, FxDraw.additive(JET), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float u0 = i / (float) n, u1 = (i + 1) / (float) n;
+                for (int k = 0; k < 2; k++) {
+                    float w0 = (k == 0 ? 0.22F : 0.42F) * (0.5F + u0), w1 = (k == 0 ? 0.22F : 0.42F) * (0.5F + u1);
+                    FxDraw.ribbon(b, p, cam, pts[i], pts[i + 1], w0, w1, u0, u1,
+                            FxDraw.col(k == 0 ? 0xFFFFFF : JardinsMobs.EAU, (k == 0 ? 1.0F : 0.5F) * fade), FxDraw.col(k == 0 ? 0xFFFFFF : JardinsMobs.EAU, (k == 0 ? 1.0F : 0.5F) * fade));
+                }
+            }
+        });
+        Vector3f tip = pts[n];
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) -> {
+            Random rnd = new Random(s.seed * 311L + (int) t);
+            for (int i = 0; i < 10; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = 0.2F + rnd.nextFloat() * 0.6F;
+                frame4(b, p, cam, tip.x + fwd.x * r * 0.5F + Mth.cos(a) * r * 0.5F, tip.y + Mth.sin(a) * r * 0.6F + 0.2F, tip.z + fwd.z * r * 0.5F + Mth.sin(a) * r * 0.5F,
+                        0.12F + rnd.nextFloat() * 0.16F, 1 + rnd.nextInt(3), a, FxDraw.colA(0xFFFFFF, 0.9F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.5F, 0, FxDraw.col(0xDFFFFF, 0.6F * fade));
+            FxDraw.billboard(b, p, cam, tip.x, tip.y + 0.1F, tip.z, 1.0F * grow, s.seed, FxDraw.col(JardinsMobs.EAU, 0.45F * fade));
+        });
+    }
+
+    /**
+     * Geyser : cercle d'alerte qui se resserre au sol et sol qui bouillonne, puis colonne d'eau qui jaillit d'un coup
+     * (deux couches qui tournent), couronne d'eclaboussures au pied et gouttes qui retombent.
+     */
+    private static void geyserBurst(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), R = s.radius;
+        if (t < d) {
+            float u = t / d, pulse = 0.75F + 0.25F * Mth.sin(t * 1.4F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.06F, 0, R * (1.6F - 0.6F * u), s.seed * 0.3F, FxDraw.col(JardinsMobs.EAU, (0.35F + 0.5F * u) * pulse));
+                FxDraw.ground(b, p, 0, 0.07F, 0, R, 0, FxDraw.col(0xFFFFFF, 0.25F + 0.35F * u));
+            });
+            out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) -> {
+                Random rnd = new Random(s.seed * 97L + (int) (t / 2));
+                int k = 2 + (int) (6 * u);
+                for (int i = 0; i < k; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, r = R * Mth.sqrt(rnd.nextFloat()) * 0.8F;
+                    frame4(b, p, cam, Mth.cos(a) * r, 0.08F + rnd.nextFloat() * 0.15F, Mth.sin(a) * r, 0.1F + 0.08F * u, 3, a, FxDraw.colA(0xFFFFFF, 0.8F));
+                }
+            });
+            return;
+        }
+        float e = t - d, rise = FxDraw.ease(Mth.clamp(e / 2.5F, 0.0F, 1.0F)), fall = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float H = (2.4F + R) * rise * (0.55F + 0.45F * fall), w = R * 0.42F * (1.0F + 0.25F * (1 - fall));
+        out.submitCustomGeometry(ps, FxDraw.additive(GEYSER), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, w, H, 12, 0.0F, FxDraw.col(0xFFFFFF, 0.95F * fall));
+            FxDraw.cylinder(b, p, 0, 0, 0, w * 1.35F, H * 0.85F, 12, 0.0F, FxDraw.col(JardinsMobs.EAU, 0.55F * fall));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(ECUME), (p, b) -> {
+            float g = FxDraw.ease(Mth.clamp(e / 5.0F, 0.0F, 1.0F));
+            FxDraw.ground(b, p, 0, 0.06F, 0, R * (0.6F + 0.9F * g), s.seed, FxDraw.col(0xFFFFFF, 0.9F * Mth.clamp(1.0F - e / 14.0F, 0.0F, 1.0F)));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) -> {
+            Random rnd = new Random(s.seed * 131L);
+            for (int i = 0; i < 18; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.03F + rnd.nextFloat() * 0.06F, vy = 0.18F + rnd.nextFloat() * 0.22F;
+                float y = vy * e - 0.025F * e * e + H * 0.3F * rnd.nextFloat();
+                if (y < 0.0F) continue;
+                frame4(b, p, cam, Mth.cos(a) * (w + sp * e), y, Mth.sin(a) * (w + sp * e), 0.12F + rnd.nextFloat() * 0.14F, i % 3, e * 0.3F + i,
+                        FxDraw.colA(0xFFFFFF, 0.95F * fall));
+            }
+            for (int i = 0; i < 8; i++) {                                                  // couronne au pied
+                float a = i / 8.0F * Mth.TWO_PI + s.seed;
+                frame4(b, p, cam, Mth.cos(a) * w * 1.3F, 0.15F, Mth.sin(a) * w * 1.3F, 0.32F * fall, 2, a, FxDraw.colA(0xFFFFFF, 0.8F * fall));
+            }
+        });
+    }
+
+    /** Raz : anneau d'eau qui deferle de ses pieds (ecume en crete, gerbes le long de la crete), puis s'etale et seche. */
+    private static void tideRing(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), u = Mth.clamp(t / d, 0.0F, 1.0F), r = s.radius * FxDraw.ease(u) + 0.4F;
+        float fade = t < d ? 1.0F : Mth.clamp(1.0F - (t - d) / Math.max(1.0F, s.life - d), 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(ECUME), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.07F, 0, r, s.seed * 0.4F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.12F, 0, r * 0.94F, -s.seed * 0.4F + 1.0F, FxDraw.col(JardinsMobs.EAU, 0.5F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(GEYSER), (p, b) ->                  // la vague elle-meme : un mur d'eau bas
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.93F, 0.75F * (1.0F - 0.5F * u) * fade, 28, 0.0F, FxDraw.col(0xE8FFFF, 0.7F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) -> {
+            int n = 10 + (int) (s.radius * 3);
+            for (int i = 0; i < n; i++) {
+                float a = i / (float) n * Mth.TWO_PI + s.seed * 0.37F, hop = Mth.abs(Mth.sin(t * 0.5F + i * 1.9F));
+                frame4(b, p, cam, Mth.cos(a) * r, 0.25F + 0.5F * hop, Mth.sin(a) * r, 0.2F + 0.1F * hop, 1 + i % 3, a + t * 0.1F,
+                        FxDraw.colA(0xFFFFFF, 0.85F * fade));
+            }
+        });
+    }
+
+    /** Les poings de bronze frappent le sol : anneau d'ecume, gerbe d'eclaboussures et eclats de terre. */
+    private static void fistSplash(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, g = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(ECUME), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, s.radius * (0.4F + 0.9F * g), s.seed, FxDraw.col(0xFFFFFF, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) -> {
+            Random rnd = new Random(s.seed * 17L);
+            for (int i = 0; i < 14; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.06F + rnd.nextFloat() * 0.08F, vy = 0.12F + rnd.nextFloat() * 0.14F;
+                float y = vy * t - 0.02F * t * t;
+                if (y < 0.0F) continue;
+                frame4(b, p, cam, Mth.cos(a) * (0.3F + sp * t), y, Mth.sin(a) * (0.3F + sp * t), 0.12F + rnd.nextFloat() * 0.12F, i % 3, t * 0.4F + i,
+                        FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(TERRE), (p, b) -> {
+            Random rnd = new Random(s.seed * 19L);
+            for (int i = 0; i < 6; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.05F + rnd.nextFloat() * 0.06F, vy = 0.1F + rnd.nextFloat() * 0.1F;
+                float y = vy * t - 0.025F * t * t;
+                if (y < 0.0F) continue;
+                frame4(b, p, cam, Mth.cos(a) * (0.2F + sp * t), y, Mth.sin(a) * (0.2F + sp * t), 0.1F + rnd.nextFloat() * 0.08F, rnd.nextInt(4), t + i,
+                        FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Mort : la vasque se vide, une flaque d'eau s'etale avec des eclats de marbre, puis seche. */
+    private static void fountainPuddle(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, g = FxDraw.ease(Mth.clamp(t / 14.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FLAQUE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.3F + 0.7F * g), s.seed, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(ECUME), (p, b) -> {
+            float k = Mth.clamp(1.0F - t / 20.0F, 0.0F, 1.0F);
+            FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (0.4F + 0.8F * g), -s.seed, FxDraw.col(0xFFFFFF, 0.6F * k));
         });
     }
 }

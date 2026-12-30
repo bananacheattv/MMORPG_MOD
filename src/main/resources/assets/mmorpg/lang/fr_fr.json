@@ -2118,5 +2118,18 @@
   "subtitles.mmorpg.mantaflore.saisit": "Les faux se referment",
   "subtitles.mmorpg.mantaflore.cri": "La Mantaflore stridule",
   "subtitles.mmorpg.mantaflore.mort": "La Mantaflore se fane",
-  "subtitles.mmorpg.mantaflore.ambiance": "Un froissement de petales"
+  "subtitles.mmorpg.mantaflore.ambiance": "Un froissement de petales",
+  "entity.mmorpg.fontainier": "Fontainier",
+  "item.mmorpg.fontainier_spawn_egg": "Œuf d'apparition de Fontainier",
+  "subtitles.mmorpg.fontainier.pas": "Des pas de pierre",
+  "subtitles.mmorpg.fontainier.ruisselle": "L'eau ruisselle",
+  "subtitles.mmorpg.fontainier.gronde": "Le Fontainier gronde",
+  "subtitles.mmorpg.fontainier.jet": "Un jet d'eau puissant",
+  "subtitles.mmorpg.fontainier.eclabousse": "L'eau eclabousse",
+  "subtitles.mmorpg.fontainier.poings": "Des poings de bronze frappent le sol",
+  "subtitles.mmorpg.fontainier.geyser": "Un geyser jaillit",
+  "subtitles.mmorpg.fontainier.raz": "Une vague deferle",
+  "subtitles.mmorpg.fontainier.cri": "Le marbre se fend",
+  "subtitles.mmorpg.fontainier.mort": "Le Fontainier s'effondre",
+  "subtitles.mmorpg.fontainier.ambiance": "Une fontaine murmure"
 }

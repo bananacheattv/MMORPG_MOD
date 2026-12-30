@@ -2118,5 +2118,18 @@
   "subtitles.mmorpg.mantaflore.saisit": "The scythes snap shut",
   "subtitles.mmorpg.mantaflore.cri": "The Orchid Mantis stridulates",
   "subtitles.mmorpg.mantaflore.mort": "The Orchid Mantis wilts",
-  "subtitles.mmorpg.mantaflore.ambiance": "Petals rustle"
+  "subtitles.mmorpg.mantaflore.ambiance": "Petals rustle",
+  "entity.mmorpg.fontainier": "Fountain Colossus",
+  "item.mmorpg.fontainier_spawn_egg": "Fountain Colossus Spawn Egg",
+  "subtitles.mmorpg.fontainier.pas": "Stone footsteps",
+  "subtitles.mmorpg.fontainier.ruisselle": "Water trickles",
+  "subtitles.mmorpg.fontainier.gronde": "The Fountain Colossus rumbles",
+  "subtitles.mmorpg.fontainier.jet": "A powerful water jet",
+  "subtitles.mmorpg.fontainier.eclabousse": "Water splashes",
+  "subtitles.mmorpg.fontainier.poings": "Bronze fists strike the ground",
+  "subtitles.mmorpg.fontainier.geyser": "A geyser erupts",
+  "subtitles.mmorpg.fontainier.raz": "A wave crashes",
+  "subtitles.mmorpg.fontainier.cri": "Marble cracks",
+  "subtitles.mmorpg.fontainier.mort": "The Fountain Colossus collapses",
+  "subtitles.mmorpg.fontainier.ambiance": "A fountain murmurs"
 }

@@ -10338,5 +10338,123 @@
         "name": "mmorpg:mantaflore/ambiance2"
       }
     ]
+  },
+  "fontainier.pas": {
+    "subtitle": "subtitles.mmorpg.fontainier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/pas1"
+      },
+      {
+        "name": "mmorpg:fontainier/pas2"
+      },
+      {
+        "name": "mmorpg:fontainier/pas3"
+      },
+      {
+        "name": "mmorpg:fontainier/pas4"
+      }
+    ]
+  },
+  "fontainier.ruisselle": {
+    "subtitle": "subtitles.mmorpg.fontainier.ruisselle",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/ruisselle1"
+      },
+      {
+        "name": "mmorpg:fontainier/ruisselle2"
+      },
+      {
+        "name": "mmorpg:fontainier/ruisselle3"
+      }
+    ]
+  },
+  "fontainier.gronde": {
+    "subtitle": "subtitles.mmorpg.fontainier.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/gronde"
+      }
+    ]
+  },
+  "fontainier.jet": {
+    "subtitle": "subtitles.mmorpg.fontainier.jet",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/jet"
+      }
+    ]
+  },
+  "fontainier.eclabousse": {
+    "subtitle": "subtitles.mmorpg.fontainier.eclabousse",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/eclabousse1"
+      },
+      {
+        "name": "mmorpg:fontainier/eclabousse2"
+      }
+    ]
+  },
+  "fontainier.poings": {
+    "subtitle": "subtitles.mmorpg.fontainier.poings",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/poings"
+      }
+    ]
+  },
+  "fontainier.geyser": {
+    "subtitle": "subtitles.mmorpg.fontainier.geyser",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/geyser1"
+      },
+      {
+        "name": "mmorpg:fontainier/geyser2"
+      },
+      {
+        "name": "mmorpg:fontainier/geyser3"
+      }
+    ]
+  },
+  "fontainier.raz": {
+    "subtitle": "subtitles.mmorpg.fontainier.raz",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/raz"
+      }
+    ]
+  },
+  "fontainier.cri": {
+    "subtitle": "subtitles.mmorpg.fontainier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/cri1"
+      },
+      {
+        "name": "mmorpg:fontainier/cri2"
+      }
+    ]
+  },
+  "fontainier.mort": {
+    "subtitle": "subtitles.mmorpg.fontainier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/mort"
+      }
+    ]
+  },
+  "fontainier.ambiance": {
+    "subtitle": "subtitles.mmorpg.fontainier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/ambiance1"
+      },
+      {
+        "name": "mmorpg:fontainier/ambiance2"
+      }
+    ]
   }
 }
