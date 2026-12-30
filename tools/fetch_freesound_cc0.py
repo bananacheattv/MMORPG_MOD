@@ -250,6 +250,10 @@ QUERIES = {
     'mdj_galion_snap': ('snap', 5, 2),
     # Galion des Brumes : Mortier (canonnier spectral)
     'mdj_galion_whistle': ('falling bomb whistle', 5, 6), 'mdj_galion_fuse': ('fuse burning', 5, 6),
+    # Galion des Brumes : Goelande (goeland spectral)
+    'mdj_galion_gull': ('seagull', 6, 8), 'mdj_galion_gullcall': ('herring gull', 5, 10), 'mdj_galion_gulls': ('seagulls flock', 5, 20),
+    'mdj_galion_gust': ('wind gust', 5, 6), 'mdj_galion_bigwings': ('large bird wings flapping', 5, 8), 'mdj_galion_scratch': ('claw scratch', 5, 3),
+    'mdj_galion_whoosh': ('fast whoosh', 5, 3), 'mdj_galion_feathers': ('feathers', 5, 5),
 }
 
 

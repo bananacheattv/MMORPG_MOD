@@ -115,7 +115,7 @@ public final class DungeonBuilder {
             static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
                     "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
                     "crypte_gobeline", List.of("mousserain", "ratelier", "chandeleur", "malletier", "fossoyeur"),
-                    "galion_brumes", List.of("noyeur", "crabesque", "mortier"));
+                    "galion_brumes", List.of("noyeur", "crabesque", "mortier", "goelande"));
 
             static List<String> of(String id, List<String> famille) {
                 List<String> own = MAP.get(id);

@@ -7370,5 +7370,128 @@
         "name": "mmorpg:mortier/ambiance2"
       }
     ]
+  },
+  "goelande.aile": {
+    "subtitle": "subtitles.mmorpg.goelande.aile",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/aile1"
+      },
+      {
+        "name": "mmorpg:goelande/aile2"
+      },
+      {
+        "name": "mmorpg:goelande/aile3"
+      }
+    ]
+  },
+  "goelande.piaule": {
+    "subtitle": "subtitles.mmorpg.goelande.piaule",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/piaule1"
+      },
+      {
+        "name": "mmorpg:goelande/piaule2"
+      },
+      {
+        "name": "mmorpg:goelande/piaule3"
+      }
+    ]
+  },
+  "goelande.plonge": {
+    "subtitle": "subtitles.mmorpg.goelande.plonge",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/plonge"
+      }
+    ]
+  },
+  "goelande.griffe": {
+    "subtitle": "subtitles.mmorpg.goelande.griffe",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/griffe1"
+      },
+      {
+        "name": "mmorpg:goelande/griffe2"
+      }
+    ]
+  },
+  "goelande.sillage": {
+    "subtitle": "subtitles.mmorpg.goelande.sillage",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/sillage"
+      }
+    ]
+  },
+  "goelande.cri": {
+    "subtitle": "subtitles.mmorpg.goelande.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/cri"
+      }
+    ]
+  },
+  "goelande.nuee": {
+    "subtitle": "subtitles.mmorpg.goelande.nuee",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/nuee1"
+      },
+      {
+        "name": "mmorpg:goelande/nuee2"
+      }
+    ]
+  },
+  "goelande.touche": {
+    "subtitle": "subtitles.mmorpg.goelande.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/touche1"
+      },
+      {
+        "name": "mmorpg:goelande/touche2"
+      }
+    ]
+  },
+  "goelande.bourrasque": {
+    "subtitle": "subtitles.mmorpg.goelande.bourrasque",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/bourrasque"
+      }
+    ]
+  },
+  "goelande.blesse": {
+    "subtitle": "subtitles.mmorpg.goelande.blesse",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/blesse1"
+      },
+      {
+        "name": "mmorpg:goelande/blesse2"
+      }
+    ]
+  },
+  "goelande.mort": {
+    "subtitle": "subtitles.mmorpg.goelande.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/mort"
+      }
+    ]
+  },
+  "goelande.ambiance": {
+    "subtitle": "subtitles.mmorpg.goelande.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:goelande/ambiance1"
+      },
+      {
+        "name": "mmorpg:goelande/ambiance2"
+      }
+    ]
   }
 }

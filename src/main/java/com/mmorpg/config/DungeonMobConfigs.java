@@ -111,5 +111,9 @@ public final class DungeonMobConfigs {
         MobConfig mor = mob(m, "mortier", "Mortier", 15, Role.LANCEUR, 0.2);
         drop(mor, "piece_or", 0.85, 2, 7);
         drop(mor, "pierre_amelioration", 0.07, 1, 1);
+
+        MobConfig goe = mob(m, "goelande", "Goélande", 15, Role.RAPIDE, 0.25);
+        drop(goe, "piece_or", 0.85, 2, 6);
+        drop(goe, "algues_enchevetrees", 0.25, 1, 1);
     }
 }

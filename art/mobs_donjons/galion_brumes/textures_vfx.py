@@ -394,6 +394,129 @@ def cible():
     save_add(out, 'cible.png')
 
 
+# ---------------------------------------------------------------------------------------------- Goelande
+def _seg_dist(x, y, a, b):
+    ax, ay = a
+    bx, by = b
+    vx, vy = bx - ax, by - ay
+    t = np.clip(((x - ax) * vx + (y - ay) * vy) / max(vx * vx + vy * vy, 1e-6), 0, 1)
+    return np.hypot(x - ax - vx * t, y - ay - vy * t), t
+
+
+def volute():
+    """Volute de brume (64 x 64, additif) : nappe douce aux bords effiloches, enroulee sur elle-meme."""
+    n = 64
+    r, a = polar(n)
+    nz = noise(n, n, 4, 141, 3)
+    curl = 0.5 + 0.5 * np.sin(a * 2 + r * 7 + nz * 4)
+    v = np.clip(1 - r / (0.6 + 0.35 * nz), 0, 1) ** 0.9 * (0.6 + 0.4 * curl)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(BRUME, 2.0 + v * 2.9)
+    out[..., 3] = np.clip(v * 1.5, 0, 1) * 255
+    save_add(out, 'volute.png')
+
+
+def griffes():
+    """Griffures (64 x 64, additif) : trois entailles paralleles en biais, effilees aux deux bouts, coeur blanc."""
+    n = 64
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    v = np.zeros((n, n), np.float32)
+    for k, off in enumerate((-13, 0, 13)):
+        d, t = _seg_dist(x, y, (14 + off, 52 + off * 0.2), (46 + off, 10 + off * 0.2))
+        w = 3.2 * np.clip(np.sin(np.clip(t, 0, 1) * np.pi), 0, 1) ** 0.8 + 0.2
+        v = np.maximum(v, np.clip(1 - d / w, 0, 1) ** 0.8 * (0.85 + 0.15 * (k == 1)))
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(BRUME, 2 + v * 2.9)
+    out[..., 3] = np.clip(v * 1.4, 0, 1) * 255
+    save_add(out, 'griffes.png')
+
+
+def mouette():
+    """Mouette spectrale (4 images de 64 x 64 en bande, additif) : silhouette vue de face, ailes en M qui battent (haut, a
+    plat, bas, remontee), corps fusele, coeur clair et halo de brume, filets qui trainent sous elle."""
+    n, f = 64, 4
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    nz = noise(n, n, 5, 151, 2)
+    poses = [(14, 20), (5, -3), (-6, -14), (6, 6)]                            # (hauteur du poignet, hauteur du bout)
+    out = np.zeros((n, n * f, 4), np.float32)
+    for k, (hw, ht) in enumerate(poses):
+        v = np.zeros((n, n), np.float32)
+        body = np.clip(1 - np.hypot((x - 31.5) / 3.6, (y - 33) / 8.5), 0, 1)
+        head = np.clip(1 - np.hypot((x - 31.5) / 3.0, (y - 24) / 3.0), 0, 1)
+        v = np.maximum(v, np.maximum(body, head) ** 0.6)
+        for sx in (-1, 1):
+            sh, wr, tp = (31.5 + sx * 2, 31), (31.5 + sx * 13, 31 - hw), (31.5 + sx * 29, 31 - ht)
+            d1, t1 = _seg_dist(x, y, sh, wr)
+            d2, t2 = _seg_dist(x, y, wr, tp)
+            w1, w2 = 4.2 - 1.0 * t1, 3.2 * (1 - t2) ** 0.8 + 0.5
+            wing = np.maximum(np.clip(1 - d1 / w1, 0, 1), np.clip(1 - d2 / w2, 0, 1))
+            v = np.maximum(v, wing ** 0.7)
+        tail = np.clip(1 - np.abs(x - 31.5 - np.sin(y * 0.4 + k) * 1.5) / (2.2 * np.clip((60 - y) / 20, 0, 1) + 0.01), 0, 1) * (y > 38)
+        v = np.maximum(v, tail * 0.55 * np.clip((62 - y) / 24, 0, 1))
+        halo = np.clip(v * 1.0, 0, 1)
+        g = (halo * (0.75 + 0.25 * nz))
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(BRUME, 1.2 + g * 3.7)
+        img[..., 3] = np.clip(g * 1.25, 0, 1) * 255
+        eye = (np.hypot(x - 30, y - 23.5) < 0.9) | (np.hypot(x - 33, y - 23.5) < 0.9)
+        img[eye, :3] = (255, 255, 255)
+        out[:, k * n:(k + 1) * n] = img
+    save_add(out, 'mouette.png')
+
+
+def plume():
+    """Plume (32 x 32, translucide) : rachis en biais, vexille blanc bleui au bout gris, barbes ebouriffees."""
+    n = 32
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    d, t = _seg_dist(x, y, (6, 27), (26, 4))
+    w = 4.6 * np.clip(np.sin(np.clip(t * 1.05, 0, 1) * np.pi), 0, 1) ** 0.7
+    rnd = np.random.default_rng(161)
+    barbs = 0.5 + 0.5 * np.sin(t * 60 + rnd.uniform(0, 1))
+    m = (d < w * (0.86 + 0.14 * barbs)) & (t > 0.08)
+    out = np.zeros((n, n, 4), np.float32)
+    col = np.where((t > 0.78)[..., None], np.array((120, 140, 150), np.float32), np.array((226, 238, 242), np.float32))
+    col = col - (d / np.maximum(w, 0.1))[..., None] * 40
+    out[..., :3] = col
+    out[..., 3] = m * 235
+    shaft = (d < 0.7) & (t > 0.02)
+    out[shaft, :3] = (200, 210, 214)
+    out[shaft, 3] = 255
+    save(out, 'plume.png')
+
+
+def onde_cri():
+    """Onde du cri (128 x 128, additif) : trois anneaux concentriques ondules, le plus large le plus pale."""
+    n = 128
+    r, a = polar(n)
+    v = np.zeros_like(r)
+    for k, (rad, wd, amp) in enumerate(((0.9, 0.05, 0.55), (0.7, 0.04, 0.8), (0.5, 0.035, 1.0))):
+        rr = rad + 0.025 * np.sin(a * (9 + k * 2) + k)
+        v = np.maximum(v, np.clip(1 - np.abs(r - rr) / wd, 0, 1) * amp)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(BRUME, 1.5 + v * 3.4)
+    out[..., 3] = np.clip(v, 0, 1) * 255
+    save_add(out, 'onde_cri.png')
+
+
+def vent():
+    """Filets de vent (128 x 32, additif) : traits fins un peu courbes, effiles aux deux bouts, d'intensites inegales."""
+    w, h = 128, 32
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    rnd = np.random.default_rng(171)
+    v = np.zeros((h, w), np.float32)
+    for k in range(7):
+        yy, l0, ln, amp = rnd.uniform(5, 27), rnd.uniform(0.0, 0.35), rnd.uniform(0.45, 0.65), rnd.uniform(0.5, 1.0)
+        bend = rnd.uniform(-4, 4)
+        cy = yy + bend * (u - 0.5) ** 2 * 4
+        env = np.sin(np.clip((u - l0) / ln, 0, 1) * np.pi)
+        v = np.maximum(v, np.clip(1 - np.abs(y - cy) / (0.6 + 0.9 * env), 0, 1) * env * amp)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(BRUME, 2 + v * 2.9)
+    out[..., 3] = np.clip(v * 1.2, 0, 1) * 255
+    save_add(out, 'vent.png')
+
+
 def oeufs():
     mark = [(x, 2, (126, 53, 37)) for x in range(4, 12)] + [(x, 1, (126, 53, 37)) for x in range(6, 10)]
     mark += [(6, 6, (150, 210, 234)), (9, 6, (30, 40, 40)), (10, 6, (194, 191, 172)), (10, 5, (194, 191, 172))]
@@ -406,6 +529,9 @@ def oeufs():
     markm = [(6, 6, (150, 210, 234)), (9, 6, (150, 210, 234)), (6, 5, (126, 53, 37)), (7, 5, (126, 53, 37)), (8, 5, (126, 53, 37)), (9, 5, (126, 53, 37))]
     markm += [(12, y, (85, 144, 122)) for y in range(2, 7)] + [(11, 2, (85, 144, 122)), (13, 2, (85, 144, 122)), (12, 1, (255, 179, 71))]
     oeuf('mortier', [(31, 58, 71), (47, 84, 101), (68, 116, 133), (98, 151, 166)], [(67, 48, 31), (115, 87, 58), (255, 179, 71)], markm)
+    markg = [(x, 4, (201, 168, 67)) for x in range(9, 13)] + [(12, 5, (154, 70, 51)), (7, 4, (150, 210, 234))]
+    markg += [(x, y, (14, 19, 23)) for x in range(2, 5) for y in (10, 11)] + [(x, y, (14, 19, 23)) for x in range(12, 15) for y in (10, 11)]
+    oeuf('goelande', [(95, 114, 128), (138, 158, 169), (181, 199, 207), (214, 227, 232)], [(60, 78, 90), (83, 104, 117), (201, 168, 67)], markg)
     oeuf('noyeur', [(52, 66, 60), (74, 92, 83), (98, 119, 107), (126, 148, 133)], [(34, 47, 64), (61, 78, 102), (154, 70, 51)], mark)
 
 
@@ -426,5 +552,11 @@ if __name__ == '__main__':
     fumee_poudre()
     brulure()
     cible()
+    volute()
+    griffes()
+    mouette()
+    plume()
+    onde_cri()
+    vent()
     oeufs()
     print('textures galion_vfx ecrites')

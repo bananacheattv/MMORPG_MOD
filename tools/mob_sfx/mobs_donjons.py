@@ -1206,6 +1206,92 @@ def mortier(rng):
     write(m, 'ambiance2', layer((0, ghost(4, 1.5, 0.0), 0), (0.4, fuse(0, 0.5, 0.0), -10)), 'ambiance')
 
 
+# ---------------------------------------------------------------------------------------------- Galion : Goelande
+def gull(i=0, d=0.6, st=0.0):
+    sid, g, t = ((263786, 'mdj_galion_gull', 0.0), (496203, 'mdj_galion_gull', 0.45), (73497, 'mdj_galion_gullcall', 1.85),
+                 (75195, 'mdj_galion_gull', 1.18), (496203, 'mdj_galion_gull', 1.85), (496203, 'mdj_galion_gull', 2.8),
+                 (73497, 'mdj_galion_gullcall', 2.92), (75195, 'mdj_galion_gull', 0.1))[i]
+    return T(g, sid, t, d, st, 0.005, min(0.2, d / 3))                    # vrai goeland qui crie
+
+
+def gulls(i=0, t=0.0, d=1.2, st=0.0):
+    sid, g = ((561797, 'mdj_galion_gulls'), (468836, 'mdj_galion_gull'), (510204, 'mdj_galion_gulls'))[i]
+    return T(g, sid, t, d, st, 0.03, 0.3)                                   # vraie colonie de mouettes
+
+
+def big_wing(i=0, d=0.4, st=0.0):
+    sid, t = ((651753, 0.7), (362405, 1.22), (651753, 1.32), (362405, 2.1))[i]
+    return T('mdj_galion_bigwings', sid, t, d, st, 0.004, 0.12)             # vrai battement de grandes ailes
+
+
+def flutter(d=1.2, st=0.0):
+    return T('mdj_galion_bigwings', 651753, 0.7, d, st, 0.01, 0.3)          # vraies ailes qui froufroutent
+
+
+def gust_wind(i=0, t=0.0, d=1.2, st=0.0):
+    sid, t0 = ((688085, 0.1), (738085, 0.0), (381853, 0.0))[i]
+    return T('mdj_galion_gust', sid, t0 + t, d, st, 0.01, 0.3)             # vraie rafale
+
+
+def pass_by(i=0, d=1.0, st=0.0):
+    sid, g, t = ((877978, 'mdj_galion_whoosh', 0.0), (164207, 'mdj_galion_feathers', 0.0), (164201, 'mdj_galion_feathers', 0.0))[i]
+    return T(g, sid, t, d, st, 0.004, 0.25)                                 # vrai oiseau qui passe en piqué
+
+
+def feathers(i=0, d=0.5, st=0.0):
+    sid, t = ((594517, 1.55), (688554, 0.08), (494797, 0.0))[i]
+    return T('mdj_galion_feathers', sid, t, d, st, 0.003, 0.15)             # vraies plumes, vrai tissu
+
+
+def goelande(rng):
+    m = 'goelande'
+    # aile (3) : grandes ailes qui battent
+    write(m, 'aile1', layer((0, big_wing(0, 0.35, 0.0), 0)), 'detail')
+    write(m, 'aile2', layer((0, big_wing(1, 0.4, 1.5), 0)), 'detail')
+    write(m, 'aile3', layer((0, big_wing(2, 0.32, 0.5), 0)), 'detail')
+
+    # piaule (3) : vrais goelands, a peine assombris
+    write(m, 'piaule1', layer((0, gull(0, 0.4, -0.5), 0)), 'voix')
+    write(m, 'piaule2', layer((0, gull(1, 0.65, 0.0), 0)), 'voix')
+    write(m, 'piaule3', layer((0, gull(7, 0.9, -1.0), 0)), 'voix')
+
+    # plonge : piqué qui passe, un cri bref par-dessus
+    write(m, 'plonge', layer((0, pass_by(0, 1.0, 0.0), 0), (0.05, gull(0, 0.4, 0.5), -9)), 'attaque')
+
+    # griffe (2) : serres qui lacerent
+    write(m, 'griffe1', layer((0, claws(0), 0), (0.0, tear(0.0, 0.4), -4), (0.0, swipe(1.0, 0.35), -6)), 'attaque')
+    write(m, 'griffe2', layer((0, claws(2, -1.0), 0), (0.0, tear(-1.0, 0.4), -4)), 'attaque')
+
+    # sillage : brume qui siffle derriere elle
+    write(m, 'sillage', layer((0, pass_by(1, 0.9, 0.0), 0), (0.0, gust_wind(2, 0.0, 0.8, 0.0), -8)), 'attaque')
+
+    # cri : le grand cri de la nuee, une plainte de spectre tres bas dessous
+    write(m, 'cri', layer((0, gull(6, 0.8, -1.0), 0), (0.0, gull(2, 0.9, -1.5), -5), (0.05, ghost(1, 1.0, 0.0), -12)), 'voix')
+
+    # nuee (2) : mouettes qui fondent en criant, froissement d'ailes
+    write(m, 'nuee1', layer((0, gulls(0, 0.0, 1.3, 0.0), 0), (0.0, flutter(1.2, 1.0), -5)), 'attaque')
+    write(m, 'nuee2', layer((0, gulls(1, 0.2, 1.3, 0.0), 0), (0.1, big_wing(3, 0.6, 1.0), -6)), 'attaque')
+
+    # touche (2) : une mouette de brume eclate en plumes
+    write(m, 'touche1', layer((0, feathers(0, 0.5, 0.0), 0), (0.0, pass_by(2, 0.4, 2.0), -6)), 'attaque')
+    write(m, 'touche2', layer((0, feathers(1, 0.45, 0.0), 0), (0.0, feathers(2, 0.3, 0.0), -4)), 'attaque')
+
+    # bourrasque : coup d'ailes et rafale
+    write(m, 'bourrasque', layer((0, big_wing(1, 0.45, 0.0), 0), (0.03, gust_wind(0, 0.0, 1.3, 0.0), -1), (0.05, gust_wind(1, 0.0, 1.0, 0.0), -6)),
+          'attaque')
+
+    # blesse (2) : glapissements
+    write(m, 'blesse1', layer((0, gull(3, 0.6, 0.0), 0)), 'voix')
+    write(m, 'blesse2', layer((0, gull(4, 0.7, 1.0), 0)), 'voix')
+
+    # mort : long cri qui retombe, plumes, le vent l'emporte
+    write(m, 'mort', layer((0, glide(gull(5, 0.95, 0.0), 1.0, 0.88), 0), (0.3, feathers(0, 0.5, -1.0), -6), (0.4, wind(1.2, -1.0), -8)), 'mort')
+
+    # ambiance (2) : mouettes au loin dans le vent
+    write(m, 'ambiance1', layer((0, lp(gulls(2, 2.0, 2.5, 0.0), 3500), 0), (0.0, wind(2.0, -1.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(gulls(0, 3.0, 2.0, 0.0), 3000), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
-        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier}
+        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande}

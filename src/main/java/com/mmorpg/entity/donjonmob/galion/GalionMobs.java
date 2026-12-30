@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.mob;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 
-/** Mobs exclusifs du Galion des Brumes : Noyeur, Crabesque, Mortier. */
+/** Mobs exclusifs du Galion des Brumes : Noyeur, Crabesque, Mortier, Goelande. */
 public final class GalionMobs {
     /** Couleurs du galion : eau de mer (sombre, claire), ecume, brume, algues, rouille. */
     public static final int EAU = 0x2F6F7A, EAU_CLAIRE = 0x5AA6B0, ECUME = 0xDCF0F0, BRUME = 0x5FA8C8, ALGUE = 0x3B7136, ROUILLE = 0x8F5122;
@@ -81,6 +81,29 @@ public final class GalionMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_HURT = sound("mortier.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_DEATH = sound("mortier.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_MOR_AMBIENT = sound("mortier.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Goelande
+    public static final DeferredHolder<EntityType<?>, EntityType<GoelandeEntity>> GOELANDE = mob("goelande", GoelandeEntity::new, 1.2F, 1.0F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 60)
+                    .add(Attributes.MOVEMENT_SPEED, 0.3)
+                    .add(Attributes.FLYING_SPEED, 0.4)
+                    .add(Attributes.ARMOR, 2)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
+                    .add(Attributes.FOLLOW_RANGE, 32)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_FLAP = sound("goelande.aile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_CALL = sound("goelande.piaule");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_DIVE = sound("goelande.plonge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_RAKE = sound("goelande.griffe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_WAKE = sound("goelande.sillage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_SCREAM = sound("goelande.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_FLOCK = sound("goelande.nuee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_BURST = sound("goelande.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_GUST = sound("goelande.bourrasque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_HURT = sound("goelande.blesse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_DEATH = sound("goelande.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_AMBIENT = sound("goelande.ambiance");
 
     private GalionMobs() {
     }
