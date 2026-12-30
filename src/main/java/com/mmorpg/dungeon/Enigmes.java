@@ -615,7 +615,13 @@ final class Enigmes {
                 paint(s.pads[e.getKey()], size(), s.s[0]);
                 return true;
             });
-            step(in, now);
+            // celui qui tombe sort par le bas de la zone : on regarde toute la colonne
+            var all = new java.util.ArrayList<>(in);
+            var box = t.box();
+            for (ServerPlayer p : level.players()) if (!all.contains(p) && p.isAlive() && !p.isSpectator() && !p.getAbilities().flying
+                    && p.getX() >= box.get(0) && p.getX() < box.get(3) + 1 && p.getZ() >= box.get(2) && p.getZ() < box.get(5) + 1
+                    && p.getY() < o.getY() - 1 + num("fall", -3) && p.getY() >= box.get(1) - 30) all.add(p);
+            step(all, now);
         }
 
         void step(List<ServerPlayer> in, long now) {

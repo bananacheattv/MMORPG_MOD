@@ -49,7 +49,42 @@ public final class DungeonMobConfigs {
         c.drops.add(new MobConfig.Drop(item.contains(":") ? item : "mmorpg:" + item, chance, min, max));
     }
 
+    /** Les trente monstres de famille (vagues, champions, renforts de boss) : sans fiche, ils n'ont ni vie ni defense RPG. */
+    private static void families(Map<String, MobConfig> m) {
+        famille(m, 5, "ferraille_gobeline", "oreille_gobelin",
+                "gobelin_cogneur", "Gobelin Cogneur", Role.BRUTE, "gobelin_surineur", "Gobelin Surineur", Role.RAPIDE,
+                "gobelin_archer", "Gobelin Archer", Role.DISTANCE, "gobelin_chaman", "Gobelin Chaman", Role.LANCEUR,
+                "gobelin_artificier", "Gobelin Artificier", Role.DISTANCE);
+        famille(m, 20, "mucus_acide", "glande_venin",
+                "pallastre", "Pallastre", Role.BRUTE, "ailestre", "Ailestre", Role.RAPIDE, "bourdastre", "Bourdastre", Role.SPECIAL,
+                "scolastre", "Scolastre", Role.LANCEUR, "veneflore", "Vénéflore", Role.DISTANCE);
+        famille(m, 30, "os_maudit", "poussiere_ame",
+                "chacalos", "Chacalos", Role.RAPIDE, "sablarcos", "Sablarcos", Role.DISTANCE, "scorpios", "Scorpios", Role.SPECIAL,
+                "embaumos", "Embaumos", Role.BRUTE, "vautros", "Vautros", Role.RAPIDE);
+        famille(m, 40, "noyau_flamme", "cendre_ardente",
+                "djinnar", "Djinnar", Role.LANCEUR, "magmasaure", "Magmasaure", Role.BRUTE, "corbrase", "Corbrase", Role.RAPIDE,
+                "serpyre", "Serpyre", Role.SPECIAL, "molossard", "Molossard", Role.RAPIDE);
+        famille(m, 65, "eclat_givre", "noyau_glace",
+                "cervigel", "Cervigel", Role.RAPIDE, "yetigel", "Yétigel", Role.BRUTE, "oursigel", "Oursigel", Role.BRUTE,
+                "hermigel", "Hermigel", Role.SPECIAL, "harfangel", "Harfangel", Role.DISTANCE);
+        famille(m, 70, "essence_neant", "plaque_neant",
+                "dracith", "Dracith", Role.SPECIAL, "necrith", "Necrith", Role.LANCEUR, "golith", "Golith", Role.BRUTE,
+                "javelith", "Javelith", Role.DISTANCE, "fendith", "Fendith", Role.RAPIDE);
+    }
+
+    /** {@code list} : triplets cle, nom, role. */
+    private static void famille(Map<String, MobConfig> m, int level, String common, String rare, Object... list) {
+        for (int i = 0; i < list.length; i += 3) {
+            Role role = (Role) list[i + 2];
+            MobConfig c = mob(m, (String) list[i], (String) list[i + 1], level, role, role == Role.RAPIDE ? 0.3 : role == Role.BRUTE ? 0.22 : 0.25);
+            drop(c, common, 0.5, 1, 2);
+            drop(c, rare, 0.15, 1, 1);
+            drop(c, "piece_or", 0.8, 2, 8);
+        }
+    }
+
     public static void add(Map<String, MobConfig> m) {
+        families(m);
         // ---- Mine d'Amethyste (niveau 5)
         MobConfig pic = mob(m, "picassier", "Picassier", 5, Role.BRUTE, 0.22);
         drop(pic, "gemme_brute", 0.5, 1, 2);

@@ -324,6 +324,16 @@ final class Course extends Epreuve {
 
     // ------------------------------------------------------------------ pas de raccourci
 
+    /** Colonne d'un parcours, gagne ou non : ses chutes sont gerees par le parcours. */
+    static boolean covers(ServerLevel level, double x, double z) {
+        for (Trial t : TrialData.get(level.getServer()).all()) {
+            if (!t.kind().equals(TrialData.COURSE) || !t.dim().equals(level.dimension())) continue;
+            var b = t.box();
+            if (x >= b.get(0) && x < b.get(3) + 1 && z >= b.get(2) && z < b.get(5) + 1) return true;
+        }
+        return false;
+    }
+
     /** Parcours non termine qui contient ce point ? */
     static boolean at(ServerLevel level, double x, double y, double z) {
         for (Trial t : TrialData.get(level.getServer()).all()) {

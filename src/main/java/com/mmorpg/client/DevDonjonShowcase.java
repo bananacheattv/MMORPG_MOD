@@ -16,7 +16,8 @@ import java.util.Map;
 /**
  * Prises de vue des donjons en jeu (-Pshowcase=donjons -Dmmorpg.donjons=&lt;fichier&gt;) : chaque ligne « donjon nom x y z lacet tangage
  * [champ [ticks]] » (coordonnees du plan) construit au besoin l'exemplaire, place la camera puis capture (moins de 10 ticks : image d'un travelling, camera deplacee sans attendre). « cmd ... » lance une commande serveur
- * et « ecran carte » ouvre la carte. Un nom « apparition... » filme la venue du boss devant un vrai joueur. Outil de developpement, jamais en jeu.
+ * et « ecran carte » ouvre la carte.
+ * Les noms « sol... » et « chute... » jouent un vrai joueur en survie (chutes dans les vides) et notent ou il se trouve. Un nom « apparition... » filme la venue du boss devant un vrai joueur. Outil de developpement, jamais en jeu.
  */
 public final class DevDonjonShowcase {
     private record Shot(String dungeon, String name, double x, double y, double z, float yaw, float pitch, int fov, int ticks) {
@@ -33,6 +34,10 @@ public final class DevDonjonShowcase {
     private static void scmd(Minecraft mc, String c) {
         var s = mc.getSingleplayerServer();
         if (s != null) s.execute(() -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), c));
+    }
+
+    private static boolean real(Shot s) {
+        return s.name.startsWith("sol") || s.name.startsWith("chute");
     }
 
     private static void load() {
@@ -82,7 +87,13 @@ public final class DevDonjonShowcase {
             Shot cur = SHOTS.get(index);
             if (cur.name.startsWith("apparition")) {
                 if (--wait % 2 == 0) DevShowcase.shot(mc, String.format(Locale.ROOT, "donjon_%s_%s_%03d", cur.dungeon, cur.name, (cur.ticks - wait) / 2));
-            } else if (--wait == 2) DevShowcase.shot(mc, "donjon_" + SHOTS.get(index).dungeon + "_" + SHOTS.get(index).name);
+            } else if (--wait == 2) {
+                if (real(cur)) {
+                    String[] o = SLOTS.get(cur.dungeon).split(",");
+                    com.mmorpg.MMORPG.LOGGER.info("[CHUTE] {} : joueur en plan {} {} {}", cur.name, mc.player.getX() - Integer.parseInt(o[0]), mc.player.getY() - Integer.parseInt(o[1]) + 1, mc.player.getZ() - Integer.parseInt(o[2]));
+                }
+                DevShowcase.shot(mc, "donjon_" + cur.dungeon + "_" + cur.name);
+            }
             return;
         }
         if (index + 1 >= SHOTS.size()) {
@@ -105,8 +116,8 @@ public final class DevDonjonShowcase {
         wait = s.ticks;
         String[] o = at.split(",");
         // « apparition » : vrai joueur dans l'antre, le boss surgit comme en partie ; HUD visible, une image tous les 2 ticks
-        scmd(mc, s.name.startsWith("apparition") ? "gamemode creative @a" : "gamemode spectator @a");
-        if (mc.gui.hud.isHidden() == s.name.startsWith("apparition")) mc.gui.hud.toggle();
+        scmd(mc, real(s) ? "gamemode survival @a" : s.name.startsWith("apparition") ? "gamemode creative @a" : "gamemode spectator @a");
+        if (mc.gui.hud.isHidden() == (real(s) || s.name.startsWith("apparition"))) mc.gui.hud.toggle();
         mc.options.fov().set(s.fov);
         if (s.ticks < 10) {
             mc.player.snapTo(Integer.parseInt(o[0]) + s.x, Integer.parseInt(o[1]) - 1 + s.y, Integer.parseInt(o[2]) + s.z, s.yaw, s.pitch);
