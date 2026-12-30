@@ -8007,6 +8007,166 @@
       }
     ]
   },
+  "sporgeon.pas": {
+    "subtitle": "subtitles.mmorpg.sporgeon.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/pas1"
+      },
+      {
+        "name": "mmorpg:sporgeon/pas2"
+      },
+      {
+        "name": "mmorpg:sporgeon/pas3"
+      },
+      {
+        "name": "mmorpg:sporgeon/pas4"
+      }
+    ]
+  },
+  "sporgeon.grogne": {
+    "subtitle": "subtitles.mmorpg.sporgeon.grogne",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/grogne1"
+      },
+      {
+        "name": "mmorpg:sporgeon/grogne2"
+      },
+      {
+        "name": "mmorpg:sporgeon/grogne3"
+      }
+    ]
+  },
+  "sporgeon.leve": {
+    "subtitle": "subtitles.mmorpg.sporgeon.leve",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/leve"
+      }
+    ]
+  },
+  "sporgeon.martele": {
+    "subtitle": "subtitles.mmorpg.sporgeon.martele",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/martele1"
+      },
+      {
+        "name": "mmorpg:sporgeon/martele2"
+      }
+    ]
+  },
+  "sporgeon.jaillit": {
+    "subtitle": "subtitles.mmorpg.sporgeon.jaillit",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/jaillit1"
+      },
+      {
+        "name": "mmorpg:sporgeon/jaillit2"
+      },
+      {
+        "name": "mmorpg:sporgeon/jaillit3"
+      }
+    ]
+  },
+  "sporgeon.ruee": {
+    "subtitle": "subtitles.mmorpg.sporgeon.ruee",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/ruee"
+      }
+    ]
+  },
+  "sporgeon.galop": {
+    "subtitle": "subtitles.mmorpg.sporgeon.galop",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/galop1"
+      },
+      {
+        "name": "mmorpg:sporgeon/galop2"
+      },
+      {
+        "name": "mmorpg:sporgeon/galop3"
+      },
+      {
+        "name": "mmorpg:sporgeon/galop4"
+      }
+    ]
+  },
+  "sporgeon.choc": {
+    "subtitle": "subtitles.mmorpg.sporgeon.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/choc"
+      }
+    ]
+  },
+  "sporgeon.tambour": {
+    "subtitle": "subtitles.mmorpg.sporgeon.tambour",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/tambour1"
+      },
+      {
+        "name": "mmorpg:sporgeon/tambour2"
+      },
+      {
+        "name": "mmorpg:sporgeon/tambour3"
+      }
+    ]
+  },
+  "sporgeon.rugit": {
+    "subtitle": "subtitles.mmorpg.sporgeon.rugit",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/rugit"
+      }
+    ]
+  },
+  "sporgeon.spores": {
+    "subtitle": "subtitles.mmorpg.sporgeon.spores",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/spores1"
+      },
+      {
+        "name": "mmorpg:sporgeon/spores2"
+      }
+    ]
+  },
+  "sporgeon.cri": {
+    "subtitle": "subtitles.mmorpg.sporgeon.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/cri1"
+      },
+      {
+        "name": "mmorpg:sporgeon/cri2"
+      }
+    ]
+  },
+  "sporgeon.mort": {
+    "subtitle": "subtitles.mmorpg.sporgeon.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/mort"
+      }
+    ]
+  },
+  "sporgeon.ambiance": {
+    "subtitle": "subtitles.mmorpg.sporgeon.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:sporgeon/ambiance1"
+      },
+      {
+        "name": "mmorpg:sporgeon/ambiance2"
+      }
+    ]
+  },
   "thalassar.eveil": {
     "subtitle": "subtitles.mmorpg.thalassar.eveil",
     "sounds": [

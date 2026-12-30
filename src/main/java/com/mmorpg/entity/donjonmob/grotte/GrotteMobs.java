@@ -1,0 +1,49 @@
+package com.mmorpg.entity.donjonmob.grotte;
+
+import com.mmorpg.entity.RpgMonster;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.mob;
+import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
+
+/** Mobs exclusifs de la Grotte Mycelienne : Sporgeon, Truffard, Sporelin, Filandre, Morillon. */
+public final class GrotteMobs {
+    /** Couleurs de la grotte : lueur des spores (vive, sombre), lamelles, chapeau, chair, terre, mycelium. */
+    public static final int SPORE = 0xA2E44E, SPORE_SOMBRE = 0x3F8A1E, LAMELLE = 0xA85FD0, CHAPEAU = 0x2A7C80, CHAIR = 0xA8987E, TERRE = 0x402E1F,
+            MYCELIUM = 0xD4CEDE;
+
+    // ---------------------------------------------------------------------------------------------- Sporgeon
+    public static final DeferredHolder<EntityType<?>, EntityType<SporgeonEntity>> SPORGEON = mob("sporgeon", SporgeonEntity::new, 1.5F, 2.2F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 150)
+                    .add(Attributes.MOVEMENT_SPEED, 0.24)
+                    .add(Attributes.ARMOR, 6)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_STEP = sound("sporgeon.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_GRUNT = sound("sporgeon.grogne");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_RAISE = sound("sporgeon.leve");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_SLAM = sound("sporgeon.martele");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_SPROUT = sound("sporgeon.jaillit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_CHARGE = sound("sporgeon.ruee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_GALLOP = sound("sporgeon.galop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_RAM = sound("sporgeon.choc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_DRUM = sound("sporgeon.tambour");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_ROAR = sound("sporgeon.rugit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_SPORES = sound("sporgeon.spores");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_HURT = sound("sporgeon.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_DEATH = sound("sporgeon.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPG_AMBIENT = sound("sporgeon.ambiance");
+
+    private GrotteMobs() {
+    }
+
+    /** Charge la classe (et donc les enregistrements ci-dessus) avant l'inscription des registres. */
+    public static void init() {
+    }
+}

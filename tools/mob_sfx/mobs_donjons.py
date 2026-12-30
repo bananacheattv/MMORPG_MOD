@@ -1359,6 +1359,130 @@ def brumelin(rng):
     write(m, 'ambiance2', layer((0, lp(whisper(2, None, 2.0, 0.0), 4000), 0)), 'ambiance')
 
 
+
+# ------------------------------------------------------------------------------------------------ Grotte Mycelienne : Sporgeon
+# Brute champignon qui marche sur les poings : vraie creature en colere (rugissement profond), vrai ours, vrai halètement de
+# chien pour le souffle ; vrais corps lourds qui tombent dans la terre, vrais coups sourds pour les poings et le torse (un
+# coeur « dumpf » pour le creux du tambour), vraie boue sous les pas, vraie terre qu'on creuse et vraie chair mouillee qui
+# gicle quand les champignons jaillissent, vraies bouffees d'air et vrai aerosol pour les spores.
+
+def creature(t=0.2, d=1.0, st=0.0):
+    return T('mdj_grotte_breath', 546400, t, d, st, 0.02, 0.3)              # vraie creature en colere (rugissement)
+
+
+def groan(d=0.8, st=0.0, t=0.8):
+    return T('mdj_grotte_gorilla', 460031, t, d, st, 0.02, 0.25)            # vrai grognement-soupir de grand singe
+
+
+def pant(t=2.1, d=1.0, st=0.0):
+    return T('mdj_grotte_breath', 483702, t, d, st, 0.02, 0.25)             # vrai souffle lourd de bete
+
+
+def body_fall(t=0.0, d=0.9, st=0.0):
+    return T('mdj_grotte_ground', 504626, t, d, st, 0.002, 0.3)             # vrai corps tres lourd qui tombe dans la terre
+
+
+def dirt_hit(t=0.27, d=0.4, st=0.0):
+    return T('mdj_grotte_ground', 319222, t, d, st, 0.002, 0.15)            # vraie pierre qui frappe la terre
+
+
+def knuckle(t=0.06, d=0.28, st=0.0):
+    return T('mdj_grotte_ground', 536766, t, d, st, 0.001, 0.1)             # vrai coup sourd au sol
+
+
+def slam_hit(d=0.8, st=0.0):
+    return T('mdj_grotte_thump', 879268, 0.0, d, st, 0.001, 0.3)            # vrai impact lourd
+
+
+def body_hit(d=0.6, st=0.0):
+    return T('mdj_grotte_thump', 685204, 0.04, d, st, 0.001, 0.2)           # vrai coup dans un corps
+
+
+def dumpf(t=0.0, d=0.3, st=0.0):
+    return T('mdj_grotte_chest', 540985, t, d, st, 0.001, 0.1)              # vrai battement sourd (creux de la poitrine)
+
+
+def mud(t=0.15, d=0.42, st=0.0):
+    return T('mdj_grotte_mudstep', 488069, t, d, st, 0.003, 0.12)           # vrai pas dans la boue
+
+
+def gsquelch(sid=649982, t=0.0, d=0.5, st=0.0):
+    return T('mdj_grotte_squelch', sid, t, d, st, 0.002, 0.15)              # vraie chair mouillee qui gicle
+
+
+def dig(t=0.27, d=0.6, st=0.0):
+    return T('mdj_grotte_roots', 82722, t, d, st, 0.003, 0.2)               # vraie terre qu'on creuse
+
+
+def smash(t=0.34, d=0.7, st=0.0):
+    return T('mdj_grotte_crumble', 512243, t, d, st, 0.003, 0.25)           # vraie pierre qui eclate et s'ecroule
+
+
+def squish_step(t=0.02, d=0.38, st=0.0):
+    return T('geo_heavy_steps', 866957, t, d, st, 0.002, 0.12)              # vrai pas lourd qui ecrase la terre molle
+
+
+def deep_whoosh(d=0.9, st=0.0):
+    return T('geo_whoosh_heavy', 877977, 0.0, d, st, 0.02, 0.3)             # vrai souffle grave
+
+
+def sporgeon(rng):
+    m = 'sporgeon'
+    # pas (4) : un poing lourd dans la terre humide
+    for k, (t, st) in enumerate(((0.15, -2.0), (0.99, -1.0), (1.35, -2.5), (1.75, -1.5))):
+        write(m, f'pas{k + 1}', layer((0, squish_step((0.02, 0.42, 0.76, 1.0)[k], 0.36, st), 0), (0.0, lp(mud(t, 0.35, st), 2500), -7)), 'pas')
+
+    # grogne (3) : souffle de bete et grognement court
+    write(m, 'grogne1', layer((0, creature(0.2, 0.6, -1.0), 0)), 'voix')
+    write(m, 'grogne2', layer((0, groan(0.8, -1.0), 0), (0.0, pant(0.2, 0.6, -1.0), -8)), 'voix')
+    write(m, 'grogne3', layer((0, groan(0.6, 0.5, 0.75), 0), (0.0, creature(0.2, 0.4, 0.0), -9)), 'voix')
+
+    # leve : il inspire en levant les poings, l'air fend
+    write(m, 'leve', layer((0, swell(deep_whoosh(0.8, -1.0), 0.4), 0), (0.0, pant(2.1, 0.7, -1.0), -5)), 'attaque')
+
+    # martele (2) : les poings s'abattent, la terre encaisse et retombe
+    write(m, 'martele1', layer((0, slam_hit(0.8, -2.0), 0), (0.0, body_fall(0.0, 0.9, -1.5), -2), (0.05, dirt_hit(0.71, 0.5, -1.0), -5)), 'attaque')
+    write(m, 'martele2', layer((0, body_fall(0.0, 1.0, -2.0), 0), (0.0, slam_hit(0.7, -1.0), -3), (0.12, smash(1.08, 0.7, -1.0), -8)), 'attaque')
+
+    # jaillit (3) : les champignons percent la terre et giclent
+    write(m, 'jaillit1', layer((0, dig(0.27, 0.5, 1.0), 0), (0.03, gsquelch(649982, 0.0, 0.5, 0.0), -3)), 'attaque')
+    write(m, 'jaillit2', layer((0, dig(0.75, 0.45, 0.5), 0), (0.02, gsquelch(536765, 0.0, 0.5, 1.0), -3)), 'attaque')
+    write(m, 'jaillit3', layer((0, dig(1.19, 0.5, 0.0), 0), (0.0, gsquelch(734835, 0.0, 0.45, 0.5), -2), (0.08, smash(2.65, 0.5, 1.0), -10)), 'attaque')
+
+    # ruee : rugissement de charge et souffle
+    write(m, 'ruee', layer((0, creature(1.5, 1.0, 0.0), 0), (0.1, deep_whoosh(0.9, 0.0), -8)), 'attaque')
+
+    # galop (4) : poings et pieds qui martelent au galop
+    for k, (t, st) in enumerate(((1.75, -2.0), (2.22, -1.5), (2.55, -2.5), (2.89, -1.0))):
+        write(m, f'galop{k + 1}', layer((0, squish_step((0.42, 0.02, 1.0, 0.76)[k], 0.3, st - 1.0), 0), (0.0, lp(body_fall(0.0, 0.3, -2.0), 1500), -6)), 'pas')
+
+    # choc : il percute
+    write(m, 'choc', layer((0, body_hit(0.6, -2.0), 0), (0.0, slam_hit(0.6, -1.0), -3), (0.02, gsquelch(840618, 0.0, 0.4, -1.0), -8)), 'attaque')
+
+    # tambour (3) : coups sur la poitrine creuse
+    write(m, 'tambour1', layer((0, dumpf(0.0, 0.3, -2.0), 0), (0.0, lp(slam_hit(0.4, -3.0), 1400), -5)), 'attaque')
+    write(m, 'tambour2', layer((0, dumpf(0.26, 0.3, -1.5), 0), (0.0, lp(slam_hit(0.4, -2.5), 1400), -5)), 'attaque')
+    write(m, 'tambour3', layer((0, dumpf(0.12, 0.35, -3.0), 0), (0.0, lp(slam_hit(0.5, -3.5), 1200), -3), (0.0, lp(body_fall(0.0, 0.5, -2.0), 1500), -6)), 'attaque')
+
+    # rugit : grand rugissement, l'ours gronde dessous
+    write(m, 'rugit', layer((0, creature(0.2, 1.4, -1.0), 0), (0.1, bear(1.2, -1.0), -10)), 'voix')
+
+    # spores (2) : le chapeau crache ses spores
+    write(m, 'spores1', layer((0, puff(-2, 0.8), 0), (0.05, hiss(0.9, -2), -6)), 'attaque')
+    write(m, 'spores2', layer((0, puff(-3, 0.9, 442873), 0), (0.04, hiss(1.0, -3, 267709, 0.5), -7)), 'attaque')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, creature(0.2, 0.5, 1.0), 0)), 'voix')
+    write(m, 'cri2', layer((0, groan(0.7, 1.0), 0), (0.0, bear(0.5, 0.0), -8)), 'voix')
+
+    # mort : long rale qui retombe, il s'abat dans la terre, les spores s'echappent
+    write(m, 'mort', layer((0, glide(creature(1.5, 1.4, 0.0), 1.0, 0.88), 0), (0.85, body_fall(0.0, 1.1, -2.5), -1), (1.3, puff(-3, 0.9, 442873), -6)), 'mort')
+
+    # ambiance (2) : souffle lourd, bouffee de spores
+    write(m, 'ambiance1', layer((0, pant(2.1, 1.2, -1.0), 0), (0.3, puff(-2, 0.8), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, groan(0.9, -1.5), 0), (0.0, pant(0.2, 1.0, -1.5), -6)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
-        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin}
+        'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
+        'sporgeon': sporgeon}

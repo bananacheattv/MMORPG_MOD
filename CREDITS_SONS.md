@@ -1038,6 +1038,16 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « pour 3 » par piotrkier : https://freesound.org/people/piotrkier/sounds/700154/
 - « TinyMetalThings2 » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/734264/
 - « Bubbling Water Notification – UI Alert (CC0) » par ATP2-kh : https://freesound.org/people/ATP2-kh/sounds/844241/
+- « Footsteps_Mud_02.wav » par BenDrain : https://freesound.org/people/BenDrain/sounds/488069/
+- « Thud.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536766/
+- « Dog Heavy Breathing 1_1 » par Joao_Janz : https://freesound.org/people/Joao_Janz/sounds/483702/
+- « FEETMisc Squish Heavy footsteps » par JustWatson64 : https://freesound.org/people/JustWatson64/sounds/866957/
+- « Heartbeat (Dumpf-Dumpf) » par magnuswaker : https://freesound.org/people/magnuswaker/sounds/540985/
+- « Rock Smash » par NeoSpica : https://freesound.org/people/NeoSpica/sounds/512243/
+- « squelch_2 » par QuantumFellow : https://freesound.org/people/QuantumFellow/sounds/734835/
+- « Heavy Slam Impact » par Qvantor : https://freesound.org/people/Qvantor/sounds/879268/
+- « BodyHit1.wav » par Shakedown_M : https://freesound.org/people/Shakedown_M/sounds/685204/
+- « Angry Creature » par szegvari : https://freesound.org/people/szegvari/sounds/546400/
 - « BubblePopping » par Sess8it : https://freesound.org/people/Sess8it/sounds/762781/
 - « Snake hissing.mp3 » par schreibsel : https://freesound.org/people/schreibsel/sounds/540162/
 - « hiss3.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/343928/

@@ -1,0 +1,208 @@
+# -*- coding: utf-8 -*-
+"""Style des mobs de la Grotte Mycelienne : une foret de champignons geants que rien n'a jamais fauchee, sous une voute
+noire. Chair de champignon fibreuse beige, chapeaux bleu-vert sombre constelles de taches qui luisent jaune-vert, lamelles
+violettes lumineuses, mycelium blanc qui court partout, amadou rouille en consoles sur les vieux troncs, racines noires.
+Echelle 2 (32 texels par bloc), rendus a ~0,55."""
+import math
+
+import entity_kit as ek
+from entity_kit import pal, Mat, stamp, tatter, blotches, cracks
+
+P_PIED = pal('#231d1a', '#3e342c', '#5e5042', '#827260', '#a8987e', '#cbbea2', '#e8dfc8')         # chair fibreuse
+P_CHAPEAU = pal('#080e18', '#0f1d2e', '#152d44', '#1a4458', '#1f5e6a', '#2a7c80', '#45a49a', '#7ccfb8')
+P_LAMELLE = pal('#14081f', '#271138', '#3e1b58', '#5a287c', '#7c3aa4', '#a85fd0', '#d49af0')
+P_BIOLUM = pal('#132e0c', '#255a14', '#3f8a1e', '#6abb2c', '#a2e44e', '#dcff9a')
+P_RACINE = pal('#0e0906', '#1b120b', '#2a1d12', '#3c2a1a', '#503a24', '#684d30')
+P_MYCELIUM = pal('#38323a', '#5a5262', '#82788c', '#aaa2b4', '#d4cede', '#f2eef6')
+P_AMADOU = pal('#1c0d06', '#34170a', '#52250f', '#723816', '#93501f', '#b26c30', '#cf9050')       # console d'amadou
+P_PORES = pal('#6e5e48', '#8f7d62', '#b09e80', '#cdbf9f', '#e6dcc0')                              # dessous creme
+P_VOLVE = pal('#4a4035', '#6d6252', '#958a76', '#bdb39d', '#ddd5c0', '#f2ecdc')                   # membrane creme
+P_CREUX = pal('#050308', '#0b0710', '#140d1a')
+
+C = {'k': P_CREUX[1], 'K': (3, 2, 5), 'G': P_BIOLUM[5], 'g': P_BIOLUM[4], 'v': P_BIOLUM[3], 'L': P_LAMELLE[6], 'l': P_LAMELLE[5],
+     'p': P_PIED[1], 'P': P_PIED[3], 'w': P_MYCELIUM[4], 'W': P_MYCELIUM[3], 'a': P_AMADOU[5], 'A': P_AMADOU[2], 'r': P_RACINE[2]}
+GLOW = 'GgvLl'
+
+
+def spots(n=1.0, big=True, sides=True):
+    """Taches bioluminescentes : disques jaune-vert au coeur clair, plus serres sur le dessus."""
+    def d(f):
+        if f.name == 'down' or (f.side and not sides):
+            return
+        r = f.rng
+        k = 1.0 if f.name == 'up' else 0.55
+        for _ in range(max(1, int(k * n * f.w * f.h / (70.0 if big else 40.0) + 0.5))):
+            cx, cy = r.randrange(f.w), r.randrange(f.h)
+            rr = r.choice((1, 1, 2) if big else (0, 1))
+            for y in range(cy - rr, cy + rr + 1):
+                for x in range(cx - rr, cx + rr + 1):
+                    q = math.hypot(x - cx, y - cy)
+                    if q <= rr + 0.25:
+                        f.px(x, y, P_BIOLUM[5] if q < 0.6 else P_BIOLUM[4] if q < rr else P_BIOLUM[3], glow=True)
+    return d
+
+
+def bord_chapeau(f):
+    """Bord du chapeau (flancs) : liseré clair enroule en haut, marge striee qui s'assombrit vers le dessous."""
+    if not f.side:
+        return
+    for x in range(f.w):
+        f.px(x, 0, P_CHAPEAU[6] if (x * 5) % 7 else P_CHAPEAU[7])
+        if f.h > 2 and (x * 3) % 4 == 0:
+            for y in range(1, f.h):
+                f.px(x, y, P_CHAPEAU[2])
+        f.px(x, f.h - 1, P_LAMELLE[3] if x % 2 else P_LAMELLE[4], glow=x % 2 == 0)
+
+
+def lamelles(f):
+    """Dessous du chapeau : lamelles rayonnantes violettes lumineuses autour du pied, sombres entre elles."""
+    if f.name != 'down':
+        return
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            a = math.atan2(y - cy, x - cx)
+            q = math.hypot((x - cx) / max(1, cx), (y - cy) / max(1, cy))
+            g = (int((a + math.pi) * 16 / math.pi) % 2) == 0
+            if q < 0.3:
+                f.px(x, y, P_PIED[2])
+            elif g:
+                f.px(x, y, P_LAMELLE[6] if q < 0.55 else P_LAMELLE[5] if q < 0.82 else P_LAMELLE[4], glow=True)
+            else:
+                f.px(x, y, P_LAMELLE[2] if q < 0.8 else P_LAMELLE[1])
+
+
+def fibres(f):
+    """Chair fibreuse : fibres verticales coherentes (une teinte par fibre), fines craquelures ou luit le mycelium."""
+    if not f.side:
+        return
+    r = f.rng
+    x = 0
+    while x < f.w:
+        w = r.choice((1, 2, 2, 3))
+        k = r.choice((-1, 0, 0, 1))
+        if k:
+            for xx in range(x, min(f.w, x + w)):
+                for y in range(f.h):
+                    if r.random() < 0.85:
+                        c = f.get(xx, y)
+                        idx = min(range(len(P_PIED)), key=lambda i: sum(abs(c[j] - P_PIED[i][j]) for j in range(3)))
+                        f.px(xx, y, P_PIED[max(0, min(len(P_PIED) - 1, idx + k))])
+        if x + w < f.w and r.random() < 0.3:
+            for y in range(f.h):
+                if r.random() < 0.6:
+                    f.px(x + w, y, P_PIED[2])
+        x += w + 1
+    for _ in range(max(0, f.w * f.h // 90)):                     # fentes de chair : lueur de mycelium au fond
+        cx, cy = r.randrange(f.w), r.randrange(f.h)
+        for j in range(r.randint(2, 4)):
+            f.px(cx, cy + j, P_BIOLUM[3] if j % 2 else P_BIOLUM[2], glow=True)
+
+
+def veines(n=0.9, colors=None):
+    """Filaments de mycelium luisants qui courent sur la chair (verticaux, ramifies)."""
+    cols = colors or (P_BIOLUM[3], P_BIOLUM[4])
+
+    def d(f):
+        if not f.side:
+            return
+        r = f.rng
+        for _ in range(max(0, int(n * f.w / 7.0 + 0.4))):
+            x = r.randrange(f.w)
+            y0 = r.randrange(max(1, f.h // 3))
+            for y in range(y0, min(f.h, y0 + r.randint(max(1, f.h // 2), f.h))):
+                f.px(x, y, cols[1] if r.random() < 0.25 else cols[0], glow=True)
+                if r.random() < 0.18:
+                    x = max(0, min(f.w - 1, x + r.choice((-1, 1))))
+    return d
+
+
+def mycelium(n=1.0):
+    """Reseau de mycelium blanc mat (non lumineux) : fils fins qui serpentent sur les faces."""
+    def d(f):
+        r = f.rng
+        for _ in range(max(1, int(n * (f.w + f.h) / 10.0))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            for _ in range(r.randint(3, 9)):
+                f.px(x, y, P_MYCELIUM[4] if r.random() < 0.6 else P_MYCELIUM[3])
+                x = max(0, min(f.w - 1, x + r.choice((-1, 0, 1))))
+                y = max(0, min(f.h - 1, y + r.choice((-1, 1, 1))))
+    return d
+
+
+def bandes_amadou(f):
+    """Console d'amadou : bandes de croissance horizontales (flancs), arcs concentriques (dessus), pores cremes (dessous)."""
+    r = f.rng
+    if f.name == 'down':
+        for y in range(f.h):
+            for x in range(f.w):
+                f.px(x, y, P_PORES[2 + ((x * 7 + y * 3) % 5 == 0) - ((x + y * 5) % 9 == 0)])
+        return
+    if f.name == 'up':
+        cx, cy = (f.w - 1) / 2, -1.5
+        for y in range(f.h):
+            for x in range(f.w):
+                q = math.hypot((x - cx) / max(1, f.w / 2), (y - cy) / max(1, f.h + 1))
+                b = int(q * 5.5)
+                f.px(x, y, P_AMADOU[[5, 4, 3, 4, 2, 3, 2][min(6, b)]])
+        return
+    for y in range(f.h):
+        k = [5, 4, 3, 4, 2, 3][min(5, int(y * 6 / max(1, f.h)))]
+        for x in range(f.w):
+            c = P_AMADOU[k + (1 if r.random() < 0.12 else 0) - (1 if r.random() < 0.12 else 0)]
+            f.px(x, y, c)
+    for x in range(f.w):
+        f.px(x, f.h - 1, P_PORES[3])
+        f.px(x, 0, P_AMADOU[6])
+
+
+def ecailles_chapeau(f):
+    """Chapeau vu de dessus : petites ecailles sombres en arcs (marbrure du revetement)."""
+    if f.name != 'up':
+        return
+    r = f.rng
+    for _ in range(f.w * f.h // 22):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_CHAPEAU[2])
+        f.px(x + 1, y, P_CHAPEAU[3])
+
+
+def volve(f):
+    """Volve : membrane pale dechiree, plis verticaux irreguliers, bord haut clair, bas ronge et terreux."""
+    if not f.side:
+        return
+    r = f.rng
+    x = 0
+    while x < f.w:
+        for y in range(f.h):
+            f.px(x, y, P_VOLVE[1] if y > f.h // 3 else P_VOLVE[2])
+        x += r.choice((2, 3, 3, 4))
+    for x in range(f.w):
+        f.px(x, 0, P_VOLVE[5] if x % 2 else P_VOLVE[4])
+
+
+def terreux(f):
+    """Terre collee au bas des faces laterales."""
+    if not f.side:
+        return
+    r = f.rng
+    for x in range(f.w):
+        h = r.randint(1, max(1, f.h // 3))
+        for y in range(f.h - h, f.h):
+            f.px(x, y, P_RACINE[r.choice((1, 2, 3))])
+
+
+PIED = Mat(P_PIED, level=0.66, noise=0.1, scale=(2, 5), grad=0.3, up=0.15, down=-0.25, rim=0.1, decos=[fibres, veines(0.12, (P_BIOLUM[2], P_BIOLUM[3]))])
+PIED_SOMBRE = Mat(P_PIED, level=0.5, noise=0.12, scale=(2, 5), grad=0.3, up=0.1, down=-0.3, rim=0.12, decos=[fibres, veines(0.2, (P_BIOLUM[2], P_BIOLUM[3]))])
+PIED_TERRE = Mat(P_PIED, level=0.42, noise=0.14, scale=(1, 3), grad=0.35, up=0.1, down=-0.3, rim=0.12, decos=[fibres, terreux])
+CHAPEAU = Mat(P_CHAPEAU, level=0.5, noise=0.22, scale=3, grad=0.25, up=0.2, down=-0.3, rim=0.0, decos=[ecailles_chapeau, spots(0.35, sides=False), bord_chapeau, lamelles])
+CHAPEAU_DOME = Mat(P_CHAPEAU, level=0.56, noise=0.22, scale=3, grad=0.2, up=0.22, down=-0.3, rim=0.0, decos=[ecailles_chapeau, spots(0.22, sides=False)])
+CHAPEAU_PETIT = Mat(P_CHAPEAU, level=0.6, noise=0.18, scale=1.5, grad=0.3, up=0.25, rim=0.15, decos=[spots(1.6, big=False), lamelles])
+LAMELLE = Mat(P_LAMELLE, level=0.5, noise=0.12, grad=0.0, decos=[lamelles])
+BIOLUM = Mat(P_BIOLUM, level=0.65, noise=0.2, scale=1, grad=0.3, glow=True)
+RACINE = Mat(P_RACINE, level=0.5, noise=0.3, scale=(1, 3), grad=0.25, up=0.15, rim=0.18, decos=[veines(0.3, (P_BIOLUM[2], P_BIOLUM[3]))])
+MYCELIUM = Mat(P_MYCELIUM, level=0.55, noise=0.25, scale=(1, 2), grad=0.25, up=0.15, rim=0.1, decos=[mycelium(0.6)])
+FILAMENT = Mat(P_MYCELIUM, level=0.62, noise=0.2, scale=(1, 2), grad=0.4, rim=0.0)
+AMADOU = Mat(P_AMADOU, level=0.55, noise=0.15, scale=2, grad=0.0, up=0.0, down=0.0, rim=0.0, decos=[bandes_amadou])
+VOLVE = Mat(P_VOLVE, level=0.55, noise=0.18, scale=(1, 3), grad=0.45, up=0.2, rim=0.1, decos=[volve, tatter(3, 11, 0.05)])
+CREUX = Mat(P_CREUX, level=0.5, noise=0.2, grad=0.0, up=0.0, down=0.0)

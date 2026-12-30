@@ -277,6 +277,11 @@ QUERIES = {
     # Galion des Brumes : Brumelin (spectre de brume a la cloche)
     'mdj_galion_bell': ('ship bell', 5, 8), 'mdj_galion_handbell': ('hand bell ring', 5, 6), 'mdj_galion_whisper': ('ghost whisper', 5, 8),
     'mdj_galion_cloth': ('cloth flap', 5, 4), 'mdj_galion_ghostwoosh': ('ghostly whoosh', 5, 4), 'mdj_galion_wail': ('ghost wail', 5, 6),
+    # Grotte Mycelienne : Sporgeon (brute champignon, marche sur les poings comme un gorille)
+    'mdj_grotte_gorilla': ('gorilla', 6, 12), 'mdj_grotte_chest': ('chest beat', 5, 6), 'mdj_grotte_thump': ('body hit thump', 5, 4),
+    'mdj_grotte_ground': ('ground impact dirt', 5, 5), 'mdj_grotte_squelch': ('squelch', 6, 6), 'mdj_grotte_mudstep': ('mud footsteps', 5, 15),
+    'mdj_grotte_puff': ('puff air burst', 5, 4), 'mdj_grotte_crumble': ('earth crumble', 5, 10), 'mdj_grotte_roots': ('roots tearing', 5, 8),
+    'mdj_grotte_gallop': ('heavy running footsteps', 5, 10), 'mdj_grotte_breath': ('animal breathing heavy', 5, 10),
 }
 
 
