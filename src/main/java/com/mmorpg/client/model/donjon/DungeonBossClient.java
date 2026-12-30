@@ -93,6 +93,11 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
                 "cyclone", com.mmorpg.entity.donjon.CycloneAnims.COUNT, com.mmorpg.entity.donjon.CycloneEntity.RENDER_SCALE, 2.0F, 72,
                 com.mmorpg.entity.donjon.CycloneEntity.BOLT).withExtra((st, ps, o) -> DungeonHazardRenderer.cycloneFunnel(st.ageInTicks, com.mmorpg.entity.donjon.CycloneEntity.RENDER_SCALE, ps, o)));
+        event.registerEntityRenderer(DungeonBossRegistry.SILENCE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(SilenceModel.LAYER), SilenceModel.animations(), com.mmorpg.entity.donjon.SilenceAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "silence", com.mmorpg.entity.donjon.SilenceAnims.COUNT, com.mmorpg.entity.donjon.SilenceEntity.RENDER_SCALE, 1.8F, 72,
+                com.mmorpg.entity.donjon.SilenceEntity.TEAL));
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_DOUBLE.get(), DungeonWeakPointRenderer::ysoldeDouble);
         event.registerEntityRenderer(DungeonBossRegistry.YSOLDE.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(YsoldeModel.LAYER), YsoldeModel.animations(), com.mmorpg.entity.donjon.YsoldeAnims.LENGTH_TICKS,
@@ -136,6 +141,7 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(InvictusModel.LAYER, InvictusModel::createBodyLayer);
         event.registerLayerDefinition(CadranModel.LAYER, CadranModel::createBodyLayer);
         event.registerLayerDefinition(CycloneModel.LAYER, CycloneModel::createBodyLayer);
+        event.registerLayerDefinition(SilenceModel.LAYER, SilenceModel::createBodyLayer);
         event.registerLayerDefinition(BulleAbysseModel.LAYER, BulleAbysseModel::createBodyLayer);
     }
 

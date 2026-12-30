@@ -890,4 +890,38 @@ public final class DungeonBossFx {
             level.addParticle(p(SPARK, AlchimereEntity.BRASS), s.x + j(r, 0.2), s.y + j(r, 0.2), s.z + j(r, 0.2), 0, 0.02, 0);
         }
     }
+
+    static void silenceTick(SilenceEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // le coeur se fend : eclats sarcelle, poussiere de pierre qui retombe
+            if (t % 2 == 0) {
+                Vec3 c = m.heart(1.0F);
+                level.addParticle(p(GLINT, SilenceEntity.TEAL), c.x + j(r, 0.5), c.y + j(r, 0.5), c.z + j(r, 0.5), j(r, 0.08), 0.04, j(r, 0.08));
+                level.addParticle(p(DUST, SilenceEntity.STONE), c.x + j(r, 1.2), c.y + r.nextDouble(), c.z + j(r, 1.2), 0, -0.04, 0);
+            }
+            return;
+        }
+        // le coeur luit dans la poitrine ouverte, poussiere qui tombe de l'ourlet, lueur qui coule des yeux du masque
+        if (t % 5 == 0) {
+            Vec3 c = m.heart(1.0F);
+            level.addParticle(p(GLINT, SilenceEntity.TEAL), c.x + j(r, 0.25), c.y + j(r, 0.25), c.z + j(r, 0.25), 0, 0.01, 0);
+        }
+        if (t % 4 == 0) {
+            Vec3 h = m.hem(1.0F);
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(p(DUST, SilenceEntity.STONE), h.x + Math.cos(a) * 1.4, h.y + 0.1, h.z + Math.sin(a) * 1.4, 0, 0.01, 0);
+        }
+        if (t % 9 == 0) {
+            Vec3 k = m.mask(1.0F);
+            level.addParticle(p(DUST, SilenceEntity.TEAL), k.x + j(r, 0.2), k.y - 0.1, k.z + j(r, 0.2), 0, -0.03, 0);
+        }
+        if (m.inMaze() && t % 3 == 0) {
+            Vec3 c = m.heart(1.0F);
+            double a = r.nextDouble() * Math.PI * 2, rr = 0.6 + r.nextDouble() * 0.8;
+            level.addParticle(p(GLINT, SilenceEntity.WHITE), c.x + Math.cos(a) * rr, c.y + j(r, 0.4), c.z + Math.sin(a) * rr, -Math.cos(a) * 0.03, 0, -Math.sin(a) * 0.03);
+        }
+    }
 }

@@ -62,6 +62,8 @@ THEMES = {
                    orn='horloge', portrait=('boss_donjons', 'cadran', 20, 4, 3.0, (0.5, 0.42, 0.56)), sky='#1e120a'),
     'cyclone': dict(rim=('#0a0e16', '#2a3444', '#8a96a6', '#e4ecf4'), gem='#78beff', plate='#060a12', bar=('#0c2a5a', '#2a78d8', '#bfe4ff'),
                     orn='tempete', portrait=('boss_donjons', 'cyclone', 20, 4, 3.0, (0.5, 0.2, 0.46)), sky='#0e1626'),
+    'silence': dict(rim=('#060a0b', '#1e2a2e', '#7c8a86', '#d6ece6'), gem='#3cc8bc', plate='#040808', bar=('#04403c', '#1ea69c', '#b4fff2'),
+                    orn='silence', portrait=('boss_donjons', 'silence', 20, 4, 3.0, (0.58, 0.18, 0.44)), sky='#081414'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -487,6 +489,36 @@ def ornament(im, th, rim, gem, rnd):
         d.ellipse([S(bx - 5), S(by - 5), S(bx + 5), S(by + 5)], fill=bo, outline=hexc('#1a52c0'))
         d.ellipse([S(bx - 2), S(by - 2), S(bx + 2), S(by + 2)], fill=hexc('#060a14'))
         d.point([(S(bx - 2.5), S(by - 2.5))], fill=bo_l)
+    elif o == 'silence':
+        # corniche de basalte de la cite engloutie, cloches muettes (sans battant) qui pendent a des chainettes, couture sarcelle
+        # sous la plaque (la bouche cousue), masque aux yeux vides au bout dans une aureole de fer brisee
+        te, te_l = hexc('#3cc8bc'), hexc('#b4fff2')
+        ba, ba_d, ba_l = hexc('#33444a'), hexc('#0a0f11'), hexc('#748a8e')
+        br, br_d, br_l = hexc('#a07830'), hexc('#3a2810'), hexc('#dcb860')
+        fe = hexc('#3c4146')
+        d.rectangle([S(110), S(3), S(514), S(10)], fill=ba, outline=ba_d)
+        d.line([(S(111), S(4)), (S(513), S(4))], fill=ba_l, width=S(1))
+        for x0 in range(124, 506, 31):                                                      # felures sarcelle
+            d.line([(S(x0), S(5)), (S(x0 + 2), S(7)), (S(x0 + 1), S(9))], fill=te, width=S(1))
+        for k, x0 in enumerate(range(150, 500, 58)):                                        # cloches muettes sous la plaque
+            ln = (4, 7, 5, 8, 6, 5)[k % 6]
+            d.line([(S(x0), S(100)), (S(x0), S(100 + ln))], fill=fe, width=S(1))
+            y0 = 100 + ln
+            d.polygon([(S(x0 - 2), S(y0)), (S(x0 + 2), S(y0)), (S(x0 + 4), S(y0 + 7)), (S(x0 - 4), S(y0 + 7))], fill=br, outline=br_d)
+            d.line([(S(x0 - 5), S(y0 + 7)), (S(x0 + 5), S(y0 + 7))], fill=br_l, width=S(1))
+        for x0 in range(140, 500, 12):                                                      # couture : points croises
+            d.line([(S(x0), S(97)), (S(x0 + 6), S(97))], fill=hexc('#1e2a2e'), width=S(1))
+            d.line([(S(x0 + 3), S(95)), (S(x0 + 3), S(99))], fill=te, width=S(1))
+        bx, by = 548, 20                                                                    # masque dans l'aureole brisee
+        for a0, a1 in ((200, 280), (300, 380), (400, 470)):
+            d.arc([S(bx - 17), S(by - 17), S(bx + 17), S(by + 17)], a0, a1, fill=fe, width=S(3))
+        d.ellipse([S(bx - 8), S(by - 11), S(bx + 8), S(by + 11)], fill=hexc('#bfc1bb'), outline=hexc('#3a3c3a'), width=S(1))
+        for sx in (-1, 1):
+            d.line([(S(bx + sx * 4 - 2), S(by - 3)), (S(bx + sx * 4 + 2), S(by - 3))], fill=hexc('#040808'), width=S(2))
+            d.line([(S(bx + sx * 4), S(by - 1)), (S(bx + sx * 4), S(by + 4))], fill=te, width=S(1))
+        d.line([(S(bx - 4), S(by + 6)), (S(bx + 4), S(by + 6))], fill=hexc('#5a5d5a'), width=S(1))
+        for x in (-3, 0, 3):
+            d.line([(S(bx + x), S(by + 4.5)), (S(bx + x), S(by + 7.5))], fill=te_l, width=S(1))
     elif o == 'abysse':
         # frise d'or du temple englouti en vagues le long du bord haut (perles de nacre), algues qui pendent sous la plaque
         # semees de points luminescents, branche de corail et coquille d'or au bout

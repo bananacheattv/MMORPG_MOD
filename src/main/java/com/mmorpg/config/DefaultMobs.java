@@ -266,6 +266,15 @@ public final class DefaultMobs {
         drop(cyclone, "pierre_amelioration", 1.0, 4, 10);
         cyclone.abilities.put("leashRadius", 22.0);
         m.put("cyclone", cyclone);
+        // Le Coeur du Silence : boss de la Cite du Silence (le labyrinthe d'echos : trouver les breches des murs invisibles, frapper son coeur)
+        MobConfig silence = boss(95, 6000, 680, 40, 6.0, 4.0, 0.24, 1.0);
+        silence.displayName = "Le Cœur du Silence";
+        drop(silence, "cristal_arcanique", 0.95, 1, 2);
+        drop(silence, "poussiere_ame", 0.9, 1, 3);
+        drop(silence, "piece_or", 1.0, 84, 160);
+        drop(silence, "pierre_amelioration", 1.0, 5, 10);
+        silence.abilities.put("leashRadius", 22.0);
+        m.put("silence", silence);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

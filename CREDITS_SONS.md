@@ -1247,3 +1247,33 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wind5.mp3 » par vandale : https://freesound.org/people/vandale/sounds/379472/
 - « ice_cracking_01.flac » par wwstudioswastaken : https://freesound.org/people/wwstudioswastaken/sounds/624163/
 - « Fast whoosh, bamboo swoosh through air, version 1 » par zapsplat.com : https://freesound.org/people/zapsplat.com/sounds/719636/
+- « Breathe 1 » par _stubb : https://freesound.org/people/_stubb/sounds/389613/
+- « Whisper.wav » par AlexMiller2000 : https://freesound.org/people/AlexMiller2000/sounds/620041/
+- « ewspr_22.wav » par artfwo : https://freesound.org/people/artfwo/sounds/120675/
+- « Simple heartbeat » par Bpianoholic : https://freesound.org/people/Bpianoholic/sounds/493132/
+- « Heartbeat 97 BPM » par Cloud-10 : https://freesound.org/people/Cloud-10/sounds/688735/
+- « sh sound effect (voice shh) » par connerdrake98 : https://freesound.org/people/connerdrake98/sounds/701175/
+- « Muffled Bell.mp3 » par Coonick : https://freesound.org/people/Coonick/sounds/235662/
+- « Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac » par corkob : https://freesound.org/people/corkob/sounds/392668/
+- « WineGlass 05.wav » par Department64 : https://freesound.org/people/Department64/sounds/544402/
+- « Stone crash » par discofield : https://freesound.org/people/discofield/sounds/711657/
+- « whispering male » par germanio : https://freesound.org/people/germanio/sounds/369913/
+- « Water Drop 01 » par LilMati : https://freesound.org/people/LilMati/sounds/348022/
+- « Water Drop 02 » par LilMati : https://freesound.org/people/LilMati/sounds/349873/
+- « landslider longdrum 1 » par Logicogonist : https://freesound.org/people/Logicogonist/sounds/811070/
+- « earth_combined.mp3 » par lostchocolatelab : https://freesound.org/people/lostchocolatelab/sounds/17451/
+- « foley cloth rustle.wav » par martian : https://freesound.org/people/martian/sounds/19291/
+- « Heavy Heartbeat » par MickBoere : https://freesound.org/people/MickBoere/sounds/276578/
+- « Whispers » par Nicolas4677 : https://freesound.org/people/Nicolas4677/sounds/446580/
+- « Shush! » par OwlStorm : https://freesound.org/people/OwlStorm/sounds/151224/
+- « heavy breathing low quality » par punker2 : https://freesound.org/people/punker2/sounds/682949/
+- « Objects, Glass, Hit 8 » par quatricise : https://freesound.org/people/quatricise/sounds/741894/
+- « Stone Sliding » par qubodup : https://freesound.org/people/qubodup/sounds/743262/
+- « Kirkstall Rock Crumble .wav » par rokenjocu : https://freesound.org/people/rokenjocu/sounds/262118/
+- « - Deep Breath » par rrehl : https://freesound.org/people/rrehl/sounds/717167/
+- « breath.wav » par saha213131 : https://freesound.org/people/saha213131/sounds/676298/
+- « Impact: Stone » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/476117/
+- « Stone Impact Rubble Debris 14 » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/569510/
+- « Smashed/demolished brick wall crumbling/caving in » par Squirrel_404 : https://freesound.org/people/Squirrel_404/sounds/829103/
+- « Cave Temple Creatures Monk Fantasy SFX Ambience 201004_0057_01.wav » par szegvari : https://freesound.org/people/szegvari/sounds/537792/
+- « PiedraDesmoronandose.wav » par Trancox : https://freesound.org/people/Trancox/sounds/391919/

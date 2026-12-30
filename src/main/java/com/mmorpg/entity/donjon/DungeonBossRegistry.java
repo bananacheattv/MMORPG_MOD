@@ -413,6 +413,32 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_CYC_AMBIENT = sound("cyclone.ambiance");
     public static final DeferredItem<SpawnEggItem> CYCLONE_EGG = ITEMS.registerItem("cyclone_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(CYCLONE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Le Coeur du Silence (Cite du Silence)
+    public static final DeferredHolder<EntityType<?>, EntityType<SilenceEntity>> SILENCE =
+            ENTITIES.registerEntityType("silence", SilenceEntity::new, MobCategory.MONSTER, b -> b.sized(2.8F, 6.0F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_WAKE = sound("silence.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_CRY = sound("silence.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_ROAR = sound("silence.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_SLAM = sound("silence.frappe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_SCREAM = sound("silence.cri_muet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_CLAP = sound("silence.echos");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_ECHO = sound("silence.echo");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_BEAT = sound("silence.battement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_HANDS = sound("silence.mains");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_HAND = sound("silence.main");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_BELL = sound("silence.chape");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_MAZE = sound("silence.cocon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_PULSE = sound("silence.pulsation");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_WALL = sound("silence.mur");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_HEART_HIT = sound("silence.coup_coeur");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_FALL = sound("silence.chute");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_SILENCE = sound("silence.grand_silence");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_HIT = sound("silence.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_STEP = sound("silence.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_DEATH = sound("silence.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SIL_AMBIENT = sound("silence.ambiance");
+    public static final DeferredItem<SpawnEggItem> SILENCE_EGG = ITEMS.registerItem("silence_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(SILENCE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
@@ -428,6 +454,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("invictus", INVICTUS);
         ModEntities.SPAWNABLE.put("cadran", CADRAN);
         ModEntities.SPAWNABLE.put("cyclone", CYCLONE);
+        ModEntities.SPAWNABLE.put("silence", SILENCE);
     }
 
     private DungeonBossRegistry() {
@@ -550,6 +577,13 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 20)
                 .build());
+        event.put(SILENCE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 3000)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.ARMOR, 15)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 24)
+                .build());
         event.put(CYCLONE.get(), RpgBoss.createBossAttributes()
                 .add(Attributes.MAX_HEALTH, 3000)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
@@ -618,6 +652,7 @@ public final class DungeonBossRegistry {
             event.accept(INVICTUS_EGG.get());
             event.accept(CADRAN_EGG.get());
             event.accept(CYCLONE_EGG.get());
+            event.accept(SILENCE_EGG.get());
         }
     }
 }

@@ -1907,3 +1907,113 @@ BRONZE_VENTS = Mat(P_BRONZE, level=0.55, noise=0.18, scale=2, grad=0.35, up=0.25
 
 C_CYC = {'K': (6, 10, 20), 'B': P_FOUDRE[5], 'b': P_FOUDRE[3], 'd': P_FOUDRE[1], 'G': P_BRONZE[6], 'g': P_BRONZE[4], 'w': P_ORAGE[7]}
 GLOW_CYC = 'Bbd'
+
+
+# ================================================================================================ Cite du Silence (le Coeur du Silence)
+P_BASALTE = pal('#0a0f11', '#121a1d', '#1b262a', '#263439', '#33444a', '#43575d', '#586e74', '#748a8e')
+P_SILENCE = pal('#022624', '#044a46', '#0a7470', '#1ea69c', '#58d6c8', '#b4fff2')
+P_LINCEUL = pal('#16191b', '#262a2d', '#383d40', '#4e5457', '#686e71', '#868c8e', '#a8adae', '#cbcfcf')
+P_MASQUE_S = pal('#3a3c3a', '#5a5d5a', '#7c7f7b', '#9ea19c', '#bfc1bb', '#dcddd6', '#f2f2ec')
+
+
+def fissures_silence(n=1.0):
+    """Basalte de la cite engloutie : fines felures ou couve une lueur sarcelle (quelques traits brises)."""
+    def deco(f):
+        r = f.rng
+        for _ in range(int(max(0, (f.w * f.h) / 160 * n + r.random()))):
+            x, y = r.randrange(f.w), r.randrange(f.h)
+            for k in range(r.randint(3, 8)):
+                if not (0 <= x < f.w and 0 <= y < f.h):
+                    break
+                f.px(x, y, P_SILENCE[2] if k % 2 else P_SILENCE[3], glow=True)
+                x += r.choice((-1, 0, 1))
+                y += r.choice((0, 1, 1))
+    return deco
+
+
+def plis_linceul(f):
+    """Linceul : longs plis verticaux (ombre + lumiere), ourlet effiloche en bas des faces laterales."""
+    if f.name in ('up', 'down'):
+        return
+    r = f.rng
+    x = r.randrange(0, 3)
+    while x < f.w:
+        for y in range(f.h):
+            f.px(x, y, ek.mul(f.get(x, y), 0.72))
+            if x + 1 < f.w:
+                f.px(x + 1, y, ek.mul(f.get(x + 1, y), 1.12))
+        x += r.randint(3, 5)
+    for xx in range(f.w):
+        if r.random() < 0.35:
+            f.px(xx, f.h - 1, P_LINCEUL[0])
+
+
+def masque_silence(f):
+    """Masque de pierre lisse : deux fentes d'yeux vides d'ou coulent deux larmes de lueur sarcelle, bouche cousue (couture
+    sarcelle aux points croises)."""
+    if f.name != 'north':
+        return
+    w, h = f.w, f.h
+    for y in range(h):                                       # ovale : coins assombris
+        for x in range(w):
+            if (x in (0, w - 1)) and (y < 2 or y > h - 3):
+                f.px(x, y, P_MASQUE_S[1])
+    ey = 3
+    for x0 in (1, w - 3):
+        f.px(x0, ey, (4, 8, 8))
+        f.px(x0 + 1, ey, (4, 8, 8))
+        f.px(x0, ey - 1, P_MASQUE_S[3])
+        f.px(x0 + 1, ey - 1, P_MASQUE_S[3])
+        xl = x0 + (1 if x0 < w // 2 else 0)
+        for k in range(1, 4):
+            if ey + k < h:
+                f.px(xl, ey + k, P_SILENCE[4 if k == 1 else 3], glow=True)
+    my = h - 3
+    for x in range(2, w - 2):
+        f.px(x, my, P_MASQUE_S[1])
+    for x in range(2, w - 2, 2):
+        f.px(x, my - 1, P_SILENCE[4], glow=True)
+        f.px(x, my + 1, P_SILENCE[4], glow=True)
+        f.px(x, my, P_SILENCE[5], glow=True)
+
+
+def signes_etole(f):
+    """Etole : bande sombre sarcelle, signes muets brodes (petites croix qui luisent) et liseres clairs."""
+    if f.name not in ('north', 'south'):
+        return
+    for y in range(f.h):
+        f.px(0, y, P_SILENCE[2])
+        f.px(f.w - 1, y, P_SILENCE[2])
+    for y in range(2, f.h - 1, 4):
+        cx = f.w // 2
+        f.px(cx, y, P_SILENCE[4], glow=True)
+        f.px(cx, y - 1, P_SILENCE[3], glow=True)
+        f.px(cx, y + 1, P_SILENCE[3], glow=True)
+
+
+def coeur_silence(f):
+    """Coeur de cristal : facettes sarcelle qui luisent, eclat blanc au centre."""
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            d = abs(x - cx) + abs(y - cy)
+            k = 5 if d < 0.8 else 4 if d < 1.8 else 3 if (x + y) % 2 else 2
+            f.px(x, y, P_SILENCE[k], glow=True)
+
+
+BASALTE = Mat(P_BASALTE, level=0.5, noise=0.16, scale=3, grad=0.3, up=0.15, rim=0.25, decos=[fissures_silence(1.0)])
+BASALTE_CLAIR = Mat(P_BASALTE, level=0.72, noise=0.12, scale=3, grad=0.25, up=0.2, rim=0.2, decos=[fissures_silence(0.5)])
+LINCEUL = Mat(P_LINCEUL, level=0.66, noise=0.1, scale=4, grad=0.4, up=0.2, rim=0.1, decos=[plis_linceul])
+LINCEUL_SOMBRE = Mat(P_LINCEUL, level=0.36, noise=0.1, scale=4, grad=0.4, up=0.2, rim=0.1, decos=[plis_linceul])
+MASQUE_S = Mat(P_MASQUE_S, level=0.68, noise=0.06, scale=4, grad=0.2, up=0.15, rim=0.25, decos=[masque_silence])
+PIERRE_PALE = Mat(P_MASQUE_S, level=0.6, noise=0.1, scale=3, grad=0.25, up=0.15, rim=0.2)
+COTE = Mat(P_OS, level=0.72, noise=0.12, scale=2, grad=0.2, up=0.2, rim=0.2, decos=[fissures_os(0.5)])
+COEUR_S = Mat(P_SILENCE, level=0.7, noise=0.05, decos=[coeur_silence], glow=True)
+SILENCE_GLOW = Mat(P_SILENCE, level=0.75, noise=0.1, grad=0.2, glow=True)
+CREUX_S = Mat(P_CREUX, level=0.4, noise=0.1)
+BRONZE_CLOCHE = Mat(P_BRONZE, level=0.5, noise=0.2, scale=2, grad=0.4, up=0.25, rim=0.3, decos=[blotches(0.9, (P_VERDET[2], P_VERDET[1]), (0.5, 1.4))])
+ETOLE = Mat(P_SILENCE, level=0.12, noise=0.08, scale=3, grad=0.2, decos=[signes_etole])
+FER_CHAINE = Mat(P_FER, level=0.4, noise=0.15, scale=2, grad=0.2, rim=0.2)
+
+C_SIL = {'K': (4, 8, 8), 'T': P_SILENCE[5], 't': P_SILENCE[3], 'd': P_SILENCE[1], 'w': P_MASQUE_S[6]}
+GLOW_SIL = 'Ttd'

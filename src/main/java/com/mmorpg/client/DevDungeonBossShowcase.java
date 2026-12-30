@@ -129,6 +129,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {220, 0.87}, {300, 0.82}, {380, 0.79}, {460, 0.76}, {600, 0.72}, {700, 0.49}},
                     "oeil", 1700, 90, "minecraft:smooth_basalt", "minecraft:lightning_rod");
         }
+        if (key.equals("silence")) {
+            return new Plan(new String[][]{{"110", "frappe"}, {"170", "cri_muet"}, {"240", "echos"}, {"320", "battement"},
+                    {"400", "mains"}, {"480", "chape"}, {"570", "_retour"}},
+                    new double[][]{{150, 0.93}, {220, 0.87}, {300, 0.82}, {380, 0.79}, {460, 0.76}, {600, 0.72}, {700, 0.49}},
+                    "labyrinthe", 1800, 95, "minecraft:polished_deepslate", "minecraft:soul_lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 
