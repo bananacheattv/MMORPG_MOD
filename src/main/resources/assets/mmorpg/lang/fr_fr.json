@@ -1853,5 +1853,21 @@
   "subtitles.mmorpg.brumelin.murmure": "Le Brumelin murmure",
   "subtitles.mmorpg.brumelin.cri": "Le Brumelin gémit",
   "subtitles.mmorpg.brumelin.mort": "Le linceul retombe, vide",
-  "subtitles.mmorpg.brumelin.ambiance": "Une cloche au loin dans la brume"
+  "subtitles.mmorpg.brumelin.ambiance": "Une cloche au loin dans la brume",
+  "entity.mmorpg.sporgeon": "Sporgeon",
+  "item.mmorpg.sporgeon_spawn_egg": "Œuf d'apparition de Sporgeon",
+  "subtitles.mmorpg.sporgeon.pas": "Des poings lourds frappent le sol",
+  "subtitles.mmorpg.sporgeon.grogne": "Le Sporgeon grogne",
+  "subtitles.mmorpg.sporgeon.leve": "Le Sporgeon lève les poings",
+  "subtitles.mmorpg.sporgeon.martele": "Des poings s’abattent sur le sol",
+  "subtitles.mmorpg.sporgeon.jaillit": "Des champignons jaillissent du sol",
+  "subtitles.mmorpg.sporgeon.ruee": "Le Sporgeon charge",
+  "subtitles.mmorpg.sporgeon.galop": "Des poings martèlent au galop",
+  "subtitles.mmorpg.sporgeon.choc": "Le Sporgeon percute",
+  "subtitles.mmorpg.sporgeon.tambour": "Le Sporgeon se frappe la poitrine",
+  "subtitles.mmorpg.sporgeon.rugit": "Le Sporgeon rugit",
+  "subtitles.mmorpg.sporgeon.spores": "Une onde de spores",
+  "subtitles.mmorpg.sporgeon.cri": "Le Sporgeon gronde de douleur",
+  "subtitles.mmorpg.sporgeon.mort": "Le Sporgeon s’écroule",
+  "subtitles.mmorpg.sporgeon.ambiance": "Le Sporgeon souffle des spores"
 }

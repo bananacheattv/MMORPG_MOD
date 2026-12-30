@@ -1853,5 +1853,21 @@
   "subtitles.mmorpg.brumelin.murmure": "The Mist Wraith whispers",
   "subtitles.mmorpg.brumelin.cri": "The Mist Wraith wails",
   "subtitles.mmorpg.brumelin.mort": "The shroud falls empty",
-  "subtitles.mmorpg.brumelin.ambiance": "A distant bell in the mist"
+  "subtitles.mmorpg.brumelin.ambiance": "A distant bell in the mist",
+  "entity.mmorpg.sporgeon": "Sporebrute",
+  "item.mmorpg.sporgeon_spawn_egg": "Sporebrute Spawn Egg",
+  "subtitles.mmorpg.sporgeon.pas": "Heavy fists pound the ground",
+  "subtitles.mmorpg.sporgeon.grogne": "The Sporebrute grunts",
+  "subtitles.mmorpg.sporgeon.leve": "The Sporebrute raises its fists",
+  "subtitles.mmorpg.sporgeon.martele": "Fists slam the ground",
+  "subtitles.mmorpg.sporgeon.jaillit": "Mushrooms burst from the ground",
+  "subtitles.mmorpg.sporgeon.ruee": "The Sporebrute charges",
+  "subtitles.mmorpg.sporgeon.galop": "Galloping fists",
+  "subtitles.mmorpg.sporgeon.choc": "The Sporebrute rams",
+  "subtitles.mmorpg.sporgeon.tambour": "The Sporebrute beats its chest",
+  "subtitles.mmorpg.sporgeon.rugit": "The Sporebrute roars",
+  "subtitles.mmorpg.sporgeon.spores": "A wave of spores",
+  "subtitles.mmorpg.sporgeon.cri": "The Sporebrute growls in pain",
+  "subtitles.mmorpg.sporgeon.mort": "The Sporebrute collapses",
+  "subtitles.mmorpg.sporgeon.ambiance": "The Sporebrute puffs spores"
 }

@@ -119,5 +119,11 @@ public final class DungeonMobConfigs {
         MobConfig bru = mob(m, "brumelin", "Brumelin", 15, Role.SPECIAL, 0.2);
         drop(bru, "piece_or", 0.85, 2, 7);
         drop(bru, "pierre_amelioration", 0.07, 1, 1);
+
+        // ---- Grotte Mycelienne (niveau 20)
+        MobConfig spg = mob(m, "sporgeon", "Sporgeon", 20, Role.BRUTE, 0.24);
+        drop(spg, "mucus_acide", 0.35, 1, 2);
+        drop(spg, "piece_or", 0.85, 3, 8);
+        drop(spg, "pierre_amelioration", 0.08, 1, 1);
     }
 }
