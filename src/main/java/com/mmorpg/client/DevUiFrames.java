@@ -129,7 +129,21 @@ final class DevUiFrames {
             return new AchievementsScreen();
         });
         add("achievements_titres", () -> { AchievementsScreen.previewTitles(true); return new AchievementsScreen(); });
-        add("skills", SkillsScreen::new);
+        add("skills", () -> {
+            var d = ClientData.DATA;
+            d.playerClass = com.mmorpg.rpg.PlayerClass.MAGE;
+            d.level = 34;
+            ClientData.skillPoints = 2;
+            int n = 0;
+            for (var sk : com.mmorpg.skill.Skills.forClass(d.playerClass)) { if (d.level >= sk.unlockLevel) d.skillRanks.put(sk.id, 1 + (n++ % 3)); }
+            var list = com.mmorpg.skill.Skills.forClass(d.playerClass);
+            for (int i = 0; i < Math.min(4, list.size()); i++) if (!list.get(i).passive) d.skillBar[i] = list.get(i).id;
+            return new SkillsScreen();
+        });
+        add("talents", () -> { TalentsScreen.previewSpec = false; return new TalentsScreen(); });
+        add("talents_spec", () -> { TalentsScreen.previewSpec = true; return new TalentsScreen(); });
+        add("journal", JournalScreen::new);
+        add("job_detail", () -> new JobDetailScreen(com.mmorpg.job.Job.values()[0], 1));
         add("quests", () -> { ClientData.quests = sampleQuests(); return new QuestLogScreen(); });
         add("party", () -> { ClientData.party = new CompoundTag(); return new PartyScreen(); });
         add("party_groupe", () -> {
@@ -163,6 +177,7 @@ final class DevUiFrames {
             return new BestiaryScreen();
         });
         add("wiki", WikiScreen::new);
+        add("wiki_fiche", () -> new WikiScreen("catalogue-armes"));
         add("class_select", ClassSelectScreen::new);
         add("weekly", () -> {
             var data = new CompoundTag();
