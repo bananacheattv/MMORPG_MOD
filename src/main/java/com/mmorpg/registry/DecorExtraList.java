@@ -19,5 +19,5 @@ public final class DecorExtraList {
             new DecorCitadelList.Entry("deco_embleme_guerrier", 0, 0, 4, 16, 16, 12, 12),
             new DecorCitadelList.Entry("deco_embleme_archer", 0, 0, 4, 16, 16, 12, 12),
             new DecorCitadelList.Entry("deco_embleme_mage", 0, 0, 4, 16, 16, 12, 12),
-            new DecorCitadelList.Entry("deco_embleme_moine", 0, 0, 4, 16, 16, 12, 14));
+            new DecorCitadelList.Entry("deco_embleme_paladin", 0, 0, 4, 16, 16, 12, 13));
 }

@@ -1,4 +1,4 @@
-"""Emblemes 3D des classes du hub (epees croisees, arc, chapeau de mage, fiole de moine) avec panneau grave.
+"""Emblemes 3D des classes du hub (epees croisees, arc, chapeau de mage, bouclier de paladin) avec panneau grave.
 
     python tools/gen_class_emblems.py [--preview DOSSIER]
 
@@ -184,45 +184,47 @@ def mage():
     return m
 
 
-def moine():
-    m = new('deco_embleme_moine', 104); plaque(m, ('crystal', '#ffb030'))
-    LIQ, LIQ2 = ('glowc', '#f4a018'), ('crystal', '#ffb52e')
-    GL, GL2 = ('crystal', '#bfe6ee'), ('crystal', '#e8fbff')
-    cy, R = 62, 20
-    n = 14
-    def disc(y0, y1, r, mat):
-        k = r * math.tan(math.radians(11.25))
-        for i, a in enumerate((0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5)):
-            m.box(G, (-r, y0 + i * .01, -k), (r, y1 - i * .01, k), mat, (0, a, 0), (0, y0, 0))
-    for i in range(n):
-        y0, y1 = cy - R + 2 * R * i / n, cy - R + 2 * R * (i + 1) / n
-        c = (y0 + y1) / 2 - cy
-        r = max(8.5, math.sqrt(max(0, R * R - c * c)))
-        disc(y0, y1, r, (LIQ2 if i % 3 else LIQ) if i < 8 else GL if i % 2 else GL2)
-    disc(cy + 2.4, cy + 4, 20.4, ('glowc', '#ffd870'))   # surface du liquide
-    disc(38, 43.6, 11, GOLD); disc(43, 45, 9.6, GOLD2)
-    disc(cy + R - 1, cy + R + 3, 7.4, GOLD)
-    disc(cy + R + 3, cy + R + 14, 5.6, GL); disc(cy + R + 7, cy + R + 9, 6.1, GOLD2)
-    disc(cy + R + 13, cy + R + 16.6, 8, GL2)
-    disc(cy + R + 16, cy + R + 23, 5.2, ('wood', '#a87846')); disc(cy + R + 22, cy + R + 24, 5.9, ('wood', '#8a5c34'))
-    for i in range(4):                                   # cerclage dore
-        a = i * 90 + 45
-        for k in range(12):
-            t = math.radians(-80 + 160 * k / 11)
-            y, r = cy + math.sin(t) * (R + .3), math.cos(t) * (R + .3)
-            m.box(G, (r - .6, y - 3.2, -1.1), (r + 1.2, y + 3.2, 1.1), GOLD, (0, a, math.degrees(t)), (0, 0, 0)) if False else None
-            ar = math.radians(a); x, z = math.cos(ar) * r, math.sin(ar) * r
-            m.box(G, (x - 1.2, y - 2.6, z - 1.2), (x + 1.2, y + 2.6, z + 1.2), GOLD, (0, a, 0), (x, y, z))
-    m.box(G, (-6.6, cy - 6.6, -21.8), (6.6, cy + 6.6, -18.6), GOLD, (0, 0, 45), (0, cy, 0))   # medaillon
-    m.box(G, (-5, cy - 5, -22.4), (5, cy + 5, -19), ('glowc', '#fff0b0'), (0, 0, 45), (0, cy, 0))
-    m.box(G, (-1.3, cy - 5.4, -23.2), (1.3, cy + 5.4, -21), GOLD); m.box(G, (-4.4, cy + .4, -23.2), (4.4, cy + 2.8, -21), GOLD)
-    for x, y, z, s in ((-9, cy - 6, -17.6, 1.6), (10, cy - 9, -15.4, 1.3), (12, cy + 1, -16, 1.0), (-12, cy - 1, -15.6, 1.1), (5, cy - 13, -15.6, 1.2)):
-        Bc(m, x, z, y - s, y + s, s, s, ('glowc', '#fff2c0'))
+def paladin():
+    m = new('deco_embleme_paladin', 105); SAP = ('crystal', '#48a0ff'); plaque(m, SAP)
+    WHITE, WHITE2, BLUE = ('metal', '#eceff6'), ('metal', '#c3cbdc'), ('cloth_plain', '#2f6fc4')
+    cy = 68
+    def half(y):                                         # demi-largeur de l'ecu a la hauteur y (-25..21)
+        if y > 14: return 17.5 - (y - 14) * .12
+        if y > -4: return 17.5
+        return max(.8, 17.5 * math.sqrt(max(0, 1 - ((-4 - y) / 22) ** 1.7)))
+    n = 24
+    for i in range(n):                                   # trois couches : or, acier blanc, champ bleu
+        y0, y1 = -26 + 47 * i / n, -26 + 47 * (i + 1) / n
+        c = (y0 + y1) / 2; w = half(c)
+        B(m, (-w - 2.2, cy + y0 - .4, -1.5), (w + 2.2, cy + y1 + .1, 3), GOLD)
+        if c > -23: B(m, (-w + .2, cy + y0, -3), (w - .2, cy + y1, 0), WHITE)
+        if -20 < c < 17.5: B(m, (-w + 3.4, cy + y0, -3.8), (w - 3.4, cy + y1, -1), BLUE)
+    for x, y in ((-17.8, 19), (17.8, 19), (-18.6, 2), (18.6, 2), (-13, -18), (13, -18)):
+        Bc(m, x, -2.6, cy + y - 1.5, cy + y + 1.5, 1.5, 1.4, GOLD2)
+    B(m, (-6, cy + 20.6, -2.6), (6, cy + 24, 3.4), GOLD); Bc(m, 0, 0, cy + 24, cy + 27.4, 2.4, 2.2, GOLD2)
+    m.box(G, (-2, cy + 27, -2), (2, cy + 31, 2), SAP, (0, 45, 0), (0, cy + 27, 0))
+    B(m, (-2.3, cy - 16, -5.4), (2.3, cy + 15, -3), GOLD2); B(m, (-11.6, cy + 1.6, -5.4), (11.6, cy + 6.2, -3), GOLD2)   # croix
+    for x, y in ((0, 15), (0, -17), (-12.4, 3.9), (12.4, 3.9)):
+        m.box(G, (x - 2.3, cy + y - 2.3, -5.6), (x + 2.3, cy + y + 2.3, -3), GOLD, (0, 0, 45), (x, cy + y, 0))
+    for i in range(8):                                   # soleil central
+        m.box(G, (-1, cy + 3.9, -4.9), (1, cy + 3.9 + (11 if i % 2 else 0) + 1, -3.6), GOLD, (0, 0, i * 45), (0, cy + 3.9, 0))
+    for a in (0, 45):
+        m.box(G, (-4.3, cy - .4, -6.4), (4.3, cy + 8.2, -3), GOLD, (0, 0, a), (0, cy + 3.9, 0))
+    m.box(G, (-2.5, cy + 1.4, -7.6), (2.5, cy + 6.4, -4), SAP, (0, 0, 45), (0, cy + 3.9, 0))
+    for s in (-1, 1):                                    # ailes : trois rangs de plumes
+        for row, (cnt, ln, wd, z, mat) in enumerate(((7, 25, 2.3, 3.4, WHITE2), (6, 18, 2.2, 2.3, WHITE), (5, 11, 2.0, 1.2, GOLD2))):
+            for k in range(cnt):
+                ang = 18 + k * 13 - row * 2
+                bx, by = s * (17 + k * .5), cy + 12 - k * 1.9
+                L_ = ln * (1 - k * .075)
+                m.box(G, (bx - wd, by, z - .55 + k * .04), (bx + wd, by + L_, z + .55 + k * .04), mat, (0, 0, -s * ang), (bx, by, 0))
+                m.box(G, (bx - wd * .6, by + L_ - .2, z - .5 + k * .04), (bx + wd * .6, by + L_ + 2.2, z + .5 + k * .04), mat, (0, 0, -s * ang), (bx, by, 0))
+        Bc(m, s * 18.4, 1.6, cy + 5, cy + 14.6, 2.6, 3, GOLD)
     return m
 
 
 MODELS = {'guerrier': (guerrier, 'Guerrier', 'Warrior', 12), 'archer': (archer, 'Archer', 'Archer', 12),
-          'mage': (mage, 'Mage', 'Mage', 12), 'moine': (moine, 'Moine', 'Monk', 14)}
+          'mage': (mage, 'Mage', 'Mage', 12), 'paladin': (paladin, 'Paladin', 'Paladin', 13)}
 
 
 def font(px):

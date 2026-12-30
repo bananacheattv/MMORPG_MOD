@@ -1,1 +1,0 @@
-{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"mmorpg:deco_embleme_moine"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}],"random_sequence":"mmorpg:blocks/deco_embleme_moine"}
