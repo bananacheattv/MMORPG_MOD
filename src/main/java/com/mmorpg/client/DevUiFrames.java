@@ -123,7 +123,23 @@ final class DevUiFrames {
         add("achievements", AchievementsScreen::new);
         add("skills", SkillsScreen::new);
         add("quests", QuestLogScreen::new);
-        add("party", PartyScreen::new);
+        add("party", () -> { ClientData.party = new CompoundTag(); return new PartyScreen(); });
+        add("party_groupe", () -> {
+            var t = new CompoundTag();
+            t.putBoolean("isLeader", true);
+            var l = new net.minecraft.nbt.ListTag();
+            Object[][] ms = {{"VisualChecks", 2, 42, true, true}, {"Lyra", 3, 38, true, false}, {"Borin", 1, 45, true, false}, {"Kael", 4, 40, false, false}};
+            for (var m : ms) {
+                var e = new CompoundTag();
+                e.putString("name", (String) m[0]); e.putInt("class", (int) m[1]); e.putInt("level", (int) m[2]);
+                e.putBoolean("online", (boolean) m[3]); e.putBoolean("leader", (boolean) m[4]);
+                e.putFloat("hp", 0.4f + 0.15f * (int) m[1]); e.putFloat("mana", 0.9f - 0.1f * (int) m[1]);
+                l.add(e);
+            }
+            t.put("members", l);
+            ClientData.party = t;
+            return new PartyScreen();
+        });
         add("pets", PetsScreen::new);
         add("mounts", MountsScreen::new);
         add("cosmetics", CosmeticsScreen::new);
