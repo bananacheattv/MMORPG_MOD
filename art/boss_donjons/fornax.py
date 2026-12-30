@@ -312,6 +312,16 @@ def animations(m):
     P(a, [(0, {'porte': (0, 0, 0)}), (1.0, {'porte': (0, -100, 0)}), (2.6, {'porte': (0, -100, 0)})], bones=['porte'])
     bellows(a, 2.6, 6, 0.4)
 
+    # --- foyer (1,8 s) : pendant la forge, se cambre bras ecartes et ouvre grand la porte du foyer (le seul moment ou on peut
+    #     le frapper), les soufflets s'emballent, puis la porte claque
+    a = m.anim('foyer', 1.8, 'once')
+    offre = M(pose, {'torse': (14, 0, 0), 'tete': (20, 0, 0), 'bras_d': (30, 0, 70), 'bras_g': (30, 0, -70), 'avant_bras_d': (30, 0, 0),
+                     'avant_bras_g': (30, 0, 0), 'marteau': (-30, 0, 0)})
+    P(a, [(0, pose), (0.3, offre), (1.45, M(offre, {'torse': (12, 0, 0)})), (1.65, M(pose, {'torse': (-10, 0, 0)}), L), (1.8, pose)], bones=ALL)
+    P(a, [(0, {'porte': (0, 0, 0)}), (0.25, {'porte': (0, -105, 0)}, L), (1.5, {'porte': (0, -100, 0)}), (1.62, {'porte': (0, 0, 0)}, L),
+          (1.8, {'porte': (0, 0, 0)})], bones=['porte'])
+    bellows(a, 1.8, 6, 0.3)
+
     # --- degats (0,5 s) : encaisse, recule d'un pas, la tete part en arriere
     a = m.anim('degats', 0.5, 'once')
     choc = M(pose, {'torse': (10, 8, 0), 'tete': (16, -10, 4), 'bras_d': (10, 0, 16), 'bras_g': (10, 0, -16)})

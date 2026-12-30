@@ -12,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static com.mmorpg.entity.donjon.DungeonBossRegistry.DUST;
 import static com.mmorpg.entity.donjon.DungeonBossRegistry.GLINT;
@@ -42,9 +44,10 @@ import static com.mmorpg.entity.donjon.DungeonBossRegistry.p;
  *   <li>Soufflet : les soufflets ecrasent, onde de chaleur a sauter (deux ondes des la phase 3).</li>
  *   <li>Enclumes (phase 2) : brandit le marteau ; des enclumes tombent sur chaque joueur et autour.</li>
  *   <li>Fournaise (phase 3) : s'agenouille et frappe trois fois le sol ; a chaque coup, onde et failles de lave en etoile.</li>
- *   <li>Forge (phases 3 et 4) : invulnerable (barre « PROTEGE ») ; quatre enclumes runiques sortent du sol, leurs marteaux
- *       battent tout seuls. Une enclume n'est vulnerable que rouge, juste apres le coup de son marteau (qui repousse en onde).
- *       Toutes brisees a temps : il s'effondre (degats doubles) ; sinon la forge s'acheve en une coulee de chaleur.</li>
+ *   <li>Forge (phases 3 et 4) : chauffe a blanc, invulnerable (barre « PROTEGE »), il se plante au centre de la forge. A
+ *       intervalles, il ouvre grand la porte de son foyer : c'est le seul moment ou les coups portent (ils etouffent le feu) ;
+ *       porte fermee, la fonte brule qui la frappe. Quand la porte claque, une onde de chaleur part de lui (a sauter). Foyer
+ *       etouffe a temps : il s'effondre (degats doubles) ; sinon la forge deborde en une coulee de chaleur.</li>
  * </ul>
  */
 public class FornaxEntity extends DungeonBoss {
@@ -55,8 +58,10 @@ public class FornaxEntity extends DungeonBoss {
             FornaxAnims.HOLD, FornaxAnims.MARTEAU, FornaxAnims.MORT, FornaxAnims.EVEIL);
     private static final Map<String, String> LABELS = Map.of("marteau", "Marteau de forge", "tenailles", "Tenailles", "coulee", "Coulée",
             "etincelles", "Gerbe de rivets", "soufflet", "Soufflet", "enclumes", "Pluie d'enclumes", "fournaise", "Fournaise", "forge", "La forge s'éveille");
-    /** Duree laissee pour briser les enclumes ; cycle de chaque marteau runique et temps ou l'enclume reste rouge (ticks). */
-    public static final int FORGE_TICKS = 20 * 30, BEAT_TICKS = 96, HOT_TICKS = 42;
+    /** Duree de la forge ; cycle d'ouverture du foyer et temps ou la porte reste ouverte (ticks). */
+    public static final int FORGE_TICKS = 20 * 32, CYCLE_TICKS = 100, OPEN_TICKS = 30;
+    private final Map<java.util.UUID, Integer> lastHit = new java.util.HashMap<>();
+    private int doused, douseNeeded, openAt = -1;
     private final List<DungeonWeakPoint> anvils = new ArrayList<>();
     private int forgeStart = -1;
 
@@ -349,62 +354,93 @@ public class FornaxEntity extends DungeonBoss {
 
     private void startForge(ServerLevel level) {
         forgeStart = tickCount;
+        doused = 0;
+        openAt = -1;
+        douseNeeded = 6 + 3 * Math.max(0, foes(level, 40).size() - 1);
+        lastHit.clear();
         setBarShield(true);
-        warn(level, "La forge s'éveille ! Frappez les enclumes quand elles rougissent !");
-        Vec3 home = home();
-        int players = Math.max(1, foes(level, 40).size());
-        double a0 = random.nextDouble() * Math.PI * 2;
-        for (int i = 0; i < 4; i++) {
-            double a = a0 + i * Math.PI / 2;
-            Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 11.0, getY(), home.z + Math.sin(a) * 11.0));
-            DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT_ANVIL.get(), level);
-            wp.setup(this, DungeonWeakPoint.RUNIC_ANVIL, 3 + 2 * players);
-            wp.setPos(at.x, at.y, at.z);
-            wp.setYRot((float) (a * Mth.RAD_TO_DEG) + 90.0F);
-            wp.setGuarded(true);
-            level.addFreshEntity(wp);
-            anvils.add(wp);
-            int k = i;
-            Scheduler.later(level, 4 + k * 5, () -> {
-                soundAt(at, DungeonBossRegistry.SND_FOR_ANVIL.get(), 1.6F, 0.8F + k * 0.08F);
-                debris(level, at, 14, 0.8);
-                embers(level, at.add(0, 1.2, 0), 10, 0.4);
-            });
-        }
+        immobile(FORGE_TICKS);
+        warn(level, "La forge s'embrase ! Frappez le foyer de Fornax quand sa porte s'ouvre !");
+        hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.FOR_FAILLE, position(), 5.0F, FORGE_TICKS, 0, 0);
     }
 
-    /** Pendant la forge : chaque marteau runique bat a son tour ; l'enclume est rouge (vulnerable) juste apres le coup. */
+    public boolean furnaceOpen() {
+        return openAt >= 0 && tickCount - openAt < OPEN_TICKS;
+    }
+
+    /** Pendant la forge : le foyer s'ouvre a intervalles (la seule fenetre), onde de chaleur quand il claque, rivets. */
     @Override
     protected void bossTick(ServerLevel level) {
         if (forgeStart < 0) return;
         int t = tickCount - forgeStart;
-        anvils.removeIf(w -> w.isRemoved() || w.broken());
-        if (anvils.isEmpty()) return;
-        for (int i = 0; i < anvils.size(); i++) {
-            DungeonWeakPoint w = anvils.get(i);
-            int ph = Math.floorMod(t - 30 - i * (BEAT_TICKS / 4), BEAT_TICKS);
-            boolean hot = t > 30 && ph < HOT_TICKS;
-            if (hot == w.guarded()) {
-                w.setGuarded(!hot);
-                Vec3 c = w.position();
-                if (hot) {                                                // le marteau s'abat : onde, l'enclume rougit
-                    Scheduler.later(level, 6, () -> {
-                        if (w.isRemoved() || w.broken()) return;
-                        soundAt(c.add(0, 1.0, 0), DungeonBossRegistry.SND_FOR_RUNE_STRIKE.get(), 1.8F, 0.9F + random.nextFloat() * 0.2F);
-                        hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.FOR_FRAPPE, c, 5.5F, 24, 12, 0.7).effects(0.4, 0);
-                        embers(level, c.add(0, 1.1, 0), 14, 0.5);
-                    });
-                } else {
-                    soundAt(c.add(0, 2.0, 0), SoundEvents.CHAIN_PLACE, 1.2F, 0.6F);
-                }
-            }
+        int ph = (t - 40) % CYCLE_TICKS;
+        if (t >= 40 && ph == 0) {                                         // la porte s'ouvre : fenetre de tir
+            openAt = tickCount;
+            playAnim(FornaxAnims.FOYER);
+            sound(DungeonBossRegistry.SND_FOR_BELLOWS.get(), 2.4F);
+            soundAt(furnace(1.0F), SoundEvents.IRON_DOOR_OPEN, 2.0F, 0.5F);
+            hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.FOR_FOYER, ground(level, front(2.2)), 2.4F, OPEN_TICKS, 0, 0);
         }
-        if (t % 20 == 0) heal((float) (getMaxHealth() * 0.002 * anvils.size()));
-        if (t > 60 && t % 140 == 0 && !busy()) {                          // les soufflets crachent une gerbe de rivets
+        if (furnaceOpen() && t % 2 == 0) embers(level, furnace(1.0F), 4, 0.25);
+        if (openAt >= 0 && tickCount - openAt == OPEN_TICKS) {             // la porte claque : onde de chaleur
+            soundAt(furnace(1.0F), SoundEvents.IRON_DOOR_CLOSE, 2.2F, 0.5F);
+            sound(DungeonBossRegistry.SND_FOR_RUNE_STRIKE.get(), 2.2F);
+            hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.FOR_FRAPPE, ground(level, position()), 7.0F, 26, 14, 0.8).effects(0.4, 0);
+            soot(level, chimney(1.0F), 16, 0.4);
+        }
+        if (t % 20 == 0) heal((float) (getMaxHealth() * 0.004));
+        if (t > 60 && t % 140 == 70 && !furnaceOpen()) {                  // les soufflets crachent une gerbe de rivets
             sound(DungeonBossRegistry.SND_FOR_SPARKS.get(), 1.8F);
             volley(level, 5 + combatPhase());
         }
         if (t >= FORGE_TICKS) finale(level);
+    }
+
+    /** Un coup sur le foyer ouvert l'etouffe (vapeur, braises) ; porte fermee, la fonte brule l'imprudent. */
+    private void forgeHit(ServerLevel level, @Nullable Entity by) {
+        UUID id = by != null ? by.getUUID() : new UUID(0, 0);
+        if (tickCount - lastHit.getOrDefault(id, -100) < 6) return;
+        lastHit.put(id, tickCount);
+        Vec3 f = furnace(1.0F);
+        if (!furnaceOpen()) {
+            level.sendParticles(p(SPARK, HOT), f.x, f.y, f.z, 8, 0.3, 0.3, 0.3, 0.06);
+            level.playSound(null, f.x, f.y, f.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 0.8F, 1.6F);
+            if (by instanceof LivingEntity le && !(le instanceof DungeonBoss)) {
+                le.igniteForSeconds(3.0F);
+                if (by instanceof ServerPlayer sp && tickCount % 3 == 0) sp.sendSystemMessage(net.minecraft.network.chat.Component.literal("§6La fonte est brûlante !"), true);
+            }
+            return;
+        }
+        doused++;
+        level.playSound(null, f.x, f.y, f.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 1.6F, 0.6F + 0.6F * doused / douseNeeded);
+        level.sendParticles(ParticleTypes.CLOUD, f.x, f.y, f.z, 10, 0.3, 0.3, 0.3, 0.06);
+        embers(level, f, 10, 0.3);
+        if (doused < douseNeeded) {
+            if (doused % 2 == 0) warn(level, "Le foyer s'étouffe ! (" + doused + "/" + douseNeeded + ")");
+            return;
+        }
+        endForge();                                                       // foyer etouffe : il s'effondre
+        warn(level, "Le foyer s'éteint : Fornax s'effondre !");
+        sound(DungeonBossRegistry.SND_FOR_GRIND.get(), 2.6F);
+        playAnim(FornaxAnims.DEGATS);
+        immobile(60);
+        expose(120);
+        soot(level, chimney(1.0F), 30, 0.6);
+        debris(level, position(), 20, 1.2);
+    }
+
+    /** Vitrine : le figurant se tient devant le foyer quand il s'ouvre, recule quand il se ferme. */
+    @Override
+    public @Nullable Vec3 actorSpot() {
+        if (forgeStart < 0) return null;
+        Vec3 f = facing(), side = new Vec3(-f.z, 0, f.x).scale(1.8);       // de biais : la camera voit la porte du foyer
+        return (openAt >= 0 && tickCount - openAt < OPEN_TICKS + 4 ? front(2.4) : front(6.5)).add(side);
+    }
+
+    /** Vitrine : frapper maintenant ? (foyer ouvert) */
+    @Override
+    public boolean showcaseStrike() {
+        return furnaceOpen() && tickCount - openAt > 6;
     }
 
     /** Temps ecoule : la forge deborde en une onde de chaleur qui balaie la salle (a sauter) et il reprend des forces. */
@@ -415,14 +451,15 @@ public class FornaxEntity extends DungeonBoss {
         playAnim(FornaxAnims.SOUFFLET);
         hazard(level, DungeonHazardEntity.WAVE, DungeonHazardEntity.FOR_CHALEUR, position(), 24.0F, 50, 34, 2.2).effects(0.8, 40);
         heal(getMaxHealth() * 0.08F);
-        for (DungeonWeakPoint w : List.copyOf(anvils)) w.shatter(level);
         endForge();
     }
 
     private void endForge() {
         forgeStart = -1;
+        openAt = -1;
         anvils.clear();
         setBarShield(false);
+        release();
     }
 
     @Override
@@ -438,18 +475,6 @@ public class FornaxEntity extends DungeonBoss {
         soundAt(c, DungeonBossRegistry.SND_FOR_ANVIL_BREAK.get(), 2.2F, 1.0F);
         level.sendParticles(p(SHARD, 0x5C534B), c.x, c.y, c.z, 20, 0.5, 0.6, 0.5, 0.25);
         embers(level, c.add(0, 0.4, 0), 24, 0.6);
-        if (by == null || forgeStart < 0) return;
-        anvils.remove(wp);
-        anvils.removeIf(w -> w.isRemoved() || w.broken());
-        if (!anvils.isEmpty()) return;
-        endForge();                                                      // toutes brisees a temps : il s'effondre
-        warn(level, "La forge s'éteint : Fornax s'effondre !");
-        sound(DungeonBossRegistry.SND_FOR_GRIND.get(), 2.6F);
-        playAnim(FornaxAnims.DEGATS);
-        immobile(60);
-        expose(120);
-        soot(level, chimney(1.0F), 30, 0.6);
-        debris(level, position(), 20, 1.2);
     }
 
     @Override
@@ -498,10 +523,7 @@ public class FornaxEntity extends DungeonBoss {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (forgeStart >= 0 && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            Vec3 at = source.getSourcePosition() != null ? source.getSourcePosition() : position().add(0, 2, 0);
-            Vec3 c = position().add(0, 2.0, 0).lerp(at, 0.3);
-            level.sendParticles(p(SPARK, HOT), c.x, c.y, c.z, 6, 0.3, 0.3, 0.3, 0.06);
-            if (tickCount % 4 == 0) level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 0.6F, 1.6F);
+            forgeHit(level, source.getEntity());
             return false;
         }
         return super.hurtServer(level, source, amount);

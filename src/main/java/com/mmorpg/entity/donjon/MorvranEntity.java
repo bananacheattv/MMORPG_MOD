@@ -43,8 +43,9 @@ import static com.mmorpg.entity.donjon.DungeonBossRegistry.p;
  *       noires qui blessent et ralentissent.</li>
  *   <li>Brume du naufrage (phase 2) : se dissout dans la brume et reparait sur le flanc de sa cible, crochet en avant.</li>
  *   <li>Appel des noyes (phase 3 et 4, a l'entree de chaque phase) : les cloches de brume surgissent du pont ; tant qu'elles
- *       sonnent il est protege (barre « PROTEGE ») et la maree monte (flaques sous les joueurs, boulets). Brisees a temps : il
- *       chancelle (degats doubles) ; sinon le galion sombre et une enorme lame balaie le pont.</li>
+ *       se taisent il est protege (barre « PROTEGE »). Une cloche ne se casse pas : on la sonne en restant dans son cercle (la
+ *       jauge recule si le cercle reste vide), pendant que la maree monte et que les boulets visent les sonneurs. Toutes
+ *       sonnees a temps : il chancelle (degats doubles) ; sinon le galion sombre et une enorme lame balaie le pont.</li>
  * </ul>
  */
 public class MorvranEntity extends DungeonBoss {
@@ -56,8 +57,9 @@ public class MorvranEntity extends DungeonBoss {
     private static final Map<String, String> LABELS = Map.of("ancre", "Coup d'ancre", "chaine", "Moulinet de chaîne",
             "harpon", "Ancre lancée", "bordee", "Bordée fantôme", "lame", "Lame de fond", "brume", "Brume du naufrage",
             "cloche", "Appel des noyés");
-    /** Duree laissee pour briser les cloches avant le naufrage (ticks). */
-    public static final int CALL_TICKS = 20 * 28;
+    /** Duree laissee pour sonner les cloches avant le naufrage ; secondes de presence pour sonner une cloche ; rayon du cercle. */
+    public static final int CALL_TICKS = 20 * 30, RING_SECONDS = 6;
+    public static final double RING_RADIUS = 2.8;
     private final List<DungeonWeakPoint> bells = new ArrayList<>();
     private int callStart = -1;
     private @Nullable DungeonShotEntity anchorShot;
@@ -332,22 +334,22 @@ public class MorvranEntity extends DungeonBoss {
     private void startCall(ServerLevel level) {
         callStart = tickCount;
         setBarShield(true);
-        warn(level, "Morvran appelle ses noyés ! Brisez les cloches de brume !");
+        warn(level, "Morvran appelle ses noyés ! Restez près des cloches pour les sonner !");
         sound(DungeonBossRegistry.SND_GAL_BELL.get(), 2.6F);
         Vec3 home = hasHome() ? Vec3.atBottomCenterOf(getHomePosition()) : position();
         int n = combatPhase() >= 4 ? 4 : 3;
-        int players = Math.max(1, foes(level, 40).size());
         double a0 = random.nextDouble() * Math.PI * 2;
         for (int i = 0; i < n; i++) {
             double a = a0 + i * Math.PI * 2 / n;
             Vec3 at = ground(level, new Vec3(home.x + Math.cos(a) * 9.0, getY(), home.z + Math.sin(a) * 9.0));
             DungeonWeakPoint wp = new DungeonWeakPoint(DungeonBossRegistry.WEAK_POINT_BELL.get(), level);
-            wp.setup(this, DungeonWeakPoint.MIST_BELL, 4 + 2 * players);
+            wp.setup(this, DungeonWeakPoint.MIST_BELL, RING_SECONDS);
+            wp.setGuarded(true);                                          // on ne la frappe pas : on la sonne en restant pres d'elle
             wp.setPos(at.x, at.y, at.z);
             wp.setYRot((float) (a * Mth.RAD_TO_DEG) + 90.0F);
             level.addFreshEntity(wp);
             bells.add(wp);
-            hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.GAL_FLAQUE, at, 1.8F, CALL_TICKS, 0, 0);
+            hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.GAL_FLAQUE, at, (float) RING_RADIUS, CALL_TICKS, 0, 0);
             int k = i;
             Scheduler.later(level, 4 + k * 5, () -> {
                 soundAt(at, DungeonBossRegistry.SND_GAL_BELL.get(), 1.6F, 0.85F + k * 0.08F);
@@ -372,12 +374,34 @@ public class MorvranEntity extends DungeonBoss {
                 level.sendParticles(p(GLINT, GHOST), q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
             }
         }
-        if (t > 40 && t % 80 == 0 && !busy()) {                          // la maree monte : flaques et boulets sous les joueurs
-            sound(DungeonBossRegistry.SND_GAL_BELL.get(), 1.5F);
-            for (ServerPlayer pl : foes(level, 32)) {
-                hazard(level, DungeonHazardEntity.POOL, DungeonHazardEntity.GAL_FLAQUE, pl.position(), 2.2F, 160, 24, 0.25);
-                cannonball(level, pl.position().add(random.nextGaussian() * 2, 0, random.nextGaussian() * 2), 34);
+        if (t > 20 && t % 20 == 0) {                                     // une seconde de plus pres d'une cloche : elle sonne plus fort
+            List<net.minecraft.world.entity.LivingEntity> who = actors(level, 40);
+            for (DungeonWeakPoint w : List.copyOf(bells)) {
+                net.minecraft.world.entity.LivingEntity ringer = null;
+                for (net.minecraft.world.entity.LivingEntity e : who) {
+                    double dx = e.getX() - w.getX(), dz = e.getZ() - w.getZ();
+                    if (dx * dx + dz * dz <= RING_RADIUS * RING_RADIUS) ringer = e;
+                }
+                Vec3 c = w.position().add(0, 1.4, 0);
+                if (ringer != null) {
+                    w.progress(level, ringer instanceof ServerPlayer sp ? sp : null, 1);
+                    level.playSound(null, c.x, c.y, c.z, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.4F, 0.5F + w.damageFraction() * 0.5F);
+                    level.sendParticles(p(GLINT, PALE), c.x, c.y, c.z, 6 + (int) (w.damageFraction() * 14), 0.4, 0.6, 0.4, 0.04);
+                    if (w.broken()) bellRung(level, w);
+                } else if (t % 40 == 0 && w.hits() > 0) {                 // personne : la brume reprend la cloche
+                    w.progress(level, null, -1);
+                    level.sendParticles(p(DUST, MIST), c.x, c.y - 0.6, c.z, 12, 0.6, 0.3, 0.6, 0.02);
+                }
             }
+            if (callStart < 0) return;
+        }
+        if (t > 40 && t % 80 == 0 && !busy()) {                          // la maree monte : flaques sous les joueurs, boulets sur les sonneurs
+            sound(DungeonBossRegistry.SND_GAL_BELL.get(), 1.5F);
+            for (net.minecraft.world.entity.LivingEntity pl : actors(level, 32)) {
+                hazard(level, DungeonHazardEntity.POOL, DungeonHazardEntity.GAL_FLAQUE, pl.position(), 2.2F, 160, 24, 0.25);
+                cannonball(level, pl.position().add(random.nextGaussian() * 1.5, 0, random.nextGaussian() * 1.5), 34);
+            }
+            for (DungeonWeakPoint w : bells) cannonball(level, w.position().add(random.nextGaussian() * 2.5, 0, random.nextGaussian() * 2.5), 40);
         }
         if (t >= CALL_TICKS) naufrage(level);
     }
@@ -414,19 +438,38 @@ public class MorvranEntity extends DungeonBoss {
         level.sendParticles(p(SHARD, 0x5A7A4E), c.x, c.y, c.z, 24, 0.5, 0.6, 0.5, 0.25);
         level.sendParticles(p(SHARD, WOOD), c.x, c.y - 0.6, c.z, 14, 0.5, 0.5, 0.5, 0.2);
         level.sendParticles(p(GLINT, PALE), c.x, c.y, c.z, 16, 0.4, 0.8, 0.4, 0.06);
-        if (by == null || callStart < 0) return;
+    }
+
+    /** Une cloche a sonne jusqu'au bout : elle sombre dans la brume ; toutes : la brume se leve, il chancelle. */
+    private void bellRung(ServerLevel level, DungeonWeakPoint wp) {
         bells.remove(wp);
         bells.removeIf(w -> w.isRemoved() || w.broken());
-        if (bells.isEmpty()) {                                           // toutes brisees a temps : il chancelle
-            endCall();
-            warn(level, "Morvran chancelle !");
-            sound(DungeonBossRegistry.SND_GAL_HURT.get(), 2.6F);
-            playAnim(MorvranAnims.DEGATS);
-            immobile(60);
-            expose(120);
-            Vec3 h = chest(1.0F);
-            level.sendParticles(p(GLINT, GHOST), h.x, h.y, h.z, 40, 0.8, 1.0, 0.8, 0.1);
+        Vec3 c = wp.position().add(0, 1.4, 0);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 2.0F, 0.7F);
+        if (!bells.isEmpty()) {
+            int total = combatPhase() >= 4 ? 4 : 3;
+            warn(level, "Une cloche sonne le glas des noyés ! (" + (total - bells.size()) + "/" + total + ")");
+            return;
         }
+        endCall();
+        warn(level, "La brume se lève : Morvran chancelle !");
+        sound(DungeonBossRegistry.SND_GAL_HURT.get(), 2.6F);
+        playAnim(MorvranAnims.DEGATS);
+        immobile(60);
+        expose(120);
+        Vec3 h = chest(1.0F);
+        level.sendParticles(p(GLINT, GHOST), h.x, h.y, h.z, 40, 0.8, 1.0, 0.8, 0.1);
+    }
+
+    /** Vitrine : le figurant va sonner la cloche la plus proche (un pas dans son cercle). */
+    @Override
+    public @Nullable Vec3 actorSpot() {
+        if (callStart < 0 || bells.isEmpty()) return null;
+        DungeonWeakPoint best = null;
+        for (DungeonWeakPoint w : bells) if (!w.broken() && (best == null || w.distanceToSqr(this) < best.distanceToSqr(this))) best = w;
+        if (best == null) return null;
+        Vec3 d = position().subtract(best.position()).multiply(1, 0, 1).normalize();
+        return best.position().add(d.scale(1.6));
     }
 
     @Override

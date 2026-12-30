@@ -64,6 +64,9 @@ public class DungeonHazardEntity extends Entity {
     /** Fornax : failles de lave (choc du marteau), coulee de metal, flaque brulante, onde de chaleur, enclume qui tombe,
      *  faille de la fournaise, onde d'une enclume runique. */
     public static final int FOR_FAILLE = 31, FOR_COULEE = 32, FOR_FLAQUE = 33, FOR_CHALEUR = 34, FOR_ENCLUME = 35, FOR_FOURNAISE = 36, FOR_FRAPPE = 37;
+    /** Liane de communion de Ronceraine (visuel suivi : origine = la reine, lacet et rayon = vers le joueur lie ; delai = tension
+     *  0-100) ; trait du foyer de Fornax (visuel, rayon = rayon du cercle). */
+    public static final int RON_LIEN = 44, FOR_FOYER = 45;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);
@@ -103,6 +106,12 @@ public class DungeonHazardEntity extends Entity {
         this.lift = lift;
         this.slow = slowTicks;
         return this;
+    }
+
+    /** Zone qui suit (lien, rayon de vise...) : nouvelle longueur et valeur affichee (dans le champ du delai). */
+    public void retarget(float radius, int shown) {
+        this.entityData.set(RADIUS, radius);
+        this.entityData.set(DELAY, shown);
     }
 
     public DungeonHazardEntity facing(float yaw) {

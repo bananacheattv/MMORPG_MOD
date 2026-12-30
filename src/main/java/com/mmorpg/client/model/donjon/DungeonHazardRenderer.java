@@ -127,6 +127,8 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.FOR_CHALEUR -> heatWave(s, ps, out, 1.0F);
             case DungeonHazardEntity.FOR_FRAPPE -> heatWave(s, ps, out, 0.7F);
             case DungeonHazardEntity.FOR_ENCLUME -> fallingAnvil(s, ps, out);
+            case DungeonHazardEntity.RON_LIEN -> vineTether(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.FOR_FOYER -> furnaceMouth(s, ps, out);
             default -> {
             }
         }
@@ -681,6 +683,58 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, dx * len, 0.06F, dz * len, 1.0F, 0, FxDraw.col(RonceraineEntity.LEAF, 0.5F * ext)));
+    }
+
+    /** Lien de ronce : liane epineuse tendue de la main de la reine jusqu'au joueur ; elle s'affaisse quand on est pres,
+     *  se tend et rougeoit de plus en plus quand on s'eloigne (delai = tension 0..100), puis claque. */
+    private void vineTether(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD, len = Math.max(0.5F, s.radius);
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        float grow = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        float ten = Mth.clamp(s.delay / 100.0F, 0.0F, 1.0F), shake = ten > 0.5F ? (ten - 0.5F) * 0.12F : 0.0F;
+        float sag = 1.4F * (1.0F - ten) + 0.15F;
+        int n = Math.max(5, (int) (len * grow / 0.7F));
+        Vector3f[] pts = new Vector3f[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float k = i / (float) n, d = 0.9F + (len * grow - 0.9F) * k;
+            float y = Mth.lerp(k, 2.2F, 1.1F) - sag * 4.0F * k * (1.0F - k) + 0.08F * Mth.sin(i * 1.7F + t * 0.3F)
+                    + shake * Mth.sin(t * 2.3F + i * 2.1F);
+            float side = 0.18F * Mth.sin(i * 0.9F + t * 0.15F) * (1.0F - ten);
+            pts[i] = new Vector3f(dx * d - dz * side, y, dz * d + dx * side);
+        }
+        int body = FxDraw.colA(0xFFFFFF, fade);
+        Vector3f look = cam.transform(new Vector3f(0, 0, -1));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {                                   // tige epineuse : bas de la texture, face camera
+                float w = 0.62F - 0.18F * i / n;
+                Vector3f side = new Vector3f(pts[i + 1]).sub(pts[i]).cross(look);
+                if (side.lengthSquared() < 1e-6F) side.set(1, 0, 0);
+                side.normalize().mul(w);
+                FxDraw.quad(b, p, new Vector3f(pts[i]).sub(side), new Vector3f(pts[i]).add(side), new Vector3f(pts[i + 1]).add(side),
+                        new Vector3f(pts[i + 1]).sub(side), 0.0F, 0.3F, 1.0F, 1.0F, body);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float pulse = 0.75F + 0.25F * Mth.sin(t * (0.3F + ten * 0.9F));
+            int c = FxDraw.col(ten > 0.6F ? RonceraineEntity.PINK : RonceraineEntity.ROSE, Math.min(1.0F, 0.35F + 0.75F * ten) * pulse * fade);
+            for (int i = 0; i < n; i++) FxDraw.ribbon(b, p, cam, pts[i], pts[i + 1], 0.45F, 0.45F, 0.0F, 1.0F, c, c);
+            Vector3f e = pts[n];
+            FxDraw.billboard(b, p, cam, e.x, e.y, e.z, 0.6F + 0.5F * ten, t * 0.1F, c);
+        });
+    }
+
+    /** Foyer ouvert : bouche de forge chauffee a blanc devant Fornax (la fenetre ou frapper), gerbe de lumiere et halo au sol. */
+    private void furnaceMouth(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 5.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float beat = 0.8F + 0.2F * Mth.sin(t * 0.9F), r = s.radius * open;
+        out.submitCustomGeometry(ps, FxDraw.additive(FOR_CIRCLE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.03F, FxDraw.col(FornaxEntity.HOT, 0.85F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(FornaxEntity.EMBER, 0.55F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 0.7F, 0, FxDraw.col(0xFFFFFF, 0.35F * beat * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.8F, 1.6F * open, 24, t * 0.06F, FxDraw.col(FornaxEntity.HOT, 0.45F * beat * fade)));
     }
 
     /** Rayon de soleil : colonne doree qui tombe du ciel sur la reine, coeur blanc qui palpite, halo au sol. */

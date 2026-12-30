@@ -759,3 +759,164 @@ PIERRE_FORGE = Mat(P_ROCHE, level=0.42, noise=0.3, scale=2, grad=0.25, up=0.15, 
 
 C_FOR = {'K': (6, 3, 2), 'k': P_FONTE[1], 'F': P_BRAISE[7], 'f': P_BRAISE[6], 'b': P_BRAISE[4], 'c': P_CUIVRE[5], 'C': P_CUIVRE[3]}
 GLOW_FOR = 'Ffb'
+
+
+# ================================================================================================ Manoir des Soupirs (Ysolde)
+P_SOIE = pal('#0e030a', '#1c0614', '#2e0a20', '#42102e', '#5a183e', '#74224f', '#902e64', '#ae447e')
+P_DENTELLE = pal('#2a3240', '#4a5668', '#728096', '#9eacc0', '#c6d2e2', '#e8f0fa', '#ffffff')
+P_ARGENT = pal('#1c1e24', '#363a44', '#565c6a', '#7c8494', '#a6aebc', '#ccd4de', '#eef2f8')
+P_SPECTRE = pal('#04161a', '#082e34', '#0e4e56', '#1a7a82', '#36aab0', '#72d6d6', '#b8f4f0', '#effffc')
+P_PEAU_S = pal('#2e3644', '#4a5462', '#6a7482', '#8c96a4', '#b0b8c4', '#d4dae2', '#eef2f6')
+P_PERRUQUE = pal('#3a3642', '#58545f', '#78747f', '#9a96a2', '#bcb8c4', '#dcd8e2', '#f4f0f8')
+P_VELOURS = pal('#040306', '#09070d', '#110e17', '#1a1622', '#25202f', '#332c40')
+P_GLACE = pal('#0a0e14', '#141c26', '#202c3a', '#304052', '#465a70', '#64788e', '#90a4b8', '#c8d6e4')
+
+
+def brocart(f):
+    """Soie brochee : damas en losanges (fleurons plus clairs), semis de perles d'argent, galon d'argent en bas."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            u, v = (x + (y // 6) * 3) % 6, y % 6
+            if (u == 3 and v in (1, 4)) or (v in (2, 3) and u in (2, 4)):
+                f.px(x, y, P_SOIE[6])
+            elif u == 3 and v in (2, 3):
+                f.px(x, y, P_ARGENT[5])
+    if f.h > 5:
+        for x in range(f.w):
+            f.px(x, f.h - 1, P_ARGENT[3])
+            f.px(x, f.h - 2, P_ARGENT[5] if x % 2 else P_ARGENT[4])
+            f.px(x, f.h - 3, P_SOIE[1])
+
+
+def volants(f):
+    """Volants de soie : bandes plissees (pli clair, creux sombre), bordure de dentelle festonnee."""
+    if not f.side:
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            k = x % 4
+            f.px(x, y, P_SOIE[6] if k == 0 else P_SOIE[5] if k == 1 else P_SOIE[3] if k == 2 else P_SOIE[2])
+    for x in range(f.w):
+        f.px(x, f.h - 1, P_DENTELLE[5] if x % 3 else P_DENTELLE[3])
+        if f.h > 2 and x % 3 == 1:
+            f.px(x, f.h - 2, P_DENTELLE[4])
+
+
+def dentelle(f):
+    """Dentelle fantome : resille de mailles claires sur fond bleute, motifs de fleurs, feston en bas."""
+    for y in range(f.h):
+        for x in range(f.w):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                f.px(x, y, P_DENTELLE[5])
+            elif (x // 4 + y // 4) % 2 == 0 and x % 4 == 2 and y % 4 == 2:
+                f.px(x, y, P_DENTELLE[6])
+    if f.side:
+        for x in range(f.w):
+            if x % 4 in (1, 2):
+                f.px(x, f.h - 1, P_DENTELLE[6])
+
+
+def corset(f):
+    """Corset : baleines verticales, laçage croise d'argent sur le devant, noeud de velours."""
+    if not f.side:
+        return
+    for x in range(1, f.w, 4):
+        for y in range(f.h):
+            f.px(x, y, P_SOIE[6])
+    if f.name == 'north':
+        cx = f.w // 2
+        for y in range(1, f.h - 1):
+            f.px(cx, y, P_VELOURS[2])
+            d = (y % 4) - 1.5
+            for s in (-1, 1):
+                xx = int(cx + s * (1 + abs(d)))
+                if 0 <= xx < f.w:
+                    f.px(xx, y, P_ARGENT[6] if y % 2 else P_ARGENT[4])
+
+
+def plumes(f):
+    """Plumes noires : rachis clair, barbes obliques, reflet bleu-vert."""
+    cx = f.w // 2
+    for y in range(f.h):
+        for x in range(f.w):
+            f.px(x, y, P_VELOURS[3] if (x + y) % 3 else P_VELOURS[5])
+        f.px(cx, y, P_DENTELLE[2])
+        if y % 3 == 0 and f.w > 2:
+            f.px(0, y, P_SPECTRE[2])
+
+
+def boucles(f):
+    """Perruque poudree : rouleaux de boucles (bandes claires et sombres), poudre qui scintille."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = y % 4
+            f.px(x, y, P_PERRUQUE[5] if k == 0 else P_PERRUQUE[4] if k == 1 else P_PERRUQUE[3] if k == 2 else P_PERRUQUE[1])
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 30)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_PERRUQUE[6])
+
+
+def brume_spectre(f):
+    """Ourlet qui se defait en brume : le bas du tissu devient une lueur spectrale dechiquetee."""
+    if not f.side:
+        return
+    r = f.rng
+    for x in range(f.w):
+        top = f.h - 1 - r.randint(max(1, f.h // 3), max(2, f.h * 2 // 3))
+        for y in range(max(0, top), f.h):
+            t = (y - top) / max(1, f.h - top)
+            f.px(x, y, P_SPECTRE[5] if t > 0.75 else P_SPECTRE[4] if t > 0.4 else P_SPECTRE[3], glow=t > 0.25)
+
+
+def dorure(f):
+    """Cadre dore : moulure (filet clair, gorge sombre), volutes et perles."""
+    for y in range(f.h):
+        for x in range(f.w):
+            e = min(x, y, f.w - 1 - x, f.h - 1 - y)
+            if e == 0:
+                f.px(x, y, P_OR[2])
+            elif e == 1:
+                f.px(x, y, P_OR[5])
+    if f.side and f.h >= 8:
+        for y in range(3, f.h - 2, 5):
+            cx = f.w // 2
+            f.px(cx, y, P_OR[6])
+            if cx + 1 < f.w:
+                f.px(cx + 1, y + 1, P_OR[3])
+            if cx - 1 >= 0:
+                f.px(cx - 1, y + 1, P_OR[3])
+
+
+def glace_miroir(f):
+    """Glace ancienne : tain sombre, reflets obliques, piqures du tain."""
+    for y in range(f.h):
+        for x in range(f.w):
+            d = (x + y * 0.6) % 14
+            f.px(x, y, P_GLACE[6] if d < 1 else P_GLACE[5] if d < 2.5 else P_GLACE[3] if (x * 7 + y * 3) % 11 else P_GLACE[2])
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 40)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_GLACE[1])
+
+
+SOIE = Mat(P_SOIE, level=0.42, noise=0.2, scale=(2, 4), grad=0.3, up=0.18, down=-0.25, rim=0.2, decos=[brocart])
+SOIE_NUE = Mat(P_SOIE, level=0.38, noise=0.22, scale=(2, 4), grad=0.3, up=0.18, down=-0.25, rim=0.18)
+SOIE_VOLANTS = Mat(P_SOIE, level=0.45, noise=0.15, scale=(1, 3), grad=0.25, up=0.15, rim=0.2, decos=[volants])
+SOIE_BRUME = Mat(P_SOIE, level=0.38, noise=0.22, scale=(2, 4), grad=0.3, up=0.18, down=-0.1, rim=0.18, decos=[brocart, brume_spectre])
+CORSET = Mat(P_SOIE, level=0.48, noise=0.15, scale=(1, 3), grad=0.3, up=0.2, rim=0.22, decos=[corset])
+DENTELLE = Mat(P_DENTELLE, level=0.45, noise=0.12, scale=1, grad=0.2, up=0.15, rim=0.2, decos=[dentelle])
+DENTELLE_NUE = Mat(P_DENTELLE, level=0.55, noise=0.12, scale=1, grad=0.2, up=0.15, rim=0.2)
+ARGENT = Mat(P_ARGENT, level=0.62, noise=0.15, scale=1, grad=0.35, up=0.25, rim=0.3)
+SPECTRE = Mat(P_SPECTRE, level=0.66, noise=0.2, scale=1.5, grad=0.25, glow=True)
+PEAU_S = Mat(P_PEAU_S, level=0.62, noise=0.1, scale=2, grad=0.25, up=0.15, down=-0.2, rim=0.15)
+PERRUQUE = Mat(P_PERRUQUE, level=0.6, noise=0.15, scale=1, grad=0.25, up=0.2, rim=0.15, decos=[boucles])
+PLUME = Mat(P_VELOURS, level=0.6, noise=0.1, scale=1, grad=0.2, rim=0.2, decos=[plumes])
+VELOURS = Mat(P_VELOURS, level=0.6, noise=0.2, scale=(2, 3), grad=0.3, up=0.2, rim=0.2)
+VELOURS_VOILE = Mat(P_VELOURS, level=0.55, noise=0.22, scale=(2, 4), grad=0.3, up=0.15, rim=0.18)
+DORURE = Mat(P_OR, level=0.6, noise=0.18, scale=1, grad=0.35, up=0.25, rim=0.3, decos=[dorure])
+GLACE = Mat(P_GLACE, level=0.5, noise=0.05, grad=0.2, decos=[glace_miroir])
+
+C_YSO = {'K': (4, 3, 6), 'k': P_VELOURS[3], 'S': P_SPECTRE[7], 's': P_SPECTRE[5], 'e': P_SPECTRE[4], 'g': P_OR[4], 'G': P_OR[6],
+         'l': P_SOIE[4], 'L': P_SOIE[6], 'p': P_PEAU_S[3], 'w': P_DENTELLE[6]}
+GLOW_YSO = 'Sse'

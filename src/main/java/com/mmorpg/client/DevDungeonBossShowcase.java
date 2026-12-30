@@ -8,6 +8,7 @@ import com.mmorpg.rpg.MobData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -21,10 +22,12 @@ import java.util.List;
  */
 public final class DevDungeonBossShowcase {
     private static final boolean FRAMES = Boolean.getBoolean("mmorpg.donjon.frames");
+    /** -Dmmorpg.donjon.meca=true : seulement l'apparition puis la mecanique de phase (pas d'attaques), pour la tester vite. */
+    private static final boolean MECA = Boolean.getBoolean("mmorpg.donjon.meca");
     private static final int START = 830;
     private static int tick, frame, deathTick = -1, songTick = -1, stunTick = -1;
     private static DungeonBoss boss;
-    private static net.minecraft.world.entity.decoration.ArmorStand dummy;
+    private static net.minecraft.world.entity.decoration.ArmorStand dummy, actor;
     private static int bx, by, bz;
     private static final double BOSS_Z = Double.parseDouble(System.getProperty("mmorpg.donjon.bossz", "8.0"));
 
@@ -36,6 +39,12 @@ public final class DevDungeonBossShowcase {
     }
 
     private static Plan plan(String key) {
+        Plan full = fullPlan(key);
+        if (!MECA || full.mechanic().isEmpty()) return full;
+        return new Plan(new String[0][], new double[][]{{110, 0.49}}, full.mechanic(), 1300, full.level(), full.floor(), full.deco());
+    }
+
+    private static Plan fullPlan(String key) {
         if (key.equals("geodrax")) {
             return new Plan(new String[][]{{"100", "griffes"}, {"185", "queue"}, {"270", "eclats"}, {"370", "stalactites"}, {"480", "eruption"},
                     {"570", "roulade"}},
@@ -226,7 +235,7 @@ public final class DevDungeonBossShowcase {
             if (rel == (int) h[0]) server(mc, (l, pl) -> setHp(h[1]));
         }
         if (!p.mechanic().isEmpty()) mechanic(mc, key, rel);
-        if (rel == p.death() && deathTick < 0) {
+        if ((rel == p.death() || MECA && stunTick > 0 && rel == stunTick + 110) && deathTick < 0) {
             deathTick = tick;
             server(mc, (l, pl) -> {
                 setHp(0.0);
@@ -255,12 +264,22 @@ public final class DevDungeonBossShowcase {
         }
         if (songTick < 0) return;
         int s = rel - songTick;
+        server(mc, (l, pl) -> actorTick(l));
         if (s == 10) DevShowcase.shot(mc, key + "_mecanique_1");
         if (s == 60) DevShowcase.shot(mc, key + "_mecanique_2");
         if (s >= 70 && boss.barShielded() && (s - 70) % 7 == 0) {
             server(mc, (l, pl) -> {
+                if (pl == null) return;
+                if (boss.showcaseStrike()) {                                  // le figurant frappe le boss lui-meme (foyer ouvert...)
+                    boss.hurtServer(l, l.damageSources().playerAttack(pl), 5.0F);
+                    return;
+                }
                 List<DungeonWeakPoint> wps = l.getEntitiesOfClass(DungeonWeakPoint.class, boss.getBoundingBox().inflate(20), w -> !w.broken() && !w.guarded());
-                if (!wps.isEmpty() && pl != null) wps.get(0).hurtServer(l, l.damageSources().playerAttack(pl), 5.0F);
+                if (actor != null && !actor.isRemoved()) {                    // figurant : seulement ce qui est a portee de son epee
+                    wps.removeIf(w -> w.distanceTo(actor) > 3.5);
+                    wps.sort(java.util.Comparator.comparingDouble(w -> w.distanceTo(actor)));
+                }
+                if (!wps.isEmpty()) wps.get(0).hurtServer(l, l.damageSources().playerAttack(pl), 5.0F);
             });
         }
         if (stunTick < 0 && s > 70 && !boss.barShielded()) {
@@ -268,6 +287,32 @@ public final class DevDungeonBossShowcase {
             com.mmorpg.MMORPG.LOGGER.info("[DJSND] {} etourdi", tick);
         }
         if (stunTick > 0 && rel == stunTick + 6) DevShowcase.shot(mc, key + "_etourdi");
+    }
+
+    /** Figurant (porte-armure en armure de fer, epee) qui joue le role du joueur dans la mecanique : il marche vers la place
+     *  que le boss lui indique (derriere un pilier, dans le cercle d'une cloche, pres du boss avec la bombe...). */
+    private static void actorTick(net.minecraft.server.level.ServerLevel l) {
+        Vec3 spot = boss.isAlive() ? boss.actorSpot() : null;
+        if (actor == null || actor.isRemoved()) {
+            if (spot == null) return;
+            actor = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(l, EntitySpawnReason.COMMAND);
+            Vec3 start = boss.position().add(0, 0, -5);
+            actor.snapTo(start.x, start.y, start.z, 180.0F, 0.0F);
+            actor.setPermanentlyInvulnerable(true);
+            actor.addTag(com.mmorpg.entity.donjon.DungeonBoss.ACTOR_TAG);
+            actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+            actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+            actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_LEGGINGS));
+            actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_BOOTS));
+            actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            l.addFreshEntity(actor);
+        }
+        if (spot == null) return;
+        Vec3 cur = actor.position(), d = spot.subtract(cur).multiply(1, 0, 1);
+        double len = d.length();
+        Vec3 next = len < 0.45 ? new Vec3(spot.x, cur.y, spot.z) : cur.add(d.scale(0.45 / len));
+        float yaw = (float) (Math.atan2(boss.getZ() - next.z, boss.getX() - next.x) * 180.0 / Math.PI) - 90.0F;
+        actor.snapTo(next.x, spot.y, next.z, yaw, 0.0F);
     }
 
     private static void setHp(double frac) {

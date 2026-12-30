@@ -238,6 +238,12 @@ public abstract class RpgBoss extends RpgMonster {
         return this.tickCount < actionEnd;
     }
 
+    /** Fin d'une longue immobilisation (mecanique) : le boss redevient libre tout de suite. */
+    protected void release() {
+        immobileEnd = this.tickCount;
+        actionEnd = this.tickCount;
+    }
+
     /** Le boss reste sur place pendant la duree indiquee. */
     protected void immobile(int ticks) {
         immobileEnd = Math.max(immobileEnd, this.tickCount + ticks);
@@ -742,6 +748,11 @@ public abstract class RpgBoss extends RpgMonster {
         dashHit.clear();
         immobileEnd = this.tickCount;
         actionEnd = Math.max(actionEnd, this.tickCount + ticks + 4);
+    }
+
+    /** Vitrine sans IA : la ruee en cours avance quand meme. */
+    protected void showcaseDash(ServerLevel level) {
+        if (dashLeft > 0) dashTick(level);
     }
 
     private void dashTick(ServerLevel level) {

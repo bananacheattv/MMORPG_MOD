@@ -53,6 +53,7 @@ public class DungeonWeakPoint extends Mob implements Enemy {
     private static final EntityDataAccessor<Boolean> GUARDED = SynchedEntityData.defineId(DungeonWeakPoint.class, EntityDataSerializers.BOOLEAN);
     /** Cote client : 0 ouvert .. 1 ferme, suit {@link #guarded()} en douceur (rendu). */
     public float closeAnim, closeAnimO;
+    private int guardedHitAt = -100;
     public final AnimationState[] animStates = new AnimationState[4];
     private final Map<UUID, Integer> lastHitBy = new HashMap<>();
     private @Nullable UUID ownerId;
@@ -150,6 +151,11 @@ public class DungeonWeakPoint extends Mob implements Enemy {
         ServerPlayer p = attacker(source);
         if (p == null || broken() || !this.isAlive()) return false;
         if (guarded()) {
+            DungeonBoss gb = owner();
+            if (gb != null && this.tickCount - guardedHitAt > 10) {
+                guardedHitAt = this.tickCount;
+                gb.weakPointGuardedHit(level, this, p);
+            }
             if (this.tickCount % 5 == 0) level.playSound(null, getX(), getY() + 1.5, getZ(), net.minecraft.sounds.SoundEvents.SHIELD_BLOCK.value(),
                     net.minecraft.sounds.SoundSource.HOSTILE, 0.7F, 1.4F);
             return false;
@@ -171,6 +177,22 @@ public class DungeonWeakPoint extends Mob implements Enemy {
             if (boss != null) boss.weakPointBroken(level, this, p);
         }
         return true;
+    }
+
+    /** Avance (ou recule) la jauge sans coup : cloche qu'on sonne en restant pres d'elle, etc. Pleine : brise (by = qui l'a
+     *  achevee). */
+    public void progress(ServerLevel level, @Nullable ServerPlayer by, int amount) {
+        if (broken() || !this.isAlive()) return;
+        int hits = Mth.clamp(hits() + amount, 0, needed());
+        if (hits == hits()) return;
+        this.entityData.set(HITS, hits);
+        if (amount > 0) this.level().broadcastEntityEvent(this, (byte) 70);
+        if (hits >= needed()) {
+            this.entityData.set(BROKEN, this.tickCount);
+            this.level().broadcastEntityEvent(this, (byte) 71);
+            DungeonBoss boss = owner();
+            if (boss != null) boss.weakPointBroken(level, this, by);
+        }
     }
 
     /** Brise le point faible sans joueur (fin de mecanique, vitrine). */

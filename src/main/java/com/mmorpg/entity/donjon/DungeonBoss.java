@@ -93,6 +93,33 @@ public abstract class DungeonBoss extends RpgBoss {
     public void weakPointBroken(ServerLevel level, DungeonWeakPoint wp, @Nullable ServerPlayer by) {
     }
 
+    /** Un joueur a frappe un point faible protege (pour punir une erreur, par ex. le mauvais miroir). */
+    public void weakPointGuardedHit(ServerLevel level, DungeonWeakPoint wp, ServerPlayer by) {
+    }
+
+    // ------------------------------------------------------------------------------------------ acteur de vitrine
+
+    /** Etiquette du figurant de la vitrine (porte-armure) : compte comme un joueur pour les mecaniques quand il n'y a personne. */
+    public static final String ACTOR_TAG = "mmorpg_actor";
+
+    /** Joueurs a portee ; sans joueur (vitrine), le figurant etiquete. */
+    protected java.util.List<LivingEntity> actors(ServerLevel level, double range) {
+        java.util.List<LivingEntity> out = new java.util.ArrayList<>(foes(level, range));
+        if (!out.isEmpty()) return out;
+        out.addAll(level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(range), e -> e.isAlive() && e.entityTags().contains(ACTOR_TAG)));
+        return out;
+    }
+
+    /** Ou la vitrine doit placer son figurant pour jouer la mecanique en cours (null : nulle part). */
+    public @Nullable Vec3 actorSpot() {
+        return null;
+    }
+
+    /** Vitrine : le figurant doit-il frapper le boss lui-meme maintenant ? */
+    public boolean showcaseStrike() {
+        return false;
+    }
+
     // ------------------------------------------------------------------------------------------ aides
 
     protected void sound(SoundEvent s, float vol) {
@@ -153,6 +180,7 @@ public abstract class DungeonBoss extends RpgBoss {
     public void tick() {
         super.tick();
         if (this.level() instanceof ServerLevel sl && this.isNoAi() && this.isAlive()) {   // vitrine sans IA : gravite, phases, mecaniques
+            showcaseDash(sl);
             travel(Vec3.ZERO);
             updatePhase(sl);
             bossTick(sl);
