@@ -120,7 +120,15 @@ final class DevUiFrames {
             return new HuntZoneScreen(t).preview();
         });
         add("jobs", JobsScreen::new);
-        add("achievements", AchievementsScreen::new);
+        add("achievements", () -> {
+            var d = ClientData.DATA;
+            d.counters.put("level", 27L);
+            int n = 0;
+            for (var ach : com.mmorpg.achievement.Achievement.all().values()) if (n++ % 2 == 0 && ach.target() <= 25) d.achievements.put(ach.id(), System.currentTimeMillis());
+            AchievementsScreen.previewTitles(false);
+            return new AchievementsScreen();
+        });
+        add("achievements_titres", () -> { AchievementsScreen.previewTitles(true); return new AchievementsScreen(); });
         add("skills", SkillsScreen::new);
         add("quests", QuestLogScreen::new);
         add("party", () -> { ClientData.party = new CompoundTag(); return new PartyScreen(); });
@@ -143,7 +151,17 @@ final class DevUiFrames {
         add("pets", PetsScreen::new);
         add("mounts", MountsScreen::new);
         add("cosmetics", CosmeticsScreen::new);
-        add("bestiary", BestiaryScreen::new);
+        add("bestiary", () -> {
+            if (ClientData.mobInfo.isEmpty()) ClientData.mobInfo = com.mmorpg.server.BestiaryInfo.build();
+            var keys = new java.util.ArrayList<>(ClientData.mobInfo.keySet());
+            java.util.Collections.sort(keys);
+            for (int i = 0; i < keys.size(); i++) if (i % 3 != 2) ClientData.DATA.kills.put(keys.get(i), 3 + i * 7);
+            String best = null;
+            for (String k : keys) if (ClientData.DATA.kills.containsKey(k) && !ClientData.mobInfo.getCompoundOrEmpty(k).getBooleanOr("boss", false)
+                    && (best == null || ClientData.mobInfo.getCompoundOrEmpty(k).getListOrEmpty("drops").size() > ClientData.mobInfo.getCompoundOrEmpty(best).getListOrEmpty("drops").size())) best = k;
+            if (best != null) BestiaryScreen.select(best);
+            return new BestiaryScreen();
+        });
         add("wiki", WikiScreen::new);
         add("class_select", ClassSelectScreen::new);
         add("weekly", () -> {
