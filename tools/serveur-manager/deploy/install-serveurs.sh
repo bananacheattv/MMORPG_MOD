@@ -84,6 +84,7 @@ while IFS=: read -r id role port xms xmx view sim; do
   setprop "$P" server-ip 127.0.0.1
   setprop "$P" server-port "$port"
   setprop "$P" online-mode false          # l'authentification est faite par Velocity
+  setprop "$P" white-list false           # activée par défaut ; hors ligne elle refuse les joueurs ajoutés
   setprop "$P" enforce-secure-profile false
   setprop "$P" enable-rcon false
   setprop "$P" enable-query false
