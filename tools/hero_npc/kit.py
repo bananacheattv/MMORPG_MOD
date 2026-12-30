@@ -3,7 +3,7 @@ import json, math, uuid
 import numpy as np
 from PIL import Image
 
-D, SIZE = 9, 1024          # texels par unité, côté de l'atlas
+D, SIZE = 2, 512           # texels par unité (pixel art : le double d'un skin), côté de l'atlas
 
 def uid(*s):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "aeloria/" + "/".join(map(str, s))))

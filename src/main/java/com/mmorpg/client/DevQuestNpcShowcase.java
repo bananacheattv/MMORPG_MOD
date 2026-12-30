@@ -61,6 +61,13 @@ public final class DevQuestNpcShowcase {
         // Gros plan sous quatre angles du personnage choisi (-Dmmorpg.pnj, Sélène par défaut).
         if (tick == 830) mc.gui.setScreen(new DevQuestNpcGallery(Integer.getInteger("mmorpg.pnj", 0)));
         if (tick == 900) DevShowcase.shot(mc, "pnj_persos_gros_plan");
-        if (tick == 940) DevShowcase.stop(mc);
+        // Parole : une image tous les deux ticks, à l'instant exact de la réplique.
+        if (tick == 920) NpcTalk.speak("Sélène", 600_000);
+        if (tick >= 930 && tick < 1026 && tick % 2 == 0) {
+            int n = (tick - 930) / 2;
+            NpcTalk.debugTime = .2F + n / 12F;
+            if (n > 0) DevShowcase.shot(mc, "pnj_persos_parle_" + String.format(java.util.Locale.ROOT, "%02d", n));
+        }
+        if (tick == 1040) DevShowcase.stop(mc);
     }
 }

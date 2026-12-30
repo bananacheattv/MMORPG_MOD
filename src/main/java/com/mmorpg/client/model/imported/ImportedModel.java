@@ -31,7 +31,7 @@ public final class ImportedModel extends EntityModel<LivingEntityRenderState> {
     private ImportedModel(String kind, String key, JsonObject data,boolean emissiveOnly) {
         super(build(data, kind, emissiveOnly), ImportedModel::typeFor);
         boolean any=false;for(ModelPart p:allParts())any|=!p.isEmpty();hasGeometry=any;
-        for(String name:new String[]{"head","body","arm_-1","arm_1","leg_-1","leg_1"}){String id=null;for(String alias:boneAliases(name)){id=findNamed(data.getAsJsonArray("parts"),alias);if(id!=null)break;}if(id!=null)standBones.put(name,root().createPartLookup().apply(id));}
+        for(String name:new String[]{"head","body","arm_-1","arm_1","leg_-1","leg_1","mouth"}){String id=null;for(String alias:boneAliases(name)){id=findNamed(data.getAsJsonArray("parts"),alias);if(id!=null)break;}if(id!=null)standBones.put(name,root().createPartLookup().apply(id));}
         String headId=findHead(data.getAsJsonArray("parts"));head=headId==null?null:root().createPartLookup().apply(headId);
         texture = data.has("texture")?Identifier.parse(data.get("texture").getAsString()):MMORPG.id("textures/imported/" + kind + "/" + key + ".png");
         for (var value : data.getAsJsonArray("animations")) {
@@ -229,6 +229,19 @@ public final class ImportedModel extends EntityModel<LivingEntityRenderState> {
         if(state instanceof AuthoredNpcRenderer.State s&&s.sitting){poseBone("leg_-1",new net.minecraft.core.Rotations(-81,-10,0));poseBone("leg_1",new net.minecraft.core.Rotations(-81,10,0));poseBone("arm_-1",new net.minecraft.core.Rotations(-36,0,0));poseBone("arm_1",new net.minecraft.core.Rotations(-36,0,0));}
         if((state instanceof HubGuideRenderer.State||state instanceof AuthoredNpcRenderer.State)&&head!=null){head.yRot+=state.yRot*(float)Math.PI/180;head.xRot+=state.xRot*(float)Math.PI/180;}
         if(state instanceof AuthoredMasterRenderer.State s){if(head!=null){head.yRot+=state.yRot*(float)Math.PI/180;head.xRot+=state.xRot*(float)Math.PI/180;}if(s.presenting>=0)animate("cast",s.presenting,1);}
+        if(state instanceof AuthoredNpcRenderer.State s&&s.talkWeight>0)talk(s.talk,s.talkWeight);
         if(state.deathTime>0)animate("death",state.deathTime,1);
+    }
+    /** Parole : hochements de tête, geste de la main libre, et bouche (os « mouth ») qui s'ouvre par syllabes. */
+    private void talk(float t,float w){
+        var h=standBones.get("head");
+        if(h!=null){h.xRot+=w*(float)(.07*Math.sin(t*7.3)+.04*Math.sin(t*3.1));h.yRot+=w*(float)(.07*Math.sin(t*2.2));h.zRot+=w*(float)(.035*Math.sin(t*1.7));}
+        var free=standBones.get("arm_1");
+        if(free!=null){free.xRot-=w*(float)(.75+.25*Math.sin(t*3.4)+.12*Math.sin(t*6.1));free.yRot+=w*(float)(.2*Math.sin(t*1.9));free.zRot-=w*(float)(.14+.08*Math.sin(t*2.6));}
+        var other=standBones.get("arm_-1");
+        if(other!=null)other.xRot-=w*(float)(.12+.07*Math.sin(t*2.8+1.5));
+        var mouth=standBones.get("mouth");
+        double syllable=Math.sin(t*21)+Math.sin(t*12.7);
+        if(mouth!=null&&syllable>-.3){mouth.z-=.15F;mouth.yScale=syllable>.7?1.5F:1F;}
     }
 }
