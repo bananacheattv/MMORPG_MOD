@@ -93,16 +93,14 @@
  },
  "thorgal": {
   "personnages": [
-   "Thorgal",
-   "Brenn"
+   "Thorgal"
   ],
   "voix": "A giant old blacksmith, male, about sixty. Extremely deep, cavernous, hoarse voice, slow, economical with words, gruff tenderness. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
   "essai": "Le fer, tu le chauffes, tu le frappes, tu recommences. Y a pas de secret. Y a que des bras fatigués."
  },
  "maitre": {
   "personnages": [
-   "Maître des classes",
-   "Orion"
+   "Maître des classes"
   ],
   "voix": "An old male grandmaster, about seventy. Dry, wise, penetrating voice, measured, severe then unexpectedly gentle, great authority without raising his voice. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
   "essai": "Encore. Non, pas avec le bras. Avec la tête. Voilà... Tu vois ? Tu savais déjà."
@@ -116,16 +114,14 @@
  },
  "maitre_mage": {
   "personnages": [
-   "Maître Mage",
-   "Sora"
+   "Maître Mage"
   ],
   "voix": "A mysterious female archmage, about fifty. Silky, low, hypnotic voice, slow, amused, enigmatic, almost whispered. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
   "essai": "Tu sens ce picotement au bout de tes doigts ? Ce n'est pas le froid. C'est la magie... qui te reconnaît."
  },
  "maitre_archer": {
   "personnages": [
-   "Maître Archer",
-   "Ashe"
+   "Maître Archer"
   ],
   "voix": "An agile female elven archer, about twenty-eight. Clear, airy, swift voice, teasing and precise, a smile in the voice. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
   "essai": "Respire. Vise. Et surtout, n'attends pas d'être sûr. La flèche, elle, n'hésite jamais."
@@ -247,5 +243,33 @@
   ],
   "voix": "A determined female traveller, about thirty. Clear, low, serious voice, restrained emotion, direct and natural. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
   "essai": "Je ne vais pas te mentir : c'est dangereux. Mais si on n'y va pas, personne n'ira. Tu comprends ?"
+ },
+ "brenn": {
+  "personnages": [
+   "Brenn"
+  ],
+  "voix": "A weathered male gamekeeper, about forty. Medium-deep, calm outdoor voice, friendly and down to earth, unhurried. Native French speaker from France, perfectly clear standard French. Clean, smooth studio-quality video game dubbing, no music.",
+  "essai": "Doucement. Tu vois ces traces ? Un sanglier, un gros. Reste derrière moi, et pas un bruit."
+ },
+ "orion": {
+  "personnages": [
+   "Orion"
+  ],
+  "voix": "A male watcher of the void, about thirty-five. Soft, distant, serious baritone, calm and a little haunted, slow pauses. Native French speaker from France, perfectly clear standard French. Clean, smooth studio-quality video game dubbing, no music.",
+  "essai": "J'ai regardé le Néant si longtemps qu'il a fini par me regarder. Ne fais pas la même erreur."
+ },
+ "sora": {
+  "personnages": [
+   "Sora"
+  ],
+  "voix": "A young woman who watches over tombs, about twenty-five. Quiet, gentle, light voice, melancholic and kind. Native French speaker from France, perfectly clear standard French. Clean, smooth studio-quality video game dubbing, no music.",
+  "essai": "Chut... Ils dorment. Laisse une bougie, dis un mot gentil, et ils te laisseront passer."
+ },
+ "ashe": {
+  "personnages": [
+   "Ashe"
+  ],
+  "voix": "A bold male ember hunter, about thirty. Energetic mid-range voice with swagger, direct and lively. Native French speaker from France, perfectly clear standard French. Clean, smooth studio-quality video game dubbing, no music.",
+  "essai": "La braise, ça se chasse à la tombée du jour. Tu viens, ou tu restes planté là ?"
  }
 }
