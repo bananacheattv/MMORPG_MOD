@@ -41,25 +41,33 @@ public class JobDetailScreen extends MenuScreen {
         Job j = job;
         long total = JobsScreen.xp(j);
         int lvl = Job.levelFor(total);
+        if (AuctionScreen.previewNoHover) { mouseX = -10000; mouseY = -10000; mx = my = -10000; }
+        dh = top + ph - 8 - y0;
         Ui.inset(g, x0, y0, w, dh);
-        JobsScreen.art(g, j, x0 + 8, y0 + 8, 70, 50);
-        Ui.border(g, x0 + 8, y0 + 8, 70, 50, j.color);
-        Ui.scaledText(g, j.label, x0 + 86, y0 + 8, 1.5f, j.color, false);
-        button(g, x0 + w - 8 - 76, y0 + 8, 76, 16, "← Métiers", true, Ui.GOLD, () -> MenuScreen.open(Tab.METIERS));
+        Ui.rounded(g, x0 + 3, y0 + 3, w - 6, 56, 7, Ui.withAlpha(j.color, 0x20));
+        JobsScreen.art(g, j, x0 + 8, y0 + 7, 70, 48);
+        Ui.roundedOutline(g, x0 + 7, y0 + 6, 72, 50, 5, j.color | 0xFF000000);
+        Ui.scaledText(g, j.label, x0 + 86, y0 + 8, 1.5f, Ui.lighter(j.color | 0xFF000000, 0.3f), false);
+        goldButton(g, x0 + w - 8 - 80, y0 + 8, 80, 17, "← Métiers", true, 0xFF4A3A6A, () -> MenuScreen.open(Tab.METIERS));
         boolean max = lvl >= Job.MAX_LEVEL;
         long cur = max ? 0 : total - Job.totalFor(lvl), need = max ? 0 : Job.xpToNext(lvl);
         g.text(font, "Niveau " + lvl + " / " + Job.MAX_LEVEL, x0 + 86, y0 + 26, Ui.TEXT, false);
-        Ui.bar(g, x0 + 86, y0 + 40, w - 94, 10, max ? 1f : (float) cur / need, j.color, Ui.darker(j.color, 0.6f),
-                max ? "Niveau maximal" : Ui.fmt(cur) + " / " + Ui.fmt(need) + " XP");
+        float fr = max ? 1f : (float) cur / need;
+        Ui.rounded(g, x0 + 86, y0 + 40, w - 96, 11, 4, 0xA0100B20);
+        int fw = Math.round((w - 96) * fr);
+        if (fw > 2) Ui.rounded(g, x0 + 86, y0 + 40, fw, 11, 4, j.color | 0xFF000000);
+        g.centeredText(font, net.minecraft.network.chat.Component.literal(max ? "Niveau maximal" : Ui.gold(cur) + " / " + Ui.gold(need) + " XP"), x0 + 86 + (w - 96) / 2, y0 + 42, 0xFFFFFFFF);
 
         String[] names = j == Job.PECHEUR ? new String[]{"Aperçu", "Paliers", "Sources d'XP", "Journal de pêche"} : new String[]{"Aperçu", "Paliers", "Sources d'XP"};
-        int tw = (w - 16 - 4 * (names.length - 1)) / names.length, ty = y0 + 64;
+        int ty = y0 + 66, tx = x0 + 8;
         if (page >= names.length) page = 0;
         for (int i = 0; i < names.length; i++) {
             final int pg = i;
-            button(g, x0 + 8 + i * (tw + 4), ty, tw, 14, names[i], true, page == i ? Ui.GOLD : Ui.LINE, () -> page = pg);
+            int pw2 = Ui.tabPill(g, tx, ty, names[i], null, page == i, mouseX, mouseY);
+            click(tx, ty, pw2, 16, () -> page = pg);
+            tx += pw2 + 4;
         }
-        int cy = ty + 20, cx = x0 + 8, cw = w - 16, bottom = y0 + dh - 4;
+        int cy = ty + 24, cx = x0 + 8, cw = w - 16, bottom = y0 + dh - 4;
         switch (page) {
             case 0 -> overview(g, cx, cy, cw, bottom, lvl);
             case 1 -> rewards(g, cx, cy, cw, bottom, lvl);
@@ -109,14 +117,15 @@ public class JobDetailScreen extends MenuScreen {
             if (y + rowH > top && y < bottom) {
                 boolean full = y >= top && y + rowH <= bottom;
                 int col = ok ? job.color : 0xFF6A6478;
-                Ui.frame(g, x, y, w - 8, rowH - 2, col, full && hovered(x, y, w - 8, rowH - 2));
+                Ui.rounded(g, x, y, w - 8, rowH - 2, 5, ok ? Ui.withAlpha(job.color, 0x28) : 0x70201832);
+                Ui.roundedOutline(g, x, y, w - 8, rowH - 2, 5, full && hovered(x, y, w - 8, rowH - 2) ? Ui.GOLD : Ui.withAlpha(col, ok ? 0xC0 : 0x60));
                 int ty = r == null ? y + 3 : y + 3;
                 g.text(font, font.plainSubstrByWidth((ok ? "✔ " : "🔒 ") + "Niv. " + perk.level() + " — " + perk.text(), w - 16 - (r != null && ok ? 66 : 0)), x + 5, ty, ok ? Ui.TEXT : Ui.MUTED, false);
                 if (r != null) {
                     if (ok && full) {
                         boolean on = r.title().equals(ClientData.DATA.pvpTitle);
                         final int level = r.level();
-                        button(g, x + w - 8 - 4 - 60, y + 2, 60, 12, on ? "Retirer" : "Équiper", true, on ? Ui.GREEN : Ui.GOLD, () -> send(on ? null : job, on ? 0 : level));
+                        goldButton(g, x + w - 8 - 4 - 60, y + 2, 60, 12, on ? "Retirer" : "Équiper", true, on ? 0xFF3A8A4A : Ui.GOLD, () -> send(on ? null : job, on ? 0 : level));
                     }
                     g.text(font, font.plainSubstrByWidth("« " + r.title() + " » · " + rewardLine(r), w - 18), x + 5, y + 15, ok ? Ui.GOLD_LIGHT : Ui.MUTED, false);
                 }
@@ -127,8 +136,8 @@ public class JobDetailScreen extends MenuScreen {
         if (total > view) {
             int bh = Math.max(12, view * view / total);
             int by = top + (view - bh) * scroll / Math.max(1, total - view);
-            g.fill(x + w - 5, top, x + w - 2, bottom, 0xFF2A2538);
-            g.fill(x + w - 5, by, x + w - 2, by + bh, 0xFFB9ABCF);
+            Ui.rounded(g, x + w - 5, top, 3, bottom - top, 1, 0x60100B20);
+            Ui.rounded(g, x + w - 5, by, 3, bh, 1, Ui.GOLD);
         }
     }
 
@@ -157,6 +166,7 @@ public class JobDetailScreen extends MenuScreen {
         for (int i = 0; i < list.size(); i++) {
             Job.Source s = list.get(i);
             int cx = x + (i % 2) * (colW + 8), cy = y + (i / 2) * rowH;
+            Ui.rounded(g, cx - 3, cy - 3, colW + 6, rowH - 2, 5, 0x70201832);
             g.text(font, font.plainSubstrByWidth(s.label(), colW - 46), cx, cy, Ui.TEXT, false);
             if (s.xp() > 0) {
                 String xp = "+" + s.xp() + " XP";
@@ -182,7 +192,8 @@ public class JobDetailScreen extends MenuScreen {
             int cx = gx + (i % cols) * cell, cy = y + (i / cols) * cell;
             int n = ClientData.DATA.fishCaught.getOrDefault(e.id(), 0);
             int col = n > 0 ? 0xFF000000 | e.rarity().rgb() : 0xFF4A4658;
-            Ui.frame(g, cx, cy, cell - 2, cell - 2, col, hovered(cx, cy, cell - 2, cell - 2));
+            Ui.rounded(g, cx, cy, cell - 2, cell - 2, 5, n > 0 ? Ui.withAlpha(col, 0x30) : 0x80120C1E);
+            Ui.roundedOutline(g, cx, cy, cell - 2, cell - 2, 5, hovered(cx, cy, cell - 2, cell - 2) ? Ui.GOLD : Ui.withAlpha(col, n > 0 ? 0xD0 : 0x70));
             var item = ModItems.get(e.id());
             if (item != null && n > 0) g.item(new net.minecraft.world.item.ItemStack(item), cx + (cell - 18) / 2, cy + 2);
             else g.centeredText(font, "?", cx + (cell - 2) / 2, cy + (cell - 10) / 2 - 1, 0xFF6A6478);
