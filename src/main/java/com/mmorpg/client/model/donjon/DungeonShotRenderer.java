@@ -24,6 +24,7 @@ import java.util.List;
 public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, DungeonShotRenderer.State> {
     private static final Identifier GEO_SHARD = MMORPG.id("textures/entity/geodrax/eclat_tir.png");
     private static final Identifier JAD_DISC = MMORPG.id("textures/entity/jadeon/disque_tir.png");
+    private static final Identifier ALC_FLASK = MMORPG.id("textures/entity/alchimere/fiole_tir.png");
     private static final Identifier GAL_ANCHOR = MMORPG.id("textures/entity/morvran/ancre_tir.png"), GAL_CHAIN = MMORPG.id("textures/entity/morvran/chaine.png");
 
     public static class State extends EntityRenderState {
@@ -74,6 +75,7 @@ public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, Dunge
         else if (s.style == DungeonShotEntity.ANCHOR) anchor(s, ps, out, camera.orientation);
         else if (s.style == DungeonShotEntity.RIVET) rivet(s, ps, out, camera.orientation);
         else if (s.style == DungeonShotEntity.JAD_DISC) jadeDisc(s, ps, out, camera.orientation);
+        else if (s.style == DungeonShotEntity.ALC_FLASK) alcFlask(s, ps, out, camera.orientation);
         super.submit(s, ps, out, camera);
     }
 
@@ -173,6 +175,20 @@ public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, Dunge
                 Vector3f q = new Vector3f(tail).lerp(to, k).add(0, -Mth.sin(k * Mth.PI) * sag, 0);
                 FxDraw.ribbon(b, p, cam, prev, q, 0.09F, 0.09F, 0, 1, 0xFFFFFFFF, 0xFFFFFFFF);
                 prev = q;
+            }
+        });
+    }
+
+    /** Fiole d'Alchimere : fiole de verre qui tournoie en vol, halo vert, trainee de gouttes d'acide. */
+    private void alcFlask(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(ALC_FLASK), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.55F, s.age * 0.5F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F, 0, FxDraw.col(com.mmorpg.entity.donjon.AlchimereEntity.ACID, 0.4F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, c, 0.14F * k0, 0.14F * k1, 0, 1, FxDraw.col(com.mmorpg.entity.donjon.AlchimereEntity.PALE, 0.5F * k0),
+                        FxDraw.col(com.mmorpg.entity.donjon.AlchimereEntity.ACID, 0.25F * k1));
             }
         });
     }

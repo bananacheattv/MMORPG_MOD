@@ -31,6 +31,8 @@ public class DungeonShotEntity extends ThrowableProjectile {
     public static final int RIVET = 2;
     /** Disque bi de Jadeon : tournoie, legerement chercheur. */
     public static final int JAD_DISC = 3;
+    /** Fiole d'Alchimere : lancee en cloche, eclate en flaque d'acide. */
+    public static final int ALC_FLASK = 4;
     private static final EntityDataAccessor<Integer> STYLE = SynchedEntityData.defineId(DungeonShotEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> GRAVITY = SynchedEntityData.defineId(DungeonShotEntity.class, EntityDataSerializers.FLOAT);
     private @Nullable LivingEntity target;

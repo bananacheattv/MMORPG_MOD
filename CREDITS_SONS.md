@@ -1008,3 +1008,25 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Gordon l Stone In Focus l Snap - B » par Stone_in_Focus_FILMish : https://freesound.org/people/Stone_in_Focus_FILMish/sounds/866169/
 - « Low Gong Hit » par Qvantor : https://freesound.org/people/Qvantor/sounds/879271/
 - « Wind Chimes » par Qvantor : https://freesound.org/people/Qvantor/sounds/879798/
+- « MetalClank2 » par Oddworld : https://freesound.org/people/Oddworld/sounds/171246/
+- « Deep Monster Growl » par uagadugu : https://freesound.org/people/uagadugu/sounds/222523/
+- « Witch Laugh » par mvVoiceActing : https://freesound.org/people/mvVoiceActing/sounds/223851/
+- « High Clank.aif » par R_mac : https://freesound.org/people/R_mac/sounds/241156/
+- « boiling-water.wav » par radwoc : https://freesound.org/people/radwoc/sounds/256788/
+- « Glass Bottle Shatter.wav » par qyxs : https://freesound.org/people/qyxs/sounds/273647/
+- « Small explosion » par dinodilopho : https://freesound.org/people/dinodilopho/sounds/328833/
+- « clonk1.aiff » par Jetrod : https://freesound.org/people/Jetrod/sounds/362506/
+- « Boiling pot » par eguaus : https://freesound.org/people/eguaus/sounds/379829/
+- « Boiling Rice.wav » par amy2018 : https://freesound.org/people/amy2018/sounds/415928/
+- « Crack and Crunch » par Aurelon : https://freesound.org/people/Aurelon/sounds/422623/
+- « 25 - Golpear metal.wav » par MichaelGillighan : https://freesound.org/people/MichaelGillighan/sounds/429235/
+- « Boiling Pot of Water » par monsterthing : https://freesound.org/people/monsterthing/sounds/456382/
+- « Bubbling » par mattfinarelli : https://freesound.org/people/mattfinarelli/sounds/533147/
+- « sound 15.wav » par juanjose1407 : https://freesound.org/people/juanjose1407/sounds/559380/
+- « WATRSpls_Big Ice Piece Drop On Water In The Woods_Jaku5.wav » par jakubp.jp : https://freesound.org/people/jakubp.jp/sounds/560886/
+- « Distant Indoor Glass Breaking » par BlondPanda : https://freesound.org/people/BlondPanda/sounds/565182/
+- « Mechanical Robotic Motor » par ItsThatRoboGuy : https://freesound.org/people/ItsThatRoboGuy/sounds/568479/
+- « MOTRSrvo_Locking mechanism Sound of a Digital Locker Vault Electronic Safe_The SFX Company_Free Sfx Pack 01.wav » par thesfxcompany : https://freesound.org/people/thesfxcompany/sounds/612274/
+- « pour 3 » par piotrkier : https://freesound.org/people/piotrkier/sounds/700154/
+- « TinyMetalThings2 » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/734264/
+- « Bubbling Water Notification – UI Alert (CC0) » par ATP2-kh : https://freesound.org/people/ATP2-kh/sounds/844241/

@@ -206,6 +206,13 @@ QUERIES = {
     'jad_laugh': ('deep male laugh', 6, 6), 'jad_grunt': ('man grunt', 6, 3), 'jad_bell': ('temple bell', 5, 10),
     'jad_rock': ('rock impact', 6, 4), 'jad_shatter': ('stone shatter', 5, 5), 'jad_wind': ('wind mountain', 4, 20),
     'jad_bamboo': ('bamboo', 6, 4), 'jad_coins': ('coins drop', 5, 4),
+    'alc_bubble': ('bubbling liquid', 6, 8), 'alc_boil': ('boiling pot', 5, 15), 'alc_glass': ('glass bottle break', 6, 4),
+    'alc_splash': ('liquid splash', 6, 3), 'alc_hiss': ('acid hiss', 6, 5), 'alc_steam': ('steam release', 6, 6),
+    'alc_sizzle': ('sizzle', 6, 6), 'alc_goo': ('slime squelch', 6, 3), 'alc_gurgle': ('gurgle', 6, 4),
+    'alc_metal': ('metal clank', 6, 3), 'alc_hydraulic': ('hydraulic piston', 6, 4), 'alc_servo': ('servo motor', 5, 4),
+    'alc_creature': ('creature scream', 6, 4), 'alc_monster': ('monster roar wet', 6, 5), 'alc_cackle': ('witch cackle', 6, 5),
+    'alc_explosion': ('small explosion', 6, 4), 'alc_geyser': ('water geyser', 5, 8), 'alc_pour': ('pouring liquid', 5, 6),
+    'alc_wave': ('water wave crash', 5, 6), 'alc_lab': ('laboratory ambience', 4, 20), 'alc_crack': ('glass crack', 6, 4),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

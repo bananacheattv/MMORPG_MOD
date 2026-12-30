@@ -93,6 +93,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {440, 0.72}, {550, 0.62}, {700, 0.49}},
                     "regard", 1600, 50, "minecraft:polished_deepslate", "minecraft:lantern");
         }
+        if (key.equals("alchimere")) {
+            return new Plan(new String[][]{{"110", "pince"}, {"170", "jet"}, {"250", "fioles"}, {"340", "geysers"}, {"450", "reaction"},
+                    {"570", "deluge"}, {"680", "_retour"}},
+                    new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {440, 0.72}, {550, 0.62}, {700, 0.49}},
+                    "neutralisation", 1600, 55, "minecraft:polished_deepslate", "minecraft:soul_lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 

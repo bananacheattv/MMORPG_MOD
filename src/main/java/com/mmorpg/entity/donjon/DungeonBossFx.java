@@ -646,4 +646,42 @@ public final class DungeonBossFx {
             level.addParticle(p(GLINT, JadeonEntity.GOLD), s.x + j(r, 0.2), s.y + j(r, 0.2), s.z + j(r, 0.2), 0, 0.02, 0);
         }
     }
+
+    static void alchimereTick(AlchimereEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il se dissout : bulles et vapeur qui montent de la cuve
+            if (t % 2 == 0) {
+                Vec3 v = m.vatTop(1.0F);
+                level.addParticle(p(DUST, AlchimereEntity.ACID), v.x + j(r, 1.0), v.y - 0.5, v.z + j(r, 1.0), 0, 0.06, 0);
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.CLOUD, v.x + j(r, 0.8), v.y, v.z + j(r, 0.8), 0, 0.04, 0);
+            }
+            return;
+        }
+        // fumee de la cheminee, bulles qui crevent au-dessus de la cuve, gouttes d'acide sous le chassis
+        if (t % 4 == 0) {
+            Vec3 c = m.chimney(1.0F);
+            level.addParticle(p(DUST, m.neutralizing() ? AlchimereEntity.STEAM : 0x9AA890), c.x + j(r, 0.1), c.y, c.z + j(r, 0.1), j(r, 0.01), 0.05, j(r, 0.01));
+        }
+        if (t % 3 == 0) {
+            Vec3 v = m.vatTop(1.0F);
+            level.addParticle(p(GLINT, AlchimereEntity.PALE), v.x + j(r, 0.5), v.y, v.z + j(r, 0.5), 0, 0.03, 0);
+        }
+        if (t % 6 == 0) level.addParticle(p(DUST, AlchimereEntity.ACID), m.getX() + j(r, 0.3), m.getY() + 0.5, m.getZ() + j(r, 0.3), 0, -0.05, 0);
+        if (m.neutralizing() && t % 2 == 0) {                          // la cuve bout a gros bouillons
+            Vec3 v = m.vatTop(1.0F);
+            level.addParticle(p(DUST, AlchimereEntity.ACID), v.x + j(r, 0.6), v.y + 0.2, v.z + j(r, 0.6), j(r, 0.04), 0.08, j(r, 0.04));
+        }
+        int atk = m.clientAttack();
+        if (atk == AlchimereAnims.JET && t % 2 == 0) {
+            Vec3 s = m.hand(1.0F);
+            level.addParticle(p(DUST, AlchimereEntity.ACID), s.x + j(r, 0.2), s.y + j(r, 0.2), s.z + j(r, 0.2), 0, -0.02, 0);
+        }
+        if (atk == AlchimereAnims.PINCE && t % 2 == 0) {
+            Vec3 s = m.claw(1.0F);
+            level.addParticle(p(SPARK, AlchimereEntity.BRASS), s.x + j(r, 0.2), s.y + j(r, 0.2), s.z + j(r, 0.2), 0, 0.02, 0);
+        }
+    }
 }

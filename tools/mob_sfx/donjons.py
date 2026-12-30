@@ -1135,4 +1135,51 @@ def jadeon(rng):
     write(m, 'ambiance2', layer((0, ghost_wind(5.0, 0, 14.0), -2), (0.5, chime(3.0, 0, 2.0, 879798), -12)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon}
+# ------------------------------------------------------------------------------------------------ Alchimere
+
+def alchimere(rng):
+    m = 'alchimere'
+    boil = lambda d=2.0, st=0.0, t=0.0, sid=379829: T('alc_boil', sid, t, d, st, 0.05, 0.4)          # vraie marmite qui bout
+    bub = lambda sid=844241, d=0.8, st=0.0, t=0.0: T('alc_bubble', sid, t, d, st, 0.004, 0.2)         # vraies bulles
+    steam = lambda sid=234782, d=1.2, st=0.0, t=0.0: T('alc_steam' if sid in (234782, 398077, 559380) else 'for_steam', sid, t, d, st, 0.01, 0.4)        # vraie vapeur qui fuse
+    glass = lambda sid=861044, d=0.8, st=0.0, t=0.0: T('alc_glass', sid, t, d, st, 0.001, 0.3)       # vrai verre qui eclate
+    clank = lambda sid=171246, d=0.5, st=0.0: T('alc_metal', sid, 0.0, d, st, 0.001, 0.15)           # vrai metal qui claque
+    servo = lambda sid=568479, d=1.0, st=0.0, t=0.0: T('alc_servo', sid, t, d, st, 0.01, 0.2)        # vrai moteur / verin
+    goo = lambda d=0.8, st=0.0: T('alc_goo', 433840, 0.0, d, st, 0.003, 0.2)                          # vraie matiere gluante
+    splash = lambda sid=442773, d=1.6, st=0.0, t=0.0: T('gal_splash', sid, t, d, st, 0.002, 0.5)     # vraie eclaboussure
+    # eveil : la cuve se met a bouillir, les pattes se deplient (verins, metal), l'homoncule gargouille
+    x = layer((0, swell(boil(3.0, 0, 11.0, 456382), 1.2), -4), (1.9, clank(171246, 0.5, -2), -6), (2.2, T('alc_gurgle', 726516, 0.0, 1.0, -1, 0.01, 0.3), -2))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', layer((0, T('gal_zombie', 754438, 0.0, 1.0, -1, 0.005, 0.25), 0), (0.05, goo(0.6, 0), -8)), 'voix')
+    write(m, 'cri2', layer((0, T('gal_zombie', 594010, 0.0, 1.2, -1, 0.005, 0.3), 0), (0.0, bub(363150, 0.6), -8)), 'voix')
+    write(m, 'rugissement1', layer((0, space(T('gal_monster_growl', 222523, 0.5, 2.2, 0, 0.02, 0.6), 'cave', -7), 0), (0.2, bub(533147, 1.2), -10)), 'voix')
+    write(m, 'rugissement2', layer((0, space(T('myc_groan', 643766, 0.5, 2.4, 0, 0.02, 0.6), 'cave', -7), 0), (0.3, steam(398077, 1.4), -10)), 'voix')
+    write(m, 'rire', space(T('alc_cackle', 223851, 0.0, 2.6, -2, 0.01, 0.5), 'cave', -8), 'voix')
+    # pince : le verin siffle, la pince claque sur le sol, eclaboussure
+    write(m, 'pince', layer((0, servo(612274, 0.5, 0), -4), (0.15, T('for_clang', 614062, 0.0, 1.2, -1, 0.001, 0.4), 0), (0.17, splash(469608, 0.8), -6)), 'attaque')
+    # jet : l'acide gicle et siffle
+    write(m, 'jet', layer((0, steam(234782, 1.3), 0), (0.05, splash(469608, 1.2, 1), -4)), 'attaque')
+    write(m, 'fioles', layer((0, T('jad_whoosh', 459941, 0.0, 0.8, 0, 0.005, 0.3), -2), (0.0, T('alc_metal', 734264, 0.0, 0.4, 2, 0.001, 0.1), -4)), 'attaque')
+    for v, sid in enumerate((861044, 565182, 273647)):
+        write(m, f'fiole{v + 1}', layer((0, glass(sid, 0.9, (0, 1, -1)[v], 0.25 if sid == 565182 else 0.0), 0), (0.05, steam(234782, 0.8, v), -8)), 'impact')
+    for v, sid in enumerate((442773, 469608, 676380)):
+        write(m, f'geyser{v + 1}', layer((0, splash(sid, 1.4, (0, -1, 1)[v]), 0), (0.0, steam(398077, 1.2, 0, 0.5), -6)), 'impact')
+    write(m, 'reaction', layer((0, boil(2.2, 0, 0.5, 379829), 0), (0.6, T('alc_gurgle', 720820, 0.0, 1.4, 0, 0.02, 0.3), -4)), 'charge')
+    for v, (g, sid) in enumerate((('myc_wet_pop', 683100), ('alc_bubble', 844241), ('alc_bubble', 539823))):
+        write(m, f'bulle{v + 1}', T(g, sid, 0.0, 0.8, (0, 1, -1)[v], 0.002, 0.2), 'impact')
+    write(m, 'deluge', layer((0, splash(560886, 2.4), 0), (0.0, T('for_drop', 859154, 0.0, 1.6, -1, 0.001, 0.5), -6)), 'attaque')
+    write(m, 'bouillon', boil(3.0, 0, 11.0, 456382), 'charge')
+    write(m, 'enduit', layer((0, T('alc_pour', 700154, 0.0, 0.9, 0, 0.01, 0.2), 0), (0.2, steam(234782, 0.7, 2), -8)), 'impact')
+    for v, sid in enumerate((398077, 365071, 569451)):
+        write(m, f'neutralise{v + 1}', layer((0, steam(sid, 1.8, (0, 1, -1)[v], 0.2), 0), (0.0, bub(844241, 0.6), -8)), 'impact')
+    write(m, 'explosion', layer((0, T('alc_explosion', 328833, 0.0, 1.1, 0, 0.001, 0.4), 0), (0.0, glass(273647, 1.2), -6)), 'impact')
+    write(m, 'cuve_brisee', layer((0, T('alc_crack', 422623, 0.0, 2.4, 0, 0.001, 0.5), 0), (0.2, glass(273647, 1.6), -4), (0.4, steam(365071, 2.0), -8)), 'impact')
+    for v, sid in enumerate((171246, 362506, 429235, 241156)):
+        write(m, f'pas{v + 1}', clank(sid, 0.4, (0, -1, 1, -2)[v]), 'pas')
+    x = layer((0, T('myc_groan', 345734, 0.0, 2.0, -1, 0.02, 0.8), 0), (0.9, glass(273647, 1.6), -6), (1.4, boil(2.4, 0, 11.2, 456382), -8))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', T('alc_lab', 256788, 1.0, 6.0, 0, 0.5, 1.0), 'ambiance')
+    write(m, 'ambiance2', layer((0, boil(3.2, 0, 11.0, 456382), 0), (1.0, boil(3.0, 0, 0.25, 415928), -6)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere}

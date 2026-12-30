@@ -7689,5 +7689,207 @@
         "name": "mmorpg:jadeon/ambiance2"
       }
     ]
+  },
+  "alchimere.eveil": {
+    "subtitle": "subtitles.mmorpg.alchimere.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/eveil"
+      }
+    ]
+  },
+  "alchimere.cri": {
+    "subtitle": "subtitles.mmorpg.alchimere.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/cri1"
+      },
+      {
+        "name": "mmorpg:alchimere/cri2"
+      }
+    ]
+  },
+  "alchimere.rugissement": {
+    "subtitle": "subtitles.mmorpg.alchimere.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/rugissement1"
+      },
+      {
+        "name": "mmorpg:alchimere/rugissement2"
+      }
+    ]
+  },
+  "alchimere.rire": {
+    "subtitle": "subtitles.mmorpg.alchimere.rire",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/rire"
+      }
+    ]
+  },
+  "alchimere.pince": {
+    "subtitle": "subtitles.mmorpg.alchimere.pince",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/pince"
+      }
+    ]
+  },
+  "alchimere.jet": {
+    "subtitle": "subtitles.mmorpg.alchimere.jet",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/jet"
+      }
+    ]
+  },
+  "alchimere.fioles": {
+    "subtitle": "subtitles.mmorpg.alchimere.fioles",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/fioles"
+      }
+    ]
+  },
+  "alchimere.fiole": {
+    "subtitle": "subtitles.mmorpg.alchimere.fiole",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/fiole1"
+      },
+      {
+        "name": "mmorpg:alchimere/fiole2"
+      },
+      {
+        "name": "mmorpg:alchimere/fiole3"
+      }
+    ]
+  },
+  "alchimere.geyser": {
+    "subtitle": "subtitles.mmorpg.alchimere.geyser",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/geyser1"
+      },
+      {
+        "name": "mmorpg:alchimere/geyser2"
+      },
+      {
+        "name": "mmorpg:alchimere/geyser3"
+      }
+    ]
+  },
+  "alchimere.reaction": {
+    "subtitle": "subtitles.mmorpg.alchimere.reaction",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/reaction"
+      }
+    ]
+  },
+  "alchimere.bulle": {
+    "subtitle": "subtitles.mmorpg.alchimere.bulle",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/bulle1"
+      },
+      {
+        "name": "mmorpg:alchimere/bulle2"
+      },
+      {
+        "name": "mmorpg:alchimere/bulle3"
+      }
+    ]
+  },
+  "alchimere.deluge": {
+    "subtitle": "subtitles.mmorpg.alchimere.deluge",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/deluge"
+      }
+    ]
+  },
+  "alchimere.bouillon": {
+    "subtitle": "subtitles.mmorpg.alchimere.bouillon",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/bouillon"
+      }
+    ]
+  },
+  "alchimere.enduit": {
+    "subtitle": "subtitles.mmorpg.alchimere.enduit",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/enduit"
+      }
+    ]
+  },
+  "alchimere.neutralise": {
+    "subtitle": "subtitles.mmorpg.alchimere.neutralise",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/neutralise1"
+      },
+      {
+        "name": "mmorpg:alchimere/neutralise2"
+      },
+      {
+        "name": "mmorpg:alchimere/neutralise3"
+      }
+    ]
+  },
+  "alchimere.explosion": {
+    "subtitle": "subtitles.mmorpg.alchimere.explosion",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/explosion"
+      }
+    ]
+  },
+  "alchimere.cuve_brisee": {
+    "subtitle": "subtitles.mmorpg.alchimere.cuve_brisee",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/cuve_brisee"
+      }
+    ]
+  },
+  "alchimere.pas": {
+    "subtitle": "subtitles.mmorpg.alchimere.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/pas1"
+      },
+      {
+        "name": "mmorpg:alchimere/pas2"
+      },
+      {
+        "name": "mmorpg:alchimere/pas3"
+      },
+      {
+        "name": "mmorpg:alchimere/pas4"
+      }
+    ]
+  },
+  "alchimere.mort": {
+    "subtitle": "subtitles.mmorpg.alchimere.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/mort"
+      }
+    ]
+  },
+  "alchimere.ambiance": {
+    "subtitle": "subtitles.mmorpg.alchimere.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:alchimere/ambiance1"
+      },
+      {
+        "name": "mmorpg:alchimere/ambiance2"
+      }
+    ]
   }
 }

@@ -258,6 +258,30 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_DEATH = sound("jadeon.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_JAD_AMBIENT = sound("jadeon.ambiance");
     public static final DeferredItem<SpawnEggItem> JADEON_EGG = ITEMS.registerItem("jadeon_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(JADEON.get())));
+    // ---------------------------------------------------------------------------------------------- Alchimere (Laboratoire Corrompu)
+    public static final DeferredHolder<EntityType<?>, EntityType<AlchimereEntity>> ALCHIMERE =
+            ENTITIES.registerEntityType("alchimere", AlchimereEntity::new, MobCategory.MONSTER, b -> b.sized(2.4F, 4.0F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_WAKE = sound("alchimere.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_CRY = sound("alchimere.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_ROAR = sound("alchimere.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_LAUGH = sound("alchimere.rire");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_CLAW = sound("alchimere.pince");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_JET = sound("alchimere.jet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_FLASKS = sound("alchimere.fioles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_FLASK = sound("alchimere.fiole");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_GEYSER = sound("alchimere.geyser");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_REACTION = sound("alchimere.reaction");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_BUBBLE = sound("alchimere.bulle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_DELUGE = sound("alchimere.deluge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_BOIL = sound("alchimere.bouillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_COAT = sound("alchimere.enduit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_NEUTRAL = sound("alchimere.neutralise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_BLAST = sound("alchimere.explosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_VAT_BREAK = sound("alchimere.cuve_brisee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_STEP = sound("alchimere.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_DEATH = sound("alchimere.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ALC_AMBIENT = sound("alchimere.ambiance");
+    public static final DeferredItem<SpawnEggItem> ALCHIMERE_EGG = ITEMS.registerItem("alchimere_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ALCHIMERE.get())));
 
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
@@ -268,6 +292,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("fornax", FORNAX);
         ModEntities.SPAWNABLE.put("ysolde", YSOLDE);
         ModEntities.SPAWNABLE.put("jadeon", JADEON);
+        ModEntities.SPAWNABLE.put("alchimere", ALCHIMERE);
     }
 
     private DungeonBossRegistry() {
@@ -362,6 +387,13 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 16)
                 .build());
+        event.put(ALCHIMERE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2500)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 17)
+                .build());
         event.put(WEAK_POINT_SEAL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -406,6 +438,7 @@ public final class DungeonBossRegistry {
             event.accept(FORNAX_EGG.get());
             event.accept(YSOLDE_EGG.get());
             event.accept(JADEON_EGG.get());
+            event.accept(ALCHIMERE_EGG.get());
         }
     }
 }

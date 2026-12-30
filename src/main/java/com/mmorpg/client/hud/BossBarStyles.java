@@ -37,6 +37,7 @@ public final class BossBarStyles {
         put("fornax", 0xFFFFC890, 0xFFE0B894, 0xFFFFE8C0, 0xFFFF7A1C, 0xFFFFAE3C);
         put("ysolde", 0xFFC8FFF8, 0xFFE0B8CC, 0xFFFFF0F6, 0xFFAE447E, 0xFF72D6D6);
         put("jadeon", 0xFFC8FFDE, 0xFFFFD66E, 0xFFF0FFF4, 0xFF2A9A5E, 0xFF6CEBA6);
+        put("alchimere", 0xFFE6FFAA, 0xFFDFBB5A, 0xFFF4FFE0, 0xFF5C9418, 0xFF9EE034);
         // boss de famille gardes pour leur donjon
         put("gobelin_chef_de_guerre", 0xFFB8E070, 0xFFD8C890, 0xFFF0F0B0, 0xFFE0B040, 0xFF90D040);
         put("pharaos", 0xFFFFD86A, 0xFFE8D2A0, 0xFFFFF0C0, 0xFF5AD0E0, 0xFFE0B040);

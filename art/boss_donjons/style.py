@@ -1095,3 +1095,183 @@ SCEAU = Mat(P_JADE, level=0.5, noise=0.25, scale=2, grad=0.3, up=0.2, down=-0.6,
 C_JAD = {'K': (2, 8, 5), 'k': P_JADE[1], 'G': P_OR[6], 'g': P_OR[4], 'E': P_ESPRIT_J[6], 'e': P_ESPRIT_J[4], 'j': P_JADE[3],
          'J': P_JADE_PALE[3], 'r': P_CRAMOISI[4]}
 GLOW_JAD = 'GEe'
+
+
+# ================================================================================================ Laboratoire Corrompu (Alchimere)
+P_VITRIOL = pal('#0c1802', '#1c3408', '#325a10', '#4e8416', '#74b41e', '#a2dc34', '#ccf466', '#f2ffb4')
+P_BASE_V = pal('#10041c', '#22083a', '#3a1060', '#581c8a', '#7a32b4', '#a058d6', '#c890f0', '#eed2ff')
+P_CHAIR = pal('#181214', '#2a2024', '#3e3034', '#544246', '#6e585a', '#8a726e', '#a88e86', '#c8b0a2')
+P_VERRE = pal('#081214', '#10201f', '#1a302f', '#274644', '#38605c', '#507e78', '#7ca8a0', '#c0e0d8')
+
+
+def bulles(f):
+    """Liquide qui bout : bulles (anneau clair, coeur sombre) de tailles diverses, plus nombreuses vers le haut."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 26)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        if r.random() > 0.35 + 0.65 * (1 - y / max(1, f.h)):
+            continue
+        big = r.random() < 0.3
+        f.px(x, y, P_VITRIOL[7], glow=True)
+        if big:
+            for dx, dy in ((1, 0), (0, 1), (1, 1)):
+                f.px(x + dx, y + dy, P_VITRIOL[6], glow=True)
+            f.px(x + 2, y + 2, P_VITRIOL[3], glow=True)
+
+
+def bulles_base(f):
+    """Base violette qui bouillonne : memes bulles, en violet."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 26)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_BASE_V[7], glow=True)
+        if r.random() < 0.3:
+            f.px(x + 1, y, P_BASE_V[6], glow=True)
+            f.px(x, y + 1, P_BASE_V[6], glow=True)
+
+
+def reflets_verre(f):
+    """Verre de cuve : deux reflets obliques nets sur les faces de cote, bord du verre plus clair, graduations blanches a gauche."""
+    if not f.side:
+        return
+    for k, off in enumerate((f.w // 5, f.w // 5 + 3)):
+        for y in range(f.h):
+            x = off + y // 3
+            if 0 <= x < f.w and (k == 0 or y % 4 != 3):
+                f.px(x, y, P_VERRE[7] if k == 0 else P_VERRE[6], a=255)
+    for y in range(0, f.h):
+        f.px(0, y, P_VERRE[6])
+        f.px(f.w - 1, y, P_VERRE[3])
+
+
+def graduations(f):
+    """Graduations d'alchimiste sur le verre : traits courts tous les 2 texels, longs tous les 6, petit chiffre en point."""
+    if f.name not in ('north', 'west') or f.h < 8:
+        return
+    x0 = f.w - 3
+    for y in range(2, f.h - 1, 2):
+        ln = 3 if y % 6 == 2 else 1
+        for dx in range(ln):
+            f.px(x0 + dx - ln + 1, y, P_VERRE[7], glow=True)
+
+
+def embryon(f):
+    """Ombre de l'homoncule recroqueville dans la cuve (face avant) : silhouette sombre, oeil qui luit."""
+    if f.name != 'north' or f.w < 16:
+        return
+    rows = ['......kkkk......', '....kkkkkkkk....', '...kkkkkkkkkk...', '..kkkkkkYYkkkk..', '..kkkkkkYYkkkk..', '..kkkkkkkkkkk...',
+            '...kkkkkkkkk....', '....kkkkkkkkk...', '...kkkkkkkkkkk..', '..kkkk..kkkkkkk.', '..kkk....kkkkkk.', '..kkk.....kkkkk.',
+            '...kkk....kkkk..', '....kkkkkkkkk...', '.....kkkkkkk....', '.......kkk......']
+    x0, y0 = (f.w - 16) // 2, max(1, (f.h - 16) // 2)
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch == 'k':
+                f.px(x0 + i, y0 + j, P_VITRIOL[2], glow=True)
+            elif ch == 'Y':
+                f.px(x0 + i, y0 + j, P_VITRIOL[7], glow=True)
+
+
+def rivets(f):
+    """Bandes de laiton rivetees : rivets clairs (ombre dessous) le long des bords haut et bas."""
+    if not f.side:
+        return
+    for x in range(1, f.w - 1, 3):
+        for y in (1, f.h - 2):
+            if 0 < y < f.h - 1:
+                f.px(x, y, P_LAITON[6])
+                f.px(x, y + 1, P_LAITON[1])
+
+
+def symboles(f):
+    """Symboles alchimiques graves qui luisent d'un vert acide : soufre, mercure, sel, triangle de l'eau, en frise."""
+    if not f.side or f.h < 7 or f.w < 7:
+        return
+    glyphs = [('..g..', '.g.g.', 'ggggg', '..g..', '.ggg.', '..g..'), ('g...g', '.ggg.', 'g...g', 'g...g', '.ggg.', '..g..'),
+              ('.ggg.', 'g...g', 'ggggg', 'g...g', '.ggg.', '.....'), ('ggggg', '.g.g.', '.g.g.', '..g..', '..g..', '.....')]
+    y0 = (f.h - 6) // 2
+    k = 0
+    for x0 in range(1, f.w - 5, 8):
+        for j, row in enumerate(glyphs[k % 4]):
+            for i, ch in enumerate(row):
+                if ch == 'g':
+                    f.px(x0 + i, y0 + j, P_VITRIOL[6], glow=True)
+        k += 1
+
+
+def veines_chair(f):
+    """Chair d'homoncule : veines vert acide qui luisent sous la peau translucide, pustules."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 14)):
+        x, y = r.uniform(0, f.w), r.uniform(0, f.h)
+        ang = r.uniform(0, math.pi * 2)
+        for k in range(r.randint(3, 9)):
+            ang += r.uniform(-0.7, 0.7)
+            x += math.cos(ang)
+            y += math.sin(ang)
+            f.px(int(x), int(y), P_VITRIOL[4] if k % 3 else P_VITRIOL[5], glow=k % 3 == 0)
+    for _ in range(max(0, f.w * f.h // 70)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_CHAIR[7])
+        f.px(x, y + 1, P_CHAIR[1])
+
+
+def coulures(f):
+    """Coulures d'acide : filets verts luisants qui descendent depuis le haut, goutte plus claire au bout."""
+    if not f.side:
+        return
+    r = f.rng
+    for _ in range(max(1, f.w // 3)):
+        x = r.randrange(f.w)
+        ln = r.randint(2, max(3, f.h * 2 // 3))
+        for y in range(ln):
+            f.px(x, y, P_VITRIOL[4], glow=y % 3 == 0)
+        f.px(x, ln, P_VITRIOL[6], glow=True)
+
+
+def jauge(f):
+    """Jauge de reservoir (face avant) : cadran de laiton, aiguille dans le rouge."""
+    if f.name != 'north' or f.w < 7 or f.h < 7:
+        return
+    cx, cy = f.w // 2, f.h // 3
+    for a in range(0, 360, 20):
+        x, y = cx + round(math.cos(math.radians(a)) * 2.6), cy + round(math.sin(math.radians(a)) * 2.6)
+        f.px(x, y, P_LAITON[5])
+    for k in range(3):
+        f.px(cx + k, cy - k, (220, 40, 30))
+    f.px(cx, cy, P_LAITON[6])
+
+
+def etiquettes(f):
+    """Fioles : verre colore (acide, base, sang, mercure) en bandes, etiquettes de papier jauni, bouchon de liege."""
+    cols = (P_VITRIOL[5], P_BASE_V[5], (190, 40, 40), (200, 210, 220))
+    for y in range(f.h):
+        for x in range(f.w):
+            c = cols[(x // 2) % 4]
+            if y < 2:
+                f.px(x, y, (130, 92, 54))
+            elif y in (4, 5) and x % 2 == 0:
+                f.px(x, y, (226, 212, 170))
+            else:
+                f.px(x, y, c, glow=y > 5)
+
+
+VITRIOL = Mat(P_VITRIOL, level=0.55, noise=0.25, scale=2, grad=0.35, up=0.25, glow=True, decos=[bulles])
+VITRIOL_CUVE = Mat(P_VITRIOL, level=0.5, noise=0.22, scale=2, grad=0.4, up=0.25, glow=True, decos=[bulles, embryon, reflets_verre, graduations])
+BASE_V = Mat(P_BASE_V, level=0.55, noise=0.25, scale=2, grad=0.35, up=0.25, glow=True, decos=[bulles_base, reflets_verre])
+CHAIR = Mat(P_CHAIR, level=0.58, noise=0.25, scale=2, grad=0.3, up=0.2, down=-0.25, rim=0.15, decos=[veines_chair])
+CHAIR_SOMBRE = Mat(P_CHAIR, level=0.42, noise=0.3, scale=2, grad=0.3, up=0.2, down=-0.25, rim=0.12, decos=[veines_chair])
+VERRE = Mat(P_VERRE, level=0.45, noise=0.06, scale=2, grad=0.3, up=0.2, rim=0.25, decos=[reflets_verre])
+LAITON_RIVETS = Mat(P_LAITON, level=0.52, noise=0.2, scale=2, grad=0.35, up=0.2, rim=0.3,
+                    decos=[blotches(0.4, ((60, 110, 90), (40, 90, 80)), (0.5, 1.1)), rivets])
+LAITON_SYMBOLES = Mat(P_LAITON, level=0.5, noise=0.2, scale=2, grad=0.35, up=0.2, rim=0.3, decos=[symboles, rivets])
+LAITON_SALE = Mat(P_LAITON, level=0.45, noise=0.25, scale=2, grad=0.35, up=0.2, rim=0.28,
+                  decos=[blotches(0.8, ((60, 110, 90), (40, 90, 80), P_VITRIOL[3]), (0.6, 1.4)), coulures])
+FER_ALC = Mat(P_FER, level=0.48, noise=0.22, scale=2, grad=0.3, rim=0.25, decos=[blotches(0.6, (P_VITRIOL[2], P_VITRIOL[3]), (0.6, 1.4)), coulures])
+RESERVOIR_A = Mat(P_VITRIOL, level=0.52, noise=0.2, scale=2, grad=0.35, up=0.25, glow=True, decos=[bulles, reflets_verre, jauge])
+RESERVOIR_B = Mat(P_BASE_V, level=0.52, noise=0.2, scale=2, grad=0.35, up=0.25, glow=True, decos=[bulles_base, reflets_verre, jauge])
+FIOLES = Mat(P_VITRIOL, level=0.5, noise=0.0, grad=0.0, decos=[etiquettes])
+LENTILLE = Mat(P_VITRIOL, level=0.8, noise=0.1, scale=1, grad=0.3, glow=True)
+
+C_ALC = {'K': (6, 10, 4), 'k': P_LAITON[1], 'L': P_LAITON[6], 'l': P_LAITON[4], 'Y': P_VITRIOL[7], 'y': P_VITRIOL[5], 'v': P_VITRIOL[3],
+         'r': (200, 40, 30), 'c': P_CHAIR[2], 'C': P_CHAIR[5], 'w': (230, 236, 220)}
+GLOW_ALC = 'Yyv'
