@@ -74,7 +74,7 @@ public class AdminFeaturesScreen extends MmoScreen {
             long active = es.stream().filter(e -> on(e.key())).count();
             String count = active + "/" + es.size();
             final int idx = i;
-            Ui.inset(g, lx, y, lw, 18);
+            Ui.row(g, lx, y, lw, 18, false);
             if (sel || hovered(lx, y, lw, 18)) g.fill(lx + 1, y + 1, lx + lw - 1, y + 17, sel ? 0x60E2B85A : 0x30FFFFFF);
             g.text(font, cats.get(i), lx + 6, y + 5, sel ? Ui.GOLD_LIGHT : Ui.TEXT, false);
             g.text(font, count, lx + lw - 6 - font.width(count), y + 5, active == es.size() ? Ui.GREEN : active == 0 ? Ui.RED : Ui.MUTED, false);
@@ -94,11 +94,11 @@ public class AdminFeaturesScreen extends MmoScreen {
             FeatureCatalog.Entry e = es.get(scroll + i);
             int y = y0 + i * ROW;
             boolean on = on(e.key());
-            Ui.inset(g, rx, y, rw, ROW - 3);
+            Ui.row(g, rx, y, rw, ROW - 3, false);
             g.fill(rx + 1, y + 1, rx + 4, y + ROW - 4, on ? Ui.GREEN : Ui.RED);
             g.text(font, e.label(), rx + 10, y + 4, Ui.TEXT, false);
             g.text(font, font.plainSubstrByWidth(e.desc(), rw - 110), rx + 10, y + 14, Ui.MUTED, false);
-            button(g, rx + rw - 84, y + 3, 80, ROW - 9, on ? "ACTIVÉE" : "DÉSACTIVÉE", true, on ? Ui.GREEN : Ui.RED, () -> toggle(e.key()));
+            goldButton(g, rx + rw - 84, y + 3, 80, ROW - 9, on ? "ACTIVÉE" : "DÉSACTIVÉE", true, on ? 0xFF3A8A4A : 0xFFA03A3A, () -> toggle(e.key()));
         }
         if (!message.isEmpty()) g.text(font, font.plainSubstrByWidth(message, rw), rx, top + ph - 12, messageColor, false);
         else g.text(font, "Effet immédiat sur tout le réseau, enregistré dans le journal d'administration.", rx, top + ph - 12, Ui.MUTED, false);

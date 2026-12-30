@@ -360,6 +360,18 @@ public final class Ui {
         return w;
     }
 
+    /** Ligne de liste arrondie (style HDV) ; on : selectionnee. */
+    public static void row(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean on) {
+        rounded(g, x, y, w, h, 5, on ? 0xD0382550 : 0x70201832);
+        if (on) roundedOutline(g, x, y, w, h, 5, GOLD);
+    }
+
+    /** Cadre arrondi teinte (remplace frame dans les ecrans refaits). */
+    public static void softFrame(GuiGraphicsExtractor g, int x, int y, int w, int h, int color, boolean highlight) {
+        rounded(g, x, y, w, h, 5, highlight ? 0xC02C1F42 : 0x90201832);
+        roundedOutline(g, x, y, w, h, 5, highlight ? lighter(color | 0xFF000000, 0.2f) : withAlpha(color, 0x90));
+    }
+
     /** Ligne « libelle ........ valeur ». */
     public static void recapLine(GuiGraphicsExtractor g, int x, int y, int w, String label, String value, int color) {
         Font f = font();
