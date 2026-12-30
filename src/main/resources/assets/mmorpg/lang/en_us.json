@@ -2039,5 +2039,19 @@
   "subtitles.mmorpg.cadran.touche": "The Great Clockface is hit",
   "subtitles.mmorpg.cadran.pas": "The mechanism clicks",
   "subtitles.mmorpg.cadran.mort": "The clock stops",
-  "subtitles.mmorpg.cadran.ambiance": "Gears of the tower"
+  "subtitles.mmorpg.cadran.ambiance": "Gears of the tower",
+  "entity.mmorpg.topiaire": "Topiary",
+  "item.mmorpg.topiaire_spawn_egg": "Topiary Spawn Egg",
+  "subtitles.mmorpg.topiaire.pas": "Clay pot footsteps",
+  "subtitles.mmorpg.topiaire.bruisse": "The Topiary rustles",
+  "subtitles.mmorpg.topiaire.ouvre": "Shears open",
+  "subtitles.mmorpg.topiaire.cisaille": "Shears snap",
+  "subtitles.mmorpg.topiaire.touche": "Shears cut",
+  "subtitles.mmorpg.topiaire.frappe": "Hedge fist slams",
+  "subtitles.mmorpg.topiaire.jaillit": "Hedges burst up",
+  "subtitles.mmorpg.topiaire.tonte": "The Topiary spins",
+  "subtitles.mmorpg.topiaire.feuilles": "Leaves whirl",
+  "subtitles.mmorpg.topiaire.cri": "The Topiary creaks",
+  "subtitles.mmorpg.topiaire.mort": "The Topiary collapses",
+  "subtitles.mmorpg.topiaire.ambiance": "The Topiary groans"
 }

@@ -1204,3 +1204,14 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wood Creak Single V10 » par Rudmer_Rotteveel : https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/
 - « ratchet.wav » par Nomadyag : https://freesound.org/people/Nomadyag/sounds/193058/
 - « windingOldAlarmClock.wav » par tenkism : https://freesound.org/people/tenkism/sounds/414260/
+- « garden shears 01 » par _sinny_ : https://freesound.org/people/_sinny_/sounds/822426/
+- « few small branches snapping, close up, high frequency,H6.wav » par Bini_trns : https://freesound.org/people/Bini_trns/sounds/354103/
+- « splitting an old tree trunk, close up, one single crack, H6.wav » par Bini_trns : https://freesound.org/people/Bini_trns/sounds/354104/
+- « Swoosh » par florianreichelt : https://freesound.org/people/florianreichelt/sounds/459999/
+- « bushmovement.wav » par j1987 : https://freesound.org/people/j1987/sounds/106114/
+- « Scissor Cut.mp3 » par Jorgemaca : https://freesound.org/people/Jorgemaca/sounds/669297/
+- « scissors quick cut.wav » par Kiyoshiakira : https://freesound.org/people/Kiyoshiakira/sounds/436768/
+- « Bush Cut.wav » par Kreastricon62 : https://freesound.org/people/Kreastricon62/sounds/327894/
+- « The Rustle of a Bush » par Montacue : https://freesound.org/people/Montacue/sounds/178615/
+- « trees_creaking » par Sprust : https://freesound.org/people/Sprust/sounds/848982/
+- « trees_creaking_loudl » par Sprust : https://freesound.org/people/Sprust/sounds/848983/

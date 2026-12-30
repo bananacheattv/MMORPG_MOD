@@ -1725,7 +1725,61 @@ def morillon(rng):
     write(m, 'ambiance2', layer((0, g('whisper', 234044, 1.2, 1.0, -2.0, 0.05, 0.3), 0)), 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Jardins Suspendus
+
+def gj(grp, sid, t=0.0, d=0.6, st=0.0, a=0.005, r=0.15):
+    return T('mdj_jardins_' + grp, sid, t, d, st, a, r)                    # vraie prise des jardins (groupe court)
+
+
+def topiaire(rng):
+    m = 'topiaire'
+    # pas (4) : lourd pas dans la terre, le feuillage frissonne
+    for k, st in enumerate((-1.0, -2.0, -1.5, -2.5)):
+        write(m, f'pas{k + 1}', layer((0, mud(0.15 + 0.45 * k, 0.42, st), 0), (0.03, rustle(0.66 + 0.25 * k, 0.35, 0.0), -9)), 'pas')
+
+    # bruisse (3) : la haie remue
+    write(m, 'bruisse1', layer((0, gj('bush', 106114, 1.3, 0.8, 0.0, 0.03, 0.25), 0)), 'voix')
+    write(m, 'bruisse2', layer((0, gj('bush', 560261, 1.9, 0.7, 0.0, 0.03, 0.25), 0), (0.15, gj('tree', 848982, 1.2, 0.5, -1.0, 0.03, 0.2), -10)), 'voix')
+    write(m, 'bruisse3', layer((0, rustle(0.3, 0.8, -1.5), 0), (0.2, gj('tree', 848982, 1.2, 0.6, -1.0, 0.03, 0.2), -9)), 'voix')
+
+    # ouvre : la grande cisaille s'ouvre en grincant
+    write(m, 'ouvre', layer((0, gj('scissors', 436768, 1.2, 0.35, -6.0, 0.005, 0.12), 0), (0.0, gj('tree', 848983, 0.7, 0.4, 3.0, 0.02, 0.15), -10)), 'attaque')
+
+    # cisaille (2) : les lames claquent
+    write(m, 'cisaille1', layer((0, gj('scissors', 436768, 1.5, 0.35, -6.0, 0.002, 0.15), 0), (0.0, gj('shears', 822426, 0.0, 0.35, -4.0, 0.002, 0.1), -4)), 'attaque')
+    write(m, 'cisaille2', layer((0, gj('scissors', 669297, 0.6, 0.35, -5.0, 0.002, 0.15), 0), (0.0, gj('shears', 822426, 0.0, 0.35, -5.0, 0.002, 0.1), -4)), 'attaque')
+
+    # touche : les lames tranchent
+    write(m, 'touche', layer((0, gj('bush', 327894, 0.0, 0.45, -2.0, 0.002, 0.15), 0), (0.02, gsquelch(649982, 0.0, 0.35, 1.0), -8)), 'attaque')
+
+    # frappe : le poing de buis s'abat dans le sol
+    write(m, 'frappe', layer((0, body_fall(0.0, 0.7, 1.0), 0), (0.0, dirt_hit(0.27, 0.4, -2.0), -3), (0.02, gj('branch', 452109, 0.4, 0.5, -3.0), -6)), 'impact')
+
+    # jaillit (3) : les haies crevent la terre en craquant
+    for k, t in enumerate((2.2, 1.2, 2.2)):
+        write(m, f'jaillit{k + 1}', layer((0, fork_dig(0.48, 0.45, -1.0 + 0.5 * k), 0), (0.02, rustle(0.66 + 0.3 * k, 0.45, 0.0), -3),
+                                         (0.04, gj('branch', 354103, t, 0.35, -2.0, 0.005, 0.15), -10)), 'attaque')
+
+    # tonte : il tournoie, l'air siffle dans la cisaille
+    write(m, 'tonte', layer((0, gj('leaves', 459999, 0.0, 1.0, -2.0, 0.05, 0.3), 0), (0.05, deep_whoosh(0.9, 1.0), -6)), 'attaque')
+
+    # feuilles : tourbillon de feuilles taillees
+    write(m, 'feuilles', layer((0, gj('bush', 764900, 0.5, 1.1, 0.0, 0.08, 0.35), 0), (0.0, gj('bush', 560261, 0.5, 1.0, 1.0, 0.08, 0.3), -4)), 'attaque')
+
+    # cri (2) : le bois de l'armature gemit
+    write(m, 'cri1', layer((0, gj('tree', 848982, 1.2, 0.7, 0.0, 0.01, 0.2), 0)), 'voix')
+    write(m, 'cri2', layer((0, gj('tree', 848983, 0.7, 0.6, -3.0, 0.01, 0.2), 0), (0.0, gj('bush', 178615, 0.0, 0.5, -2.0), -8)), 'voix')
+
+    # mort : l'armature se fend, la haie s'ecrase au sol
+    write(m, 'mort', layer((0, gj('tree', 354104, 1.9, 0.9, -2.0, 0.005, 0.3), 0), (0.7, body_fall(0.0, 0.8, 1.0), -3), (0.75, gj('bush', 560261, 1.9, 0.9, -2.0, 0.02, 0.3), -6)), 'mort')
+
+    # ambiance (2) : grincement lent de l'armature, feuillage
+    write(m, 'ambiance1', layer((0, gj('tree', 848982, 1.2, 0.8, -3.0, 0.05, 0.3), 0), (0.1, rustle(1.2, 0.6, -2.0), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gj('tree', 848983, 0.7, 0.7, -5.0, 0.05, 0.3), 0), (0.2, gj('bush', 106114, 1.3, 0.6, -2.0, 0.05, 0.25), -6)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
-        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon}
+        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
+        'topiaire': topiaire}
