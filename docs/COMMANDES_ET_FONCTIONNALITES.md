@@ -282,7 +282,7 @@ Cadre commun (`MmoScreen`), onglets du menu **M** (activables par interrupteur) 
 - Jusqu'à 10 quêtes actives, suivi à l'écran, offres de quête, quêtes refusées (onglet Important).
 
 ### Économie
-- **Or** (bourse, ramassage direct même inventaire plein, drop d'objets interdit), **Marchands** (achat/vente), **Banque** (or et objets), **HDV** (annonces limitées par grade, objets livrés par courrier), **Boîte aux lettres** (message 140 car., or, 4 objets, 60 lettres), **Échange** sécurisé (8 objets + or), `/payer`, **Presse de compression**, boutique premium (crédits, grades, clés, charmes, runes, Lucky Blocks, potions).
+- **Or** (bourse, ramassage direct même inventaire plein, drop d'objets interdit), **Marchands** (achat/vente), **Banque** (or), **HDV** (annonces limitées par grade, objets livrés par courrier), **Boîte aux lettres** (message 140 car., or, 4 objets, 60 lettres), **Échange** sécurisé (8 objets + or), `/payer`, **Presse de compression**, boutique premium (crédits, grades, clés, charmes, runes, Lucky Blocks, potions).
 - Grades joueur : Aelorien, Éclaireur, Gardien, Arcaniste, Élu.
 - Caisses (vote, quête, commune, rare, épique, légendaire, mythique) et 5 Lucky Blocks (Céleste, Sylvestre, Infernal, Givre, Néant) avec tirage animé.
 

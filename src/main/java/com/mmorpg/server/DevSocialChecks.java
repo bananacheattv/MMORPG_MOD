@@ -19,7 +19,7 @@ public final class DevSocialChecks {
         try{
             // positions de bloc envoyees par un client : jamais de chargement ni de generation de troncon lointain
             {var far=new net.minecraft.core.BlockPos(1_000_016,64,1_000_016);
-                com.mmorpg.economy.Bank.action(p,far,0,1,0);com.mmorpg.economy.Auction.action(p,far,0,0,"",0);com.mmorpg.economy.Mail.action(p,far,0,0,"");
+                com.mmorpg.economy.Bank.action(p,far,0,1);com.mmorpg.economy.Auction.action(p,far,0,0,"",0);com.mmorpg.economy.Mail.action(p,far,0,0,"");
                 LuckyBlockManager.roll(p,far);ForgeManager.craft(p,far,"",1);com.mmorpg.mine.Compression.compress(p,far,1,"");
                 check(!p.level().hasChunk(far.getX()>>4,far.getZ()>>4),"client block positions never load far chunks");}
             // Anti-contournement : hors hall et hors Élyra, aucune action de guilde (création comprise).

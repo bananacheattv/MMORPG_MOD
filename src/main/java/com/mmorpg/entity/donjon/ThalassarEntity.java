@@ -301,7 +301,7 @@ public class ThalassarEntity extends DungeonBoss {
         if (abyssStart >= 0) return;
         immobile(ThalassarAnims.LENGTH_TICKS[ThalassarAnims.ABYSSES] * 2);
         sound(DungeonBossRegistry.SND_THA_DIVE.get(), 3.0F);
-        warn(level, "Thalassar plonge dans les abysses ! Frappez ses bulles pour les lui renvoyer !");
+        setBarHint("Thalassar plonge dans les abysses ! Frappez ses bulles pour les lui renvoyer !");
         playAnim(ThalassarAnims.ABYSSES);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && abyssStart < 0) startAbyss(level);

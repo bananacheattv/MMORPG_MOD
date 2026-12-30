@@ -316,7 +316,7 @@ public class GeodraxEntity extends DungeonBoss {
         rollNo = 0;
         crashes = 0;
         setBarShield(true);
-        warn(level, "La géode s'emballe ! Attirez Géodrax contre les piliers de cristal !");
+        setBarHint("La géode s'emballe ! Attirez Géodrax contre les piliers de cristal !");
         Vec3 home = hasHome() ? Vec3.atBottomCenterOf(getHomePosition()) : position();
         int n = combatPhase() >= 4 ? 4 : 3;
         double a0 = random.nextDouble() * Math.PI * 2;

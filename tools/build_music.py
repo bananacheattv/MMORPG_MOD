@@ -2,9 +2,9 @@
 """Musiques d'ambiance : un morceau propre a chaque donjon, compose par un musicien (OpenGameArt, licences CC0 / CC-BY, voir CREDITS_MUSIQUES.md).
 
 Les sources sont recuperees par fetch_music.py (tools/_sfx_cache/music/<page>/). Chaque morceau est debarrasse de ses silences de bord,
-ramene a un niveau d'ecoute commun (les passages calmes restent calmes : seul le niveau moyen des passages joues est vise), fondu en
-sortie et ecrit en OGG stereo dans assets/mmorpg/sounds/music/donjon_<donjon>.ogg ; sounds.json recoit les evenements `mmorpg:dungeon.<donjon>`.
-En jeu, DungeonMusicClient joue le morceau en entier puis laisse 15 a 35 s de silence avant de le reprendre.
+ramene a un niveau d'ecoute commun (les passages calmes restent calmes : seul le niveau moyen des passages joues est vise), mis en boucle
+(entree et queue faibles retirees, fin fondue sur le debut) et ecrit en OGG stereo dans assets/mmorpg/sounds/music/donjon_<donjon>.ogg ; sounds.json recoit les evenements `mmorpg:dungeon.<donjon>`.
+En jeu, DungeonMusicClient le joue en boucle, sans arret.
 Chaque antre de boss a aussi son theme epique (donjon_boss_<donjon>.ogg), joue en boucle ; l'ancienne piste commune donjon_boss.ogg
 (repli) n'est refaite que si sa source est dans le cache.
 Dependances : numpy, scipy, soundfile (libsndfile 1.1 ou plus pour lire le MP3).
@@ -87,13 +87,13 @@ BOSS_TRACKS = {
     'colisee_marbre': ('defying-commodus', 'Defying Commodus_0.mp3', 0, None),               # defier l'empereur des gladiateurs
     'sanctuaire_glace': ('epic-endgame-cinematic', 'ChoirChordsBassMaster.wav', 0, None),    # voix de femme, choeurs et cors
     'tour_horloge': ('determined-pursuit-epic-orchestra-loop', 'determined_pursuit_loop.wav', 0, None),  # cordes frenetiques
-    'temple_tempetes': ('arclight-epic-orchestralrock-soundtrack', 'ArcLight (192 Kbps).mp3', 0, None),  # orchestre et rock eclatants
+    'temple_tempetes': ('arclight-epic-orchestralrock-soundtrack', 'ArcLight (192 Kbps).mp3', 0, 228),  # orchestre et rock eclatants
     'cite_silence': ('black-drought', 'Zander Noriega - Black Drought.wav', 110, None),        # cinematique sombre et pesante
     'citadelle_neant': ('wasteland-showdown-battle-music', 'Wasteland Showdown_0.mp3', 0, None),  # combat final colossal
 }
 # ancienne piste commune de l'antre (repli quand le donjon est inconnu) : source de l'ancien cache des bruitages (fetch_sfx_sources.py)
 BOSS = os.path.join(HERE, '_sfx_cache', 'node_55649')
-LOOP_FADE = 3.0             # fondu enchaine de la boucle des themes de boss
+LOOP_FADE = 3.0             # fondu enchaine de la boucle (ambiances et themes de boss)
 TARGET_RMS = 0.075          # niveau moyen des passages joues
 SILENCE = 10 ** (-55 / 20)  # en dessous : silence de bord, retire
 
@@ -116,12 +116,12 @@ def trim(x):
     return x if len(on) == 0 else x[max(0, on[0] - 441): on[-1] + 4410]
 
 
-def fades(x, fin=0.03, fout=2.0):
-    n_in, n_out = int(fin * SR), min(int(fout * SR), len(x) // 4)
-    y = x.copy()
-    y[:n_in] *= np.linspace(0, 1, n_in)[:, None]
-    y[-n_out:] *= np.cos(np.linspace(0, np.pi / 2, n_out))[:, None]
-    return y
+def trim_quiet(x, ratio=0.35, step=0.25):
+    """Retire l'entree et la queue trop faibles (intro qui monte, note qui s'eteint) : dans une boucle elles s'entendraient comme un arret."""
+    w = int(step * SR)
+    rms = np.array([np.sqrt((x[i:i + w] ** 2).mean()) for i in range(0, len(x) - w + 1, w)])
+    on = np.nonzero(rms > ratio * np.median(rms))[0]
+    return x if len(on) == 0 else x[on[0] * w: (on[-1] + 1) * w]
 
 
 def normalise(x):
@@ -139,7 +139,7 @@ def normalise(x):
 
 
 def make_loop(x, fade=LOOP_FADE):
-    """Fondu enchaine de la fin sur le debut (puissance constante) : la boucle du theme de boss ne claque pas."""
+    """Fondu enchaine de la fin sur le debut (puissance constante) : la boucle ne claque pas et ne s'arrete jamais."""
     n = int(fade * SR)
     if n <= 0 or len(x) < 4 * n:
         return x
@@ -166,14 +166,14 @@ def generate(names):
         p = os.path.join(CACHE, slug, fn)
         if not os.path.exists(p):
             raise FileNotFoundError(f'source introuvable : {p} (lancez fetch_music.py)')
-        write(name, normalise(fades(trim(load(p, t0, t1)))), data)
+        write(name, normalise(make_loop(trim_quiet(trim(load(p, t0, t1))))), data)
     for name, (slug, fn, t0, t1) in BOSS_TRACKS.items():
         if names and f'boss_{name}' not in names:
             continue
         p = os.path.join(CACHE, slug, fn)
         if not os.path.exists(p):
             raise FileNotFoundError(f'source introuvable : {p} (lancez fetch_music.py)')
-        write(f'boss_{name}', normalise(make_loop(trim(load(p, t0, t1)))), data)
+        write(f'boss_{name}', normalise(make_loop(trim_quiet(trim(load(p, t0, t1))))), data)
     import glob
     boss = sorted(glob.glob(os.path.join(BOSS, '*Seamlessly Looping*.wav')))
     if boss and (not names or 'boss' in names):

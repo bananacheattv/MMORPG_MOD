@@ -121,7 +121,7 @@ public final class ServerHandlers {
     public static void serviceAction(Payloads.ServiceAction p, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer sp)) return;
         if (p.service() == Payloads.ServiceAction.BANK) {
-            com.mmorpg.economy.Bank.action(sp, p.pos(), p.action(), p.amount(), p.page());
+            com.mmorpg.economy.Bank.action(sp, p.pos(), p.action(), p.amount());
         } else if (p.service() == Payloads.ServiceAction.AUCTION) {
             com.mmorpg.economy.Auction.action(sp, p.pos(), p.action(), p.amount(), p.text(), p.page());
         } else if (p.service() == Payloads.ServiceAction.MAIL) {

@@ -95,6 +95,8 @@ function check(id, o) {
   seen = flood(starts, open);
   if (!META.altar || !near(seen, META.altar, 2)) err.push('centre de la salle du boss inaccessible');
   for (const c of META.chests) if (!near(seen, c, 2)) err.push('coffre inaccessible ' + c);
+  // rien a aller chercher au fond d'un vide : le jeu en ramene aussitot
+  for (const [x1, z1, x2, z2, f, b] of META.pits) for (const c of META.chests) if (c[0] >= x1 && c[0] <= x2 && c[2] >= z1 && c[2] <= z2 && c[1] >= b && c[1] < f - 0.5) err.push('coffre au fond d\'un vide ' + c);
   for (const t of META.trials) for (const p of (t.x.spawn || [])) if (!near(seen, p, 0, 1)) err.push(`apparition hors sol : ${t.t} ${p}`);
   // aucune epreuve contournable : herse i fermee, toutes les autres ouvertes -> la suite doit rester fermee ou mener a une autre epreuve
   const arches = req.length; if (META.seals.length !== arches) warn.push(`${META.seals.length} lampes pour ${arches} epreuves`);

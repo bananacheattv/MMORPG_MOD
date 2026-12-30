@@ -258,6 +258,7 @@ public class PlayerData implements ValueIOSerializable {
         t.putBoolean("chosen", classChosenOnce);
         t.putBoolean("starterTools", starterTools);
         t.putBoolean("tutorialInit", tutorialInit);
+        t.putInt("questRevision", com.mmorpg.quest.DefaultQuests.REVISION);
         if (portalOrigin != null) t.put("portalOrigin", portalOrigin.copy());
         t.putBoolean("flammecheHatched", flammecheHatched);
         t.putInt("forgeBlueprints", forgeBlueprints);
@@ -379,6 +380,14 @@ public class PlayerData implements ValueIOSerializable {
         completedQuests.addAll(t.read("completedQuests", Codec.STRING.listOf()).orElse(List.of()));
         dailyQuests.clear();
         dailyQuests.putAll(t.read("dailyQuests", Codec.unboundedMap(Codec.STRING, Codec.LONG)).orElse(Map.of()));
+        if (t.getIntOr("questRevision", 0) < com.mmorpg.quest.DefaultQuests.REVISION) {      // quetes supprimees : ancienne progression oubliee
+            activeQuests.clear();
+            declinedQuests.clear();
+            completedQuests.clear();
+            dailyQuests.clear();
+            questGivers.clear();
+            trackedQuest = "";
+        }
         dirty = true;
     }
 
