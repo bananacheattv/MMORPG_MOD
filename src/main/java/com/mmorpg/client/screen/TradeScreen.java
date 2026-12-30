@@ -80,10 +80,15 @@ public class TradeScreen extends MmoScreen {
     }
 
     @Override
+    protected int designHeight() { return 290; }
+
+    @Override
     protected void init() {
         super.init();
-        gold = new EditBox(this.font, left + 14, top + 98, 90, 14, Component.literal("Or"));
-        gold.setHint(Component.literal("Or à donner").withColor(0xFF807868));
+        gold = new EditBox(this.font, left, top, 90, 10, Component.literal("Or"));
+        gold.setBordered(false);
+        gold.setTextColor(0xFFFFD040);
+        gold.setHint(Component.literal("Or à donner").withColor(0xFF8A7FA0));
         gold.setMaxLength(10);
         gold.setValue(myGold > 0 ? Long.toString(myGold) : "");
         gold.setResponder(s -> {
@@ -109,97 +114,120 @@ public class TradeScreen extends MmoScreen {
         send("gold", 0, v);
     }
 
-    private void offers(GuiGraphicsExtractor g, int x, int y, List<ItemStack> stacks, boolean editable) {
+    private void offers(GuiGraphicsExtractor g, int x, int y, List<ItemStack> stacks, int cell) {
         for (int i = 0; i < TradeManager.MAX_OFFERS; i++) {
-            int sx = x + (i % 4) * 22, sy = y + (i / 4) * 22;
+            int sx = x + (i % 4) * (cell + 4), sy = y + (i / 4) * (cell + 4);
             ItemStack st = i < stacks.size() ? stacks.get(i) : ItemStack.EMPTY;
-            Ui.frame(g, sx, sy, 20, 20, st.isEmpty() ? Ui.LINE : Ui.GOLD, hovered(sx, sy, 20, 20) && !st.isEmpty());
-            g.item(st, sx + 2, sy + 2);
-            g.itemDecorations(font, st, sx + 2, sy + 2);
-            if (!st.isEmpty() && hovered(sx, sy, 20, 20)) g.setTooltipForNextFrame(font, st, mouseX, mouseY);
+            if (st.isEmpty()) Ui.emptySlot(g, sx, sy, cell);
+            else {
+                Ui.rarityBox(g, st, sx, sy, cell);
+                if (hovered(sx, sy, cell, cell)) g.setTooltipForNextFrame(font, st, mouseX, mouseY);
+            }
         }
+    }
+
+    /** Carte d'offre d'un joueur : nom, etat, objets, or. Renvoie l'ordonnee de la ligne d'or. */
+    private int offerCard(GuiGraphicsExtractor g, int x, int y, int w, int h, String name, boolean ready, boolean confirmed, List<ItemStack> stacks) {
+        int accent = confirmed ? 0xFF7CE08A : ready ? Ui.GOLD : 0xFF7D659D;
+        Ui.rounded(g, x, y, w, h, 8, 0xB5221738);
+        Ui.roundedOutline(g, x, y, w, h, 8, Ui.withAlpha(accent, 0xC0));
+        g.fill(x + 10, y, x + w - 10, y + 2, accent);
+        Ui.header(g, x + 7, y + 7, w - 80, Ui.fit(name.toUpperCase(java.util.Locale.ROOT), w - 90));
+        String t = confirmed ? "CONFIRMÉ" : ready ? "VALIDÉ" : "EN COURS";
+        int tw = font.width(t) + 12;
+        Ui.rounded(g, x + w - 7 - tw, y + 5, tw, 12, 5, Ui.withAlpha(accent, 0x40));
+        Ui.roundedOutline(g, x + w - 7 - tw, y + 5, tw, 12, 5, accent);
+        g.text(font, t, x + w - 1 - tw, y + 7, accent, false);
+        int cell = 22;
+        offers(g, x + 8, y + 21, stacks, cell);
+        return y + 21 + 2 * (cell + 4) + 2;
     }
 
     @Override
     protected void renderContent(GuiGraphicsExtractor g, int mx, int my, float a) {
         Ui.panel(g, left, top, pw, ph);
-        Ui.title(g, left + pw / 2, top + 8, "ÉCHANGE", Ui.GOLD_LIGHT);
-        int half = (pw - 30) / 2;
-        int lx = left + 10, rx = left + 20 + half;
+        Ui.screenHeader(g, left, top, pw, 30, "ÉCHANGE", "avec " + partner);
+        Ui.walletChip(g, wallet, left + pw - 8, top + 6);
+        int half = (pw - 34) / 2;
+        int lx = left + 8, rx = left + pw - 8 - half, cy = top + 38, chH = 90;
         // --- mes offres
-        Ui.inset(g, lx, top + 24, half, 92);
-        Ui.header(g, lx + 6, top + 29, half - 12, "VOUS");
-        offers(g, lx + 8, top + 46, mine, true);
-        g.item(new ItemStack(ModItems.PIECE_OR.get()), lx + 8, top + 94 - 2);
-        gold.setX(lx + 28);
-        gold.setY(top + 96);
+        int gy = offerCard(g, lx, cy, half, chH, "Vous", myReady, myConfirmed, mine);
+        boolean focus = gold.isFocused();
+        int fw = Math.min(120, half - 60);
+        Ui.rounded(g, lx + 8, gy, fw, 16, 5, 0xC0120C1E);
+        Ui.roundedOutline(g, lx + 8, gy, fw, 16, 5, focus ? Ui.GOLD : 0xFF3B3350);
+        Ui.coin(g, lx + 11, gy + 2, 12);
+        gold.setX(lx + 27);
+        gold.setY(gy + 4);
+        gold.setWidth(fw - 24);
         gold.visible = true;
         gold.setEditable(stage == 0);
-        button(g, lx + 122, top + 96, 28, 14, "OK", stage == 0, 0xFF2A5A4A, this::sendGold);
-        g.text(font, "Portefeuille : " + wallet, lx + 98, top + 50, Ui.MUTED, false);
-        chip(g, lx + half - 8, top + 30, myReady, myConfirmed);
+        if (stage == 0) click(lx + 8, gy, fw, 16, () -> setFocused(gold));
+        button(g, lx + 12 + fw, gy, 30, 16, "OK", stage == 0, 0xFF3AA05A, this::sendGold);
+        String wl = "sur " + Ui.gold(wallet);
+        if (lx + 48 + fw + font.width(wl) < lx + half) g.text(font, wl, lx + 48 + fw, gy + 4, 0xFF6E6486, false);
+        // --- echange
+        int mxc = left + pw / 2;
+        Ui.diamond(g, mxc, cy + chH / 2 - 6, 4, Ui.GOLD);
+        Ui.diamond(g, mxc, cy + chH / 2 + 6, 4, 0xFF7CE08A);
         // --- offres du partenaire
-        Ui.inset(g, rx, top + 24, half, 92);
-        Ui.header(g, rx + 6, top + 29, half - 12, font.plainSubstrByWidth(partner.toUpperCase(), half - 70));
-        offers(g, rx + 8, top + 46, theirs, false);
-        g.item(new ItemStack(ModItems.PIECE_OR.get()), rx + 8, top + 94 - 2);
-        g.text(font, theirGold + " or", rx + 28, top + 99, theirGold > 0 ? 0xFFFFD040 : Ui.MUTED, true);
-        chip(g, rx + half - 8, top + 30, theirReady, theirConfirmed);
-        // --- inventaire
-        Ui.inset(g, left + 10, top + 120, pw - 20, 88);
-        Ui.header(g, left + 16, top + 125, pw - 32, stage == 0 ? "MON INVENTAIRE · cliquer pour proposer ou retirer" : "RÉCAPITULATIF");
-        if (stage == 0) inventory(g);
-        else summary(g);
+        int gy2 = offerCard(g, rx, cy, half, chH, partner, theirReady, theirConfirmed, theirs);
+        Ui.coin(g, rx + 9, gy2 + 2, 12);
+        g.text(font, Ui.gold(theirGold) + " or", rx + 26, gy2 + 4, theirGold > 0 ? 0xFFFFD040 : Ui.MUTED, true);
+        // --- inventaire / recapitulatif
+        int iy = cy + chH + 6, ih = top + ph - 52 - iy;
+        Ui.inset(g, left + 8, iy, pw - 16, ih);
+        Ui.header(g, left + 14, iy + 6, pw - 28, stage == 0 ? "MON INVENTAIRE · cliquer pour proposer ou retirer" : "RÉCAPITULATIF");
+        if (stage == 0) inventory(g, iy + 19, ih - 22);
+        else summary(g, iy + 20);
         // --- boutons et etat
-        int by = top + ph - 40;
-        int bw = Math.min(140, (pw - 40) / 3);
+        int by = top + ph - 44;
+        int bw = Math.min(160, (pw - 40) / 3);
         if (stage == 0) {
-            button(g, left + 14, by, bw, 18, myReady ? "Valider (annuler)" : "Valider mon offre", true, myReady ? 0xFF6A5A2A : 0xFF2A6A3A, () -> send("ready", 0, 0));
+            goldButton(g, left + 8, by, bw, 20, myReady ? "Annuler la validation" : "Valider mon offre", true, myReady ? 0xFF9A7A3A : Ui.GOLD, () -> send("ready", 0, 0));
         } else {
             long wait = Math.max(0, confirmAt - System.currentTimeMillis());
             String label = myConfirmed ? "En attente de " + partner : wait > 0 ? "Confirmer (" + ((wait + 999) / 1000) + ")" : "Confirmer l'échange";
-            button(g, left + 14, by, bw + 20, 18, label, !myConfirmed && wait == 0, 0xFF2A6A3A, () -> send("confirm", 0, 0));
-            button(g, left + 14 + bw + 26, by, bw - 20, 18, "Modifier", true, 0xFF6A5A2A, () -> send("back", 0, 0));
+            goldButton(g, left + 8, by, bw + 20, 20, label, !myConfirmed && wait == 0, 0xFF3AA05A, () -> send("confirm", 0, 0));
+            button(g, left + 12 + bw + 20, by, bw - 30, 20, "Modifier", true, 0xFFE2B85A, () -> send("back", 0, 0));
         }
-        button(g, left + pw - 14 - bw, by, bw, 18, "Annuler l'échange", true, 0xFF6A3A2A, () -> send("cancel", 0, 0));
+        button(g, left + pw - 8 - bw, by, bw, 20, "Annuler l'échange", true, 0xFF9A4A3A, () -> send("cancel", 0, 0));
         String line = !status.isEmpty() ? status
                 : stage == 1 ? "Vérifiez bien : les deux joueurs doivent confirmer."
                 : myReady && !theirReady ? "En attente de la validation de " + partner + "."
                 : "Rien ne change de main avant la confirmation des deux joueurs.";
-        g.centeredText(font, Component.literal(font.plainSubstrByWidth(line, pw - 24)), left + pw / 2, top + ph - 16, status.isEmpty() ? Ui.MUTED : 0xFFFFB070);
+        g.centeredText(font, Component.literal(font.plainSubstrByWidth(line, pw - 24)), left + pw / 2, top + ph - 17, status.isEmpty() ? 0xFF8A7FA0 : 0xFFFFB070);
     }
 
-    private void chip(GuiGraphicsExtractor g, int right, int y, boolean ready, boolean confirmed) {
-        String t = confirmed ? "CONFIRMÉ" : ready ? "VALIDÉ" : "EN COURS";
-        int color = confirmed ? Ui.GREEN : ready ? Ui.GOLD : Ui.MUTED;
-        int w = font.width(t);
-        g.text(font, t, right - w, y, color, false);
-    }
-
-    private void inventory(GuiGraphicsExtractor g) {
+    private void inventory(GuiGraphicsExtractor g, int y, int h) {
         var player = Minecraft.getInstance().player;
         if (player == null) return;
-        int gx = left + (pw - 9 * 19) / 2;
+        int cell = Math.max(14, Math.min(22, (h - 4) / 4));
+        int gx = left + (pw - 9 * cell) / 2;
         for (int i = 0; i < 36; i++) {
             int row = i / 9, col = i % 9;
             int slot = row < 3 ? 9 + i : i - 27;                                        // sac en haut, barre d'action en bas
-            int sx = gx + col * 19, sy = top + 140 + row * 17 + (row == 3 ? 3 : 0);
+            int sx = gx + col * cell, sy = y + row * cell + (row == 3 ? 3 : 0);
             ItemStack st = player.getInventory().getItem(slot);
             boolean offered = mineSlots.contains(slot);
-            Ui.frame(g, sx, sy, 18, 16, offered ? Ui.GOLD : Ui.LINE, offered || hovered(sx, sy, 18, 16));
-            g.item(st, sx + 1, sy);
-            g.itemDecorations(font, st, sx + 1, sy);
+            if (st.isEmpty()) Ui.emptySlot(g, sx, sy, cell - 2);
+            else Ui.rarityBox(g, st, sx, sy, cell - 2);
+            if (offered) {
+                Ui.rounded(g, sx, sy, cell - 2, cell - 2, 4, 0x60000000);
+                Ui.roundedOutline(g, sx - 1, sy - 1, cell, cell, 5, Ui.GOLD_LIGHT);
+                Ui.diamond(g, sx + cell - 6, sy + 3, 2, Ui.GOLD);
+            }
             if (!st.isEmpty()) {
-                click(sx, sy, 18, 16, () -> send("offer", slot, 0));
-                if (hovered(sx, sy, 18, 16)) g.setTooltipForNextFrame(font, st, mouseX, mouseY);
+                click(sx, sy, cell - 2, cell - 2, () -> send("offer", slot, 0));
+                if (hovered(sx, sy, cell - 2, cell - 2)) g.setTooltipForNextFrame(font, st, mouseX, mouseY);
             }
         }
     }
 
-    private void summary(GuiGraphicsExtractor g) {
+    private void summary(GuiGraphicsExtractor g, int y) {
         int half = (pw - 30) / 2;
-        summaryColumn(g, left + 16, top + 142, half - 12, "Vous donnez", mine, myGold);
-        summaryColumn(g, left + 26 + half, top + 142, half - 12, "Vous recevez", theirs, theirGold);
+        summaryColumn(g, left + 16, y, half - 12, "Vous donnez", mine, myGold);
+        summaryColumn(g, left + 26 + half, y, half - 12, "Vous recevez", theirs, theirGold);
     }
 
     private void summaryColumn(GuiGraphicsExtractor g, int x, int y, int w, String title, List<ItemStack> stacks, long goldAmount) {
@@ -215,7 +243,8 @@ public class TradeScreen extends MmoScreen {
             ly += 9;
         }
         if (stacks.isEmpty()) g.text(font, "Aucun objet", x, ly, Ui.MUTED, false);
-        g.text(font, goldAmount + " or", x, y + 56, goldAmount > 0 ? 0xFFFFD040 : Ui.MUTED, true);
+        Ui.coin(g, x, y + 55, 12);
+        g.text(font, Ui.gold(goldAmount) + " or", x + 15, y + 57, goldAmount > 0 ? 0xFFFFD040 : Ui.MUTED, true);
     }
 
     @Override

@@ -169,6 +169,29 @@ final class DevUiFrames {
             data.putLong("wallet", 1800);
             return new TradeScreen(data);
         });
+        add("trade_offres", () -> {
+            hdvStock();
+            var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, Minecraft.getInstance().level.registryAccess());
+            var inv = Minecraft.getInstance().player.getInventory();
+            var data = new CompoundTag();
+            data.putString("partner", "Lyra");
+            data.putLong("myGold", 2500);
+            data.putLong("theirGold", 12000);
+            data.putLong("wallet", 54475);
+            data.putBoolean("theirReady", true);
+            for (String key : new String[]{"mine", "theirs"}) {
+                var list = new net.minecraft.nbt.ListTag();
+                for (int i = 0; i < (key.equals("mine") ? 3 : 5); i++) {
+                    int slot = key.equals("mine") ? 10 + i * 2 : 12 + i;
+                    var e = new CompoundTag();
+                    e.putInt("slot", slot);
+                    e.put("stack", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, inv.getItem(slot)).getOrThrow());
+                    list.add(e);
+                }
+                data.put(key, list);
+            }
+            return new TradeScreen(data);
+        });
         add("bank", () -> {
             var data = new CompoundTag();
             data.putLong("bank", 12500);
@@ -404,7 +427,36 @@ final class DevUiFrames {
         }
     }
 
+    private static CompoundTag mailData() {
+        var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, Minecraft.getInstance().level.registryAccess());
+        var data = new CompoundTag();
+        data.putLong("wallet", 54475);
+        var list = new net.minecraft.nbt.ListTag();
+        String[][] l = {{"Hôtel des ventes", "1", "Achat : Lame Runique x1 (vendeur Borin)", "0"}, {"Lyra", "0", "Merci pour le coup de main au donjon ! Voici ta part.", "2500"},
+                {"Aeloria", "1", "Récompense de la quête hebdomadaire « Chasseur de la semaine ».", "1500"}, {"Kael", "0", "On se retrouve samedi pour le raid ?", "0"}};
+        var items = new java.util.ArrayList<net.minecraft.world.item.ItemStack>();
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) if (item instanceof com.mmorpg.item.RpgEquipment && items.size() < 3) items.add(new net.minecraft.world.item.ItemStack(item));
+        for (int i = 0; i < l.length; i++) {
+            var e = new CompoundTag();
+            e.putLong("id", i + 1);
+            e.putString("from", l[i][0]);
+            e.putBoolean("system", l[i][1].equals("1"));
+            e.putString("message", l[i][2]);
+            e.putLong("gold", Long.parseLong(l[i][3]));
+            e.putLong("sent", System.currentTimeMillis() - (i * 5 + 2) * 3_600_000L);
+            var its = new net.minecraft.nbt.ListTag();
+            if (i < 2) its.add(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, items.get(i)).getOrThrow());
+            if (i == 1) its.add(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE, 3)).getOrThrow());
+            e.put("items", its);
+            list.add(e);
+        }
+        data.put("letters", list);
+        return data;
+    }
+
     private static void hdvScreens() {
+        add("mail", () -> { var s = new MailScreen(mailData()); s.previewTab(0); return s; });
+        add("mail_ecrire", () -> { hdvStock(); var s = new MailScreen(mailData()); s.previewTab(1); return s; });
         add("hdv_acheter", () -> { var s = new AuctionScreen(hdvData(0, true)); s.previewTab(0); s.previewSelect(3, -1, null); return s; });
         add("hdv_armes_tri", () -> { var s = new AuctionScreen(hdvData(new com.mmorpg.economy.AuctionFilter.Filter(1, 1, 3, false).encode(), false)); s.previewTab(0); s.previewSelect(1, -1, null); return s; });
         add("hdv_vendre", () -> { hdvStock(); var s = new AuctionScreen(hdvData(0, false)); s.previewTab(1); s.previewSelect(-1, 11, "4500"); return s; });
