@@ -6,7 +6,7 @@ l'echelle 2 (32 texels par bloc) et rendus a 0,5."""
 import math
 
 import entity_kit as ek
-from entity_kit import pal, Mat, stamp, cracks, blotches, scratches, rivets
+from entity_kit import pal, Mat, stamp, cracks, blotches, scratches, rivets, tatter
 
 P_PIERRE = pal('#292a27', '#393b36', '#4c4e47', '#62645b', '#7b7d72', '#96988b', '#b3b4a5')
 P_MOUSSE = pal('#16260e', '#223a14', '#30521b', '#416c24', '#57882e', '#73a63b', '#97c454')
@@ -208,3 +208,143 @@ QUEUE = Mat(P_PEAU_RAT, level=0.5, noise=0.15, scale=1.0, grad=0.25, up=0.15, de
 DENT = Mat(P_DENT, level=0.65, noise=0.15, scale=1.0, grad=0.35, up=0.2)
 GRIFFE = Mat(P_OS, level=0.35, noise=0.1, grad=0.3)
 CUIR = Mat(P_BOIS, level=0.42, noise=0.25, scale=(1, 3), grad=0.3, up=0.15, rim=0.18, decos=[scratches(2, P_BOIS[0])])
+
+# ------------------------------------------------------------------------------------------------ Chandeleur (goule de cire)
+P_CIRE_V = pal('#2e3320', '#474d30', '#626a43', '#7f8857', '#9ea56e', '#bcc189', '#d8dbaa')        # cire verdatre des cierges gobelins
+P_MECHE = pal('#0a0807', '#1a1410', '#2b221a')
+
+
+def drips_of(P):
+    """Cire fondue : coulures qui descendent du bord haut des flancs (plus claires au bout, une goutte), dessus lisse et
+    luisant ; quelques trous sombres ou la cire s'est creusee."""
+    def drips(f):
+        r = f.rng
+        if f.name == 'up':
+            for _ in range(max(1, f.w * f.h // 10)):
+                f.px(r.randrange(f.w), r.randrange(f.h), P[-1])
+            return
+        if not f.side:
+            return
+        for x in range(f.w):
+            if r.random() < 0.45:
+                n = r.randint(1, max(2, f.h * 2 // 3))
+                for y in range(min(n, f.h)):
+                    f.px(x, y, P[-2 if y < n - 1 else -1])
+                if n < f.h and r.random() < 0.5:
+                    f.px(x, n, P[-3])
+            elif r.random() < 0.035 and f.h > 2:
+                y = r.randrange(1, f.h)
+                f.px(x, y, P_CREUX[2])
+                if y + 1 < f.h:
+                    f.px(x, y + 1, P[1])
+    return drips
+
+
+drips = drips_of(P_CIRE_V)
+
+
+def flame_core(f):
+    """Flamme de bougie : coeur blanc-jaune, bord orange, pointe claire."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = 4 if (0 < x < f.w - 1 and y > f.h // 3) or f.w <= 1 else 3 if y > 0 else 2
+            f.px(x, y, P_FLAMME[k], glow=True)
+
+
+CIRE = Mat(P_CIRE, level=0.5, noise=0.2, scale=2.0, grad=0.35, up=0.25, down=-0.35, rim=0.1, decos=[drips_of(P_CIRE)])        # cire ivoire
+CIRE_SOMBRE = Mat(P_CIRE_V, level=0.42, noise=0.22, scale=2.0, grad=0.35, up=0.2, down=-0.35, rim=0.1, decos=[drips])  # cire verdie
+CIERGE = Mat(P_CIRE_V, level=0.72, noise=0.1, scale=1.5, grad=0.35, up=0.15, rim=0.08, decos=[drips])                 # cierge gobelin
+CIERGE_IVOIRE = Mat(P_CIRE, level=0.74, noise=0.1, scale=1.5, grad=0.35, up=0.15, rim=0.08, decos=[drips_of(P_CIRE)])
+MECHE = Mat(P_MECHE, level=0.5, noise=0.1, grad=0.2)
+FLAMME = Mat(P_FLAMME, level=0.7, noise=0.1, grad=0.2, glow=True, decos=[flame_core])
+
+
+# ------------------------------------------------------------------------------------------------ Malletier (malle mimique)
+P_OR = pal('#4a3008', '#7a5210', '#a8771a', '#d4a12a', '#f0c94a', '#fff0a0')
+P_LANGUE = pal('#3a0e14', '#5e1820', '#86262e', '#a8393e', '#c95556', '#e47c78')
+P_OEIL_M = pal('#5a3a00', '#c08a10', '#ffd040', '#fff4b0')
+C.update({'Y': P_OEIL_M[3], 'y': P_OEIL_M[2], 'n': (8, 6, 4), 'E': (255, 106, 42), 'e': (194, 42, 20)})
+
+
+def planks(f):
+    """Planches de la malle : joints horizontaux sombres tous les 4 px, clous aux bouts, noeuds du bois."""
+    r = f.rng
+    if not f.side and f.name != 'up':
+        return
+    for y in range(3, f.h, 4):
+        for x in range(f.w):
+            f.px(x, y, P_BOIS[0])
+        if f.w > 4:
+            f.px(1, y - 1, P_FER[4])
+            f.px(f.w - 2, y - 1, P_FER[4])
+    for _ in range(max(1, f.w * f.h // 60)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_BOIS[1])
+
+
+def coins(f):
+    """Tas de pieces : disques brillants serres, reflets blancs, quelques trous sombres."""
+    r = f.rng
+    for _ in range(f.w * f.h // 3):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_OR[r.choice((3, 4, 4, 5))])
+    for _ in range(max(1, f.w * f.h // 14)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_OR[1])
+
+
+def wet(f):
+    """Chair mouillee : reflets clairs en petits traits, papilles plus sombres."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 6)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_LANGUE[r.choice((1, 5))])
+
+
+BOIS_MALLE = Mat(P_BOIS, level=0.58, noise=0.22, scale=(1, 5), grad=0.3, up=0.15, rim=0.18, decos=[wood_grain, planks])
+OR = Mat(P_OR, level=0.62, noise=0.3, scale=1.0, grad=0.2, up=0.25, rim=0.05, decos=[coins])
+LANGUE = Mat(P_LANGUE, level=0.55, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.1, decos=[wet])
+GENCIVE = Mat(P_LANGUE, level=0.35, noise=0.25, scale=1.5, grad=0.25, decos=[wet])
+OEIL_M = Mat(P_CIRE, level=0.78, noise=0.08, grad=0.25, up=0.1, rim=0.12)
+DENT_M = Mat(P_OS, level=0.78, noise=0.12, scale=1.0, grad=0.4, up=0.2)
+
+
+# ------------------------------------------------------------------------------------------------ Fossoyeur (goule a pelle)
+P_TERRE = pal('#1e150d', '#2e2015', '#42301f', '#58412b', '#6f5538', '#8a6c49')
+P_LIN = pal('#2f2b22', '#46402f', '#5f5741', '#7a7055', '#968a6a', '#b0a482')
+P_FEUTRE = pal('#141110', '#1f1a17', '#2c2520', '#3b322a', '#4d4136')
+C.update({'h': P_CHAIR[5], 'H': P_CHAIR[1], 'x': (196, 255, 170), 'X': (110, 200, 90)})
+
+
+def veins(f):
+    """Chair de goule : veines sombres qui serpentent, taches de terre, ongles de crasse."""
+    r = f.rng
+    if not f.side or f.w < 3:
+        return
+    for _ in range(max(1, f.w // 4)):
+        x, y = r.randrange(f.w), 0
+        while y < f.h:
+            f.px(x, y, P_CHAIR[1])
+            y += 1
+            if r.random() < 0.4:
+                x = max(0, min(f.w - 1, x + r.choice((-1, 1))))
+    for _ in range(max(1, f.w * f.h // 18)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_TERRE[3])
+
+
+def dirt_hem(f):
+    """Bas crotte : la terre remonte du bas des faces laterales."""
+    if not f.side:
+        return
+    r = f.rng
+    for x in range(f.w):
+        n = r.randint(0, max(1, f.h // 3))
+        for y in range(f.h - n, f.h):
+            f.px(x, y, P_TERRE[r.choice((2, 3))])
+
+
+CHAIR = Mat(P_CHAIR, level=0.55, noise=0.22, scale=2.0, grad=0.3, up=0.2, down=-0.3, rim=0.12, decos=[veins])
+CHAIR_SOMBRE = Mat(P_CHAIR, level=0.38, noise=0.22, scale=2.0, grad=0.3, up=0.15, down=-0.3, rim=0.1, decos=[veins, dirt_hem])
+LIN = Mat(P_LIN, level=0.5, noise=0.3, scale=2.0, grad=0.3, up=0.15, rim=0.1, decos=[tatter(2, 3, 0.04), dirt_hem])
+TABLIER = Mat(P_BOIS, level=0.4, noise=0.25, scale=(1, 3), grad=0.3, up=0.15, rim=0.15, decos=[scratches(3, P_BOIS[0]), dirt_hem, tatter(2, 5)])
+FEUTRE = Mat(P_FEUTRE, level=0.5, noise=0.25, scale=2.5, grad=0.3, up=0.2, rim=0.15, speck=0.04)
+TERRE = Mat(P_TERRE, level=0.5, noise=0.35, scale=1.5, grad=0.2, up=0.2, speck=0.1)
+MANCHE = Mat(P_BOIS, level=0.62, noise=0.2, scale=(1, 6), grad=0.25, up=0.15, rim=0.2, decos=[scratches(2, P_BOIS[1])])
