@@ -40,6 +40,10 @@ public final class ModBlocks {
             p -> p.strength(-1f, 3600000f).noLootTable().noOcclusion().noCollision().replaceable()
                     .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL))
                     .pushReaction(PushReaction.IMMOVEABLE).isSuffocating(ModBlocks::never));
+    /** Voile des portails de donjon (une teinte par donjon), pose par AdventurePortals. */
+    public static final DeferredBlock<com.mmorpg.block.VeilBlock> VOILE_DONJON = BLOCKS.registerBlock("voile_donjon", com.mmorpg.block.VeilBlock::new,
+            p -> p.strength(-1f, 3600000f).noLootTable().noOcclusion().noCollision().lightLevel(s -> 11).sound(SoundType.AMETHYST)
+                    .pushReaction(PushReaction.IMMOVEABLE).isSuffocating(ModBlocks::never));
     public static final DeferredBlock<AltarBlock> AUTEL_INVOCATION = BLOCKS.registerBlock("autel_invocation", AltarBlock::new,
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3f, 1200f).sound(SoundType.STONE).lightLevel(s -> s.getValue(AltarBlock.ACTIVE) ? 13 : 8).noOcclusion()
                     .pushReaction(PushReaction.IMMOVEABLE));

@@ -21,7 +21,8 @@ import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
  * Musique d'ambiance des donjons, des mines et des plaines (assets/mmorpg/sounds/music/donjon_*.ogg, voir tools/build_music.py) : le serveur indique la piste
  * quand le joueur entre dans un donjon, dans l'antre d'un boss, ou en sort (piste vide). Les pistes se succedent en fondu, et les
  * musiques de Minecraft sont coupees tant qu'une piste joue. Chaque donjon a son propre morceau : joue en entier, il laisse place a un
- * silence de 15 a 35 s (les bruits du donjon) avant de reprendre, comme la musique de Minecraft ; la piste du boss tourne en boucle.
+ * silence de 15 a 35 s (les bruits du donjon) avant de reprendre, comme la musique de Minecraft ; l'antre du boss a son propre theme epique
+ * (« boss_<donjon> »), qui tourne en boucle.
  */
 @EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
 public final class DungeonMusicClient {
@@ -37,7 +38,7 @@ public final class DungeonMusicClient {
     private DungeonMusicClient() {
     }
 
-    /** Piste demandee par le serveur (nom d'un donjon, « boss », « mines », « plaines », ou vide pour arreter). */
+    /** Piste demandee par le serveur (nom d'un donjon, « boss_<donjon> », « boss », « mines », « plaines », ou vide pour arreter). */
     public static void set(String track) {
         wanted = track == null ? "" : track;
     }
@@ -104,7 +105,7 @@ public final class DungeonMusicClient {
         private static final float FADE_IN_TICKS = 100F;
         /** Pistes qui tournent en boucle sans silence (combat de boss, grandes cartes) ; les morceaux de donjon, eux, respirent. */
         private static boolean loops(String track) {
-            return track.equals("boss") || track.equals("mines") || track.equals("plaines");
+            return track.startsWith("boss") || track.equals("mines") || track.equals("plaines");
         }
 
         private static final float FADE_OUT_TICKS = 60F;

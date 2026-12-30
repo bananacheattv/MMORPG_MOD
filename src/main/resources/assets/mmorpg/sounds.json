@@ -10213,6 +10213,430 @@
       }
     ]
   },
+  "mantaflore.pas": {
+    "subtitle": "subtitles.mmorpg.mantaflore.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/pas1"
+      },
+      {
+        "name": "mmorpg:mantaflore/pas2"
+      },
+      {
+        "name": "mmorpg:mantaflore/pas3"
+      },
+      {
+        "name": "mmorpg:mantaflore/pas4"
+      }
+    ]
+  },
+  "mantaflore.cliquette": {
+    "subtitle": "subtitles.mmorpg.mantaflore.cliquette",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/cliquette1"
+      },
+      {
+        "name": "mmorpg:mantaflore/cliquette2"
+      },
+      {
+        "name": "mmorpg:mantaflore/cliquette3"
+      }
+    ]
+  },
+  "mantaflore.deplie": {
+    "subtitle": "subtitles.mmorpg.mantaflore.deplie",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/deplie"
+      }
+    ]
+  },
+  "mantaflore.faux": {
+    "subtitle": "subtitles.mmorpg.mantaflore.faux",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/faux1"
+      },
+      {
+        "name": "mmorpg:mantaflore/faux2"
+      }
+    ]
+  },
+  "mantaflore.touche": {
+    "subtitle": "subtitles.mmorpg.mantaflore.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/touche"
+      }
+    ]
+  },
+  "mantaflore.eclot": {
+    "subtitle": "subtitles.mmorpg.mantaflore.eclot",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/eclot"
+      }
+    ]
+  },
+  "mantaflore.petale": {
+    "subtitle": "subtitles.mmorpg.mantaflore.petale",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/petale1"
+      },
+      {
+        "name": "mmorpg:mantaflore/petale2"
+      },
+      {
+        "name": "mmorpg:mantaflore/petale3"
+      }
+    ]
+  },
+  "mantaflore.bond": {
+    "subtitle": "subtitles.mmorpg.mantaflore.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/bond"
+      }
+    ]
+  },
+  "mantaflore.saisit": {
+    "subtitle": "subtitles.mmorpg.mantaflore.saisit",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/saisit"
+      }
+    ]
+  },
+  "mantaflore.cri": {
+    "subtitle": "subtitles.mmorpg.mantaflore.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/cri1"
+      },
+      {
+        "name": "mmorpg:mantaflore/cri2"
+      }
+    ]
+  },
+  "mantaflore.mort": {
+    "subtitle": "subtitles.mmorpg.mantaflore.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/mort"
+      }
+    ]
+  },
+  "mantaflore.ambiance": {
+    "subtitle": "subtitles.mmorpg.mantaflore.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:mantaflore/ambiance1"
+      },
+      {
+        "name": "mmorpg:mantaflore/ambiance2"
+      }
+    ]
+  },
+  "fontainier.pas": {
+    "subtitle": "subtitles.mmorpg.fontainier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/pas1"
+      },
+      {
+        "name": "mmorpg:fontainier/pas2"
+      },
+      {
+        "name": "mmorpg:fontainier/pas3"
+      },
+      {
+        "name": "mmorpg:fontainier/pas4"
+      }
+    ]
+  },
+  "fontainier.ruisselle": {
+    "subtitle": "subtitles.mmorpg.fontainier.ruisselle",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/ruisselle1"
+      },
+      {
+        "name": "mmorpg:fontainier/ruisselle2"
+      },
+      {
+        "name": "mmorpg:fontainier/ruisselle3"
+      }
+    ]
+  },
+  "fontainier.gronde": {
+    "subtitle": "subtitles.mmorpg.fontainier.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/gronde"
+      }
+    ]
+  },
+  "fontainier.jet": {
+    "subtitle": "subtitles.mmorpg.fontainier.jet",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/jet"
+      }
+    ]
+  },
+  "fontainier.eclabousse": {
+    "subtitle": "subtitles.mmorpg.fontainier.eclabousse",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/eclabousse1"
+      },
+      {
+        "name": "mmorpg:fontainier/eclabousse2"
+      }
+    ]
+  },
+  "fontainier.poings": {
+    "subtitle": "subtitles.mmorpg.fontainier.poings",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/poings"
+      }
+    ]
+  },
+  "fontainier.geyser": {
+    "subtitle": "subtitles.mmorpg.fontainier.geyser",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/geyser1"
+      },
+      {
+        "name": "mmorpg:fontainier/geyser2"
+      },
+      {
+        "name": "mmorpg:fontainier/geyser3"
+      }
+    ]
+  },
+  "fontainier.raz": {
+    "subtitle": "subtitles.mmorpg.fontainier.raz",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/raz"
+      }
+    ]
+  },
+  "fontainier.cri": {
+    "subtitle": "subtitles.mmorpg.fontainier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/cri1"
+      },
+      {
+        "name": "mmorpg:fontainier/cri2"
+      }
+    ]
+  },
+  "fontainier.mort": {
+    "subtitle": "subtitles.mmorpg.fontainier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/mort"
+      }
+    ]
+  },
+  "fontainier.ambiance": {
+    "subtitle": "subtitles.mmorpg.fontainier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:fontainier/ambiance1"
+      },
+      {
+        "name": "mmorpg:fontainier/ambiance2"
+      }
+    ]
+  },
+  "dungeon.boss_mine_amethyste": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_mine_amethyste",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_crypte_gobeline": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_crypte_gobeline",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_galion_brumes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_galion_brumes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_grotte_mycelienne": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_grotte_mycelienne",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_jardins_suspendus": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_jardins_suspendus",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_tombeau_sables": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_tombeau_sables",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_catacombes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_catacombes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_forge_naine": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_forge_naine",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_manoir_hante": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_manoir_hante",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_jade": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_jade",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_laboratoire_acide": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_laboratoire_acide",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_forteresse_infernale": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_forteresse_infernale",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_englouti": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_englouti",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_bibliotheque_arcanique": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_bibliotheque_arcanique",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_colisee_marbre": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_colisee_marbre",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_sanctuaire_glace": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_sanctuaire_glace",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_tour_horloge": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_tour_horloge",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_temple_tempetes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_temple_tempetes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_citadelle_neant": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_citadelle_neant",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.boss_cite_silence": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_boss_cite_silence",
+        "stream": true
+      }
+    ]
+  },
   "silence.eveil": {
     "subtitle": "subtitles.mmorpg.silence.eveil",
     "sounds": [

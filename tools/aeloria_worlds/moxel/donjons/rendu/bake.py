@@ -25,7 +25,7 @@ LIGHT = {
     "ochre_froglight": 15, "verdant_froglight": 15, "pearlescent_froglight": 15, "amethyst_cluster": 5, "large_amethyst_bud": 4, "medium_amethyst_bud": 2, "enchanting_table": 7,
     "copper_lantern": 15, "waxed_copper_lantern": 15, "copper_torch": 14, "copper_wall_torch": 14, "end_portal": 15, "nether_portal": 11, "end_gateway": 15, "lava_cauldron": 15, "brewing_stand": 1, "ender_chest": 7, "sculk_catalyst": 6,
     "redstone_torch": 7, "respawn_anchor": 0, "light": 15, "crimson_fungus": 0, "spore_blossom": 0, "firefly_bush": 2,
-    "mmorpg:lanterne_celeste": 15, "mmorpg:cristal_azur": 12, "mmorpg:cristal_arcane": 12, "mmorpg:cristal_ambre": 12,
+    "mmorpg:lanterne_celeste": 15, "mmorpg:voile_donjon": 11, "mmorpg:cristal_azur": 12, "mmorpg:cristal_arcane": 12, "mmorpg:cristal_ambre": 12,
 }
 
 

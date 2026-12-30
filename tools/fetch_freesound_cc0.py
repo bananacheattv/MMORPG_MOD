@@ -331,6 +331,8 @@ QUERIES = {
     'mdj_jardins_dragonfly': ('dragonfly', 5, 8), 'mdj_jardins_buzz': ('insect buzz', 5, 6), 'mdj_jardins_sword': ('sword swing', 5, 3),
     'mdj_jardins_shing': ('sword unsheath', 5, 3), 'mdj_jardins_cicada': ('cicada', 5, 8), 'mdj_jardins_glass': ('glass shatter', 5, 4),
     'mdj_jardins_clink': ('metal clink', 5, 3), 'mdj_jardins_spin': ('blade spinning', 5, 6),
+    'mdj_jardins_fountain': ('fountain water', 5, 8), 'mdj_jardins_hose': ('water spray', 5, 6), 'mdj_jardins_geyser': ('water burst', 5, 6),
+    'mdj_jardins_stonestep': ('stone golem footsteps', 5, 6), 'mdj_jardins_pour': ('water pouring', 5, 6),
     'mdj_jardins_throw': ('throw whoosh', 5, 2), 'mdj_jardins_witch': ('snake hiss', 5, 4), 'mdj_jardins_sigh': ('woman sigh', 5, 4),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),
 }

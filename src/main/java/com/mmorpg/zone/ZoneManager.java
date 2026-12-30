@@ -198,11 +198,10 @@ public final class ZoneManager {
     /** Piste d'ambiance d'une zone : celle du donjon (« boss » dans son antre), ou vide hors d'un donjon. */
     private static String musicOf(ZoneData.Zone z) {
         if (visit(z) == null) return "";
-        if (z.boss()) return "boss";
         for (com.mmorpg.world.DungeonBuilder.DungeonType t : com.mmorpg.world.DungeonBuilder.DungeonType.values()) {
-            if (z.id().startsWith(t.id + "_")) return t.music;
+            if (z.id().startsWith(t.id + "_")) return z.boss() ? "boss_" + t.id : t.music;   // antre : theme de boss propre au donjon
         }
-        return "";
+        return z.boss() ? "boss" : "";
     }
 
     /** Un joueur qui entre dans un exemplaire de donjon (nouvelle partie) reverra les annonces d'entree. */

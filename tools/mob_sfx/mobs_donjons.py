@@ -1877,16 +1877,16 @@ def mantaflore(rng):
         write(m, f'pas{k + 1}', layer((0, g('tap', 431535, t, 0.25, st, 0.002, 0.08), 0)), 'pas')
 
     # cliquette (3) : cliquetis sec de mante, froissement de petales
-    write(m, 'cliquette1', layer((0, g('click', 467700, 0.28, 0.4, 2.0, 0.005, 0.12), 0), (0.05, gj('bush', 106114, 1.3, 0.3, 3.0, 0.02, 0.15), -10)), 'voix')
+    write(m, 'cliquette1', layer((0, g('click', 467700, 0.28, 0.4, 2.0, 0.005, 0.12), 0), ), 'voix')
     write(m, 'cliquette2', layer((0, g('click', 467700, 0.86, 0.4, 3.0, 0.005, 0.12), 0)), 'voix')
-    write(m, 'cliquette3', layer((0, g('click', 467700, 1.2, 0.45, 1.5, 0.005, 0.12), 0), (0.1, gj('dragonfly', 570203, 0.4, 0.3, 4.0), -10)), 'voix')
+    write(m, 'cliquette3', layer((0, g('click', 467700, 1.2, 0.45, 1.5, 0.005, 0.12), 0), ), 'voix')
 
     # deplie : les faux se deplient en raclant
     write(m, 'deplie', layer((0, g('click', 467700, 0.6, 0.35, 0.0, 0.002, 0.1), 0), (0.05, gj('shing', 466216, 0.1, 0.4, 2.0, 0.002, 0.2), -10)), 'attaque')
 
     # faux (2) : la faux fend l'air
-    write(m, 'faux1', layer((0, swipe(2.0, 0.4), 0), (0.02, gj('shing', 107589, 0.2, 0.35, 4.0, 0.002, 0.15), -10)), 'attaque')
-    write(m, 'faux2', layer((0, swipe(3.5, 0.4), 0), (0.02, gj('shing', 468695, 0.1, 0.35, 5.0, 0.002, 0.15), -10)), 'attaque')
+    write(m, 'faux1', layer((0, swish(0, 0.4, 1.0), 0), (0.02, gj('shing', 107589, 0.2, 0.35, 3.0, 0.002, 0.15), -12)), 'attaque')
+    write(m, 'faux2', layer((0, swish(1, 0.4, 2.0), 0), (0.02, gj('shing', 468695, 0.1, 0.35, 4.0, 0.002, 0.15), -12)), 'attaque')
 
     # touche : les faux entaillent
     write(m, 'touche', layer((0, g('crunch', 528962, 0.02, 0.35, 2.0, 0.001, 0.1), 0), (0.0, gj('bush', 327894, 0.0, 0.35, 2.0), -6)), 'attaque')
@@ -1905,8 +1905,8 @@ def mantaflore(rng):
     write(m, 'saisit', layer((0, g('crunch', 816237, 0.02, 0.35, 1.0, 0.001, 0.1), 0), (0.0, gj('scissors', 669297, 0.6, 0.3, 0.0, 0.002, 0.1), -4)), 'attaque')
 
     # cri (2) : stridulation aigue
-    write(m, 'cri1', layer((0, g('shiss', 485952, 0.03, 0.45, 6.0, 0.005, 0.15), 0), (0.0, g('click', 467700, 0.28, 0.3, 4.0), -8)), 'voix')
-    write(m, 'cri2', layer((0, g('screech', 502211, 0.02, 0.35, 2.0, 0.005, 0.15), 0)), 'voix')
+    write(m, 'cri1', layer((0, g('shiss', 485952, 0.03, 0.45, 3.0, 0.005, 0.15), 0), (0.0, g('click', 467700, 0.28, 0.3, 4.0), -8)), 'voix')
+    write(m, 'cri2', layer((0, g('shiss', 826834, 0.05, 0.45, 5.0, 0.005, 0.15), 0), (0.0, g('click', 467700, 0.6, 0.3, 3.0), -8)), 'voix')
 
     # mort : stridulation qui s'eteint, petales qui tombent
     write(m, 'mort', layer((0, g('shiss', 146963, 0.23, 0.9, 4.0, 0.02, 0.4), 0), (0.5, gj('bush', 106114, 1.3, 0.8, 0.0, 0.02, 0.4), -6),
@@ -1914,11 +1914,55 @@ def mantaflore(rng):
 
     # ambiance (2) : petales dans le vent, cliquetis lointain
     write(m, 'ambiance1', layer((0, gj('bush', 764900, 0.5, 1.0, 3.0, 0.1, 0.4), 0), (0.3, g('click', 467700, 2.5, 0.5, 2.0), -10)), 'ambiance')
-    write(m, 'ambiance2', layer((0, gj('vine', 364712, 0.0, 1.0, 2.0, 0.1, 0.4), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gj('bush', 106114, 1.3, 1.0, 1.0, 0.1, 0.4), 0), (0.4, g('click', 467700, 0.86, 0.4, 2.0), -10)), 'ambiance')
+
+
+def fontainier(rng):
+    m = 'fontainier'
+    # pas (4) : lourd pas de marbre, l'eau clapote dans la vasque
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, step(k, -6.0), 0), (0.0, thud(-4.0 - k * 0.5, 0.5), -6), (0.06, drip(k % 3, 0.4, -2.0), -14)), 'pas')
+
+    # ruisselle (3) : l'eau coule de la vasque
+    write(m, 'ruisselle1', layer((0, gj('pour', 151895, 0.6, 1.0, 0.0, 0.1, 0.3), 0)), 'ambiance')
+    write(m, 'ruisselle2', layer((0, gj('pour', 151895, 1.1, 1.0, 0.0, 0.1, 0.3), 0)), 'ambiance')
+    write(m, 'ruisselle3', layer((0, gj('fountain', 790041, 4.4, 1.2, 0.0, 0.15, 0.4), 0)), 'ambiance')
+
+    # gronde : la pierre grince, l'eau bouillonne dans le mascaron
+    write(m, 'gronde', layer((0, rumble(0.0, 1.0, 2.0), 0), (0.0, grind(-6.0), -4), (0.1, gj('fountain', 153349, 0.1, 0.8, -2.0, 0.05, 0.3), -4)), 'voix')
+
+    # jet : jet d'eau sous pression
+    write(m, 'jet', layer((0, gj('fountain', 156093, 0.7, 1.2, 0.0, 0.01, 0.4), 0), (0.0, splash(3, 0.6, -2.0), -4), (0.0, deep_whoosh(0.8, 2.0), -8)), 'attaque')
+
+    # eclabousse (2) : l'eau gicle sur la cible
+    write(m, 'eclabousse1', layer((0, splash(3, 0.7, 0.0), 0)), 'impact')
+    write(m, 'eclabousse2', layer((0, splash(4, 0.7, -1.0), 0)), 'impact')
+
+    # poings : les poings de bronze s'abattent
+    write(m, 'poings', layer((0, stone(-3.0, 0.9), 0), (0.0, body_fall(0.0, 0.7, 0.0), -3), (0.02, splash(1, 0.6, 2.0), -8)), 'impact')
+
+    # geyser (3) : l'eau creve le sol
+    for k in range(3):
+        write(m, f'geyser{k + 1}', layer((0, splash(k, 0.9, 1.0 - k), 0), (0.0, gj('fountain', 156093, (1.5, 2.0, 0.7)[k], 0.9, 2.0, 0.005, 0.4), 0),
+                                         (0.0, dirt_hit(0.27, 0.35, 0.0), -6)), 'attaque')
+
+    # raz : la vague deferle autour de lui
+    write(m, 'raz', layer((0, surf(6.4, 1.6, 2.0), 0), (0.0, splash(0, 1.0, -2.0), -2), (0.0, body_fall(0.0, 0.6, -1.0), -6)), 'attaque')
+
+    # cri (2) : le marbre se fend
+    write(m, 'cri1', layer((0, crack(0.0, 0.6), 0), (0.05, gj('fountain', 153349, 0.6, 0.4, 2.0, 0.02, 0.2), -6)), 'voix')
+    write(m, 'cri2', layer((0, crack(-2.0, 0.6), 0), (0.0, rock(-2.0, 0.4), -6)), 'voix')
+
+    # mort : la statue s'ecroule, la vasque se vide
+    write(m, 'mort', layer((0, rockslide(0.0, 1.2, -1.0), 0), (0.5, splash(0, 1.0, -3.0), -2), (0.9, gj('pour', 510302, 1.7, 1.2, -2.0, 0.05, 0.5), -6)), 'mort')
+
+    # ambiance (2) : une fontaine murmure
+    write(m, 'ambiance1', layer((0, gj('fountain', 790041, 6.0, 1.4, 0.0, 0.2, 0.5), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gj('fountain', 790041, 3.9, 1.4, -1.0, 0.2, 0.5), 0), (0.3, drip(1, 0.6, 0.0), -8)), 'ambiance')
 
 
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier}

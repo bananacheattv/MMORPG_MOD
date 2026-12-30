@@ -32,6 +32,8 @@ public record S2COpenScreen(int screen, CompoundTag extra) implements CustomPack
     /** Etat de l'essai de classe (pas d'ecran) : actif, classe, niveau. */
     public static final int TRIAL_STATE = 13;
     public static final int DUNGEON_MASTER = 14;
+    /** Fiche d'entree d'un donjon, au passage de son arche. */
+    public static final int DUNGEON_PORTAL = 96;
     /** Menu du Maitre des mines (etages, niveaux, minerais). */
     public static final int MINE_MASTER = 15;
     /** Presse de compression (minerais compresses). */
