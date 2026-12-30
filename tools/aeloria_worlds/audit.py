@@ -22,7 +22,7 @@ def floating(c, min_size=1, intended=()):
     names = c.pal.states
     solid_ids = np.array([carries(s) for s in names], dtype=bool)
     solid = solid_ids[c.blocks]
-    lab, n = ndimage.label(solid)                      # 6-connexite
+    lab, n = ndimage.label(solid, structure=np.ones((3, 3, 3), dtype=bool))   # comme gravity : diagonale = tient
     if n == 0:
         return []
     keep = np.zeros(n + 1, dtype=bool)

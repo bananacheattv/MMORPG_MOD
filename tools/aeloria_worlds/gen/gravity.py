@@ -24,7 +24,7 @@ def carries(state):
 
 
 def _floating(c, solid):
-    lab, n = ndimage.label(solid)
+    lab, n = ndimage.label(solid, structure=np.ones((3, 3, 3), dtype=bool))   # un contact en diagonale tient (branches, angles)
     keep = np.zeros(n + 1, dtype=bool)
     keep[np.unique(lab[0])] = True                       # touche le bas du monde
     for face in (lab[:, 0, :], lab[:, -1, :], lab[:, :, 0], lab[:, :, -1]):
@@ -58,8 +58,11 @@ def settle(c, intended=()):
         # colonnes de la couche la plus basse de chaque (x, z) du groupe
         has = sub.any(axis=0)
         low = np.argmax(sub, axis=0)
+        base = low[has].min()                            # seule la base du groupe (pied du tronc, du pilier) descend
         for lz, lx in zip(*np.nonzero(has)):
             ly = low[lz, lx]
+            if ly > base + 1:
+                continue
             b = ids[ly, lz, lx]
             if not anchor[b]:
                 continue
