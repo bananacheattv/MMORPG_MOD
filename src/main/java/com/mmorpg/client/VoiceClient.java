@@ -94,6 +94,7 @@ public final class VoiceClient {
         var sounds = Minecraft.getInstance().getSoundManager();
         current = new Line(id);
         sounds.play(current);
+        NpcTalk.speak(speaker, lines.get(id));      // animations du PNJ calees sur la voix
         MMORPG.LOGGER.debug("[MMORPG] Voix : {} -> {} (lecture = {})", speaker, id, sounds.isActive(current));
         return lines.get(id);
     }
@@ -105,6 +106,7 @@ public final class VoiceClient {
     public static void stop() {
         if (current != null) current.fadeOut();
         current = null;
+        NpcTalk.stop();
     }
 
     /** Test automatique : fichier en cours de lecture (vide : silence). */

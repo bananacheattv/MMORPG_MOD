@@ -44,6 +44,7 @@ public final class VoiceCatalog {
         for (var cls : com.mmorpg.rpg.PlayerClass.values()) if (cls.isPlayable()) c.add("Maître " + cls.label, cls.description);
         for (var g : QuestNpcPlan.GIVERS) c.add(g.name(), NOTHING);
         c.add("Maître des classes", NOTHING);
+        for (String name : PNJ_PERSO) c.add(name, NOTHING);
         // PNJ du monde
         for (var e : WorldNpcData.entries()) c.add(e.name(), com.mmorpg.quest.QuestLines.idle(e.name()));
         // narrateur : cinematique d'arrivee, donjons, boss
@@ -66,6 +67,10 @@ public final class VoiceCatalog {
             "Je retourne au Seuil... On se reverra, promis !",
             "Regarde-moi ! Un vrai dragon de Braise, comme toi tu es devenu une légende !",
             "Tu as senti ça ? Ton Éveil m'a fait grandir aussi !"};
+
+    /** PNJ a poser avec /mmorpg pnj perso (memes noms que NpcEntity.QUEST_NAMES). */
+    private static final String[] PNJ_PERSO = {"Sélène", "Kaël", "Borin", "Élyra", "Néria", "Maëlys", "Orin", "Lysandre", "Érian", "Capitaine Vaël",
+            "Thorgal", "Brenn", "Orion", "Sora", "Ashe", "Maître des classes", "Maître Guerrier", "Maître Mage", "Maître Archer", "Maître Paladin"};
 
     public static void main(String[] args) throws Exception {
         Path file = Path.of(args.length > 0 ? args[0] : "tools/voix/catalogue.json");
