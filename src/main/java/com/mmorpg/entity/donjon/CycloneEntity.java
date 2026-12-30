@@ -324,7 +324,7 @@ public class CycloneEntity extends DungeonBoss {
         if (eyeStart >= 0) return;
         immobile(CycloneAnims.LENGTH_TICKS[CycloneAnims.OEIL] * 2);
         sound(DungeonBossRegistry.SND_CYC_EYE.get(), 3.0F);
-        warn(level, "Il monte dans l'œil du cyclone ! Prenez les courants ascendants pour frapper son œil !");
+        setBarHint("Il monte dans l'œil du cyclone ! Prenez les courants ascendants pour frapper son œil !");
         playAnim(CycloneAnims.OEIL);
         Scheduler.later(level, 16, () -> {
             if (isAlive() && eyeStart < 0) startEye(level);

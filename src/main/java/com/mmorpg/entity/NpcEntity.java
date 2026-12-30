@@ -44,8 +44,14 @@ public class NpcEntity extends PathfinderMob {
             return id >= 0 && id < v.length ? v[id] : QUETES;
         }
     }
-    public static final String[] APPEARANCES={"Villageois 1","Villageois 2","Villageois 3","Villageois 4","Sélène","Kaël","Borin","Élyra","Néria","Maître Guerrier","Maître Mage","Maître Archer","Maître Paladin","Gardien de l’épreuve","Vieux sage","Chevalier","Templier","Templier ancien","Armure matelassée","Marchand ambulant"};
-    public static final String[] AUTHORED_MODELS={"selene","kael","borin","elyra","neria","master_guerrier","master_mage","master_archer","master_paladin","master_epreuve","vieux_sage","chevalier","templier","templier_ancien","armure_valheim","marchand"};
+    public static final String[] APPEARANCES={"Villageois 1","Villageois 2","Villageois 3","Villageois 4","Sélène","Kaël","Borin","Élyra","Néria","Maître Guerrier","Maître Mage","Maître Archer","Maître Paladin","Gardien de l’épreuve","Vieux sage","Chevalier","Templier","Templier ancien","Armure matelassée","Marchand ambulant",
+        "Maëlys (accueil)","Orin (artisan)","Lysandre (intendante)","Érian (rôdeur)","Capitaine Vaël (capitaine)","Thorgal (forgeron)","Brenn (garde-chasse)","Orion (veilleur du Néant)","Sora (veilleuse des tombes)","Ashe (chasseur de braises)","Maître des classes"};
+    public static final String[] AUTHORED_MODELS={"selene","kael","borin","elyra","neria","master_guerrier","master_mage","master_archer","master_paladin","master_epreuve","vieux_sage","chevalier","templier","templier_ancien","armure_valheim","marchand",
+        "maelys","orin","lysandre","erian","vael","thorgal","brenn","orion","sora","ashe","maitre_classes"};
+    /** Les 20 personnages de quête (les mêmes que les voix) : identifiant de modèle et nom. */
+    public static final String[] QUEST_IDS={"selene","kael","borin","elyra","neria","maelys","orin","lysandre","erian","vael","thorgal","brenn","orion","sora","ashe","maitre_classes","master_guerrier","master_mage","master_archer","master_paladin"};
+    public static final String[] QUEST_NAMES={"Sélène","Kaël","Borin","Élyra","Néria","Maëlys","Orin","Lysandre","Érian","Capitaine Vaël","Thorgal","Brenn","Orion","Sora","Ashe","Maître des classes","Maître Guerrier","Maître Mage","Maître Archer","Maître Paladin"};
+    public static int questSkin(int i){return 4+java.util.Arrays.asList(AUTHORED_MODELS).indexOf(QUEST_IDS[i]);}
     public static final int SKINS = APPEARANCES.length;
     private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.INT);

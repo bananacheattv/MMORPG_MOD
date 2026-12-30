@@ -328,7 +328,7 @@ public class JadeonEntity extends DungeonBoss {
         if (meditStart >= 0) return;
         immobile(JadeonAnims.LENGTH_TICKS[JadeonAnims.REGARD] * 2);
         sound(DungeonBossRegistry.SND_JAD_GAZE.get(), 3.0F);
-        warn(level, "Le Regard de l'Empereur ! Ne bougez pas sous son regard, frappez le sceau dans son dos !");
+        setBarHint("Le Regard de l'Empereur ! Ne bougez pas sous son regard, frappez le sceau dans son dos !");
         playAnim(JadeonAnims.REGARD);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && meditStart < 0) startMedit(level);

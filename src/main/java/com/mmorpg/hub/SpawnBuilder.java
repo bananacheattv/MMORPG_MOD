@@ -20,7 +20,7 @@ public final class SpawnBuilder {
     }
 
     public static final ResourceKey<Level> DIM = ResourceKey.create(Registries.DIMENSION, MMORPG.id("spawn"));
-    /** Version du plan du spawn : un spawn plus ancien est reconstruit au demarrage. */
+    /** Version du plan du spawn (notee a la construction par commande). */
     public static final int LAYOUT_VERSION = 3;
 
     /** Volume du spawn (protection, nettoyage). */
@@ -39,7 +39,7 @@ public final class SpawnBuilder {
         return data.exists() && data.layout() == PREBUILT;
     }
 
-    /** Construit le spawn s'il manque ou s'il date d'un ancien plan. @return vrai si une construction a eu lieu */
+    /** Ne construit jamais rien : initialise seulement un spawn pose a la main (manualBuild). @return vrai si initialise */
     public static boolean ensure(MinecraftServer server) {
         SpawnData data = SpawnData.get(server);
         ServerLevel level = server.getLevel(DIM);
@@ -58,10 +58,7 @@ public final class SpawnBuilder {
             data.set(at, Integer.MAX_VALUE);
             return true;
         }
-        if (data.exists() && data.layout() >= LAYOUT_VERSION) return false;
-        MMORPG.LOGGER.info("[MMORPG] Construction du Spawn d'Aeloria (dimension {})", DIM.identifier());
-        build(level, data.exists() ? data.origin() : HubManager.HUB_ORIGIN);
-        return true;
+        return false;
     }
 
     public static BlockPos build(ServerLevel level, BlockPos feet) {

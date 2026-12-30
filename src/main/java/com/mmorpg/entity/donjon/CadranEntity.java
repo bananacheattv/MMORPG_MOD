@@ -333,7 +333,7 @@ public class CadranEntity extends DungeonBoss {
         if (clockStart >= 0) return;
         immobile(CadranAnims.LENGTH_TICKS[CadranAnims.CADRAN] * 2);
         sound(DungeonBossRegistry.SND_CAD_CLOCK.get(), 3.0F);
-        warn(level, "L'horloge se dérègle ! Traînez les aiguilles du sol jusqu'à l'heure de son cadran !");
+        setBarHint("L'horloge se dérègle ! Traînez les aiguilles du sol jusqu'à l'heure de son cadran !");
         playAnim(CadranAnims.CADRAN);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && clockStart < 0) startClock(level);

@@ -347,7 +347,7 @@ public class AlchimereEntity extends DungeonBoss {
         if (neutStart >= 0) return;
         immobile(AlchimereAnims.LENGTH_TICKS[AlchimereAnims.NEUTRALISATION] * 2);
         sound(DungeonBossRegistry.SND_ALC_BOIL.get(), 3.0F);
-        warn(level, "Neutralisation ! Enduisez votre arme du réactif opposé dans les bains, puis frappez !");
+        setBarHint("Neutralisation ! Enduisez votre arme du réactif opposé dans les bains, puis frappez !");
         playAnim(AlchimereAnims.NEUTRALISATION);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && neutStart < 0) startNeut(level);

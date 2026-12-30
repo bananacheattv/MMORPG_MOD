@@ -337,7 +337,7 @@ public class VesperalEntity extends DungeonBoss {
         requiemStart = tickCount;
         verse = 0;
         setBarShield(true);
-        warn(level, "Le grand requiem commence ! Écoutez l'orgue, puis rejouez sa mélodie !");
+        setBarHint("Le grand requiem commence ! Écoutez l'orgue, puis rejouez sa mélodie !");
         Vec3 home = home();
         double a0 = random.nextDouble() * Math.PI * 2;
         for (int i = 0; i < 4; i++) {

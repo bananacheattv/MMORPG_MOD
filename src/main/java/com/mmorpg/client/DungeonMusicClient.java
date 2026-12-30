@@ -20,9 +20,8 @@ import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 /**
  * Musique d'ambiance des donjons, des mines et des plaines (assets/mmorpg/sounds/music/donjon_*.ogg, voir tools/build_music.py) : le serveur indique la piste
  * quand le joueur entre dans un donjon, dans l'antre d'un boss, ou en sort (piste vide). Les pistes se succedent en fondu, et les
- * musiques de Minecraft sont coupees tant qu'une piste joue. Chaque donjon a son propre morceau : joue en entier, il laisse place a un
- * silence de 15 a 35 s (les bruits du donjon) avant de reprendre, comme la musique de Minecraft ; l'antre du boss a son propre theme epique
- * (« boss_<donjon> »), qui tourne en boucle.
+ * musiques de Minecraft sont coupees tant qu'une piste joue. Toutes les pistes tournent en boucle sans arret ; chaque donjon a son propre
+ * morceau, et l'antre du boss son propre theme epique (« boss_<donjon> »).
  */
 @EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
 public final class DungeonMusicClient {
@@ -30,10 +29,6 @@ public final class DungeonMusicClient {
     private static Track music;
     /** Ticks consecutifs ou le moteur de son ne joue plus la piste (Minecraft coupe tous les sons au changement de dimension). */
     private static int silent;
-    /** Silence entre deux lectures d'un morceau de donjon (ticks restants), et piste qu'il precede. */
-    private static int pause;
-    private static String pauseTrack = "";
-    private static final RandomSource RNG = RandomSource.create();
 
     private DungeonMusicClient() {
     }
@@ -45,7 +40,7 @@ public final class DungeonMusicClient {
 
     /** Test automatique : piste voulue et piste qui joue. */
     public static String debugState() {
-        return "voulue « " + wanted + " » ; joue « " + (music == null ? "" : music.track + (music.leaving() ? " (fondu de sortie)" : "")) + " »" + (pause > 0 ? " ; silence " + pause / 20 + " s" : "");
+        return "voulue « " + wanted + " » ; joue « " + (music == null ? "" : music.track + (music.leaving() ? " (fondu de sortie)" : "")) + " »";
     }
 
     private static boolean active(Minecraft mc) {
@@ -60,19 +55,9 @@ public final class DungeonMusicClient {
         if (music != null) {
             if (mc.getSoundManager().isActive(music)) silent = 0;
             else if (++silent > 20) {
-                // morceau joue jusqu'au bout : un silence avant de le reprendre (coupe tot = changement de dimension : reprise immediate)
-                if (!music.isLooping() && !music.leaving() && music.age > 600) {
-                    pause = 300 + RNG.nextInt(400);
-                    pauseTrack = music.track;
-                    MMORPG.LOGGER.info("[MMORPG] Musique de donjon : {} terminee, silence de {} s", pauseTrack, pause / 20);
-                }
-                music = null;
+                music = null;       // coupee (changement de dimension) : reprise
                 silent = 0;
             }
-        }
-        if (pause > 0) {
-            if (!want || !pauseTrack.equals(wanted)) pause = 0;
-            else if (--pause > 0) return;
         }
         if (music != null && (!want || !music.track.equals(wanted))) music.fadeOut();
         if (want && (music == null || music.leaving())) {
@@ -89,7 +74,6 @@ public final class DungeonMusicClient {
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         wanted = "";
-        pause = 0;
         if (music != null) music.fadeOut();
     }
 
@@ -103,20 +87,15 @@ public final class DungeonMusicClient {
 
     private static final class Track extends AbstractTickableSoundInstance {
         private static final float FADE_IN_TICKS = 100F;
-        /** Pistes qui tournent en boucle sans silence (combat de boss, grandes cartes) ; les morceaux de donjon, eux, respirent. */
-        private static boolean loops(String track) {
-            return track.startsWith("boss") || track.equals("mines") || track.equals("plaines");
-        }
-
         private static final float FADE_OUT_TICKS = 60F;
         final String track;
-        int age;
+        private int age;
         private int out = -1;
 
         Track(String track) {
             super(SoundEvent.createVariableRangeEvent(MMORPG.id(track.equals("mines") || track.equals("plaines") ? track + ".ambiance" : "dungeon." + track)), SoundSource.MUSIC, RandomSource.create());
             this.track = track;
-            this.looping = loops(track);
+            this.looping = true;
             this.delay = 0;
             this.volume = 0.0001F;
             this.relative = true;

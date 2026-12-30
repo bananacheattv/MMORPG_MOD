@@ -375,7 +375,7 @@ public class MycorhizeEntity extends DungeonBoss {
         bombNo = 0;
         nextBomb = tickCount + 30;
         setBarShield(true);
-        warn(level, "Mycorhize s'enracine ! Ramenez la spore géante contre lui avant qu'elle n'éclate !");
+        setBarHint("Mycorhize s'enracine ! Ramenez la spore géante contre lui avant qu'elle n'éclate !");
         hazard(level, DungeonHazardEntity.VISUAL, DungeonHazardEntity.MYC_FILAMENTS, position(), 10.0F, BLOOM_TICKS, 0, 0);
         immobile(BLOOM_TICKS);
     }

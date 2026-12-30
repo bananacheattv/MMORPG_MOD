@@ -615,7 +615,13 @@ final class Enigmes {
                 paint(s.pads[e.getKey()], size(), s.s[0]);
                 return true;
             });
-            step(in, now);
+            // celui qui tombe sort par le bas de la zone : on regarde toute la colonne
+            var all = new java.util.ArrayList<>(in);
+            var box = t.box();
+            for (ServerPlayer p : level.players()) if (!all.contains(p) && p.isAlive() && !p.isSpectator() && !p.getAbilities().flying
+                    && p.getX() >= box.get(0) && p.getX() < box.get(3) + 1 && p.getZ() >= box.get(2) && p.getZ() < box.get(5) + 1
+                    && p.getY() < o.getY() - 1 + num("fall", -3) && p.getY() >= box.get(1) - 30) all.add(p);
+            step(all, now);
         }
 
         void step(List<ServerPlayer> in, long now) {
@@ -854,7 +860,7 @@ final class Enigmes {
             }
             stop();
             int[] c = ints(s.x.get("speak"));
-            text(new double[]{c[0] + 0.5, c[1] + 1.6, c[2] + 0.5}, (good + 1) + " / " + num("count", 3) + "  " + Devinettes.ALL[question][0], 0xFFE6B0, 0.95F);
+            text(new double[]{c[0] + 0.5, c[1] + 2.6, c[2] + 0.5}, (good + 1) + " / " + num("count", 3) + "  " + Devinettes.ALL[question][0], 0xFFE6B0, 0.95F);
             for (int i = 0; i < 4; i++) {
                 int[] a = s.pads[i];
                 text(new double[]{a[0] + size()[0] / 2.0, a[1] + size()[1] + 0.35, a[2] + size()[2] / 2.0}, Devinettes.ALL[question][order[i]], 0xFFFFFF, 0.9F);

@@ -55,10 +55,29 @@ public final class DevDonjonChecks {
         server.halt(false);
     }
 
+    /** Chaque monstre du donjon a une vraie vie RPG : un coup lui retire bien plus qu'un point. */
+    private static void monsters(ServerLevel level, DungeonType t, net.minecraft.server.level.ServerPlayer p) {
+        List<String> keys = new ArrayList<>(t.mobs);
+        keys.add(t.elite);
+        for (String key : keys) {
+            var e = com.mmorpg.server.MobSpawner.spawnForCommand(level, key, new net.minecraft.core.BlockPos(0, 200, 0), t.level);
+            check(e instanceof net.minecraft.world.entity.LivingEntity, "apparition de " + key);
+            var mob = (net.minecraft.world.entity.LivingEntity) e;
+            var data = mob.getExistingDataOrNull(com.mmorpg.registry.ModAttachments.MOB);
+            check(data != null && data.initialized() && data.level == t.level, "donnees RPG de " + key);
+            float before = data.hp;
+            com.mmorpg.combat.RpgCombat.dealDamage(p, mob, 100, false, false);
+            float lost = before - mob.getData(com.mmorpg.registry.ModAttachments.MOB).hp;
+            check(lost > 10 && data.maxHp > 100, "degats sur " + key + " : " + lost + " / " + data.maxHp);
+            mob.discard();
+        }
+    }
+
     private static void dungeon(ServerLevel level, DungeonType t) {
         var server = level.getServer();
         Blueprint bp = Blueprint.of(t);
         var p = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Donjons"));
+        monsters(level, t, p);
         for (int diff = 0; diff < 3; diff++) {
             String pool = InstanceManager.pool(t, diff);
             long t0 = System.nanoTime();
@@ -74,6 +93,7 @@ public final class DevDonjonChecks {
                 check(level.getBlockEntity(Blueprint.at(slot.origin(), e.getAsJsonArray())) instanceof ChestBlockEntity c && !c.isEmpty(), "coffre vide en " + e);
             }
             check(bp.meta.runes.length == 3, "trois runes");
+            if (diff == 0) pits(level, t, bp, slot);
             // chaque epreuve, plusieurs tirages : la solution calculee doit toujours gagner
             for (var trial : trials) {
                 for (int n = 0; n < (diff == 0 ? DRAWS : 4); n++) {
@@ -123,6 +143,36 @@ public final class DevDonjonChecks {
             slot.owner = "";
         }
         MMORPG.LOGGER.info("[DONJONS] {} PASS", t.id);
+    }
+
+    /** Chute dans chaque vide du plan : retour au dernier sol sur (ici le depart du donjon). */
+    private static void pits(ServerLevel level, DungeonType t, Blueprint bp, InstanceData.Slot slot) {
+        final double[] to = new double[3];
+        var p = new net.neoforged.neoforge.common.util.FakePlayer(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Chute")) {
+            @Override public boolean teleportTo(ServerLevel l, double x, double y, double z, java.util.Set<net.minecraft.world.entity.Relative> rel, float yaw, float pitch, boolean reset) {
+                to[0] = x; to[1] = y; to[2] = z; return true;       // la connexion d'un faux joueur ignore les teleportations
+            }
+        };
+        BlockPos o = slot.origin(), start = Blueprint.at(o, bp.meta.spawn);
+        p.setPos(start.getX() + 0.5, start.getY(), start.getZ() + 0.5);
+        p.setOnGround(true);
+        check(!PitRescue.check(level, p, bp, o, slot.x, slot.z), "depart hors des vides");
+        int tried = 0, course = 0;
+        for (int[] r : bp.meta.pits) {
+            boolean found = false;
+            for (int x = r[0]; x <= r[2] && !found; x++) for (int z = r[1]; z <= r[3] && !found; z++) {
+                if (Course.covers(level, o.getX() + x + 0.5, o.getZ() + z + 0.5)) continue;
+                found = true;
+                to[0] = to[1] = to[2] = 0;
+                p.setPos(o.getX() + x + 0.5, o.getY() - 1 + r[4] - 3, o.getZ() + z + 0.5);
+                p.setOnGround(false);
+                check(PitRescue.check(level, p, bp, o, slot.x, slot.z), "chute non rattrapee en " + x + "," + z);
+                check(to[0] == start.getX() + 0.5 && to[1] == start.getY() && to[2] == start.getZ() + 0.5, "retour au sol sur");
+            }
+            if (found) tried++;
+            else course++;
+        }
+        MMORPG.LOGGER.info("[DONJONS] {} vides : {} testes, {} dans un parcours", t.id, tried, course);
     }
 
     private static BlockPos gate(TrialData.Trial t) {

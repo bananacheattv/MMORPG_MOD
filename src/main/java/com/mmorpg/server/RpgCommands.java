@@ -312,7 +312,7 @@ public final class RpgCommands {
                 .then(Commands.literal("pnj")
                         .then(Commands.literal("quetes_groupe")
                             .then(Commands.argument("groupe", StringArgumentType.word())
-                            .then(Commands.argument("apparence", IntegerArgumentType.integer(0, 3))
+                            .then(Commands.argument("apparence", IntegerArgumentType.integer(0, com.mmorpg.entity.NpcEntity.SKINS - 1))
                             .then(Commands.argument("nom", StringArgumentType.greedyString()).executes(c -> {
                                 String name = StringArgumentType.getString(c, "nom");
                                 int skin = IntegerArgumentType.getInteger(c, "apparence");
@@ -323,6 +323,10 @@ public final class RpgCommands {
                                 c.getSource().sendSuccess(() -> ok("PNJ « " + name + " » créé, groupe : " + group), true);
                                 return 1;
                             })))))
+                        .then(Commands.literal("perso").then(Commands.argument("id", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(java.util.stream.Stream.of("tous"),
+                                        java.util.stream.IntStream.range(0, com.mmorpg.entity.NpcEntity.QUEST_IDS.length).mapToObj(i -> com.mmorpg.entity.NpcEntity.QUEST_IDS[i])), b))
+                                .executes(RpgCommands::spawnQuestNpc)))
                         .then(Commands.literal("maitre_classes").executes(c -> {
                             // PNJ du groupe « maitre_classes » : propose les quetes d'evolution (modifiables dans /mmorpg quetes editeur)
                             String name = "Maître des classes";
@@ -443,7 +447,7 @@ public final class RpgCommands {
             d.register(Commands.literal(name).executes(c -> {
                 ServerPlayer p = c.getSource().getPlayerOrException();
                 if (!com.mmorpg.hub.HubManager.goToSpawn(p)) {
-                    c.getSource().sendFailure(Component.literal("Le Spawn d'Aeloria n'est pas encore construit (un opérateur doit utiliser /hub set)."));
+                    c.getSource().sendFailure(Component.literal("Le Spawn d'Aeloria n'est pas encore construit (un opérateur doit utiliser /spawn reconstruire)."));
                     return 0;
                 }
                 return 1;
@@ -582,6 +586,25 @@ public final class RpgCommands {
         com.mmorpg.hub.ClassTrial.end(target, true, "Essai terminé : votre personnage a été restauré.");
         c.getSource().sendSuccess(() -> ok("Essai terminé, personnage restauré."), true);
         return 1;
+    }
+
+    /** PNJ de quête prêt à poser (nom et apparence) ; « tous » les aligne devant l'opérateur. */
+    private static int spawnQuestNpc(CommandContext<CommandSourceStack> c) {
+        String id = StringArgumentType.getString(c, "id");
+        var at = BlockPos.containing(c.getSource().getPosition());
+        float yaw = c.getSource().getRotation().y + 180;
+        int count = 0;
+        for (int i = 0; i < com.mmorpg.entity.NpcEntity.QUEST_NAMES.length; i++) {
+            boolean all = id.equals("tous");
+            if (!all && !id.equals(com.mmorpg.entity.NpcEntity.QUEST_IDS[i])) continue;
+            var pos = all ? at.offset((i % 10) * 3 - 13, 0, (i / 10) * 4) : at;
+            if (DungeonBuilder.spawnNpc(c.getSource().getLevel(), pos, com.mmorpg.entity.NpcEntity.Role.QUETES, com.mmorpg.entity.NpcEntity.QUEST_NAMES[i],
+                    com.mmorpg.entity.NpcEntity.questSkin(i), all ? 180 : yaw) != null) count++;
+        }
+        int done = count;
+        if (done == 0) c.getSource().sendFailure(Component.literal("PNJ inconnu : " + id));
+        else c.getSource().sendSuccess(() -> ok(done + " PNJ de quête créé(s)"), true);
+        return done;
     }
 
     private static int spawnNpc(CommandContext<CommandSourceStack> c, com.mmorpg.entity.NpcEntity.Role role) {

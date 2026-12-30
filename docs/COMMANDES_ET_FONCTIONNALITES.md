@@ -124,7 +124,8 @@ Disponibles pour tous. Les commandes marquées *(OP)* sont détaillées en §3.
 | `boss <cle>` | Fait apparaître un boss déclaré dans mobs.json (aucun depuis la suppression des boss du 25/12/2026) |
 | `mannequin <standard\|blinde\|magique>` / `mannequin supprimer` | Pose / retire des mannequins (rayon 10) |
 | `pnj quetes <nom>` · `pnj marchand <nom>` | PNJ (`@0`…`@3` avant le nom = apparence) |
-| `pnj quetes_groupe <groupe> <0-3> <nom>` | PNJ d'un groupe de quêtes |
+| `pnj quetes_groupe <groupe> <0-30> <nom>` | PNJ d'un groupe de quêtes |
+| `pnj perso <id>` · `pnj perso tous` | un des 20 personnages de quête (selene, kael, borin, elyra, neria, maelys, orin, lysandre, erian, vael, thorgal, brenn, orion, sora, ashe, maitre_classes, master_guerrier, master_mage, master_archer, master_paladin), ou les 20 alignés |
 | `pnj maitre_classes` | Maître des classes |
 | `pnj supprimer` | Supprime les PNJ dans 4 blocs |
 | `ville <nom>` | Construit une place de ville |
@@ -282,7 +283,7 @@ Cadre commun (`MmoScreen`), onglets du menu **M** (activables par interrupteur) 
 - Jusqu'à 10 quêtes actives, suivi à l'écran, offres de quête, quêtes refusées (onglet Important).
 
 ### Économie
-- **Or** (bourse, ramassage direct même inventaire plein, drop d'objets interdit), **Marchands** (achat/vente), **Banque** (or et objets), **HDV** (annonces limitées par grade, objets livrés par courrier), **Boîte aux lettres** (message 140 car., or, 4 objets, 60 lettres), **Échange** sécurisé (8 objets + or), `/payer`, **Presse de compression**, boutique premium (crédits, grades, clés, charmes, runes, Lucky Blocks, potions).
+- **Or** (bourse, ramassage direct même inventaire plein, drop d'objets interdit), **Marchands** (achat/vente), **Banque** (or), **HDV** (annonces limitées par grade, objets livrés par courrier), **Boîte aux lettres** (message 140 car., or, 4 objets, 60 lettres), **Échange** sécurisé (8 objets + or), `/payer`, **Presse de compression**, boutique premium (crédits, grades, clés, charmes, runes, Lucky Blocks, potions).
 - Grades joueur : Aelorien, Éclaireur, Gardien, Arcaniste, Élu.
 - Caisses (vote, quête, commune, rare, épique, légendaire, mythique) et 5 Lucky Blocks (Céleste, Sylvestre, Infernal, Givre, Néant) avec tirage animé.
 
