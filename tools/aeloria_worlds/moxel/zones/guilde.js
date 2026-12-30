@@ -28,6 +28,13 @@ for (const [y0, e] of [[6, 1], [11, 2]]) {
   for (let x = a1; x <= a2; x += 4) { S(x, y0 - 2, b1, st('dark_oak', 'south', 'top')); S(x, y0 - 2, b2, st('dark_oak', 'north', 'top')); }
 }
 gable(X1, Z1 - 2, X2, Z2 + 2, 16, rmix(ROOF.slate, ROOF.slateb, 0.15), { axis: 'x', overhang: 1, gable: PL });
+// interieurs : salle commune au rez (place du maitre de guilde laissee libre), bibliotheque puis dortoirs, echelle au mur ouest
+for (const [xa, xb] of [[X1 + 1, X1 + 16], [X1 + 18, X2 - 18], [X2 - 16, X2 - 1]]) {
+  furnishRoom(xa, Z1 + 1, xb, Z2 - 1, 0, 'hall', { wood: 'dark_oak', door: [0, -37], hole: [X1 + 1, Z1 + 3] });
+  furnishRoom(xa, Z1, xb, Z2, 6, 'study', { wood: 'dark_oak', hole: [X1 + 1, Z1 + 3] });
+  furnishRoom(xa, Z1 - 1, xb, Z2 + 1, 11, xa > X1 + 1 && xb < X2 - 1 ? 'storage' : 'bedroom', { wood: 'dark_oak', hole: [X1 + 1, Z1 + 3] });
+}
+for (let y = 0; y <= 13; y++) S(X1 + 1, y, Z1 + 3, 'ladder[facing=east]');
 // pignon central (avant-corps) avec horloge et banniere
 F(-7, 0, Z2 + 3, 7, 15, Z2 + 6, STONE); F(-6, 0, Z2 + 3, 6, 14, Z2 + 5, 'air');
 archway(0, 0, Z2 + 6, 'x', 7, 7, 1, 'chiseled_stone_bricks');

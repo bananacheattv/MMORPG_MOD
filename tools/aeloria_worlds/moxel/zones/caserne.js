@@ -22,6 +22,7 @@ function barrack(x0, z0) {
   for (let z = z1; z <= z2; z += 6) for (const x of [x1, x2]) F(x, 0, z, x, 5, z, log('dark_oak'));
   for (let z = z1 + 2; z <= z2 - 2; z += 3) { S(x1 + 1, 0, z, 'red_bed[facing=east,part=foot]'); S(x1 + 2, 0, z, 'red_bed[facing=east,part=head]'); S(x2 - 1, 0, z, 'red_bed[facing=west,part=foot]'); S(x2 - 2, 0, z, 'red_bed[facing=west,part=head]'); }
   door(x0 + (x0 < 0 ? w - 1 : 0), 0, z0 + 18, 'spruce', x0 < 0 ? 'east' : 'west');
+  furnishRoom(x1 + 1, z1 + 1, x2 - 1, z2 - 1, 0, 'storage', { wood: 'spruce', door: [x0 + (x0 < 0 ? w - 2 : 1), z0 + 18] });
   gable(x1, z1, x2, z2, 6, rmix(ROOF.slate, ROOF.slateb, 0.2), { axis: 'z', overhang: 1, gable: STN });
   for (let z = z1 + 6; z <= z2 - 6; z += 12) { const cx = x0 + 7; F(cx, 6, z, cx, 13, z, 'bricks 60%, stone_bricks 40%'); S(cx, 14, z, 'campfire[lit=true]'); }
 }
@@ -42,6 +43,7 @@ F(-1, 0, -33, 1, 2, -33, 'air'); door(0, 0, -33, 'spruce', 'south');
 // armurerie (petit batiment pres du capitaine)
 F(-14, -1, -30, -6, -1, -22, 'cobblestone'); W(-14, 0, -30, -6, 4, -22, STN); F(-13, 0, -29, -7, 3, -23, 'air');
 for (let x = -13; x <= -7; x += 2) S(x, 0, -29, 'smithing_table'); S(-10, 0, -23, 'air'); door(-10, 0, -22, 'spruce', 'south');
+furnishRoom(-13, -29, -7, -23, 0, 'forge', { wood: 'spruce', door: [-10, -22] });
 gable(-14, -30, -6, -22, 5, ROOF.slate, { axis: 'x', overhang: 1, gable: STN });
 F(6, -1, -30, 14, -1, -22, 'cobblestone'); S(10, 0, -26, 'anvil[facing=north]'); S(8, 0, -26, 'blast_furnace[facing=south,lit=true]'); S(12, 0, -26, 'grindstone[face=floor,facing=north]');
 for (const [x, z] of [[6, -30], [14, -30], [6, -22], [14, -22]]) F(x, 0, z, x, 3, z, log('spruce'));

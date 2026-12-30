@@ -237,6 +237,10 @@ function tower(cx, cz, r, y1, y2, wall, o) {
   o = o || {};
   cyl(cx, cz, r, y1, y2, wall, true);
   for (let y = y1 + 6; y < y2; y += 6) disk(cx, y, cz, r - 1, o.floor || 'spruce_planks');
+  if (r >= 3) {                                        // echelle et lanterne a chaque etage
+    for (let y = y1; y < y2; y++) S(cx, y, cz - r + 1, 'ladder[facing=south]');
+    for (let y = y1 + 6; y < y2; y += 6) { S(cx, y - 1, cz, lantern(true)); if (r >= 4) { S(cx + r - 2, y + 1, cz, 'barrel[facing=up]'); S(cx - r + 2, y + 1, cz, 'chest[facing=east]'); } }
+  }
   // meurtrieres
   const slits = Math.max(4, Math.round(r * 1.6));
   for (let y = y1 + 3; y < y2 - 2; y += 6) for (let i = 0; i < slits; i++) {
@@ -375,6 +379,75 @@ function tree(x, y, z, species, size) {
 }
 function bush(x, y, z, m) { blob(x, y, z, 1.2, 0.8, 1.2, m || leaves('oak'), 0.25); }
 
+// ------------------------------------------------------------------ mobilier
+// Piece interieure (x1..x2, z1..z2 = cases libres, sol en y - 1, plafond en y + 3). type : living | bedroom | study | hall |
+// barracks | storage | chapel | forge. o.door = [x, z] de la porte (rien devant), o.hole = [x, z] de la tremie d'echelle (laissee libre).
+const WOOLS = ['red', 'blue', 'green', 'brown', 'cyan', 'purple', 'orange', 'light_gray'];
+function put(x, y, z, b) { if (isAir(x, y, z)) S(x, y, z, b); }
+function bed(x, y, z, facing, color) {                // pied en (x, z), tete vers facing
+  const [dx, dz] = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] }[facing];
+  if (!isAir(x, y, z) || !isAir(x + dx, y, z + dz)) return;
+  S(x, y, z, `${color}_bed[facing=${facing},part=foot,occupied=false]`);
+  S(x + dx, y, z + dz, `${color}_bed[facing=${facing},part=head,occupied=false]`);
+}
+function table(x, y, z, wood) { put(x, y, z, `${wood}_fence`); put(x, y + 1, z, `${wood}_pressure_plate`); }
+function rug(x1, z1, x2, z2, y, color) { for (let x = x1; x <= x2; x++) for (let z = z1; z <= z2; z++) put(x, y, z, `${color}_carpet`); }
+function furnishRoom(x1, z1, x2, z2, y, type, o) {
+  o = o || {};
+  const w = o.wood || 'spruce', W_ = x2 - x1 + 1, D = z2 - z1 + 1;
+  if (W_ < 3 || D < 3) return;
+  const h = (k) => hash(x1 * 3 + k, y, z1 * 5 - k, 61), col = WOOLS[Math.floor(h(1) * WOOLS.length)];
+  const cx = Math.floor((x1 + x2) / 2), cz = Math.floor((z1 + z2) / 2);
+  const free = (x, z) => !(o.door && Math.abs(x - o.door[0]) <= 1 && Math.abs(z - o.door[1]) <= 1) && !(o.hole && x === o.hole[0] && z === o.hole[1]) && !(o.ladder && x === x1 && z === z1);
+  const at = (x, z, b) => { if (free(x, z)) put(x, y, z, b); };
+  if (type === 'living') {
+    at(x2, z1, 'furnace[facing=south,lit=false]'); at(x2 - 1, z1, 'smoker[facing=south,lit=false]'); at(x2 - 2, z1, 'barrel[facing=up]');
+    if (W_ >= 5) at(x1 + 1, z1, 'crafting_table');
+    at(x1, z2, 'chest[facing=east]'); at(x2, z2, 'barrel[facing=up]');
+    for (let z = z1 + 1; z <= Math.min(z2 - 1, z1 + 2); z++) at(x1, z, 'bookshelf');
+    if (W_ >= 5 && D >= 5) { if (free(cx, cz)) { table(cx, y, cz, w); at(cx - 1, cz, st(w, 'west')); at(cx + 1, cz, st(w, 'east')); } }
+    else at(cx, cz, 'composter');
+    if (free(x2, cz)) at(x2, cz, 'flower_pot');
+  } else if (type === 'bedroom') {
+    bed(x2, y, z2, 'north', col); if (W_ >= 6) bed(x2 - 2, y, z2, 'north', WOOLS[(WOOLS.indexOf(col) + 3) % 8]);
+    at(x2, z2 - 2, 'chest[facing=west]'); at(x1, z2, 'barrel[facing=up]'); at(x1 + 1, z2, 'bookshelf');
+    at(x2, z1, 'crafting_table'); at(x2 - 1, z1, 'potted_red_tulip');
+    rug(cx - 1, cz - 1, cx, cz, y, col);
+  } else if (type === 'study') {
+    for (let x = x1 + 1; x <= x2; x++) at(x, z1, 'bookshelf');
+    at(x1, z2, 'lectern[facing=east,has_book=false]'); at(cx, z2, 'cartography_table'); at(x2, z2, 'chest[facing=north]');
+    bed(x2, y, cz, 'north', col);
+    rug(cx - 1, cz - 1, cx, cz, y, col);
+  } else if (type === 'barracks') {
+    for (let x = x1; x <= x2; x += 2) { bed(x, y, z2, 'north', 'red'); at(x, z2 - 2, 'chest[facing=north]'); }
+    for (let x = x1 + 1; x <= x2; x += 3) at(x, z1, 'barrel[facing=up]');
+    at(x1, z1 + 1, 'grindstone[face=floor,facing=north]'); at(x2, z1 + 1, 'smithing_table');
+  } else if (type === 'storage') {
+    for (let x = x1; x <= x2; x++) for (const z of [z1, z2]) if (h(x * 7 + z) < 0.7) at(x, z, h(x + z * 3) < 0.5 ? 'barrel[facing=up]' : 'chest[facing=' + (z === z1 ? 'south' : 'north') + ']');
+    at(cx, cz, 'hay_block[axis=y]');
+  } else if (type === 'hall') {
+    for (let x = x1 + 2; x <= x2 - 2; x++) table(x, y, cz, w);
+    for (let x = x1 + 2; x <= x2 - 2; x += 1) { at(x, cz - 1, st(w, 'south')); at(x, cz + 1, st(w, 'north')); }
+    at(x1, z1, 'barrel[facing=up]'); at(x2, z1, 'barrel[facing=up]'); at(x1, z2, 'chest[facing=east]'); at(x2, z2, 'chest[facing=west]');
+    for (let z = z1 + 2; z <= z2 - 2; z += 3) { at(x1, z, 'bookshelf'); at(x2, z, 'bookshelf'); }
+  } else if (type === 'forge') {
+    at(x1, z1, 'blast_furnace[facing=south,lit=false]'); at(x1 + 1, z1, 'anvil[facing=east]'); at(x2, z1, 'smithing_table'); at(x2 - 1, z1, 'grindstone[face=floor,facing=north]');
+    at(x1, z2, 'chest[facing=east]'); at(x2, z2, 'barrel[facing=up]'); at(cx, cz, 'lava_cauldron');
+  } else if (type === 'chapel') {
+    for (let z = z1 + 2; z <= z2 - 3; z += 2) for (let x = x1 + 1; x <= x2 - 1; x++) if (Math.abs(x - cx) > 1) at(x, z, st(w, 'south'));
+    rug(cx - 1, z1 + 1, cx + 1, z2, y, 'red');
+    for (const x of [x1, x2]) for (let z = z1 + 1; z <= z2; z += 4) at(x, z, 'candle[candles=3,lit=true]');
+  }
+  if (type === 'chapel') return;                       // la nef a deja ses lustres
+  // lumiere : lanterne pendue au plafond (chaine si le plafond est haut), sinon a une poutre d'un mur a l'autre
+  let yc = -1;
+  for (let k = 3; k <= 9; k++) if (!isAir(cx, y + k, cz)) { yc = y + k; break; }
+  if (!isAir(cx, y + 2, cz)) return;
+  if (yc < 0) { for (let x = x1; x <= x2; x++) put(x, y + 3, cz, log(w, 'x')); yc = y + 3; }
+  for (let k = yc - 1; k > y + 2; k--) S(cx, k, cz, 'iron_chain[axis=y]');
+  S(cx, y + 2, cz, lantern(true));
+}
+
 // ------------------------------------------------------------------ maison a colombages parametrable
 // Origine = coin nord-ouest du rez-de-chaussee, largeur w (x), profondeur d (z), porte au sud.
 // o : floors, roof, wall (enduit), stone (soubassement), frame (bois), jetty, chimney, dormers, axis, seed
@@ -391,6 +464,7 @@ function house(x0, z0, w, d, o) {
   for (const [cx, cz] of [[x1, z1], [x2, z1], [x1, z2], [x2, z2]]) F(cx, 0, cz, cx, fh - 1, cz, 'stone_bricks');
   // etages a colombages (encorbellement)
   let top = fh;
+  if (fl > 1 && jet && o.axis !== 'z') for (let y = fh; y < fh * (fl - 1); y++) S(x1 + 1, y, z1, `${wood_}_planks`);   // appui de l'echelle
   for (let f = 1; f < fl; f++) {
     const e = jet * f, a1 = x1 - (o.axis === 'z' ? e : 0), a2 = x2 + (o.axis === 'z' ? e : 0);
     const b1 = z1 - (o.axis === 'z' ? 0 : e), b2 = z2 + (o.axis === 'z' ? 0 : e);
@@ -429,7 +503,14 @@ function house(x0, z0, w, d, o) {
   S(dx - 1, 3, z2 + 1, st(wood_, 'north', 'top')); S(dx + 1, 3, z2 + 1, st(wood_, 'north', 'top'));
   // interieur minimal (sol, lumiere)
   F(x1 + 1, 0, z1 + 1, x2 - 1, fh - 2, z2 - 1, 'air');
-  S(x1 + 1, 0, z1 + 1, 'barrel[facing=up]'); S(x2 - 1, 0, z1 + 1, 'crafting_table');
+  // interieur meuble : rez = piece a vivre, etages = chambres, echelle dans le coin nord-ouest
+  furnishRoom(x1 + 1, z1 + 1, x2 - 1, z2 - 1, 0, 'living', { wood: wood_, door: [dx, z2], ladder: fl > 1 });
+  for (let f = 1; f < fl; f++) {
+    const e = jet * f, a1 = x1 - (o.axis === 'z' ? e : 0), a2 = x2 + (o.axis === 'z' ? e : 0);
+    const b1 = z1 - (o.axis === 'z' ? 0 : e), b2 = z2 + (o.axis === 'z' ? 0 : e);
+    furnishRoom(a1 + 1, b1 + 1, a2 - 1, b2 - 1, fh * f, f % 2 ? 'bedroom' : 'study', { wood: wood_, ladder: f < fl - 1, hole: [x1 + 1, z1 + 1] });
+  }
+  if (fl > 1) for (let y = 0; y < fh * (fl - 1); y++) S(x1 + 1, y, z1 + 1, 'ladder[facing=south]');
   // toit
   const e = jet * (fl - 1), a1 = x1 - (o.axis === 'z' ? e : 0), a2 = x2 + (o.axis === 'z' ? e : 0);
   const b1 = z1 - (o.axis === 'z' ? 0 : e), b2 = z2 + (o.axis === 'z' ? 0 : e);

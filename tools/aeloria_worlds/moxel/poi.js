@@ -46,6 +46,7 @@ function hut(cx, cz, r) {
   F(cx - 1, 0, cz + r, cx + 1, 2, cz + r, 'air'); S(cx, 3, cz + r + 1, 'skeleton_skull[rotation=0]');
   cone(cx, cz, r, 4, r + 3, { full: 'hay_block[axis=y]', stairs: 'spruce', slab: 'spruce' }, { pow: 1.1, flare: 1, tipBlock: 'spruce_fence' });
   S(cx, 0, cz, 'campfire[lit=true]');
+  if (r >= 3) { put(cx - r + 1, 0, cz, 'barrel[facing=up]'); put(cx + r - 1, 0, cz, 'hay_block[axis=y]'); put(cx, 0, cz - r + 1, 'brown_bed[facing=east,part=foot,occupied=false]'); put(cx + 1, 0, cz - r + 1, 'brown_bed[facing=east,part=head,occupied=false]'); put(cx - 1, 0, cz - r + 1, 'chest[facing=south]'); }
 }
 // maison du style de la region, porte tournee vers rot (0 = sud)
 function styledHouse(cx, cz, w, d, rot, i) {
@@ -59,7 +60,7 @@ function styledHouse(cx, cz, w, d, rot, i) {
   });
 }
 function well(cx, cz) {
-  cyl(cx, cz, 2, 0, 0, T.base); disk(cx, 0, cz, 1, 'water'); disk(cx, -1, cz, 1, 'water');
+  F(cx - 2, 0, cz - 2, cx + 2, 0, cz + 2, T.base); disk(cx, 0, cz, 1, 'water'); disk(cx, -1, cz, 1, 'water');   // margelle carree : les poteaux d'angle portent
   for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) F(cx + x, 1, cz + z, cx + x, 2, cz + z, T.frame + '_fence');
   hip(cx - 2, cz - 2, cx + 2, cz + 2, 3, roofOf(0), { overhang: 0, eaves: false });
 }
@@ -118,6 +119,7 @@ function cathedral() {           // Aetherfall
   // fleche de la croisee
   F(-4, H, -22, 4, H + 8, -14, wall); cone(0, -18, 5, H + 9, 26, ROOF.slate, { pow: 1.3, tipBlock: 'gold_block' });
   for (let z = N1 + 4; z <= N2 - 4; z += 6) hangLamp(0, H - 2, z, false);
+  furnishRoom(W1 + 1, N1 + 6, W2 - 1, N2 - 3, 0, 'chapel', { wood: 'dark_oak' });
   F(-3, 0, N1 + 2, 3, 1, N1 + 4, 'polished_andesite'); S(0, 2, N1 + 3, 'gold_block');
 }
 function keep() {                // fort central des autres villes
@@ -126,6 +128,10 @@ function keep() {                // fort central des autres villes
   F(-s, 0, -s, s, H, s, { grad: [T.base, T.wall], y0: 0, y1: 6 }); F(-s + 1, 0, -s + 1, s - 1, H - 1, s - 1, 'air');
   for (let y = 6; y < H; y += 6) { F(-s + 1, y, -s + 1, s - 1, y, s - 1, 'spruce_planks'); for (let k = -s + 3; k <= s - 3; k += 4) for (const [x, z, f] of [[k, s, 'south'], [k, -s, 'north'], [s, k, 'east'], [-s, k, 'west']]) archWindow(x, y + 2, z, f, 1, 3, T.glass); }
   archway(0, 0, s, 'x', 5, 7, 1, T.base);
+  // interieurs : grande salle, chambrees, reserve, appartements ; echelle le long du mur ouest
+  const rooms = ['hall', 'barracks', 'storage', 'bedroom', 'study'];
+  for (let y = 0, k = 0; y < H - 1; y += 6, k++) furnishRoom(-s + 1, -s + 1, s - 1, s - 1, y + (y ? 1 : 0), rooms[k % rooms.length], { wood: T.frame, door: [0, s], hole: [-s + 1, -s + 2] });
+  for (let y = 0; y < H - 1; y++) S(-s + 1, y, -s + 2, 'ladder[facing=east]');
   for (const [x, z] of [[-s, -s], [s, -s], [-s, s], [s, s]]) tower(x, z, 4, 0, H + 6, T.wall, { spire: 12, roof: roofOf(0), band: T.base, bandStep: 8 });
   hip(-s, -s, s, s, H + 1, roofOf(0), { overhang: 1 });
   for (const f of ['south', 'north']) { banners(-3, H - 4, f === 'south' ? s + 1 : -s - 1, f); banners(3, H - 4, f === 'south' ? s + 1 : -s - 1, f); }
@@ -149,6 +155,8 @@ function goblinHall() {          // Goblin Hold : grande halle sur pilotis + tot
   gable(-14, -10, 14, 10, 10, { full: 'hay_block[axis=y]', stairs: 'spruce', slab: 'spruce' }, { axis: 'x', overhang: 2, gable: 'spruce_planks' });
   for (const x of [-18, 18]) { F(x, 0, 14, x, 12, 14, 'stripped_dark_oak_log[axis=y]'); for (const y of [4, 8, 12]) S(x, y + 1, 14, ['carved_pumpkin[facing=south]', 'skeleton_skull[rotation=0]', 'jack_o_lantern[facing=south]'][y / 4 - 1]); }
   for (const [x, z] of [[-8, 16], [8, 16]]) S(x, 0, z, 'campfire[lit=true]');
+  furnishRoom(-13, -9, 13, 9, 5, 'hall', { wood: 'spruce', door: [0, 10] });
+  for (const x of [-10, 10]) { S(x, 5, 0, 'campfire[lit=true]'); }
 }
 
 // ------------------------------------------------------------------ ville
@@ -158,23 +166,25 @@ function town() {
   // rues : croix principale, rues paralleles est-ouest
   for (let x = -rw; x <= rw; x++) for (let w = -3; w <= 3; w++) { P(x, -1, w, T.street); P(w, -1, x, T.street); }
   const lanes = [];
-  for (let z = -rw + 14; z <= rw - 10; z += 24) if (Math.abs(z) > 14) lanes.push(z);
+  for (let z = -rw + 16; z <= rw - 12; z += 30) if (Math.abs(z) > 16) lanes.push(z);   // 30 : deux rangees dos a dos sans chevauchement
   for (const z of lanes) { const half = Math.floor(Math.sqrt(Math.max(0, rw * rw - z * z))) - 4; for (let x = -half; x <= half; x++) for (let w = -1; w <= 1; w++) P(x, -1, z + w, T.street); }
   // place centrale
   disk(0, -1, 0, 26, T.street); disk(0, -1, 0, 27, T.base, 26);
   townWall(rw, REGION === 'GOBLIN' ? 7 : 9);
   // monument
-  if (KEY === 'aetherfall') cathedral(); else if (REGION === 'GOBLIN') goblinHall(); else keep();
-  for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; light(Math.round(Math.cos(a) * 22), 0, Math.round(Math.sin(a) * 22)); }
+  if (KEY === 'aetherfall') frame(0, -16, 0, cathedral);   // facade sur la place : l'arrivee (0, 0) est devant le portail
+  else if (REGION === 'GOBLIN') goblinHall(); else keep();
+  for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2, x = Math.round(Math.cos(a) * 22), z = Math.round(Math.sin(a) * 22); if (isAir(x, 0, z) && isAir(x, 2, z)) light(x, 0, z); }
   // maisons : au nord de chaque rue (porte au sud) et au sud (porte au nord)
   let i = 0;
   for (const z of lanes) for (const side of [-1, 1]) {
     const half = Math.floor(Math.sqrt(Math.max(0, rw * rw - (z + side * 8) * (z + side * 8)))) - 8;
     let x = -half;
     while (x < half - 6) {
-      const w = 7 + Math.floor(sh(x, z * side) * 5), d = 7 + Math.floor(sh(x + 1, z * side) * 3);
+      const w = 7 + Math.floor(sh(x, z * side) * 5), d = 7 + Math.floor(sh(x + 1, z * side) * 2);
       const cx = x + Math.floor(w / 2), cz = z + side * (Math.floor(d / 2) + 3);
-      const clear = Math.abs(cx) > w / 2 + 5 && Math.hypot(cx, cz) > 34 && Math.hypot(cx, cz) < rw - 10;
+      const clear = Math.abs(cx) > w / 2 + 5 && Math.hypot(cx, cz) > 34 && Math.hypot(cx, cz) < rw - 10
+        && !(KEY === 'aetherfall' && Math.abs(cx) < 27 + w / 2 && cz > -60 - d && cz < 14);   // pas de maison contre la cathedrale
       if (clear) { if (sh(cx, cz + 5) < 0.12) planter(cx, cz); else styledHouse(cx, cz, w, d, side < 0 ? 0 : 2, i++); }
       x += w + 3;
     }
@@ -199,7 +209,7 @@ function village() {
   }
   // champs et palissade
   for (let k = 0; k < 3; k++) {
-    const a = sh(k, 9) * Math.PI * 2, cx = Math.round(Math.cos(a) * RAD * 0.82), cz = Math.round(Math.sin(a) * RAD * 0.82);
+    const a = (k * 2 + 0.5) / n * Math.PI * 2 + 0.15, cx = Math.round(Math.cos(a) * RAD * 0.8), cz = Math.round(Math.sin(a) * RAD * 0.8);   // entre deux maisons
     if (REGION === 'START' || REGION === 'GOBLIN' || REGION === 'FROST' || REGION === 'ACID') for (let x = -5; x <= 5; x++) for (let z = -4; z <= 4; z++) {
       if (Math.abs(x) === 5 || Math.abs(z) === 4) { S(cx + x, 0, cz + z, T.frame + '_fence'); continue; }
       if (z === 0) { S(cx + x, -1, cz + z, 'water'); continue; }
@@ -238,6 +248,8 @@ function dungeon() {
   F(-2, HY + 4, 7, 2, HY + 6, 8, 'air'); F(-2, HY, 8, 2, HY + 4, 8, 'air');
   for (let z = 12; z <= 26; z += 7) for (const x of [-6, 6]) { F(x, HY, z, x, HY + 7, z, T.base); S(x, HY + 3, z + (x < 0 ? 0 : 0), 'air'); hangLamp(x === -6 ? -3 : 3, HY + 7, z, T.lamp); }
   F(-3, HY, 27, 3, HY + 1, 29, T.base); S(0, HY + 2, 28, 'chest[facing=south]');
+  furnishRoom(-9, 10, 9, 26, HY, 'storage', { wood: T.frame });
+  for (const [x, z] of [[-9, 9], [9, 9], [-9, 29], [9, 29], [-9, 19], [9, 19]]) { put(x, HY + 7, z, 'cobweb'); put(x, HY + 6, z, 'cobweb'); }
   for (const x of [-2, 2]) brazier(x, 2, s + 2);
   banners(-4, 8, s, 'south'); banners(4, 8, s, 'south');
 }

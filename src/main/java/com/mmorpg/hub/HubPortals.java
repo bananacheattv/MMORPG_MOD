@@ -110,7 +110,7 @@ public final class HubPortals {
             ServerLevel level = p.level();
             boolean inHub = hub.exists() && level.dimension().equals(hub.dimension());
             boolean inSpawn = spawn.exists() && level.dimension().equals(SpawnBuilder.DIM);
-            if (inSpawn && com.mmorpg.config.ConfigManager.spawn().manualBuild) continue;
+            if (inSpawn && SpawnBuilder.manual(server)) continue;
             if (!inHub && !inSpawn) continue;
             BlockPos home = inHub ? hub.originAt(p.getX()) : null;          // chaque copie du hub (Hub 2, 3...) a son propre portail
             AABB gate = inHub ? hubGate(home) : spawnGate(spawn.origin());

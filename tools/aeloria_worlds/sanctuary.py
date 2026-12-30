@@ -1,6 +1,8 @@
 """Phase 4 : Aeloria Sanctuary, spawn principal (500 x 500, X/Z -250..249), monde independant.
 
-python sanctuary.py DOSSIER_MONDE   ecrit les 4 fichiers de region (r.-1.-1, r.0.-1, r.-1.0, r.0.0) du monde.
+python sanctuary.py DOSSIER_MONDE   ecrit les 4 fichiers de region (r.-1.-1, r.0.-1, r.-1.0, r.0.0) dans la dimension
+mmorpg:spawn (celle ou /spawn et les portails envoient les joueurs) et le SpawnData du mod (layout PREBUILT : pas de marche
+automatique, arrivee devant la grande place). --overworld : ancienne sortie dans minecraft:overworld (tests).
 Implantation : plan.SANCTUARY (une seule source). Terrain ici (numpy) ; chaque quartier est un script Moxel
 (moxel/zones/<zone>.js, apercu dans le schema Moxel « aeloria_sanctuary ») execute par node et estampille (gen/moxel.py).
 """
@@ -17,7 +19,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan  # noqa: E402
-from gen import connect, moxel, states, vegetation  # noqa: E402
+from gen import connect, gravity, moxel, states, vegetation  # noqa: E402
 from gen.canvas import Canvas, Y0, H  # noqa: E402
 from gen.noise import fbm, rand01, ridged  # noqa: E402
 from gen.shapes import lantern, pick, wall_post  # noqa: E402
@@ -238,15 +240,34 @@ def build_tile(x0, z0, pal):
         x, z, y = x0 + int(lx), z0 + int(lz), int(h[lz, lx]) + 1
         if c.is_air(x, y, z) and c.get(x, y - 1, z).startswith("minecraft:grass_block"):
             c.set(x, y, z, "minecraft:short_grass" if r[lz, lx] < 0.72 else vegetation.FLOWERS[int(r[lz, lx] * 1e4) % 7])
+    gravity.settle(c)
     connect.fix(c)
     return c, n_blocks
 
 
-def main(world):
+ARRIVAL = (0.5, G + 1, 40.5, 180.0)          # x, y, z, lacet (180 = regard vers le nord, le chateau)
+
+
+def write_spawn_data(world):
+    """SpawnData du mod (overworld/data/mmorpg/spawn.dat) : spawn fourni tout fait (SpawnBuilder.PREBUILT)."""
+    import nbtlib
+    from nbtlib import Compound, Double, Float, Int, IntArray, List
+    d = os.path.join(world, "dimensions", "minecraft", "overworld", "data", "mmorpg")
+    os.makedirs(d, exist_ok=True)
+    x, y, z, yaw = ARRIVAL
+    data = Compound({"origin": IntArray([0, int(y), 40]), "layout": Int(2 ** 31 - 1),
+                     "arrival": List[Double]([Double(x), Double(y), Double(z)]), "yaw": Float(yaw), "pitch": Float(0.0)})
+    nbtlib.File(Compound({"data": data, "DataVersion": Int(5023)})).save(os.path.join(d, "spawn.dat"), gzipped=True)
+
+
+def main(world, overworld=False):
     t0 = time.time()
     from anvil import Palette
     pal = Palette()
-    region_dir = os.path.join(world, "dimensions", "minecraft", "overworld", "region")
+    dim = ("minecraft", "overworld") if overworld else ("mmorpg", "spawn")
+    region_dir = os.path.join(world, "dimensions", *dim, "region")
+    if not overworld:
+        write_spawn_data(world)
     os.makedirs(region_dir, exist_ok=True)
     total = 0
     for x0 in (-512, 0):
@@ -268,4 +289,4 @@ def main(world):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--overworld" in sys.argv[2:])

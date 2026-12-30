@@ -245,12 +245,13 @@ public final class HubManager {
         if (CinematicManager.isLocked(p)) return true;
         if (ClassTrial.active(p)) ClassTrial.end(p, false, null);
         p.stopRiding();
-        Vec3 at = com.mmorpg.config.ConfigManager.spawn().manualBuild ? spawn.arrival()
+        boolean manual = SpawnBuilder.manual(p.level().getServer());
+        Vec3 at = manual ? spawn.arrival()
                 : HubLayout.center(spawn.origin(), new int[]{HubMarket.CX + 31, 0, 0});
         com.mmorpg.server.LoadingShield.grant(p);
         p.teleportTo(level, at.x, at.y, at.z, Set.of(), spawn.yaw(), spawn.pitch(), true);
         p.resetFallDistance();
-        if (com.mmorpg.config.ConfigManager.spawn().manualBuild && isOperator(p) && p.isCreative()) {
+        if (manual && isOperator(p) && p.isCreative()) {
             p.getAbilities().flying=true;p.onUpdateAbilities();
         }
         p.sendOverlayMessage(Component.literal("Spawn d'Aeloria").withColor(0xFFD060));

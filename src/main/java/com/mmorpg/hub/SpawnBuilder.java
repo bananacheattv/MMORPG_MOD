@@ -29,6 +29,16 @@ public final class SpawnBuilder {
                 o.getX() + HubMarket.CX + SpawnCity.R + 14, o.getY() + 110, o.getZ() + SpawnCity.R + 14);
     }
 
+    /** Layout d'un spawn deja construit hors du jeu (monde fourni, ex. Aeloria Sanctuary genere par tools/aeloria_worlds) : traite comme manuel. */
+    public static final int PREBUILT = Integer.MAX_VALUE;
+
+    /** Spawn pose a la main ou fourni tout fait : jamais de construction automatique, arrivee = SpawnData.arrival(). */
+    public static boolean manual(MinecraftServer server) {
+        if (com.mmorpg.config.ConfigManager.spawn().manualBuild) return true;
+        SpawnData data = SpawnData.get(server);
+        return data.exists() && data.layout() == PREBUILT;
+    }
+
     /** Construit le spawn s'il manque ou s'il date d'un ancien plan. @return vrai si une construction a eu lieu */
     public static boolean ensure(MinecraftServer server) {
         SpawnData data = SpawnData.get(server);
@@ -55,7 +65,7 @@ public final class SpawnBuilder {
     }
 
     public static BlockPos build(ServerLevel level, BlockPos feet) {
-        if (com.mmorpg.config.ConfigManager.spawn().manualBuild) return feet;
+        if (manual(level.getServer())) return feet;
         HubCtx c = new HubCtx(level, feet.immutable());
         boolean npcs = com.mmorpg.config.ConfigManager.spawn().autoNpcs;
         var market = HubMarket.marketNpcIds();

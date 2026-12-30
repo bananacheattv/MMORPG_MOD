@@ -323,18 +323,4 @@ def scatter(c, T, h, w, forbid, seed=91):
         if c.is_air(x, y, z):
             c.set(x, y - 1, z, "minecraft:amethyst_block")
             c.set(x, y, z, "minecraft:amethyst_cluster[facing=up,waterlogged=false]")
-    # ilots flottants : grille de 96 blocs, un ilot par case avec une probabilite
-    gx0, gz0 = c.x0 // 96 - 1, c.z0 // 96 - 1
-    for gx in range(gx0, gx0 + c.n // 96 + 3):
-        for gz in range(gz0, gz0 + c.n // 96 + 3):
-            rng = _rng(gx, gz, 15)
-            if rng.random() > 0.55:
-                continue
-            ix, iz = gx * 96 + rng.randint(10, 86), gz * 96 + rng.randint(10, 86)
-            lx, lz = ix - c.x0, iz - c.z0
-            # region evaluee sur la colonne si elle est dans la tuile, sinon via la tuile voisine (meme bruit)
-            from gen.terrain import warped_index
-            if warped_index(np.array([[float(ix)]]), np.array([[float(iz)]]))[0, 0] != KEYS.index("VOID"):
-                continue
-            base = 66 + 26 + rng.randint(20, 60)
-            floating_island(c, ix, base, iz, rng)
+    # (plus d'ilots flottants : l'utilisateur ne veut aucun bloc qui vole, 27/12)
