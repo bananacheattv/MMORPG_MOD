@@ -2289,5 +2289,11 @@
   "subtitles.mmorpg.encensier.benit": "L’Encensier bénit les morts",
   "subtitles.mmorpg.encensier.cri": "L’Encensier gémit",
   "subtitles.mmorpg.encensier.mort": "L’encensoir tombe et s’éteint",
-  "subtitles.mmorpg.encensier.ambiance": "La chaîne de l’encensoir tinte"
+  "subtitles.mmorpg.encensier.ambiance": "La chaîne de l’encensoir tinte",
+  "block.mmorpg.deco_enseigne_cle": "Enseigne : clé",
+  "block.mmorpg.deco_enseigne_forge": "Enseigne : enclume et marteau",
+  "block.mmorpg.deco_enseigne_etable": "Enseigne : cheval",
+  "block.mmorpg.deco_enseigne_banque": "Enseigne : pièces d’or",
+  "block.mmorpg.deco_enseigne_poste": "Enseigne : lettre ailée",
+  "block.mmorpg.deco_enseigne_auberge": "Enseigne : chope"
 }

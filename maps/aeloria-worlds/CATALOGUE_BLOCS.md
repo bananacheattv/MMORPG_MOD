@@ -68,6 +68,12 @@ Total : 224 blocs.
 | Décor monumental | `mmorpg:deco_colonne_ornee` | Colonne ornée | 0 | Intérieurs, villes |
 | Décor monumental | `mmorpg:deco_cristal_flottant` | Cristal flottant | 15 | Sanctuary, The Void, portails |
 | Décor monumental | `mmorpg:deco_enclume_geante` | Enclume géante | 0 | Forteresses, Goblin Hold, Ignis |
+| Enseigne 3D | `mmorpg:deco_enseigne_cle` | Enseigne : clé | 12 | Spawn : cercle des caisses à clés |
+| Enseigne 3D | `mmorpg:deco_enseigne_forge` | Enseigne : enclume et marteau | 10 | Spawn : forge |
+| Enseigne 3D | `mmorpg:deco_enseigne_etable` | Enseigne : cheval | 8 | Spawn : étable |
+| Enseigne 3D | `mmorpg:deco_enseigne_banque` | Enseigne : pièces d’or | 10 | Spawn : banque |
+| Enseigne 3D | `mmorpg:deco_enseigne_poste` | Enseigne : lettre ailée | 8 | Spawn : poste |
+| Enseigne 3D | `mmorpg:deco_enseigne_auberge` | Enseigne : chope | 8 | Spawn : auberge |
 | Décor monumental | `mmorpg:deco_etal_marche` | Étal de marché | 0 | Quartier marchand, villages |
 | Décor monumental | `mmorpg:deco_etendard` | Étendard de la citadelle | 0 | Quartier marchand, villages |
 | Décor monumental | `mmorpg:deco_fontaine` | Fontaine de la citadelle | 6 | Sanctuary (jardins), villes |
