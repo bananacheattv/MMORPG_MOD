@@ -7,7 +7,7 @@ const VOID = 0, AIR = 1;
 let GX0, GY0, GZ0, GW, GH, GD, GA, GR, GF;          // bornes, blocs, region, drapeaux
 let PAL = [], PIDX = {};
 const REG = [null];                                  // region (salle) de chaque cellule creusee
-const META = { rooms: [], trials: [], chests: [], seals: [] };
+const META = { rooms: [], trials: [], chests: [], seals: [], pits: [] };
 let STYLE = { main: 'stone_bricks', stair: 'stone_brick' };       // palette courante (remplacee par chaque donjon)
 const FL_RECESS = 1, FL_KEEP = 2, FL_OPEN = 4;
 function pid(b) { let i = PIDX[b]; if (i === undefined) { i = PAL.length; PAL.push(b); PIDX[b] = i; } return i; }
@@ -121,6 +121,13 @@ function pit(x1, z1, x2, z2, floorY, bottom, fill, deep, o) {
   for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) for (let z = Math.min(z1, z2); z <= Math.max(z1, z2); z++) {
     if (o && o.where && !o.where(x, z)) continue;
     for (let y = bottom + 1; y <= floorY; y++) { dig(x, y, z, r.n); }
+  }
+  // emprise du vide (bandes en z, une par colonne x si le contour est libre) : en jeu, qui y tombe est ramene au bord
+  if (!(o && o.where)) META.pits.push([Math.min(x1, x2), Math.min(z1, z2), Math.max(x1, x2), Math.max(z1, z2), floorY, bottom]);
+  else for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) for (let z = Math.min(z1, z2), a = null; z <= Math.max(z1, z2) + 1; z++) {
+    const in_ = z <= Math.max(z1, z2) && o.where(x, z);
+    if (in_ && a === null) a = z;
+    if (!in_ && a !== null) { META.pits.push([x, a, x, z - 1, floorY, bottom]); a = null; }
   }
   r.after = () => {
     for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) for (let z = Math.min(z1, z2); z <= Math.max(z1, z2); z++) {
