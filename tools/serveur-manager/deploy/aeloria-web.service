@@ -1,0 +1,16 @@
+# Sur la machine du panel : /etc/systemd/system/aeloria-web.service
+[Unit]
+Description=Aeloria Panel - interface web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=panel
+WorkingDirectory=/opt/aeloria-panel
+ExecStart=/usr/bin/node web.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

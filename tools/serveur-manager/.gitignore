@@ -3,3 +3,4 @@ data/
 servers/
 node_modules/
 *.jar
+web.json

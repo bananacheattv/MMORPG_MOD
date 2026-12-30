@@ -8,13 +8,13 @@ const net = require('net');
 const crypto = require('crypto');
 const zlib = require('zlib');
 const { spawn, execFile, exec } = require('child_process');
+const { createAuth } = require('./auth');
+const { httpError, readBody, send, securityHeaders, serveStatic, sendError } = require('./http-util');
 
 const ROOT = __dirname;
 const DATA = path.join(ROOT, 'data');
 const LOGS = path.join(DATA, 'logs');
 const CONFIG_FILE = path.join(ROOT, 'config.json');
-const AUTH_FILE = path.join(DATA, 'auth.json');
-const SESSIONS_FILE = path.join(DATA, 'sessions.json');
 const STATE_FILE = path.join(DATA, 'state.json');
 const PLAYERS_FILE = path.join(DATA, 'players.json');
 fs.mkdirSync(LOGS, { recursive: true });
@@ -49,6 +49,13 @@ if (!config) { config = DEFAULT_CONFIG; writeJson(CONFIG_FILE, config); }
 config.panel = Object.assign({}, DEFAULT_CONFIG.panel, config.panel);
 config.panel.schedule = Object.assign({}, DEFAULT_CONFIG.panel.schedule, config.panel.schedule);
 config.panel.security = Object.assign({}, DEFAULT_CONFIG.panel.security, config.panel.security);
+
+// Mode agent : pas d'interface ni de mot de passe, seul web.js (avec le jeton) peut appeler l'API.
+const AGENT = config.panel.mode === 'agent';
+const AGENT_TOKEN = process.env.AELORIA_AGENT_TOKEN || config.panel.agentToken || '';
+if (AGENT && AGENT_TOKEN.length < 32) { console.error('[panel] Mode agent : agentToken manquant ou trop court (32 caractères minimum).'); process.exit(1); }
+const sha256 = (v) => crypto.createHash('sha256').update(v).digest();
+const hasAgentToken = (req) => crypto.timingSafeEqual(sha256(req.headers.authorization || ''), sha256('Bearer ' + AGENT_TOKEN));
 
 const resolveDir = (d) => path.resolve(ROOT, d || '.');
 
@@ -116,8 +123,6 @@ for (const [i, c] of config.services.entries()) {
 
 const ordered = () => [...services.values()].sort((a, b) => a.cfg.order - b.cfg.order);
 const get = (id) => { const s = services.get(id); if (!s) throw httpError(404, 'Service inconnu'); return s; };
-
-function httpError(code, msg) { const e = new Error(msg); e.code = code; return e; }
 
 function tokenize(line) {
   const out = []; const re = /"([^"]*)"|'([^']*)'|(\S+)/g; let m;
@@ -428,38 +433,7 @@ function snapshot() {
 }
 
 /* ---------------------------------------------------------------------- auth */
-const hashPw = (pw, salt) => crypto.scryptSync(pw, salt, 64).toString('hex');
-let auth = readJson(AUTH_FILE, null);
-let sessions = readJson(SESSIONS_FILE, {});
-const SESSION_TTL = 7 * 24 * 3600 * 1000;
-const saveSessions = () => writeJson(SESSIONS_FILE, sessions);
-const failures = new Map(); // ip -> {n, until}
-
-function cookieOf(req) {
-  const m = /(?:^|;\s*)ap_session=([a-f0-9]{64})/.exec(req.headers.cookie || '');
-  return m ? m[1] : null;
-}
-function isAuthed(req) {
-  const tok = cookieOf(req); const s = tok && sessions[tok];
-  if (!s) return false;
-  if (Date.now() > s.exp) { delete sessions[tok]; saveSessions(); return false; }
-  return true;
-}
-function newSession(res) {
-  const tok = crypto.randomBytes(32).toString('hex');
-  sessions[tok] = { exp: Date.now() + SESSION_TTL }; saveSessions();
-  res.setHeader('Set-Cookie', `ap_session=${tok}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL / 1000}`);
-}
-function checkPassword(pw) {
-  if (!auth) return false;
-  const a = Buffer.from(hashPw(String(pw), auth.salt)); const b = Buffer.from(auth.hash);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
-function setPassword(pw) {
-  if (typeof pw !== 'string' || pw.length < 8) throw httpError(400, 'Mot de passe : 8 caractères minimum');
-  const salt = crypto.randomBytes(16).toString('hex');
-  auth = { salt, hash: hashPw(pw, salt) }; writeJson(AUTH_FILE, auth);
-}
+const auth = createAuth(DATA, { httpError, send, readBody });
 
 /* ------------------------------------------------------------------ fichiers */
 const TEXT_EXT = /\.(properties|ya?ml|json|toml|txt|conf|cfg|ini|cnf|secret|bat|sh|md|mcmeta|json5|xml)$/i;
@@ -786,50 +760,14 @@ async function installMod(restart) {
 }
 const fmtMb = (b) => (b / 1048576).toFixed(1) + ' Mo';
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 const PUBLIC = path.join(ROOT, 'public');
-
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    let n = 0; const chunks = [];
-    req.on('data', (c) => { n += c.length; if (n > 3e6) { reject(httpError(413, 'Corps trop gros')); req.destroy(); } else chunks.push(c); });
-    req.on('end', () => { try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); } catch { reject(httpError(400, 'JSON invalide')); } });
-    req.on('error', reject);
-  });
-}
-const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); };
 
 async function api(req, res, url) {
   const p = url.pathname; const m = req.method;
-  const ip = req.socket.remoteAddress;
 
-  if (p === '/api/state' && m === 'GET') return send(res, 200, { setup: !auth, authed: isAuthed(req) });
-  if (p === '/api/setup' && m === 'POST') {
-    if (auth) throw httpError(403, 'Déjà configuré');
-    const b = await readBody(req); setPassword(b.password); newSession(res); return send(res, 200, { ok: true });
-  }
-  if (p === '/api/login' && m === 'POST') {
-    const f = failures.get(ip);
-    if (f && f.until > Date.now()) throw httpError(429, 'Trop d\'essais, réessaie dans quelques secondes');
-    const b = await readBody(req);
-    if (!checkPassword(b.password)) {
-      const n = (f ? f.n : 0) + 1; failures.set(ip, { n, until: Date.now() + Math.min(60000, 1000 * 2 ** n) });
-      throw httpError(401, 'Mot de passe incorrect');
-    }
-    failures.delete(ip); newSession(res); return send(res, 200, { ok: true });
-  }
-  if (!isAuthed(req)) throw httpError(401, 'Non connecté');
-  if (m !== 'GET' && !/^application\/json/.test(req.headers['content-type'] || '')) throw httpError(415, 'JSON requis');
-
-  if (p === '/api/logout' && m === 'POST') {
-    const t = cookieOf(req); delete sessions[t]; saveSessions();
-    res.setHeader('Set-Cookie', 'ap_session=; Max-Age=0; Path=/'); return send(res, 200, { ok: true });
-  }
-  if (p === '/api/password' && m === 'POST') {
-    const b = await readBody(req);
-    if (!checkPassword(b.current)) throw httpError(403, 'Mot de passe actuel incorrect');
-    setPassword(b.next); sessions = {}; newSession(res); return send(res, 200, { ok: true });
-  }
+  if (AGENT) {
+    if (!hasAgentToken(req)) throw httpError(401, 'Jeton invalide');
+  } else if (await auth.handle(req, res, p)) return;
   if (p === '/api/stream') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
     res.write(`event: status\ndata: ${JSON.stringify(snapshot())}\n\n`);
@@ -859,7 +797,7 @@ async function api(req, res, url) {
   }
 
   if (p === '/api/config') {
-    if (m === 'GET') return send(res, 200, { services: config.services, panel: Object.assign({}, config.panel, { modUpdate: undefined }), root: ROOT });
+    if (m === 'GET') return send(res, 200, { services: config.services, panel: Object.assign({}, config.panel, { modUpdate: undefined, agentToken: undefined }), root: ROOT });
     if (m === 'PUT') {
       const b = await readBody(req);
       if (!Array.isArray(b.services)) throw httpError(400, 'services manquant');
@@ -967,21 +905,12 @@ async function api(req, res, url) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:");
+  securityHeaders(res);
   try {
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
-    let rel = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
-    const file = path.join(PUBLIC, path.normalize(rel));
-    if (!file.startsWith(PUBLIC + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end('404'); }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-    fs.createReadStream(file).pipe(res);
-  } catch (e) {
-    if (res.headersSent) return res.end();
-    send(res, e.code >= 400 && e.code < 600 ? e.code : 500, { error: e.message });
-    if (!(e.code >= 400 && e.code < 600)) console.error('[http]', e);
-  }
+    if (AGENT) { res.writeHead(404); return res.end('404'); }
+    serveStatic(PUBLIC, url, res);
+  } catch (e) { sendError(res, e); }
 });
 
 server.on('error', (e) => { console.error('[panel] Erreur serveur HTTP :', e.message); if (e.code === 'EADDRINUSE') process.exit(1); });

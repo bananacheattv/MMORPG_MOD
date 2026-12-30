@@ -7,8 +7,11 @@ Panel web (Node.js >= 18, aucun `npm install`) pour gérer le réseau Aeloria : 
 2. Copier `config.example.json` en `config.json` et adapter dossiers, commandes et ports. Ne jamais committer `config.json`, `data/` ni `servers/`.
 3. Lancer `start.bat` (relance le panel s'il plante), ouvrir http://127.0.0.1:8090 et choisir le mot de passe admin à la première visite.
 
+## Panel et serveurs sur deux machines
+`server.js` en mode agent sur la machine des serveurs, `web.js` sur celle du panel : voir [deploy/INSTALL.md](deploy/INSTALL.md). Sans `"mode": "agent"`, le panel fonctionne comme avant, sur une seule machine.
+
 ## Mise à jour du panel
-Si le panel est déjà installé : **ne remplacer que `server.js` et le dossier `public/`**. Ne pas écraser `config.json` ni `data/` (mot de passe, état, sessions). Fermer `start.bat`, copier les deux, relancer `start.bat`.
+Si le panel est déjà installé : **ne remplacer que `server.js`, `auth.js`, `http-util.js` et le dossier `public/`**. Ne pas écraser `config.json` ni `data/` (mot de passe, état, sessions). Fermer `start.bat`, copier le tout, relancer `start.bat`.
 
 ## Mise à jour du mod (page « Mise à jour du mod »)
 - Télécharge le jar de la release `latest` de `bananacheattv/MMORPG_MOD`, vérifie taille, format et SHA-256.

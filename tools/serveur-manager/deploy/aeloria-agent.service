@@ -1,0 +1,18 @@
+# Sur la machine des serveurs Minecraft : /etc/systemd/system/aeloria-agent.service
+[Unit]
+Description=Aeloria Panel - agent (lance et surveille les serveurs)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=minecraft
+WorkingDirectory=/opt/minecraft/panel
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+# SIGTERM à l'agent seul : il arrête lui-même les serveurs proprement, un par un.
+KillMode=mixed
+TimeoutStopSec=420
+
+[Install]
+WantedBy=multi-user.target

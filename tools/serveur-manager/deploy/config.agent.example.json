@@ -1,0 +1,100 @@
+{
+  "panel": {
+    "mode": "agent",
+    "host": "0.0.0.0",
+    "port": 8090,
+    "agentToken": "",
+    "resumeOnBoot": true,
+    "schedule": {
+      "enabled": true,
+      "time": "05:00",
+      "warnMinutes": [
+        5,
+        1
+      ]
+    },
+    "security": {
+      "keywords": []
+    },
+    "modUpdate": {
+      "targets": [
+        "spawn",
+        "openworld",
+        "donjons",
+        "mine"
+      ]
+    }
+  },
+  "services": [
+    {
+      "id": "proxy",
+      "name": "Proxy (Velocity)",
+      "type": "proxy",
+      "order": 1,
+      "dir": "/opt/minecraft/velocity",
+      "command": "java -Xms256M -Xmx512M -jar velocity.jar",
+      "port": 25565,
+      "stopCommand": "end",
+      "stopExec": "",
+      "stopTimeout": 30,
+      "autoRestart": true,
+      "dailyRestart": false
+    },
+    {
+      "id": "spawn",
+      "name": "Spawn",
+      "type": "game",
+      "order": 2,
+      "dir": "/opt/minecraft/spawn",
+      "command": "java @user_jvm_args.txt @libraries/net/neoforged/neoforge/26.3.0.39-beta/unix_args.txt nogui",
+      "port": 25570,
+      "stopCommand": "stop",
+      "stopExec": "",
+      "stopTimeout": 90,
+      "autoRestart": true,
+      "dailyRestart": false
+    },
+    {
+      "id": "openworld",
+      "name": "Monde ouvert",
+      "type": "game",
+      "order": 3,
+      "dir": "/opt/minecraft/openworld",
+      "command": "java @user_jvm_args.txt @libraries/net/neoforged/neoforge/26.3.0.39-beta/unix_args.txt nogui",
+      "port": 25576,
+      "stopCommand": "stop",
+      "stopExec": "",
+      "stopTimeout": 90,
+      "autoRestart": true,
+      "dailyRestart": false
+    },
+    {
+      "id": "donjons",
+      "name": "Donjons",
+      "type": "game",
+      "order": 4,
+      "dir": "/opt/minecraft/donjons",
+      "command": "java @user_jvm_args.txt @libraries/net/neoforged/neoforge/26.3.0.39-beta/unix_args.txt nogui",
+      "port": 25574,
+      "stopCommand": "stop",
+      "stopExec": "",
+      "stopTimeout": 60,
+      "autoRestart": true,
+      "dailyRestart": false
+    },
+    {
+      "id": "mine",
+      "name": "Mine",
+      "type": "game",
+      "order": 5,
+      "dir": "/opt/minecraft/mine",
+      "command": "java @user_jvm_args.txt @libraries/net/neoforged/neoforge/26.3.0.39-beta/unix_args.txt nogui",
+      "port": 25572,
+      "stopCommand": "stop",
+      "stopExec": "",
+      "stopTimeout": 60,
+      "autoRestart": true,
+      "dailyRestart": false
+    }
+  ]
+}
