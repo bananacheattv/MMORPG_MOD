@@ -117,18 +117,18 @@ public class CrateScreen extends MmoScreen {
         int wMain = bw * 38 / 100, wKey = bw * 38 / 100, wQty = bw - wMain - wKey - 16;
         boolean canAgain = finished && keysNow > 0;
         String label = !requested ? (keys > 0 ? "OUVRIR" : "AUCUNE CLÉ") : spinning ? "RÉVÉLER" : finished ? (canAgain ? "RÉOUVRIR" : "FERMER") : "…";
-        button(g, bx, by2, wMain, bh2, label, !requested ? keys > 0 : loot != null, color, () -> {
+        goldButton(g, bx, by2, wMain, bh2, label, !requested ? keys > 0 : loot != null, () -> {
             if (!requested) { requested = true; ClientNet.send(new Payloads.CrateOpen(pos)); }
             else if (spinning) elapsed = 80;
             else if (canAgain) { loot = null; requested = true; ClientNet.send(new Payloads.CrateOpen(pos)); }
             else onClose();
         });
-        Ui.button(g, bx + wMain + 8, by2, wKey, bh2, tier.keyLabel.toUpperCase(java.util.Locale.ROOT), false, mx, my, color);
+        Ui.goldButton(g, bx + wMain + 8, by2, wKey, bh2, tier.keyLabel.toUpperCase(java.util.Locale.ROOT), false, mx, my, color);
         Ui.inset(g, bx + wMain + wKey + 16, by2, wQty, bh2);
         Item keyItem = ForgeRecipes.resolveItem("mmorpg:" + tier.keyItem());
         if (keyItem != null) g.item(new ItemStack(keyItem), bx + wMain + wKey + 24, by2 + 7);
         g.text(font, "×" + keysNow, bx + wMain + wKey + 46, by2 + 11, keysNow > 0 ? Ui.GREEN : Ui.RED, true);
-        if (!requested) button(g, left + pw - 18 - 110, by2 + bh2 + 6, 110, 16, board.showAll() ? "COLONNES" : "TOUS LES LOTS", true, color, board::toggleAll);
+        if (!requested) goldButton(g, left + pw - 18 - 110, by2 + bh2 + 6, 110, 16, board.showAll() ? "COLONNES" : "TOUS LES LOTS", true, 0xFF4A3A6A, board::toggleAll);
     }
 
     @Override
