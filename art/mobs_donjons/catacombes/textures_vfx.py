@@ -635,6 +635,44 @@ def cercle_os():
     save(out, 'cercle_os.png')
 
 
+# ---------------------------------------------------------------------------------------------- Encensier
+def fumee():
+    """Volutes d'encens (bande de 4 images, 256 x 64, translucide) : masse de lobes clairs gris-ivoire, bords fondus."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    for f in range(4):
+        rnd = np.random.default_rng(70 + f)
+        a = np.zeros((n, n), np.float32)
+        lit = np.zeros((n, n), np.float32)
+        for _ in range(9):
+            cx, cy, r = 32 + rnd.normal() * 9, 32 + rnd.normal() * 9, 8 + rnd.random() * 9
+            d = np.hypot(xx - cx, yy - cy) / r
+            a = np.maximum(a, np.clip(1.2 - d, 0, 1))
+            lit = np.maximum(lit, np.clip(1 - np.hypot(xx - cx + 3, yy - cy + 3) / r, 0, 1))
+        nz = noise(n, n, 6, 74 + f)
+        a = np.clip(a * (0.55 + 0.9 * nz), 0, 1) * np.clip((30 - np.hypot(xx - 32, yy - 32)) / 6, 0, 1)
+        col = np.array((132, 124, 120), np.float32) + lit[..., None] * np.array((110, 108, 96), np.float32)
+        out[:, f * n:(f + 1) * n, :3] = col
+        out[:, f * n:(f + 1) * n, 3] = np.round(a * 5) / 5 * 225
+    save(out, 'fumee.png')
+
+
+def benediction():
+    """Sceau de benediction noire (256 x 256, additif) : deux anneaux d'or, croix pattee, douze flammeches."""
+    n = 256
+    r, th = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    ring = np.clip(1 - np.abs(r - 0.9) * 36, 0, 1) + np.clip(1 - np.abs(r - 0.74) * 60, 0, 1) * 0.8
+    arm = np.abs(np.angle(np.exp(4j * th))) / 4 * r
+    cross = np.clip(1 - arm / (0.02 + 0.13 * np.clip(r, 0, 0.66) ** 2), 0, 1) * (r < 0.68) * (r > 0.1)
+    teeth = np.clip(np.sin(th * 12), 0, 1) ** 4 * np.clip(1 - np.abs(r - 0.815) * 16, 0, 1)
+    a = np.clip(ring + cross * 0.85 + teeth + np.clip(1 - np.abs(r - 0.82) * 5, 0, 1) * 0.2, 0, 1) * (r < 0.99)
+    out[..., :3] = np.where((a > 0.7)[..., None], np.array((255, 232, 150), np.float32), np.array((220, 160, 50), np.float32))
+    out[..., 3] = a * 255
+    save_add(out, 'benediction.png')
+
+
 def oeufs():
     marks = [(x, y, (221, 210, 176)) for x in range(6, 10) for y in range(3, 7)] + [(6, 5, (20, 18, 30)), (9, 5, (20, 18, 30))]
     marks += [(7, 5, (219, 232, 255)), (8, 7, (114, 144, 204))] + [(x, y, (235, 230, 210)) for x in range(5, 11) for y in range(8, 12)]
@@ -652,6 +690,10 @@ def oeufs():
     marks4 = [(x, y, (221, 210, 176)) for x in range(5, 11) for y in range(3, 8)] + [(6, 5, (162, 188, 232)), (9, 5, (162, 188, 232))]
     marks4 += [(x, y, (194, 180, 142)) for x in range(4, 12) for y in range(9, 13) if (y % 2 == 0)] + [(7, 7, (58, 50, 38)), (8, 7, (58, 50, 38))]
     marks4 += [(7, 11, (162, 188, 232)), (8, 11, (162, 188, 232)), (3, 4, (242, 236, 214)), (12, 4, (242, 236, 214))]
+    marks5 = [(x, y, (218, 178, 56)) for x in range(5, 11) for y in range(4, 10)] + [(6, 6, (20, 10, 4)), (9, 6, (20, 10, 4))]
+    marks5 += [(x, y, (130, 32, 44)) for x in range(6, 10) for y in range(1, 4)] + [(x, y, (218, 178, 56)) for x in range(7, 9) for y in range(10, 14)]
+    marks5 += [(12, y, (92, 96, 102)) for y in range(5, 10)] + [(x, y, (255, 122, 42)) for x in range(11, 14) for y in range(10, 12)]
+    oeuf('encensier', [(48, 8, 16), (74, 14, 24), (102, 22, 32), (130, 32, 44)], [(218, 178, 56), (255, 122, 42), (34, 30, 40)], marks5)
     oeuf('ossecolosse', [(58, 50, 38), (90, 78, 58), (160, 145, 110), (194, 180, 142)], [(162, 188, 232), (242, 236, 214), (124, 110, 82)], marks4)
     oeuf('flagellant', [(26, 18, 12), (48, 34, 22), (94, 70, 46), (122, 92, 62)], [(178, 34, 26), (255, 122, 42), (92, 96, 102)], marks3)
     oeuf('chantre', [(14, 12, 18), (34, 30, 40), (62, 56, 72), (82, 74, 94)], [(114, 144, 204), (162, 188, 232), (120, 60, 154)], marks)
@@ -677,5 +719,7 @@ if __name__ == '__main__':
     os_volants()
     cotes_sol()
     cercle_os()
+    fumee()
+    benediction()
     oeufs()
     print('textures catacombes_vfx ecrites')

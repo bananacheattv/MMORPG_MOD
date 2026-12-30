@@ -11,6 +11,8 @@ import com.mmorpg.entity.donjonmob.catacombes.CatacombesMobs;
 import com.mmorpg.entity.donjonmob.catacombes.ChantreAnims;
 import com.mmorpg.entity.donjonmob.catacombes.ChantreEntity;
 import com.mmorpg.entity.donjonmob.catacombes.GargouillardAnims;
+import com.mmorpg.entity.donjonmob.catacombes.EncensierAnims;
+import com.mmorpg.entity.donjonmob.catacombes.EncensierEntity;
 import com.mmorpg.entity.donjonmob.catacombes.FlagellantAnims;
 import com.mmorpg.entity.donjonmob.catacombes.FlagellantEntity;
 import com.mmorpg.entity.donjonmob.catacombes.GargouillardEntity;
@@ -33,7 +35,7 @@ public final class CatacombesMobsClient {
             CERCLE = tex("cercle_requiem"), JET = tex("jet_croupi"), FLAQUE = tex("flaque_croupie"), CRATERE = tex("cratere"),
             GRAVATS = tex("gravats"), GOUTTES = tex("gouttes"), MAILLONS = tex("maillons"), GRAPPIN = tex("grappin"), SANG = tex("sang"),
             CHAINES_SOL = tex("chaines_sol"), SCEAU = tex("sceau_penitence"), OS_VOLANTS = tex("os_volants"), COTES_SOL = tex("cotes_sol"),
-            CERCLE_OS = tex("cercle_os");
+            CERCLE_OS = tex("cercle_os"), FUMEE = tex("fumee"), BENEDICTION = tex("benediction");
 
     private CatacombesMobsClient() {
     }
@@ -82,6 +84,15 @@ public final class CatacombesMobsClient {
         MobFxStyles.hazard(OssecolosseEntity.STYLE_ECLAT, CatacombesMobsClient::boneShatter);
         MobFxStyles.hazard(OssecolosseEntity.STYLE_CAGE, CatacombesMobsClient::ribCage);
         MobFxStyles.hazard(OssecolosseEntity.STYLE_TAS, CatacombesMobsClient::bonePile);
+        event.registerEntityRenderer(CatacombesMobs.ENCENSIER.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(EncensierModel.LAYER), EncensierModel.animations(), EncensierAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "encensier", EncensierAnims.COUNT, 0.5F, EncensierEntity.RENDER_SCALE));
+        MobFxStyles.hazard(EncensierEntity.STYLE_ARC, CatacombesMobsClient::censerArc);
+        MobFxStyles.hazard(EncensierEntity.STYLE_NUEE, CatacombesMobsClient::incenseCloud);
+        MobFxStyles.hazard(EncensierEntity.STYLE_BENIT, CatacombesMobsClient::blessing);
+        MobFxStyles.hazard(EncensierEntity.STYLE_SOIN, CatacombesMobsClient::mending);
+        MobFxStyles.hazard(EncensierEntity.STYLE_CENDRE, CatacombesMobsClient::dyingCenser);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -89,6 +100,7 @@ public final class CatacombesMobsClient {
         event.registerLayerDefinition(GargouillardModel.LAYER, GargouillardModel::createBodyLayer);
         event.registerLayerDefinition(FlagellantModel.LAYER, FlagellantModel::createBodyLayer);
         event.registerLayerDefinition(OssecolosseModel.LAYER, OssecolosseModel::createBodyLayer);
+        event.registerLayerDefinition(EncensierModel.LAYER, EncensierModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -694,5 +706,105 @@ public final class CatacombesMobsClient {
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.billboard(b, p, cam, 0, 0.8F + 0.04F * t, 0, 0.45F, 0, FxDraw.col(CatacombesMobs.AME, 0.65F * Mth.clamp(1.0F - t / 34.0F, 0, 1))));
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Encensier
+
+    /** Balancier : large trainee de braise en arc horizontal, volutes d'encens laissees derriere. */
+    private static void censerArc(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 3.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f e1 = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), e2 = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw)), c = new Vector3f();
+        float a0 = 1.7F, a1 = -1.5F, head = a0 + (a1 - a0) * sweep;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) -> {
+            if (a0 - head < 0.05F) return;
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.55F, s.radius * 1.1F, a0, head, 18, FxDraw.col(CatacombesMobs.BRAISE, 0.8F * fade));
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.8F, s.radius * 0.98F, a0, head, 18, FxDraw.col(0xFFE6A0, 0.9F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 8; i++) {
+                float u = (i + 0.5F) / 8.0F;
+                if (u > sweep) break;
+                float a = a0 + (a1 - a0) * u, r = s.radius * 0.9F;
+                float x = (e1.x * Mth.cos(a) + e2.x * Mth.sin(a)) * r, z = (e1.z * Mth.cos(a) + e2.z * Mth.sin(a)) * r;
+                frame4(b, p, cam, x, 0.03F * t, z, 0.3F + 0.03F * t, i & 3, i + t * 0.05F, FxDraw.colA(0xFFFFFF, 0.75F * fade));
+            }
+        });
+    }
+
+    /** Nuee d'encens : volutes qui montent et roulent sur la zone, braises qui virevoltent, sceau au sol. */
+    private static void incenseCloud(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / s.delay, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (0.4F + 0.6F * grow), s.seed + t * 0.01F, FxDraw.col(CatacombesMobs.ETOLE, 0.55F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            Random rnd = new Random(s.seed * 113L);
+            for (int i = 0; i < 22; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.02F * (i % 2 == 0 ? 1 : -1), r = s.radius * Mth.sqrt(rnd.nextFloat()) * grow;
+                float ph = (t * 0.016F + rnd.nextFloat()) % 1.0F;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.2F + ph * 1.5F, Mth.sin(a) * r, 0.35F + 0.3F * ph, i & 3, a, FxDraw.colA(i % 4 == 0 ? 0xC8B0D8 : 0xE8E0D4,
+                        0.8F * fade * Mth.sin(ph * Mth.PI)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            Random rnd = new Random(s.seed * 127L);
+            for (int i = 0; i < 10; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.08F, r = s.radius * 0.85F * rnd.nextFloat() * grow, ph = (t * 0.03F + rnd.nextFloat()) % 1.0F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, ph * 1.8F, Mth.sin(a) * r, 0.06F, 0, FxDraw.col(CatacombesMobs.BRAISE, (1.0F - ph) * fade));
+            }
+        });
+    }
+
+    /** Benediction : sceau dore sous le pretre, puis une onde doree et une couronne de fumee qui court jusqu'au rayon. */
+    private static void blessing(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), u = Mth.clamp(t / d, 0.0F, 1.0F), r = 0.5F + (s.radius - 0.5F) * u;
+        float fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(BENEDICTION), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, 2.2F * FxDraw.ease(Mth.clamp(t / 5.0F, 0, 1)), t * 0.03F, FxDraw.col(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            float k = 1.0F - 0.55F * u;
+            FxDraw.ground(b, p, 0, 0.07F, 0, r, s.seed, FxDraw.col(0xFFD060, 0.9F * k * fade));
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 0.88F, -s.seed, FxDraw.col(0xFFF0C0, 0.45F * k * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 26; i++) {
+                float a = i / 26.0F * Mth.TWO_PI;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.25F + 0.01F * t, Mth.sin(a) * r, 0.34F, i & 3, a + t * 0.1F, FxDraw.colA(0xF0DCA0, 0.7F * (1.0F - u) * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 1.6F, 0, 1.1F, 0, FxDraw.col(0xFFD878, 0.5F * Mth.clamp(1.0F - t / 14.0F, 0, 1))));
+    }
+
+    /** Soin : etincelles dorees qui montent le long du mort beni. */
+    private static void mending(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (int i = 0; i < 10; i++) {
+                float a = i * 2.4F + t * 0.2F, ph = (t / 24.0F + i / 10.0F) % 1.0F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * s.radius * 0.8F, ph * 2.0F, Mth.sin(a) * s.radius * 0.8F, 0.1F, 0,
+                        FxDraw.col(0xFFD878, fade * (1.0F - ph)));
+            }
+        });
+    }
+
+    /** Mort : l'encensoir se repand, braises qui s'eteignent et derniere volute. */
+    private static void dyingCenser(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 18.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            Random rnd = new Random(s.seed * 131L);
+            for (int i = 0; i < 16; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * rnd.nextFloat() * Mth.clamp(t / 10.0F, 0, 1);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, 0.08F, Mth.sin(a) * r, 0.07F, 0, FxDraw.col(CatacombesMobs.BRAISE, fade * (0.6F + 0.4F * Mth.sin(t * 0.4F + i))));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 7; i++) {
+                float ph = Mth.clamp((t - i * 4) / 34.0F, 0.0F, 1.0F);
+                if (ph <= 0 || ph >= 1) continue;
+                frame4(b, p, cam, 0.2F * Mth.sin(i * 2.0F + t * 0.05F), 0.2F + ph * 2.2F, 0.2F * Mth.cos(i * 1.7F), 0.25F + 0.35F * ph, i & 3, i + ph * 2,
+                        FxDraw.colA(0xFFFFFF, 0.8F * (1.0F - ph)));
+            }
+        });
     }
 }

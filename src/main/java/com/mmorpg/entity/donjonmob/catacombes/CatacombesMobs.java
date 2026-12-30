@@ -108,6 +108,26 @@ public final class CatacombesMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_DEATH = sound("ossecolosse.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_AMBIENT = sound("ossecolosse.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Encensier
+    public static final DeferredHolder<EntityType<?>, EntityType<EncensierEntity>> ENCENSIER = mob("encensier", EncensierEntity::new, 0.8F, 2.2F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 85)
+                    .add(Attributes.MOVEMENT_SPEED, 0.24)
+                    .add(Attributes.ARMOR, 4)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 30)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_STEP = sound("encensier.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_PRAY = sound("encensier.prie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_SWING = sound("encensier.balance");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_HIT = sound("encensier.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_SMOKE = sound("encensier.fume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_BLESS = sound("encensier.benit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_HURT = sound("encensier.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_DEATH = sound("encensier.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_ENC_AMBIENT = sound("encensier.ambiance");
+
     private CatacombesMobs() {
     }
 

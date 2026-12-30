@@ -2357,8 +2357,38 @@ def ossecolosse(rng):
     write(m, 'ambiance2', space(layer((0, lp(stone_scrape(0.8, -8.0), 2500), 0), (0.4, bone_crunch(2, 0.35, -3.0), -4)), 'cave', -6), 'ambiance')
 
 
+def encensier(rng):
+    m = 'encensier'
+    # pas (4) : la chape traine, la chaine tinte
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(step(k, -6.0 + k * 0.4), 2000), -2), (0.02, lp(chains(k % 2, 0.3, 3.0 + k * 0.5), 5000), -16)), 'pas')
+    # prie (3) : le choeur grave
+    for k in range(3):
+        write(m, f'prie{k + 1}', space(lp(mantra(k, 1.5, -2.0 + k * 0.5), 2800), 'cave', -10), 'voix')
+    # balance (2) : l'encensoir fend l'air au bout de sa chaine
+    write(m, 'balance1', layer((0, swipe(-3.0, 0.5), 0), (0.0, chains(1, 0.45, 2.0), -8)), 'attaque')
+    write(m, 'balance2', layer((0, swipe(-4.0, 0.5), 0), (0.0, chains(2, 0.45, 1.0), -8)), 'attaque')
+    # touche (2) : le bronze sonne sur la chair
+    write(m, 'touche1', layer((0, punch(-3.0, 0.4), 0), (0.0, chains(0, 0.4, -2.0), -5)), 'impact')
+    write(m, 'touche2', layer((0, punch(-1.0, 0.4), 0), (0.0, chains(3, 0.4, -3.0), -5)), 'impact')
+    # fume : une bouffee d'encens se repand
+    write(m, 'fume', space(layer((0, puff(-4.0, 0.9), 0), (0.1, puff(-7.0, 1.1), -4), (0.0, chains(1, 0.4, 2.0), -12)), 'cave', -9), 'attaque')
+    # benit : le choeur des morts repond a la benediction
+    write(m, 'benit', space(layer((0, choir_ah(0, 1.6, -4.0), 0), (0.0, mantra(0, 1.6, -2.0), -5), (0.45, deep_whoosh(0.8, -2.0), -6),
+                                  (0.0, chains(4, 0.7, 2.0), -10)), 'cave', -6), 'attaque')
+    # cri (2)
+    write(m, 'cri1', layer((0, gc('groan', 754438, 0.1, 0.6, -3.0, 0.01, 0.2), 0), (0.0, chains(1, 0.3, 2.0), -12)), 'voix')
+    write(m, 'cri2', layer((0, gc('groan', 196723, 0.6, 0.6, -1.0, 0.01, 0.2), 0), (0.0, chains(0, 0.3, 1.0), -12)), 'voix')
+    # mort : un long soupir, l'encensoir tombe et se vide
+    write(m, 'mort', space(layer((0, gc('groan', 754438, 0.0, 1.0, -4.0, 0.02, 0.4), 0), (0.7, body_fall(0.0, 0.6, 0.0), -3), (0.75, chains(3, 0.9, -2.0), -2),
+                                 (0.8, punch(-5.0, 0.4), -4), (0.9, puff(-6.0, 1.0), -8)), 'cave', -7), 'mort')
+    # ambiance (2)
+    write(m, 'ambiance1', space(layer((0, lp(chains(0, 0.8, 4.0), 5000), -4), (0.3, lp(mantra(1, 1.4, -5.0), 1600), -4)), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(female_choir(0), 2000), -2), (0.2, lp(chains(2, 0.6, 3.0), 5000), -10)), 'cave', -6), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant, 'ossecolosse': ossecolosse}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant, 'ossecolosse': ossecolosse, 'encensier': encensier}

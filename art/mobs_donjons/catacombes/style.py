@@ -459,3 +459,39 @@ CAGE = Mat(P_OS, level=0.55, noise=0.12, scale=1.5, grad=0.3, up=0.2, down=-0.3,
 VERTEBRE = Mat(P_OS, level=0.55, noise=0.1, scale=1.0, grad=0.3, up=0.2, rim=0.1, decos=[vertebres])
 OS_LONG = Mat(P_OS, level=0.56, noise=0.1, scale=(1, 3), grad=0.45, up=0.25, rim=0.12, decos=[os_use])
 AME_COEUR = Mat(P_SPECTRE, level=0.7, noise=0.25, scale=1.5, grad=0.4, glow=True, decos=[filets_ame])
+
+
+# ---------------------------------------------------------------------------------------------- Encensier
+P_POURPRE = pal('#1a0406', '#300810', '#4a0e18', '#661622', '#82202c', '#a03038', '#c04a46')      # pourpre de chape
+P_OR = pal('#3a2608', '#5e400e', '#8a6216', '#b48a22', '#dab238', '#f4d868', '#fff2ac')           # or terni
+
+
+def orfroi(f):
+    """Orfroi : bande brodee d'or au bas et le long des bords de la chape (croix et points)."""
+    if f.name in ('up', 'down') or f.w < 3 or f.h < 4:
+        return
+    for x in range(f.w):
+        for y in (f.h - 3, f.h - 1):
+            f.px(x, y, P_OR[4] if x % 2 else P_OR[3])
+        f.px(x, f.h - 2, P_OR[5] if x % 4 == 1 else P_OR[2])
+    if f.side:
+        for y in range(f.h - 3):
+            for x in (0, f.w - 1):
+                f.px(x, y, P_OR[4] if y % 3 else P_OR[2])
+
+
+def ajours(f):
+    """Couvercle d'encensoir : ajours en losange ou rougeoient les braises."""
+    if f.name in ('up', 'down'):
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            if (x + y) % 3 == 0 and 0 < y < f.h - 1 and 0 < x < f.w - 1:
+                f.px(x, y, P_BRAISE[5 if (x * y) % 2 else 4], glow=True)
+
+
+CHAPE = Mat(P_POURPRE, level=0.5, noise=0.1, scale=(2, 4), grad=0.35, up=0.2, down=-0.3, rim=0.1, decos=[plis(2), orfroi])
+CHAPE_UNIE = Mat(P_POURPRE, level=0.52, noise=0.1, scale=(2, 4), grad=0.3, up=0.2, down=-0.3, rim=0.1, decos=[plis(1)])
+OR = Mat(P_OR, level=0.55, noise=0.15, scale=1.0, grad=0.35, up=0.3, down=-0.3, rim=0.25, speck=0.05)
+CUVE = Mat(P_OR, level=0.45, noise=0.12, scale=1.0, grad=0.3, up=0.2, rim=0.2, decos=[ajours])
+BRAISES = Mat(P_BRAISE, level=0.75, noise=0.3, scale=1.0, grad=0.1, glow=True)

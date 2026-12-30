@@ -208,5 +208,9 @@ public final class DungeonMobConfigs {
         drop(osc, "poussiere_ame", 0.2, 1, 1);
         drop(osc, "piece_or", 0.9, 4, 10);
         drop(osc, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig ecs = mob(m, "encensier", "Encensier", 35, Role.LANCEUR, 0.25);
+        drop(ecs, "poussiere_ame", 0.4, 1, 2);
+        drop(ecs, "piece_or", 0.9, 4, 10);
+        drop(ecs, "pierre_amelioration", 0.11, 1, 1);
     }
 }

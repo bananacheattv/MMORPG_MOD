@@ -11888,5 +11888,104 @@
         "name": "mmorpg:ossecolosse/ambiance2"
       }
     ]
+  },
+  "encensier.pas": {
+    "subtitle": "subtitles.mmorpg.encensier.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/pas1"
+      },
+      {
+        "name": "mmorpg:encensier/pas2"
+      },
+      {
+        "name": "mmorpg:encensier/pas3"
+      },
+      {
+        "name": "mmorpg:encensier/pas4"
+      }
+    ]
+  },
+  "encensier.prie": {
+    "subtitle": "subtitles.mmorpg.encensier.prie",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/prie1"
+      },
+      {
+        "name": "mmorpg:encensier/prie2"
+      },
+      {
+        "name": "mmorpg:encensier/prie3"
+      }
+    ]
+  },
+  "encensier.balance": {
+    "subtitle": "subtitles.mmorpg.encensier.balance",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/balance1"
+      },
+      {
+        "name": "mmorpg:encensier/balance2"
+      }
+    ]
+  },
+  "encensier.touche": {
+    "subtitle": "subtitles.mmorpg.encensier.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/touche1"
+      },
+      {
+        "name": "mmorpg:encensier/touche2"
+      }
+    ]
+  },
+  "encensier.fume": {
+    "subtitle": "subtitles.mmorpg.encensier.fume",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/fume"
+      }
+    ]
+  },
+  "encensier.benit": {
+    "subtitle": "subtitles.mmorpg.encensier.benit",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/benit"
+      }
+    ]
+  },
+  "encensier.cri": {
+    "subtitle": "subtitles.mmorpg.encensier.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/cri1"
+      },
+      {
+        "name": "mmorpg:encensier/cri2"
+      }
+    ]
+  },
+  "encensier.mort": {
+    "subtitle": "subtitles.mmorpg.encensier.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/mort"
+      }
+    ]
+  },
+  "encensier.ambiance": {
+    "subtitle": "subtitles.mmorpg.encensier.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:encensier/ambiance1"
+      },
+      {
+        "name": "mmorpg:encensier/ambiance2"
+      }
+    ]
   }
 }

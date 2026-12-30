@@ -2277,5 +2277,16 @@
   "subtitles.mmorpg.ossecolosse.cage": "Une cage de côtes surgit",
   "subtitles.mmorpg.ossecolosse.cri": "Des os s’entrechoquent",
   "subtitles.mmorpg.ossecolosse.mort": "L’Ossecolosse s’effondre en un tas d’os",
-  "subtitles.mmorpg.ossecolosse.ambiance": "Des os cliquettent"
+  "subtitles.mmorpg.ossecolosse.ambiance": "Des os cliquettent",
+  "entity.mmorpg.encensier": "Encensier",
+  "item.mmorpg.encensier_spawn_egg": "Œuf d'apparition de Encensier",
+  "subtitles.mmorpg.encensier.pas": "Une chape traîne sur la dalle",
+  "subtitles.mmorpg.encensier.prie": "L’Encensier psalmodie",
+  "subtitles.mmorpg.encensier.balance": "L’encensoir fend l’air",
+  "subtitles.mmorpg.encensier.touche": "L’encensoir frappe",
+  "subtitles.mmorpg.encensier.fume": "Une nuée d’encens se répand",
+  "subtitles.mmorpg.encensier.benit": "L’Encensier bénit les morts",
+  "subtitles.mmorpg.encensier.cri": "L’Encensier gémit",
+  "subtitles.mmorpg.encensier.mort": "L’encensoir tombe et s’éteint",
+  "subtitles.mmorpg.encensier.ambiance": "La chaîne de l’encensoir tinte"
 }
