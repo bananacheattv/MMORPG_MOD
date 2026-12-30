@@ -59,16 +59,16 @@ class Oreille:
         return difflib.SequenceMatcher(None, simple(texte).replace(" ", ""), simple(lu).replace(" ", "")).ratio(), lu
 
 
-def modele(nom):
+def modele(nom, fin=False):
     import torch
     from qwen_tts import Qwen3TTSModel
     torch.set_num_threads(os.cpu_count())
-    return Qwen3TTSModel.from_pretrained(str(MODELES / nom), device_map="cpu", dtype=torch.bfloat16, attn_implementation="sdpa")
+    return Qwen3TTSModel.from_pretrained(str(MODELES / nom), device_map="cpu", dtype=torch.float32 if fin else torch.bfloat16, attn_implementation="sdpa")
 
 
 def casting(ids, prises):
     import numpy as np, soundfile as sf, torch
-    m, o = modele("Qwen3-TTS-12Hz-1.7B-VoiceDesign"), Oreille()
+    m, o = modele("Qwen3-TTS-12Hz-1.7B-VoiceDesign", fin=True), Oreille()
     REFS.mkdir(exist_ok=True)
     for v in ids:
         c = CASTING[v]
@@ -164,5 +164,6 @@ if __name__ == "__main__":
     a.add_argument("--lot", type=int, default=6)
     a.add_argument("--seulement", nargs="*")
     o = a.parse_args()
-    ids = o.voix or list(CASTING)
+    utiles = {v for v, _ in lignes()}
+    ids = o.voix or [v for v in CASTING if v in utiles and (o.action != "casting" or not (REFS / f"{v}.flac").exists())]
     {"casting": lambda: casting(ids, o.prises), "generer": lambda: generer(ids, o.prises, o.limite, o.lot, o.seulement), "index": index}[o.action]()

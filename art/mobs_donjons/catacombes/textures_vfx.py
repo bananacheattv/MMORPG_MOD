@@ -348,6 +348,331 @@ def gouttes():
     save(out, 'gouttes.png')
 
 
+# ---------------------------------------------------------------------------------------------- Flagellant
+FER = [(18, 18, 20), (30, 31, 34), (46, 48, 52), (67, 70, 75), (92, 96, 102), (122, 127, 134), (158, 163, 170)]
+ROUILLE = [(22, 12, 8), (42, 22, 16), (68, 36, 24), (96, 52, 32), (126, 74, 42), (158, 102, 56), (192, 136, 80)]
+SANG = [(30, 4, 4), (62, 8, 8), (100, 14, 12), (140, 22, 18), (178, 34, 26), (210, 60, 44)]
+
+
+def _maillon(n, edge, seed):
+    """Un maillon de chaine (n x n) : ovale de fer face (edge False) ou vu par la tranche (barre epaisse), rouille par
+    plaques, reflet clair en haut a gauche, contour sombre."""
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    c = (n - 1) / 2
+    if edge:
+        dx, dy = (xx - c) / (n * 0.16), (yy - c) / (n * 0.46)
+        r = np.hypot(dx, dy)
+        body = r < 1
+        shade = 1 - np.clip(dx * 0.5 + 0.5, 0, 1)
+    else:
+        dx, dy = (xx - c) / (n * 0.3), (yy - c) / (n * 0.46)
+        r = np.hypot(dx, dy)
+        body = (r < 1) & (r > 0.5)
+        shade = np.clip(1 - (yy + xx) / (2 * n), 0, 1) * 0.8 + 0.2 * np.clip(1 - np.abs(r - 0.75) * 4, 0, 1)
+    rust = noise(n, n, 3, seed) > 0.56
+    out = np.zeros((n, n, 4), np.float32)
+    idx = np.clip((2.5 + shade * 4.5).astype(int), 0, 6)
+    col = np.array(FER, np.float32)[idx]
+    col[rust] = np.array(ROUILLE, np.float32)[np.clip(idx[rust], 2, 6)]
+    rim = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
+    col[rim] = FER[2]
+    out[..., :3] = col
+    out[..., 3] = body * 255
+    return out
+
+
+def maillons():
+    """Maillons de chaine (bande de 2 images, 64 x 32, translucide, maillon couche : grand axe selon u) : face puis
+    tranche, a alterner le long de la chaine."""
+    n = 32
+    out = np.zeros((n, 2 * n, 4), np.float32)
+    out[:, :n] = np.transpose(_maillon(n, False, 41), (1, 0, 2))
+    out[:, n:] = np.transpose(_maillon(n, True, 42), (1, 0, 2))
+    save(out, 'maillons.png')
+
+
+def grappin():
+    """Grappin (64 x 32, translucide, pointe a droite) : tige de fer, anneau au talon, trois dents recourbees en arriere
+    (une vue de face, deux de profil), pointes eclaircies, rouille."""
+    w, h = 64, 32
+    out = np.zeros((h, w, 4), np.float32)
+    img = Image.new('RGBA', (w * 4, h * 4), (0, 0, 0, 0))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(img)
+    S = 4
+    d.ellipse([2 * S, 11 * S, 12 * S, 21 * S], outline=FER[4] + (255,), width=3 * S)                  # anneau
+    d.rectangle([11 * S, 14 * S, 52 * S, 18 * S], fill=FER[3] + (255,))                                # tige
+    d.rectangle([11 * S, 14 * S, 52 * S, 15 * S], fill=FER[5] + (255,))
+    for sgn in (-1, 1):                                                                               # dents de profil
+        d.line([(52 * S, 16 * S), (60 * S, (16 + sgn * 6) * S), (55 * S, (16 + sgn * 12) * S), (48 * S, (16 + sgn * 11) * S)],
+               fill=FER[4] + (255,), width=3 * S, joint='curve')
+        d.polygon([(48 * S, (16 + sgn * 9) * S), (44 * S, (16 + sgn * 13) * S), (50 * S, (16 + sgn * 13) * S)], fill=FER[6] + (255,))
+    d.line([(52 * S, 16 * S), (63 * S, 16 * S)], fill=FER[5] + (255,), width=3 * S)                    # dent de face
+    d.polygon([(60 * S, 12 * S), (64 * S, 16 * S), (60 * S, 20 * S)], fill=FER[6] + (255,))
+    a = np.asarray(img.resize((w, h), Image.LANCZOS), np.float32)
+    rust = (noise(w, h, 5, 43) > 0.6) & (a[..., 3] > 0)
+    a[rust, :3] = a[rust, :3] * 0.4 + np.array(ROUILLE[4], np.float32) * 0.6
+    a[..., 3] = np.where(a[..., 3] > 90, 255, 0)
+    save(a, 'grappin.png')
+
+
+def sang():
+    """Gouttes de sang (bande de 4 images, 256 x 64, translucide) : gouttes, eclaboussure en etoile, filet, petites
+    perles ; sang sombre, reflet rouge vif."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    rnd = np.random.default_rng(44)
+    for f in range(4):
+        a = np.zeros((n, n), bool)
+        blobs = [(32, 34, 12, 15)] if f == 0 else [(32 + rnd.normal() * 12, 32 + rnd.normal() * 12, 4 + rnd.random() * 6, 4 + rnd.random() * 6)
+                                                    for _ in range(3 + 2 * f)]
+        if f == 1:
+            th = np.arctan2(yy - 32, xx - 32)
+            a |= np.hypot(xx - 32, yy - 32) < 10 + 8 * np.clip(np.sin(th * 7), 0, 1) ** 3
+        for (cx, cy, rx, ry) in blobs:
+            a |= ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 < 1
+        idx = np.clip((3 + (32 - yy) / 14).astype(int), 1, 4)
+        col = np.array(SANG, np.float32)[idx]
+        hl = a & ~np.roll(a, 3, 0) | (a & ~np.roll(a, 2, 1))
+        col[hl] = SANG[5]
+        out[:, f * n:(f + 1) * n, :3] = col
+        out[:, f * n:(f + 1) * n, 3] = a * 240
+    save(out, 'sang.png')
+
+
+def chaines_sol():
+    """Chaines qui jaillissent du sol (bande de 4 images, 256 x 128, translucide, bas = sol) : une chaine verticale de
+    maillons alternes qui ondule et finit par un crochet, dalle soulevee et poussiere a la base."""
+    w, h = 64, 128
+    out = np.zeros((h, 4 * w, 4), np.float32)
+    face, tranche = _maillon(24, False, 45), _maillon(24, True, 46)
+    rnd = np.random.default_rng(47)
+    for f in range(4):
+        fr = np.zeros((h, w, 4), np.float32)
+        ph, amp = rnd.random() * 6, 3 + 3 * rnd.random()
+        top = 20 + f * 4
+        for k, y in enumerate(range(h - 26, top, -16)):
+            x = int(w / 2 - 12 + amp * np.sin(y / 18 + ph))
+            m = face if k % 2 == 0 else tranche
+            sub = fr[y - 12:y + 12, x:x + 24]
+            mask = m[..., 3:4] > 0
+            fr[y - 12:y + 12, x:x + 24] = np.where(mask, m, sub)
+        # crochet au sommet
+        img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(img)
+        x0 = int(w / 2 + amp * np.sin(top / 18 + ph))
+        d.arc([x0 - 12, top - 18, x0 + 12, top + 6], 160, 20 + 360, fill=FER[5] + (255,), width=4)
+        d.polygon([(x0 + 12, top - 8), (x0 + 17, top + 1), (x0 + 7, top - 2)], fill=FER[6] + (255,))
+        hk = np.asarray(img, np.float32)
+        fr = np.where(hk[..., 3:4] > 0, hk, fr)
+        # dalle soulevee et eclats a la base
+        for _ in range(6):
+            cx, cy = w / 2 + rnd.normal() * 14, h - 6 + rnd.random() * 4
+            ry, rx = 3 + rnd.random() * 3, 5 + rnd.random() * 6
+            yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            m = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 < 1
+            g = 110 + rnd.random() * 40
+            fr[m] = (g, g * 0.97, g * 0.95, 255)
+        out[:, f * w:(f + 1) * w] = fr
+    save(out, 'chaines_sol.png')
+
+
+def sceau_penitence():
+    """Sceau de penitence (256 x 256, translucide, decal au sol) : dalle fendue en etoile autour d'un cercle de maillons
+    rouilles, sang dans les fissures, bord qui s'estompe."""
+    n = 256
+    r, th = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    rnd = np.random.default_rng(48)
+    crack = np.zeros((n, n), np.float32)
+    for k in range(11):
+        a0 = rnd.random() * 2 * np.pi
+        wob = a0 + 0.012 * np.sin(r * 9 + k) + 0.006 * np.sin(r * 31)
+        d = np.abs(np.angle(np.exp(1j * (th - wob)))) * r * n / 2
+        crack = np.maximum(crack, np.clip(1 - d / (1.4 + 2.4 * (1 - r)), 0, 1) * (r > 0.08) * (r < 0.6 + 0.35 * rnd.random()))
+    ring = np.clip(1 - np.abs(r - 0.42) * 30, 0, 1)
+    links = 0.5 + 0.5 * np.sign(np.sin(th * 24))
+    col = np.zeros((n, n, 3), np.float32)
+    col[:] = (44, 40, 40)
+    col[crack > 0.05] = (120, 114, 110)                                                       # bord de dalle eclate
+    col[crack > 0.3] = SANG[1]
+    col[crack > 0.6] = (16, 8, 8)
+    rc = ring > 0.3
+    col[rc] = np.where(links[rc, None] > 0.5, np.array(ROUILLE[4], np.float32), np.array(FER[3], np.float32))
+    a = np.maximum(crack * 0.95, ring * 0.9)
+    a = np.maximum(a, np.clip(1 - np.abs(r - 0.42) * 7, 0, 1) * 0.22)                     # poussiere de dalle
+    a *= np.clip((0.98 - r) * 8, 0, 1)
+    out[..., :3] = col
+    out[..., 3] = np.clip(a, 0, 1) * 255
+    save(out, 'sceau_penitence.png')
+
+
+# ---------------------------------------------------------------------------------------------- Ossecolosse
+OS = [(58, 50, 38), (90, 78, 58), (124, 110, 82), (160, 145, 110), (194, 180, 142), (221, 210, 176), (242, 236, 214)]
+
+
+def _draw_hi(w, h, S=4):
+    from PIL import ImageDraw
+    img = Image.new('RGBA', (w * S, h * S), (0, 0, 0, 0))
+    return img, ImageDraw.Draw(img), S
+
+
+def _finish(img, w, h, seed):
+    a = np.asarray(img.resize((w, h), Image.LANCZOS), np.float32)
+    a[..., 3] = np.where(a[..., 3] > 100, 255, 0)
+    dirt = (noise(w, h, 4, seed) > 0.6) & (a[..., 3] > 0)
+    a[dirt, :3] *= 0.82
+    return a
+
+
+def os_volants():
+    """Os qui volent (bande de 4 images, 256 x 64, translucide) : femur, cote courbe, vertebre, petit crane ; os clair,
+    ombre en bas a droite, contour brun."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    for f in range(4):
+        img, d, S = _draw_hi(n, n)
+        o, l, dk = OS[3] + (255,), OS[6] + (255,), OS[1] + (255,)
+        if f == 0:                                                                                     # femur
+            d.line([(14 * S, 50 * S), (50 * S, 14 * S)], fill=dk, width=10 * S)
+            d.line([(14 * S, 50 * S), (50 * S, 14 * S)], fill=o, width=7 * S)
+            for cx, cy in ((12, 52), (16, 47), (52, 12), (47, 16)):
+                d.ellipse([(cx - 6) * S, (cy - 6) * S, (cx + 6) * S, (cy + 6) * S], fill=dk)
+                d.ellipse([(cx - 4.5) * S, (cy - 4.5) * S, (cx + 4.5) * S, (cy + 4.5) * S], fill=o)
+            d.line([(17 * S, 44 * S), (44 * S, 17 * S)], fill=l, width=2 * S)
+        elif f == 1:                                                                                   # cote
+            d.arc([8 * S, 8 * S, 60 * S, 70 * S], 190, 300, fill=dk, width=9 * S)
+            d.arc([9 * S, 9 * S, 59 * S, 69 * S], 192, 298, fill=o, width=6 * S)
+            d.arc([10 * S, 9 * S, 58 * S, 66 * S], 200, 290, fill=l, width=2 * S)
+        elif f == 2:                                                                                   # vertebre
+            d.ellipse([20 * S, 22 * S, 44 * S, 42 * S], fill=dk)
+            d.ellipse([22 * S, 24 * S, 42 * S, 40 * S], fill=o)
+            d.polygon([(30 * S, 24 * S), (34 * S, 24 * S), (36 * S, 6 * S), (28 * S, 6 * S)], fill=o, outline=dk)
+            d.polygon([(22 * S, 30 * S), (8 * S, 26 * S), (8 * S, 34 * S), (22 * S, 36 * S)], fill=o, outline=dk)
+            d.polygon([(42 * S, 30 * S), (56 * S, 26 * S), (56 * S, 34 * S), (42 * S, 36 * S)], fill=o, outline=dk)
+            d.ellipse([28 * S, 29 * S, 36 * S, 35 * S], fill=OS[0] + (255,))
+        else:                                                                                          # crane
+            d.ellipse([12 * S, 8 * S, 52 * S, 46 * S], fill=dk)
+            d.ellipse([14 * S, 10 * S, 50 * S, 44 * S], fill=o)
+            d.rectangle([20 * S, 36 * S, 44 * S, 54 * S], fill=o, outline=dk, width=S)
+            d.ellipse([18 * S, 22 * S, 30 * S, 34 * S], fill=OS[0] + (255,))
+            d.ellipse([34 * S, 22 * S, 46 * S, 34 * S], fill=OS[0] + (255,))
+            d.polygon([(32 * S, 34 * S), (29 * S, 40 * S), (35 * S, 40 * S)], fill=OS[0] + (255,))
+            for k in range(5):
+                d.rectangle([(22 + k * 4.5) * S, 46 * S, (24 + k * 4.5) * S, 52 * S], fill=dk)
+            d.arc([16 * S, 11 * S, 44 * S, 36 * S], 200, 280, fill=l, width=3 * S)
+        out[:, f * n:(f + 1) * n] = _finish(img, n, n, 50 + f)
+    save(out, 'os_volants.png')
+
+
+def cotes_sol():
+    """Cote geante qui surgit du sol (bande de 2 images, 128 x 128, translucide, bas = sol) : longue cote courbe qui monte
+    et s'incurve vers la droite (la cage se referme), pointe aigue ; image 2 plus fine, fendue. Terre et eclats a la base."""
+    w, h = 64, 128
+    out = np.zeros((h, 2 * w, 4), np.float32)
+    for f in range(2):
+        img, d, S = _draw_hi(w, h)
+        o, l, dk = OS[5] + (255,), OS[6] + (255,), OS[2] + (255,)
+        wd = 17 if f == 0 else 13
+        pts = [(14 + 30 * (t / 10) ** 2.2, 124 - 112 * (t / 10)) for t in range(11)]
+        for i in range(10):
+            a, b = pts[i], pts[i + 1]
+            ww = max(2, wd * (1 - i / 11))
+            d.line([(a[0] * S, a[1] * S), (b[0] * S, b[1] * S)], fill=dk, width=int((ww + 3) * S))
+        for i in range(10):
+            a, b = pts[i], pts[i + 1]
+            ww = max(1, wd * (1 - i / 11))
+            d.line([(a[0] * S, a[1] * S), (b[0] * S, b[1] * S)], fill=o, width=int(ww * S))
+            d.line([((a[0] - ww * 0.25) * S, a[1] * S), ((b[0] - ww * 0.25) * S, b[1] * S)], fill=l, width=max(S, int(ww * 0.3 * S)))
+        if f == 1:
+            d.line([(18 * S, 100 * S), (22 * S, 70 * S)], fill=dk, width=S)
+        for k in range(5):                                                                              # gravats
+            cx = 8 + k * 11 + (k % 2) * 3
+            d.ellipse([(cx - 5) * S, 120 * S, (cx + 5) * S, 128 * S], fill=(112 - k * 6, 106 - k * 6, 100 - k * 6, 255))
+        out[:, f * w:(f + 1) * w] = _finish(img, w, h, 60 + f)
+    save(out, 'cotes_sol.png')
+
+
+def cercle_os():
+    """Cercle d'ossuaire (256 x 256, translucide, decal au sol) : couronne de petits cranes et d'os poses en rond, poussiere
+    d'os a l'interieur, fissures fines, bord qui s'estompe."""
+    n = 256
+    r, th = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    dust = noise(n, n, 10, 61)
+    a = np.clip((0.86 - r) * 5, 0, 1) * (0.25 + 0.3 * dust)
+    col = np.zeros((n, n, 3), np.float32)
+    col[:] = OS[2]
+    img = Image.fromarray(np.zeros((n, n, 4), np.uint8), 'RGBA')
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(img)
+    for k in range(18):
+        ang = k / 18 * 2 * np.pi
+        cx, cy = 128 + 98 * np.cos(ang), 128 + 98 * np.sin(ang)
+        if k % 2 == 0:
+            d.ellipse([cx - 9, cy - 8, cx + 9, cy + 9], fill=OS[5] + (255,), outline=OS[1] + (255,))
+            d.ellipse([cx - 6, cy - 3, cx - 1, cy + 2], fill=OS[0] + (255,))
+            d.ellipse([cx + 1, cy - 3, cx + 6, cy + 2], fill=OS[0] + (255,))
+        else:
+            dx, dy = -np.sin(ang) * 9, np.cos(ang) * 9
+            d.line([cx - dx, cy - dy, cx + dx, cy + dy], fill=OS[1] + (255,), width=6)
+            d.line([cx - dx, cy - dy, cx + dx, cy + dy], fill=OS[4] + (255,), width=4)
+    ov = np.asarray(img, np.float32)
+    m = ov[..., 3] > 0
+    col[m] = ov[m, :3]
+    a = np.where(m, 1.0, a)
+    rnd = np.random.default_rng(62)
+    for k in range(7):                                                                                  # fissures
+        a0 = rnd.random() * 2 * np.pi
+        dd = np.abs(np.angle(np.exp(1j * (th - a0 - 0.02 * np.sin(r * 12))))) * r * n / 2
+        cr = (dd < 1.2) & (r > 0.2) & (r < 0.8)
+        col[cr] = OS[0]
+        a = np.where(cr, 0.9, a)
+    out[..., :3] = col
+    out[..., 3] = np.clip(a, 0, 1) * 255
+    save(out, 'cercle_os.png')
+
+
+# ---------------------------------------------------------------------------------------------- Encensier
+def fumee():
+    """Volutes d'encens (bande de 4 images, 256 x 64, translucide) : masse de lobes clairs gris-ivoire, bords fondus."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    for f in range(4):
+        rnd = np.random.default_rng(70 + f)
+        a = np.zeros((n, n), np.float32)
+        lit = np.zeros((n, n), np.float32)
+        for _ in range(9):
+            cx, cy, r = 32 + rnd.normal() * 9, 32 + rnd.normal() * 9, 8 + rnd.random() * 9
+            d = np.hypot(xx - cx, yy - cy) / r
+            a = np.maximum(a, np.clip(1.2 - d, 0, 1))
+            lit = np.maximum(lit, np.clip(1 - np.hypot(xx - cx + 3, yy - cy + 3) / r, 0, 1))
+        nz = noise(n, n, 6, 74 + f)
+        a = np.clip(a * (0.55 + 0.9 * nz), 0, 1) * np.clip((30 - np.hypot(xx - 32, yy - 32)) / 6, 0, 1)
+        col = np.array((132, 124, 120), np.float32) + lit[..., None] * np.array((110, 108, 96), np.float32)
+        out[:, f * n:(f + 1) * n, :3] = col
+        out[:, f * n:(f + 1) * n, 3] = np.round(a * 5) / 5 * 225
+    save(out, 'fumee.png')
+
+
+def benediction():
+    """Sceau de benediction noire (256 x 256, additif) : deux anneaux d'or, croix pattee, douze flammeches."""
+    n = 256
+    r, th = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    ring = np.clip(1 - np.abs(r - 0.9) * 36, 0, 1) + np.clip(1 - np.abs(r - 0.74) * 60, 0, 1) * 0.8
+    arm = np.abs(np.angle(np.exp(4j * th))) / 4 * r
+    cross = np.clip(1 - arm / (0.02 + 0.13 * np.clip(r, 0, 0.66) ** 2), 0, 1) * (r < 0.68) * (r > 0.1)
+    teeth = np.clip(np.sin(th * 12), 0, 1) ** 4 * np.clip(1 - np.abs(r - 0.815) * 16, 0, 1)
+    a = np.clip(ring + cross * 0.85 + teeth + np.clip(1 - np.abs(r - 0.82) * 5, 0, 1) * 0.2, 0, 1) * (r < 0.99)
+    out[..., :3] = np.where((a > 0.7)[..., None], np.array((255, 232, 150), np.float32), np.array((220, 160, 50), np.float32))
+    out[..., 3] = a * 255
+    save_add(out, 'benediction.png')
+
+
 def oeufs():
     marks = [(x, y, (221, 210, 176)) for x in range(6, 10) for y in range(3, 7)] + [(6, 5, (20, 18, 30)), (9, 5, (20, 18, 30))]
     marks += [(7, 5, (219, 232, 255)), (8, 7, (114, 144, 204))] + [(x, y, (235, 230, 210)) for x in range(5, 11) for y in range(8, 12)]
@@ -358,6 +683,19 @@ def oeufs():
     marks2 += [(3, 2, (69, 68, 72)), (4, 3, (69, 68, 72)), (12, 2, (69, 68, 72)), (11, 3, (69, 68, 72))] + [(2, y, (92, 91, 94)) for y in range(6, 12)]
     marks2 += [(13, y, (92, 91, 94)) for y in range(6, 12)] + [(6, 5, (114, 130, 56)), (9, 8, (114, 130, 56))]
     oeuf('gargouillard', [(48, 47, 52), (69, 68, 72), (117, 115, 117), (143, 140, 139)], [(114, 130, 56), (58, 122, 102), (162, 188, 232)], marks2)
+    marks3 = [(x, y, (104, 76, 50)) for x in range(5, 11) for y in range(2, 8)] + [(6, 5, (255, 122, 42)), (9, 5, (255, 122, 42))]
+    marks3 += [(x, y, (138, 118, 108)) for x in range(5, 11) for y in range(8, 13)]
+    marks3 += [(5 + k, 8 + k, (67, 70, 75)) for k in range(5)] + [(10 - k, 8 + k, (67, 70, 75)) for k in range(5)]
+    marks3 += [(7, 11, (178, 34, 26)), (9, 10, (178, 34, 26)), (12, 12, (46, 48, 52)), (12, 13, (46, 48, 52)), (13, 13, (46, 48, 52))]
+    marks4 = [(x, y, (221, 210, 176)) for x in range(5, 11) for y in range(3, 8)] + [(6, 5, (162, 188, 232)), (9, 5, (162, 188, 232))]
+    marks4 += [(x, y, (194, 180, 142)) for x in range(4, 12) for y in range(9, 13) if (y % 2 == 0)] + [(7, 7, (58, 50, 38)), (8, 7, (58, 50, 38))]
+    marks4 += [(7, 11, (162, 188, 232)), (8, 11, (162, 188, 232)), (3, 4, (242, 236, 214)), (12, 4, (242, 236, 214))]
+    marks5 = [(x, y, (218, 178, 56)) for x in range(5, 11) for y in range(4, 10)] + [(6, 6, (20, 10, 4)), (9, 6, (20, 10, 4))]
+    marks5 += [(x, y, (130, 32, 44)) for x in range(6, 10) for y in range(1, 4)] + [(x, y, (218, 178, 56)) for x in range(7, 9) for y in range(10, 14)]
+    marks5 += [(12, y, (92, 96, 102)) for y in range(5, 10)] + [(x, y, (255, 122, 42)) for x in range(11, 14) for y in range(10, 12)]
+    oeuf('encensier', [(48, 8, 16), (74, 14, 24), (102, 22, 32), (130, 32, 44)], [(218, 178, 56), (255, 122, 42), (34, 30, 40)], marks5)
+    oeuf('ossecolosse', [(58, 50, 38), (90, 78, 58), (160, 145, 110), (194, 180, 142)], [(162, 188, 232), (242, 236, 214), (124, 110, 82)], marks4)
+    oeuf('flagellant', [(26, 18, 12), (48, 34, 22), (94, 70, 46), (122, 92, 62)], [(178, 34, 26), (255, 122, 42), (92, 96, 102)], marks3)
     oeuf('chantre', [(14, 12, 18), (34, 30, 40), (62, 56, 72), (82, 74, 94)], [(114, 144, 204), (162, 188, 232), (120, 60, 154)], marks)
 
 
@@ -373,5 +711,15 @@ if __name__ == '__main__':
     cratere()
     gravats()
     gouttes()
+    maillons()
+    grappin()
+    sang()
+    chaines_sol()
+    sceau_penitence()
+    os_volants()
+    cotes_sol()
+    cercle_os()
+    fumee()
+    benediction()
     oeufs()
     print('textures catacombes_vfx ecrites')

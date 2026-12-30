@@ -71,6 +71,16 @@ public final class RpgCommands {
         List<String> cosmetics = new ArrayList<>(Arrays.stream(Cosmetic.values()).map(c -> c.id).toList());
         cosmetics.add("tous");
 
+        d.register(Commands.literal("donjonsetup")
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("donjon", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, x) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dungeons, x))
+                        .executes(c -> {
+                            var t = DungeonBuilder.DungeonType.byId(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "donjon"));
+                            if (t == null) {c.getSource().sendFailure(Component.literal("Donjon inconnu."));return 0;}
+                            return com.mmorpg.dungeon.DungeonSetup.enter(c.getSource().getPlayerOrException(), t) ? 1 : 0;
+                        })));
+
         d.register(Commands.literal("mmorpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("editeurquetes").executes(c -> {QuestEditor.open(c.getSource().getPlayerOrException());return 1;}))

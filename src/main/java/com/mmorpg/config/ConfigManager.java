@@ -220,10 +220,15 @@ public final class ConfigManager {
                 var current = qres.get(id);
                 if (current == null || !current.custom && current.revision < com.mmorpg.quest.DefaultQuests.REVISION) qres.put(id, def);
             });
-            // Ancienne campagne (revision < 5) remplacee par le plan de quetes du lore.
-            var loreDefaults = com.mmorpg.quest.DefaultQuests.create();
-            qres.keySet().removeIf(id -> !qres.get(id).custom && qres.get(id).revision < com.mmorpg.quest.DefaultQuests.REVISION
-                    && (com.mmorpg.quest.DefaultQuests.LEGACY_IDS.contains(id) || qres.get(id).lore != null && !loreDefaults.containsKey(id)));
+            // Anciennes quetes par defaut (revision < 15) : supprimees, meme si une configuration partagee les rapporte.
+            qres.values().removeIf(d -> !d.custom && d.revision < com.mmorpg.quest.DefaultQuests.REVISION);
+            // Purge unique : toutes les anciennes quetes, editees comprises (copie gardee dans quests.json.avant-purge).
+            Path purged = dir().resolve("quetes_purgees_15");
+            if (!Files.exists(purged)) {
+                if (Files.exists(q)) Files.copy(q, dir().resolve("quests.json.avant-purge"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                qres.clear();
+                Files.writeString(purged, "", StandardCharsets.UTF_8);
+            }
             for (com.mmorpg.quest.QuestDef d : qres.values()) {
                 if (d.objectives == null) d.objectives = new java.util.ArrayList<>();
                 if (d.requires == null) d.requires = new java.util.ArrayList<>();

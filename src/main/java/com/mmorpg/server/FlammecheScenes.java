@@ -165,7 +165,7 @@ public final class FlammecheScenes {
                     if (d.flammecheHatched) QuestManager.onAction(p, "lore:eclosion", 1);       // deja ne a l'accueil : l'etape est validee
                     else hatch(p, false);
                 } else if (server.getTickCount() % 20 == 3 && alive && !d.flammecheHatched && !d.completedQuests.contains(HATCH_QUEST)
-                        && !d.completedQuests.contains("tuto_fin") && MascotGuide.mascot(p) != null) hatch(p, true);       // accueil : le guide du tutoriel nait de l'oeuf
+                        && !d.completedQuests.contains("tuto_fin") && !com.mmorpg.quest.DefaultQuests.tutorialIds().isEmpty() && MascotGuide.mascot(p) != null) hatch(p, true);       // accueil : le guide du tutoriel nait de l'oeuf
                 else if (server.getTickCount() % 8 == 0) aura(p, d);
                 continue;
             }

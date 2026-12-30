@@ -1,373 +1,8 @@
 [
   {
     "who": "Flammèche",
-    "text": "Salut, voyageur ! Je suis Flammèche, ton guide. Tu n'as rien sur toi : ici, tout se fabrique. Suis mes missions et tu deviendras un héros !",
-    "key": "8986674c4147"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Voici de quoi forger ta première pioche et ta houe. Direction la Forge Arcanique !",
-    "key": "e7508f894b5b"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Cherche la Forge Arcanique du spawn (bloc de forge) et ouvre-la en faisant un clic droit dessus.",
-    "key": "dffb407dd649"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Voilà la forge ! Chaque recette montre les matériaux, l'or et le niveau requis.",
-    "key": "38ead8688e79"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Dans la forge, onglet Outils : fabrique ta Pioche du débutant avec les matériaux que je t'ai donnés.",
-    "key": "7f30bd70f33b"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Belle pioche ! Elle servira à extraire la Verdite sur les gisements.",
-    "key": "d5a67e2ebffe"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Maintenant la houe du débutant, pour labourer la terre et cultiver tes premières graines.",
-    "key": "0ff51d987173"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Parfait ! Tu pourras bientôt cultiver. Voici quelques graines de Lueur.",
-    "key": "8a062079afa9"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Le monde d'Aeloria regorge de minerais ! Passe voir le marchand de minerais du spawn avant de partir à la pioche.",
-    "key": "bda622e523bd"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les gisements sont dangereux mais précieux. Prends garde aux monstres !",
-    "key": "4e024e5dc0df"
-  },
-  {
-    "who": "Flammèche",
-    "text": "À la pioche, mine 10 minerais de Verdite. Chaque minerai fait aussi progresser ton métier de Mineur !",
-    "key": "d96d6f5964e5"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Bravo, mineur ! Voici de quoi forger ta première arme.",
-    "key": "3e79c1d31176"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Pour les équipements avancés, il faut compresser les lingots. Va voir la Presse de compression du spawn !",
-    "key": "d42ff7d0ef1c"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Retiens-le : seize lingots donnent un minerai compressé.",
-    "key": "6107691a7a34"
-  },
-  {
-    "who": "Flammèche",
-    "text": "À la forge, fabrique l'arme de ta classe avec les matériaux reçus. Un héros sans arme, ça ne va pas loin !",
-    "key": "a0396acfaa37"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Voici ton arme ! Prends-la en main et prépare ton armure.",
-    "key": "2f39892f3046"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Il te faut maintenant une armure complète : casque, plastron, jambières et bottes. Équipe-les ensuite !",
-    "key": "606c83e85827"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Te voilà équipé ! Voici des potions, du mana et des parchemins de téléportation pour la route.",
-    "key": "fd5cc1ac2cf1"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Appuie sur [M] pour ouvrir le menu du personnage. Équipe ton armure et regarde tes attributs !",
-    "key": "e89c4249351b"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Chaque niveau te donne des points d'attributs à répartir : force, esprit, vitalité...",
-    "key": "160a62629dd3"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Ouvre l'onglet Compétences. Place-les dans ta barre pour les lancer en combat !",
-    "key": "6d9cba566123"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les compétences montent de rang avec tes points. Choisis bien !",
-    "key": "466c9173d66a"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Pars en zone de chasse et élimine 3 monstres avec ton arme. Garde des potions sous la main !",
-    "key": "248d813d4d40"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Bien joué ! Le butin des monstres sert à forger de meilleurs équipements.",
-    "key": "950e6a6d5c54"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Chaque monstre vaincu s'ajoute au Bestiaire, avec son butin. Ouvre-le pour voir ce que tu as déjà croisé !",
-    "key": "13f3703a4a6b"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Compléter le bestiaire apporte des récompenses et des succès.",
-    "key": "b9574a4095ba"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Ouvre l'onglet Quêtes : tu y suis tes missions et peux choisir celle à afficher à l'écran.",
-    "key": "09c344536ec1"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Tu peux aussi abandonner une quête que tu ne veux plus faire.",
-    "key": "6e57fb7ebe1f"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Il y a trois métiers : Pêcheur, Fermier et Mineur. Ouvre l'onglet Métiers pour voir leurs bonus tous les 5 niveaux !",
-    "key": "68135a54ed14"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Chaque palier de métier offre des récompenses : titres, plats, cosmétiques...",
-    "key": "5d3ab5b540c0"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Voici une canne ! Équipe-la, lance-la dans l'eau et, quand ça mord, clique dans la zone de la jauge pour ramener la prise.",
-    "key": "1568160f4459"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Quelle prise ! Les poissons rares, les coffres et les trésors t'attendent dans les eaux profondes.",
-    "key": "245b2a222726"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Laboure la terre avec ta houe, plante des graines de Lueur et récolte-les quand elles sont mûres !",
-    "key": "e030e21ab47c"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Un vrai fermier ! Les plats de métier renforcent ton personnage.",
-    "key": "22346aa734ee"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Parle à un marchand : tu peux y vendre ton butin et acheter des potions, des graines et des outils.",
-    "key": "f6f34cf477fa"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Garde ton or : la banque et l'hôtel des ventes en ont aussi besoin.",
-    "key": "398da4de388d"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Passe à la banque d'Aeloria : tu y déposes ton or et tes objets, à l'abri des pertes en expédition.",
-    "key": "6c57264b61f5"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Ta banque est partagée entre tous les serveurs du royaume.",
-    "key": "07f2d323d93b"
-  },
-  {
-    "who": "Flammèche",
-    "text": "À l'hôtel des ventes, tu mets tes objets en vente aux autres joueurs et tu achètes les leurs. Va le visiter !",
-    "key": "963954ad6680"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Pense à comparer les prix avant de vendre.",
-    "key": "1ab64d061cc9"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les téléporteurs te mènent d'une zone à l'autre. Ouvre-en un pour voir les destinations !",
-    "key": "653dc26c71c8"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les nouvelles destinations se débloquent avec ton niveau.",
-    "key": "e4083d8d08b2"
-  },
-  {
-    "who": "Flammèche",
-    "text": "L'union fait la force ! Ouvre l'onglet Groupe pour inviter des amis : les donjons se font à plusieurs.",
-    "key": "15c66b840317"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Le chef du groupe décide quand lancer l'expédition.",
-    "key": "a1d175e37c8c"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Parle au Maître des donjons : choisis un donjon et sa difficulté. Attention, le butin de session peut être perdu à la mort !",
-    "key": "4923d38868e1"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Chaque donjon cache un boss et un butin rare.",
-    "key": "4fd810778424"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Pour créer ou rejoindre une guilde, va voir Élyra au hall des guildes. L'onglet Guilde résume ensuite la tienne : chat privé, raids et arènes de guilde !",
-    "key": "22a45f600141"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Une guilde, c'est une famille. Le chat de guilde est un canal à part.",
-    "key": "0fe38c03c565"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Dans l'arène, tu affrontes d'autres joueurs et gagnes des points de rang. Ouvre l'onglet Arène !",
-    "key": "3b434580bcdc"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les récompenses d'arène s'échangent chez l'Intendant.",
-    "key": "f48040d958e5"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Pour échanger avec un autre joueur, tape /trade suivi de son pseudo. Un double accord est demandé : aucune arnaque possible ! Seul ? Tape simplement /trade pour valider.",
-    "key": "24cf52d43bba"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les deux joueurs doivent confirmer l'échange.",
-    "key": "cc319c3b58aa"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Chaque exploit débloque un succès et parfois un titre. Ouvre l'onglet Succès pour voir lesquels t'attendent !",
-    "key": "2aa09a213cab"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Tu peux afficher ton titre favori au-dessus de ta tête.",
-    "key": "ffc0e9b23ea1"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Une pancarte du spawn propose des défis chaque semaine, avec de belles récompenses. Va la lire !",
-    "key": "2b3a2aafa70f"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les quêtes hebdomadaires se renouvellent chaque semaine.",
-    "key": "6970be5553aa"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les familiers sont de fidèles compagnons qui donnent des bonus ! Ouvre l'onglet Familiers pour voir lesquels tu possèdes.",
-    "key": "f73875bae389"
-  },
-  {
-    "who": "Flammèche",
-    "text": "On obtient les familiers dans les caisses et les Lucky Blocks.",
-    "key": "c570a83389c9"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Pour aller plus vite, rien de tel qu'une monture. Ouvre l'onglet Montures !",
-    "key": "93ffe878e1cc"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Chaque monture a sa vitesse et son allure.",
-    "key": "46884cba31fd"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Un héros doit avoir de la prestance ! Ouvre l'onglet Cosmétiques pour personnaliser ton apparence.",
-    "key": "427267cd142b"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les cosmétiques n'ont aucun effet sur le combat.",
-    "key": "77623076e362"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Ton sac à dos te donne de la place en plus. Dans le menu personnage [M], clique sur « Ouvrir les sacs » !",
-    "key": "f5f6c742d072"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Des sacs plus grands se fabriquent à la forge.",
-    "key": "bf611a5a1e07"
-  },
-  {
-    "who": "Flammèche",
-    "text": "La boutique d'Aeloria a des cosmétiques et des extras. Jette-y un œil, rien ne t'oblige à acheter !",
-    "key": "b7dfe8eace20"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Les crédits de boutique sont une monnaie distincte de l'or.",
-    "key": "f20c6b3db53f"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Si tu as un doute, le Wiki intégré explique tout. Ouvre l'onglet Wiki !",
-    "key": "c96b7d8bd1bd"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Tu peux le consulter à tout moment.",
-    "key": "32a8a37fbafa"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Tu connais maintenant tout ce qu'il faut ! Reviens me voir pour ta récompense finale, puis parle à Maëlys : l'aventure t'attend.",
-    "key": "b3cf5e46e4ad"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Tu es prêt, héros ! Maëlys t'attend pour les vraies missions. Bonne chance, je veille sur toi !",
-    "key": "bd8fc84b0907"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Croaa ! ... Je veux dire : salut ! Je m'appelle Flammèche, et je te suis partout !",
-    "key": "2cdef613ff62"
-  },
-  {
-    "who": "Flammèche",
     "text": "Bienvenue sur Aeloria ! Deviens un héros de niveau 100 : quêtes, donjons, guildes et arènes t'attendent. Ouvre le Wiki pour découvrir chaque activité.",
     "key": "a59fe07179bc"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Tu as réussi «» ! Clique sur moi pour ta récompense.",
-    "key": "b91ccf14190c"
-  },
-  {
-    "who": "Flammèche",
-    "text": "Bravo ! Reviens me voir pour ta récompense.",
-    "key": "a043ca52bf23"
   },
   {
     "who": "Flammèche",
@@ -388,21 +23,6 @@
     "who": "Flammèche",
     "text": "Tu as senti ça ? Ton Éveil m'a fait grandir aussi !",
     "key": "6b623ccf8110"
-  },
-  {
-    "who": "Ysméralde",
-    "text": "Regarde ! L'œuf brûlant au pied du Seuil... il bouge !",
-    "key": "9df1d03f36a7"
-  },
-  {
-    "who": "Ysméralde",
-    "text": "Il se fissure ! Recule un peu...",
-    "key": "d02665372416"
-  },
-  {
-    "who": "Aeloria",
-    "text": "Un œuf de Braise frémit près de toi... il va éclore !",
-    "key": "2c142a198cdf"
   },
   {
     "who": "Sélène · Archiviste",
@@ -475,256 +95,6 @@
     "key": "8153afbfd122"
   },
   {
-    "who": "Maître des classes",
-    "text": "Approche, que je te regarde. Oui, quelque chose brûle là-dedans. Prouve-moi ta force sur le terrain, et j'éveillerai ta première évolution.",
-    "key": "5330e91173f7"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Tu le sens ? C'est ta force qui s'éveille. Elle ne se rendormira plus.",
-    "key": "df73f96a95e2"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Tu as survécu, c'est bien. Mais survivre ne suffit plus. Terrasse un seigneur de guerre, et nous reparlerons.",
-    "key": "c3aba6aa1724"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Il est tombé, et toi, tu es debout. Reçois ta deuxième évolution.",
-    "key": "8539842a8cfa"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "À ce stade, beaucoup abandonnent. Je ne leur en veux pas. Il me faut plusieurs boss du royaume. Tu es toujours là ? Alors va.",
-    "key": "68bb779a4cf1"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Je t'ai vu arriver sans rien. Aujourd'hui, c'est toi que l'on craint. Reçois ta troisième évolution.",
-    "key": "3b9f5109498f"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Voici la dernière porte. Derrière, il n'y a plus de maître, plus de leçon. Seulement ton nom, gravé dans la pierre. Va le chercher.",
-    "key": "5709809f7356"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Il n'y a plus d'élève devant moi. Il y a une légende. Je m'incline.",
-    "key": "3f4dbd487c50"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Thorgal. Oui, le forgeron. Mes artisans n'osent plus sortir, à cause des monstres. Fais le ménage dehors, et je t'apprendrai une vraie recette.",
-    "key": "2eaffa652150"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Du bon travail. Tiens, ce parchemin est à toi. Ne le brûle pas.",
-    "key": "d127d6bd56b8"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Encore toi ? Bien. J'aime les gens qui reviennent. Mêmes monstres, en plus nombreux, et un parchemin plus beau au bout.",
-    "key": "b6a290f1eee0"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Tu commences à avoir des mains de forgeron. Voilà ton dû.",
-    "key": "e1775e646c27"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Le métal ne ment jamais, et moi non plus : ce sera plus dur, cette fois. Va, et reviens avec tes dix doigts.",
-    "key": "6029f67fb558"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Dix doigts, je compte bien. Parfait. Prends ce parchemin.",
-    "key": "5dd1217d3059"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Il n'y a pas trois personnes dans cette cité à qui je montrerais cette recette. Fais en sorte d'être la quatrième.",
-    "key": "1531e35f2044"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Mon maître m'a donné ce parchemin. Aujourd'hui, je te le donne.",
-    "key": "2799cf55b234"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "C'est la dernière chose que je peux t'apprendre. Après ça, c'est toi qui me donneras des leçons. Allez, une dernière chasse.",
-    "key": "edeac54fdd4e"
-  },
-  {
-    "who": "Thorgal · Maître forgeron",
-    "text": "Voilà. Je n'ai plus rien à t'apprendre. Et crois-moi, je n'ai jamais dit ça à personne.",
-    "key": "36cfa3c74c62"
-  },
-  {
-    "who": "Maëlys · Accueil d’Aeloria",
-    "text": "Enfin te voilà ! Je suis Maëlys. Ici, tout le monde a commencé comme toi : les mains vides et les yeux grands ouverts. Va saluer Orin, l'artisan. La flèche violette te mènera jusqu'à lui.",
-    "key": "99877c348e0c"
-  },
-  {
-    "who": "Maëlys · Accueil d’Aeloria",
-    "text": "Tu trouves vite ton chemin. C'est bon signe !",
-    "key": "460274257421"
-  },
-  {
-    "who": "Orin · Artisan de la cité",
-    "text": "Orin, pour te servir. Le minerai devient lingot, le lingot devient lame. Le reste, c'est de la sueur. Quand tu en auras assez de mes histoires, passe voir Lysandre : c'est elle qui tient les comptes.",
-    "key": "563f179da1f4"
-  },
-  {
-    "who": "Orin · Artisan de la cité",
-    "text": "Reviens quand tu auras du métal. Le feu, lui, t'attendra.",
-    "key": "693ac9da7549"
-  },
-  {
-    "who": "Lysandre · Intendante",
-    "text": "Lysandre, intendante. Une pièce dépensée est une pièce perdue, une pièce placée est une amie. La banque garde ton or, l'hôtel des ventes le fait grandir. Maintenant, va voir Érian. Les remparts, c'est son affaire.",
-    "key": "8729fc1c479c"
-  },
-  {
-    "who": "Lysandre · Intendante",
-    "text": "Tes comptes sont justes. J'apprécie.",
-    "key": "81e4449175c8"
-  },
-  {
-    "who": "Érian · Éclaireur",
-    "text": "Moi, c'est Érian. Au-delà des remparts, il y a les plaines pour chasser, les mines pour creuser, et les donjons pour ceux qui n'écoutent pas leur mère. Le capitaine Vaël veut te voir. Ne le fais pas attendre.",
-    "key": "04608808d59d"
-  },
-  {
-    "who": "Érian · Éclaireur",
-    "text": "Pas mal. Tu marches presque sans faire de bruit.",
-    "key": "664add52dc21"
-  },
-  {
-    "who": "Capitaine Vaël",
-    "text": "Garde-à-vous ! Repos. Je suis le capitaine Vaël. Trois monstres, dans les plaines. Tu les élimines, tu reviens entier. Et emporte des potions : la bravoure, ça ne recoud pas les plaies.",
-    "key": "0e7cfba923f3"
-  },
-  {
-    "who": "Capitaine Vaël",
-    "text": "Trois sur trois, et toujours debout. Brenn, le garde-chasse, a du vrai travail pour toi. Rompez !",
-    "key": "a42ec3e10318"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Une arme, ça se porte. Une classe, ça se mérite. Montre-moi ce que tu sais faire.",
-    "key": "28e1f4e312d8"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Un début. Un vrai début.",
-    "key": "96d956c89f86"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Tu frappes fort, mais tu frappes n'importe où. Recommence. Et cette fois, réfléchis.",
-    "key": "9845bc6602ed"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Mieux. Tu commences à écouter.",
-    "key": "8807aee88188"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "La force, tu l'as. Maintenant, il me faut de l'endurance. Ne reviens pas avant d'avoir fini.",
-    "key": "872463d4a53d"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Tu es à bout de souffle, et pourtant tu souris. C'est exactement ça.",
-    "key": "d91b3d4a7fb3"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Un maître ne choisit pas ses combats. Aujourd'hui, toi non plus. Va.",
-    "key": "5683b6a9633f"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Tu n'as pas hésité. Je l'ai vu.",
-    "key": "2eb07f85179b"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "On commence à parler de toi dans les pavillons. Donne-leur une bonne raison de continuer.",
-    "key": "bbd539761935"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Ils parleront encore longtemps, crois-moi.",
-    "key": "1d01b601cc6e"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "À mi-chemin du sommet, le vent se lève. Accroche-toi, et continue de monter.",
-    "key": "85eb3702f366"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "La moitié du chemin est derrière toi. La plus facile, évidemment.",
-    "key": "16d8812bf9ba"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Je ne t'apprends plus à te battre. Je t'apprends à ne plus avoir peur. Va, prouve-le.",
-    "key": "6d684bc69456"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Pas un tremblement. Bien.",
-    "key": "62680a265919"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Assez de menu fretin. Les boss du royaume t'attendent. Choisis-en deux, et ne les sous-estime pas.",
-    "key": "5df1da254159"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Deux géants de moins. Le royaume dormira mieux, ce soir.",
-    "key": "7b61a7deb661"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Ce sera long. Ce sera dur. Et personne ne viendra t'applaudir. C'est à cela qu'on reconnaît les grands.",
-    "key": "6c0198bbd761"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Moi, je t'applaudis. Une fois. N'en prends pas l'habitude.",
-    "key": "06b2cd4a7187"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Cinq boss. Les plus grands. J'en ai affronté trois, dans ma jeunesse, et j'en porte encore les marques.",
-    "key": "39ffeb005f3e"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Cinq... Tu m'as dépassé. J'attendais ce jour depuis longtemps.",
-    "key": "d8e622f6fe8b"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Voici ta dernière épreuve. Atteins le sommet de ton art, et inscris ton nom dans la légende. Je serai là pour le lire.",
-    "key": "352b9a5a6db2"
-  },
-  {
-    "who": "Maître des classes",
-    "text": "Tout Aeloria connaît ton nom. Mais moi, je l'ai su le premier.",
-    "key": "e30c29f3c89a"
-  },
-  {
     "who": "Maëlys · Accueil d’Aeloria",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
@@ -781,28 +151,8 @@
   },
   {
     "who": "Isaure · Éclaireur",
-    "text": "Tu sens cette vibration sous tes pieds ? Le Seuil tremble encore. Ysméralde a besoin d'aide pour les Pierres-Relais, et moi, j'ai pensé à toi.",
-    "key": "fe9c621272ea"
-  },
-  {
-    "who": "Isaure · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Isaure · Éclaireur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Jeanne · Artisan",
-    "text": "La forge attend du métal, et Brokkar attend la forge. Alors il grogne. Si tu pouvais lui ramener ce qu'il faut, tout le quartier te remercierait.",
-    "key": "5a08213a2ad1"
-  },
-  {
-    "who": "Jeanne · Artisan",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Jeanne · Artisan",
@@ -811,28 +161,8 @@
   },
   {
     "who": "Gwenaëlle · Artisan",
-    "text": "Tu as faim ? Moi, toujours. Prépare ce plat pour Mère Halvine, et garde-moi une assiette. Une petite. Bon, une grande.",
-    "key": "347f0348c138"
-  },
-  {
-    "who": "Gwenaëlle · Artisan",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Gwenaëlle · Artisan",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Lucien · Éclaireur",
-    "text": "Thalgrim compte ses livres tous les soirs. Tous les soirs, il en manque un. Tu veux bien le retrouver, avant qu'il ne devienne fou ?",
-    "key": "2c89df897983"
-  },
-  {
-    "who": "Lucien · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Lucien · Éclaireur",
@@ -841,28 +171,8 @@
   },
   {
     "who": "Nestor · Champion",
-    "text": "Personne ne t'oblige à relever le défi d'Orvald. Mais si tu recules, toute la garde le saura avant ce soir.",
-    "key": "ff5191b8c418"
-  },
-  {
-    "who": "Nestor · Champion",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Nestor · Champion",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Thibault · Éclaireur",
-    "text": "Imagine : te réveiller un matin, et ne plus connaître ton propre nom. C'est sa vie, à Sélian. Aide-le à se retrouver.",
-    "key": "e735e5ae80c1"
-  },
-  {
-    "who": "Thibault · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Thibault · Éclaireur",
@@ -871,28 +181,8 @@
   },
   {
     "who": "Maëlle · Éclaireur",
-    "text": "Ysméralde n'a pas dormi depuis trois nuits. Si les Pierres-Relais lâchent, plus personne ne voyage. Tu veux bien t'en occuper ?",
-    "key": "c44d4e598809"
-  },
-  {
-    "who": "Maëlle · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Maëlle · Éclaireur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Nestor · Artisan",
-    "text": "Brokkar a encore accepté une commande minuscule. Avec ses doigts, il écraserait tout ! Trouve-lui le métal, on fera le reste.",
-    "key": "954b79affd2f"
-  },
-  {
-    "who": "Nestor · Artisan",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Nestor · Artisan",
@@ -901,28 +191,8 @@
   },
   {
     "who": "Tiphaine · Artisan",
-    "text": "Un bon repas, ça vaut une armée. C'est ce que dit Mère Halvine. Va donc remplir ses marmites, tu ne le regretteras pas.",
-    "key": "def5c4971753"
-  },
-  {
-    "who": "Tiphaine · Artisan",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Tiphaine · Artisan",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Nicodème · Éclaireur",
-    "text": "Un livre, ça ne marche pas tout seul. Celui-là a disparu pendant la Brisure, et quelqu'un sait où il est. Ouvre l'œil.",
-    "key": "49ce005023f4"
-  },
-  {
-    "who": "Nicodème · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Nicodème · Éclaireur",
@@ -931,28 +201,8 @@
   },
   {
     "who": "Prosper · Champion",
-    "text": "Orvald ne peut plus se battre, alors il regarde les autres le faire. Donne-lui un beau combat à raconter !",
-    "key": "7145b7f36956"
-  },
-  {
-    "who": "Prosper · Champion",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Prosper · Champion",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Silvain · Éclaireur",
-    "text": "Si tu trouves un objet qui semble t'attendre, touche-le doucement. C'est peut-être un souvenir de Sélian.",
-    "key": "ea72696d4ae5"
-  },
-  {
-    "who": "Silvain · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Silvain · Éclaireur",
@@ -961,28 +211,8 @@
   },
   {
     "who": "Nestor · Éclaireur",
-    "text": "Chut... Écoute. Tu entends la pierre bourdonner ? Non ? Justement, elle devrait. Va voir ce qui cloche, s'il te plaît.",
-    "key": "4790764a65fd"
-  },
-  {
-    "who": "Nestor · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Nestor · Éclaireur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Tobias · Artisan",
-    "text": "Tu as déjà vu un géant essayer d'enfiler une aiguille ? Voilà où en est Brokkar. Rapporte-moi de quoi l'aider, avant qu'il ne casse son enclume.",
-    "key": "a100aff90758"
-  },
-  {
-    "who": "Tobias · Artisan",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Tobias · Artisan",
@@ -991,28 +221,8 @@
   },
   {
     "who": "Gareth · Artisan",
-    "text": "Mère Halvine s'est mis en tête de cuisiner un plat de chaque région. J'ai goûté le premier. Crois-moi, il faut l'aider à continuer !",
-    "key": "600194dddc2e"
-  },
-  {
-    "who": "Gareth · Artisan",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Gareth · Artisan",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Urbain · Éclaireur",
-    "text": "Ce que la Brisure a emporté, les livres s'en souviennent. Rapporte celui-ci à l'Archivaire. Et, je t'en prie, garde-le au sec.",
-    "key": "9d7abb63f827"
-  },
-  {
-    "who": "Urbain · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Urbain · Éclaireur",
@@ -1021,28 +231,8 @@
   },
   {
     "who": "Maëlle · Champion",
-    "text": "Tu as l'air solide. Orvald aussi l'a remarqué. Il te lance un défi, et entre nous, il a parié sur toi.",
-    "key": "2659a457fb85"
-  },
-  {
-    "who": "Maëlle · Champion",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Maëlle · Champion",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Lazare · Éclaireur",
-    "text": "Sélian a laissé des bouts de lui-même un peu partout. Un souvenir l'attend là-bas. Va le lui chercher, veux-tu ?",
-    "key": "18de728a5aef"
-  },
-  {
-    "who": "Lazare · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Lazare · Éclaireur",
@@ -1051,28 +241,8 @@
   },
   {
     "who": "Océane · Éclaireur",
-    "text": "Tu sens cette vibration sous tes pieds ? Le Seuil tremble encore. Ysméralde a besoin d'aide pour les Pierres-Relais, et moi, j'ai pensé à toi.",
-    "key": "fe9c621272ea"
-  },
-  {
-    "who": "Océane · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Océane · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Iseult · Artisan",
-    "text": "La forge attend du métal, et Brokkar attend la forge. Alors il grogne. Si tu pouvais lui ramener ce qu'il faut, tout le quartier te remercierait.",
-    "key": "5a08213a2ad1"
-  },
-  {
-    "who": "Iseult · Artisan",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Iseult · Artisan",
@@ -1081,28 +251,8 @@
   },
   {
     "who": "Yseult · Artisan",
-    "text": "Tu as faim ? Moi, toujours. Prépare ce plat pour Mère Halvine, et garde-moi une assiette. Une petite. Bon, une grande.",
-    "key": "347f0348c138"
-  },
-  {
-    "who": "Yseult · Artisan",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Yseult · Artisan",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Fabrice · Éclaireur",
-    "text": "Thalgrim compte ses livres tous les soirs. Tous les soirs, il en manque un. Tu veux bien le retrouver, avant qu'il ne devienne fou ?",
-    "key": "2c89df897983"
-  },
-  {
-    "who": "Fabrice · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Fabrice · Éclaireur",
@@ -1111,28 +261,8 @@
   },
   {
     "who": "Corvin · Champion",
-    "text": "Personne ne t'oblige à relever le défi d'Orvald. Mais si tu recules, toute la garde le saura avant ce soir.",
-    "key": "ff5191b8c418"
-  },
-  {
-    "who": "Corvin · Champion",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Corvin · Champion",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Gareth · Éclaireur",
-    "text": "Imagine : te réveiller un matin, et ne plus connaître ton propre nom. C'est sa vie, à Sélian. Aide-le à se retrouver.",
-    "key": "e735e5ae80c1"
-  },
-  {
-    "who": "Gareth · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Gareth · Éclaireur",
@@ -1141,28 +271,8 @@
   },
   {
     "who": "Anselme · Éclaireur",
-    "text": "Ysméralde n'a pas dormi depuis trois nuits. Si les Pierres-Relais lâchent, plus personne ne voyage. Tu veux bien t'en occuper ?",
-    "key": "c44d4e598809"
-  },
-  {
-    "who": "Anselme · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Anselme · Éclaireur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Anselme · Artisan",
-    "text": "Brokkar a encore accepté une commande minuscule. Avec ses doigts, il écraserait tout ! Trouve-lui le métal, on fera le reste.",
-    "key": "954b79affd2f"
-  },
-  {
-    "who": "Anselme · Artisan",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Anselme · Artisan",
@@ -1171,28 +281,8 @@
   },
   {
     "who": "Maëlle · Artisan",
-    "text": "Un bon repas, ça vaut une armée. C'est ce que dit Mère Halvine. Va donc remplir ses marmites, tu ne le regretteras pas.",
-    "key": "def5c4971753"
-  },
-  {
-    "who": "Maëlle · Artisan",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Maëlle · Artisan",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Mirelle · Éclaireur",
-    "text": "Un livre, ça ne marche pas tout seul. Celui-là a disparu pendant la Brisure, et quelqu'un sait où il est. Ouvre l'œil.",
-    "key": "49ce005023f4"
-  },
-  {
-    "who": "Mirelle · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Mirelle · Éclaireur",
@@ -1201,83 +291,18 @@
   },
   {
     "who": "Vladimir · Champion",
-    "text": "Orvald ne peut plus se battre, alors il regarde les autres le faire. Donne-lui un beau combat à raconter !",
-    "key": "7145b7f36956"
-  },
-  {
-    "who": "Vladimir · Champion",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Vladimir · Champion",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Romane · Éclaireur",
-    "text": "Si tu trouves un objet qui semble t'attendre, touche-le doucement. C'est peut-être un souvenir de Sélian.",
-    "key": "ea72696d4ae5"
-  },
-  {
-    "who": "Romane · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Romane · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
   },
   {
     "who": "Vladimir · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Vladimir · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Vladimir · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Vladimir · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Vladimir · Collecteur",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
-  },
-  {
-    "who": "Vladimir · Collecteur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Wilfrid · Éclaireur",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Wilfrid · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Wilfrid · Éclaireur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Wilfrid · Éclaireur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
   },
   {
     "who": "Wilfrid · Éclaireur",
@@ -1286,48 +311,8 @@
   },
   {
     "who": "Morgane · Érudit",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Morgane · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Morgane · Érudit",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Morgane · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Morgane · Érudit",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Pacôme · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Pacôme · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Pacôme · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Pacôme · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Pacôme · Collecteur",
@@ -1336,48 +321,8 @@
   },
   {
     "who": "Quentin · Messager",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
-  },
-  {
-    "who": "Quentin · Messager",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Quentin · Messager",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Quentin · Messager",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Quentin · Messager",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Thibault · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Thibault · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Thibault · Enquêteur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Thibault · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Thibault · Enquêteur",
@@ -1386,68 +331,13 @@
   },
   {
     "who": "Éloi · Traqueur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Éloi · Traqueur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Éloi · Traqueur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Éloi · Traqueur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Gaspard · Érudit",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Gaspard · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Gaspard · Érudit",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Gaspard · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Gaspard · Érudit",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Brunehilde · Arbitre",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Brunehilde · Arbitre",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Brunehilde · Arbitre",
-    "text": "Vite, vite, vite ! On discutera quand tu reviendras.",
-    "key": "d4bf28da4cca"
-  },
-  {
-    "who": "Brunehilde · Arbitre",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Brunehilde · Arbitre",
@@ -1456,48 +346,8 @@
   },
   {
     "who": "Hugolin · Maître d’épreuve",
-    "text": "Tu as de bonnes bottes ? Parfait. Parce que le temps court déjà. Allez, file !",
-    "key": "a48fc1e29832"
-  },
-  {
-    "who": "Hugolin · Maître d’épreuve",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Hugolin · Maître d’épreuve",
-    "text": "Le sablier est retourné. Ne me regarde pas comme ça, cours !",
-    "key": "cd847b383ed1"
-  },
-  {
-    "who": "Hugolin · Maître d’épreuve",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Hugolin · Maître d’épreuve",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Ignace · Maître d’épreuve",
-    "text": "Vite, vite, vite ! On discutera quand tu reviendras.",
-    "key": "d4bf28da4cca"
-  },
-  {
-    "who": "Ignace · Maître d’épreuve",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Ignace · Maître d’épreuve",
-    "text": "Tu as de bonnes bottes ? Parfait. Parce que le temps court déjà. Allez, file !",
-    "key": "a48fc1e29832"
-  },
-  {
-    "who": "Ignace · Maître d’épreuve",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Ignace · Maître d’épreuve",
@@ -1506,63 +356,13 @@
   },
   {
     "who": "Klervi · Maître d’épreuve",
-    "text": "Le sablier est retourné. Ne me regarde pas comme ça, cours !",
-    "key": "cd847b383ed1"
-  },
-  {
-    "who": "Klervi · Maître d’épreuve",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Klervi · Maître d’épreuve",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Gaspard · Collecteur",
-    "text": "J'ai trouvé le carnet d'un Cadet. Il raconte les jours d'après la Brisure. Aide-moi à comprendre ce qu'il cherchait.",
-    "key": "66be238040c9"
-  },
-  {
-    "who": "Gaspard · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Gaspard · Collecteur",
-    "text": "Ce gamin marche depuis des jours. Il ne tiendra pas une nuit de plus tout seul. Tu l'accompagnes ?",
-    "key": "148ce9d1403b"
-  },
-  {
-    "who": "Gaspard · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Gaspard · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Tanguy · Messager",
-    "text": "Plus de vivres, plus de matériel, et le convoi qui ne vient pas. On n'a plus que toi. Rien que ça !",
-    "key": "a2b6f71c1db6"
-  },
-  {
-    "who": "Tanguy · Messager",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Tanguy · Messager",
-    "text": "Les plus beaux endroits ne sont sur aucune carte. Cherche bien, il y en a deux que personne n'a jamais notés.",
-    "key": "f82108621f6d"
-  },
-  {
-    "who": "Tanguy · Messager",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Tanguy · Messager",
@@ -1571,68 +371,13 @@
   },
   {
     "who": "Maëlle · Traqueur",
-    "text": "Les autres bêtes s'écartent quand elle passe. Ça devrait te suffire pour comprendre. Prépare-toi bien.",
-    "key": "6913c19b5f89"
-  },
-  {
-    "who": "Maëlle · Traqueur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Maëlle · Traqueur",
-    "text": "Vise le geôlier d'abord, les cages ensuite. Et ne laisse personne derrière toi.",
-    "key": "ce75d3224dac"
-  },
-  {
-    "who": "Maëlle · Traqueur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Valène · Érudit",
-    "text": "Quatre runes, un seul ordre, et des siècles de silence. Les Ancéliens aimaient les énigmes. Et toi ?",
-    "key": "4bac7a5fdce0"
-  },
-  {
-    "who": "Valène · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Valène · Érudit",
-    "text": "Un courant d'air qui sort de la roche, ce n'est jamais un hasard. Trouve l'entrée, et tiens ta langue.",
-    "key": "90d3c0339633"
-  },
-  {
-    "who": "Valène · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Valène · Érudit",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Dagmar · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Dagmar · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Dagmar · Enquêteur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Dagmar · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Dagmar · Enquêteur",
@@ -1641,43 +386,8 @@
   },
   {
     "who": "Wilfrid · Arbitre",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Wilfrid · Arbitre",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Wilfrid · Arbitre",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Osric · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Osric · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Osric · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Osric · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Osric · Collecteur",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
   },
   {
     "who": "Osric · Collecteur",
@@ -1686,48 +396,8 @@
   },
   {
     "who": "Valène · Éclaireur",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Valène · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Valène · Éclaireur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Valène · Éclaireur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
-  },
-  {
-    "who": "Valène · Éclaireur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Aldric · Érudit",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Aldric · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Aldric · Érudit",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Aldric · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Aldric · Érudit",
@@ -1736,78 +406,8 @@
   },
   {
     "who": "Jeanne · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Jeanne · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Jeanne · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Jeanne · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Jeanne · Collecteur",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
-  },
-  {
-    "who": "Jeanne · Collecteur",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Jeanne · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Jeanne · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Wilfrid · Enquêteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Wilfrid · Enquêteur",
@@ -1816,103 +416,13 @@
   },
   {
     "who": "Viviane · Éclaireur",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Viviane · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Viviane · Éclaireur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Viviane · Éclaireur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Viviane · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Viviane · Éclaireur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
   },
   {
     "who": "Odile · Collecteur",
-    "text": "J'ai trouvé le carnet d'un Cadet. Il raconte les jours d'après la Brisure. Aide-moi à comprendre ce qu'il cherchait.",
-    "key": "66be238040c9"
-  },
-  {
-    "who": "Odile · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Odile · Collecteur",
-    "text": "Ce gamin marche depuis des jours. Il ne tiendra pas une nuit de plus tout seul. Tu l'accompagnes ?",
-    "key": "148ce9d1403b"
-  },
-  {
-    "who": "Odile · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Odile · Collecteur",
-    "text": "Plus de vivres, plus de matériel, et le convoi qui ne vient pas. On n'a plus que toi. Rien que ça !",
-    "key": "a2b6f71c1db6"
-  },
-  {
-    "who": "Odile · Collecteur",
-    "text": "Les plus beaux endroits ne sont sur aucune carte. Cherche bien, il y en a deux que personne n'a jamais notés.",
-    "key": "f82108621f6d"
-  },
-  {
-    "who": "Odile · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Odile · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Osric · Traqueur",
-    "text": "Les autres bêtes s'écartent quand elle passe. Ça devrait te suffire pour comprendre. Prépare-toi bien.",
-    "key": "6913c19b5f89"
-  },
-  {
-    "who": "Osric · Traqueur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Osric · Traqueur",
-    "text": "Vise le geôlier d'abord, les cages ensuite. Et ne laisse personne derrière toi.",
-    "key": "ce75d3224dac"
-  },
-  {
-    "who": "Osric · Traqueur",
-    "text": "Quatre runes, un seul ordre, et des siècles de silence. Les Ancéliens aimaient les énigmes. Et toi ?",
-    "key": "4bac7a5fdce0"
-  },
-  {
-    "who": "Osric · Traqueur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Osric · Traqueur",
-    "text": "Un courant d'air qui sort de la roche, ce n'est jamais un hasard. Trouve l'entrée, et tiens ta langue.",
-    "key": "90d3c0339633"
   },
   {
     "who": "Osric · Traqueur",
@@ -1921,83 +431,13 @@
   },
   {
     "who": "Jolan · Maître d’épreuve",
-    "text": "Vite, vite, vite ! On discutera quand tu reviendras.",
-    "key": "d4bf28da4cca"
-  },
-  {
-    "who": "Jolan · Maître d’épreuve",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Jolan · Maître d’épreuve",
-    "text": "Tu as de bonnes bottes ? Parfait. Parce que le temps court déjà. Allez, file !",
-    "key": "a48fc1e29832"
-  },
-  {
-    "who": "Jolan · Maître d’épreuve",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Jolan · Maître d’épreuve",
-    "text": "Le sablier est retourné. Ne me regarde pas comme ça, cours !",
-    "key": "cd847b383ed1"
-  },
-  {
-    "who": "Jolan · Maître d’épreuve",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Jolan · Maître d’épreuve",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Maëlle · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Maëlle · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Maëlle · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Maëlle · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Maëlle · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Dorian · Messager",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
-  },
-  {
-    "who": "Dorian · Messager",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Dorian · Messager",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Dorian · Messager",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Dorian · Messager",
@@ -2006,68 +446,13 @@
   },
   {
     "who": "Sévrin · Traqueur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Sévrin · Traqueur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Sévrin · Traqueur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
-  },
-  {
-    "who": "Sévrin · Traqueur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
   },
   {
     "who": "Quentin · Érudit",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Quentin · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Quentin · Érudit",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Quentin · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Quentin · Érudit",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Gareth · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Gareth · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Gareth · Enquêteur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Gareth · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Gareth · Enquêteur",
@@ -2076,43 +461,8 @@
   },
   {
     "who": "Quentin · Arbitre",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Quentin · Arbitre",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Quentin · Arbitre",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Nicodème · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Nicodème · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Nicodème · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Nicodème · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Nicodème · Collecteur",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
   },
   {
     "who": "Nicodème · Collecteur",
@@ -2121,123 +471,18 @@
   },
   {
     "who": "Kerrian · Éclaireur",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Kerrian · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Kerrian · Éclaireur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Kerrian · Éclaireur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Kerrian · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
   },
   {
     "who": "Kélia · Érudit",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Kélia · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Kélia · Érudit",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Kélia · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Kélia · Érudit",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Romane · Collecteur",
-    "text": "J'ai trouvé le carnet d'un Cadet. Il raconte les jours d'après la Brisure. Aide-moi à comprendre ce qu'il cherchait.",
-    "key": "66be238040c9"
-  },
-  {
-    "who": "Romane · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Romane · Collecteur",
-    "text": "Ce gamin marche depuis des jours. Il ne tiendra pas une nuit de plus tout seul. Tu l'accompagnes ?",
-    "key": "148ce9d1403b"
-  },
-  {
-    "who": "Romane · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Romane · Collecteur",
-    "text": "Plus de vivres, plus de matériel, et le convoi qui ne vient pas. On n'a plus que toi. Rien que ça !",
-    "key": "a2b6f71c1db6"
-  },
-  {
-    "who": "Romane · Collecteur",
-    "text": "Les plus beaux endroits ne sont sur aucune carte. Cherche bien, il y en a deux que personne n'a jamais notés.",
-    "key": "f82108621f6d"
-  },
-  {
-    "who": "Romane · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Romane · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Mirelle · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Mirelle · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Mirelle · Enquêteur",
-    "text": "Les autres bêtes s'écartent quand elle passe. Ça devrait te suffire pour comprendre. Prépare-toi bien.",
-    "key": "6913c19b5f89"
-  },
-  {
-    "who": "Mirelle · Enquêteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Mirelle · Enquêteur",
-    "text": "Vise le geôlier d'abord, les cages ensuite. Et ne laisse personne derrière toi.",
-    "key": "ce75d3224dac"
-  },
-  {
-    "who": "Mirelle · Enquêteur",
-    "text": "Quatre runes, un seul ordre, et des siècles de silence. Les Ancéliens aimaient les énigmes. Et toi ?",
-    "key": "4bac7a5fdce0"
   },
   {
     "who": "Mirelle · Enquêteur",
@@ -2246,58 +491,8 @@
   },
   {
     "who": "Eustache · Éclaireur",
-    "text": "Un courant d'air qui sort de la roche, ce n'est jamais un hasard. Trouve l'entrée, et tiens ta langue.",
-    "key": "90d3c0339633"
-  },
-  {
-    "who": "Eustache · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Eustache · Éclaireur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Eustache · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Eustache · Éclaireur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Eustache · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Iseult · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Iseult · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Iseult · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Iseult · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Iseult · Collecteur",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
   },
   {
     "who": "Iseult · Collecteur",
@@ -2306,48 +501,8 @@
   },
   {
     "who": "Xanthe · Éclaireur",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Xanthe · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Xanthe · Éclaireur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Xanthe · Éclaireur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
-  },
-  {
-    "who": "Xanthe · Éclaireur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Nolwenn · Érudit",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Nolwenn · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Nolwenn · Érudit",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Nolwenn · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Nolwenn · Érudit",
@@ -2356,138 +511,18 @@
   },
   {
     "who": "Silvain · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Silvain · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Silvain · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Silvain · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Silvain · Collecteur",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
-  },
-  {
-    "who": "Silvain · Collecteur",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Silvain · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Silvain · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Elwen · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Elwen · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Elwen · Enquêteur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Elwen · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Elwen · Enquêteur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Elwen · Enquêteur",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Elwen · Enquêteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Elwen · Enquêteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Sévrin · Éclaireur",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Sévrin · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Sévrin · Éclaireur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Sévrin · Éclaireur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Sévrin · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Sévrin · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Aldric · Collecteur",
-    "text": "J'ai trouvé le carnet d'un Cadet. Il raconte les jours d'après la Brisure. Aide-moi à comprendre ce qu'il cherchait.",
-    "key": "66be238040c9"
-  },
-  {
-    "who": "Aldric · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Aldric · Collecteur",
-    "text": "Ce gamin marche depuis des jours. Il ne tiendra pas une nuit de plus tout seul. Tu l'accompagnes ?",
-    "key": "148ce9d1403b"
-  },
-  {
-    "who": "Aldric · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Aldric · Collecteur",
-    "text": "Plus de vivres, plus de matériel, et le convoi qui ne vient pas. On n'a plus que toi. Rien que ça !",
-    "key": "a2b6f71c1db6"
   },
   {
     "who": "Aldric · Collecteur",
@@ -2496,88 +531,13 @@
   },
   {
     "who": "Ophélie · Éclaireur",
-    "text": "Les plus beaux endroits ne sont sur aucune carte. Cherche bien, il y en a deux que personne n'a jamais notés.",
-    "key": "f82108621f6d"
-  },
-  {
-    "who": "Ophélie · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Ophélie · Éclaireur",
-    "text": "Les autres bêtes s'écartent quand elle passe. Ça devrait te suffire pour comprendre. Prépare-toi bien.",
-    "key": "6913c19b5f89"
-  },
-  {
-    "who": "Ophélie · Éclaireur",
-    "text": "Vise le geôlier d'abord, les cages ensuite. Et ne laisse personne derrière toi.",
-    "key": "ce75d3224dac"
-  },
-  {
-    "who": "Ophélie · Éclaireur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Philémon · Érudit",
-    "text": "Quatre runes, un seul ordre, et des siècles de silence. Les Ancéliens aimaient les énigmes. Et toi ?",
-    "key": "4bac7a5fdce0"
-  },
-  {
-    "who": "Philémon · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Philémon · Érudit",
-    "text": "Un courant d'air qui sort de la roche, ce n'est jamais un hasard. Trouve l'entrée, et tiens ta langue.",
-    "key": "90d3c0339633"
-  },
-  {
-    "who": "Philémon · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Philémon · Érudit",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Nestor · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Nestor · Collecteur",
@@ -2586,98 +546,13 @@
   },
   {
     "who": "Ivo · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Ivo · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Ivo · Enquêteur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Ivo · Enquêteur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
-  },
-  {
-    "who": "Ivo · Enquêteur",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Ivo · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Ivo · Enquêteur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
   },
   {
     "who": "Damien · Éclaireur",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Damien · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Damien · Éclaireur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Damien · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Damien · Éclaireur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Damien · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Damien · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Ignace · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Ignace · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Ignace · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Ignace · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Ignace · Collecteur",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
   },
   {
     "who": "Ignace · Collecteur",
@@ -2686,48 +561,8 @@
   },
   {
     "who": "Perrin · Éclaireur",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Perrin · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Perrin · Éclaireur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Perrin · Éclaireur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Perrin · Éclaireur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Damien · Érudit",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Damien · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Damien · Érudit",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Damien · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Damien · Érudit",
@@ -2736,133 +571,18 @@
   },
   {
     "who": "Célestin · Collecteur",
-    "text": "J'ai trouvé le carnet d'un Cadet. Il raconte les jours d'après la Brisure. Aide-moi à comprendre ce qu'il cherchait.",
-    "key": "66be238040c9"
-  },
-  {
-    "who": "Célestin · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Célestin · Collecteur",
-    "text": "Ce gamin marche depuis des jours. Il ne tiendra pas une nuit de plus tout seul. Tu l'accompagnes ?",
-    "key": "148ce9d1403b"
-  },
-  {
-    "who": "Célestin · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Célestin · Collecteur",
-    "text": "Plus de vivres, plus de matériel, et le convoi qui ne vient pas. On n'a plus que toi. Rien que ça !",
-    "key": "a2b6f71c1db6"
-  },
-  {
-    "who": "Célestin · Collecteur",
-    "text": "Les plus beaux endroits ne sont sur aucune carte. Cherche bien, il y en a deux que personne n'a jamais notés.",
-    "key": "f82108621f6d"
-  },
-  {
-    "who": "Célestin · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Célestin · Collecteur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
   },
   {
     "who": "Faustine · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Faustine · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Faustine · Enquêteur",
-    "text": "Les autres bêtes s'écartent quand elle passe. Ça devrait te suffire pour comprendre. Prépare-toi bien.",
-    "key": "6913c19b5f89"
-  },
-  {
-    "who": "Faustine · Enquêteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Faustine · Enquêteur",
-    "text": "Vise le geôlier d'abord, les cages ensuite. Et ne laisse personne derrière toi.",
-    "key": "ce75d3224dac"
-  },
-  {
-    "who": "Faustine · Enquêteur",
-    "text": "Quatre runes, un seul ordre, et des siècles de silence. Les Ancéliens aimaient les énigmes. Et toi ?",
-    "key": "4bac7a5fdce0"
-  },
-  {
-    "who": "Faustine · Enquêteur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Célestin · Éclaireur",
-    "text": "Un courant d'air qui sort de la roche, ce n'est jamais un hasard. Trouve l'entrée, et tiens ta langue.",
-    "key": "90d3c0339633"
-  },
-  {
-    "who": "Célestin · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Célestin · Éclaireur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Célestin · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Célestin · Éclaireur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
   },
   {
     "who": "Célestin · Éclaireur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Tobias · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Tobias · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Tobias · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Tobias · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Tobias · Collecteur",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
   },
   {
     "who": "Tobias · Collecteur",
@@ -2871,48 +591,8 @@
   },
   {
     "who": "Hadrien · Éclaireur",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Hadrien · Éclaireur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Hadrien · Éclaireur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Hadrien · Éclaireur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
-  },
-  {
-    "who": "Hadrien · Éclaireur",
     "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
     "key": "00620eb25723"
-  },
-  {
-    "who": "Odile · Érudit",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Odile · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Odile · Érudit",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Odile · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
   },
   {
     "who": "Odile · Érudit",
@@ -2921,108 +601,13 @@
   },
   {
     "who": "Tiphaine · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Tiphaine · Collecteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Zélie · Traqueur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Zélie · Traqueur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Zélie · Traqueur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Zélie · Traqueur",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Zélie · Traqueur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Zélie · Traqueur",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Zélie · Traqueur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Viviane · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Viviane · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Viviane · Enquêteur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Viviane · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Viviane · Enquêteur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Viviane · Enquêteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Viviane · Enquêteur",
@@ -3031,78 +616,13 @@
   },
   {
     "who": "Dorian · Collecteur",
-    "text": "J'ai trouvé le carnet d'un Cadet. Il raconte les jours d'après la Brisure. Aide-moi à comprendre ce qu'il cherchait.",
-    "key": "66be238040c9"
-  },
-  {
-    "who": "Dorian · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Dorian · Collecteur",
-    "text": "Ce gamin marche depuis des jours. Il ne tiendra pas une nuit de plus tout seul. Tu l'accompagnes ?",
-    "key": "148ce9d1403b"
-  },
-  {
-    "who": "Dorian · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Dorian · Collecteur",
-    "text": "Plus de vivres, plus de matériel, et le convoi qui ne vient pas. On n'a plus que toi. Rien que ça !",
-    "key": "a2b6f71c1db6"
-  },
-  {
-    "who": "Dorian · Collecteur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
   },
   {
     "who": "Sigrun · Éclaireur",
-    "text": "Les plus beaux endroits ne sont sur aucune carte. Cherche bien, il y en a deux que personne n'a jamais notés.",
-    "key": "f82108621f6d"
-  },
-  {
-    "who": "Sigrun · Éclaireur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Sigrun · Éclaireur",
-    "text": "Les autres bêtes s'écartent quand elle passe. Ça devrait te suffire pour comprendre. Prépare-toi bien.",
-    "key": "6913c19b5f89"
-  },
-  {
-    "who": "Sigrun · Éclaireur",
-    "text": "Vise le geôlier d'abord, les cages ensuite. Et ne laisse personne derrière toi.",
-    "key": "ce75d3224dac"
-  },
-  {
-    "who": "Sigrun · Éclaireur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
-  },
-  {
-    "who": "Maëlle · Érudit",
-    "text": "Quatre runes, un seul ordre, et des siècles de silence. Les Ancéliens aimaient les énigmes. Et toi ?",
-    "key": "4bac7a5fdce0"
-  },
-  {
-    "who": "Maëlle · Érudit",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Maëlle · Érudit",
-    "text": "Un courant d'air qui sort de la roche, ce n'est jamais un hasard. Trouve l'entrée, et tiens ta langue.",
-    "key": "90d3c0339633"
-  },
-  {
-    "who": "Maëlle · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
   },
   {
     "who": "Maëlle · Érudit",
@@ -3111,138 +631,18 @@
   },
   {
     "who": "Dagmar · Collecteur",
-    "text": "Son écriture tremble de plus en plus, au fil des pages. Ce Cadet a vu quelque chose. Rapporte-moi ce qu'il décrit, je veux en avoir le cœur net.",
-    "key": "107addd79870"
-  },
-  {
-    "who": "Dagmar · Collecteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Dagmar · Collecteur",
-    "text": "Quelqu'un l'attend, au bout de cette route. Fais en sorte qu'il arrive. C'est tout ce que je te demande.",
-    "key": "c0a19e4e0966"
-  },
-  {
-    "who": "Dagmar · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Dagmar · Collecteur",
-    "text": "Ils tiennent le camp avec trois fois rien, et ils ne se plaignent jamais. Alors c'est moi qui demande à leur place.",
-    "key": "7988c5b57e17"
-  },
-  {
-    "who": "Dagmar · Collecteur",
-    "text": "Sélian dessine la carte d'Aeloria, une région après l'autre. Il manque encore des morceaux. Et toi, tu as de bonnes jambes.",
-    "key": "d0f1c4753a8b"
-  },
-  {
-    "who": "Dagmar · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Dagmar · Collecteur",
     "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
     "key": "c6296d202f3d"
   },
   {
     "who": "Gareth · Traqueur",
-    "text": "J'ai vu ses empreintes. Mon pied tenait dedans. Deux fois. Il faut arrêter cette bête.",
-    "key": "3707229267ac"
-  },
-  {
-    "who": "Gareth · Traqueur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Gareth · Traqueur",
-    "text": "Ils ont enfermé des innocents dans des cages. Je ne peux pas les atteindre, mais toi, si. Vite.",
-    "key": "fce98802cf1f"
-  },
-  {
-    "who": "Gareth · Traqueur",
-    "text": "J'ai essayé. J'ai eu mal à la tête pendant une semaine. Cherche la réponse à l'Archivaire, ça t'évitera ça.",
-    "key": "e481fd8a559d"
-  },
-  {
-    "who": "Gareth · Traqueur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Gareth · Traqueur",
-    "text": "Approche. Plus près. On dit qu'il existe une grotte, par ici, que même les géants ont oubliée.",
-    "key": "b37b9dfaec26"
-  },
-  {
-    "who": "Gareth · Traqueur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
   },
   {
     "who": "Urbain · Enquêteur",
-    "text": "Dans cette histoire, il n'y a pas de bonne réponse. Seulement la tienne. Réfléchis bien.",
-    "key": "670d3d1414a9"
-  },
-  {
-    "who": "Urbain · Enquêteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Urbain · Enquêteur",
-    "text": "Écoute tout le monde avant de décider. Après, tu ne pourras plus revenir en arrière.",
-    "key": "de3fddcadc63"
-  },
-  {
-    "who": "Urbain · Enquêteur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Urbain · Enquêteur",
-    "text": "Je ne te dirai pas quoi faire. Mais je saurai ce que tu as choisi. Tout finit par se savoir, ici.",
-    "key": "834abafd6427"
-  },
-  {
-    "who": "Urbain · Enquêteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Urbain · Enquêteur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Yvain · Collecteur",
-    "text": "La dernière page du carnet est arrachée. Tout ce qu'il me reste, c'est une liste. Tu m'aides à la réunir ?",
-    "key": "c8a1eba71957"
-  },
-  {
-    "who": "Yvain · Collecteur",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Yvain · Collecteur",
-    "text": "Il y a un survivant, là-bas, qui n'ose plus faire un pas. Reste près de lui, et ramène-le aux siens.",
-    "key": "d2c46c84f760"
-  },
-  {
-    "who": "Yvain · Collecteur",
-    "text": "Déjà de retour ? Eh bien, chapeau. Voilà ta récompense.",
-    "key": "82507296c94a"
-  },
-  {
-    "who": "Yvain · Collecteur",
-    "text": "Au camp avancé, ils comptent les miettes. Aide-moi à remplir les caisses avant la nuit.",
-    "key": "61c8501a8edf"
   },
   {
     "who": "Yvain · Collecteur",
@@ -3251,48 +651,8 @@
   },
   {
     "who": "Edmée · Éclaireur",
-    "text": "Sur la carte de Sélian, il reste un grand blanc, juste ici. Va marcher dedans, et reviens me dire ce que tu as vu !",
-    "key": "eea753dc30ae"
-  },
-  {
-    "who": "Edmée · Éclaireur",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
-  },
-  {
-    "who": "Edmée · Éclaireur",
-    "text": "Il y a une prime sur sa tête, et personne n'est revenu la toucher. Je ne te mens pas, ça sera dur.",
-    "key": "c658dbd646fb"
-  },
-  {
-    "who": "Edmée · Éclaireur",
-    "text": "La nuit, quand le vent tourne, on les entend appeler. Ouvre ces cages, je t'en supplie.",
-    "key": "053c56c45e80"
-  },
-  {
-    "who": "Edmée · Éclaireur",
     "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
     "key": "75170aa59461"
-  },
-  {
-    "who": "Béatrice · Érudit",
-    "text": "Derrière ces runes, il y a un trésor. Devant, il y a surtout des gens qui se sont trompés. Réfléchis avant de toucher !",
-    "key": "99eae0864442"
-  },
-  {
-    "who": "Béatrice · Érudit",
-    "text": "Je savais que je pouvais compter sur toi. Voici pour ta peine.",
-    "key": "a35917a57359"
-  },
-  {
-    "who": "Béatrice · Érudit",
-    "text": "C'est peut-être une histoire d'ivrogne. Mais l'ivrogne avait de la poussière d'or sur ses bottes. Moi, j'irais voir.",
-    "key": "5f1ce9dd96e2"
-  },
-  {
-    "who": "Béatrice · Érudit",
-    "text": "Tu as réussi ! Tiens, tu l'as bien mérité.",
-    "key": "9d5a18e26f33"
   },
   {
     "who": "Béatrice · Érudit",
@@ -3328,226 +688,6 @@
     "who": "Narrateur",
     "text": "À VOUS DE JOUER — Parlez aux Maîtres de classe : essayez, puis choisissez votre voie",
     "key": "0bf34008cd84"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Il y a des portes que l'on pousse, et des portes qui vous appellent.",
-    "key": "87f07c0b193b"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Cette nuit, le Seuil a prononcé votre nom. Vous avez répondu.",
-    "key": "0a9e709933d7"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Dans le Bois de Murmurelle, les arbres parlaient, autrefois.",
-    "key": "1a0a57209ae4"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Aujourd'hui ils crient, et plus personne n'ose les écouter.",
-    "key": "3e62e55d537b"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Sous la vase de Fangeterre dort un village entier.",
-    "key": "a7735e3a4448"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Certains soirs, quand la brume se lève, on y voit encore de la lumière.",
-    "key": "b3db474e1eee"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Au fond de Creuse-Braise, les pioches se sont tues.",
-    "key": "4da156afc278"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Quelque chose, dans le noir, a pris goût aux Éclats.",
-    "key": "08d0b84cba89"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Au Rempart de Veille, les torches brûlent toute la nuit.",
-    "key": "9166a0ab14c7"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les Fils de la Brisure approchent. Et en vous, une force s'éveille.",
-    "key": "93e4c0152437"
-  },
-  {
-    "who": "Narrateur",
-    "text": "À Cendrelune, la neige est grise et ne fond jamais.",
-    "key": "bf2a94cbd676"
-  },
-  {
-    "who": "Narrateur",
-    "text": "C'est de la cendre. Et sous la cendre, on chasse encore.",
-    "key": "4b0ab2ca324d"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Haute-Cadette n'a pas été vaincue. Elle a été oubliée.",
-    "key": "d33272773899"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Ses cloches sonnent pour des habitants qui ne savent pas qu'ils sont morts.",
-    "key": "e68996920e92"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Le jour de la Brisure, le ciel est tombé sur le désert, et le sable est devenu verre.",
-    "key": "7953d0984f52"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Méfiez-vous des reflets. L'un d'eux vous regarde.",
-    "key": "99ae870a789b"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Tous les Cadets n'ont pas fui. Certains se sont cachés.",
-    "key": "0682852a902d"
-  },
-  {
-    "who": "Narrateur",
-    "text": "À Refuge-Bas, on attend quelqu'un depuis si longtemps qu'on n'y croit plus.",
-    "key": "5b73b5408e34"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Le Fort de la Brisure a été bâti avec les pierres de nos villes.",
-    "key": "8cac531ba7f2"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Il est temps d'aller les reprendre.",
-    "key": "9845dce80683"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Au Col des Soupirs, le vent porte des voix.",
-    "key": "5d2f9d9a17e5"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les anciens disent qu'il ne faut jamais leur répondre.",
-    "key": "3ffb0759fb31"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Ici, la forêt entière a retenu son souffle, et ne l'a jamais relâché.",
-    "key": "29970e8389b3"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Feuilles, oiseaux, géants. Tout est pierre. Tout, sauf ce qui rôde.",
-    "key": "6b951ccbd8bf"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les pêcheurs de Sombrelac ne jettent plus leurs filets.",
-    "key": "cdce5868cb1f"
-  },
-  {
-    "who": "Narrateur",
-    "text": "La dernière fois, quelque chose, en bas, a tiré dessus.",
-    "key": "6914e6614a1c"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les Éclats murmurent depuis toujours.",
-    "key": "27fb7f515566"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Mais cette fois, ils murmurent tous le même nom : Malvorn.",
-    "key": "1889dc4783ab"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Ils portaient les mêmes couleurs que vous. Ils avaient juré le même serment.",
-    "key": "49e246edc519"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les Renégats savent comment vous vous battez. C'est eux qui vous l'ont appris.",
-    "key": "3cf199d168dd"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Voici le bord du monde, là où tout s'est brisé.",
-    "key": "5efdf414d730"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Au-delà du Cratère, les cartes s'arrêtent. Pas vous.",
-    "key": "1f6097ea7a35"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Dans cette forge, un roi a voulu fabriquer l'éternité.",
-    "key": "34b8f81366ab"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Le premier marteau frappe encore. Il n'a jamais reçu l'ordre d'arrêter.",
-    "key": "4380e74a033c"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Il manque une page à l'histoire d'Aeloria.",
-    "key": "560ed3121d26"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Quelqu'un l'a arrachée. Quelqu'un qui aimait Aelis.",
-    "key": "a1a6b369794c"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Entre deux mondes, il y a un fil. Et au bout du fil, une main.",
-    "key": "23d351f00ef7"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Le Tisseur vous attendait. Il vous a vu venir avant votre naissance.",
-    "key": "02da9aaa5047"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Un trône vide. Une couronne brisée. Un roi qui refuse de mourir.",
-    "key": "7f2a29ae434c"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Tout a commencé ici. C'est ici que tout s'achève.",
-    "key": "a015b47f415d"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les plaines refleurissent, les routes se remplissent de voyageurs.",
-    "key": "7837f6cddc7e"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Les enfants jouent à vous imiter, sabre en bois et cape de fortune.",
-    "key": "1ebcd099ee97"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Et quelque part, au-delà des montagnes, de nouvelles ombres commencent à bouger.",
-    "key": "b3138a71abb6"
-  },
-  {
-    "who": "Narrateur",
-    "text": "Merci d'avoir sauvé Aeloria.",
-    "key": "9e702488e628"
   },
   {
     "who": "Narrateur",
@@ -3648,5 +788,110 @@
     "who": "Narrateur",
     "text": "Citadelle du Néant — Au bord du monde, une couronne flotte au-dessus du vide",
     "key": "41fbc968730b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Matriastre, la Mère-Couvée",
+    "key": "b752cb957db2"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Gorbag, Chef de guerre gobelin",
+    "key": "fb86cd6adaa9"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Pharaos, le Roi des Sables",
+    "key": "9e0166edf382"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Volcarion, le Cœur du Volcan",
+    "key": "7a5ecb0c4f66"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Boréalis, le Mammouth des Glaces",
+    "key": "09de782d690b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Nihilarque, l'Archonte du Néant",
+    "key": "4442ce489d54"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Géodrax, le Cœur de la Géode",
+    "key": "ce1b07831d77"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Morvran, le Capitaine Noyé",
+    "key": "bd5bbaff4336"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Mycorhize, le Cœur du Mycélium",
+    "key": "0af1485f7ab1"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Ronceraine, la Reine des Ronces",
+    "key": "d300d1803d0a"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Vespéral, l'Organiste des Morts",
+    "key": "7608cadc29b6"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Fornax, le Colosse des Profondeurs",
+    "key": "099a8bc8ed69"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Ysolde, la Comtesse des Soupirs",
+    "key": "961d27646812"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Jadéon, l'Empereur de Jade",
+    "key": "5064f2ae1325"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Alchimère, l'Expérience Réussie",
+    "key": "f4c2c464760b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Thalassar, le Léviathan Englouti",
+    "key": "7c1030796596"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Palimpseste, le Grimoire Dévoreur",
+    "key": "79b77969c320"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Invictus, le Champion Éternel",
+    "key": "0b2f9c043ee8"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Le Grand Cadran",
+    "key": "cb50ccd46778"
+  },
+  {
+    "who": "Narrateur",
+    "text": "L'Œil du Cyclone",
+    "key": "ee39632e6cf9"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Le Cœur du Silence",
+    "key": "13b103e80ac0"
   }
 ]

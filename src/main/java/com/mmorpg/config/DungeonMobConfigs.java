@@ -199,5 +199,18 @@ public final class DungeonMobConfigs {
         drop(grg, "os_maudit", 0.25, 1, 2);
         drop(grg, "piece_or", 0.9, 3, 9);
         drop(grg, "pierre_amelioration", 0.1, 1, 1);
+        MobConfig flg = mob(m, "flagellant", "Flagellant", 35, Role.BRUTE, 0.3);
+        drop(flg, "os_maudit", 0.25, 1, 2);
+        drop(flg, "piece_or", 0.9, 3, 9);
+        drop(flg, "pierre_amelioration", 0.1, 1, 1);
+        MobConfig osc = mob(m, "ossecolosse", "Ossecolosse", 35, Role.BRUTE, 0.25);
+        drop(osc, "os_maudit", 0.4, 1, 3);
+        drop(osc, "poussiere_ame", 0.2, 1, 1);
+        drop(osc, "piece_or", 0.9, 4, 10);
+        drop(osc, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig ecs = mob(m, "encensier", "Encensier", 35, Role.LANCEUR, 0.25);
+        drop(ecs, "poussiere_ame", 0.4, 1, 2);
+        drop(ecs, "piece_or", 0.9, 4, 10);
+        drop(ecs, "pierre_amelioration", 0.11, 1, 1);
     }
 }

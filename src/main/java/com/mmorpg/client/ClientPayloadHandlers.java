@@ -71,7 +71,12 @@ public final class ClientPayloadHandlers {
                 if (mc.gui.screen() instanceof com.mmorpg.client.screen.LootEditorScreen screen) screen.receive(payload.extra());
                 else if (!payload.extra().contains("status")) mc.gui.setScreen(new com.mmorpg.client.screen.LootEditorScreen(payload.extra()));
             }
-            case S2COpenScreen.DUNGEON_SETUP -> mc.gui.setScreen(new com.mmorpg.client.screen.DungeonSetupScreen(payload.extra()));
+            case S2COpenScreen.DUNGEON_SETUP -> {
+                var x = payload.extra();
+                if (!x.getBooleanOr("tool", false)) mc.gui.setScreen(new com.mmorpg.client.screen.DungeonSetupScreen(x));
+                else if (mc.gui.screen() instanceof com.mmorpg.client.screen.DungeonToolScreen s) s.update(x);
+                else if (!x.getBooleanOr("refresh", false)) mc.gui.setScreen(new com.mmorpg.client.screen.DungeonToolScreen(x));
+            }
             case S2COpenScreen.CLASS_SELECT -> mc.gui.setScreen(new ClassSelectScreen());
             case S2COpenScreen.TELEPORTER -> mc.gui.setScreen(new TeleporterScreen(payload.extra()));
             case S2COpenScreen.TELEPORTER_SETUP -> mc.gui.setScreen(new TeleporterSetupScreen(payload.extra()));
