@@ -11072,5 +11072,117 @@
         "name": "mmorpg:sphinxet/ambiance2"
       }
     ]
+  },
+  "ushabti.pas": {
+    "subtitle": "subtitles.mmorpg.ushabti.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/pas1"
+      },
+      {
+        "name": "mmorpg:ushabti/pas2"
+      },
+      {
+        "name": "mmorpg:ushabti/pas3"
+      },
+      {
+        "name": "mmorpg:ushabti/pas4"
+      }
+    ]
+  },
+  "ushabti.tinte": {
+    "subtitle": "subtitles.mmorpg.ushabti.tinte",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/tinte1"
+      },
+      {
+        "name": "mmorpg:ushabti/tinte2"
+      }
+    ]
+  },
+  "ushabti.houe": {
+    "subtitle": "subtitles.mmorpg.ushabti.houe",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/houe1"
+      },
+      {
+        "name": "mmorpg:ushabti/houe2"
+      }
+    ]
+  },
+  "ushabti.fend": {
+    "subtitle": "subtitles.mmorpg.ushabti.fend",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/fend1"
+      },
+      {
+        "name": "mmorpg:ushabti/fend2"
+      }
+    ]
+  },
+  "ushabti.sillon": {
+    "subtitle": "subtitles.mmorpg.ushabti.sillon",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/sillon"
+      }
+    ]
+  },
+  "ushabti.epis": {
+    "subtitle": "subtitles.mmorpg.ushabti.epis",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/epis"
+      }
+    ]
+  },
+  "ushabti.saut": {
+    "subtitle": "subtitles.mmorpg.ushabti.saut",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/saut"
+      }
+    ]
+  },
+  "ushabti.eclats": {
+    "subtitle": "subtitles.mmorpg.ushabti.eclats",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/eclats"
+      }
+    ]
+  },
+  "ushabti.cri": {
+    "subtitle": "subtitles.mmorpg.ushabti.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/cri1"
+      },
+      {
+        "name": "mmorpg:ushabti/cri2"
+      }
+    ]
+  },
+  "ushabti.mort": {
+    "subtitle": "subtitles.mmorpg.ushabti.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/mort"
+      }
+    ]
+  },
+  "ushabti.ambiance": {
+    "subtitle": "subtitles.mmorpg.ushabti.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ushabti/ambiance1"
+      },
+      {
+        "name": "mmorpg:ushabti/ambiance2"
+      }
+    ]
   }
 }

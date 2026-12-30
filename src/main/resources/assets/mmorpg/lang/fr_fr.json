@@ -2182,5 +2182,18 @@
   "subtitles.mmorpg.sphinxet.colonne": "Une colonne de lumiere",
   "subtitles.mmorpg.sphinxet.cri": "La pierre se fend",
   "subtitles.mmorpg.sphinxet.mort": "Le Sphinxet s'effondre en sable",
-  "subtitles.mmorpg.sphinxet.ambiance": "Un ronronnement de pierre"
+  "subtitles.mmorpg.sphinxet.ambiance": "Un ronronnement de pierre",
+  "entity.mmorpg.ushabti": "Ushabti",
+  "item.mmorpg.ushabti_spawn_egg": "Œuf d'apparition de Ushabti",
+  "subtitles.mmorpg.ushabti.pas": "Un saut de faience",
+  "subtitles.mmorpg.ushabti.tinte": "La faience tinte",
+  "subtitles.mmorpg.ushabti.houe": "Des houes fendent l'air",
+  "subtitles.mmorpg.ushabti.fend": "La dalle se fend",
+  "subtitles.mmorpg.ushabti.sillon": "Un sillon se creuse",
+  "subtitles.mmorpg.ushabti.epis": "Des epis surgissent",
+  "subtitles.mmorpg.ushabti.saut": "L'Ushabti bondit",
+  "subtitles.mmorpg.ushabti.eclats": "La faience eclate",
+  "subtitles.mmorpg.ushabti.cri": "La glacure se fele",
+  "subtitles.mmorpg.ushabti.mort": "L'Ushabti se brise",
+  "subtitles.mmorpg.ushabti.ambiance": "Un cliquetis de faience"
 }

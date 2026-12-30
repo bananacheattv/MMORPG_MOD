@@ -170,3 +170,109 @@ NEMES = Mat(P_OR, level=0.6, noise=0.0, decos=[nemes])
 COLLIER = Mat(P_OR, level=0.6, noise=0.0, decos=[bandes([P_OR[5], P_LAPIS[3], P_OR[4], P_CORNALINE[4], P_OR[5], P_FAIENCE[5]])])
 BARBE = Mat(P_LAPIS, level=0.5, noise=0.0, decos=[bandes([P_LAPIS[3], P_LAPIS[4], P_OR[4]])])
 GRIFFE = Mat(P_OR, level=0.7, noise=0.1, scale=1, grad=0.3, up=0.2, rim=0.2)
+
+
+# ------------------------------------------------------------------------------------------------ Ushabti
+# Serviteur funeraire de faience turquoise glacee, reveille pour travailler a la place du mort : corps momiforme, bras
+# croises tenant deux houes de bronze, panier de corde dans le dos, perruque tripartite noire bleutee, collier peint ;
+# une colonne de hieroglyphes noirs (la formule « Me voici ») court sur ses jambes. Glacure craquelee, reflets laiteux.
+
+def glacure(f):
+    """Faience glacee : craquelures fines sombres, reflets laiteux en biais, coulures plus claires vers le haut."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 6)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for _ in range(r.randrange(2, 5)):
+            f.px(x, y, P_FAIENCE[2])
+            x += r.choice((-1, 1))
+            y += r.choice((0, 1))
+    for _ in range(max(1, (f.w + f.h) // 7)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        f.px(x, y, P_FAIENCE[6])
+        f.px(x + 1, y - 1, P_FAIENCE[5])
+
+
+def formule(f):
+    """Colonne de hieroglyphes noirs peints sur l'avant (la formule du chapitre VI), cadre de deux filets."""
+    if f.name != 'north' or f.w < 3:
+        return
+    signs = [((1, 0), (0, 1), (1, 1), (2, 1), (1, 2)), ((0, 0), (1, 0), (2, 0), (1, 1), (0, 2), (2, 2)),
+             ((0, 0), (1, 1), (2, 0), (0, 2), (2, 2)), ((0, 0), (0, 1), (1, 1), (2, 1), (2, 2)), ((0, 1), (1, 0), (2, 1), (1, 2))]
+    cx = f.w // 2
+    for y in range(f.h):
+        f.px(cx - 2, y, P_BITUME[2])
+        f.px(cx + 2, y, P_BITUME[2])
+    r = f.rng
+    for y0 in range(1, f.h - 2, 4):
+        for dx, dy in r.choice(signs):
+            f.px(cx - 1 + dx, y0 + dy, P_BITUME[1])
+
+
+def collier_peint(f):
+    """Collier ousekh peint en noir et turquoise sombre sur la glacure (rangs concentriques, gouttes)."""
+    if f.name == 'down':
+        return
+    for y in range(f.h):
+        for x in range(f.w):
+            k = (y if f.side else x) % 3
+            if k == 0:
+                f.px(x, y, P_BITUME[2])
+            elif k == 2 and x % 2 == 0:
+                f.px(x, y, P_LAPIS[4])
+    if f.name == 'north':
+        for x in range(1, f.w - 1, 2):
+            f.px(x, f.h - 1, P_BITUME[1])
+
+
+def perruque(f):
+    """Perruque tripartite : meches verticales noires bleutees, bandeau peint."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = x % 2 if f.side or f.name in ('up', 'down') else x % 2
+            f.px(x, y, P_LAPIS[3] if k else P_BITUME[3])
+    if f.name == 'up':
+        for x in range(f.w):
+            f.px(x, f.h // 2, P_LAPIS[3])
+
+
+def visage_ushabti(f):
+    """Visage de faience : grands yeux fardes (blanc qui luit, trait de khol qui s'etire vers la tempe), sourcils peints,
+    ombre du nez, levres turquoise sombre."""
+    if f.name != 'north':
+        return
+    w = f.w
+    ey = max(1, f.h // 3)
+    for x in (0, 1, w - 2, w - 1):
+        f.px(x, ey - 1, P_BITUME[2])
+    f.px(0, ey, P_BITUME[1])
+    f.px(w - 1, ey, P_BITUME[1])
+    f.px(1, ey, P_FAIENCE[6], glow=True)
+    f.px(w - 2, ey, P_FAIENCE[6], glow=True)
+    f.px(0, ey + 1, P_BITUME[2])
+    f.px(w - 1, ey + 1, P_BITUME[2])
+    for y in (ey + 1, ey + 2):
+        f.px(w // 2 - 1, y, P_FAIENCE[3])
+    f.px(w // 2 - 1, ey + 3, P_FAIENCE[1])
+    f.px(w // 2, ey + 3, P_FAIENCE[1])
+
+
+def tressage(f):
+    """Panier de corde tressee : chevrons alternes, liens plus sombres."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = ((x + (y // 2) * 2) // 2) % 2
+            f.px(x, y, P_LIN[3] if k else P_LIN[2])
+        if y % 4 == 3:
+            for x in range(f.w):
+                f.px(x, y, P_LIN[1])
+
+
+FAIENCE = Mat(P_FAIENCE, level=0.6, noise=0.12, scale=2, grad=0.35, up=0.3, down=-0.35, rim=0.25, decos=[glacure])
+FAIENCE_INSCRITE = Mat(P_FAIENCE, level=0.6, noise=0.12, scale=2, grad=0.35, up=0.3, down=-0.35, rim=0.25, decos=[glacure, formule])
+VISAGE_USH = Mat(P_FAIENCE, level=0.62, noise=0.08, scale=2, grad=0.2, up=0.2, down=-0.3, rim=0.15, decos=[visage_ushabti])
+COLLIER_USH = Mat(P_FAIENCE, level=0.6, noise=0.05, scale=1, grad=0.2, up=0.2, down=-0.3, rim=0.15, decos=[collier_peint])
+PERRUQUE = Mat(P_LAPIS, level=0.4, noise=0.05, decos=[perruque])
+BRONZE = Mat(pal('#1c1006', '#3a220c', '#5e3a16', '#86562a', '#a87440', '#c89660', '#e8c08a'), level=0.55, noise=0.15, scale=1,
+             grad=0.3, up=0.25, rim=0.25)
+MANCHE = Mat(P_ARGILE, level=0.5, noise=0.2, scale=1, grad=0.25, up=0.2, rim=0.15)
+PANIER = Mat(P_LIN, level=0.5, noise=0.05, decos=[tressage])

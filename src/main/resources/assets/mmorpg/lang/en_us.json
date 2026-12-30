@@ -2182,5 +2182,18 @@
   "subtitles.mmorpg.sphinxet.colonne": "A pillar of light",
   "subtitles.mmorpg.sphinxet.cri": "Stone cracks",
   "subtitles.mmorpg.sphinxet.mort": "The Sphinxling crumbles to sand",
-  "subtitles.mmorpg.sphinxet.ambiance": "A stony purr"
+  "subtitles.mmorpg.sphinxet.ambiance": "A stony purr",
+  "entity.mmorpg.ushabti": "Ushabti",
+  "item.mmorpg.ushabti_spawn_egg": "Ushabti Spawn Egg",
+  "subtitles.mmorpg.ushabti.pas": "A faience hop",
+  "subtitles.mmorpg.ushabti.tinte": "Faience clinks",
+  "subtitles.mmorpg.ushabti.houe": "Hoes swing",
+  "subtitles.mmorpg.ushabti.fend": "The flagstone cracks",
+  "subtitles.mmorpg.ushabti.sillon": "A furrow is dug",
+  "subtitles.mmorpg.ushabti.epis": "Ears of barley burst up",
+  "subtitles.mmorpg.ushabti.saut": "The Ushabti leaps",
+  "subtitles.mmorpg.ushabti.eclats": "Faience shatters",
+  "subtitles.mmorpg.ushabti.cri": "The glaze cracks",
+  "subtitles.mmorpg.ushabti.mort": "The Ushabti shatters",
+  "subtitles.mmorpg.ushabti.ambiance": "A rattle of faience"
 }

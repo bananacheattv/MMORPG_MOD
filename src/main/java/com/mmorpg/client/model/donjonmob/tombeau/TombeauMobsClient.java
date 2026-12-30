@@ -12,6 +12,9 @@ import com.mmorpg.entity.donjonmob.tombeau.ScaraborEntity;
 import com.mmorpg.entity.donjonmob.tombeau.SphinxetAnims;
 import com.mmorpg.entity.donjonmob.tombeau.SphinxetEntity;
 import com.mmorpg.entity.donjonmob.tombeau.TombeauMobs;
+import com.mmorpg.entity.donjonmob.tombeau.UshabtiAnims;
+import com.mmorpg.entity.donjonmob.tombeau.UshabtiEntity;
+import com.mmorpg.entity.donjonmob.MobHazard;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,7 +29,8 @@ import java.util.Random;
 /** Client des mobs du Tombeau des Sables : rendus, couches de modele et peintres des tirs et des zones. */
 public final class TombeauMobsClient {
     private static final Identifier SABLE = tex("sable"), BOULE = tex("boule"), LUEUR = tex("lueur_or"), ONDE = tex("onde_sable"),
-            GLYPHES = tex("glyphes"), SCEAU = tex("sceau"), COLONNE = tex("colonne"), GRIFFES = tex("griffes");
+            GLYPHES = tex("glyphes"), SCEAU = tex("sceau"), COLONNE = tex("colonne"), GRIFFES = tex("griffes"),
+            FENTE = tex("fente"), EPIS = tex("epis"), ECLATS = tex("eclats");
 
     private TombeauMobsClient() {
     }
@@ -53,11 +57,21 @@ public final class TombeauMobsClient {
         MobFxStyles.hazard(SphinxetEntity.STYLE_RUGISSEMENT, TombeauMobsClient::roarWave);
         MobFxStyles.hazard(SphinxetEntity.STYLE_SCEAU, TombeauMobsClient::sunSeal);
         MobFxStyles.hazard(SphinxetEntity.STYLE_EFFONDRE, TombeauMobsClient::sandCollapse);
+        event.registerEntityRenderer(TombeauMobs.USHABTI.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(UshabtiModel.LAYER), UshabtiModel.animations(), UshabtiAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "ushabti", UshabtiAnims.COUNT, 0.55F, UshabtiEntity.RENDER_SCALE));
+        MobFxStyles.hazard(UshabtiEntity.STYLE_FENTE, TombeauMobsClient::slabCrack);
+        MobFxStyles.hazard(UshabtiEntity.STYLE_SILLON, TombeauMobsClient::barleyFurrow);
+        MobFxStyles.hazard(UshabtiEntity.STYLE_APPEL, TombeauMobsClient::shardWave);
+        MobFxStyles.shot(UshabtiEntity.STYLE_ECLAT, TombeauMobsClient::faienceShard);
+        MobFxStyles.hazard(UshabtiEntity.STYLE_BRIS, TombeauMobsClient::faienceBreak);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ScaraborModel.LAYER, ScaraborModel::createBodyLayer);
         event.registerLayerDefinition(SphinxetModel.LAYER, SphinxetModel::createBodyLayer);
+        event.registerLayerDefinition(UshabtiModel.LAYER, UshabtiModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -285,6 +299,132 @@ public final class TombeauMobsClient {
             for (int i = 0; i < 5; i++) {
                 float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * 0.6F * rnd.nextFloat();
                 frame4(b, p, cam, Mth.cos(a) * r, 0.4F + 0.03F * t, Mth.sin(a) * r, 0.18F, i % 4, 0, FxDraw.col(0xFFFFFF, Mth.clamp(1.0F - t / 25.0F, 0.0F, 1.0F)));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Ushabti
+
+    /** Panneau vertical qui tourne autour de l'axe y pour faire face a la camera (pied en (x, y, z)), u0..u1 de la texture. */
+    static void upright(VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float x, float y, float z, float w, float h, float u0, float u1, int col) {
+        Vector3f r = cam.transform(new Vector3f(1, 0, 0));
+        float l = Mth.sqrt(r.x * r.x + r.z * r.z);
+        float rx = l < 1e-3F ? 1 : r.x / l * w, rz = l < 1e-3F ? 0 : r.z / l * w;
+        FxDraw.quad(b, p, new Vector3f(x - rx, y, z - rz), new Vector3f(x + rx, y, z + rz), new Vector3f(x + rx, y + h, z + rz),
+                new Vector3f(x - rx, y + h, z - rz), u0, 0, u1, 1, col);
+    }
+
+    /** Houes : la dalle se fend en etoile sous les lames, gerbe de sable et quelques eclats de pierre. */
+    private static void slabCrack(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 2.5F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FENTE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.45F + 0.55F * open), s.yaw * Mth.DEG_TO_RAD + s.seed, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            float k = Mth.clamp(1.0F - t / 7.0F, 0.0F, 1.0F);
+            FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (0.5F + 1.1F * FxDraw.ease(Mth.clamp(t / 7.0F, 0, 1))), s.seed, FxDraw.col(TombeauMobs.SABLE, 0.6F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SABLE), (p, b) -> {
+            Random rnd = new Random(s.seed * 181L);
+            for (int i = 0; i < 9; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, v = 0.06F + rnd.nextFloat() * 0.05F, up = 0.1F + rnd.nextFloat() * 0.1F;
+                float tt = Math.min(t, 14.0F), r = 0.2F + v * tt, y = 0.15F + up * tt - 0.008F * tt * tt;
+                float k = Mth.clamp(1.0F - t / 16.0F, 0.0F, 1.0F);
+                if (k > 0) frame4(b, p, cam, Mth.cos(a) * r, Math.max(0.1F, y), Mth.sin(a) * r, 0.35F + 0.03F * tt, i & 3, a + t * 0.05F, FxDraw.colA(0xFFFFFF, 0.85F * k));
+            }
+        });
+    }
+
+    /** Sillon : la terre s'ouvre point apres point vers la cible, mottes projetees, epis d'orge dores qui surgissent et
+     *  ondulent, puis se couchent et rentrent sous terre. */
+    private static void barleyFurrow(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay;
+        int n = Math.max(1, (int) (s.radius / MobHazard.LINE_STEP));
+        float yaw = s.yaw * Mth.DEG_TO_RAD, fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FENTE), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float u = t - d - i, dist = 1.2F + i * (float) MobHazard.LINE_STEP;
+                if (u < 0) continue;
+                FxDraw.ground(b, p, fx * dist, 0.03F + 0.001F * i, fz * dist, 0.75F * FxDraw.ease(Mth.clamp(u / 2.0F, 0, 1)), yaw + i * 1.7F,
+                        FxDraw.colA(0xFFFFFF, 0.9F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(EPIS), (p, b) -> {
+            Random rnd = new Random(s.seed * 191L);
+            for (int i = 0; i < n; i++) {
+                float dist = 1.2F + i * (float) MobHazard.LINE_STEP;
+                for (int j = 0; j < 2; j++) {
+                    float side = (rnd.nextFloat() - 0.5F) * 0.9F, sz = 0.55F + rnd.nextFloat() * 0.25F;
+                    int f = rnd.nextInt(4);
+                    float u = t - d - i - j * 0.8F;
+                    if (u < 0) continue;
+                    float x = fx * dist - fz * side, z = fz * dist + fx * side;
+                    float rise = FxDraw.ease(Mth.clamp(u / 3.0F, 0.0F, 1.0F)) * (1.0F + 0.15F * Mth.sin(Mth.clamp(u / 5.0F, 0.0F, 1.0F) * Mth.PI));
+                    float sink = Mth.clamp((t - (s.life - 12.0F + i * 0.5F)) / 7.0F, 0.0F, 1.0F);
+                    float h = sz * 2.1F * rise * (1.0F - sink);
+                    if (h > 0.02F) upright(b, p, cam, x, -0.05F - 0.5F * sink, z, sz * 0.7F, h, f * 0.25F, f * 0.25F + 0.25F, 0xFFFFFFFF);
+                }
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SABLE), (p, b) -> {
+            Random rnd = new Random(s.seed * 193L);
+            for (int i = 0; i < n; i++) {
+                float dist = 1.2F + i * (float) MobHazard.LINE_STEP, u = t - d - i, a = rnd.nextFloat() * Mth.TWO_PI;
+                if (u < 0 || u > 10) continue;
+                float k = 1.0F - u / 10.0F;
+                for (int j = 0; j < 2; j++) {
+                    float aa = a + j * Mth.PI, r = 0.3F + 0.06F * u, y = 0.15F + 0.12F * u - 0.012F * u * u;
+                    frame4(b, p, cam, fx * dist + Mth.cos(aa) * r, Math.max(0.1F, y), fz * dist + Mth.sin(aa) * r, 0.42F + 0.04F * u, (i + j) & 3, aa,
+                            FxDraw.colA(0xFFFFFF, 0.8F * k * k));
+                }
+            }
+        });
+    }
+
+    /** « Me voici » : anneau de sable souleve par la retombee, eclats de faience et lueur turquoise sur la crete. */
+    private static void shardWave(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, dd = Math.max(1, s.delay), u = Mth.clamp(t / dd, 0.0F, 1.0F), r = s.radius * FxDraw.ease(u) + 0.4F;
+        float fade = t < dd ? 1.0F : Mth.clamp(1.0F - (t - dd) / Math.max(1.0F, s.life - dd), 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ONDE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, s.seed * 0.4F, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(FENTE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, 1.6F, s.seed, FxDraw.colA(0xFFFFFF, Mth.clamp((s.life + 30 - t) / 12.0F, 0, 1) * 0.95F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.08F, 0, r * 1.02F, -s.seed, FxDraw.col(TombeauMobs.FAIENCE, 0.55F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(ECLATS), (p, b) -> {
+            Random rnd = new Random(s.seed * 197L);
+            int n = 16;
+            for (int i = 0; i < n; i++) {
+                float a = (i + rnd.nextFloat() * 0.6F) / n * Mth.TWO_PI, hop = 0.25F + 0.5F * Mth.sin(u * Mth.PI) * (0.5F + rnd.nextFloat());
+                frame4(b, p, cam, Mth.cos(a) * r * 0.95F, hop, Mth.sin(a) * r * 0.95F, 0.2F + 0.1F * rnd.nextFloat(), i & 3, a + t * 0.3F,
+                        FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Eclat de faience projete : tourne sur lui-meme, petit reflet turquoise. */
+    private static void faienceShard(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.3F, 0, FxDraw.col(TombeauMobs.FAIENCE, 0.3F)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(ECLATS), (p, b) -> frame4(b, p, cam, 0, 0, 0, 0.28F, s.seed & 3, s.age * 0.6F + s.seed, 0xFFFFFFFF));
+    }
+
+    /** Mort : la statuette se brise ; eclats eparpilles qui rebondissent puis restent au sol, poussiere. */
+    private static void faienceBreak(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ECLATS), (p, b) -> {
+            Random rnd = new Random(s.seed * 199L);
+            for (int i = 0; i < 18; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, v = 0.03F + rnd.nextFloat() * 0.05F, tt = Math.min(t, 12.0F);
+                float r = s.radius * 0.3F + v * tt, vy = 0.12F + rnd.nextFloat() * 0.12F, y = Math.max(0.08F, 0.3F + vy * tt - 0.02F * tt * tt);
+                float spin = t < 12 ? t * (0.2F + rnd.nextFloat() * 0.3F) : 12 * 0.3F;
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.14F + 0.12F * rnd.nextFloat(), i & 3, a + spin, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(SABLE), (p, b) -> {
+            Random rnd = new Random(s.seed * 211L);
+            for (int i = 0; i < 8; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * (0.3F + 0.6F * rnd.nextFloat()) + 0.015F * t;
+                frame4(b, p, cam, Mth.cos(a) * r, 0.2F + 0.01F * t, Mth.sin(a) * r, 0.45F + 0.015F * t, i & 3, a, FxDraw.colA(0xFFFFFF, 0.6F * Mth.clamp(1.0F - t / 30.0F, 0, 1)));
             }
         });
     }

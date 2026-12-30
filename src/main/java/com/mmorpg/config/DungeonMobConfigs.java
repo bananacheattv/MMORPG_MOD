@@ -177,5 +177,9 @@ public final class DungeonMobConfigs {
         drop(sph, "or_ouvrage", 0.25, 1, 1);
         drop(sph, "piece_or", 0.9, 3, 8);
         drop(sph, "pierre_amelioration", 0.08, 1, 1);
+        MobConfig ush = mob(m, "ushabti", "Ushabti", 30, Role.BRUTE, 0.25);
+        drop(ush, "bandelette_ancienne", 0.3, 1, 2);
+        drop(ush, "piece_or", 0.9, 3, 8);
+        drop(ush, "pierre_amelioration", 0.09, 1, 1);
     }
 }

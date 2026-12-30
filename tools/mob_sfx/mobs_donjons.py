@@ -2033,8 +2033,45 @@ def sphinxet(rng):
     write(m, 'ambiance2', layer((0, gt('purr', 575933, 4.3, 1.4, -1.0, 0.1, 0.4), 0)), 'ambiance')
 
 
+def ushabti(rng):
+    m = 'ushabti'
+    knock = lambda sid=368614, st=0.0, d=0.35: gt('pottery', sid, 0.0, d, st, 0.002, 0.12)       # vraie poterie qui cogne
+    clink = lambda sid=128286, t=0.0, d=0.45, st=0.0: gt('pottery' if sid == 756421 else 'ceramic', sid, t, d, st, 0.002, 0.15)  # vraie faience qui tinte
+    shatter = lambda sid=148036, t=0.0, d=1.6, st=0.0: gt('ceramic', sid, t, d, st, 0.002, 0.5)  # vraie ceramique qui eclate
+    # pas (4) : petit saut raide, la faience cogne la dalle, un peu de sable
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, knock((368614, 368613)[k % 2], -3.0 + k * 0.7), 0), (0.0, dirt_hit(0.27, 0.3, -2.0 + k), -8),
+                                     (0.02, gt('sand', 362024, (1.3, 3.0, 3.5, 1.6)[k], 0.2, 2.0, 0.005, 0.1), -14)), 'pas')
+    # tinte (2) : la faience tinte (quand il se met en branle)
+    write(m, 'tinte1', layer((0, clink(128286, 0.0, 0.45, 0.0), 0)), 'attaque')
+    write(m, 'tinte2', layer((0, clink(756421, 0.2, 0.4, -1.0), 0)), 'attaque')
+    # houe (2) : les houes fendent l'air
+    write(m, 'houe1', layer((0, swish(0, 0.4, -1.0), 0), (0.0, deep_whoosh(0.5, 3.0), -6)), 'attaque')
+    write(m, 'houe2', layer((0, swish(1, 0.4, 0.0), 0), (0.0, swipe(-2.0, 0.4), -6)), 'attaque')
+    # fend (2) : les lames frappent, la dalle se fend
+    write(m, 'fend1', layer((0, crack(0.0, 0.8), 0), (0.0, dirt_hit(0.27, 0.4, -2.0), -2), (0.0, gt('ceramic', 534534, 0.4, 0.5, -2.0, 0.002, 0.2), -6)), 'impact')
+    write(m, 'fend2', layer((0, crack(1.5, 0.7), 0), (0.0, rock(-1.0, 0.5), -2), (0.0, dirt_hit(0.27, 0.4, 0.0), -4)), 'impact')
+    # sillon : la houe plantee laboure, la terre s'ouvre en filant
+    write(m, 'sillon', layer((0, gt('dig', 515087, 1.3, 0.8, 0.0, 0.02, 0.3), 0), (0.0, rubble(0.0, 0.9), -4), (0.1, gt('pour', 536803, 0.0, 0.7, -1.0, 0.002, 0.3), -6)), 'attaque')
+    # epis : les epis surgissent (herbes seches froissees)
+    write(m, 'epis', layer((0, rustle(0.3, 0.6, 0.0), 0), (0.1, rustle(0.9, 0.5, 1.0), -5)), 'attaque')
+    # saut : il s'arrache du sol
+    write(m, 'saut', layer((0, swish(0, 0.5, -3.0), 0), (0.0, dirt_hit(0.27, 0.4, -2.0), -2), (0.0, knock(368614, -2.0, 0.35), -6)), 'attaque')
+    # eclats : il retombe, la faience eclate en couronne
+    write(m, 'eclats', layer((0, body_fall(0.0, 0.7, 2.0), 0), (0.0, shatter(148036, 0.0, 1.4, 0.0), -1), (0.05, gt('ceramic', 583310, 0.0, 0.7, 1.0, 0.002, 0.2), -5)), 'impact')
+    # cri (2) : la glacure se fele
+    write(m, 'cri1', layer((0, clink(565642, 0.1, 0.4, 0.0), 0), (0.0, crack(3.0, 0.3), -6)), 'voix')
+    write(m, 'cri2', layer((0, gt('ceramic', 534534, 0.4, 0.4, 1.0, 0.002, 0.15), 0), (0.0, clink(128286, 0.0, 0.4, 2.0), -6)), 'voix')
+    # mort : il tombe face contre terre et se brise
+    write(m, 'mort', layer((0, clink(756421, 0.2, 0.4, -2.0), -4), (0.5, body_fall(0.0, 0.8, 1.0), 0), (0.52, shatter(148036, 0.0, 2.4, -1.0), 0),
+                           (0.6, gt('ceramic', 583310, 0.0, 0.7, -2.0, 0.002, 0.2), -4)), 'mort')
+    # ambiance (2) : cliquetis de faience, a peine
+    write(m, 'ambiance1', layer((0, clink(756421, 0.2, 0.4, -3.0), 0), (0.25, knock(368613, -4.0, 0.3), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, clink(128286, 0.0, 0.45, -4.0), 0), (0.3, knock(368614, -3.0, 0.3), -8)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti}

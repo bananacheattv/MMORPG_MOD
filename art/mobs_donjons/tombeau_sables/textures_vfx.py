@@ -219,6 +219,107 @@ def griffes():
     save_add(out, 'griffes.png')
 
 
+FAI = [(6, 48, 44), (12, 80, 72), (22, 118, 106), (38, 160, 140), (72, 200, 176), (138, 232, 212), (208, 255, 244)]
+
+
+def fente():
+    """Dalle fendue (256 x 256, translucide) : fissures sombres en etoile depuis l'impact, levres claires, eclats
+    soulevés ; le centre est un creux noir."""
+    n = 256
+    rnd = np.random.default_rng(71)
+    im = Image.new('L', (n, n), 0)
+    from PIL import ImageDraw
+    dr = ImageDraw.Draw(im)
+    c = n / 2
+    for k in range(9):
+        a = k / 9 * 2 * np.pi + rnd.uniform(-0.25, 0.25)
+        x, y, w = c, c, 7.0
+        for seg in range(9):
+            a += rnd.uniform(-0.45, 0.45)
+            l = rnd.uniform(9, 15)
+            nx, ny = x + np.cos(a) * l, y + np.sin(a) * l
+            dr.line([(x, y), (nx, ny)], fill=255, width=max(1, int(w)))
+            if rnd.random() < 0.35:
+                b = a + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.1)
+                dr.line([(nx, ny), (nx + np.cos(b) * l * 0.8, ny + np.sin(b) * l * 0.8)], fill=200, width=max(1, int(w * 0.5)))
+            x, y, w = nx, ny, w * 0.8
+            if np.hypot(x - c, y - c) > n * 0.47:
+                break
+    dr.ellipse([c - 16, c - 16, c + 16, c + 16], fill=255)
+    a = np.asarray(im, np.float32) / 255.0
+    edge = np.asarray(im.filter(__import__('PIL.ImageFilter', fromlist=['x']).MaxFilter(5)), np.float32) / 255.0
+    r, _ = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    col = np.where(a[..., None] > 0.3, np.array((24, 16, 10), np.float32), np.array((214, 190, 150), np.float32))
+    out[..., :3] = col
+    al = np.maximum(a * 0.95, (edge - a).clip(0, 1) * 0.55)
+    al *= np.clip((1.0 - r) * 4.0, 0, 1)
+    out[..., 3] = al * 255
+    save(out, 'fente.png')
+
+
+def epis():
+    """Bande de 4 images (256 x 64, translucide, pied en bas) : touffes d'epis d'orge dores, tiges vertes jaunies, barbes
+    fines, grain clair sur le dos de l'epi."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    rnd = np.random.default_rng(73)
+    GR = [(150, 120, 50), (196, 160, 70), (230, 196, 96), (248, 222, 130), (255, 238, 170), (255, 250, 220)]
+    TI = [(150, 160, 70), (190, 186, 92), (226, 210, 120)]
+    def px(x, y, c, a=255):
+        if 0 <= x < 4 * n and 0 <= y < n:
+            out[y, x, :3] = c
+            out[y, x, 3] = a
+    for f in range(4):
+        x0 = f * n
+        for st in range(rnd.integers(4, 7)):
+            bx = x0 + int(rnd.uniform(14, 50))
+            lean = rnd.uniform(-0.35, 0.35)
+            hgt = int(rnd.uniform(34, 58))
+            for y in range(hgt):
+                xx = int(round(bx + lean * y))
+                px(xx, n - 1 - y, TI[min(2, y * 3 // hgt)])
+                px(xx + 1, n - 1 - y, TI[min(2, y * 3 // hgt)], 140)
+            # epi : grains en chevron, barbes vers le haut
+            top_x = bx + lean * hgt
+            for k in range(9):
+                yy = n - 1 - hgt + 2 + k * 2
+                xx = int(round(top_x - lean * (hgt - (n - 1 - yy))))
+                for dx, c in ((-1, GR[2]), (0, GR[4]), (1, GR[3])):
+                    px(xx + dx, yy, c)
+                    px(xx + dx, yy + 1, GR[2 if dx else 3])
+                for side in (-1, 1):
+                    for j in range(1, 6):
+                        px(xx + side * (1 + j // 2), yy - j, GR[4] if j < 3 else GR[5], 200 - 25 * j)
+    save(out, 'epis.png')
+
+
+def eclats():
+    """Bande de 4 images (256 x 64, translucide) : eclats de faience turquoise (triangles), glacure claire sur une arete,
+    tranche d'argile rose dessous."""
+    n = 64
+    out = np.zeros((n, 4 * n, 4), np.float32)
+    rnd = np.random.default_rng(79)
+    from PIL import ImageDraw
+    for f in range(4):
+        im = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        c = n / 2
+        m = 3 + (f % 2)
+        a0 = rnd.uniform(0, 2 * np.pi)
+        pts = [(c + np.cos(a0 + k * 2 * np.pi / m + rnd.uniform(-0.3, 0.3)) * r, c + np.sin(a0 + k * 2 * np.pi / m + rnd.uniform(-0.3, 0.3)) * r)
+               for k, r in enumerate(rnd.uniform(18, 28, m))]
+        dr.polygon([(x + 2, y + 3) for x, y in pts], fill=(200, 120, 90, 255))       # tranche d'argile
+        dr.polygon(pts, fill=FAI[4] + (255,))
+        inner = [(c + (x - c) * 0.6 - 2, c + (y - c) * 0.6 - 2) for x, y in pts]
+        dr.polygon(inner, fill=FAI[5] + (255,))
+        dr.line(pts[:2], fill=FAI[6] + (255,), width=2)
+        for k in range(len(pts)):
+            dr.line([pts[k], pts[(k + 1) % len(pts)]], fill=FAI[2] + (255,), width=1)
+        out[:, f * n:(f + 1) * n] = np.asarray(im, np.float32)
+    save(out, 'eclats.png')
+
+
 def oeufs():
     marks = [(x, y, (246, 204, 88)) for x in range(4, 12) for y in range(4, 11) if (x - 7.5) ** 2 / 16 + (y - 7) ** 2 / 12 < 1]
     marks += [(7, y, (40, 60, 140)) for y in range(5, 11)] + [(8, y, (40, 60, 140)) for y in range(5, 11)]
@@ -227,6 +328,10 @@ def oeufs():
     marks2 = [(x, y, (192, 154, 100)) for x in range(4, 13) for y in range(8, 12)] + [(x, y, (220, 188, 132)) for x in range(9, 13) for y in range(3, 8)]
     marks2 += [(x, 3, (44, 78, 160)) for x in range(9, 13)] + [(x, 5, (226, 170, 44)) for x in range(9, 13)] + [(10, 6, (255, 220, 110)), (12, 6, (255, 220, 110))]
     marks2 += [(4, 12, (226, 170, 44)), (12, 12, (226, 170, 44)), (3, 7, (44, 78, 160))]
+    marks3 = [(x, y, (20, 22, 40)) for x in range(5, 11) for y in range(2, 6)] + [(6, 4, (208, 255, 244)), (9, 4, (208, 255, 244))]
+    marks3 += [(x, 8, (20, 18, 16)) for x in range(4, 12)] + [(7, y, (20, 18, 16)) for y in range(10, 14)] + [(8, 11, (20, 18, 16))]
+    marks3 += [(3, y, (134, 86, 42)) for y in range(4, 12)] + [(12, y, (134, 86, 42)) for y in range(4, 12)] + [(2, 4, (168, 116, 64)), (13, 4, (168, 116, 64))]
+    oeuf('ushabti', [(12, 80, 72), (22, 118, 106), (38, 160, 140), (72, 200, 176)], [(20, 22, 40), (134, 86, 42), (208, 255, 244)], marks3)
     oeuf('sphinxet', [(126, 90, 52), (160, 122, 74), (192, 154, 100), (220, 188, 132)], [(44, 78, 160), (226, 170, 44), (72, 200, 176)], marks2)
     oeuf('scarabor', [(90, 58, 16), (140, 90, 16), (191, 132, 24), (226, 170, 44)], [(44, 78, 160), (72, 200, 176), (240, 122, 78)], marks)
 
@@ -241,5 +346,8 @@ if __name__ == '__main__':
     sceau()
     colonne()
     griffes()
+    fente()
+    epis()
+    eclats()
     oeufs()
     print('textures tombeau_vfx ecrites')

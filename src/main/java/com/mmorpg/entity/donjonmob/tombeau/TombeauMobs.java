@@ -59,6 +59,28 @@ public final class TombeauMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_DEATH = sound("sphinxet.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPH_AMBIENT = sound("sphinxet.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Ushabti
+    public static final DeferredHolder<EntityType<?>, EntityType<UshabtiEntity>> USHABTI = mob("ushabti", UshabtiEntity::new, 0.9F, 2.2F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 110)
+                    .add(Attributes.MOVEMENT_SPEED, 0.25)
+                    .add(Attributes.ARMOR, 9)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_STEP = sound("ushabti.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_CLINK = sound("ushabti.tinte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_SWING = sound("ushabti.houe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_CRACK = sound("ushabti.fend");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_FURROW = sound("ushabti.sillon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_EARS = sound("ushabti.epis");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_LEAP = sound("ushabti.saut");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_SHATTER = sound("ushabti.eclats");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_HURT = sound("ushabti.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_DEATH = sound("ushabti.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_USH_AMBIENT = sound("ushabti.ambiance");
+
     private TombeauMobs() {
     }
 

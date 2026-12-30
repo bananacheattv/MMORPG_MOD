@@ -490,6 +490,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « slap.wav » par fellur : https://freesound.org/people/fellur/sounds/429723/
 - « thunder rumble 1.wav » par FenrirFangs : https://freesound.org/people/FenrirFangs/sounds/234736/
 - « Deer_Bark_5_s » par ferventtorpor : https://freesound.org/people/ferventtorpor/sounds/696776/
+- « Ceramic Lid » par FishPlinko : https://freesound.org/people/FishPlinko/sounds/756421/
 - « Lava Loop 2 » par Fission9 : https://freesound.org/people/Fission9/sounds/474850/
 - « Hiking Boot Footsteps on Grass » par Fission9 : https://freesound.org/people/Fission9/sounds/521587/
 - « Tile Breaking » par Fission9 : https://freesound.org/people/Fission9/sounds/583310/
@@ -810,6 +811,8 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « crow.wav » par nigelcoop : https://freesound.org/people/nigelcoop/sounds/75162/
 - « Seagull trill and whine.wav » par nigelcoop : https://freesound.org/people/nigelcoop/sounds/75195/
 - « Alien Scream » par NightDrawr : https://freesound.org/people/NightDrawr/sounds/751817/
+- « cup_02.wav » par Nightflame : https://freesound.org/people/Nightflame/sounds/368613/
+- « cup_01.wav » par Nightflame : https://freesound.org/people/Nightflame/sounds/368614/
 - « Swinging staff whoosh (strong) 04.wav » par Nightflame : https://freesound.org/people/Nightflame/sounds/422513/
 - « Swinging staff whoosh (strong) 04.wav » par Nightflame : https://freesound.org/people/Nightflame/sounds/422513/
 - « Gulp.mp3 » par nikki_bass : https://freesound.org/people/nikki_bass/sounds/403935/
@@ -965,6 +968,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Cat Purr » par RazzleDizzle : https://freesound.org/people/RazzleDizzle/sounds/575933/
 - « fire_explosion.wav » par ReadeOnly : https://freesound.org/people/ReadeOnly/sounds/186932/
 - « rocket-whistle.wav » par ReadeOnly : https://freesound.org/people/ReadeOnly/sounds/186933/
+- « Plate Stack Hit.aif » par rebeat : https://freesound.org/people/rebeat/sounds/128286/
 - « creepy distant laughter.mp3 » par Reitanna : https://freesound.org/people/Reitanna/sounds/241523/
 - « hiss.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/241562/
 - « blowing out candle.wav » par Reitanna : https://freesound.org/people/Reitanna/sounds/242867/
@@ -1058,6 +1062,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Nervous Old Man or Middle-aged Man » par sickfin : https://freesound.org/people/sickfin/sounds/711358/
 - « TorchLitThenBlownOut.wav » par sidequesting : https://freesound.org/people/sidequesting/sounds/491178/
 - « Ngon Tay Và Sáp Ong » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/456653/
+- « Bể Ly » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/534534/
 - « Trúng Quạt » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/547710/
 - « Đổ Muối » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/611353/
 - « Văng Nước - Lớn Tiếng - Đơn Kênh » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/676380/
