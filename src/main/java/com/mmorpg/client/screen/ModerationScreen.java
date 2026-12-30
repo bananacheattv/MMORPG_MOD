@@ -146,7 +146,7 @@ public class ModerationScreen extends MmoScreen {
         for (int i = 0; i < TABS.length; i++) {
             int y = top + 24 + i * 21;
             boolean sel = TABS[i][1].equals(tab);
-            Ui.inset(g, lx, y, lw, 19);
+            Ui.row(g, lx, y, lw, 19, false);
             if (sel || hovered(lx, y, lw, 19)) g.fill(lx + 1, y + 1, lx + lw - 1, y + 18, sel ? 0x60E2B85A : 0x30FFFFFF);
             g.text(font, TABS[i][0], lx + 6, y + 6, sel ? Ui.GOLD_LIGHT : Ui.TEXT, false);
             String badge = TABS[i][1].equals("reports") && state.getIntOr("openReports", 0) > 0 ? String.valueOf(state.getIntOr("openReports", 0))
@@ -190,7 +190,7 @@ public class ModerationScreen extends MmoScreen {
             CompoundTag r = rows.get(idx);
             int y = y0 + i * ROW;
             boolean sel = idx == selRow || (!sid.isEmpty() && sid.equals(r.getStringOr("id", "")) && !tab.equals("history") && !tab.equals("journal"));
-            Ui.inset(g, rx, y, rw, ROW - 2);
+            Ui.row(g, rx, y, rw, ROW - 2, false);
             if (sel) g.fill(rx + 1, y + 1, rx + rw - 1, y + ROW - 3, 0x50E2B85A);
             else if (hovered(rx, y, rw, ROW - 2)) g.fill(rx + 1, y + 1, rx + rw - 1, y + ROW - 3, 0x28FFFFFF);
             boolean closed = r.getBooleanOr("closed", false);
@@ -256,7 +256,7 @@ public class ModerationScreen extends MmoScreen {
                 case "dungeons" -> b[1].equals("dungeon_menu") || selRow >= 0;
                 default -> hasSel;
             };
-            button(g, bx, yy, bw, 13, b[0], enabled, b[1].equals("ban") || b[1].equals("kick") ? Ui.RED : Ui.GOLD, () -> run(b[1]));
+            goldButton(g, bx, yy, bw, 13, b[0], enabled, b[1].equals("ban") || b[1].equals("kick") ? 0xFFA03A3A : Ui.GOLD, () -> run(b[1]));
         }
     }
 
