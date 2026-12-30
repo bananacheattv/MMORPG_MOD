@@ -726,6 +726,51 @@ public final class DungeonBossFx {
         }
     }
 
+    static void cycloneTick(CycloneEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // le cyclone se defait en nuees, la foudre s'echappe du marbre
+            if (t % 2 == 0) {
+                Vec3 c = m.funnel(1.0F).add(0, 1.0 + r.nextDouble() * 3, 0);
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.CLOUD, c.x + j(r, 1.6), c.y, c.z + j(r, 1.6), j(r, 0.1), 0.02, j(r, 0.1));
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, c.x + j(r, 1.0), c.y + 1, c.z + j(r, 1.0), 0, 0.05, 0);
+            }
+            return;
+        }
+        // nuees qui tournent au pied du cyclone, etincelles dans la couronne et sur le javelot, l'oeil qui luit
+        if (t % 2 == 0) {
+            double a = t * 0.35 + r.nextDouble();
+            Vec3 f = m.funnel(1.0F);
+            double rr = 0.6 + r.nextDouble() * 1.4;
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.CLOUD, f.x + Math.cos(a) * rr, f.y + r.nextDouble() * 2.2, f.z + Math.sin(a) * rr,
+                    -Math.sin(a) * 0.12, 0.03, Math.cos(a) * 0.12);
+        }
+        if (t % 6 == 0) {
+            Vec3 c = m.crown(1.0F);
+            level.addParticle(p(GLINT, CycloneEntity.BOLT), c.x + j(r, 0.7), c.y + j(r, 0.3), c.z + j(r, 0.7), 0, 0.02, 0);
+        }
+        if (t % 5 == 0) {
+            Vec3 s = m.spear(1.0F);
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, s.x + j(r, 0.3), s.y + j(r, 0.6), s.z + j(r, 0.3), 0, 0.02, 0);
+        }
+        if (m.inEye() && t % 2 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.CLOUD, m.getX() + Math.cos(a) * 2.2, m.getY() - r.nextDouble() * 3, m.getZ() + Math.sin(a) * 2.2,
+                    -Math.sin(a) * 0.2, 0.05, Math.cos(a) * 0.2);
+        }
+        int atk = m.clientAttack();
+        if (atk == CycloneAnims.ECLAIRS && t % 2 == 0) {
+            Vec3 s = m.spear(1.0F);
+            level.addParticle(p(GLINT, CycloneEntity.WHITE), s.x + j(r, 0.5), s.y + 0.5 + r.nextDouble(), s.z + j(r, 0.5), 0, 0.08, 0);
+        }
+        if (atk == CycloneAnims.GRELE && t % 2 == 0) {
+            Vec3 o = m.orb(1.0F);
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, o.x + j(r, 0.5), o.y + j(r, 0.5), o.z + j(r, 0.5), 0, 0.02, 0);
+        }
+    }
+
     static void cadranTick(CadranEntity m) {
         Level level = m.level();
         RandomSource r = m.getRandom();

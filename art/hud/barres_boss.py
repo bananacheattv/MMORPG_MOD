@@ -60,6 +60,8 @@ THEMES = {
                      orn='arene', portrait=('boss_donjons', 'invictus', 20, 4, 3.0, (0.5, 0.16, 0.6)), sky='#2a1a10'),
     'cadran': dict(rim=('#120a06', '#4a2c16', '#b08a40', '#ffe6a0'), gem='#ffa03c', plate='#0c0806', bar=('#4a2410', '#c06a1e', '#ffd890'),
                    orn='horloge', portrait=('boss_donjons', 'cadran', 20, 4, 3.0, (0.5, 0.42, 0.56)), sky='#1e120a'),
+    'cyclone': dict(rim=('#0a0e16', '#2a3444', '#8a96a6', '#e4ecf4'), gem='#78beff', plate='#060a12', bar=('#0c2a5a', '#2a78d8', '#bfe4ff'),
+                    orn='tempete', portrait=('boss_donjons', 'cyclone', 20, 4, 3.0, (0.5, 0.2, 0.46)), sky='#0e1626'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -458,6 +460,33 @@ def ornament(im, th, rim, gem, rnd):
         d.line([(S(bx), S(by)), (S(bx + 6.5 * math.sin(math.radians(300))), S(by - 6.5 * math.cos(math.radians(300))))], fill=hexc('#1a1008'), width=S(2))
         d.line([(S(bx), S(by)), (S(bx + 10.5 * math.sin(math.radians(60))), S(by - 10.5 * math.cos(math.radians(60))))], fill=hexc('#1a1008'), width=S(1))
         d.ellipse([S(bx - 2), S(by - 2), S(bx + 2), S(by + 2)], fill=gem, outline=la_d)
+    elif o == 'tempete':
+        # corniche de marbre d'orage fendue sur le bord haut, nuees qui roulent dessus, eclairs qui tombent sous la plaque,
+        # oeil du cyclone au bout dans un tourbillon de nuages
+        bo, bo_l = hexc('#78beff'), hexc('#f4fbff')
+        mar, mar_d, mar_l = hexc('#7a8692'), hexc('#2a3240'), hexc('#c0cad2')
+        nu, nu_d = hexc('#b8bec8'), hexc('#5a6270')
+        d.rectangle([S(110), S(3), S(514), S(11)], fill=mar, outline=mar_d)
+        d.line([(S(111), S(4)), (S(513), S(4))], fill=mar_l, width=S(1))
+        for x0 in range(130, 500, 37):                                                      # felures de foudre dans la corniche
+            pts = [(S(x0), S(4)), (S(x0 + 3), S(7)), (S(x0 + 1), S(8)), (S(x0 + 4), S(11))]
+            d.line(pts, fill=bo, width=S(1))
+        for k, x0 in enumerate(range(118, 506, 22)):                                        # nuees qui roulent sur la corniche
+            rr = (5, 7, 6, 8, 5, 6)[k % 6]
+            d.ellipse([S(x0 - rr), S(3 - rr * 0.6), S(x0 + rr), S(3 + rr * 0.6)], fill=nu, outline=nu_d)
+        for k, x0 in enumerate(range(150, 500, 70)):                                        # eclairs sous la plaque
+            ln = (12, 8, 14, 9, 11)[k % 5]
+            pts = [(S(x0), S(100)), (S(x0 + 3), S(100 + ln * 0.4)), (S(x0 - 1), S(100 + ln * 0.55)), (S(x0 + 2), S(100 + ln))]
+            d.line(pts, fill=bo, width=S(2))
+            d.line(pts, fill=bo_l, width=S(1))
+        bx, by = 548, 20                                                                    # oeil du cyclone
+        for k in range(4):
+            rr = 18 - k * 3.5
+            d.arc([S(bx - rr), S(by - rr * 0.8), S(bx + rr), S(by + rr * 0.8)], 200 + k * 40, 520 + k * 40, fill=nu if k % 2 == 0 else nu_d, width=S(3))
+        d.ellipse([S(bx - 8), S(by - 6), S(bx + 8), S(by + 6)], fill=hexc('#e4ecf4'), outline=mar_d, width=S(1))
+        d.ellipse([S(bx - 5), S(by - 5), S(bx + 5), S(by + 5)], fill=bo, outline=hexc('#1a52c0'))
+        d.ellipse([S(bx - 2), S(by - 2), S(bx + 2), S(by + 2)], fill=hexc('#060a14'))
+        d.point([(S(bx - 2.5), S(by - 2.5))], fill=bo_l)
     elif o == 'abysse':
         # frise d'or du temple englouti en vagues le long du bord haut (perles de nacre), algues qui pendent sous la plaque
         # semees de points luminescents, branche de corail et coquille d'or au bout

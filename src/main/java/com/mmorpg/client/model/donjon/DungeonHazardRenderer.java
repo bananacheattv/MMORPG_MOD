@@ -16,6 +16,7 @@ import com.mmorpg.entity.donjon.ThalassarEntity;
 import com.mmorpg.entity.donjon.PalimpsesteEntity;
 import com.mmorpg.entity.donjon.InvictusEntity;
 import com.mmorpg.entity.donjon.CadranEntity;
+import com.mmorpg.entity.donjon.CycloneEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -77,6 +78,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             CAD_RING = tex("cadran/glas"), CAD_FROZEN = tex("cadran/fige"), CAD_DIAL = tex("cadran/cadran_sol"), CAD_HAND_H = tex("cadran/aiguille_sol_h"),
             CAD_HAND_M = tex("cadran/aiguille_sol_m"), CAD_SECOND = tex("cadran/trotteuse"), CAD_FACE = tex("cadran/heure"), CAD_SPIRAL = tex("cadran/spirale"),
             CAD_HIT = tex("cadran/impact");
+    private static final Identifier CYC_FORK = tex("cyclone/foudre_sol"), CYC_BOLT = tex("cyclone/eclair"), CYC_TARGET = tex("cyclone/cible"),
+            CYC_GUST = tex("cyclone/rafale"), CYC_WIND = tex("cyclone/vent"), CYC_CLOUD = tex("cyclone/nuee"), CYC_HAIL = tex("cyclone/grele"),
+            CYC_HAILSTONE = tex("cyclone/grelon"), CYC_THUNDER = tex("cyclone/tonnerre"), CYC_HIT = tex("cyclone/impact"), CYC_EYE = tex("cyclone/oeil");
     private static final Identifier[] PAL_SIGILS = {tex("palimpseste/sceau_0"), tex("palimpseste/sceau_1"), tex("palimpseste/sceau_2"), tex("palimpseste/sceau_3")};
 
     public static class State extends EntityRenderState {
@@ -237,6 +241,18 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.CAD_TROTTEUSE -> secondHand(s, ps, out);
             case DungeonHazardEntity.CAD_CLAC -> handLock(s, ps, out, camera.orientation);
             case DungeonHazardEntity.CAD_GRIPPE -> clockJam(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_FOUDRE -> spearFork(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_RAFALE -> windCone(s, ps, out);
+            case DungeonHazardEntity.CYC_ECLAIR -> lightningStrike(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_TORNADE -> tornado(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_GRELE -> hailField(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_TONNERRE -> thunderRing(s, ps, out);
+            case DungeonHazardEntity.CYC_IMPACT -> stormImpact(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_MUR -> cycloneWall(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_COURANT -> updrafts(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_OEIL -> eyeStruck(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.CYC_SOUFFLE -> eyeBlow(s, ps, out);
+            case DungeonHazardEntity.CYC_CHUTE -> stormFall(s, ps, out, camera.orientation);
             default -> {
             }
         }
@@ -2583,6 +2599,237 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
         });
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.1F, 0, s.radius * (0.6F + 2.4F * FxDraw.ease(k)), 0, FxDraw.col(CadranEntity.BRASS, 0.9F * (1 - k))));
         out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 4.0F + k * 2.0F, 0, 2.0F + 2.0F * k, t * 0.03F, FxDraw.colA(0x4A4038, 0.55F * fade)));
+    }
+
+    // ============================================================================================== L'Oeil du Cyclone
+
+    /** Eclair vertical du ciel jusqu'au sol, legerement tremblant, avec halo. */
+    private static void bolt(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, Quaternionf cam, float x, float z, float h, float w, float a, int seed) {
+        float lean = ((seed % 5) - 2) * 0.25F;
+        upright(b, p, cam, x, 0, z, h, w, lean, FxDraw.col(0xFFFFFF, a));
+        upright(b, p, cam, x, 0, z, h, w * 2.4F, lean, FxDraw.col(CycloneEntity.BOLT, a * 0.45F));
+    }
+
+    /** Bande de vent cylindrique qui tourne (u defile), du rayon r0 en bas au rayon r1 en haut. */
+    private static void windBands(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float x, float z, float y0, float h, float r0, float r1, int n,
+                                  float spin, int col) {
+        float bh = h / n;
+        for (int i = 0; i < n; i++) {
+            float k = (i + 0.5F) / n, r = r0 + (r1 - r0) * k;
+            FxDraw.cylinder(b, p, x, y0 + i * bh, z, r, bh * 1.3F, Math.max(12, (int) (r * 7)), spin * (1.0F + 0.15F * i) + i * 0.37F, col);
+        }
+    }
+
+    /** Javelot de foudre : cercle d'avertissement, puis la foudre tombe sur le point d'impact et fourche au sol. */
+    private void spearFork(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * (1.3F - 0.3F * warn), t * 0.06F,
+                    FxDraw.col(CycloneEntity.BOLT, (0.35F + 0.55F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_FORK), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, s.seed % 6, FxDraw.col(0xFFFFFF, 0.95F * flash));
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.1F, s.seed % 6 + 1.3F, FxDraw.col(CycloneEntity.BOLT, 0.5F * flash));
+        });
+        if (k < 0.5F) out.submitCustomGeometry(ps, FxDraw.additive(CYC_BOLT), (p, b) -> bolt(b, p, cam, 0, 0, 5.5F, 0.6F, (1.0F - k * 2) * 0.95F, s.seed));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, 0, 0.3F + k, 0, r * (0.6F + 0.6F * k), s.seed, FxDraw.colA(0x2A3040, 0.45F * flash)));
+    }
+
+    /** Rafale : le cone se dessine devant lui, puis le souffle part en eventail de stries. */
+    private void windCone(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        Vector3f dir = clockVec(s.yaw);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.4F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_GUST), (p, b) -> groundTo(b, p, 0, 0.05F, 0, dir, r, FxDraw.col(CycloneEntity.WIND, (0.12F + 0.3F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 16.0F, 0.0F, 1.0F), flash = 1.0F - k * k;
+        if (flash <= 0) return;
+        float grow = 0.5F + 0.6F * FxDraw.ease(Math.min(1.0F, k * 2.0F));
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_GUST), (p, b) -> {
+            groundTo(b, p, 0, 0.3F, 0, dir, r * grow, FxDraw.col(0xFFFFFF, 0.9F * flash));
+            groundTo(b, p, 0, 1.2F, 0, dir, r * grow * 0.9F, FxDraw.col(CycloneEntity.WIND, 0.55F * flash));
+            groundTo(b, p, 0, 2.1F, 0, dir, r * grow * 0.75F, FxDraw.col(CycloneEntity.WIND, 0.3F * flash));
+        });
+    }
+
+    /** Foudre appelee : la cible bleue se resserre, une nuee se forme au-dessus, puis l'eclair tombe : impact et etoile. */
+    private void lightningStrike(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.8F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * (1.5F - 0.5F * warn), -t * 0.08F,
+                    FxDraw.col(CycloneEntity.BOLT, (0.4F + 0.55F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(CYC_CLOUD), (p, b) -> FxDraw.billboard(b, p, cam, 0, 12.0F, 0, 1.0F + 2.4F * warn, s.seed,
+                    FxDraw.colA(0xB0B8C6, 0.85F * warn)));
+            if (warn > 0.7F && ((int) t) % 3 == 0)
+                out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, 11.5F, 0, 3.0F, 0, FxDraw.col(CycloneEntity.BOLT, 0.5F)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        if (k < 0.55F) {
+            float a = (1.0F - k / 0.55F);
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_BOLT), (p, b) -> {
+                bolt(b, p, cam, 0, 0, 12.0F, 0.75F, a, s.seed);
+                if (k < 0.2F) bolt(b, p, cam, 0.3F, 0.2F, 12.0F, 0.5F, a * 0.7F, s.seed + 3);
+            });
+        }
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_HIT), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (1.0F + 0.5F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r * (0.6F + 1.6F * FxDraw.ease(k)), 0, FxDraw.col(CycloneEntity.BOLT, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0.8F, 0, r * (0.6F + 0.5F * k), s.seed, FxDraw.col(CycloneEntity.WHITE, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(CYC_CLOUD), (p, b) -> FxDraw.billboard(b, p, cam, 0, 12.0F, 0, 3.4F, s.seed, FxDraw.colA(0xB0B8C6, 0.85F * flash)));
+    }
+
+    /** Tornade : la trace s'allume au sol, puis l'entonnoir de vent file en tournant, nuee au sommet. */
+    private void tornado(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), len = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        Vector3f dir = clockVec(s.yaw);
+        if (t < d) {
+            float a = (0.15F + 0.35F * warn) * (0.7F + 0.3F * Mth.sin(t * 0.6F));
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_WIND), (p, b) -> strip(b, p, dir, 0, len, 1.1F, 0.05F, FxDraw.col(CycloneEntity.WIND, a)));
+            return;
+        }
+        float head = Math.min(len, (float) (1.0 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F) * Mth.clamp((len - head) / 3.0F + 0.15F, 0.0F, 1.0F);
+        float hx = dir.x * head, hz = dir.z * head, wob = 0.3F * Mth.sin(t * 0.7F);
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_WIND), (p, b) -> {
+            windBands(b, p, hx + wob, hz, 0, 6.0F, 0.5F, 2.4F, 6, t * 0.12F, FxDraw.col(0xFFFFFF, 0.8F * fade));
+            windBands(b, p, hx + wob * 0.5F, hz, 0, 5.5F, 0.35F, 2.0F, 5, -t * 0.09F, FxDraw.col(CycloneEntity.WIND, 0.45F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(CYC_CLOUD), (p, b) -> FxDraw.billboard(b, p, cam, hx, 6.2F, hz, 2.6F, t * 0.05F, FxDraw.colA(0xD0D6E0, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> FxDraw.ground(b, p, hx, 0.15F, hz, 2.4F, t * 0.2F, FxDraw.colA(0x606060, 0.5F * fade)));
+    }
+
+    /** Grele : le sol gele en cercle, des grelons tombent du ciel en continu. */
+    private void hailField(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_HAIL), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * open, s.seed % 5, FxDraw.col(0xFFFFFF, (t < d ? 0.5F : 0.9F) * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(CYC_HAILSTONE), (p, b) -> {
+            for (int i = 0; i < 9; i++) {
+                float ph = (t * 0.06F + i * 0.37F + (s.seed % 11) * 0.09F) % 1.0F;
+                float a = i * 2.4F + s.seed, rr = r * 0.85F * ((i * 0.618F) % 1.0F);
+                float y = 9.0F * (1.0F - ph);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, y, Mth.sin(a) * rr, 0.22F, t * 0.3F + i, FxDraw.colA(0xFFFFFF, fade * Mth.clamp(ph * 5, 0, 1)));
+            }
+        });
+    }
+
+    /** Onde de tonnerre : anneau de foudre qui crepite et s'elargit, mur electrique (a sauter). */
+    private void thunderRing(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age;
+        boolean visual = s.kind == DungeonHazardEntity.VISUAL;
+        float d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F)), fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / (visual ? 12.0F : 8.0F), 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_THUNDER), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.1F, t * 0.15F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.97F, 1.1F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(CycloneEntity.BOLT, 0.6F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.93F, 0.5F, Math.max(24, (int) (r * 6)), -t * 0.1F, FxDraw.col(CycloneEntity.WHITE, 0.4F * fade));
+        });
+    }
+
+    /** Impact des poings : etoile de foudre, anneau, nuage de poussiere. */
+    private void stormImpact(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        if (t < d) {
+            float warn = Mth.clamp(t / d, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_TARGET), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.05F, FxDraw.col(CycloneEntity.BOLT, 0.35F + 0.55F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 16.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        if (flash <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_HIT), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.0F + 0.5F * k), s.seed % 7, FxDraw.col(0xFFFFFF, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.2F, 0, r * (0.6F + 0.5F * k), s.seed, FxDraw.col(CycloneEntity.BOLT, 0.7F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(CYC_CLOUD), (p, b) -> FxDraw.billboard(b, p, cam, 0, 1.0F + k * 1.5F, 0, r * (0.6F + 0.6F * k), s.seed,
+                FxDraw.colA(0xB8C0CC, 0.7F * flash)));
+    }
+
+    /** Mur du cyclone : bandes de vent qui tournent tout autour de l'arene, nuees qui orbitent a plusieurs hauteurs. */
+    private void cycloneWall(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = showFade(s, 24.0F, 20.0F), R = s.radius;
+        if (fade <= 0) return;
+        float h = Math.max(6.0F, R * 0.8F);
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_WIND), (p, b) -> {
+            windBands(b, p, 0, 0, 0, h, R * 0.96F, R * 1.05F, 5, t * 0.02F, FxDraw.col(0xFFFFFF, 0.55F * fade));
+            windBands(b, p, 0, 0, 0, h * 0.9F, R * 0.9F, R, 4, -t * 0.015F, FxDraw.col(CycloneEntity.WIND, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(CYC_CLOUD), (p, b) -> {
+            int n = Math.max(6, (int) (R * 0.9F));
+            for (int i = 0; i < n; i++) {
+                for (int tier = 0; tier < 2; tier++) {
+                    float a = i * Mth.TWO_PI / n + t * 0.012F * (tier == 0 ? 1 : 1.4F) + tier * 0.5F;
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * R, 1.6F + tier * h * 0.55F, Mth.sin(a) * R, 1.6F + R * 0.08F, a * 3 + t * 0.01F,
+                            FxDraw.colA(tier == 0 ? 0xA8B0BE : 0xD0D6E0, 0.6F * fade));
+                }
+            }
+        });
+    }
+
+    /** Courants ascendants : trois colonnes de vent qui tournent autour de l'arene (angle = lacet + age * vitesse). */
+    private void updrafts(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = showFade(s, 20.0F, 14.0F), speed = s.delay / 100.0F;
+        if (fade <= 0) return;
+        for (int k = 0; k < 3; k++) {
+            Vector3f d = clockVec(s.yaw + t * speed + k * 120.0F);
+            float x = d.x * s.radius, z = d.z * s.radius;
+            out.submitCustomGeometry(ps, FxDraw.additive(CYC_WIND), (p, b) -> {
+                windBands(b, p, x, z, 0, 11.0F, CycloneEntity.DRAFT_R * 0.9F, CycloneEntity.DRAFT_R * 1.15F, 6, -t * 0.08F, FxDraw.col(0xFFFFFF, 0.55F * fade));
+                windBands(b, p, x, z, 0, 11.0F, CycloneEntity.DRAFT_R * 0.6F, CycloneEntity.DRAFT_R * 0.8F, 5, t * 0.11F, FxDraw.col(CycloneEntity.WIND, 0.3F * fade));
+            });
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+                FxDraw.ground(b, p, x, 0.08F, z, CycloneEntity.DRAFT_R * (1.1F + 0.1F * Mth.sin(t * 0.3F)), 0, FxDraw.col(CycloneEntity.WIND, 0.9F * fade));
+                for (int i = 0; i < 4; i++) {
+                    float y = (t * 0.25F + i * 2.75F) % 11.0F;
+                    FxDraw.ground(b, p, x, y, z, CycloneEntity.DRAFT_R * (0.7F + 0.06F * i), t * 0.1F, FxDraw.col(0xFFFFFF, 0.35F * fade * Mth.clamp((11 - y) / 3, 0, 1)));
+                }
+            });
+        }
+    }
+
+    /** Entonnoir de vent autour de la queue du cyclone (dessine par le rendu du boss, repere de l'entite, non tourne). */
+    public static void cycloneFunnel(float age, float scale, PoseStack ps, SubmitNodeCollector out) {
+        float k = scale / 16.0F, h = 40 * k;
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_WIND), (p, b) -> {
+            windBands(b, p, 0, 0, 2 * k, h, 5 * k, 19 * k, 6, age * 0.09F, FxDraw.col(0xFFFFFF, 0.5F));
+            windBands(b, p, 0, 0, 0, h * 0.9F, 3 * k, 14 * k, 5, -age * 0.13F, FxDraw.col(CycloneEntity.WIND, 0.35F));
+        });
+    }
+
+    /** L'oeil est frappe : il se plisse dans un eclair blanc, anneau de foudre a sa hauteur. */
+    private void eyeStruck(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float k = Mth.clamp(s.age / Math.max(1, s.life), 0.0F, 1.0F), flash = 1.0F - k;
+        float y = CycloneEntity.LIFT + CycloneEntity.EYE_Y;
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_EYE), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 1.2F + 1.6F * k, k * 2, FxDraw.col(0xFFFFFF, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) -> FxDraw.billboard(b, p, cam, 0, y, 0, 2.0F + 2.0F * k, s.seed, FxDraw.col(CycloneEntity.BOLT, 0.8F * flash)));
+    }
+
+    /** L'oeil souffle : anneau de vent horizontal a sa hauteur qui s'elargit. */
+    private void eyeBlow(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, k = FxDraw.ease(Mth.clamp(t / Math.max(1, s.life), 0.0F, 1.0F)), fade = 1.0F - k;
+        float y = CycloneEntity.LIFT + CycloneEntity.EYE_Y - 0.4F, r = 1.0F + s.radius * k;
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_GUST), (p, b) -> {
+            for (int i = 0; i < 6; i++) groundTo(b, p, 0, y - 0.5F + (i % 2) * 0.6F, 0, clockVec(i * 60.0F + t * 2), r, FxDraw.col(0xFFFFFF, 0.6F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> FxDraw.cylinder(b, p, 0, y - 1.0F, 0, r * 0.95F, 2.0F, 28, t * 0.1F, FxDraw.col(CycloneEntity.WIND, 0.6F * fade)));
+    }
+
+    /** Il s'ecrase au sol : etoile de foudre, nuees qui roulent, anneau. */
+    private void stormFall(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / Math.max(1, s.life), 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(CYC_FORK), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, s.radius * 1.6F, s.seed % 5, FxDraw.col(0xFFFFFF, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(CYC_CLOUD), (p, b) -> {
+            for (int i = 0; i < 6; i++) {
+                float a = i * Mth.TWO_PI / 6, rr = s.radius * (0.5F + 0.9F * k);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.8F + k, Mth.sin(a) * rr, 1.4F + k, a + t * 0.02F, FxDraw.colA(0xB8C0CC, 0.8F * flash));
+            }
+        });
     }
 
 }

@@ -1395,4 +1395,53 @@ def cadran(rng):
     write(m, 'ambiance2', E(T('cad_cuckoo', 683346, 3.4, 6.0, -1, 0.5, 1.0)), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus, 'cadran': cadran}
+def cyclone(rng):
+    m = 'cyclone'
+    clap = lambda sid=436790, d=2.5, st=0.0, t=0.0: T('cyc_thunder', sid, t, d, st, 0.002, 0.8)          # vrai coup de tonnerre
+    roll = lambda sid=234736, d=3.0, st=0.0, t=0.0: T('cyc_thunder_roll', sid, t, d, st, 0.05, 1.0)      # vrai tonnerre qui roule
+    gust = lambda sid=738085, d=1.6, st=0.0, t=0.0: T('cyc_wind', sid, t, d, st, 0.02, 0.5)              # vraie rafale
+    wind = lambda sid=379472, d=3.0, st=0.0, t=0.0: T('cyc_wind', sid, t, d, st, 0.2, 0.8)               # vrai vent qui siffle
+    whoosh = lambda sid=817959, d=0.4, st=0.0, t=0.0: T('cyc_whoosh', sid, t, d, st, 0.003, 0.15)        # vrai souffle d'air
+    hail = lambda sid=334247, d=2.0, st=0.0, t=0.0: T('cyc_hail', sid, t, d, st, 0.05, 0.6)              # vraie grele
+    ice = lambda sid=624163, d=0.7, st=0.0, t=0.0: T('cyc_ice', sid, t, d, st, 0.001, 0.2)               # vraie glace qui se brise
+    zap = lambda sid=881279, d=0.8, st=0.0, t=0.0: T('cyc_zap', sid, t, d, st, 0.001, 0.25)             # decharge electrique
+    rock = lambda sid=385938, d=0.7, st=0.0, t=0.0: T('geo_rock_impact', sid, t, d, st, 0.001, 0.2)      # vrai choc de roche
+    grind = lambda d=2.0, st=0.0, t=1.0: T('geo_stone_grind', 578491, t, d, st, 0.1, 0.6)                # vraie pierre qui frotte
+    crack = lambda sid=866169, d=0.7, st=0.0, t=0.0: T('jad_crack', sid, t, d, st, 0.001, 0.2)           # vraie pierre qui se fend
+    debris = lambda sid=703248, d=2.4, st=0.0, t=0.0: T('for_drop', sid, t, d, st, 0.002, 0.5)           # vrais gravats
+    E = lambda x: space(x, 'exterieur', -10)
+    # eveil : le vent se leve, la pierre frotte (la statue se deploie), le tonnerre claque sur le javelot
+    x = layer((0, E(wind(379472, 3.4, -1)), -3), (2.0, E(gust(688085, 1.6, -1)), -4), (3.0, E(clap(436794, 3.6, 0)), 0))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', E(roll(234736, 2.2, 0, 7.0)), 'voix')
+    write(m, 'cri2', layer((0, E(roll(234736, 1.8, 1, 4.0)), 0), (0.0, E(gust(381853, 1.2, -2)), -6)), 'voix')
+    write(m, 'rugissement1', layer((0, E(clap(436794, 2.6, -1, 0.0)), 0), (0.2, E(gust(738085, 1.6, -2)), -6)), 'voix')
+    write(m, 'rugissement2', layer((0, E(roll(234736, 2.4, -2, 6.0)), 0), (0.0, crack(866169, 0.6, -4), -6)), 'voix')
+    write(m, 'foudre', layer((0, whoosh(719636, 0.5, -2), -4), (0.12, E(clap(436790, 1.8, 1)), 0), (0.12, zap(881279, 0.6, 0), -4), (0.14, rock(385938, 0.5, -3), -6)), 'attaque')
+    write(m, 'rafale', layer((0, E(gust(688085, 1.8, -1)), 0), (0.05, E(gust(738085, 1.6, -2)), -4)), 'attaque')
+    write(m, 'eclairs', layer((0, E(clap(436790, 2.6, 0, 0.0)), 0), (0.4, E(roll(234736, 2.0, 0, 2.0)), -6)), 'attaque')
+    for v, (sid, st, t0) in enumerate(((436790, 0, 0.0), (436794, -1, 0.0), (436790, 1, 0.3))):
+        write(m, f'eclair{v + 1}', layer((0, E(clap(sid, 2.2, st, t0)), 0), (0.0, zap(881279, 0.5, st), -5)), 'impact')
+    write(m, 'tornades', layer((0, E(wind(379472, 2.6, -2, 0.5)), 0), (0.0, E(gust(688085, 1.6, -3)), -3), (0.3, E(roll(234736, 2.0, -2, 3.0)), -8)), 'attaque')
+    write(m, 'tornade1', E(wind(379472, 1.6, -1, 1.5)), 'impact')
+    write(m, 'tornade2', E(wind(379472, 1.6, 0, 2.5)), 'impact')
+    write(m, 'grele', layer((0, E(hail(334247, 2.6, 0, 1.0)), 0), (0.0, ice(624163, 0.6, -1), -4), (0.2, ice(554046, 0.6, 0), -6)), 'attaque')
+    write(m, 'tonnerre', layer((0, E(clap(436794, 3.0, -2)), 0), (0.0, rock(385938, 0.7, -4), -2), (0.05, E(debris(703248, 2.0, -2)), -6)), 'attaque')
+    write(m, 'oeil', layer((0, E(wind(379472, 3.0, -2, 0.0)), 0), (0.5, E(roll(234736, 3.0, -1, 0.0)), -3)), 'charge')
+    write(m, 'courant', E(wind(379472, 2.2, 1, 1.0)), 'charge')
+    write(m, 'souffle', layer((0, E(gust(688085, 1.6, 0)), 0), (0.0, whoosh(817958, 0.4, -2), -4)), 'attaque')
+    write(m, 'coup_oeil1', layer((0, zap(881279, 0.6, 0), 0), (0.0, crack(539973, 0.5, -1), -3)), 'impact')
+    write(m, 'coup_oeil2', layer((0, zap(853286, 0.6, 1), 0), (0.0, crack(866169, 0.5, -2), -3)), 'impact')
+    write(m, 'chute', layer((0, E(gust(738085, 1.0, -3)), -2), (0.4, rock(385938, 0.8, -5), 0), (0.4, E(debris(703248, 2.6, -2)), -2), (0.45, E(clap(436790, 2.4, -2)), -3)), 'impact')
+    write(m, 'orage', layer((0, E(clap(436794, 3.5, -1)), 0), (0.6, E(roll(234736, 3.5, -1, 1.0)), -3), (1.0, E(hail(334247, 2.5, 0, 4.0)), -8)), 'attaque')
+    for v, (sid, st) in enumerate(((866169, -2), (539973, -3), (385938, -2))):
+        write(m, f'touche{v + 1}', layer((0, crack(sid, 0.5, st) if v < 2 else rock(sid, 0.5, st), 0), (0.0, zap(881279, 0.3, st + 2), -10)), 'impact')
+    for v, (t0, st) in enumerate(((0.2, -1), (0.9, -2), (1.5, -1), (2.4, -3))):
+        write(m, f'pas{v + 1}', E(T('cyc_wind', 738085, t0 + 0.4, 0.8, st, 0.12, 0.35)), 'pas')
+    x = layer((0, E(roll(234736, 2.6, -2, 0.0)), 0), (0.6, crack(866169, 0.7, -3), 0), (1.0, E(debris(703248, 2.6, -2)), 0), (1.4, E(wind(379472, 3.0, -2, 3.0)), -6))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', E(wind(379472, 6.0, -2, 0.0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, E(wind(379472, 6.0, -1, 2.0)), 0), (1.5, E(roll(234736, 3.5, -1, 5.0)), -8)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus, 'cadran': cadran, 'cyclone': cyclone}
