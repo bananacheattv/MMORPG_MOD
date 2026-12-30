@@ -7,9 +7,10 @@ Commandes réservées aux opérateurs (permission maître du jeu). L'arche appar
 | `/portail openworld` | Grand portail (9 de large, 9 de haut) vers le serveur Openworld, à l'entrée de sa carte (Overworld, 0 84 0) |
 | `/portail mine 1` | Accès direct à la première mine (numéros 1 à 5) |
 | `/portail plaines 1` | Accès direct à la première plaine (numéros 1 à 6) |
-| `/portail donjon crypte_gobeline` | Instance de la Crypte Gobeline en difficulté normale |
+| `/portail donjon crypte_gobeline` | **Arche stylée** de la Crypte Gobeline : la traverser ouvre la fiche du donjon (choix de la difficulté) |
 | `/portail donjon crypte_gobeline heroique` | Même donjon en héroïque |
 | `/portail donjon crypte_gobeline mythique` | Même donjon en mythique |
+| `/portail galerie` | Pose les 20 arches de donjon côte à côte (16 blocs d'écart), du plus facile au plus dur |
 | `/portail liste` | Liste des portails enregistrés, identifiants, dimensions et coordonnées |
 | `/portail supprimer` | Supprime le portail situé à moins de 8 blocs le plus proche |
 
@@ -44,3 +45,13 @@ Baguette de zone (onglet créatif) : clic droit sur 2 coins, puis `/portail zone
 
 ## Retour devant le portail
 En franchissant un portail d'aventure (donjon, mine, plaines, monde ouvert, menu des donjons), le joueur mémorise un point **2,5 blocs devant le portail**, du côté par lequel il est entré (pour un bloc ou une zone portail : sa position d'entrée). Ce point est sauvegardé avec ses données (il suit aussi les transferts Velocity). À la sortie (arche de retour des mines/plaines, fin ou sortie de donjon, portail « spawn » du monde ouvert) et au respawn après une mort en zone d'aventure, le joueur est replacé à ce point, face à l'extérieur. Sans point connu, ou si l'endroit est obstrué, le repli habituel (spawn) s'applique. `/spawn` et `/hub` effacent le point.
+
+## Arches de donjon (une par style)
+Chaque donjon a sa propre arche (mine étayée et géodes, tertre gobelin, proue de galion, champignons géants, pergola fleurie, pylône égyptien, portail gothique, porte naine, porche hanté, torii de jade, sas d'alchimiste, porte infernale, temple de prismarine, piles de grimoires, arc de triomphe, palais de glace, cadran d'horloge, marbre flottant, cité antique, citadelle de l'End) et un **voile lumineux animé** à sa couleur (bloc `mmorpg:voile_donjon`, traversable, incassable en survie).
+
+- Pose : `/portail donjon <type>` (sans difficulté), 4 blocs devant soi, tournée selon le regard. Il faut environ 15 de large × 9 de profondeur × 20 de haut d'air et un sol solide sous le seuil ; rien n'est remplacé sinon. `/undoportail` annule, `/portail supprimer` retire.
+- Traverser le voile ouvre la **fiche d'entrée** du donjon (style HDV) : illustration du donjon, gardien en 3D, créatures, butin, groupe (niveaux), puis Normal / Héroïque / Mythique avec « Entrer » ou « Reprendre ». Le serveur revérifie niveau et proximité de l'arche.
+- L'arche reste active tant que son voile est entier et qu'au moins 90 % du décor est en place (une bougie volée ne l'éteint pas). Les blocs d'air manquants sont reposés au premier passage après un redémarrage.
+- Avec une difficulté (`/portail donjon <type> heroique`), l'ancienne arche de marbre qui envoie directement dans l'instance reste disponible.
+- Fabrication : scripts `tools/aeloria_worlds/moxel/portails/styles/<donjon>.js` (mêmes primitives que Moxel) → `node build.cjs` (contrôles : ouverture, passage libre, objets posés, ancrage au sol) → `data/mmorpg/portails/<donjon>.json`. Aperçu sans jeu : `./apercu.sh DOSSIER`. Voiles : `python3 voiles.py`. Illustrations des fiches : `python3 illustrations.py` (rendu local de la plus grande salle de chaque donjon).
+- Vitrine en jeu : `tools/screens/capture.sh portails` (20 arches, traversée réelle, fiche en 1280×720 et 854×480, suppression/annulation ; journal `[PORTAILS] PASS`).
