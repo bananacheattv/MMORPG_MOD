@@ -133,6 +133,8 @@ def build():
         B(a, (x, 13, 0), (2.8, 2, 3.4), skin, "main")
     # tête cubique, chevelure en couches, chignon
     B("head", (0, 28, 0), (8, 8, 8), face, "tete")
+    m.bone("mouth", (0, 25.25, -3.9), "head")           # cachée dans la tête, avancée pendant la parole
+    B("mouth", (0, 25.05, -3.9), (2, .9, .1), flat("4a1620", .03), "bouche")
     B("head", (0, 32.25, .1), (9, 1, 9), hair, "cheveux_dessus")
     B("head", (0, 27, 4.35), (9, 10, .8), hair, "cheveux_dos")
     for s in (-1, 1):
