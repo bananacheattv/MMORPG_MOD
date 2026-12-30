@@ -57,6 +57,7 @@ public final class MascotDialogClient {
         since = System.currentTimeMillis();
         until = since + Math.max(8000, 5000 + 65L * line.length());
         manual = -1; pages = 1; shownPage = 0; closed = false;
+        NpcTalk.speak(speaker, Math.max(1500, 60 * line.length()));   // remplacé par la durée de la voix quand elle existe
         var mc = Minecraft.getInstance();
         world = mc.level; portrait = null; fallback = null;
         if (mc.level == null || mc.player == null) return;

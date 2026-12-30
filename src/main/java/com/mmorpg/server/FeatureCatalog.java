@@ -31,7 +31,7 @@ public final class FeatureCatalog {
                 new Entry("boutique", "Boutique", "Boutique premium."),
                 new Entry("boutique_pvp", "Boutique PvP", "Récompenses de l'arène."),
                 new Entry("hdv", "Hôtel des ventes", "Ventes entre joueurs."),
-                new Entry("banque", "Banque", "Coffre et or en banque."),
+                new Entry("banque", "Banque", "Or en banque."),
                 new Entry("courrier", "Courrier", "Boîtes aux lettres : lettres, or et objets."),
                 new Entry("marchands", "Marchands", "PNJ marchands."),
                 new Entry("echange", "Échanges", "Commande /trade."),

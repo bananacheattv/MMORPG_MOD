@@ -116,7 +116,7 @@ public final class DungeonBuilder {
                     java.util.Map.entry("cite_silence", "silence"));
         }
 
-        /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */
+        /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils remplacent ceux de la famille. */
         private static final class MobsPropres {
             static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
                     "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
@@ -128,22 +128,20 @@ public final class DungeonBuilder {
                     "catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier"),
                     "forge_naine", List.of("enclumier", "soufflet", "rivetier", "fondeur", "runegarde"));
 
-            static List<String> of(String id, List<String> famille) {
-                List<String> own = MAP.get(id);
-                if (own == null) return famille;
-                List<String> all = new ArrayList<>(own);
-                all.addAll(famille);
-                return List.copyOf(all);
-            }
+            /** Champion de chaque donjon qui a ses mobs : son plus gros. */
+            static final java.util.Map<String, String> ELITE = java.util.Map.of(
+                    "mine_amethyste", "picassier", "crypte_gobeline", "fossoyeur", "galion_brumes", "crabesque",
+                    "grotte_mycelienne", "truffard", "jardins_suspendus", "fontainier", "tombeau_sables", "horakhet",
+                    "catacombes", "ossecolosse", "forge_naine", "enclumier");
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {
             this.id = id;
             this.label = label;
             this.level = level;
-            this.mobs = MobsPropres.of(id, famille.mobs);
+            this.mobs = MobsPropres.MAP.getOrDefault(id, famille.mobs);      // la famille ne sert qu'aux donjons sans mobs a eux
             this.boss = BossPropre.MAP.getOrDefault(id, famille.boss);   // boss propre au donjon, sinon celui de la famille
-            this.elite = elite;
+            this.elite = MobsPropres.ELITE.getOrDefault(id, elite);
             this.color = color;
             this.lore = lore;
             this.music = id;

@@ -58,6 +58,8 @@ public final class Blueprint {
         public JsonArray chests = new JsonArray();
         public int[][] seals = {};
         public int[][] runes = {};
+        /** Vides : x1, z1, x2, z2, sol, fond. */
+        public int[][] pits = {};
         public int[] spawn, altar, arena;
         public Boss boss;
     }

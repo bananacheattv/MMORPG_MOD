@@ -356,7 +356,7 @@ public class InvictusEntity extends DungeonBoss {
         if (gamesStart >= 0) return;
         immobile(InvictusAnims.LENGTH_TICKS[InvictusAnims.ARENE] * 2);
         sound(DungeonBossRegistry.SND_INV_HORN.get(), 3.0F);
-        warn(level, "Les jeux commencent ! Esquivez ses épreuves pour retourner la foule contre lui !");
+        setBarHint("Les jeux commencent ! Esquivez ses épreuves pour retourner la foule contre lui !");
         playAnim(InvictusAnims.ARENE);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && gamesStart < 0) startGames(level);

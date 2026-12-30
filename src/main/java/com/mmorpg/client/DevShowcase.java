@@ -132,6 +132,7 @@ public final class DevShowcase {
         }
         if(MODE.equals("perf")){DevPerfBench.phase(mc);return;}
         if(MODE.equals("ui_frames")){DevUiFrames.tick(mc);return;}if(MODE.equals("debordements")){if(!pnjInit){pnjInit=true;DevUiFrames.overflowMode();}DevUiFrames.tick(mc);return;}if(MODE.startsWith("ui=")){if(!pnjInit){pnjInit=true;DevUiFrames.onlyMode(MODE.substring(3));}DevUiFrames.tick(mc);return;}if(MODE.equals("hdv_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.hdvMode();}DevUiFrames.tick(mc);return;}if(MODE.equals("pnj_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.pnjMode();}DevUiFrames.tick(mc);return;}
+        if(MODE.equals("pnj_persos")){DevQuestNpcShowcase.tick(mc);return;}
         if(MODE.equals("outils_retires")){DevToolsRemoved.tick(mc);return;}
         if(MODE.equals("cible")){DevTargetCheck.tick(mc);return;}
         if(MODE.equals("barre_vie")){DevMobPlates.tick(mc);return;}
@@ -569,6 +570,10 @@ public final class DevShowcase {
         mc.options.pauseOnLostFocus = false;
         if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.PauseScreen && !MODE.equals("interface")) mc.gui.setScreen(null);
         String me = mc.player.getName().getString();
+        if (MODE.equals("outildonjon")) {    // outil du donjon de setup
+            DevDungeonToolShowcase.tick(mc, tick, me);
+            return;
+        }
         if (MODE.equals("architecte")) {     // atelier d'architecte : clics de la baguette, aperçus, menu
             DevArchitectShowcase.tick(mc, tick, me);
             return;
@@ -2418,7 +2423,7 @@ public final class DevShowcase {
         if (tick == 80) shot(mc, "100_banque_3d");
         if (tick == 85) look(mc, me, 0, 4, 4, 0, 16, 14);
         if (tick == 120) shot(mc, "101_hdv_3d");
-        // banque : depot de 1000 or, interface, retrait de 400, coffre
+        // banque : depot de 1000 or, interface, retrait de 400
         if (tick == 130) {
             if (mc.gui.hud.isHidden()) mc.gui.hud.toggle();
             look(mc, me, 0, 1, -8, 0, -16, 5);
@@ -2442,15 +2447,6 @@ public final class DevShowcase {
         }
         if (tick == 175) shot(mc, "102_banque_ecran");
         if (tick == 180) mc.gui.setScreen(null);
-        if (tick == 185) {
-            srv.execute(() -> {
-                var pl = srv.getPlayerList().getPlayerByName(me);
-                pl.getInventory().setItem(5, new net.minecraft.world.item.ItemStack(com.mmorpg.registry.ModItems.get("lingot_neantite"), 12));
-                com.mmorpg.economy.Bank.action(pl, bank, com.mmorpg.economy.Bank.ACT_OPEN_PAGE, 0, 0);
-            });
-        }
-        if (tick == 205) shot(mc, "103_banque_coffre");
-        if (tick == 210) mc.gui.setScreen(null);
         // hotel des ventes : mise en vente, annonce d'un autre vendeur, achat, annulation, comptoir
         if (tick == 215) {
             look(mc, me, 0, 1, 8, 0, 16, 5);
