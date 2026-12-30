@@ -107,7 +107,8 @@ public final class DungeonBuilder {
                     java.util.Map.entry("mine_amethyste", "geodrax"), java.util.Map.entry("galion_brumes", "morvran"),
                     java.util.Map.entry("grotte_mycelienne", "mycorhize"), java.util.Map.entry("jardins_suspendus", "ronceraine"),
                     java.util.Map.entry("catacombes", "vesperal"), java.util.Map.entry("forge_naine", "fornax"),
-                    java.util.Map.entry("manoir_hante", "ysolde"), java.util.Map.entry("temple_jade", "jadeon"));
+                    java.util.Map.entry("manoir_hante", "ysolde"), java.util.Map.entry("temple_jade", "jadeon"),
+                    java.util.Map.entry("laboratoire_acide", "alchimere"));
         }
 
         /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */

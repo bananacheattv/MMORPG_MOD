@@ -77,6 +77,11 @@ public class DungeonHazardEntity extends Entity {
      *  meditation (visuel), onde du gong (visuel). */
     public static final int JAD_PAUME = 55, JAD_DRAGON = 56, JAD_PORTE = 57, JAD_PORTE_SURE = 58, JAD_ANNEAU = 59, JAD_PETALE = 60,
             JAD_REGARD = 61, JAD_PETRIF = 62, JAD_MANDALA = 63, JAD_GONG = 64;
+    /** Alchimere : eclaboussure de la pince (impact), jet d'acide (ligne), flaque d'acide (flaque), geyser (impact), bulle de reaction
+     *  (impact), vague d'acide (onde), bain de reactif acide / basique (visuel), enveloppe de pH acide / basique (visuel suivi), enduit
+     *  acide / basique (visuel suivi, aux pieds), neutralisation (visuel, vapeur blanche), reaction violente (visuel). */
+    public static final int ALC_PINCE = 65, ALC_JET = 66, ALC_FLAQUE = 67, ALC_GEYSER = 68, ALC_BULLE = 69, ALC_VAGUE = 70, ALC_BAIN_A = 71,
+            ALC_BAIN_B = 72, ALC_DOME_A = 73, ALC_DOME_B = 74, ALC_ENDUIT_A = 75, ALC_ENDUIT_B = 76, ALC_NEUTRE = 77, ALC_EXPLO = 78;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

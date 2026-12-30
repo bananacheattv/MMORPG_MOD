@@ -50,6 +50,8 @@ THEMES = {
                    orn='bal', portrait=('boss_donjons', 'ysolde', 340, 4, 3.4, (0.5, 0.33, 0.66)), sky='#1a1028'),
     'jadeon': dict(rim=('#06140e', '#1c4a34', '#b68424', '#f4d170'), gem='#6ceba6', plate='#06100c', bar=('#0b3a26', '#2a9a5e', '#c8ffde'),
                    orn='jade', portrait=('boss_donjons', 'jadeon', 340, 4, 3.0, (0.5, 0.28, 0.6)), sky='#0e2a1e'),
+    'alchimere': dict(rim=('#0c1206', '#2e3a10', '#8c6a1e', '#dfbb5a'), gem='#9ee034', plate='#080c04', bar=('#24400a', '#74b41e', '#e6ffaa'),
+                      orn='alambic', portrait=('boss_donjons', 'alchimere', 330, 4, 3.4, (0.5, 0.2, 0.62)), sky='#142008'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -311,6 +313,28 @@ def ornament(im, th, rim, gem, rnd):
         d.line([(S(hx - 18), S(hy + 14)), (S(hx - 2), S(hy - 2))], fill=cu, width=S(2))
         d.polygon([(S(hx - 9), S(hy - 13)), (S(hx + 6), S(hy + 2)), (S(hx - 1), S(hy + 9)), (S(hx - 16), S(hy - 6))], fill=iron, outline=iron_d)
         d.line([(S(hx - 8), S(hy - 11)), (S(hx + 4), S(hy + 1))], fill=iron_l, width=S(1))
+    elif o == 'alambic':
+        # tuyaux de cuivre rivetes le long du bord haut, gouttes d'acide qui pendent dessous, fiole ronde de vitriol au bout
+        cu, cu_d, cu_l = hexc('#b8602a'), hexc('#3a1606'), hexc('#eca85e')
+        ac, ac_d, ac_l = hexc('#9ee034'), hexc('#2c4a08'), hexc('#f0ffb4')
+        d.rectangle([S(110), S(2), S(514), S(8)], fill=cu, outline=cu_d)
+        d.line([(S(112), S(4)), (S(512), S(4))], fill=cu_l, width=S(1))
+        for x in range(130, 512, 46):                                  # bagues rivetees
+            d.rectangle([S(x - 3), S(0), S(x + 3), S(10)], fill=hexc('#dfbb5a'), outline=cu_d)
+            d.ellipse([S(x - 1), S(4), S(x + 1), S(6)], fill=cu_d)
+        for k, x in enumerate(range(150, 512, 62)):                    # gouttes d'acide sous la plaque
+            ln = (8, 5, 10, 6, 7, 4)[k % 6]
+            d.line([(S(x), S(100)), (S(x), S(100 + ln))], fill=ac, width=S(2))
+            d.ellipse([S(x - 2), S(100 + ln), S(x + 2), S(104 + ln)], fill=ac_l, outline=ac_d)
+        bx, by = 566, 56                                               # fiole ronde
+        d.rectangle([S(bx - 7), S(by - 44), S(bx + 7), S(by - 22)], fill=hexc('#38605c'), outline=hexc('#0a1416'), width=S(2))
+        d.rectangle([S(bx - 9), S(by - 48), S(bx + 9), S(by - 42)], fill=hexc('#8c5e36'), outline=cu_d)
+        d.ellipse([S(bx - 30), S(by - 28), S(bx + 30), S(by + 32)], fill=hexc('#1a302f'), outline=hexc('#0a1416'), width=S(2))
+        d.chord([S(bx - 27), S(by - 25), S(bx + 27), S(by + 29)], 0, 180, fill=ac)
+        d.line([(S(bx - 26), S(by + 2)), (S(bx + 26), S(by + 2))], fill=ac_l, width=S(1))
+        for (cx, cy, rr) in ((-10, 14, 4), (6, 20, 3), (12, 8, 2), (-4, 24, 2)):
+            d.ellipse([S(bx + cx - rr), S(by + cy - rr), S(bx + cx + rr), S(by + cy + rr)], outline=ac_l, width=S(1))
+        d.arc([S(bx - 22), S(by - 20), S(bx + 10), S(by + 14)], 200, 260, fill=hexc('#c0e0d8'), width=S(2))
     elif o == 'jade':
         # toit de pagode en tuiles vertes au-dessus de la plaque (coins releves), clochettes d'or qui pendent dessous,
         # disque bi au bout, nuages d'or sur le bord

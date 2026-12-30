@@ -218,6 +218,14 @@ public final class DefaultMobs {
         drop(empereur, "pierre_amelioration", 1.0, 3, 6);
         empereur.abilities.put("leashRadius", 18.0);
         m.put("jadeon", empereur);
+        // Alchimere, l'Experience Reussie : boss du Laboratoire Corrompu (neutralisation : frapper enduit du reactif oppose a son pH)
+        MobConfig homoncule = boss(55, 3800, 460, 27, 5.5, 3.6, 0.25, 1.0);
+        homoncule.displayName = "Alchimère, l'Expérience Réussie";
+        drop(homoncule, "cristal_arcanique", 0.9, 1, 2);
+        drop(homoncule, "piece_or", 1.0, 56, 104);
+        drop(homoncule, "pierre_amelioration", 1.0, 3, 7);
+        homoncule.abilities.put("leashRadius", 18.0);
+        m.put("alchimere", homoncule);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }

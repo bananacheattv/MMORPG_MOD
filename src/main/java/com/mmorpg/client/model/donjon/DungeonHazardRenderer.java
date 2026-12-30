@@ -11,6 +11,7 @@ import com.mmorpg.entity.donjon.VesperalEntity;
 import com.mmorpg.entity.donjon.FornaxEntity;
 import com.mmorpg.entity.donjon.YsoldeEntity;
 import com.mmorpg.entity.donjon.JadeonEntity;
+import com.mmorpg.entity.donjon.AlchimereEntity;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -57,6 +58,9 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
     private static final Identifier JAD_PALM = tex("jadeon/paume"), JAD_HEAD = tex("jadeon/dragon_tete"), JAD_SCALES = tex("jadeon/ecailles"),
             JAD_GATE = tex("jadeon/porte"), JAD_RING = tex("jadeon/anneau"), JAD_PETAL = tex("jadeon/petale"), JAD_GAZE = tex("jadeon/regard"),
             JAD_CRUST = tex("jadeon/petrif"), JAD_MANDALA = tex("jadeon/mandala");
+    private static final Identifier ALC_IMPACT = tex("alchimere/impact"), ALC_JET = tex("alchimere/jet"), ALC_POOL = tex("alchimere/flaque"),
+            ALC_GEYSER = tex("alchimere/geyser"), ALC_BUBBLE = tex("alchimere/bulle"), ALC_WAVE = tex("alchimere/vague"), ALC_BATH = tex("alchimere/bain"),
+            ALC_CIRCLE = tex("alchimere/cercle"), ALC_DOME = tex("alchimere/dome"), ALC_COAT = tex("alchimere/enduit");
 
     public static class State extends EntityRenderState {
         int kind, style, life, delay, seed;
@@ -156,6 +160,20 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             case DungeonHazardEntity.JAD_PETRIF -> jadeCrust(s, ps, out);
             case DungeonHazardEntity.JAD_MANDALA -> mandala(s, ps, out);
             case DungeonHazardEntity.JAD_GONG -> gongWave(s, ps, out);
+            case DungeonHazardEntity.ALC_PINCE -> acidSplash(s, ps, out);
+            case DungeonHazardEntity.ALC_JET -> acidJet(s, ps, out);
+            case DungeonHazardEntity.ALC_FLAQUE -> acidPool(s, ps, out);
+            case DungeonHazardEntity.ALC_GEYSER -> acidGeyser(s, ps, out);
+            case DungeonHazardEntity.ALC_BULLE -> reactionBubble(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.ALC_VAGUE -> acidWave(s, ps, out);
+            case DungeonHazardEntity.ALC_BAIN_A -> reagentBath(s, ps, out, AlchimereEntity.ACID, AlchimereEntity.PALE);
+            case DungeonHazardEntity.ALC_BAIN_B -> reagentBath(s, ps, out, AlchimereEntity.BASE, AlchimereEntity.BASE_PALE);
+            case DungeonHazardEntity.ALC_DOME_A -> phDome(s, ps, out, AlchimereEntity.ACID, AlchimereEntity.PALE);
+            case DungeonHazardEntity.ALC_DOME_B -> phDome(s, ps, out, AlchimereEntity.BASE, AlchimereEntity.BASE_PALE);
+            case DungeonHazardEntity.ALC_ENDUIT_A -> coatMark(s, ps, out, AlchimereEntity.ACID, AlchimereEntity.PALE);
+            case DungeonHazardEntity.ALC_ENDUIT_B -> coatMark(s, ps, out, AlchimereEntity.BASE, AlchimereEntity.BASE_PALE);
+            case DungeonHazardEntity.ALC_NEUTRE -> neutralBurst(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.ALC_EXPLO -> violentBlast(s, ps, out, camera.orientation);
             default -> {
             }
         }
@@ -1457,5 +1475,162 @@ public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, D
             float bx = -1.1F * Mth.cos(rot), bz = -1.1F * Mth.sin(rot);
             box(b, p, bx, yy + 1.08F, bz, 0.3F, 0.15F, 0.22F, rot, 0xFFFFFFFF);          // bigorne
         });
+    }
+
+    // ------------------------------------------------------------------------------------------ Alchimere
+
+    /** Pince d'Alchimere : l'eclaboussure s'annonce en vert qui clignote (ombre de la pince qui descend), puis eclate : fissures
+     *  claires, anneau, rideau d'acide. */
+    private void acidSplash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.65F + 0.35F * Mth.sin(t * (0.5F + warn));
+            out.submitCustomGeometry(ps, FxDraw.additive(ALC_IMPACT), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r * (0.5F + 0.5F * warn), s.seed % 7, FxDraw.col(AlchimereEntity.ACID, (0.3F + 0.55F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.4F + 0.8F * warn), 0, FxDraw.colA(0x000000, 0.45F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_IMPACT), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.0F + 0.15F * k), s.seed % 7, FxDraw.col(AlchimereEntity.PALE, 0.95F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 1.5F * FxDraw.ease(k)), 0, FxDraw.col(AlchimereEntity.ACID, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.6F + 0.7F * k), 1.6F * flash, 28, t * 0.05F, FxDraw.col(AlchimereEntity.ACID, 0.7F * flash)));
+    }
+
+    /** Jet d'acide : la travee s'annonce en vert pale, puis le jet file au ras du sol (ruban horizontal + lame verticale qui
+     *  defilent), s'epaissit et retombe en gouttes. */
+    private void acidJet(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        float len = (float) (1.2 + s.radius), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.additive(ALC_JET), (p, b) -> FxDraw.quad(b, p, new Vector3f(sx * 0.6F, 0.05F, sz * 0.6F),
+                    new Vector3f(-sx * 0.6F, 0.05F, -sz * 0.6F), new Vector3f(dx * len - sx * 0.6F, 0.05F, dz * len - sz * 0.6F),
+                    new Vector3f(dx * len + sx * 0.6F, 0.05F, dz * len + sz * 0.6F), 0, 0, 1, len / 3.0F, FxDraw.col(AlchimereEntity.ACID, 0.1F + 0.3F * warn)));
+            return;
+        }
+        float head = Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP * 2.0));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), w = 0.75F, v0 = -t * 0.12F, v1 = v0 + head / 3.0F;
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_JET), (p, b) -> {
+            FxDraw.quad(b, p, new Vector3f(sx * w, 0.55F, sz * w), new Vector3f(-sx * w, 0.55F, -sz * w), new Vector3f(dx * head - sx * w, 0.35F, dz * head - sz * w),
+                    new Vector3f(dx * head + sx * w, 0.35F, dz * head + sz * w), 0, v0, 1, v1, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.quad(b, p, new Vector3f(0, 0.55F + w, 0), new Vector3f(0, 0.55F - w * 0.6F, 0), new Vector3f(dx * head, 0.35F - w * 0.6F, dz * head),
+                    new Vector3f(dx * head, 0.35F + w, dz * head), 0, v0, 1, v1, FxDraw.col(0xFFFFFF, 0.7F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, dx * head, 0.06F, dz * head, 1.6F, 0, FxDraw.col(AlchimereEntity.ACID, 0.6F * fade)));
+    }
+
+    /** Flaque d'acide : nappe translucide qui s'etale, ronde lente des reflets, halo vert, et qui s'evapore. */
+    private void acidPool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, grow = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * grow * (0.85F + 0.15F * fade), rot = s.seed % 6 + t * 0.004F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(ALC_POOL), (p, b) -> FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.15F, 0, FxDraw.col(AlchimereEntity.ACID, (0.28F + 0.08F * Mth.sin(t * 0.2F)) * fade)));
+    }
+
+    /** Geyser : le sol bouillonne (flaque qui gonfle, anneau qui clignote), puis une colonne d'acide jaillit et retombe. */
+    private void acidGeyser(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.5F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.translucent(ALC_POOL), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * (0.3F + 0.6F * warn), t * 0.05F,
+                    FxDraw.colA(0xFFFFFF, 0.5F + 0.4F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, 0, FxDraw.col(AlchimereEntity.ACID, (0.4F + 0.5F * warn) * blink)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 18.0F, 0.0F, 1.0F);
+        float h = 5.0F * Mth.sin(Mth.PI * Math.min(1.0F, k * 1.3F)), fade = 1.0F - k;
+        if (h > 0.05F) out.submitCustomGeometry(ps, FxDraw.additive(ALC_GEYSER), (p, b) -> crossed(b, p, 0, 0, 0, h, r * 0.75F, t * 0.1F, 0, FxDraw.col(0xFFFFFF, 0.95F)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * (1.0F + 1.2F * k), 0, FxDraw.col(AlchimereEntity.ACID, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(ALC_POOL), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.1F, 0, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+    }
+
+    /** Bulle de reaction : une bulle irisee gonfle sur le sol, tremble, puis creve (anneau, eclair vert). */
+    private void reactionBubble(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius, warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float rr = r * (0.15F + 0.5F * FxDraw.ease(warn)) * (1 + 0.06F * Mth.sin(t * 1.3F) * warn);
+            out.submitCustomGeometry(ps, FxDraw.additive(ALC_BUBBLE), (p, b) -> FxDraw.sphere(b, p, 0, rr * 0.55F, 0, rr, 8, 12, t * 0.05F, FxDraw.col(0xFFFFFF, 0.45F + 0.2F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r, 0, FxDraw.col(AlchimereEntity.ACID, 0.3F + 0.5F * warn)));
+            return;
+        }
+        float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.billboard(b, p, cam, 0, r * 0.6F, 0, r * (1.8F + k), 0, FxDraw.col(AlchimereEntity.PALE, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * (1.0F + 1.4F * k), 0, FxDraw.col(AlchimereEntity.ACID, 0.9F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_IMPACT), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.2F, s.seed % 7, FxDraw.col(AlchimereEntity.ACID, 0.7F * flash)));
+    }
+
+    /** Vague d'acide : bourrelet d'ecume qui s'elargit au ras du sol (a sauter), rideau vert. */
+    private void acidWave(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_WAVE), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.88F, 0.9F, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(AlchimereEntity.ACID, 0.85F * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.86F, 0.5F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(AlchimereEntity.PALE, 0.4F * fade));
+        });
+    }
+
+    /** Bain de reactif : surface liquide de sa couleur (rides, reflets), cercle alchimique qui tourne autour, colonne de lumiere
+     *  et halo : on le voit de loin. */
+    private void reagentBath(State s, PoseStack ps, SubmitNodeCollector out, int color, int pale) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.8F + 0.2F * Mth.sin(t * 0.18F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ALC_BATH), (p, b) -> FxDraw.ground(b, p, 0, 0.04F, 0, r, t * 0.01F, FxDraw.colA(color, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_CIRCLE), (p, b) -> FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.45F, -t * 0.015F, FxDraw.col(pale, 0.85F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.9F, 0, FxDraw.col(color, 0.45F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 3.2F, 24, t * 0.02F, FxDraw.col(color, 0.3F * beat * fade)));
+    }
+
+    /** Enveloppe de pH : coque de treillis de sa couleur autour de la cuve, qui tourne lentement, anneau au sol. */
+    private void phDome(State s, PoseStack ps, SubmitNodeCollector out, int color, int pale) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 14.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.75F + 0.25F * Mth.sin(t * 0.22F);
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_DOME), (p, b) -> FxDraw.sphere(b, p, 0, 1.6F, 0, r * 1.15F, 10, 16, t * 0.01F, FxDraw.col(color, 0.4F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_CIRCLE), (p, b) -> FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.25F, t * 0.012F, FxDraw.col(pale, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> FxDraw.ground(b, p, 0, 0.05F, 0, r * 2.0F, 0, FxDraw.col(color, 0.4F * fade)));
+    }
+
+    /** Enduit : cercle de symboles de la couleur du reactif qui tourne aux pieds, voile montant. */
+    private void coatMark(State s, PoseStack ps, SubmitNodeCollector out, int color, int pale) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open;
+        out.submitCustomGeometry(ps, FxDraw.additive(ALC_COAT), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r, t * 0.08F, FxDraw.col(pale, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.7F, 1.9F, 16, t * 0.06F, FxDraw.col(color, 0.45F * fade)));
+    }
+
+    /** Neutralisation : nuage de vapeur blanche qui s'eleve, anneau qui s'elargit. */
+    private void neutralBurst(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k;
+        float r = s.radius * FxDraw.ease(Math.min(1.0F, k * 1.6F));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> FxDraw.ground(b, p, 0, 0.08F, 0, r, 0, FxDraw.col(AlchimereEntity.STEAM, 0.9F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+            for (int i = 0; i < 6; i++) {
+                float a = i * Mth.TWO_PI / 6 + s.seed;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r * 0.5F, 1.0F + k * 2.5F, Mth.sin(a) * r * 0.5F, 1.4F + k * 2.0F, a, FxDraw.colA(0xEEF4EE, 0.6F * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * 0.9F, 2.4F * fade, 28, t * 0.05F, FxDraw.col(AlchimereEntity.STEAM, 0.5F * fade)));
+    }
+
+    /** Reaction violente : eclair orange, onde rouge, fumee. */
+    private void violentBlast(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, k = Mth.clamp(t / (float) Math.max(1, s.life), 0.0F, 1.0F), fade = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.BURST), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 1.0F, 0, s.radius * (1.0F + 1.5F * k), t * 0.1F, FxDraw.col(AlchimereEntity.RED, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.08F, 0, s.radius * (0.6F + 1.6F * k), 0, FxDraw.col(0xFFB040, 0.9F * fade)));
     }
 }
