@@ -726,6 +726,48 @@ public final class DungeonBossFx {
         }
     }
 
+    static void cadranTick(CadranEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il se disloque : ressorts et eclats de laiton, la chaudiere s'eteint en fumee
+            if (t % 2 == 0) {
+                Vec3 c = m.face(1.0F);
+                level.addParticle(p(SHARD, CadranEntity.BRASS), c.x + j(r, 1.0), c.y + j(r, 1.2), c.z + j(r, 1.0), j(r, 0.2), 0.06, j(r, 0.2));
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, c.x + j(r, 0.8), c.y + j(r, 1.0), c.z + j(r, 0.8), 0, 0.04, 0);
+            }
+            return;
+        }
+        // braises aux ouies de la chaudiere, vapeur au clocheton, etincelles de laiton sur les engrenages, sable qui luit
+        if (t % 4 == 0) {
+            Vec3 v = m.vents(1.0F, r.nextBoolean() ? 1 : -1);
+            level.addParticle(p(GLINT, CadranEntity.AMBER), v.x + j(r, 0.1), v.y + j(r, 0.6), v.z + j(r, 0.4), j(r, 0.02), 0.02, j(r, 0.02));
+        }
+        if (t % 9 == 0) {
+            Vec3 b = m.bell(1.0F);
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.WHITE_SMOKE, b.x + j(r, 0.3), b.y + 0.8, b.z + j(r, 0.3), 0, 0.03, 0);
+        }
+        if (t % 7 == 0) {
+            Vec3 h = m.hourglass(1.0F);
+            level.addParticle(p(GLINT, 0xFFD080), h.x + j(r, 0.1), h.y + j(r, 0.15), h.z + j(r, 0.1), 0, -0.01, 0);
+        }
+        if (m.inClock() && t % 2 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(p(GLINT, CadranEntity.BRASS), m.getX() + Math.cos(a) * 1.8, m.getY() + 0.5 + r.nextDouble() * 4.5, m.getZ() + Math.sin(a) * 1.8,
+                    0, 0.04, 0);
+        }
+        int atk = m.clientAttack();
+        if ((atk == CadranAnims.AIGUILLE || atk == CadranAnims.REMBOBINE) && t % 2 == 0) {
+            Vec3 b = m.blade(1.0F);
+            level.addParticle(p(GLINT, CadranEntity.AMBER), b.x + j(r, 0.3), b.y + j(r, 0.3), b.z + j(r, 0.3), 0, 0.01, 0);
+        }
+        if (atk == CadranAnims.ARRET && t % 2 == 0) {
+            Vec3 h = m.hourglass(1.0F);
+            level.addParticle(p(GLINT, CadranEntity.TIME), h.x + j(r, 0.4), h.y + j(r, 0.4), h.z + j(r, 0.4), 0, 0.02, 0);
+        }
+    }
+
     static void invictusTick(InvictusEntity m) {
         Level level = m.level();
         RandomSource r = m.getRandom();

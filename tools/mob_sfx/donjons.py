@@ -1334,4 +1334,65 @@ def invictus(rng):
     write(m, 'ambiance2', lp(E(T('inv_arena', 494362, 2.0, 6.0, 0, 0.5, 1.0)), 3000), 'ambiance')
 
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus}
+def cadran(rng):
+    m = 'cadran'
+    tick = lambda sid=511967, d=2.0, st=0.0, t=0.0: T('cad_tick', sid, t, d, st, 0.01, 0.3)          # vraie horloge qui bat
+    wind = lambda sid=125320, d=1.6, st=0.0, t=0.0: T('cad_winding', sid, t, d, st, 0.01, 0.3)       # vrai remontoir
+    gears = lambda sid=414260, d=1.8, st=0.0, t=0.0: T('cad_gears', sid, t, d, st, 0.01, 0.3)        # vieux reveil remonte
+    chime = lambda sid=196569, d=3.5, st=0.0, t=0.0: T('cad_chime', sid, t, d, st, 0.003, 0.8)       # vrai carillon d'horloge
+    bell = lambda sid=378799, d=3.5, st=0.0, t=0.0: T('cad_bell', sid, t, d, st, 0.002, 1.0)         # vraie cloche
+    glas = lambda sid=454855, d=3.5, st=0.0, t=0.0: T('ves_glas', sid, t, d, st, 0.002, 1.2)         # vraie cloche de glas
+    ratchet = lambda sid=333610, d=0.8, st=0.0, t=0.0: T('cad_ratchet', sid, t, d, st, 0.002, 0.2)   # vrai cliquet
+    spring = lambda sid=434335, d=1.2, st=0.0, t=0.0: T('cad_spring', sid, t, d, st, 0.002, 0.3)     # vrai ressort
+    click = lambda sid=778444, d=0.5, st=0.0, t=0.0: T('cad_click', sid, t, d, st, 0.001, 0.15)      # vrai declic de metal
+    steam = lambda sid=234782, d=1.2, st=0.0, t=0.0: T('for_steam', sid, t, d, st, 0.01, 0.4)        # vraie vapeur
+    rewind = lambda sid=679970, d=1.6, st=0.0, t=0.0: T('cad_rewind', sid, t, d, st, 0.01, 0.3)      # vraie bande rembobinee
+    scrape = lambda sid=641048, d=1.2, st=0.0, t=0.0: T('cad_metal_scrape', sid, t, d, st, 0.003, 0.3)
+    crank = lambda sid=395042, d=2.0, st=0.0, t=0.0: T('cad_machine', sid, t, d, st, 0.02, 0.4)      # vieille manivelle de fer
+    creak = lambda sid=506665, d=1.0, st=0.0, t=0.0: T('cad_creak', sid, t, d, st, 0.01, 0.3)        # vrai bois qui grince
+    ice = lambda sid=263918, d=1.4, st=0.0, t=0.0: T('cad_ice', sid, t, d, st, 0.002, 0.4)           # vraie glace qui se fend
+    swoosh = lambda sid=421094, d=0.6, st=0.0, t=0.0: T('cad_swoosh', sid, t, d, st, 0.003, 0.2)     # vraie barre de metal qui fend l'air
+    clang = lambda sid=614062, d=0.8, st=0.0, t=0.0: T('for_clang', sid, t, d, st, 0.001, 0.3)       # vrai choc de metal
+    drop = lambda sid=693581, d=0.9, st=0.0, t=0.0: T('for_drop', sid, t, d, st, 0.001, 0.4)         # vrai objet de fer lourd qui tombe
+    debris = lambda sid=703248, d=2.4, st=0.0, t=0.0: T('for_drop', sid, t, d, st, 0.002, 0.5)       # vrais debris qui s'ecrasent
+    thud = lambda sid=325274, d=0.5, st=0.0, t=0.0: T('inv_thud', sid, t, d, st, 0.001, 0.2)         # vrai choc sur bois
+    E = lambda x: space(x, 'interieur', -10)
+    # eveil : l'horloge arretee se remonte (remontoir, cliquet), la vapeur fuse, puis la cloche sonne a la volee
+    x = layer((0, E(wind(398275, 1.4, -1)), 0), (0.8, ratchet(333613, 1.2, -2), -4), (1.5, E(gears(414260, 1.6, -2, 1.0)), -5),
+              (2.3, steam(234782, 1.0, -2), -5), (3.1, E(bell(378799, 3.0, -2)), -2), (3.1, clang(614062, 0.6, -4), -4))
+    write(m, 'eveil', x, 'charge')
+    write(m, 'cri1', layer((0, steam(234782, 1.0, -1), 0), (0.0, E(creak(506665, 0.9, -2)), -3), (0.1, scrape(877946, 0.8, -2), -8)), 'voix')
+    write(m, 'cri2', layer((0, E(creak(590171, 1.2, -2, 0.5)), 0), (0.05, steam(234782, 1.0, -2), -3)), 'voix')
+    write(m, 'rugissement1', layer((0, E(crank(395042, 1.8, -3)), -2), (0.2, steam(234782, 1.4, -3), 0)), 'voix')
+    write(m, 'rugissement2', layer((0, E(crank(395042, 1.8, -2, 2.0)), -2), (0.1, steam(569451, 1.4, -2, 0.5), 0), (0.0, clang(614062, 0.6, -5), -8)), 'voix')
+    write(m, 'tictac1', E(T('cad_cuckoo', 683346, 0.5, 2.0, 0, 0.01, 0.3)), 'charge')
+    write(m, 'tictac2', E(T('cad_cuckoo', 265577, 0.0, 2.0, 0, 0.01, 0.3)), 'charge')
+    # aiguille-lame : declic, la barre fend l'air, choc
+    write(m, 'aiguille', layer((0, click(778444, 0.3, -1), -4), (0.05, swoosh(421094, 0.6, -2), 0), (0.25, clang(614062, 0.5, -2), -4)), 'attaque')
+    write(m, 'pendule', layer((0, E(creak(590171, 0.6, -3)), -4), (0.1, swoosh(421094, 0.8, -4), 0), (0.45, drop(693581, 0.8, -3), -2)), 'attaque')
+    write(m, 'engrenages', layer((0, ratchet(375708, 1.4, -2), 0), (0.2, E(gears(414260, 1.4, -1)), -3), (0.4, spring(323372, 0.8, -2), -6)), 'attaque')
+    for v, (sid, st) in enumerate(((333611, -3), (193058, -2), (333610, -4))):
+        write(m, f'rouage{v + 1}', layer((0, ratchet(sid, 0.6, st), 0), (0.02, thud(325274, 0.3, st), -10)), 'impact')
+    write(m, 'carillon', E(chime(196569, 4.0, 0)), 'attaque')
+    for v, (sid, st) in enumerate(((454855, 0), (329324, -1), (378799, -2))):
+        write(m, f'glas{v + 1}', E(glas(sid, 3.0, st) if sid != 378799 else bell(sid, 3.0, st)), 'attaque')
+    write(m, 'arret', layer((0, E(wind(96147, 0.9, 0)), 0), (0.4, ice(263921, 1.4, -1), -4)), 'attaque')
+    write(m, 'fige1', layer((0, ice(263918, 1.2, -1), 0), (0.0, click(778444, 0.3, -3), -6)), 'impact')
+    write(m, 'fige2', layer((0, ice(263913, 1.2, -2), 0), (0.0, click(872341, 0.3, -2), -6)), 'impact')
+    write(m, 'rembobine', layer((0, rewind(372876, 1.6, 0), 0), (0.0, T('cad_machine', 840283, 0.0, 1.2, 0, 0.01, 0.3), -4)), 'attaque')
+    write(m, 'cadran', layer((0, E(crank(395042, 2.4, -2)), 0), (0.3, E(T('cad_cuckoo', 683346, 2.0, 2.6, 0, 0.01, 0.3)), -3), (1.6, E(bell(378799, 2.4, -3)), -6)), 'charge')
+    write(m, 'clac', layer((0, click(778444, 0.4, -4), 0), (0.0, clang(614062, 0.6, -3), -2), (0.05, ratchet(333610, 0.4, -4), -8)), 'impact')
+    x = layer(*[(k * 1.0, E(glas(454855, 2.2, -2)), -k * 0.4) for k in range(5)])
+    write(m, 'minuit', layer((0, E(T('cad_chime', 462930, 0.0, 4.0, -1, 0.01, 1.0)), -2), (0.4, x, 0)), 'attaque')
+    write(m, 'trotteuse', E(T('cad_cuckoo', 683346, 6.0, 1.4, 1, 0.01, 0.3)), 'charge')
+    for v, (sid, st) in enumerate(((614062, -3), (693582, -2), (859154, -3))):
+        write(m, f'touche{v + 1}', layer((0, clang(sid, 0.5, st) if v == 0 else drop(sid, 0.5, st), 0), (0.0, spring(323372, 0.4, -2), -10)), 'impact')
+    for v, st in enumerate((-3, -4, -2, -5)):
+        write(m, f'pas{v + 1}', layer((0, T('cad_creak', 618085, 0.3 + v * 0.35, 0.4, st + 2, 0.005, 0.15), -2), (0.0, thud(336485, 0.35, st), 0)), 'pas')
+    x = layer((0, E(crank(395042, 1.4, -4)), -2), (0.4, spring(877944, 1.2, -3), -2), (0.9, E(debris(703248, 2.6, -2)), 0), (1.2, steam(234782, 1.4, -3), -6))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', E(T('cad_cuckoo', 683346, 0.0, 6.0, 0, 0.5, 1.0)), 'ambiance')
+    write(m, 'ambiance2', E(T('cad_cuckoo', 683346, 3.4, 6.0, -1, 0.5, 1.0)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon, 'alchimere': alchimere, 'thalassar': thalassar, 'palimpseste': palimpseste, 'invictus': invictus, 'cadran': cadran}

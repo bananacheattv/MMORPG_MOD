@@ -9160,5 +9160,215 @@
         "name": "mmorpg:invictus/ambiance2"
       }
     ]
+  },
+  "cadran.eveil": {
+    "subtitle": "subtitles.mmorpg.cadran.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/eveil"
+      }
+    ]
+  },
+  "cadran.cri": {
+    "subtitle": "subtitles.mmorpg.cadran.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/cri1"
+      },
+      {
+        "name": "mmorpg:cadran/cri2"
+      }
+    ]
+  },
+  "cadran.rugissement": {
+    "subtitle": "subtitles.mmorpg.cadran.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/rugissement1"
+      },
+      {
+        "name": "mmorpg:cadran/rugissement2"
+      }
+    ]
+  },
+  "cadran.tictac": {
+    "subtitle": "subtitles.mmorpg.cadran.tictac",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/tictac1"
+      },
+      {
+        "name": "mmorpg:cadran/tictac2"
+      }
+    ]
+  },
+  "cadran.aiguille": {
+    "subtitle": "subtitles.mmorpg.cadran.aiguille",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/aiguille"
+      }
+    ]
+  },
+  "cadran.pendule": {
+    "subtitle": "subtitles.mmorpg.cadran.pendule",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/pendule"
+      }
+    ]
+  },
+  "cadran.engrenages": {
+    "subtitle": "subtitles.mmorpg.cadran.engrenages",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/engrenages"
+      }
+    ]
+  },
+  "cadran.rouage": {
+    "subtitle": "subtitles.mmorpg.cadran.rouage",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/rouage1"
+      },
+      {
+        "name": "mmorpg:cadran/rouage2"
+      },
+      {
+        "name": "mmorpg:cadran/rouage3"
+      }
+    ]
+  },
+  "cadran.carillon": {
+    "subtitle": "subtitles.mmorpg.cadran.carillon",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/carillon"
+      }
+    ]
+  },
+  "cadran.glas": {
+    "subtitle": "subtitles.mmorpg.cadran.glas",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/glas1"
+      },
+      {
+        "name": "mmorpg:cadran/glas2"
+      },
+      {
+        "name": "mmorpg:cadran/glas3"
+      }
+    ]
+  },
+  "cadran.arret": {
+    "subtitle": "subtitles.mmorpg.cadran.arret",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/arret"
+      }
+    ]
+  },
+  "cadran.fige": {
+    "subtitle": "subtitles.mmorpg.cadran.fige",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/fige1"
+      },
+      {
+        "name": "mmorpg:cadran/fige2"
+      }
+    ]
+  },
+  "cadran.rembobine": {
+    "subtitle": "subtitles.mmorpg.cadran.rembobine",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/rembobine"
+      }
+    ]
+  },
+  "cadran.cadran": {
+    "subtitle": "subtitles.mmorpg.cadran.cadran",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/cadran"
+      }
+    ]
+  },
+  "cadran.clac": {
+    "subtitle": "subtitles.mmorpg.cadran.clac",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/clac"
+      }
+    ]
+  },
+  "cadran.minuit": {
+    "subtitle": "subtitles.mmorpg.cadran.minuit",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/minuit"
+      }
+    ]
+  },
+  "cadran.trotteuse": {
+    "subtitle": "subtitles.mmorpg.cadran.trotteuse",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/trotteuse"
+      }
+    ]
+  },
+  "cadran.touche": {
+    "subtitle": "subtitles.mmorpg.cadran.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/touche1"
+      },
+      {
+        "name": "mmorpg:cadran/touche2"
+      },
+      {
+        "name": "mmorpg:cadran/touche3"
+      }
+    ]
+  },
+  "cadran.pas": {
+    "subtitle": "subtitles.mmorpg.cadran.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/pas1"
+      },
+      {
+        "name": "mmorpg:cadran/pas2"
+      },
+      {
+        "name": "mmorpg:cadran/pas3"
+      },
+      {
+        "name": "mmorpg:cadran/pas4"
+      }
+    ]
+  },
+  "cadran.mort": {
+    "subtitle": "subtitles.mmorpg.cadran.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/mort"
+      }
+    ]
+  },
+  "cadran.ambiance": {
+    "subtitle": "subtitles.mmorpg.cadran.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:cadran/ambiance1"
+      },
+      {
+        "name": "mmorpg:cadran/ambiance2"
+      }
+    ]
   }
 }

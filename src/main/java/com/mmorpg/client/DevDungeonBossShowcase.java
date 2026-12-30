@@ -117,6 +117,12 @@ public final class DevDungeonBossShowcase {
                     new double[][]{{150, 0.93}, {240, 0.86}, {330, 0.8}, {420, 0.77}, {610, 0.72}, {700, 0.49}},
                     "spectacle", 1600, 75, "minecraft:smooth_sandstone", "minecraft:lantern");
         }
+        if (key.equals("cadran")) {
+            return new Plan(new String[][]{{"110", "aiguille"}, {"170", "pendule"}, {"240", "engrenages"}, {"320", "carillon"},
+                    {"400", "arret"}, {"490", "rembobine"}, {"570", "_retour"}},
+                    new double[][]{{150, 0.93}, {220, 0.87}, {300, 0.82}, {380, 0.79}, {470, 0.76}, {600, 0.72}, {700, 0.49}},
+                    "cadran", 1600, 85, "minecraft:dark_oak_planks", "minecraft:lantern");
+        }
         return new Plan(new String[0][], new double[0][], "", 300);
     }
 
@@ -210,7 +216,8 @@ public final class DevDungeonBossShowcase {
             Plan pl0 = plan(key);
             String floor = System.getProperty("mmorpg.donjon.floor", pl0.floor());
             scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d %s", bx - w, by - 1, bz - 12, bx + w, by - 1, bz + 30, floor));
-            scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:air", bx - w, by, bz - 12, bx + w, by + 20, bz + 30));
+            for (int y0 = 0; y0 <= 20; y0 += 7)                       // par tranches : /fill est limite a 32768 blocs
+                scmd(mc, "execute in " + dim + " run " + String.format("fill %d %d %d %d %d %d minecraft:air", bx - w, by + y0, bz - 12, bx + w, by + Math.min(20, y0 + 6), bz + 30));
             // decor d'ambiance le long des bords (cristaux de la mine, lanternes du galion...)
             for (int z = -8; z <= 28; z += 6) {
                 for (int sx : new int[]{-12, 12}) scmd(mc, "execute in " + dim + " run " + String.format("setblock %d %d %d %s", bx + sx, by, bz + z, pl0.deco()));
@@ -294,7 +301,9 @@ public final class DevDungeonBossShowcase {
         if (songTick < 0 && boss.barShielded()) {
             songTick = rel;
             // recul de la camera : les points faibles entourent le boss
-            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.1f %.1f 0 24", mc.level.dimension().identifier(), bx + 0.5, by + 7.5, bz - 7.5));
+            scmd(mc, String.format(java.util.Locale.ROOT, "execute in %s run tp @a %.2f %.1f %.1f 0 %s", mc.level.dimension().identifier(), bx + 0.5,
+                    by + Double.parseDouble(System.getProperty("mmorpg.donjon.mecay", "7.5")), bz - Double.parseDouble(System.getProperty("mmorpg.donjon.mecaz", "7.5")),
+                    System.getProperty("mmorpg.donjon.mecapitch", "24")));
             server(mc, (l, pl) -> place());
             com.mmorpg.MMORPG.LOGGER.info("[DJSND] {} mecanique", tick);
         }

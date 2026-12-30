@@ -58,6 +58,8 @@ THEMES = {
                         orn='grimoire', portrait=('boss_donjons', 'palimpseste', 20, 4, 2.6, (0.5, 0.2, 0.62)), sky='#0a0818'),
     'invictus': dict(rim=('#140a06', '#5a4a3a', '#a88a4a', '#fff0b0'), gem='#ffd860', plate='#0e0806', bar=('#5a1410', '#b84034', '#ffd0a0'),
                      orn='arene', portrait=('boss_donjons', 'invictus', 20, 4, 3.0, (0.5, 0.16, 0.6)), sky='#2a1a10'),
+    'cadran': dict(rim=('#120a06', '#4a2c16', '#b08a40', '#ffe6a0'), gem='#ffa03c', plate='#0c0806', bar=('#4a2410', '#c06a1e', '#ffd890'),
+                   orn='horloge', portrait=('boss_donjons', 'cadran', 20, 4, 3.0, (0.5, 0.42, 0.56)), sky='#1e120a'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -423,6 +425,39 @@ def ornament(im, th, rim, gem, rnd):
         d.line([(S(bx - 8.5), S(by)), (S(bx + 8.5), S(by))], fill=au, width=S(1))
         d.line([(S(bx), S(by - 12.5)), (S(bx), S(by + 12.5))], fill=au, width=S(1))
         d.ellipse([S(bx - 3.5), S(by - 3.5), S(bx + 3.5), S(by + 3.5)], fill=au, outline=au_d, width=S(1))
+    elif o == 'horloge':
+        # corniche de noyer en marqueterie (losanges clairs) cerclee de laiton sur le bord haut, rang de dents d'engrenage,
+        # poids d'horloge a coucou (pommes de pin) qui pendent sous la plaque, petit cadran d'email au bout avec ses aiguilles
+        la, la_d, la_l = hexc('#d8a848'), hexc('#4a3008'), hexc('#fff0b4')
+        noy, noy_d, noy_l = hexc('#5a3418'), hexc('#1e0e06'), hexc('#9a6a3a')
+        d.rectangle([S(110), S(1), S(514), S(11)], fill=noy, outline=noy_d)                # corniche de noyer
+        d.line([(S(111), S(2)), (S(513), S(2))], fill=la, width=S(1))
+        d.line([(S(111), S(10)), (S(513), S(10))], fill=la_d, width=S(1))
+        for x0 in range(116, 508, 12):                                                      # marqueterie
+            d.polygon([(S(x0), S(6)), (S(x0 + 4), S(3.5)), (S(x0 + 8), S(6)), (S(x0 + 4), S(8.5))], fill=noy_l, outline=noy_d)
+            d.point([(S(x0 + 4), S(6))], fill=la_l)
+        for x0 in range(112, 512, 6):                                                       # dents d'engrenage
+            d.polygon([(S(x0), S(11)), (S(x0 + 4), S(11)), (S(x0 + 3.2), S(14)), (S(x0 + 0.8), S(14))], fill=la, outline=la_d)
+        for k, x0 in enumerate(range(150, 500, 88)):                                        # poids qui pendent
+            ln = (6, 10, 4, 8)[k % 4]
+            for j in range(0, ln, 3):
+                d.ellipse([S(x0 - 1.4), S(100 + j), S(x0 + 1.4), S(103 + j)], outline=hexc('#a88a50'), width=S(1))
+            yy = 100 + ln
+            d.rounded_rectangle([S(x0 - 3.5), S(yy), S(x0 + 3.5), S(yy + 11)], radius=S(3), fill=hexc('#6a4a2a'), outline=la_d)
+            for j in range(3):
+                d.arc([S(x0 - 3.5), S(yy + 1 + j * 3), S(x0 + 3.5), S(yy + 5 + j * 3)], 20, 160, fill=la, width=S(1))
+            d.polygon([(S(x0 - 2), S(yy)), (S(x0 + 2), S(yy)), (S(x0), S(yy - 2))], fill=la)
+        bx, by = 548, 20                                                                    # cadran d'email au bout
+        d.ellipse([S(bx - 17), S(by - 17), S(bx + 17), S(by + 17)], fill=la, outline=la_d, width=S(2))
+        d.ellipse([S(bx - 14), S(by - 14), S(bx + 14), S(by + 14)], fill=hexc('#f4ecd6'), outline=hexc('#8a6a30'), width=S(1))
+        for k in range(12):
+            a = math.radians(k * 30)
+            r0, r1 = (9.5, 13) if k % 3 == 0 else (11, 13)
+            d.line([(S(bx + r0 * math.sin(a)), S(by - r0 * math.cos(a))), (S(bx + r1 * math.sin(a)), S(by - r1 * math.cos(a)))],
+                   fill=hexc('#2a1a10'), width=S(2 if k % 3 == 0 else 1))
+        d.line([(S(bx), S(by)), (S(bx + 6.5 * math.sin(math.radians(300))), S(by - 6.5 * math.cos(math.radians(300))))], fill=hexc('#1a1008'), width=S(2))
+        d.line([(S(bx), S(by)), (S(bx + 10.5 * math.sin(math.radians(60))), S(by - 10.5 * math.cos(math.radians(60))))], fill=hexc('#1a1008'), width=S(1))
+        d.ellipse([S(bx - 2), S(by - 2), S(bx + 2), S(by + 2)], fill=gem, outline=la_d)
     elif o == 'abysse':
         # frise d'or du temple englouti en vagues le long du bord haut (perles de nacre), algues qui pendent sous la plaque
         # semees de points luminescents, branche de corail et coquille d'or au bout
