@@ -136,19 +136,27 @@ public class CharacterScreen extends AbstractContainerScreen<InventoryMenu> {
     }
 
     private void button(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, int accent, Runnable action) {
-        Ui.button(g,x,y,w,h,label,true,(int)logicalX(),(int)logicalY(),accent);
+        Ui.goldButton(g,x,y,w,h,label,true,(int)logicalX(),(int)logicalY(),accent==Ui.RED?0xFFA03A3A:accent==0xFF3A6A2A?0xFF3A8A4A:accent);
         if(renderingModule==null)hits.add(new Hit(x,y,w,h,action));else{var r=layoutRects.get(renderingModule);var d=layoutDefaults.get(renderingModule);if(r.visible()&&!editingLayout)hits.add(new Hit(Math.round(r.x()+(x-d[0])*r.scale()),Math.round(r.y()+(y-d[1])*r.scale()),Math.round(w*r.scale()),Math.round(h*r.scale()),action));}
+    }
+
+    private void roundBar(GuiGraphicsExtractor g, int x, int y, int w, float frac, int color, String text) {
+        frac = Math.max(0, Math.min(1, frac));
+        Ui.rounded(g, x, y, w, 9, 3, 0xA0100B20);
+        int fw = Math.round(w * frac);
+        if (fw > 2) Ui.rounded(g, x, y, fw, 9, 3, color);
+        g.centeredText(font, Component.literal(text), x + w / 2, y + 1, 0xFFFFFFFF);
     }
 
     private void slotBox(GuiGraphicsExtractor g, int x, int y, int border, boolean big) {
         int s = big ? 24 : cell-2, o = big ? 2 : 0;
-        g.fill(x - o, y - o, x - o + s, y - o + s, 0xE0100C14);
-        Ui.border(g, x - o, y - o, s, s, border);
-        g.fill(x - o + 1, y - o + s - 2, x - o + s - 1, y - o + s - 1, 0x30FFFFFF);
+        Ui.rounded(g, x - o, y - o, s, s, 3, 0xD0120C1E);
+        Ui.roundedOutline(g, x - o, y - o, s, s, 3, border == Ui.LINE ? 0x705A5070 : border);
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        if(AuctionScreen.previewNoHover){mouseX=-10000;mouseY=-10000;}
         this.mx=mouseX;this.my=mouseY;prepareLayout();
         this.extractBlurredBackground(g);
         g.fill(0,0,width,height,0x700D071C);
@@ -172,13 +180,13 @@ public class CharacterScreen extends AbstractContainerScreen<InventoryMenu> {
             if (!s.isActive()) continue;
             boolean equipment = (s.index >= InventoryMenu.ARMOR_SLOT_START && s.index < InventoryMenu.ARMOR_SLOT_END) || s.index == InventoryMenu.SHIELD_SLOT;
             boolean result = s.index == InventoryMenu.RESULT_SLOT;
-            if(equipment){var position=layoutPositions.get(s);Ui.frame(g,x+position[0]-1,y+position[1]-1,20,20,Ui.GOLD_DARK,false);}
+            if(equipment){var position=layoutPositions.get(s);Ui.rounded(g,x+position[0]-1,y+position[1]-1,18,18,4,0xD0120C1E);Ui.roundedOutline(g,x+position[0]-1,y+position[1]-1,18,18,4,0xA0A080D0);}
         }
-        g.text(font,"SACS À DOS",x+inventoryWidth-88,y+10,Ui.GOLD,false);
+        Ui.diamond(g,x+inventoryWidth-85,y+13,2,Ui.GOLD);g.text(font,"SACS À DOS",x+inventoryWidth-80,y+10,Ui.GOLD,false);
         button(g,x+inventoryWidth-88,y+25,75,18,"Ouvrir les sacs",Ui.GOLD,()->ClientNet.send(new Payloads.SocialAction("backpack",new net.minecraft.nbt.CompoundTag())));
         var stored=ClientData.DATA.backpacks.getListOrEmpty("items");
         var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,minecraft.level.registryAccess());
-        for(int i=0;i<2;i++){int sx=x+inventoryWidth-85+i*29;Ui.frame(g,sx,y+49,24,24,Ui.GOLD,false);if(i<stored.size()){var bag=net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.parse(ops,stored.get(i)).result().orElse(net.minecraft.world.item.ItemStack.EMPTY);g.item(bag,sx+4,y+53);}}
+        for(int i=0;i<2;i++){int sx=x+inventoryWidth-85+i*29;Ui.rounded(g,sx,y+49,24,24,5,0xD0120C1E);Ui.roundedOutline(g,sx,y+49,24,24,5,i<stored.size()?Ui.GOLD:0x705A5070);if(i<stored.size()){var bag=net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.parse(ops,stored.get(i)).result().orElse(net.minecraft.world.item.ItemStack.EMPTY);g.item(bag,sx+4,y+53);}}
 
         endModule(g);
         beginModule(g,Module.INVENTORY);Ui.inset(g,x+gridOffset-2,y+88,inventoryWidth,4*cell+13);
@@ -204,11 +212,9 @@ public class CharacterScreen extends AbstractContainerScreen<InventoryMenu> {
             }
             int by = under + (roomy ? 21 : 11);
             float xp = d.level >= 100 ? 1 : d.xp / (float) Math.max(1, ClientData.xpToNext);
-            Ui.bar(g, x, by, (inventoryWidth-4), 4, xp, 0xFFFFD860, 0xFFB07818, null);
-            Ui.bar(g, x, by + 7, (inventoryWidth-10)/2, 8, ClientData.hp / Math.max(1, ClientData.maxHp), 0xFFE84848, 0xFF801818,
-                    Ui.fmt(ClientData.hp) + " / " + Ui.fmt(ClientData.maxHp));
-            Ui.bar(g, x + (inventoryWidth+2)/2, by + 7, (inventoryWidth-10)/2, 8, ClientData.mana / Math.max(1, ClientData.maxMana), 0xFF4C90FF, 0xFF1A3A90,
-                    Ui.fmt(ClientData.mana) + " / " + Ui.fmt(ClientData.maxMana));
+            Ui.miniBar(g, x, by, (inventoryWidth-4), xp, 0xFFFFD860);
+            roundBar(g, x, by + 6, (inventoryWidth-10)/2, ClientData.hp / Math.max(1, ClientData.maxHp), 0xFFE84848, Ui.fmt(ClientData.hp) + " / " + Ui.fmt(ClientData.maxHp));
+            roundBar(g, x + (inventoryWidth+2)/2, by + 6, (inventoryWidth-10)/2, ClientData.mana / Math.max(1, ClientData.maxMana), 0xFF4C90FF, Ui.fmt(ClientData.mana) + " / " + Ui.fmt(ClientData.maxMana));
         }
 
         endModule(g);
@@ -236,8 +242,10 @@ public class CharacterScreen extends AbstractContainerScreen<InventoryMenu> {
             int ry = y0 + 24 + row * rowH;
             int tyRow = ry + (frameH - 8) / 2 + 1;
             boolean hover = hovered(rx, ry, w1, frameH);
-            Ui.frame(g, rx, ry, w1, frameH, s.color, hover || mine.contains(s));
-            g.text(this.font, s.shortName, rx + 4, tyRow, s.color, true);
+            Ui.rounded(g, rx, ry, w1, frameH, 4, hover ? 0xB02C1F42 : mine.contains(s) ? 0x90281C40 : 0x70201832);
+            if (hover || mine.contains(s)) Ui.roundedOutline(g, rx, ry, w1, frameH, 4, Ui.withAlpha(s.color, hover ? 0xFF : 0x90));
+            g.fill(rx + 1, ry + 2, rx + 3, ry + frameH - 2, s.color);
+            g.text(this.font, s.shortName, rx + 6, tyRow, s.color, false);
             String val = String.valueOf(Math.round(ClientData.stats.get(s)));
             int valX = rx + w1 - (d.attributePoints > 0 ? 17 : 5) - this.font.width(val);
             int labelEnd = valX - 3;
@@ -273,7 +281,7 @@ public class CharacterScreen extends AbstractContainerScreen<InventoryMenu> {
         for (Stat s : Stat.values()) {
             if (s.isPrimary()) continue;
             boolean hover = hovered(x2, sy - 1, w2, step);
-            if (hover) g.fill(x2 - 2, sy - 1, x2 + w2 + 2, sy + step - 1, 0x30FFFFFF);
+            if (hover) Ui.rounded(g, x2 - 3, sy - 2, w2 + 6, step + 1, 3, 0x902C1F42);
             String val = s.format(ClientData.stats.get(s), false);
             int vw = this.font.width(val);
             g.text(this.font, this.font.plainSubstrByWidth(shortLabel(s), w2 - vw - 4), x2, sy, Ui.MUTED, false);

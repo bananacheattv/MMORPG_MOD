@@ -79,8 +79,8 @@ public class LuckyBlockScreen extends MmoScreen {
   }
   String label=!error.isEmpty()?"Fermer":!requested?"Ouvrir le Lucky Block":spinning?"Révéler maintenant":finished?"Fermer":"Invocation…";
   int bw=!requested&&loot==null?rw-126:rw;
-  button(g,x,y+rh+22,bw,24,label,!requested||loot!=null||!error.isEmpty(),tier.color,()->{if(!error.isEmpty())onClose();else if(!requested)start();else if(spinning)elapsed=80;else onClose();});
-  if(!requested&&loot==null)button(g,x+rw-118,y+rh+22,118,24,board.showAll()?"COLONNES":"TOUS LES LOTS",true,tier.color,board::toggleAll);
+  goldButton(g,x,y+rh+22,bw,24,label,!requested||loot!=null||!error.isEmpty(),()->{if(!error.isEmpty())onClose();else if(!requested)start();else if(spinning)elapsed=80;else onClose();});
+  if(!requested&&loot==null)goldButton(g,x+rw-118,y+rh+22,118,24,board.showAll()?"COLONNES":"TOUS LES LOTS",true,0xFF4A3A6A,board::toggleAll);
   int resultY=top+ph-54;Ui.inset(g,x,resultY,rw,40);
   String title=!error.isEmpty()?error:finished?"✦ TRÉSOR OBTENU ✦":requested?"Les runes révèlent votre trésor…":"Un reliquaire consommé · Une récompense garantie";
   g.centeredText(font,Component.literal(font.plainSubstrByWidth(title,pw-40)),left+pw/2,resultY+6,error.isEmpty()?tier.color:Ui.RED);
