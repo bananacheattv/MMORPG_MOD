@@ -3,6 +3,7 @@
 gorge d'eau, cordages goudronnes, ferrures rouillees et bronze vert-de-gris, voiles en loques ; tout est couvert d'algues
 et de balanes. Les noyes ont la chair gris-bleu gonflee d'eau, la brume luit d'un bleu-vert froid. Echelle 2 (32 texels
 par bloc), rendus a ~0,55."""
+import math
 import entity_kit as ek
 from entity_kit import pal, Mat, stamp, scratches, tatter, blotches
 
@@ -182,3 +183,134 @@ PATTE = Mat(P_PATTE, level=0.55, noise=0.18, scale=1.0, grad=0.35, up=0.25, rim=
 NACRE = Mat(P_NACRE, level=0.55, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.1)
 TONNEAU = Mat(P_TONNEAU, level=0.55, noise=0.2, scale=(1, 4), grad=0.3, up=0.15, rim=0.15, decos=[douelles, algues(3)])
 TONNEAU_FOND = Mat(P_TONNEAU, level=0.5, noise=0.2, scale=(1, 4), grad=0.2, up=0.1, rim=0.15, decos=[douelles, crane_peint])
+
+# ---------------------------------------------------------------------------------------------- Mortier
+P_SPECTRE = pal('#14262f', '#1f3a47', '#2f5465', '#447485', '#6297a6', '#8cbcc8', '#c0e2ea')
+P_CUIR = pal('#1d130c', '#2e1f14', '#43301f', '#5a422c', '#73573a', '#8c6d4b')
+P_FEU = pal('#5a1d06', '#a3410e', '#e07a1e', '#ffb347', '#ffe39a')
+
+
+def spectre(f):
+    """Chair de spectre : marbrures plus claires qui ondulent, comme de la brume prise dans la peau."""
+    r = f.rng
+    for _ in range(max(1, f.w // 3)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randint(2, 5)):
+            f.px(x, min(f.h - 1, y + k), P_SPECTRE[5])
+            x = max(0, min(f.w - 1, x + r.choice((-1, 0, 1))))
+
+
+def suie(f):
+    """Suie de poudre : taches noires."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 16)):
+        f.px(r.randrange(f.w), r.randrange(f.h), (24, 20, 18))
+
+
+def filets_brume(f):
+    """Brume : filets plus clairs qui descendent."""
+    r = f.rng
+    for x in range(f.w):
+        if r.random() < 0.4:
+            for y in range(r.randrange(f.h)):
+                f.px(x, y, P_BRUME[4])
+
+
+SPECTRE = Mat(P_SPECTRE, level=0.55, noise=0.15, scale=2.0, grad=0.3, up=0.2, down=-0.25, rim=0.15, decos=[spectre])
+CUIR = Mat(P_CUIR, level=0.5, noise=0.2, scale=1.5, grad=0.3, up=0.15, rim=0.1, decos=[suie, tatter(2, 4, 0.04)])
+BRONZE_SUIE = Mat(P_BRONZE, level=0.5, noise=0.25, scale=1.5, grad=0.3, up=0.2, rim=0.2, speck=0.06, decos=[suie])
+FEU = Mat(P_FEU, level=0.7, noise=0.25, scale=1.0, grad=0.3, glow=True)
+BRUME_FILETS = Mat(P_BRUME, level=0.45, noise=0.25, scale=1.5, grad=0.5, glow=True, decos=[filets_brume])
+
+# ---------------------------------------------------------------------------------------------- Goelande
+P_PLUME = pal('#3d4c55', '#5f7280', '#8a9ea9', '#b5c7cf', '#d6e3e8', '#eef6f8')                   # blanc de goeland, bleui
+P_MANTEAU = pal('#1c2830', '#2a3943', '#3c4e5a', '#536875', '#6f8591', '#90a6b0')                 # manteau gris ardoise
+P_POINTE = pal('#07090b', '#0e1317', '#161d22', '#222b31', '#33404a')                               # bout des primaires
+P_BEC = pal('#4a3a12', '#7a6020', '#a8862e', '#c9a843', '#e0c868', '#f0e2a0')
+P_PALME = pal('#3c2422', '#5e3833', '#835048', '#a66a5c', '#c58a78')
+
+
+def plumetis(f):
+    """Plumage : rangees de petites plumes qui se recouvrent (liseres plus sombres en arc tous les 3 texels), quelques
+    plumes ebouriffees qui s'effilochent en brume luisante."""
+    r = f.rng
+    for y in range(1, f.h, 3):
+        off = (y // 3) % 2 * 2
+        for x in range(off, f.w, 4):
+            f.px(x, y, P_PLUME[2])
+            if x + 1 < f.w:
+                f.px(x + 1, min(f.h - 1, y + 1), P_PLUME[2])
+    for _ in range(max(1, f.w * f.h // 70)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_BRUME[3], glow=True)
+
+
+def manteau_plumes(f):
+    """Manteau : ecailles de plumes grises, liseres clairs."""
+    for y in range(1, f.h, 3):
+        off = (y // 3) % 2 * 2
+        for x in range(off, f.w, 4):
+            f.px(x, y, P_MANTEAU[5])
+
+
+def aile_goeland(shape, mirror_at=(49.0, 3.5), prim=31.0):
+    """Aile de goeland (plaque d'un texel) : contour shape(|x|, z) -> (dedans, bord, bord de fuite). Dessus : manteau gris
+    en rangees de couvertures, grandes plumes separees par un trait sombre, bord de fuite blanc ; dessous blanc ; primaires
+    noires a miroir blanc. Spectre : le bout des plumes s'effiloche en brume luisante, quelques trous dans le vexille.
+    Tranches transparentes."""
+    def d(f):
+        if f.side:
+            for y in range(f.h):
+                for x in range(f.w):
+                    f.clear(x, y)
+            return
+        top = f.name == 'up'
+        for j in range(f.h):
+            for i in range(f.w):
+                x, _, z = f.world(i, j)
+                ax = abs(x)
+                inside, edge, trail = shape(ax, z)
+                if not inside:
+                    f.clear(i, j)
+                    continue
+                rn = f.rng.random()
+                w = 3.0 if ax < prim else 3.5
+                u = ((ax - 5) / w) if ax < prim else ((ax - prim) / w)
+                fi, fr = int(u), u % 1.0
+                tone = (fi * 7 + 3) % 3 - 1                                  # chaque grande plume a sa nuance
+                seam = fr < 0.16 and trail < 7
+                tip = ax > 39 - (z - 2) * 0.4
+                if tip:
+                    col = P_POINTE[3] if seam else P_POINTE[1 + (tone > 0)]
+                    if math.hypot(ax - mirror_at[0], (z - mirror_at[1]) * 1.3) < 1.9:
+                        col = P_PLUME[5]
+                    elif trail < 1.6 and not top:
+                        col = P_POINTE[4]
+                elif top:
+                    if trail < 2.2:
+                        col = P_PLUME[4] if trail > 1.0 else P_PLUME[5]
+                    elif trail < 7:
+                        col = P_MANTEAU[1] if seam else P_MANTEAU[3 + (tone > 0)]
+                    else:
+                        band = ((z + 8) / 3.0) % 1.0
+                        col = P_MANTEAU[5] if band < 0.22 else P_MANTEAU[3]
+                    if edge < 1.0 and trail > 2:
+                        col = P_PLUME[4]
+                else:
+                    col = P_PLUME[2] if seam else P_PLUME[4 + (tone > 0)]
+                    if edge < 1.0 and trail > 2:
+                        col = P_PLUME[5]
+                if rn < 0.06 and not tip:
+                    col = tuple(max(0, c - 14) for c in col)
+                f.px(i, j, col)
+                if trail < 1.5 and rn < 0.25:
+                    f.px(i, j, P_BRUME[3 + (rn < 0.08)], glow=True)
+                elif trail < 4.5 and 12 < ax < 44 and rn > 0.988:
+                    f.clear(i, j)
+    return d
+
+
+PLUME = Mat(P_PLUME, level=0.62, noise=0.12, scale=2.0, grad=0.3, up=0.2, down=-0.25, rim=0.1, decos=[plumetis])
+MANTEAU = Mat(P_MANTEAU, level=0.55, noise=0.14, scale=2.0, grad=0.3, up=0.2, rim=0.12, decos=[manteau_plumes])
+POINTE = Mat(P_POINTE, level=0.5, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.15)
+BEC = Mat(P_BEC, level=0.6, noise=0.12, scale=1.0, grad=0.35, up=0.25, rim=0.15)
+PALME = Mat(P_PALME, level=0.55, noise=0.15, scale=1.0, grad=0.3, up=0.2, rim=0.12)
