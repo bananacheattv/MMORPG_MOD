@@ -5,7 +5,8 @@
 Commandes reservees aux operateurs :
 
 - `/mmorpg pnj quetes Aldric le Sage` : PNJ generaliste.
-- `/mmorpg pnj quetes_groupe cryptes 2 Gardien des Cryptes` : PNJ du groupe `cryptes`, apparence 2 (0 a 3).
+- `/mmorpg pnj quetes_groupe cryptes 2 Gardien des Cryptes` : PNJ du groupe `cryptes`, apparence 2 (0 a 30).
+- `/mmorpg pnj perso maelys` : personnage de quete pret a poser (20 disponibles, Tab pour la liste ; `perso tous` les aligne).
 - `/mmorpg pnj marchand Brunhilde` : marchand.
 - `/mmorpg pnj supprimer` : supprime tous les PNJ dans un rayon de 4 blocs.
 

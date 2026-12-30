@@ -124,7 +124,8 @@ Disponibles pour tous. Les commandes marquées *(OP)* sont détaillées en §3.
 | `boss <cle>` | Fait apparaître un boss déclaré dans mobs.json (aucun depuis la suppression des boss du 25/12/2026) |
 | `mannequin <standard\|blinde\|magique>` / `mannequin supprimer` | Pose / retire des mannequins (rayon 10) |
 | `pnj quetes <nom>` · `pnj marchand <nom>` | PNJ (`@0`…`@3` avant le nom = apparence) |
-| `pnj quetes_groupe <groupe> <0-3> <nom>` | PNJ d'un groupe de quêtes |
+| `pnj quetes_groupe <groupe> <0-30> <nom>` | PNJ d'un groupe de quêtes |
+| `pnj perso <id>` · `pnj perso tous` | un des 20 personnages de quête (selene, kael, borin, elyra, neria, maelys, orin, lysandre, erian, vael, thorgal, brenn, orion, sora, ashe, maitre_classes, master_guerrier, master_mage, master_archer, master_paladin), ou les 20 alignés |
 | `pnj maitre_classes` | Maître des classes |
 | `pnj supprimer` | Supprime les PNJ dans 4 blocs |
 | `ville <nom>` | Construit une place de ville |

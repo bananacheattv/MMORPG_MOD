@@ -63,4 +63,5 @@ for(const mesh of r.groups.get('head').children)if(mesh.vertices)for(const v of 
 for(const mesh of r.elements)for(const v of Object.values(mesh.vertices)){v[0]*=1.06;v[1]*=.94;}
 for(const group of r.groups.values()){group.origin[0]*=1.06;group.origin[1]*=.94;}
 r.idle('body',.12);r.anim('idle','arm_-1','r',[[0,-4,0,-3],[1.5,-7,0,-1],[3,-4,0,-3]]);r.anim('idle','arm_1','r',[[0,0,0,2],[1.5,-3,0,4],[3,0,0,2]]);reports.push(r.finish());}
-ids.forEach(make);fs.writeFileSync(path.join(art,'quality-report.json'),JSON.stringify(reports,null,2));console.log(reports.map(r=>r.id+': '+r.meshes+' cuboids').join('\n'));
+// Les neuf autres personnages sont refaits par tools/generate-quest-npcs.cjs : ne pas les ecraser.
+ids.forEach((id,i)=>{if(id==='master_epreuve')make(id,i);});fs.writeFileSync(path.join(art,'quality-report.json'),JSON.stringify(reports,null,2));console.log(reports.map(r=>r.id+': '+r.meshes+' cuboids').join('\n'));
