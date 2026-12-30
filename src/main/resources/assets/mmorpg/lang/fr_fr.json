@@ -1756,5 +1756,19 @@
   "subtitles.mmorpg.noyeur.gargouille": "Le Noyeur gargouille",
   "subtitles.mmorpg.noyeur.cri": "Le Noyeur râle",
   "subtitles.mmorpg.noyeur.mort": "Le Noyeur s’effondre dans une flaque",
-  "subtitles.mmorpg.noyeur.ambiance": "De l’eau gargouille dans sa gorge"
+  "subtitles.mmorpg.noyeur.ambiance": "De l’eau gargouille dans sa gorge",
+  "entity.mmorpg.crabesque": "Crabesque",
+  "item.mmorpg.crabesque_spawn_egg": "Œuf d'apparition de Crabesque",
+  "subtitles.mmorpg.crabesque.pas": "Des pattes de crabe cliquettent",
+  "subtitles.mmorpg.crabesque.clac": "La pince claque",
+  "subtitles.mmorpg.crabesque.pince": "La pince broie",
+  "subtitles.mmorpg.crabesque.rentre": "Le Crabesque rentre dans son baril",
+  "subtitles.mmorpg.crabesque.toupie": "Le baril tournoie",
+  "subtitles.mmorpg.crabesque.choc": "Le baril percute",
+  "subtitles.mmorpg.crabesque.souffle": "Le Crabesque souffle des bulles",
+  "subtitles.mmorpg.crabesque.bulle": "Une bulle éclate",
+  "subtitles.mmorpg.crabesque.siffle": "Le Crabesque siffle",
+  "subtitles.mmorpg.crabesque.cri": "Le Crabesque crisse",
+  "subtitles.mmorpg.crabesque.mort": "Le Crabesque s’effondre",
+  "subtitles.mmorpg.crabesque.ambiance": "Le baril grince"
 }

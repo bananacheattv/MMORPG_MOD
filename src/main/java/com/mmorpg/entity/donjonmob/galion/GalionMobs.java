@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.mob;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 
-/** Mobs exclusifs du Galion des Brumes : Noyeur. */
+/** Mobs exclusifs du Galion des Brumes : Noyeur, Crabesque. */
 public final class GalionMobs {
     /** Couleurs du galion : eau de mer (sombre, claire), ecume, brume, algues, rouille. */
     public static final int EAU = 0x2F6F7A, EAU_CLAIRE = 0x5AA6B0, ECUME = 0xDCF0F0, BRUME = 0x5FA8C8, ALGUE = 0x3B7136, ROUILLE = 0x8F5122;
@@ -36,6 +36,29 @@ public final class GalionMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_NOY_HURT = sound("noyeur.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_NOY_DEATH = sound("noyeur.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_NOY_AMBIENT = sound("noyeur.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Crabesque
+    public static final DeferredHolder<EntityType<?>, EntityType<CrabesqueEntity>> CRABESQUE = mob("crabesque", CrabesqueEntity::new, 1.4F, 1.2F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 95)
+                    .add(Attributes.MOVEMENT_SPEED, 0.27)
+                    .add(Attributes.ARMOR, 9)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
+                    .add(Attributes.FOLLOW_RANGE, 26)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_STEP = sound("crabesque.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_CLACK = sound("crabesque.clac");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_CRUSH = sound("crabesque.pince");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_WITHDRAW = sound("crabesque.rentre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_SPIN = sound("crabesque.toupie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_SLAM = sound("crabesque.choc");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_BLOW = sound("crabesque.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_POP = sound("crabesque.bulle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_HISS = sound("crabesque.siffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_HURT = sound("crabesque.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_DEATH = sound("crabesque.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CRA_AMBIENT = sound("crabesque.ambiance");
 
     private GalionMobs() {
     }

@@ -1028,6 +1028,94 @@ def noyeur(rng):
     write(m, 'ambiance2', layer((0, drowned(3, 1.2, -1.0), 0), (0.2, gurgle(1, 0.8, -2.0), -8)), 'ambiance')
 
 
+
+def crab_legs(i=0, st=0.0):
+    sid, t = ((761559, 0.14), (761559, 0.8), (321604, 0.03), (761559, 1.04))[i]
+    return T('mdj_galion_crabwalk', sid, t, 0.28, st, 0.002, 0.1)            # vraies pattes de crabe qui cliquettent
+
+
+def snap(i=0, st=0.0):
+    sid, t = ((364730, 0.25), (559973, 0.57), (733174, 0.0))[i]
+    return T('mdj_galion_snap', sid, t, 0.3, st, 0.001, 0.15)                 # vrai claquement sec
+
+
+def shell_crack(i=0, d=0.5, st=0.0):
+    sid, t = ((627927, 0.0), (150479, 0.0), (390321, 0.46))[i]
+    return T('mdj_galion_crack', sid, t, d, st, 0.001, 0.2)                  # vraie coquille qui craque
+
+
+def barrel_smash(d=0.8, st=0.0):
+    return T('mdj_galion_woodroll', 66772, 0.03, d, st, 0.002, 0.3)          # vrai baril qui se fracasse
+
+
+def drum(d=0.6, st=0.0):
+    return T('mdj_galion_barrelhit', 524817, 0.0, d, st, 0.002, 0.3)         # vrai fut qui resonne sourdement
+
+
+def spin_whoosh(i=0, d=1.0, st=0.0):
+    sid, t = ((719638, 0.0), (877983, 0.0))[i]
+    return T('mdj_galion_spin', sid, t, d, st, 0.02, 0.3)                    # vrai tournoiement
+
+
+def bubbling(i=0, d=0.8, st=0.0):
+    sid = (398031, 398028, 398025)[i]
+    return T('mdj_galion_blow', sid, 0.0, d, st, 0.01, 0.2)                  # vraies bulles soufflees
+
+
+def pop(i=0, st=0.0):
+    sid, t, d = ((683587, 0.0, 0.3), (411462, 0.13, 0.3), (253956, 0.0, 0.22))[i]
+    return T('mdj_galion_pop', sid, t, d, st, 0.001, 0.1)                    # vraie bulle qui eclate
+
+
+def crabesque(rng):
+    m = 'crabesque'
+    # pas (4) : six pattes pointues qui cliquettent sur le pont
+    for v in range(4):
+        write(m, f'pas{v + 1}', layer((0, crab_legs(v, -1.0 - v * 0.4), 0)), 'pas')
+
+    # clac (3) : la grosse pince claque a vide
+    write(m, 'clac1', layer((0, snap(0, -3.0), 0), (0.0, shell_crack(2, 0.3, -2.0), -6)), 'detail')
+    write(m, 'clac2', layer((0, snap(1, -4.0), 0), (0.01, wood_hit(1, 0.3, 2.0), -8)), 'detail')
+    write(m, 'clac3', layer((0, snap(2, -2.0), 0), (0.04, snap(0, -1.0), -4)), 'detail')
+
+    # pince (2) : la pince se referme et broie
+    write(m, 'pince1', layer((0, snap(1, -5.0), 0), (0.0, shell_crack(0, 0.5, -3.0), -2), (0.0, wood_hit(0, 0.4, -5.0), -5)), 'attaque')
+    write(m, 'pince2', layer((0, snap(0, -5.0), 0), (0.0, shell_crack(1, 0.5, -2.0), -3), (0.02, drum(0.4, 2.0), -7)), 'attaque')
+
+    # rentre : tout rentre dans le baril, le bois resonne
+    write(m, 'rentre', layer((0, crab_legs(0, 2.0), -2), (0.05, crab_legs(1, 3.0), -3), (0.15, drum(0.6, 0.0), 0), (0.2, creak(1, d=0.5, st=-2.0), -6)), 'attaque')
+
+    # toupie : le baril tournoie
+    write(m, 'toupie', layer((0, spin_whoosh(0, 1.2, -2.0), 0), (0.0, spin_whoosh(1, 0.9, -3.0), -5)), 'attaque')
+
+    # choc (2) : le baril percute
+    write(m, 'choc1', layer((0, drum(0.6, -2.0), 0), (0.0, wood_hit(0, 0.4, -3.0), -3)), 'attaque')
+    write(m, 'choc2', layer((0, barrel_smash(0.6, -1.0), 0), (0.0, drum(0.5, -4.0), -4)), 'attaque')
+
+    # souffle : il gonfle et souffle ses bulles
+    write(m, 'souffle', layer((0, bubbling(0, 1.1, -1.0), 0), (0.1, bubbling(1, 1.0, 1.0), -5)), 'attaque')
+
+    # bulle (3)
+    for v in range(3):
+        write(m, f'bulle{v + 1}', layer((0, pop(v, -1.0 - v), 0)), 'attaque')
+
+    # siffle (2) : crachotement d'ecume, sifflement de la bouche
+    write(m, 'siffle1', layer((0, hiss(0.7, -2.0), 0), (0.0, bubbling(2, 0.6, 0.0), -4)), 'voix')
+    write(m, 'siffle2', layer((0, bubbling(1, 0.8, 2.0), 0), (0.15, hiss(0.5, -3.0), -6)), 'voix')
+
+    # cri (2) : crissement de carapace et bulles
+    write(m, 'cri1', layer((0, shell_crack(2, 0.4, 0.0), 0), (0.0, bubbling(0, 0.5, 2.0), -4)), 'voix')
+    write(m, 'cri2', layer((0, crab_legs(2, 2.0), 0), (0.0, hiss(0.4, 0.0), -6)), 'voix')
+
+    # mort : le baril bascule et cogne, les pattes s'agitent puis plus rien, dernieres bulles
+    x = layer((0, crab_legs(2, 1.0), 0), (0.3, drum(0.6, -3.0), 0), (0.35, wood_hit(0, 0.4, -4.0), -4), (0.8, bubbling(2, 1.0, -1.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : le baril grince ; quelques bulles
+    write(m, 'ambiance1', layer((0, creak(0, d=0.8, st=-3.0), 0), (0.4, crab_legs(3, 0.0), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, bubbling(2, 1.0, -1.0), 0), (0.5, pop(2, -2.0), -6)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
-        'noyeur': noyeur}
+        'noyeur': noyeur, 'crabesque': crabesque}

@@ -240,11 +240,75 @@ def flaque_eau():
     save(out, 'flaque_eau.png')
 
 
+# ---------------------------------------------------------------------------------------------- Crabesque
+CARAPACE = [(42, 13, 8), (74, 23, 12), (110, 37, 18), (147, 57, 27), (180, 82, 40), (207, 113, 59), (230, 154, 94)]
+
+
+def claque():
+    """Claquement de pince (64 x 64, additif) : eclair blanc-orange en etoile ecrasee (deux machoires qui se ferment),
+    eclats rayonnants."""
+    n = 64
+    r, a = polar(n)
+    v = np.clip(1 - r / 0.42, 0, 1) ** 0.9
+    for k in range(10):
+        ang = k * np.pi / 5 + 0.2 * np.sin(k * 3)
+        d = np.abs(np.angle(np.exp(1j * (a - ang))))
+        ray = np.clip(1 - d / (0.16 * (1 - r) + 0.02), 0, 1) * np.clip(1 - r / (0.7 + 0.25 * (k % 3) / 2), 0, 1)
+        v = np.maximum(v, ray * (1.0 if k % 2 else 0.75))
+    flat = np.clip(1 - np.abs(np.sin(a)) * r / 0.18, 0, 1) * np.clip(1 - r / 0.95, 0, 1)   # barre horizontale : les machoires
+    v = np.maximum(v, flat * 0.8)
+    out = np.zeros((n, n, 4), np.float32)
+    pal = [(150, 60, 20), (220, 120, 50), (255, 190, 120), (255, 235, 200), (255, 255, 245)]
+    out[..., :3] = pal_idx(pal, v * 4.6)
+    out[..., 3] = np.clip(v * 1.3, 0, 1) * 255
+    save_add(out, 'claque.png')
+
+
+def tourbillon():
+    """Tourbillon d'ecume (128 x 128, translucide) : deux bras de spirale d'ecume blanche sur une nappe d'eau, centre vide."""
+    n = 128
+    r, a = polar(n)
+    nz = noise(n, n, 10, 81, 2)
+    arm = np.zeros_like(r)
+    for k in range(3):
+        ph = (a + k * 2 * np.pi / 3 + r * 5.5) % (2 * np.pi)
+        arm = np.maximum(arm, np.clip(1 - np.abs(ph - np.pi) / (0.55 + 0.3 * nz), 0, 1))
+    ring = np.clip((r - 0.28) / 0.1, 0, 1) * np.clip((0.95 - r) / 0.15, 0, 1)
+    out = np.zeros((n, n, 4), np.float32)
+    k = 2 + arm * 4.2
+    out[..., :3] = pal_idx(EAU, k)
+    out[..., :3] = np.where((arm > 0.75)[..., None], np.array(ECUME[3], np.float32), out[..., :3])
+    out[..., 3] = ring * (90 + 160 * arm)
+    save(out, 'tourbillon.png')
+
+
+def bulle():
+    """Bulle d'ecume (64 x 64, translucide) : sphere presque transparente, liseré irise, reflet blanc en croissant."""
+    n = 64
+    r, a = polar(n)
+    out = np.zeros((n, n, 4), np.float32)
+    rim = np.clip(1 - np.abs(r - 0.82) / 0.1, 0, 1)
+    inside = r < 0.9
+    hue = (a / (2 * np.pi) + 0.5)
+    irid = np.stack([150 + 90 * np.sin(hue * 6.28), 200 + 50 * np.sin(hue * 6.28 + 2), 230 + 25 * np.sin(hue * 6.28 + 4)], -1)
+    out[..., :3] = np.where(inside[..., None], irid, 0)
+    al = np.where(inside, 40 + 200 * rim ** 1.5, 0)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    hl = np.clip(1 - np.hypot((x - 22) / 9, (y - 20) / 5), 0, 1)
+    out[..., :3] = out[..., :3] * (1 - hl[..., None]) + 255 * hl[..., None]
+    out[..., 3] = np.maximum(al, hl * 250)
+    save(out, 'bulle.png')
+
+
 def oeufs():
     mark = [(x, 2, (126, 53, 37)) for x in range(4, 12)] + [(x, 1, (126, 53, 37)) for x in range(6, 10)]
     mark += [(6, 6, (150, 210, 234)), (9, 6, (30, 40, 40)), (10, 6, (194, 191, 172)), (10, 5, (194, 191, 172))]
     mark += [(x, 9, (46, 61, 82)) for x in range(4, 12)] + [(x, 11, (46, 61, 82)) for x in range(4, 12)]
     mark += [(13, y, (65, 45, 30)) for y in range(3, 14)] + [(13, 2, (143, 81, 34)), (13, 1, (176, 109, 51))]
+    markc = [(5, 4, (10, 10, 10)), (10, 4, (10, 10, 10)), (5, 3, (147, 57, 27)), (10, 3, (147, 57, 27))]
+    markc += [(x, y, (60, 40, 25)) for x in range(3, 13) for y in (9, 12)] + [(x, 10, (90, 85, 80)) for x in range(3, 13)]
+    markc += [(12, 6, (207, 113, 59)), (13, 6, (207, 113, 59)), (13, 7, (230, 154, 94))]
+    oeuf('crabesque', [CARAPACE[2], CARAPACE[3], CARAPACE[4], CARAPACE[5]], [(42, 27, 17), (81, 54, 31), (230, 221, 210)], markc)
     oeuf('noyeur', [(52, 66, 60), (74, 92, 83), (98, 119, 107), (126, 148, 133)], [(34, 47, 64), (61, 78, 102), (154, 70, 51)], mark)
 
 
@@ -257,5 +321,8 @@ if __name__ == '__main__':
     vague()
     ecume()
     flaque_eau()
+    claque()
+    tourbillon()
+    bulle()
     oeufs()
     print('textures galion_vfx ecrites')

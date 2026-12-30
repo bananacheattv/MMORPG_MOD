@@ -7,6 +7,8 @@ import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
+import com.mmorpg.entity.donjonmob.galion.CrabesqueAnims;
+import com.mmorpg.entity.donjonmob.galion.CrabesqueEntity;
 import com.mmorpg.entity.donjonmob.galion.GalionMobs;
 import com.mmorpg.entity.donjonmob.galion.NoyeurAnims;
 import com.mmorpg.entity.donjonmob.galion.NoyeurEntity;
@@ -24,7 +26,8 @@ import java.util.Random;
 /** Client des mobs du Galion des Brumes : rendus, couches de modele et peintres des tirs et des zones. */
 public final class GalionMobsClient {
     private static final Identifier ESTOC = tex("estoc"), GOUTTES = tex("gouttes"), HARPON = tex("harpon"), CORDE = tex("corde"),
-            VAGUE = tex("vague"), ECUME = tex("ecume"), FLAQUE = tex("flaque_eau");
+            VAGUE = tex("vague"), ECUME = tex("ecume"), FLAQUE = tex("flaque_eau"),
+            CLAQUE = tex("claque"), TOURBILLON = tex("tourbillon"), BULLE = tex("bulle");
 
     private GalionMobsClient() {
     }
@@ -44,10 +47,20 @@ public final class GalionMobsClient {
         MobFxStyles.hazard(NoyeurEntity.STYLE_DEFERLANTE, GalionMobsClient::wave);
         MobFxStyles.hazard(NoyeurEntity.STYLE_GERBE, GalionMobsClient::splash);
         MobFxStyles.hazard(NoyeurEntity.STYLE_FLAQUE, GalionMobsClient::puddle);
+        event.registerEntityRenderer(GalionMobs.CRABESQUE.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(CrabesqueModel.LAYER), CrabesqueModel.animations(), CrabesqueAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "yeux", 0.3F),
+                "crabesque", CrabesqueAnims.COUNT, 0.8F, CrabesqueEntity.RENDER_SCALE));
+        MobFxStyles.hazard(CrabesqueEntity.STYLE_CLAQUE, GalionMobsClient::clawSnap);
+        MobFxStyles.hazard(CrabesqueEntity.STYLE_TOURBILLON, GalionMobsClient::whirl);
+        MobFxStyles.hazard(CrabesqueEntity.STYLE_SILLAGE, GalionMobsClient::foamTrail);
+        MobFxStyles.shot(CrabesqueEntity.STYLE_BULLE, GalionMobsClient::bubble);
+        MobFxStyles.hazard(CrabesqueEntity.STYLE_ECLAT, GalionMobsClient::bubblePop);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(NoyeurModel.LAYER, NoyeurModel::createBodyLayer);
+        event.registerLayerDefinition(CrabesqueModel.LAYER, CrabesqueModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -251,5 +264,63 @@ public final class GalionMobsClient {
                 FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * spread, s.seed * 0.9F, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
         out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
                 FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * spread * 0.9F, 0, FxDraw.col(GalionMobs.BRUME, 0.15F * fade)));
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Crabesque
+
+    /** Claquement de pince : eclair en etoile qui jaillit (2 ticks) entre les machoires, eclats de carapace, s'eteint. */
+    private static void clawSnap(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, pop = t < 2 ? FxDraw.ease(t / 2.0F) : 1.0F, fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float size = s.radius * (0.6F + 0.6F * pop);
+        out.submitCustomGeometry(ps, FxDraw.additive(CLAQUE), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, size, s.seed * 0.7F, FxDraw.col(0xFFFFFF, fade));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, size * 1.4F, s.seed * 0.7F + 0.6F, FxDraw.col(0xFF9A50, 0.45F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) ->
+                drops(b, p, cam, 0, 0.05F * t, 0, 0.5F, (int) (t * 0.6F), s.seed, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
+    }
+
+    /** Tourbillon de la toupie : spirale d'ecume qui tourne au sol sous le baril, rideau d'embruns en anneau. */
+    private static void whirl(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, rot = -(s.yaw * Mth.DEG_TO_RAD + t * 0.8F), a = Mth.clamp((s.life - t) / 1.5F, 0.0F, 1.0F) * 0.75F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(TOURBILLON), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, s.radius, rot, FxDraw.colA(0xFFFFFF, a));
+            FxDraw.ground(b, p, 0, 0.35F, 0, s.radius * 0.85F, rot * 1.3F + 1.0F, FxDraw.colA(0xFFFFFF, a * 0.6F));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) -> {
+            for (int i = 0; i < 8; i++) {
+                float ang = rot + i * Mth.TWO_PI / 8, r = s.radius * 0.9F;
+                drops(b, p, cam, Mth.cos(ang) * r, 0.25F + 0.2F * (i % 3), Mth.sin(ang) * r, 0.3F, i % 4, ang, FxDraw.colA(0xFFFFFF, a));
+            }
+        });
+    }
+
+    /** Sillage d'ecume laisse par la toupie : s'etale puis se resorbe. */
+    private static void foamTrail(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, spread = 0.7F + 0.3F * FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(ECUME), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F + (s.seed % 7) * 0.001F, 0, s.radius * spread, s.yaw * Mth.DEG_TO_RAD, FxDraw.colA(0xFFFFFF, 0.8F * fade)));
+    }
+
+    /** Bulle : sphere irisee qui ondule en derivant, petites bulles dans son sillage. */
+    private static void bubble(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float wob = 1.0F + 0.08F * Mth.sin(s.age * 0.9F + s.seed), grow = Mth.clamp(s.age / 4.0F, 0.3F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(BULLE), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.32F * wob * grow, 0.1F * Mth.sin(s.age * 0.5F), 0xFFFFFFFF);
+            int n = Math.min(s.trail.size(), 8);
+            for (int i = 2; i < n; i += 2) {
+                Vector3f h = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, h.x, h.y + 0.05F * Mth.sin(i + s.age), h.z, 0.07F * (1.0F - i / 9.0F), 0, FxDraw.colA(0xFFFFFF, 0.8F));
+            }
+        });
+    }
+
+    /** Eclatement d'une bulle : anneau d'ecume qui s'ouvre et gouttes projetees. */
+    private static void bubblePop(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, u = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 4.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * (0.3F + 0.7F * u), 0, FxDraw.col(GalionMobs.ECUME, 0.6F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTES), (p, b) ->
+                drops(b, p, cam, 0, 0, 0, s.radius * 0.8F, (int) (t * 0.6F), s.seed, FxDraw.colA(0xFFFFFF, 0.9F * fade)));
     }
 }

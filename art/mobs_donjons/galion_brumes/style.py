@@ -131,3 +131,54 @@ OS = Mat(P_OS, level=0.6, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.12, spec
 CREUX = Mat(P_CREUX, level=0.5, noise=0.2, grad=0.0, up=0.0, down=0.0)
 BRUME = Mat(P_BRUME, level=0.7, noise=0.15, scale=1.0, grad=0.2, glow=True)
 BONNET = Mat(P_BONNET, level=0.5, noise=0.2, scale=1.5, grad=0.3, up=0.2, rim=0.1, decos=[rayures, mouille])
+
+# ---------------------------------------------------------------------------------------------- Crabesque
+P_CARAPACE = pal('#2a0d08', '#4a170c', '#6e2512', '#93391b', '#b45228', '#cf713b', '#e69a5e')
+P_PATTE = pal('#3b130b', '#5f2112', '#86331a', '#a84a25', '#c66a39', '#dd9460')
+P_NACRE = pal('#5a4c44', '#7f6e62', '#a6978a', '#c9bdb0', '#e5ddd2', '#f7f2ea')
+P_TONNEAU = pal('#1a110b', '#2a1b11', '#3c2717', '#51361f', '#684629', '#7f5833')
+
+
+def taches(f):
+    """Carapace : petites taches sombres et granulations claires."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 14)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_CARAPACE[1] if r.random() < 0.6 else P_CARAPACE[6])
+
+
+def douelles(f):
+    """Tonneau : douelles (lignes sombres verticales tous les 3 texels), noeuds du bois."""
+    r = f.rng
+    if f.name in ('up', 'down'):
+        for y in range(f.h):
+            if y % 3 == 0:
+                for x in range(f.w):
+                    f.px(x, y, P_TONNEAU[0])
+        return
+    for x in range(f.w):
+        if x % 3 == 0:
+            for y in range(f.h):
+                f.px(x, y, P_TONNEAU[0])
+    for _ in range(max(1, f.w * f.h // 90)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_TONNEAU[1])
+
+
+def crane_peint(f):
+    """Tete de mort a la chaux sur le fond du tonneau (poudre !)."""
+    if f.name != 'south' or f.w < 9 or f.h < 9:
+        return
+    cx, cy = f.w // 2, f.h // 2
+    rows = ['.ooooo.', 'ooooooo', 'okoooko', 'okoooko', 'ooo.ooo', '.ooooo.', '.o.o.o.']
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch == 'o':
+                f.px(cx - 3 + i, cy - 3 + j, P_NACRE[4])
+            elif ch == 'k':
+                f.px(cx - 3 + i, cy - 3 + j, P_TONNEAU[0])
+
+
+CARAPACE = Mat(P_CARAPACE, level=0.55, noise=0.2, scale=1.5, grad=0.35, up=0.25, down=-0.35, rim=0.18, speck=0.04, decos=[taches, balanes(1)])
+PATTE = Mat(P_PATTE, level=0.55, noise=0.18, scale=1.0, grad=0.35, up=0.25, rim=0.2, decos=[taches])
+NACRE = Mat(P_NACRE, level=0.55, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.1)
+TONNEAU = Mat(P_TONNEAU, level=0.55, noise=0.2, scale=(1, 4), grad=0.3, up=0.15, rim=0.15, decos=[douelles, algues(3)])
+TONNEAU_FOND = Mat(P_TONNEAU, level=0.5, noise=0.2, scale=(1, 4), grad=0.2, up=0.1, rim=0.15, decos=[douelles, crane_peint])

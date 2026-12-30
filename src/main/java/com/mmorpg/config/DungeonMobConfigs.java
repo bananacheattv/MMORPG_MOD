@@ -103,5 +103,9 @@ public final class DungeonMobConfigs {
         drop(noy, "algues_enchevetrees", 0.4, 1, 2);
         drop(noy, "piece_or", 0.85, 2, 7);
         drop(noy, "pierre_amelioration", 0.06, 1, 1);
+
+        MobConfig cra = mob(m, "crabesque", "Crabesque", 15, Role.SPECIAL, 0.2);
+        drop(cra, "piece_or", 0.9, 2, 8);
+        drop(cra, "corail_ancien", 0.12, 1, 1);
     }
 }
