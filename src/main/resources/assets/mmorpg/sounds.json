@@ -7493,5 +7493,120 @@
         "name": "mmorpg:goelande/ambiance2"
       }
     ]
+  },
+  "brumelin.flotte": {
+    "subtitle": "subtitles.mmorpg.brumelin.flotte",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/flotte1"
+      },
+      {
+        "name": "mmorpg:brumelin/flotte2"
+      }
+    ]
+  },
+  "brumelin.griffe": {
+    "subtitle": "subtitles.mmorpg.brumelin.griffe",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/griffe1"
+      },
+      {
+        "name": "mmorpg:brumelin/griffe2"
+      },
+      {
+        "name": "mmorpg:brumelin/griffe3"
+      }
+    ]
+  },
+  "brumelin.touche": {
+    "subtitle": "subtitles.mmorpg.brumelin.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/touche1"
+      },
+      {
+        "name": "mmorpg:brumelin/touche2"
+      }
+    ]
+  },
+  "brumelin.dissout": {
+    "subtitle": "subtitles.mmorpg.brumelin.dissout",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/dissout"
+      }
+    ]
+  },
+  "brumelin.surgit": {
+    "subtitle": "subtitles.mmorpg.brumelin.surgit",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/surgit"
+      }
+    ]
+  },
+  "brumelin.cloche": {
+    "subtitle": "subtitles.mmorpg.brumelin.cloche",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/cloche1"
+      },
+      {
+        "name": "mmorpg:brumelin/cloche2"
+      },
+      {
+        "name": "mmorpg:brumelin/cloche3"
+      }
+    ]
+  },
+  "brumelin.brouillard": {
+    "subtitle": "subtitles.mmorpg.brumelin.brouillard",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/brouillard"
+      }
+    ]
+  },
+  "brumelin.murmure": {
+    "subtitle": "subtitles.mmorpg.brumelin.murmure",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/murmure1"
+      },
+      {
+        "name": "mmorpg:brumelin/murmure2"
+      }
+    ]
+  },
+  "brumelin.cri": {
+    "subtitle": "subtitles.mmorpg.brumelin.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/cri1"
+      },
+      {
+        "name": "mmorpg:brumelin/cri2"
+      }
+    ]
+  },
+  "brumelin.mort": {
+    "subtitle": "subtitles.mmorpg.brumelin.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/mort"
+      }
+    ]
+  },
+  "brumelin.ambiance": {
+    "subtitle": "subtitles.mmorpg.brumelin.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:brumelin/ambiance1"
+      },
+      {
+        "name": "mmorpg:brumelin/ambiance2"
+      }
+    ]
   }
 }

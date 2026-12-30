@@ -1818,5 +1818,18 @@
   "subtitles.mmorpg.goelande.bourrasque": "A gust of wind",
   "subtitles.mmorpg.goelande.blesse": "Spectral Gull squawks",
   "subtitles.mmorpg.goelande.mort": "Spectral Gull fades away",
-  "subtitles.mmorpg.goelande.ambiance": "Gulls cry in the distance"
+  "subtitles.mmorpg.goelande.ambiance": "Gulls cry in the distance",
+  "entity.mmorpg.brumelin": "Mist Wraith",
+  "item.mmorpg.brumelin_spawn_egg": "Mist Wraith Spawn Egg",
+  "subtitles.mmorpg.brumelin.flotte": "The shroud rustles",
+  "subtitles.mmorpg.brumelin.griffe": "Bone claws slash",
+  "subtitles.mmorpg.brumelin.touche": "Claws rend",
+  "subtitles.mmorpg.brumelin.dissout": "The Mist Wraith dissolves",
+  "subtitles.mmorpg.brumelin.surgit": "The Mist Wraith emerges",
+  "subtitles.mmorpg.brumelin.cloche": "A fog bell tolls",
+  "subtitles.mmorpg.brumelin.brouillard": "Fog rises",
+  "subtitles.mmorpg.brumelin.murmure": "The Mist Wraith whispers",
+  "subtitles.mmorpg.brumelin.cri": "The Mist Wraith wails",
+  "subtitles.mmorpg.brumelin.mort": "The shroud falls empty",
+  "subtitles.mmorpg.brumelin.ambiance": "A distant bell in the mist"
 }

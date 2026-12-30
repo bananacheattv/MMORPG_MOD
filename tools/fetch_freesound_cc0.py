@@ -254,6 +254,9 @@ QUERIES = {
     'mdj_galion_gull': ('seagull', 6, 8), 'mdj_galion_gullcall': ('herring gull', 5, 10), 'mdj_galion_gulls': ('seagulls flock', 5, 20),
     'mdj_galion_gust': ('wind gust', 5, 6), 'mdj_galion_bigwings': ('large bird wings flapping', 5, 8), 'mdj_galion_scratch': ('claw scratch', 5, 3),
     'mdj_galion_whoosh': ('fast whoosh', 5, 3), 'mdj_galion_feathers': ('feathers', 5, 5),
+    # Galion des Brumes : Brumelin (spectre de brume a la cloche)
+    'mdj_galion_bell': ('ship bell', 5, 8), 'mdj_galion_handbell': ('hand bell ring', 5, 6), 'mdj_galion_whisper': ('ghost whisper', 5, 8),
+    'mdj_galion_cloth': ('cloth flap', 5, 4), 'mdj_galion_ghostwoosh': ('ghostly whoosh', 5, 4), 'mdj_galion_wail': ('ghost wail', 5, 6),
 }
 
 

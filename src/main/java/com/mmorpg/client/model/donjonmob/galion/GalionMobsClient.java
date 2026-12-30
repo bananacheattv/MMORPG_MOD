@@ -7,6 +7,8 @@ import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
 import com.mmorpg.client.model.donjonmob.MobShotRenderer;
+import com.mmorpg.entity.donjonmob.galion.BrumelinAnims;
+import com.mmorpg.entity.donjonmob.galion.BrumelinEntity;
 import com.mmorpg.entity.donjonmob.galion.CrabesqueAnims;
 import com.mmorpg.entity.donjonmob.galion.CrabesqueEntity;
 import com.mmorpg.entity.donjonmob.galion.GalionMobs;
@@ -33,7 +35,8 @@ public final class GalionMobsClient {
             VAGUE = tex("vague"), ECUME = tex("ecume"), FLAQUE = tex("flaque_eau"),
             CLAQUE = tex("claque"), TOURBILLON = tex("tourbillon"), BULLE = tex("bulle"),
             BOMBE = tex("bombe"), EXPLOSION = tex("explosion"), FUMEE = tex("fumee_poudre"), BRULURE = tex("brulure"), CIBLE = tex("cible"),
-            VOLUTE = tex("volute"), GRIFFES = tex("griffes"), MOUETTE = tex("mouette"), PLUME = tex("plume"), ONDE_CRI = tex("onde_cri"), VENT = tex("vent");
+            VOLUTE = tex("volute"), GRIFFES = tex("griffes"), MOUETTE = tex("mouette"), PLUME = tex("plume"), ONDE_CRI = tex("onde_cri"), VENT = tex("vent"),
+            GRIFFES_ARC = tex("griffes_arc"), LAMBEAU = tex("lambeau"), BROUILLARD = tex("brouillard_sol");
 
     private GalionMobsClient() {
     }
@@ -82,6 +85,16 @@ public final class GalionMobsClient {
         MobFxStyles.hazard(GoelandeEntity.STYLE_CRI, GalionMobsClient::screech);
         MobFxStyles.hazard(GoelandeEntity.STYLE_BOURRASQUE, GalionMobsClient::gust);
         MobFxStyles.hazard(GoelandeEntity.STYLE_PLUMES, GalionMobsClient::featherFall);
+        event.registerEntityRenderer(GalionMobs.BRUMELIN.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(BrumelinModel.LAYER), BrumelinModel.animations(), BrumelinAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "brumelin", BrumelinAnims.COUNT, 0.45F, BrumelinEntity.RENDER_SCALE));
+        MobFxStyles.hazard(BrumelinEntity.STYLE_TAILLADE, GalionMobsClient::clawArc);
+        MobFxStyles.hazard(BrumelinEntity.STYLE_VOILE, GalionMobsClient::shroudTear);
+        MobFxStyles.hazard(BrumelinEntity.STYLE_VOLUTE, GalionMobsClient::wraithWisp);
+        MobFxStyles.hazard(BrumelinEntity.STYLE_GLAS, GalionMobsClient::bellToll);
+        MobFxStyles.hazard(BrumelinEntity.STYLE_BROUILLARD, GalionMobsClient::fogBank);
+        MobFxStyles.hazard(BrumelinEntity.STYLE_LINCEUL, GalionMobsClient::shroudFade);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -89,6 +102,7 @@ public final class GalionMobsClient {
         event.registerLayerDefinition(CrabesqueModel.LAYER, CrabesqueModel::createBodyLayer);
         event.registerLayerDefinition(MortierModel.LAYER, MortierModel::createBodyLayer);
         event.registerLayerDefinition(GoelandeModel.LAYER, GoelandeModel::createBodyLayer);
+        event.registerLayerDefinition(BrumelinModel.LAYER, BrumelinModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -598,6 +612,123 @@ public final class GalionMobsClient {
                 float sway = 0.22F * Mth.sin(t * 0.18F + ph) * Mth.clamp((t - 4.0F) / 8.0F, 0.0F, 1.0F);
                 FxDraw.billboardUV(b, p, cam, Mth.cos(a) * sp * burst + sway, Math.max(-0.75F, y), Mth.sin(a) * sp * burst, 0.18F,
                         ph + Mth.sin(t * 0.18F + ph) * 0.8F, 0, 0, 1, 1, FxDraw.colA(0xFFFFFF, 0.95F * fade), FxDraw.FULL);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Brumelin
+
+    /**
+     * Taillade : trois entailles de brume qui balaient l'arc devant lui en 2 ticks (delay : 0 = taillade de droite a gauche,
+     * 1 = revers de gauche a droite, 2 = taillade descendante dans le dos).
+     */
+    private static void clawArc(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, sweep = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float yaw = s.yaw * Mth.DEG_TO_RAD;
+        Vector3f fwd = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        Vector3f c, e1, e2;
+        float a0, a1;
+        if (s.delay == 2) {                                       // de haut en bas, dans le plan vertical devant lui
+            c = new Vector3f(fwd).mul(0.3F).add(0, 1.0F, 0);
+            e1 = new Vector3f(0, 1, 0);
+            e2 = new Vector3f(fwd);
+            a0 = -0.3F;
+            a1 = 2.6F;
+        } else {                                                  // a plat, legerement incline
+            c = new Vector3f(0, 0.95F, 0);
+            e1 = new Vector3f(fwd);
+            e2 = new Vector3f(right).add(0, s.delay == 1 ? 0.25F : -0.25F, 0);
+            a0 = s.delay == 1 ? -1.3F : 1.3F;
+            a1 = -a0;
+        }
+        float end = a0 + (a1 - a0) * sweep;
+        out.submitCustomGeometry(ps, FxDraw.additive(GRIFFES_ARC), (p, b) -> {
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.45F, s.radius, a0, end, 12, FxDraw.col(0xFFFFFF, fade));
+            FxDraw.arc(b, p, c, e1, e2, s.radius * 0.5F, s.radius * 0.95F, a0, end, 12, FxDraw.col(GalionMobs.BRUME, 0.5F * fade));
+        });
+    }
+
+    /** Le linceul se dechire en brume (delay 0) ou s'en reforme (delay 1) : volutes qui s'ouvrent ou se resserrent, lambeaux. */
+    private static void shroudTear(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        boolean back = s.delay == 1;
+        float t = s.age, u = FxDraw.ease(Mth.clamp(t / (s.life * 0.6F), 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        float spread = back ? 1.0F - u : u;
+        out.submitCustomGeometry(ps, FxDraw.additive(VOLUTE), (p, b) -> {
+            Random rnd = new Random(s.seed * 47L);
+            for (int i = 0; i < 7; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, h = (rnd.nextFloat() - 0.4F) * 1.6F, r = s.radius * (0.15F + 0.85F * spread) * (0.5F + 0.5F * rnd.nextFloat());
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, h * (0.5F + 0.5F * spread), Mth.sin(a) * r, 0.7F + 0.4F * rnd.nextFloat(), rnd.nextFloat() * 6 + t * 0.1F,
+                        FxDraw.col(0xFFFFFF, 0.45F * fade));
+            }
+        });
+        if (!back) out.submitCustomGeometry(ps, FxDraw.translucent(LAMBEAU), (p, b) -> {
+            Random rnd = new Random(s.seed * 53L);
+            for (int i = 0; i < 6; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * u * (0.6F + 0.6F * rnd.nextFloat()), h = (rnd.nextFloat() - 0.3F) * 1.4F + 0.3F * u;
+                frame4(b, p, cam, Mth.cos(a) * r, h, Mth.sin(a) * r, 0.3F * (1.0F - 0.5F * u), i & 3, rnd.nextFloat() * 6 + t * 0.3F,
+                        FxDraw.colA(0xFFFFFF, 0.9F * (1.0F - u)));
+            }
+        });
+    }
+
+    /** En route : volute de brume qui file, deux yeux qui luisent dedans. */
+    private static void wraithWisp(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / s.life, 0.0F, 1.0F), grow = 0.6F + 0.6F * (t / s.life);
+        out.submitCustomGeometry(ps, FxDraw.additive(VOLUTE), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, s.radius * grow, s.seed + t * 0.15F, FxDraw.col(0xFFFFFF, 0.6F * fade));
+            FxDraw.billboard(b, p, cam, 0, 0.2F, 0, s.radius * grow * 0.7F, -s.seed - t * 0.1F, FxDraw.col(0xFFFFFF, 0.35F * fade));
+        });
+        if (t < 4) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            Vector3f r = cam.transform(new Vector3f(1, 0, 0)).mul(0.12F);
+            float a = 1.0F - t / 4.0F;
+            FxDraw.billboard(b, p, cam, -r.x, 0.15F, -r.z, 0.12F, 0, FxDraw.col(0xD6F2FC, a));
+            FxDraw.billboard(b, p, cam, r.x, 0.15F, r.z, 0.12F, 0, FxDraw.col(0xD6F2FC, a));
+        });
+    }
+
+    /** Coup de cloche : onde de brume qui part de la cloche et s'ouvre, eclair bref au battant. */
+    private static void bellToll(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, u = FxDraw.ease(Mth.clamp(t / s.life, 0.0F, 1.0F)), fade = 1.0F - u;
+        out.submitCustomGeometry(ps, FxDraw.additive(ONDE_CRI), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.3F + s.radius * u, s.delay * 0.8F, FxDraw.col(0xFFFFFF, 0.8F * fade));
+            if (t > 3) FxDraw.billboard(b, p, cam, 0, 0, 0, 0.2F + s.radius * 0.6F * FxDraw.ease(Mth.clamp((t - 3) / s.life, 0.0F, 1.0F)), 1.3F,
+                    FxDraw.col(0xFFFFFF, 0.5F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, -2.6F + 0.02F * s.delay, 0, 0.5F + s.radius * 1.2F * u, s.delay, FxDraw.col(GalionMobs.BRUME, 0.45F * fade)));
+        if (t < 3) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.6F, 0, FxDraw.col(0xD6F2FC, 0.8F * (1.0F - t / 3.0F))));
+    }
+
+    /** Banc de brouillard : une nappe laiteuse monte en 10 ticks, des volutes roulent lentement dessus, puis tout se dissipe. */
+    private static void fogBank(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, rise = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F), k = rise * fade;
+        out.submitCustomGeometry(ps, FxDraw.translucent(BROUILLARD), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * (0.7F + 0.4F * rise), t * 0.004F, FxDraw.colA(0xFFFFFF, 0.75F * k));
+            FxDraw.ground(b, p, 0, 0.6F * rise, 0, s.radius * (0.6F + 0.3F * rise), -t * 0.006F + 1.3F, FxDraw.colA(0xFFFFFF, 0.45F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(VOLUTE), (p, b) -> {
+            Random rnd = new Random(s.seed * 59L);
+            for (int i = 0; i < 16; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.006F * (i % 2 == 0 ? 1 : -1), r = s.radius * Mth.sqrt(rnd.nextFloat()) * 0.9F;
+                float h = (0.2F + 1.1F * rnd.nextFloat()) * rise + 0.08F * Mth.sin(t * 0.08F + i);
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * r, h, Mth.sin(a) * r, 0.9F + 0.6F * rnd.nextFloat(), rnd.nextFloat() * 6 + t * 0.02F,
+                        FxDraw.col(0xFFFFFF, 0.22F * k));
+            }
+        });
+    }
+
+    /** Mort : la brume qui faisait tenir le linceul s'en echappe et monte en se dissipant. */
+    private static void shroudFade(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 15.0F, 0.0F, 1.0F) * Mth.clamp((t - 18.0F) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        out.submitCustomGeometry(ps, FxDraw.additive(VOLUTE), (p, b) -> {
+            Random rnd = new Random(s.seed * 61L);
+            for (int i = 0; i < 8; i++) {
+                float ph = rnd.nextFloat(), cyc = ((t * 0.02F + ph) % 1.0F);
+                float x = (rnd.nextFloat() - 0.5F) * s.radius, z = (rnd.nextFloat() - 0.5F) * s.radius;
+                FxDraw.billboard(b, p, cam, x + 0.2F * Mth.sin(t * 0.1F + i), 0.2F + cyc * 1.6F, z, 0.5F + cyc * 0.8F, rnd.nextFloat() * 6 + t * 0.05F,
+                        FxDraw.col(0xFFFFFF, 0.4F * fade * (1.0F - cyc)));
             }
         });
     }

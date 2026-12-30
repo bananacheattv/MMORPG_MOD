@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.mob;
 import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 
-/** Mobs exclusifs du Galion des Brumes : Noyeur, Crabesque, Mortier, Goelande. */
+/** Mobs exclusifs du Galion des Brumes : Noyeur, Crabesque, Mortier, Goelande, Brumelin. */
 public final class GalionMobs {
     /** Couleurs du galion : eau de mer (sombre, claire), ecume, brume, algues, rouille. */
     public static final int EAU = 0x2F6F7A, EAU_CLAIRE = 0x5AA6B0, ECUME = 0xDCF0F0, BRUME = 0x5FA8C8, ALGUE = 0x3B7136, ROUILLE = 0x8F5122;
@@ -104,6 +104,28 @@ public final class GalionMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_HURT = sound("goelande.blesse");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_DEATH = sound("goelande.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_GOE_AMBIENT = sound("goelande.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Brumelin
+    public static final DeferredHolder<EntityType<?>, EntityType<BrumelinEntity>> BRUMELIN = mob("brumelin", BrumelinEntity::new, 0.9F, 1.9F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 75)
+                    .add(Attributes.MOVEMENT_SPEED, 0.27)
+                    .add(Attributes.ARMOR, 3)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 30)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_RUSTLE = sound("brumelin.flotte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_SLASH = sound("brumelin.griffe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_REND = sound("brumelin.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_FADE = sound("brumelin.dissout");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_EMERGE = sound("brumelin.surgit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_BELL = sound("brumelin.cloche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_FOG = sound("brumelin.brouillard");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_WHISPER = sound("brumelin.murmure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_HURT = sound("brumelin.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_DEATH = sound("brumelin.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_BRU_AMBIENT = sound("brumelin.ambiance");
 
     private GalionMobs() {
     }

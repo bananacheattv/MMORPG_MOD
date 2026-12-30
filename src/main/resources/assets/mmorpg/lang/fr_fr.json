@@ -1818,5 +1818,18 @@
   "subtitles.mmorpg.goelande.bourrasque": "Une bourrasque",
   "subtitles.mmorpg.goelande.blesse": "La Goélande glapit",
   "subtitles.mmorpg.goelande.mort": "La Goélande se dissipe",
-  "subtitles.mmorpg.goelande.ambiance": "Des mouettes crient au loin"
+  "subtitles.mmorpg.goelande.ambiance": "Des mouettes crient au loin",
+  "entity.mmorpg.brumelin": "Brumelin",
+  "item.mmorpg.brumelin_spawn_egg": "Œuf d'apparition de Brumelin",
+  "subtitles.mmorpg.brumelin.flotte": "Le linceul bruisse",
+  "subtitles.mmorpg.brumelin.griffe": "Des griffes d’os fendent l’air",
+  "subtitles.mmorpg.brumelin.touche": "Des griffes lacèrent",
+  "subtitles.mmorpg.brumelin.dissout": "Le Brumelin se dissout en brume",
+  "subtitles.mmorpg.brumelin.surgit": "Le Brumelin surgit de la brume",
+  "subtitles.mmorpg.brumelin.cloche": "Une cloche de brume sonne",
+  "subtitles.mmorpg.brumelin.brouillard": "Le brouillard monte",
+  "subtitles.mmorpg.brumelin.murmure": "Le Brumelin murmure",
+  "subtitles.mmorpg.brumelin.cri": "Le Brumelin gémit",
+  "subtitles.mmorpg.brumelin.mort": "Le linceul retombe, vide",
+  "subtitles.mmorpg.brumelin.ambiance": "Une cloche au loin dans la brume"
 }
