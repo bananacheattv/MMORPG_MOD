@@ -8707,5 +8707,201 @@
         "name": "mmorpg:palimpseste/ambiance2"
       }
     ]
+  },
+  "invictus.eveil": {
+    "subtitle": "subtitles.mmorpg.invictus.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/eveil"
+      }
+    ]
+  },
+  "invictus.cri": {
+    "subtitle": "subtitles.mmorpg.invictus.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/cri1"
+      },
+      {
+        "name": "mmorpg:invictus/cri2"
+      }
+    ]
+  },
+  "invictus.rugissement": {
+    "subtitle": "subtitles.mmorpg.invictus.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/rugissement1"
+      },
+      {
+        "name": "mmorpg:invictus/rugissement2"
+      }
+    ]
+  },
+  "invictus.foule": {
+    "subtitle": "subtitles.mmorpg.invictus.foule",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/foule1"
+      },
+      {
+        "name": "mmorpg:invictus/foule2"
+      }
+    ]
+  },
+  "invictus.huee": {
+    "subtitle": "subtitles.mmorpg.invictus.huee",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/huee"
+      }
+    ]
+  },
+  "invictus.taille": {
+    "subtitle": "subtitles.mmorpg.invictus.taille",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/taille"
+      }
+    ]
+  },
+  "invictus.bouclier": {
+    "subtitle": "subtitles.mmorpg.invictus.bouclier",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/bouclier"
+      }
+    ]
+  },
+  "invictus.pilum": {
+    "subtitle": "subtitles.mmorpg.invictus.pilum",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/pilum1"
+      },
+      {
+        "name": "mmorpg:invictus/pilum2"
+      },
+      {
+        "name": "mmorpg:invictus/pilum3"
+      }
+    ]
+  },
+  "invictus.appel": {
+    "subtitle": "subtitles.mmorpg.invictus.appel",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/appel"
+      }
+    ]
+  },
+  "invictus.sable": {
+    "subtitle": "subtitles.mmorpg.invictus.sable",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/sable"
+      }
+    ]
+  },
+  "invictus.lions": {
+    "subtitle": "subtitles.mmorpg.invictus.lions",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/lions"
+      }
+    ]
+  },
+  "invictus.lion": {
+    "subtitle": "subtitles.mmorpg.invictus.lion",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/lion1"
+      },
+      {
+        "name": "mmorpg:invictus/lion2"
+      }
+    ]
+  },
+  "invictus.saut": {
+    "subtitle": "subtitles.mmorpg.invictus.saut",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/saut"
+      }
+    ]
+  },
+  "invictus.cor": {
+    "subtitle": "subtitles.mmorpg.invictus.cor",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/cor"
+      }
+    ]
+  },
+  "invictus.epreuve": {
+    "subtitle": "subtitles.mmorpg.invictus.epreuve",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/epreuve"
+      }
+    ]
+  },
+  "invictus.pouce": {
+    "subtitle": "subtitles.mmorpg.invictus.pouce",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/pouce"
+      }
+    ]
+  },
+  "invictus.touche": {
+    "subtitle": "subtitles.mmorpg.invictus.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/touche1"
+      },
+      {
+        "name": "mmorpg:invictus/touche2"
+      },
+      {
+        "name": "mmorpg:invictus/touche3"
+      }
+    ]
+  },
+  "invictus.pas": {
+    "subtitle": "subtitles.mmorpg.invictus.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/pas1"
+      },
+      {
+        "name": "mmorpg:invictus/pas2"
+      },
+      {
+        "name": "mmorpg:invictus/pas3"
+      },
+      {
+        "name": "mmorpg:invictus/pas4"
+      }
+    ]
+  },
+  "invictus.mort": {
+    "subtitle": "subtitles.mmorpg.invictus.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/mort"
+      }
+    ]
+  },
+  "invictus.ambiance": {
+    "subtitle": "subtitles.mmorpg.invictus.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:invictus/ambiance1"
+      },
+      {
+        "name": "mmorpg:invictus/ambiance2"
+      }
+    ]
   }
 }

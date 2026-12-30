@@ -336,6 +336,31 @@ public final class DungeonBossRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_AMBIENT = sound("palimpseste.ambiance");
     public static final DeferredItem<SpawnEggItem> PALIMPSESTE_EGG = ITEMS.registerItem("palimpseste_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(PALIMPSESTE.get())));
 
+    // ---------------------------------------------------------------------------------------------- Invictus (Colisee des Champions)
+    public static final DeferredHolder<EntityType<?>, EntityType<InvictusEntity>> INVICTUS =
+            ENTITIES.registerEntityType("invictus", InvictusEntity::new, MobCategory.MONSTER, b -> b.sized(3.0F, 6.2F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_WAKE = sound("invictus.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_CRY = sound("invictus.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_ROAR = sound("invictus.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_CROWD = sound("invictus.foule");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_BOO = sound("invictus.huee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_SLASH = sound("invictus.taille");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_SHIELD = sound("invictus.bouclier");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_PILUM = sound("invictus.pilum");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_CALL = sound("invictus.appel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_SAND = sound("invictus.sable");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_GATES = sound("invictus.lions");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_LION = sound("invictus.lion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_LAND = sound("invictus.saut");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_HORN = sound("invictus.cor");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_TRIAL = sound("invictus.epreuve");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_THUMB = sound("invictus.pouce");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_HIT = sound("invictus.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_STEP = sound("invictus.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_DEATH = sound("invictus.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_INV_AMBIENT = sound("invictus.ambiance");
+    public static final DeferredItem<SpawnEggItem> INVICTUS_EGG = ITEMS.registerItem("invictus_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(INVICTUS.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
@@ -348,6 +373,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("alchimere", ALCHIMERE);
         ModEntities.SPAWNABLE.put("thalassar", THALASSAR);
         ModEntities.SPAWNABLE.put("palimpseste", PALIMPSESTE);
+        ModEntities.SPAWNABLE.put("invictus", INVICTUS);
     }
 
     private DungeonBossRegistry() {
@@ -463,6 +489,13 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 19)
                 .build());
+        event.put(INVICTUS.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2800)
+                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.ARMOR, 14)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 20)
+                .build());
         event.put(WEAK_POINT_BUBBLE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -514,6 +547,7 @@ public final class DungeonBossRegistry {
             event.accept(ALCHIMERE_EGG.get());
             event.accept(THALASSAR_EGG.get());
             event.accept(PALIMPSESTE_EGG.get());
+            event.accept(INVICTUS_EGG.get());
         }
     }
 }

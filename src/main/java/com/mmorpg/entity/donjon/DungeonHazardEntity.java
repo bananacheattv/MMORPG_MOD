@@ -93,6 +93,11 @@ public class DungeonHazardEntity extends Entity {
      *  sous lui (cercle d'apparition et de l'enigme). */
     public static final int PAL_CLAQUE = 88, PAL_PAGES = 89, PAL_ENCRE = 90, PAL_RUNE = 91, PAL_LIVRE = 92, PAL_TEMPETE = 93, PAL_SCEAU = 94,
             PAL_ENONCE = 95, PAL_JUSTE = 96, PAL_FAUX = 97, PAL_GRIMOIRE = 98;
+    /** Aspects d'Invictus : taille (arc), charge du scutum (sillon de sable ; aussi onde de sable), pilum (cible + javelot),
+     *  sable projete (eventail), lion spectral (ligne), saut (cratere) ; les jeux : epreuve du glaive, epreuve du lion, foule
+     *  fantome des gradins, faveur (couronne de laurier, esquives = lacet / 20), pouce baisse, acclamation, huee. */
+    public static final int INV_TAILLE = 99, INV_CHARGE = 100, INV_PILUM = 101, INV_SABLE = 102, INV_LION = 103, INV_SAUT = 104, INV_EPREUVE = 105,
+            INV_EPREUVE_LION = 106, INV_FOULE = 107, INV_FAVEUR = 108, INV_POUCE = 109, INV_ACCLAME = 110, INV_HUEE = 111;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

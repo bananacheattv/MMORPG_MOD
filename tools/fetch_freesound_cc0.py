@@ -225,6 +225,15 @@ QUERIES = {
     'pal_books_fall': ('books falling', 6, 6), 'pal_shelf': ('bookshelf wood creak', 6, 6), 'pal_chain': ('chains rattle', 6, 5),
     'pal_candle': ('candle blow', 6, 4), 'pal_tick': ('clock tick', 6, 6), 'pal_growl': ('monster growl', 6, 5),
     'pal_library': ('library ambience', 4, 30), 'pal_wind': ('wind gust', 6, 6), 'pal_leather': ('leather creak', 6, 4),
+    # ---- boss Invictus (colisee de marbre)
+    'inv_crowd': ('crowd cheer stadium', 6, 12), 'inv_boo': ('crowd booing', 6, 12), 'inv_horn': ('war horn', 6, 12),
+    'inv_slash': ('sword slash', 6, 3), 'inv_unsheath': ('sword unsheathe', 5, 3), 'inv_shield': ('shield bash', 6, 3),
+    'inv_spear': ('spear impact', 6, 3), 'inv_arrow': ('arrow impact wood', 6, 3), 'inv_sand': ('sand pour', 6, 6),
+    'inv_gate': ('iron gate open', 6, 8), 'inv_stone_crack': ('stone crack', 6, 4), 'inv_grind': ('stone grinding', 6, 6),
+    'inv_warcry': ('man battle cry', 6, 4), 'inv_roar_man': ('man roar angry', 6, 4), 'inv_gravel_steps': ('gravel footsteps', 5, 10),
+    'inv_arena': ('stadium crowd', 4, 30), 'inv_shield2': ('wooden shield', 6, 4), 'inv_thud': ('wood impact thud', 6, 3),
+    'inv_javelin': ('javelin', 6, 4), 'inv_scream': ('male scream', 6, 4), 'inv_roar2': ('man growl', 6, 4), 'inv_lion': ('lion roar', 6, 6),
+    'inv_chant': ('crowd chanting', 5, 20), 'inv_cheer': ('applause cheering', 6, 10),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

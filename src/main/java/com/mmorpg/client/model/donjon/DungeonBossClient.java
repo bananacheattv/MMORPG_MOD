@@ -78,6 +78,11 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.3F),
                 "palimpseste", com.mmorpg.entity.donjon.PalimpsesteAnims.COUNT, com.mmorpg.entity.donjon.PalimpsesteEntity.RENDER_SCALE, 1.8F, 72,
                 com.mmorpg.entity.donjon.PalimpsesteEntity.ARCANE));
+        event.registerEntityRenderer(DungeonBossRegistry.INVICTUS.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(InvictusModel.LAYER), InvictusModel.animations(), com.mmorpg.entity.donjon.InvictusAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "invictus", com.mmorpg.entity.donjon.InvictusAnims.COUNT, com.mmorpg.entity.donjon.InvictusEntity.RENDER_SCALE, 2.0F, 72,
+                com.mmorpg.entity.donjon.InvictusEntity.GOLD));
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_DOUBLE.get(), DungeonWeakPointRenderer::ysoldeDouble);
         event.registerEntityRenderer(DungeonBossRegistry.YSOLDE.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(YsoldeModel.LAYER), YsoldeModel.animations(), com.mmorpg.entity.donjon.YsoldeAnims.LENGTH_TICKS,
@@ -118,6 +123,7 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(SceauJadeModel.LAYER, SceauJadeModel::createBodyLayer);
         event.registerLayerDefinition(ThalassarModel.LAYER, ThalassarModel::createBodyLayer);
         event.registerLayerDefinition(PalimpsesteModel.LAYER, PalimpsesteModel::createBodyLayer);
+        event.registerLayerDefinition(InvictusModel.LAYER, InvictusModel::createBodyLayer);
         event.registerLayerDefinition(BulleAbysseModel.LAYER, BulleAbysseModel::createBodyLayer);
     }
 

@@ -726,6 +726,46 @@ public final class DungeonBossFx {
         }
     }
 
+    static void invictusTick(InvictusEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il se fend : eclats de marbre, l'or des felures qui s'echappe
+            if (t % 2 == 0) {
+                Vec3 c = m.chest(1.0F);
+                level.addParticle(p(SHARD, InvictusEntity.MARBLE), c.x + j(r, 1.0), c.y + j(r, 1.4), c.z + j(r, 1.0), j(r, 0.2), 0.05, j(r, 0.2));
+                level.addParticle(p(GLINT, InvictusEntity.GOLD), c.x + j(r, 0.8), c.y + j(r, 1.2), c.z + j(r, 0.8), 0, 0.04, 0);
+            }
+            return;
+        }
+        // or qui luit dans les felures, yeux d'or derriere la grille, sable souleve par les pas
+        if (t % 4 == 0) {
+            Vec3 c = m.chest(1.0F);
+            level.addParticle(p(GLINT, InvictusEntity.GOLD), c.x + j(r, 0.9), c.y + j(r, 1.6), c.z + j(r, 0.9), 0, 0.015, 0);
+        }
+        if (t % 7 == 0) {
+            Vec3 v = m.visor(1.0F);
+            level.addParticle(p(GLINT, 0xFFF0B0), v.x + j(r, 0.15), v.y + j(r, 0.1), v.z + j(r, 0.15), 0, 0.005, 0);
+        }
+        if (m.getDeltaMovement().horizontalDistanceSqr() > 0.002 && t % 3 == 0)
+            level.addParticle(p(DUST, InvictusEntity.SAND), m.getX() + j(r, 0.9), m.getY() + 0.1, m.getZ() + j(r, 0.9), j(r, 0.03), 0.03, j(r, 0.03));
+        if (m.inGames() && t % 3 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(p(GLINT, InvictusEntity.GOLD), m.getX() + Math.cos(a) * 1.6, m.getY() + 0.2 + r.nextDouble() * 3.5, m.getZ() + Math.sin(a) * 1.6,
+                    0, 0.05, 0);
+        }
+        int atk = m.clientAttack();
+        if ((atk == InvictusAnims.TAILLE || atk == InvictusAnims.PILUMS) && t % 2 == 0) {
+            Vec3 b = m.blade(1.0F);
+            level.addParticle(p(GLINT, InvictusEntity.GOLD), b.x + j(r, 0.3), b.y + j(r, 0.3), b.z + j(r, 0.3), 0, 0.01, 0);
+        }
+        if (atk == InvictusAnims.SABLE && t % 1 == 0) {
+            Vec3 s = m.shield(1.0F);
+            level.addParticle(p(DUST, InvictusEntity.SAND), s.x + j(r, 0.5), m.getY() + 0.2, s.z + j(r, 0.5), j(r, 0.1), 0.06, j(r, 0.1));
+        }
+    }
+
     static void alchimereTick(AlchimereEntity m) {
         Level level = m.level();
         RandomSource r = m.getRandom();
