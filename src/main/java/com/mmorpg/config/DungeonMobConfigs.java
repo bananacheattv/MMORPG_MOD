@@ -140,5 +140,10 @@ public final class DungeonMobConfigs {
         drop(fil, "venin_marais", 0.35, 1, 2);
         drop(fil, "piece_or", 0.85, 2, 7);
         drop(fil, "pierre_amelioration", 0.07, 1, 1);
+
+        MobConfig mll = mob(m, "morillon", "Morillon", 20, Role.LANCEUR, 0.27);
+        drop(mll, "mucus_acide", 0.35, 1, 2);
+        drop(mll, "piece_or", 0.9, 3, 8);
+        drop(mll, "pierre_amelioration", 0.08, 1, 1);
     }
 }

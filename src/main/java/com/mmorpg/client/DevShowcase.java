@@ -131,7 +131,7 @@ public final class DevShowcase {
             return;
         }
         if(MODE.equals("perf")){DevPerfBench.phase(mc);return;}
-        if(MODE.equals("ui_frames")){DevUiFrames.tick(mc);return;}if(MODE.equals("debordements")){if(!pnjInit){pnjInit=true;DevUiFrames.overflowMode();}DevUiFrames.tick(mc);return;}if(MODE.equals("pnj_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.pnjMode();}DevUiFrames.tick(mc);return;}
+        if(MODE.equals("ui_frames")){DevUiFrames.tick(mc);return;}if(MODE.equals("debordements")){if(!pnjInit){pnjInit=true;DevUiFrames.overflowMode();}DevUiFrames.tick(mc);return;}if(MODE.startsWith("ui=")){if(!pnjInit){pnjInit=true;DevUiFrames.onlyMode(MODE.substring(3));}DevUiFrames.tick(mc);return;}if(MODE.equals("hdv_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.hdvMode();}DevUiFrames.tick(mc);return;}if(MODE.equals("pnj_ui")){if(!pnjInit){pnjInit=true;DevUiFrames.pnjMode();}DevUiFrames.tick(mc);return;}
         if(MODE.equals("outils_retires")){DevToolsRemoved.tick(mc);return;}
         if(MODE.equals("cible")){DevTargetCheck.tick(mc);return;}
         if(MODE.equals("barre_vie")){DevMobPlates.tick(mc);return;}

@@ -353,6 +353,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Explosion 2.wav » par Deganoth : https://freesound.org/people/Deganoth/sounds/165910/
 - « Crack of branch 3.wav » par deleted_user_2104797 : https://freesound.org/people/deleted_user_2104797/sounds/164472/
 - « Crack of branch 3.wav » par deleted_user_2104797 : https://freesound.org/people/deleted_user_2104797/sounds/164472/
+- « Clatter wood_11.wav » par deleted_user_2104797 : https://freesound.org/people/deleted_user_2104797/sounds/349273/
 - « Books Dropping » par deleted_user_3280201 : https://freesound.org/people/deleted_user_3280201/sounds/178611/
 - « Heavy Footsteps on a Squeaky Floor » par deleted_user_7146007 : https://freesound.org/people/deleted_user_7146007/sounds/383731/
 - « Heavy Footsteps on a Squeaky Floor » par deleted_user_7146007 : https://freesound.org/people/deleted_user_7146007/sounds/383731/
@@ -420,6 +421,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Two pot-bellied pigs » par erlend_alstead : https://freesound.org/people/erlend_alstead/sounds/581442/
 - « sword slash.wav » par ethanchase7744 : https://freesound.org/people/ethanchase7744/sounds/441666/
 - « PuffOfSmoke.wav » par euanmj : https://freesound.org/people/euanmj/sounds/442873/
+- « LongWhisper » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832739/
 - « Whisper1 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832742/
 - « Whisper2 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832743/
 - « Whisper2 » par EvaMusik : https://freesound.org/people/EvaMusik/sounds/832743/
@@ -469,6 +471,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « whispers and screams » par Fyodore : https://freesound.org/people/Fyodore/sounds/211872/
 - « Metal Pipe Drop 2 » par gamer500 : https://freesound.org/people/gamer500/sounds/682736/
 - « Metal Pipe Drop 2 » par gamer500 : https://freesound.org/people/gamer500/sounds/682736/
+- « Click and Pop » par GammaGool : https://freesound.org/people/GammaGool/sounds/730488/
 - « Spit_Good_Quality.mp3 » par Gandalf244442 : https://freesound.org/people/Gandalf244442/sounds/520960/
 - « swoosh.wav » par Garysguff : https://freesound.org/people/Garysguff/sounds/575836/
 - « swing.mp3 » par GaussTheWizard : https://freesound.org/people/GaussTheWizard/sounds/367182/
@@ -601,6 +604,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Shell breaking » par Kreul0 : https://freesound.org/people/Kreul0/sounds/878762/
 - « Hiss Roar.mp3 » par KristopherTiberiusHaven : https://freesound.org/people/KristopherTiberiusHaven/sounds/559270/
 - « Quick Sniffing.wav » par krnash : https://freesound.org/people/krnash/sounds/389803/
+- « Oldman_Change_My_Diaper.mp3 » par kurtless : https://freesound.org/people/kurtless/sounds/508582/
 - « Knife throw 1.aif » par kylepyke : https://freesound.org/people/kylepyke/sounds/196562/
 - « branch break snap crunch nice.wav » par kyles : https://freesound.org/people/kyles/sounds/452109/
 - « branch breaking forest twig snap crunch.wav » par kyles : https://freesound.org/people/kyles/sounds/452570/
@@ -644,6 +648,8 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « steps on sand 2 edit » par Luisa_Sanchez : https://freesound.org/people/Luisa_Sanchez/sounds/816794/
 - « Glass panel shattering » par LukaCafuka : https://freesound.org/people/LukaCafuka/sounds/758207/
 - « Whoosh_1.wav » par lzmraul : https://freesound.org/people/lzmraul/sounds/389458/
+- « Wooden_Stick_Put Down » par maatre : https://freesound.org/people/maatre/sounds/735435/
+- « Stick Hits the Head » par maatre : https://freesound.org/people/maatre/sounds/735436/
 - « Bubble Pop » par Mafon2 : https://freesound.org/people/Mafon2/sounds/253956/
 - « Wooden Creak » par Mafon2 : https://freesound.org/people/Mafon2/sounds/377552/
 - « Corella screech x2 » par magicthighs : https://freesound.org/people/magicthighs/sounds/436572/
@@ -809,6 +815,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Short Grind Sound » par qubodup : https://freesound.org/people/qubodup/sounds/743257/
 - « Malinois Dog Whining » par qubodup : https://freesound.org/people/qubodup/sounds/752093/
 - « Crow Caw » par qubodup : https://freesound.org/people/qubodup/sounds/813115/
+- « Footsteps w Clothes Loop » par qubodup : https://freesound.org/people/qubodup/sounds/816018/
 - « Crunch » par qubodup : https://freesound.org/people/qubodup/sounds/816237/
 - « Malinois Dog Barking Growling in Play » par qubodup : https://freesound.org/people/qubodup/sounds/823544/
 - « Dog Teeth Clattering Clicking » par qubodup : https://freesound.org/people/qubodup/sounds/841350/
@@ -826,6 +833,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Whoosh Fast Pass-By » par Qvantor : https://freesound.org/people/Qvantor/sounds/877978/
 - « Whoosh Flutter Wings » par Qvantor : https://freesound.org/people/Qvantor/sounds/877979/
 - « Whoosh Swirl Spinning » par Qvantor : https://freesound.org/people/Qvantor/sounds/877983/
+- « UI Hover Soft Air » par Qvantor : https://freesound.org/people/Qvantor/sounds/878239/
 - « Boom with Rumble » par Qvantor : https://freesound.org/people/Qvantor/sounds/879263/
 - « Heavy Slam Impact » par Qvantor : https://freesound.org/people/Qvantor/sounds/879268/
 - « Low Gong Hit » par Qvantor : https://freesound.org/people/Qvantor/sounds/879271/
@@ -883,6 +891,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « blowing into an organ pipe » par rubberduck9999 : https://freesound.org/people/rubberduck9999/sounds/672939/
 - « blowing into an organ pipe » par rubberduck9999 : https://freesound.org/people/rubberduck9999/sounds/672939/
 - « gross monster spitting / belching effect 02 » par rubberduck9999 : https://freesound.org/people/rubberduck9999/sounds/676317/
+- « bump into someone sfx » par rubydrop : https://freesound.org/people/rubydrop/sounds/816469/
 - « Cloth Rip Even Long » par Rudmer_Rotteveel : https://freesound.org/people/Rudmer_Rotteveel/sounds/591527/
 - « Footsteps Metallic Muffled Louder.wav » par RutgerMuller : https://freesound.org/people/RutgerMuller/sounds/50724/
 - « Curtains Textile Texture.wav » par RutgerMuller : https://freesound.org/people/RutgerMuller/sounds/51140/
@@ -928,6 +937,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Watersplash » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/469608/
 - « Sfx Whoosh Deep Vent 1 7 » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/569427/
 - « Wood impact Single Plank 3 » par Sheyvan : https://freesound.org/people/Sheyvan/sounds/569723/
+- « Nervous Old Man or Middle-aged Man » par sickfin : https://freesound.org/people/sickfin/sounds/711358/
 - « TorchLitThenBlownOut.wav » par sidequesting : https://freesound.org/people/sidequesting/sounds/491178/
 - « Ngon Tay Và Sáp Ong » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/456653/
 - « Trúng Quạt » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/547710/
@@ -945,6 +955,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « 2022-02-06 wood creak 2.wav » par sit_walk : https://freesound.org/people/sit_walk/sounds/618084/
 - « 2022-02-06 wood creak 2.wav » par sit_walk : https://freesound.org/people/sit_walk/sounds/618084/
 - « 2022-02-06 wood creak 2.wav » par sit_walk : https://freesound.org/people/sit_walk/sounds/618084/
+- « 2022-02-06 wood creak 1.wav » par sit_walk : https://freesound.org/people/sit_walk/sounds/618085/
 - « Scary groan from monster » par SkyRaeVoicing : https://freesound.org/people/SkyRaeVoicing/sounds/363589/
 - « FlippingPages » par SlaVaXX : https://freesound.org/people/SlaVaXX/sounds/730910/
 - « Splattt.mp3 » par SlykMrByches : https://freesound.org/people/SlykMrByches/sounds/55234/

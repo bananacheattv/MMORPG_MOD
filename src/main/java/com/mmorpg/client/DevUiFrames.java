@@ -319,6 +319,98 @@ final class DevUiFrames {
         CONFIGS = new int[][]{{854, 480, 2}, {854, 480, 0}, {1280, 720, 2}, {1280, 720, 3}, {1280, 720, 4}, {1920, 1080, 2}, {1920, 1080, 4}};
     }
 
+    /** Mode « ui=nom1+nom2 » : seulement les ecrans nommes (prefixes acceptes), en 1280x720 echelle 2 et 854x480 auto, tous captures. */
+    static void onlyMode(String spec) {
+        pnjOnly = true;
+        AuctionScreen.previewNoHover = true;
+        hdvScreens();
+        pnjScreens();
+        String[] want = spec.split("\\+");
+        for (int i = NAMES.size() - 1; i >= 0; i--) {
+            boolean keep = false;
+            for (String w : want) keep |= NAMES.get(i).equals(w) || (w.endsWith("*") && NAMES.get(i).startsWith(w.substring(0, w.length() - 1)));
+            if (!keep) { NAMES.remove(i); SCREENS.remove(i); }
+        }
+        CONFIGS = new int[][]{{1280, 720, 2}, {854, 480, 0}};
+    }
+
+    /** Mode hdv_ui : seulement l'hotel des ventes (onglets, fiche, tri, vente), a trois resolutions, toutes capturees. */
+    static void hdvMode() {
+        pnjOnly = true;
+        AuctionScreen.previewNoHover = true;
+        hdvScreens();
+        for (int i = NAMES.size() - 1; i >= 0; i--) if (!NAMES.get(i).startsWith("hdv_")) { NAMES.remove(i); SCREENS.remove(i); }
+        CONFIGS = new int[][]{{1280, 720, 2}, {1920, 1080, 0}, {854, 480, 0}};
+    }
+
+    /** Annonces de vitrine : vrais objets RPG du mod de toutes raretes, plus quelques objets vanilla. */
+    private static CompoundTag hdvData(long filterCode, boolean withEarnings) {
+        var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, Minecraft.getInstance().level.registryAccess());
+        List<net.minecraft.world.item.ItemStack> picks = new ArrayList<>();
+        var seen = new java.util.HashSet<String>();
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgEquipment eq) {
+                String key = eq.rpgDef().slot() + ":" + eq.rpgDef().rarity();
+                if (seen.add(key) && picks.size() < 9) picks.add(new net.minecraft.world.item.ItemStack(item));
+            }
+        }
+        int mats = 0;
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgMaterialItem m && !(item instanceof com.mmorpg.item.RpgConsumableItem) && !(item instanceof com.mmorpg.item.ForgeScrollItem) && m.rarity().ordinal() >= 2 && mats < 2) { picks.add(new net.minecraft.world.item.ItemStack(item, 12 + mats * 20)); mats++; }
+        }
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgConsumableItem) { picks.add(new net.minecraft.world.item.ItemStack(item, 8)); break; }
+        }
+        picks.add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE, 4));
+        String[] sellers = {"Lyra", "Borin", "Kael", "Mira", "Aldric", "Thorn", "1Touchable", "Sylas"};
+        var data = new CompoundTag();
+        data.putLong("wallet", 54475);
+        data.putInt("pages", 3);
+        data.putInt("page", 0);
+        data.putInt("total", 27);
+        data.putLong("filter", filterCode);
+        data.putIntArray("counts", new int[]{27, 9, 8, 3, 5, 2});
+        data.putInt("maxListings", 12);
+        if (withEarnings) { data.putLong("earnings", 18240); data.putInt("returns", 1); }
+        for (String key : new String[]{"listings", "mine"}) {
+            var list = new net.minecraft.nbt.ListTag();
+            int n = key.equals("mine") ? 4 : Math.min(10, picks.size());
+            for (int i = 0; i < n; i++) {
+                var st = picks.get(key.equals("mine") ? picks.size() - 1 - i * 2 : i);
+                var e = new CompoundTag();
+                e.putLong("id", i + 1 + (key.equals("mine") ? 100 : 0));
+                e.putString("seller", sellers[i % sellers.length]);
+                long rar = com.mmorpg.economy.AuctionFilter.rarity(st).ordinal() + 1;
+                e.putLong("price", rar * rar * 1250L + 75L * i);
+                e.putLong("left", (47L - i * 5) * 3_600_000L - i * 1_500_000L);
+                e.put("stack", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.encodeStart(ops, st).getOrThrow());
+                list.add(e);
+            }
+            data.put(key, list);
+        }
+        return data;
+    }
+
+    private static void hdvStock() {
+        var inv = Minecraft.getInstance().player.getInventory();
+        int k = 0, m = 0;
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgEquipment && k < 18 && (k == 0 || ((com.mmorpg.item.RpgEquipment) item).rpgDef().rarity().ordinal() != ((com.mmorpg.item.RpgEquipment) inv.getItem(8 + k).getItem()).rpgDef().rarity().ordinal()))
+                inv.setItem(9 + k++, new net.minecraft.world.item.ItemStack(item));
+        }
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof com.mmorpg.item.RpgMaterialItem mat && !(item instanceof com.mmorpg.item.ForgeScrollItem) && m < 7 && mat.rarity().ordinal() >= m % 4)
+                inv.setItem(9 + k + m++, new net.minecraft.world.item.ItemStack(item, 8 + m * 5));
+        }
+    }
+
+    private static void hdvScreens() {
+        add("hdv_acheter", () -> { var s = new AuctionScreen(hdvData(0, true)); s.previewTab(0); s.previewSelect(3, -1, null); return s; });
+        add("hdv_armes_tri", () -> { var s = new AuctionScreen(hdvData(new com.mmorpg.economy.AuctionFilter.Filter(1, 1, 3, false).encode(), false)); s.previewTab(0); s.previewSelect(1, -1, null); return s; });
+        add("hdv_vendre", () -> { hdvStock(); var s = new AuctionScreen(hdvData(0, false)); s.previewTab(1); s.previewSelect(-1, 11, "4500"); return s; });
+        add("hdv_mes_annonces", () -> { var s = new AuctionScreen(hdvData(0, true)); s.previewTab(2); return s; });
+    }
+
     /** Mode pnj_ui : seulement les interfaces de PNJ, a trois resolutions, toutes capturees. */
     static void pnjMode() {
         pnjOnly = true;
@@ -347,8 +439,17 @@ final class DevUiFrames {
         add("pnj_shop", () -> {
             var d = new CompoundTag();
             d.putString("name", "Marchande");
-            d.putString("shop", "{}");
+            d.putString("shop", new com.google.gson.Gson().toJson(com.mmorpg.config.ShopConfig.defaults()));
             return new ShopScreen(d);
+        });
+        add("pnj_shop_vente", () -> {
+            hdvStock();
+            var d = new CompoundTag();
+            d.putString("name", "Marchande");
+            d.putString("shop", new com.google.gson.Gson().toJson(com.mmorpg.config.ShopConfig.defaults()));
+            var sc = new ShopScreen(d);
+            sc.showSellTab();
+            return sc;
         });
         add("pnj_hub_guide", () -> {
             var d = new CompoundTag();
