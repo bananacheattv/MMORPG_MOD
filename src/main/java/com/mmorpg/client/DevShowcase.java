@@ -147,6 +147,7 @@ public final class DevShowcase {
         if(MODE.equals("animations")){DevAnimShowcase.tick(mc);return;}
         if(MODE.equals("tour")){DevTourShowcase.tick(mc);return;}
         if(MODE.equals("donjons")){DevDonjonShowcase.tick(mc);return;}
+        if(MODE.equals("portails")){DevPortalShowcase.tick(mc);return;}
         if(MODE.equals("textes")){DevTextShowcase.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}

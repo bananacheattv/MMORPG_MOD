@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "axis=x,teinte=0": {
+   "model": "mmorpg:block/voile_mine_amethyste_x"
+  },
+  "axis=z,teinte=0": {
+   "model": "mmorpg:block/voile_mine_amethyste_z"
+  },
+  "axis=x,teinte=1": {
+   "model": "mmorpg:block/voile_crypte_gobeline_x"
+  },
+  "axis=z,teinte=1": {
+   "model": "mmorpg:block/voile_crypte_gobeline_z"
+  },
+  "axis=x,teinte=2": {
+   "model": "mmorpg:block/voile_galion_brumes_x"
+  },
+  "axis=z,teinte=2": {
+   "model": "mmorpg:block/voile_galion_brumes_z"
+  },
+  "axis=x,teinte=3": {
+   "model": "mmorpg:block/voile_grotte_mycelienne_x"
+  },
+  "axis=z,teinte=3": {
+   "model": "mmorpg:block/voile_grotte_mycelienne_z"
+  },
+  "axis=x,teinte=4": {
+   "model": "mmorpg:block/voile_jardins_suspendus_x"
+  },
+  "axis=z,teinte=4": {
+   "model": "mmorpg:block/voile_jardins_suspendus_z"
+  },
+  "axis=x,teinte=5": {
+   "model": "mmorpg:block/voile_tombeau_sables_x"
+  },
+  "axis=z,teinte=5": {
+   "model": "mmorpg:block/voile_tombeau_sables_z"
+  },
+  "axis=x,teinte=6": {
+   "model": "mmorpg:block/voile_catacombes_x"
+  },
+  "axis=z,teinte=6": {
+   "model": "mmorpg:block/voile_catacombes_z"
+  },
+  "axis=x,teinte=7": {
+   "model": "mmorpg:block/voile_forge_naine_x"
+  },
+  "axis=z,teinte=7": {
+   "model": "mmorpg:block/voile_forge_naine_z"
+  },
+  "axis=x,teinte=8": {
+   "model": "mmorpg:block/voile_manoir_hante_x"
+  },
+  "axis=z,teinte=8": {
+   "model": "mmorpg:block/voile_manoir_hante_z"
+  },
+  "axis=x,teinte=9": {
+   "model": "mmorpg:block/voile_temple_jade_x"
+  },
+  "axis=z,teinte=9": {
+   "model": "mmorpg:block/voile_temple_jade_z"
+  },
+  "axis=x,teinte=10": {
+   "model": "mmorpg:block/voile_laboratoire_acide_x"
+  },
+  "axis=z,teinte=10": {
+   "model": "mmorpg:block/voile_laboratoire_acide_z"
+  },
+  "axis=x,teinte=11": {
+   "model": "mmorpg:block/voile_forteresse_infernale_x"
+  },
+  "axis=z,teinte=11": {
+   "model": "mmorpg:block/voile_forteresse_infernale_z"
+  },
+  "axis=x,teinte=12": {
+   "model": "mmorpg:block/voile_temple_englouti_x"
+  },
+  "axis=z,teinte=12": {
+   "model": "mmorpg:block/voile_temple_englouti_z"
+  },
+  "axis=x,teinte=13": {
+   "model": "mmorpg:block/voile_bibliotheque_arcanique_x"
+  },
+  "axis=z,teinte=13": {
+   "model": "mmorpg:block/voile_bibliotheque_arcanique_z"
+  },
+  "axis=x,teinte=14": {
+   "model": "mmorpg:block/voile_colisee_marbre_x"
+  },
+  "axis=z,teinte=14": {
+   "model": "mmorpg:block/voile_colisee_marbre_z"
+  },
+  "axis=x,teinte=15": {
+   "model": "mmorpg:block/voile_sanctuaire_glace_x"
+  },
+  "axis=z,teinte=15": {
+   "model": "mmorpg:block/voile_sanctuaire_glace_z"
+  },
+  "axis=x,teinte=16": {
+   "model": "mmorpg:block/voile_tour_horloge_x"
+  },
+  "axis=z,teinte=16": {
+   "model": "mmorpg:block/voile_tour_horloge_z"
+  },
+  "axis=x,teinte=17": {
+   "model": "mmorpg:block/voile_temple_tempetes_x"
+  },
+  "axis=z,teinte=17": {
+   "model": "mmorpg:block/voile_temple_tempetes_z"
+  },
+  "axis=x,teinte=18": {
+   "model": "mmorpg:block/voile_cite_silence_x"
+  },
+  "axis=z,teinte=18": {
+   "model": "mmorpg:block/voile_cite_silence_z"
+  },
+  "axis=x,teinte=19": {
+   "model": "mmorpg:block/voile_citadelle_neant_x"
+  },
+  "axis=z,teinte=19": {
+   "model": "mmorpg:block/voile_citadelle_neant_z"
+  }
+ }
+}
