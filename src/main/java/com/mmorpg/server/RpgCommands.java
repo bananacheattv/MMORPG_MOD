@@ -443,7 +443,7 @@ public final class RpgCommands {
             d.register(Commands.literal(name).executes(c -> {
                 ServerPlayer p = c.getSource().getPlayerOrException();
                 if (!com.mmorpg.hub.HubManager.goToSpawn(p)) {
-                    c.getSource().sendFailure(Component.literal("Le Spawn d'Aeloria n'est pas encore construit (un opérateur doit utiliser /hub set)."));
+                    c.getSource().sendFailure(Component.literal("Le Spawn d'Aeloria n'est pas encore construit (un opérateur doit utiliser /spawn reconstruire)."));
                     return 0;
                 }
                 return 1;

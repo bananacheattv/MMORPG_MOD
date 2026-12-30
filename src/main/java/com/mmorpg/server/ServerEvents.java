@@ -35,7 +35,7 @@ public final class ServerEvents {
         event.getServer().getGameRules().set(net.minecraft.world.level.gamerules.GameRules.NATURAL_HEALTH_REGENERATION, false, event.getServer());
         // les apparitions naturelles vanilla sont toutes annulees par OpenWorldRules : autant ne pas les calculer (balayage de chaque chunk a chaque tick) ; MobSpawner fait les apparitions du mod
         event.getServer().getGameRules().set(net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS, false, event.getServer());
-        // monde neuf : le hub est construit tout seul (un peu apres le demarrage), la premiere connexion s'y fait toujours
+        // hub et spawn ne sont jamais construits tout seuls (voir HubManager.ensureHub)
         // distances : 32 chunks de rendu (4225 par joueur) = lecture disque + envoi reseau couteux, d'ou la simulation basse et le pre-chargement du spawn ;
         // plafond 32 de rendu (maximum vanilla) / 8 de simulation, modifiable par -Dmmorpg.viewDistance=N et -Dmmorpg.simulationDistance=N
         int view = Integer.getInteger("mmorpg.viewDistance", 32), sim = Integer.getInteger("mmorpg.simulationDistance", 8);

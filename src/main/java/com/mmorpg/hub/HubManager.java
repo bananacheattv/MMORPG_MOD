@@ -102,32 +102,16 @@ public final class HubManager {
     }
 
     /**
-     * Construit le hub (Hub 1) et le spawn s'ils n'existent pas encore (monde neuf) : sans eux, un nouveau joueur apparaitrait dans le monde
-     * ordinaire au lieu de la Citadelle. Un hub ou un spawn construit avec un ancien plan est reconstruit. @return vrai si quelque chose a ete construit
+     * Demarrage et connexion : ni le hub ni le spawn ne sont jamais construits automatiquement (seulement /hub set et /spawn reconstruire).
+     * Remet les guides du hub existant et initialise un spawn pose a la main (manualBuild).
      */
-    public static boolean ensureHub(net.minecraft.server.MinecraftServer server) {
-        boolean built = com.mmorpg.network.NetworkConfig.hosts(com.mmorpg.network.NetworkConfig.Role.HUB) && ensureHubOnly(server);
-        boolean spawn = com.mmorpg.network.NetworkConfig.town() && SpawnBuilder.ensure(server);
-        return built || spawn;
-    }
-
-    private static boolean ensureHubOnly(net.minecraft.server.MinecraftServer server) {
-        HubData existing = HubData.get(server);
-        if (existing.exists()) {
-            ServerLevel hubLevel = existing.level(server);
-            if (existing.layout() < HubBuilder.LAYOUT_VERSION && hubLevel != null && existing.origin() != null) {
-                com.mmorpg.MMORPG.LOGGER.info("[MMORPG] Hub de plan {} : mise a jour vers le plan {} ({} copie(s))", existing.layout(), HubBuilder.LAYOUT_VERSION, existing.count());
-                for (int i = 0; i < existing.count(); i++) HubBuilder.build(hubLevel, existing.origin(i), i);
-                return true;
-            }
-            if(hubLevel!=null)for(int i=0;i<existing.count();i++)HubGuides.install(hubLevel,existing.origin(i),i);
-            return false;
+    public static void ensureHub(net.minecraft.server.MinecraftServer server) {
+        if (com.mmorpg.network.NetworkConfig.hosts(com.mmorpg.network.NetworkConfig.Role.HUB)) {
+            HubData hub = HubData.get(server);
+            ServerLevel level = hub.level(server);
+            if (hub.exists() && level != null) for (int i = 0; i < hub.count(); i++) HubGuides.install(level, hub.origin(i), i);
         }
-        ServerLevel level = server.getLevel(HUB_DIM);
-        if (level == null) return false;
-        com.mmorpg.MMORPG.LOGGER.info("[MMORPG] Aucun hub dans ce monde : construction automatique de la Citadelle");
-        HubBuilder.build(level, HUB_ORIGIN);
-        return true;
+        if (com.mmorpg.network.NetworkConfig.town()) SpawnBuilder.ensure(server);
     }
 
     private static final java.util.Set<Integer> HEALED = new java.util.HashSet<>();
@@ -153,7 +137,7 @@ public final class HubManager {
         return n;
     }
 
-    /** Copie du hub du joueur : sa copie actuelle si elle n'est pas pleine, sinon la premiere qui a de la place (une nouvelle au besoin). */
+    /** Copie du hub du joueur : sa copie actuelle si elle n'est pas pleine, sinon la premiere qui a de la place (sinon sa copie actuelle). */
     public static int assignHub(ServerPlayer p) {
         var server = p.level().getServer();
         HubData hub = HubData.get(server);
@@ -171,12 +155,8 @@ public final class HubManager {
                 return i;
             }
         }
-        ServerLevel level = hub.level(server);
-        int index = hub.addHub();
-        server.getPlayerList().broadcastSystemMessage(Component.literal("Ouverture du Hub " + (index + 1) + "…").withColor(0xFFD060), false);
-        if (level != null) HubBuilder.build(level, hub.origin(index), index);
-        hd.hub = index;
-        return index;
+        hd.hub = mine;      // toutes pleines : aucune nouvelle copie n'est construite automatiquement
+        return mine;
     }
 
     /** Origine de la copie du hub ou le joueur doit se trouver (celle qui contient sa position, sinon celle qui lui est attribuee). */
