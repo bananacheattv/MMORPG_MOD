@@ -125,5 +125,10 @@ public final class DungeonMobConfigs {
         drop(spg, "mucus_acide", 0.35, 1, 2);
         drop(spg, "piece_or", 0.85, 3, 8);
         drop(spg, "pierre_amelioration", 0.08, 1, 1);
+
+        MobConfig tru = mob(m, "truffard", "Truffard", 20, Role.RAPIDE, 0.3);
+        drop(tru, "cuir_renforce", 0.3, 1, 1);
+        drop(tru, "piece_or", 0.85, 2, 7);
+        drop(tru, "pierre_amelioration", 0.06, 1, 1);
     }
 }

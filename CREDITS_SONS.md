@@ -1064,6 +1064,25 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Monster Growl » par SamsCollegeAccount : https://freesound.org/people/SamsCollegeAccount/sounds/722984/
 - « flashlight big chunky plastic emergency light fall on gritty concrete cellar floor and bounce and rock close nice impact.wav » par kyles : https://freesound.org/people/kyles/sounds/452622/
 - « MetalImpactAgainstRock07 » par falcospizaetus : https://freesound.org/people/falcospizaetus/sounds/489924/
+- « Oink.mp3 » par awr1001 : https://freesound.org/people/awr1001/sounds/473519/
+- « Footsteps_Mud_01.wav » par BenDrain : https://freesound.org/people/BenDrain/sounds/488068/
+- « Pig.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536746/
+- « swoosh_bamboo_02 » par Evan_McLoud : https://freesound.org/people/Evan_McLoud/sounds/850165/
+- « swoosh_bamboo_03 » par Evan_McLoud : https://freesound.org/people/Evan_McLoud/sounds/850166/
+- « swoosh_bamboo_04 » par Evan_McLoud : https://freesound.org/people/Evan_McLoud/sounds/850167/
+- « swoosh_bamboo_05 » par Evan_McLoud : https://freesound.org/people/Evan_McLoud/sounds/850168/
+- « Pig Scream Loud Oink » par gibarroule : https://freesound.org/people/gibarroule/sounds/365141/
+- « Pig - Scream 3 - 96kHz.wav » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/233153/
+- « Pig - Grunt 1 - 96kHz.wav » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/233169/
+- « Pig - Grunt 2 - 96kHz.wav » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/233170/
+- « Pig - Multiple Snorts 4 - 96kHz.wav » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/233181/
+- « Pig - Multiple Snorts 3 (2 pigs) - 96kHz.wav » par JarredGibb : https://freesound.org/people/JarredGibb/sounds/233182/
+- « Small Garden fork digging.wav » par LiezelDippenaar : https://freesound.org/people/LiezelDippenaar/sounds/707538/
+- « Splat/Squish 3 » par mrickey13 : https://freesound.org/people/mrickey13/sounds/515620/
+- « StepsOnDryGrass » par NoisyRedFox : https://freesound.org/people/NoisyRedFox/sounds/734230/
+- « Pig Grunt » par qubodup : https://freesound.org/people/qubodup/sounds/442907/
+- « Splat 3 » par sebastientate : https://freesound.org/people/sebastientate/sounds/719131/
+- « LONG_Pig_Grunt_01.flac » par wwstudioswastaken : https://freesound.org/people/wwstudioswastaken/sounds/620080/
 - « Splattt.mp3 » par SlykMrByches : https://freesound.org/people/SlykMrByches/sounds/55234/
 - « Four_Voices_Whispering.wav » par geoneo0 : https://freesound.org/people/geoneo0/sounds/143902/
 - « Pages Flipping.wav » par ShawnyBoy : https://freesound.org/people/ShawnyBoy/sounds/166193/

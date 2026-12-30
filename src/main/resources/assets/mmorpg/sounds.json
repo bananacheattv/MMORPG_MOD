@@ -8361,6 +8361,149 @@
       }
     ]
   },
+  "truffard.pas": {
+    "subtitle": "subtitles.mmorpg.truffard.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/pas1"
+      },
+      {
+        "name": "mmorpg:truffard/pas2"
+      },
+      {
+        "name": "mmorpg:truffard/pas3"
+      },
+      {
+        "name": "mmorpg:truffard/pas4"
+      }
+    ]
+  },
+  "truffard.grogne": {
+    "subtitle": "subtitles.mmorpg.truffard.grogne",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/grogne1"
+      },
+      {
+        "name": "mmorpg:truffard/grogne2"
+      },
+      {
+        "name": "mmorpg:truffard/grogne3"
+      }
+    ]
+  },
+  "truffard.renifle": {
+    "subtitle": "subtitles.mmorpg.truffard.renifle",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/renifle1"
+      },
+      {
+        "name": "mmorpg:truffard/renifle2"
+      }
+    ]
+  },
+  "truffard.boutoir": {
+    "subtitle": "subtitles.mmorpg.truffard.boutoir",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/boutoir1"
+      },
+      {
+        "name": "mmorpg:truffard/boutoir2"
+      }
+    ]
+  },
+  "truffard.touche": {
+    "subtitle": "subtitles.mmorpg.truffard.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/touche1"
+      },
+      {
+        "name": "mmorpg:truffard/touche2"
+      }
+    ]
+  },
+  "truffard.fouille": {
+    "subtitle": "subtitles.mmorpg.truffard.fouille",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/fouille1"
+      },
+      {
+        "name": "mmorpg:truffard/fouille2"
+      }
+    ]
+  },
+  "truffard.lance": {
+    "subtitle": "subtitles.mmorpg.truffard.lance",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/lance"
+      }
+    ]
+  },
+  "truffard.creve": {
+    "subtitle": "subtitles.mmorpg.truffard.creve",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/creve1"
+      },
+      {
+        "name": "mmorpg:truffard/creve2"
+      },
+      {
+        "name": "mmorpg:truffard/creve3"
+      }
+    ]
+  },
+  "truffard.herisse": {
+    "subtitle": "subtitles.mmorpg.truffard.herisse",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/herisse"
+      }
+    ]
+  },
+  "truffard.soies": {
+    "subtitle": "subtitles.mmorpg.truffard.soies",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/soies"
+      }
+    ]
+  },
+  "truffard.cri": {
+    "subtitle": "subtitles.mmorpg.truffard.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/cri1"
+      },
+      {
+        "name": "mmorpg:truffard/cri2"
+      }
+    ]
+  },
+  "truffard.mort": {
+    "subtitle": "subtitles.mmorpg.truffard.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/mort"
+      }
+    ]
+  },
+  "truffard.ambiance": {
+    "subtitle": "subtitles.mmorpg.truffard.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:truffard/ambiance1"
+      },
+      {
+        "name": "mmorpg:truffard/ambiance2"
+      }
+    ]
+  },
   "palimpseste.eveil": {
     "subtitle": "subtitles.mmorpg.palimpseste.eveil",
     "sounds": [

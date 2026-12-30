@@ -224,10 +224,102 @@ def eclat():
     save_add(out, 'eclat.png')
 
 
+TRUFFE = [(12, 9, 8), (29, 23, 20), (47, 38, 34), (67, 55, 51), (93, 77, 71), (122, 104, 98)]
+DEFENSE = [(90, 74, 54), (127, 108, 82), (163, 144, 116), (196, 179, 148), (222, 209, 180), (241, 233, 212)]
+SOIE = [(76, 95, 102), (109, 133, 139), (147, 171, 174), (185, 207, 207), (220, 235, 232), (244, 251, 248)]
+
+
+def arc_defense():
+    """Coup de defenses (128 x 64, additif) : croissant ivoire au bord vif, coeur blanc, effiloche vert vers la traine."""
+    w, h = 128, 64
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    cx, cy = 63.5, 70.0
+    r = np.hypot(x - cx, y - cy) / 62.0
+    ang = np.arctan2(y - cy, x - cx)
+    u = np.clip((ang + np.pi * 0.95) / (np.pi * 0.9), 0, 1)                 # 0 = traine (gauche), 1 = tete (droite)
+    band = np.clip(1 - np.abs(r - 0.82) / (0.04 + 0.12 * u), 0, 1) ** 1.4
+    nz = noise(w, h, 8, 401, 3)
+    v = band * np.clip(u * 1.3, 0, 1) * (0.7 + 0.3 * nz) * (y < 62)
+    out = np.zeros((h, w, 4), np.float32)
+    col = pal_idx(DEFENSE, 2 + v * 3.9) * (0.4 + 0.6 * u[..., None]) + pal_idx(BIOLUM, 2 + v * 3) * (0.6 - 0.6 * u[..., None])
+    out[..., :3] = col
+    out[..., 3] = np.clip(v * 1.3, 0, 1) * 255
+    save_add(out, 'arc_defense.png')
+
+
+def truffe():
+    """Truffe en vol (32 x 32, translucide) : boule noire verruqueuse, reflets bruns, cerne de terre."""
+    n = 32
+    r, a = polar(n)
+    nz = noise(n, n, 6, 411, 2)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    m = r < 0.78 + 0.08 * (nz - 0.5)
+    warts = noise(n, n, 10, 413, 1) > 0.55
+    shade = np.clip(1.6 - np.hypot(xx - 11, yy - 10) / 10, 0, 2)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = pal_idx(TRUFFE, 1 + shade * 1.5 + warts * 0.9 + nz)
+    out[..., 3] = m * 255
+    save(out, 'truffe.png')
+
+
+def puanteur():
+    """Nuage puant (4 images de 64 x 64 en bande, translucide) : bouffee brun-vert epaisse, volutes, bord doux."""
+    n, f = 64, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    r, a = polar(n)
+    for k in range(f):
+        nz = noise(n, n, 4, 421 + k, 4)
+        nz2 = noise(n, n, 10, 431 + k, 2)
+        v = np.clip(1 - r / (0.5 + 0.4 * nz), 0, 1) ** 1.1 * (0.55 + 0.45 * nz2)
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(BIOLUM, 1.0 + nz * 2.0) * 0.55 + pal_idx(TERRE, 2 + nz2 * 2) * 0.45
+        img[..., 3] = np.clip(v * 1.6, 0, 1) * 200
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'puanteur.png')
+
+
+def soie():
+    """Soie de mycelium en vol (64 x 16, additif) : aiguille pale a pointe verte (droite), traine qui s'efface (gauche)."""
+    w, h = 64, 16
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / (w - 1)
+    half = 1.2 + 2.2 * np.sin(np.clip(u, 0, 1) * np.pi * 0.5) * (u < 0.92) + 0.0
+    d = np.abs(y - 7.5)
+    core = np.clip(1 - d / np.maximum(half * 0.5, 0.3), 0, 1) * (u > 0.45)
+    trail = np.clip(1 - d / np.maximum(half, 0.3), 0, 1) * u ** 2 * 0.6
+    v = np.clip(np.maximum(core, trail), 0, 1)
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = pal_idx(SOIE, 2 + v * 3.9) * (u[..., None] < 0.85) + pal_idx(BIOLUM, 3 + v * 2.9) * (u[..., None] >= 0.85)
+    out[..., 3] = v * 255
+    save_add(out, 'soie.png')
+
+
+def mottes():
+    """Mottes de terre (4 images de 16 x 16 en bande, translucide) : morceaux de terre et de racines, formes variees."""
+    n, f = 16, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    for k in range(f):
+        rnd = np.random.default_rng(441 + k)
+        nz = noise(n, n, 3, 451 + k, 2)
+        ax, ay, ang = rnd.uniform(4, 6.5), rnd.uniform(3, 5), rnd.uniform(0, np.pi)
+        xr = (xx - 7.5) * np.cos(ang) + (yy - 7.5) * np.sin(ang)
+        yr = -(xx - 7.5) * np.sin(ang) + (yy - 7.5) * np.cos(ang)
+        m = np.hypot(xr / ax, yr / ay) + (nz - 0.5) * 0.6 < 1
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(TERRE, 1 + nz * 3 + (yr < 0) * 0.8)
+        img[..., 3] = m * 255
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'mottes.png')
+
+
 def oeufs():
     marks = [(x, 3, (31, 94, 106)) for x in range(4, 12)] + [(x, 2, (42, 124, 128)) for x in range(5, 11)] + [(x, 1, (69, 164, 154)) for x in range(6, 10)]
     marks += [(x, 4, (124, 58, 164)) for x in range(4, 12)] + [(6, 6, (220, 255, 154)), (9, 6, (220, 255, 154)), (6, 2, (220, 255, 154)), (9, 1, (162, 228, 78))]
     marks += [(3, y, (178, 108, 48)) for y in (7, 8)] + [(12, y, (178, 108, 48)) for y in (7, 8)]
+    markt = [(x, y, (176, 124, 116)) for x in (11, 12, 13) for y in (8, 9)] + [(12, 8, (60, 30, 30)), (10, 6, (162, 228, 78)), (13, 10, (222, 209, 180)),
+             (13, 11, (222, 209, 180))] + [(x, 3, (185, 207, 207)) for x in range(3, 10)] + [(x, 2, (162, 228, 78)) for x in range(4, 9, 2)]
+    oeuf('truffard', [(33, 23, 18), (52, 38, 28), (77, 58, 42), (104, 82, 60)], [(18, 14, 12), (212, 206, 222), (67, 55, 51)], markt)
     oeuf('sporgeon', [(94, 80, 66), (130, 114, 96), (168, 152, 126), (203, 190, 162)], [(106, 187, 44), (62, 52, 44), (42, 124, 128)], marks)
 
 
@@ -240,5 +332,10 @@ if __name__ == '__main__':
     pousses()
     onde_spores()
     eclat()
+    arc_defense()
+    truffe()
+    puanteur()
+    soie()
+    mottes()
     oeufs()
     print('textures grotte_vfx ecrites')

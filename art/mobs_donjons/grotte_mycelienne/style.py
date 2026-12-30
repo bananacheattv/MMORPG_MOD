@@ -6,7 +6,7 @@ Echelle 2 (32 texels par bloc), rendus a ~0,55."""
 import math
 
 import entity_kit as ek
-from entity_kit import pal, Mat, stamp, tatter, blotches, cracks
+from entity_kit import pal, Mat, stamp, tatter, blotches, cracks, only
 
 P_PIED = pal('#231d1a', '#3e342c', '#5e5042', '#827260', '#a8987e', '#cbbea2', '#e8dfc8')         # chair fibreuse
 P_CHAPEAU = pal('#080e18', '#0f1d2e', '#152d44', '#1a4458', '#1f5e6a', '#2a7c80', '#45a49a', '#7ccfb8')
@@ -206,3 +206,75 @@ FILAMENT = Mat(P_MYCELIUM, level=0.62, noise=0.2, scale=(1, 2), grad=0.4, rim=0.
 AMADOU = Mat(P_AMADOU, level=0.55, noise=0.15, scale=2, grad=0.0, up=0.0, down=0.0, rim=0.0, decos=[bandes_amadou])
 VOLVE = Mat(P_VOLVE, level=0.55, noise=0.18, scale=(1, 3), grad=0.45, up=0.2, rim=0.1, decos=[volve, tatter(3, 11, 0.05)])
 CREUX = Mat(P_CREUX, level=0.5, noise=0.2, grad=0.0, up=0.0, down=0.0)
+
+
+# ================================================================================================ Truffard (sanglier truffier)
+P_POIL = pal('#140e0b', '#211712', '#30221a', '#433024', '#57412f', '#6d543d', '#86694c')            # soies brun-noir
+P_GROIN = pal('#3a2326', '#563539', '#74494b', '#93605e', '#b07c74', '#c99b8e')                     # groin rose-gris terreux
+P_TRUFFE = pal('#0c0908', '#1d1714', '#2f2622', '#433733', '#5d4d47', '#7a6862')                    # truffe noire verruqueuse
+P_DEFENSE = pal('#5a4a36', '#7f6c52', '#a39074', '#c4b394', '#ded1b4', '#f1e9d4')                   # ivoire jauni
+P_SOIE = pal('#4c5f66', '#6d858b', '#93abae', '#b9cfcf', '#dcebe8', '#f4fbf8')                      # soies de mycelium
+
+
+def poil(f):
+    """Pelage de sanglier : traits de soies courts et obliques (clairs et sombres), plus denses vers le dos."""
+    r = f.rng
+    if f.name == 'down':
+        return
+    n = max(1, f.w * f.h // 9)
+    for _ in range(n):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        c = P_POIL[r.choice((1, 2, 2, 4, 5))]
+        L = r.randint(2, 3)
+        for k in range(L):
+            f.px(x + (k if f.side and r.random() < 0.3 else 0), y + k if f.side else y, c)
+
+
+def mousse_poil(n=1.0):
+    """Plaques de mycelium et de mousse prises dans le pelage (taches pales, quelques fils qui luisent)."""
+    def d(f):
+        r = f.rng
+        for _ in range(max(0, int(n * f.w * f.h / 120.0 + r.random()))):
+            cx, cy, rr = r.randrange(f.w), r.randrange(f.h), r.choice((1, 2, 2, 3))
+            for y in range(cy - rr, cy + rr + 1):
+                for x in range(cx - rr, cx + rr + 1):
+                    if math.hypot(x - cx, y - cy) <= rr + 0.3 and r.random() < 0.8:
+                        f.px(x, y, P_MYCELIUM[r.choice((2, 3, 3, 4))])
+            if r.random() < 0.5:
+                f.px(cx, cy, P_BIOLUM[4], glow=True)
+    return d
+
+
+def verrues(f):
+    """Truffe : surface verruqueuse, petits polygones sombres cernes de clair (comme la peridie d'une truffe noire)."""
+    r = f.rng
+    for y in range(0, f.h, 2):
+        for x in range((y // 2) % 2, f.w, 2):
+            f.px(x, y, P_TRUFFE[r.choice((3, 4, 4))])
+            if r.random() < 0.25:
+                f.px(x, y, P_TRUFFE[5])
+            if x + 1 < f.w:
+                f.px(x + 1, y, P_TRUFFE[1])
+
+
+def groin(f):
+    """Bout du groin : disque rose aux deux narines sombres (face avant)."""
+    if f.name != 'north':
+        return
+    cx = (f.w - 1) / 2
+    for y in range(f.h):
+        for x in range(f.w):
+            if math.hypot((x - cx) / (f.w / 2), (y - (f.h - 1) / 2) / (f.h / 2)) > 1.0:
+                f.px(x, y, P_GROIN[1])
+    for dx in (-1.5, 1.5):
+        for yy in (f.h // 2 - 1, f.h // 2):
+            f.px(int(cx + dx + 0.5), yy, P_GROIN[0])
+
+
+POIL = Mat(P_POIL, level=0.52, noise=0.18, scale=3, grad=0.35, up=0.2, down=-0.35, rim=0.1, decos=[poil, mousse_poil(0.3)])
+POIL_SOMBRE = Mat(P_POIL, level=0.38, noise=0.2, scale=3, grad=0.3, up=0.15, down=-0.35, rim=0.1, decos=[poil])
+GROIN = Mat(P_GROIN, level=0.55, noise=0.15, scale=1.5, grad=0.3, up=0.2, rim=0.12, speck=0.05, decos=[groin])
+TRUFFE = Mat(P_TRUFFE, level=0.4, noise=0.25, scale=1.0, grad=0.4, up=0.3, rim=0.25, decos=[verrues])
+DEFENSE = Mat(P_DEFENSE, level=0.6, noise=0.15, scale=(1, 2), grad=0.45, up=0.25, rim=0.12)
+SOIE = Mat(P_SOIE, level=0.55, noise=0.15, scale=(1, 2), grad=0.6, up=0.3, rim=0.0, decos=[only(('up',), lambda f: [f.px(x, y, P_BIOLUM[4], glow=True) for y in range(f.h) for x in range(f.w)])])
+SABOT = Mat(P_TRUFFE, level=0.45, noise=0.15, scale=1.0, grad=0.3, up=0.2, rim=0.15)
