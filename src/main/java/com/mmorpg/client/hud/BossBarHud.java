@@ -36,6 +36,7 @@ public final class BossBarHud {
     private static long ghostHold;
     private static int lastPhase = 1;
     private static String castLabel = "";
+    private static String hint = "";
     private static float castFrom;
 
     private BossBarHud() {
@@ -79,6 +80,7 @@ public final class BossBarHud {
             lastPhase = phase;
         }
         boolean shield = false, enraged = false;
+        hint = boss instanceof RpgBoss hb ? hb.barHint() : "";
         if (boss instanceof RpgBoss rb) {
             shield = rb.barShielded();
             enraged = rb.barEnraged();
@@ -99,6 +101,7 @@ public final class BossBarHud {
     /** Apercu (edition de l'interface). */
     public static void preview(GuiGraphicsExtractor g) {
         current = null;
+        hint = "";
         ghost = 0.84F;
         shown = 0.72F;
         introNanos = com.mmorpg.client.ShowClock.nanos() - 5_000_000_000L;
@@ -213,6 +216,23 @@ public final class BossBarHud {
             g.fill(cx + 2, cy + 9, cx + cw - 2, cy + 12, Ui.alpha(0xFF2A1E2C, a));
             g.fill(cx + 2, cy + 9, cx + 2 + bw, cy + 12, Ui.alpha(st.accent(), a));
             g.fill(cx + 2, cy + 9, cx + 2 + bw, cy + 10, Ui.alpha(0xFFFFFFFF, a * 0.5F));
+        }
+        // explication de la mecanique : reste affichee jusqu'a la fin de la phase
+        if (!hint.isEmpty()) {
+            var lines = f.split(net.minecraft.network.chat.Component.literal(hint), 330);
+            int hy = FRAME_H + (now < castEndNanos && !castLabel.isEmpty() ? 18 : 2);
+            int hw = 0;
+            for (var l : lines) hw = Math.max(hw, Math.round(f.width(l) * 0.8F));
+            int hh = lines.size() * 8 + 5, mid = BX + BW / 2;
+            Ui.rounded(g, mid - hw / 2 - 6, hy, hw + 12, hh, 5, Ui.alpha(0xE0140C18, alpha));
+            Ui.roundedOutline(g, mid - hw / 2 - 6, hy, hw + 12, hh, 5, Ui.alpha(st.accent(), alpha * 0.9F));
+            for (int i = 0; i < lines.size(); i++) {
+                g.pose().pushMatrix();
+                g.pose().translate(mid - f.width(lines.get(i)) * 0.4F, hy + 3 + i * 8);
+                g.pose().scale(0.8F, 0.8F);
+                g.text(f, lines.get(i), 0, 0, Ui.alpha(0xFFFFB080, alpha), true);
+                g.pose().popMatrix();
+            }
         }
         g.pose().popMatrix();
     }

@@ -228,6 +228,7 @@ public final class MmoHud {
 
     private static boolean targetShown() {
         LivingEntity t = lastTarget;
+        if (t != null && t == boss && HudLayout.BOSS.visible) return false;   // le boss a deja sa grande barre : pas de doublon
         return t != null && t.isAlive() && !(t instanceof com.mmorpg.entity.NpcEntity) && !(t instanceof com.mmorpg.entity.dummy.TrainingDummyEntity);
     }
 

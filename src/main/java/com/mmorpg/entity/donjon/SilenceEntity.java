@@ -327,7 +327,7 @@ public class SilenceEntity extends DungeonBoss {
         if (mazeStart >= 0) return;
         immobile(SilenceAnims.LENGTH_TICKS[SilenceAnims.COCON] * 2);
         sound(DungeonBossRegistry.SND_SIL_MAZE.get(), 3.0F);
-        warn(level, "Le labyrinthe d'échos se dresse ! Suivez son battement pour trouver les brèches et frapper son cœur !");
+        setBarHint("Le labyrinthe d'échos se dresse ! Suivez son battement pour trouver les brèches et frapper son cœur !");
         playAnim(SilenceAnims.COCON);
         Scheduler.later(level, 20, () -> {
             if (isAlive() && mazeStart < 0) startMaze(level);

@@ -484,6 +484,7 @@ public class NihilarqueEntity extends RpgBoss {
         Scheduler.later(level, 6, () -> {
             if (isAlive()) sound(EndFamilyRegistry.SND_ARC_ANCHOR.get(), 3.0F);
         });
+        setBarHint("Il est invulnérable ! Brisez les " + anchors.size() + " cristaux d'ancrage !");
         announce(level, "✦ L'ÉGIDE DU NÉANT se lève : il est invulnérable ! Brisez les " + anchors.size() + " cristaux d'ancrage !", 0xD88CFF);
     }
 
@@ -679,6 +680,7 @@ public class NihilarqueEntity extends RpgBoss {
         ServerLevel level = (ServerLevel) this.level();
         if (!this.isAlive()) return;
         modeTick++;
+        if (mode() != AEGIS && !barHint().isEmpty()) setBarHint("");
         switch (mode()) {
             case AEGIS -> aegisTick(level);
             case COLLAPSE -> {
