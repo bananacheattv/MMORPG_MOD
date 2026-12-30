@@ -313,6 +313,51 @@ def mottes():
     save(out, 'mottes.png')
 
 
+PERIDIE = [(77, 67, 53), (115, 102, 79), (154, 139, 109), (191, 176, 142), (220, 208, 174), (238, 230, 204), (250, 246, 230)]
+GLEBE = [(26, 31, 10), (47, 56, 18), (74, 88, 28), (107, 125, 39), (147, 168, 53), (196, 217, 90)]
+
+
+def vesse():
+    """Petite vesse (2 images de 32 x 32, translucide) : boule creme perlee, ombre brune dessous, pore au sommet ;
+    image 2 = gonflee, la peau tendue et fendue, la glebe qui luit dans les fentes."""
+    n = 32
+    out = np.zeros((n, n * 2, 4), np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    for k in range(2):
+        cx, cy, rx, ry = 15.5, 17.5 - k, 12.5 + k, 11.5 + k * 1.5
+        q = np.hypot((xx - cx) / rx, (yy - cy) / ry)
+        nz = noise(n, n, 6, 611 + k, 2)
+        perl = noise(n, n, 16, 621 + k, 1)
+        shade = np.clip(1.2 - np.hypot(xx - cx + 4, yy - cy + 5) / 13, 0, 1.2)
+        img = np.zeros((n, n, 4), np.float32)
+        img[..., :3] = pal_idx(PERIDIE, 1.2 + shade * 4.2 + (perl > 0.62) * 0.8 - (perl < 0.3) * 0.6 + nz * 0.5)
+        top = np.hypot(xx - cx, yy - (cy - ry + 2.5)) < 1.8
+        img[..., :3][top] = np.array(GLEBE[4], np.float32)
+        if k == 1:
+            crack = (np.abs(noise(n, n, 5, 631, 2) - 0.5) < 0.035) & (q < 0.9)
+            img[..., :3][crack] = np.array(GLEBE[5], np.float32)
+        img[..., 3] = (q < 1.0) * 255
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'vesse.png')
+
+
+def bouffee():
+    """Bouffee de spores (4 images de 64 x 64 en bande, translucide) : nuage creme-olive dense, volutes, coeur plus vert."""
+    n, f = 64, 4
+    out = np.zeros((n, n * f, 4), np.float32)
+    r, a = polar(n)
+    for k in range(f):
+        nz = noise(n, n, 4, 641 + k, 4)
+        nz2 = noise(n, n, 12, 651 + k, 2)
+        v = np.clip(1 - r / (0.48 + 0.42 * nz), 0, 1) ** 1.0 * (0.6 + 0.4 * nz2)
+        img = np.zeros((n, n, 4), np.float32)
+        core = np.clip(1 - r * 1.6, 0, 1)[..., None]
+        img[..., :3] = pal_idx(PERIDIE, 2.5 + nz * 3.0) * (1 - core * 0.6) + pal_idx(GLEBE, 2.5 + nz2 * 2.5) * core * 0.6
+        img[..., 3] = np.clip(v * 1.8, 0, 1) * 215
+        out[:, k * n:(k + 1) * n] = img
+    save(out, 'bouffee.png')
+
+
 def oeufs():
     marks = [(x, 3, (31, 94, 106)) for x in range(4, 12)] + [(x, 2, (42, 124, 128)) for x in range(5, 11)] + [(x, 1, (69, 164, 154)) for x in range(6, 10)]
     marks += [(x, 4, (124, 58, 164)) for x in range(4, 12)] + [(6, 6, (220, 255, 154)), (9, 6, (220, 255, 154)), (6, 2, (220, 255, 154)), (9, 1, (162, 228, 78))]
@@ -320,6 +365,9 @@ def oeufs():
     markt = [(x, y, (176, 124, 116)) for x in (11, 12, 13) for y in (8, 9)] + [(12, 8, (60, 30, 30)), (10, 6, (162, 228, 78)), (13, 10, (222, 209, 180)),
              (13, 11, (222, 209, 180))] + [(x, 3, (185, 207, 207)) for x in range(3, 10)] + [(x, 2, (162, 228, 78)) for x in range(4, 9, 2)]
     oeuf('truffard', [(33, 23, 18), (52, 38, 28), (77, 58, 42), (104, 82, 60)], [(18, 14, 12), (212, 206, 222), (67, 55, 51)], markt)
+    marksp = [(x, y, (238, 230, 204)) for x in range(5, 11) for y in range(2, 9) if (x - 7.5) ** 2 + (y - 5.5) ** 2 < 11] + [(7, 2, (147, 168, 53)),
+              (8, 2, (147, 168, 53)), (6, 6, (220, 255, 154)), (9, 6, (220, 255, 154))] + [(x, 11, (170, 162, 180)) for x in (5, 7, 9, 11)] + [(x, 12, (162, 228, 78)) for x in (5, 7, 9, 11)]
+    oeuf('sporelin', [(154, 139, 109), (191, 176, 142), (220, 208, 174), (238, 230, 204)], [(107, 125, 39), (115, 102, 79), (196, 217, 90)], marksp)
     oeuf('sporgeon', [(94, 80, 66), (130, 114, 96), (168, 152, 126), (203, 190, 162)], [(106, 187, 44), (62, 52, 44), (42, 124, 128)], marks)
 
 
@@ -337,5 +385,7 @@ if __name__ == '__main__':
     puanteur()
     soie()
     mottes()
+    vesse()
+    bouffee()
     oeufs()
     print('textures grotte_vfx ecrites')

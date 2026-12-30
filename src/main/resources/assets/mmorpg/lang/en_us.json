@@ -1927,5 +1927,19 @@
   "subtitles.mmorpg.truffard.soies": "Bristles whistle out",
   "subtitles.mmorpg.truffard.cri": "The Truffle Boar squeals",
   "subtitles.mmorpg.truffard.mort": "The Truffle Boar collapses",
-  "subtitles.mmorpg.truffard.ambiance": "The Truffle Boar snuffles"
+  "subtitles.mmorpg.truffard.ambiance": "The Truffle Boar snuffles",
+  "entity.mmorpg.sporelin": "Sporeling",
+  "item.mmorpg.sporelin_spawn_egg": "Sporeling Spawn Egg",
+  "subtitles.mmorpg.sporelin.flotte": "The Sporeling drifts",
+  "subtitles.mmorpg.sporelin.siffle": "The Sporeling wheezes",
+  "subtitles.mmorpg.sporelin.gonfle": "The Sporeling inflates",
+  "subtitles.mmorpg.sporelin.bouffee": "A burst of spores",
+  "subtitles.mmorpg.sporelin.crache": "The Sporeling spits",
+  "subtitles.mmorpg.sporelin.germe": "A puffball takes root",
+  "subtitles.mmorpg.sporelin.eclate": "A puffball bursts",
+  "subtitles.mmorpg.sporelin.chute": "The Sporeling drops",
+  "subtitles.mmorpg.sporelin.impact": "The Sporeling slams",
+  "subtitles.mmorpg.sporelin.cri": "The Sporeling squeaks",
+  "subtitles.mmorpg.sporelin.mort": "The Sporeling deflates",
+  "subtitles.mmorpg.sporelin.ambiance": "The Sporeling breathes"
 }

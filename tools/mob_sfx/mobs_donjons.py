@@ -1569,7 +1569,61 @@ def truffard(rng):
     write(m, 'ambiance1', layer((0, pig(620080, 1.6, 1.0, -1.5), 0), (0.2, sniff(1.5, 0.6, -1.0), -10)), 'ambiance')
     write(m, 'ambiance2', layer((0, pig(233181, 2.2, 0.6, -1.5), 0), (0.5, pig(536746, 0.5, 0.6, -2.0), -4)), 'ambiance')
 
+
+def g(grp, sid, t=0.0, d=0.6, st=0.0, a=0.005, r=0.15):
+    return T('mdj_grotte_' + grp, sid, t, d, st, a, r)                     # vraie prise de la grotte (groupe court)
+
+
+def sporelin(rng):
+    m = 'sporelin'
+    # flotte (2) : souffle d'air doux qui s'echappe du pore
+    write(m, 'flotte1', layer((0, lp(g('wheeze', 514794, 1.77, 0.8, -2.0, 0.1, 0.3), 2500), 0)), 'ambiance')
+    write(m, 'flotte2', layer((0, lp(g('inflate', 760346, 4.21, 0.8, -5.0, 0.08, 0.3), 1600), 0)), 'ambiance')
+
+    # siffle (3) : respiration sifflante de la vesse (voix)
+    write(m, 'siffle1', layer((0, g('wheeze', 514793, 0.17, 0.6, 1.0, 0.01, 0.15), 0)), 'voix')
+    write(m, 'siffle2', layer((0, g('wheeze', 610950, 0.03, 0.7, 2.0, 0.01, 0.2), 0)), 'voix')
+    write(m, 'siffle3', layer((0, g('wheeze', 514793, 0.86, 0.5, 2.0, 0.01, 0.15), 0), (0.1, g('wheeze', 514794, 1.77, 0.5, 1.0), -8)), 'voix')
+
+    # gonfle (2) : la peau se tend, l'air entre
+    write(m, 'gonfle1', layer((0, swell(g('inflate', 760346, 1.14, 0.75, -3.0, 0.05, 0.1), 0.5), 0), (0.2, g('rubber', 528419, 0.33, 0.3, -2.0), -10)), 'attaque')
+    write(m, 'gonfle2', layer((0, swell(g('inflate', 760346, 3.23, 0.7, -2.0, 0.05, 0.1), 0.5), 0), (0.25, g('rubber', 528419, 0.73, 0.25, -1.0), -10)), 'attaque')
+
+    # bouffee (2) : la vesse se vide d'un coup
+    write(m, 'bouffee1', layer((0, puff(-4, 0.8), 0), (0.0, g('airpuff', 532234, 0.03, 0.6, -2.0), -3), (0.04, hiss(0.9, -4), -9)), 'attaque')
+    write(m, 'bouffee2', layer((0, puff(-5, 0.9, 442873), 0), (0.0, g('airpuff', 817695, 0.05, 0.6, -3.0), -3), (0.05, hiss(1.0, -5, 267709, 0.5), -10)), 'attaque')
+
+    # crache : bruit mouille, la petite vesse part
+    write(m, 'crache', layer((0, g('spit', 676317, 0.06, 0.5, 0.0), 0), (0.05, g('pop', 622150, 0.05, 0.3, -3.0), -6)), 'attaque')
+
+    # germe (2) : la vesse se plante dans la terre
+    write(m, 'germe1', layer((0, dirt_hit(0.27, 0.3, 2.0), 0), (0.02, g('pop', 202230, 0.15, 0.3, -5.0), -6)), 'attaque')
+    write(m, 'germe2', layer((0, dirt_hit(0.71, 0.3, 2.5), 0), (0.02, g('pop', 622150, 0.05, 0.3, -6.0), -6)), 'attaque')
+
+    # eclate (3) : la petite vesse creve
+    write(m, 'eclate1', layer((0, g('pop', 202230, 0.15, 0.4, -3.0), 0), (0.01, puff(-2, 0.7), -2)), 'attaque')
+    write(m, 'eclate2', layer((0, g('pop', 622150, 0.05, 0.3, -4.0), 0), (0.01, puff(-3, 0.8, 442873), -2)), 'attaque')
+    write(m, 'eclate3', layer((0, splat(495118, 0.05, 0.4, 1.0), -2), (0.0, puff(-2, 0.8), 0)), 'attaque')
+
+    # chute : elle se laisse tomber, l'air siffle
+    write(m, 'chute', layer((0, swell(g('inflate', 760346, 0.26, 0.6, 2.0, 0.05, 0.1), 0.6), 0), (0.0, deep_whoosh(0.7, 2.0), -9)), 'attaque')
+
+    # impact : elle s'ecrase molle et crache tout son air
+    write(m, 'impact', layer((0, body_fall(0.0, 0.7, 1.0), 0), (0.0, puff(-6, 1.0), -1), (0.03, splat(495118, 0.05, 0.4, -2.0), -6)), 'attaque')
+
+    # cri (2) : couinement de caoutchouc et sifflement
+    write(m, 'cri1', layer((0, g('wheeze', 610950, 0.03, 0.45, 3.0), 0), (0.0, g('rubber', 187343, 0.03, 0.3, 1.0), -12)), 'voix')
+    write(m, 'cri2', layer((0, g('wheeze', 610950, 0.03, 0.5, 4.0), 0)), 'voix')
+
+    # mort : elle se degonfle en sifflant, s'affale et creve
+    write(m, 'mort', layer((0, g('deflate', 65617, 0.02, 1.4, -2.0, 0.01, 0.3), 0), (0.0, g('wheeze', 514793, 0.17, 0.6, 0.0), -6),
+                           (1.3, puff(-6, 1.0), 0), (1.3, body_fall(0.0, 0.6, 2.0), -6)), 'mort')
+
+    # ambiance (2) : respiration lente et sifflante
+    write(m, 'ambiance1', layer((0, g('wheeze', 514794, 1.77, 1.0, 0.0, 0.05, 0.3), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, g('wheeze', 514793, 0.39, 0.8, -1.0, 0.03, 0.25), 0), (0.4, lp(g('inflate', 760346, 2.25, 0.6, -4.0, 0.08, 0.3), 1500), -8)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
-        'sporgeon': sporgeon, 'truffard': truffard}
+        'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin}

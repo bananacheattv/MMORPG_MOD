@@ -1927,5 +1927,19 @@
   "subtitles.mmorpg.truffard.soies": "Des soies sifflent",
   "subtitles.mmorpg.truffard.cri": "Le Truffard couine",
   "subtitles.mmorpg.truffard.mort": "Le Truffard s’effondre",
-  "subtitles.mmorpg.truffard.ambiance": "Le Truffard fouine en grognant"
+  "subtitles.mmorpg.truffard.ambiance": "Le Truffard fouine en grognant",
+  "entity.mmorpg.sporelin": "Sporelin",
+  "item.mmorpg.sporelin_spawn_egg": "Œuf d'apparition de Sporelin",
+  "subtitles.mmorpg.sporelin.flotte": "Le Sporelin flotte",
+  "subtitles.mmorpg.sporelin.siffle": "Le Sporelin siffle",
+  "subtitles.mmorpg.sporelin.gonfle": "Le Sporelin se gonfle",
+  "subtitles.mmorpg.sporelin.bouffee": "Une bouffée de spores",
+  "subtitles.mmorpg.sporelin.crache": "Le Sporelin crache",
+  "subtitles.mmorpg.sporelin.germe": "Une vesse prend racine",
+  "subtitles.mmorpg.sporelin.eclate": "Une vesse éclate",
+  "subtitles.mmorpg.sporelin.chute": "Le Sporelin tombe",
+  "subtitles.mmorpg.sporelin.impact": "Le Sporelin s’écrase",
+  "subtitles.mmorpg.sporelin.cri": "Le Sporelin couine",
+  "subtitles.mmorpg.sporelin.mort": "Le Sporelin se vide",
+  "subtitles.mmorpg.sporelin.ambiance": "Le Sporelin respire"
 }

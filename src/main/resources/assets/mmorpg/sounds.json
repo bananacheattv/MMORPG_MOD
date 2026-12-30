@@ -8503,5 +8503,131 @@
         "name": "mmorpg:truffard/ambiance2"
       }
     ]
+  },
+  "sporelin.flotte": {
+    "subtitle": "subtitles.mmorpg.sporelin.flotte",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/flotte1"
+      },
+      {
+        "name": "mmorpg:sporelin/flotte2"
+      }
+    ]
+  },
+  "sporelin.siffle": {
+    "subtitle": "subtitles.mmorpg.sporelin.siffle",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/siffle1"
+      },
+      {
+        "name": "mmorpg:sporelin/siffle2"
+      },
+      {
+        "name": "mmorpg:sporelin/siffle3"
+      }
+    ]
+  },
+  "sporelin.gonfle": {
+    "subtitle": "subtitles.mmorpg.sporelin.gonfle",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/gonfle1"
+      },
+      {
+        "name": "mmorpg:sporelin/gonfle2"
+      }
+    ]
+  },
+  "sporelin.bouffee": {
+    "subtitle": "subtitles.mmorpg.sporelin.bouffee",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/bouffee1"
+      },
+      {
+        "name": "mmorpg:sporelin/bouffee2"
+      }
+    ]
+  },
+  "sporelin.crache": {
+    "subtitle": "subtitles.mmorpg.sporelin.crache",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/crache"
+      }
+    ]
+  },
+  "sporelin.germe": {
+    "subtitle": "subtitles.mmorpg.sporelin.germe",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/germe1"
+      },
+      {
+        "name": "mmorpg:sporelin/germe2"
+      }
+    ]
+  },
+  "sporelin.eclate": {
+    "subtitle": "subtitles.mmorpg.sporelin.eclate",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/eclate1"
+      },
+      {
+        "name": "mmorpg:sporelin/eclate2"
+      },
+      {
+        "name": "mmorpg:sporelin/eclate3"
+      }
+    ]
+  },
+  "sporelin.chute": {
+    "subtitle": "subtitles.mmorpg.sporelin.chute",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/chute"
+      }
+    ]
+  },
+  "sporelin.impact": {
+    "subtitle": "subtitles.mmorpg.sporelin.impact",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/impact"
+      }
+    ]
+  },
+  "sporelin.cri": {
+    "subtitle": "subtitles.mmorpg.sporelin.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/cri1"
+      },
+      {
+        "name": "mmorpg:sporelin/cri2"
+      }
+    ]
+  },
+  "sporelin.mort": {
+    "subtitle": "subtitles.mmorpg.sporelin.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/mort"
+      }
+    ]
+  },
+  "sporelin.ambiance": {
+    "subtitle": "subtitles.mmorpg.sporelin.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:sporelin/ambiance1"
+      },
+      {
+        "name": "mmorpg:sporelin/ambiance2"
+      }
+    ]
   }
 }

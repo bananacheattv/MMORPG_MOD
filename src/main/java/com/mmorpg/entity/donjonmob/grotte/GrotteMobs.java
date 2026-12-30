@@ -64,6 +64,29 @@ public final class GrotteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_DEATH = sound("truffard.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_TRU_AMBIENT = sound("truffard.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Sporelin
+    public static final DeferredHolder<EntityType<?>, EntityType<SporelinEntity>> SPORELIN = mob("sporelin", SporelinEntity::new, 1.0F, 1.5F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 60)
+                    .add(Attributes.MOVEMENT_SPEED, 0.25)
+                    .add(Attributes.FLYING_SPEED, 0.25)
+                    .add(Attributes.ARMOR, 2)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                    .add(Attributes.FOLLOW_RANGE, 26)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_FLOAT = sound("sporelin.flotte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_WHEEZE = sound("sporelin.siffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_INFLATE = sound("sporelin.gonfle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_PUFF = sound("sporelin.bouffee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_SPIT = sound("sporelin.crache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_SPROUT = sound("sporelin.germe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_BURST = sound("sporelin.eclate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_DROP = sound("sporelin.chute");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_SLAM = sound("sporelin.impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_HURT = sound("sporelin.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_DEATH = sound("sporelin.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_SPL_AMBIENT = sound("sporelin.ambiance");
+
     private GrotteMobs() {
     }
 
