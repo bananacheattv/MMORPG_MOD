@@ -300,7 +300,19 @@ public final class RpgPlayers {
 
     /** Vrai si le joueur a atteint un palier (25/50/75/100) dont la quete d'evolution n'est pas terminee. */
     public static boolean evolutionLocked(PlayerData d) {
-        return d.evolution < PlayerClass.tier(d.level);
+        return d.evolution < PlayerClass.tier(d.level) && evolutionQuestExists(d.evolution + 1);
+    }
+
+    private static boolean evolutionQuestExists(int tier) {
+        return ConfigManager.quests().values().stream().anyMatch(q -> q.rewards.evolution == tier);
+    }
+
+    /** Sans quete d'evolution pour un palier, il est acquis avec le niveau. */
+    private static void grantFreeEvolution(PlayerData d) {
+        while (d.evolution < PlayerClass.tier(d.level) && !evolutionQuestExists(d.evolution + 1)) {
+            d.evolution++;
+            d.dirty = true;
+        }
     }
 
     public static void giveXp(ServerPlayer player, long amount, boolean fromKill) {
@@ -346,6 +358,7 @@ public final class RpgPlayers {
         level.playSound(null, player.blockPosition(), com.mmorpg.registry.ModSounds.LEVELUP.get(), SoundSource.PLAYERS, 1f, 1f);
         int oldTier = PlayerClass.tier(oldLevel);
         int newTier = PlayerClass.tier(newLevel);
+        grantFreeEvolution(d);
         if (newTier > oldTier && d.evolution < newTier) {
             // l'evolution se debloque aupres du Maitre des classes
             Net.toPlayer(player, new Payloads.Notify(Payloads.Notify.EVOLUTION, "ÉVOLUTION DISPONIBLE",
@@ -437,9 +450,11 @@ public final class RpgPlayers {
         for (Cosmetic c : Cosmetic.values()) {
             if (c.unlockLevel > 0 && c.unlockLevel <= d.level) d.cosmetics.add(c.id);
         }
-        d.classChosenOnce = true;     // plus d'equipement offert : la Mascotte guide le joueur qui fabrique sa premiere arme et sa premiere armure
+        boolean first = !d.classChosenOnce && com.mmorpg.quest.DefaultQuests.tutorialIds().isEmpty();
+        d.classChosenOnce = true;
         d.hp = -1;
         d.mana = -1;
+        if (first) giveStarterKit(player, d);
         recompute(player);
         fullRestore(player);
         sync(player);
@@ -459,6 +474,15 @@ public final class RpgPlayers {
                 .append(Component.literal(" et une ").withColor(0xE0D8C0))
                 .append(Component.literal("houe du débutant").withColor(0xFFD040))
                 .append(Component.literal(" : les mines et les terres labourées vous attendent.").withColor(0xE0D8C0)));
+    }
+
+    /** Premiere classe choisie : arme, armure, outils de debutant et canne. */
+    private static void giveStarterKit(ServerPlayer player, PlayerData d) {
+        for (String slot : new String[] {"@arme", "@casque", "@plastron", "@jambieres", "@bottes"}) {
+            give(player, com.mmorpg.crafting.ForgeRecipes.resolveItem(TutorialKit.resolve(slot, d.playerClass)), 1);
+        }
+        give(player, ModItems.get("canne_apprenti"), 1);
+        giveStarterTools(player);
     }
 
     public static void give(ServerPlayer player, Item item, int count) {
@@ -567,6 +591,7 @@ public final class RpgPlayers {
         com.mmorpg.hub.HubManager.ensureHub(player.level().getServer());
         PlayerData d = get(player);
         d.unlockSkills();
+        grantFreeEvolution(d);
         for (Cosmetic c : Cosmetic.values()) {
             if (c.unlockLevel > 0 && c.unlockLevel <= d.level) d.cosmetics.add(c.id);
         }

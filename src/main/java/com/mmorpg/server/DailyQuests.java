@@ -25,7 +25,7 @@ import java.util.UUID;
 public final class DailyQuests {
     public static final String PREFIX = "rdaily:";
     public static final String DONE_PREFIX = "rdailydone:";
-    public static final int SLOTS = 3;
+    public static final int SLOTS = 0;
     /** Multiplicateur de quantite par palier de niveau (1-24, 25-49, 50-74, 75-99, 100). */
     private static final int[] SCALE = {1, 2, 3, 5, 8};
     private static final int TEMPLATES = 8;
