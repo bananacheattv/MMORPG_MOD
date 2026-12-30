@@ -56,6 +56,12 @@ public final class DungeonBossClient {
                         EndCreatureModel.Move.WALK, "tete", 0.4F),
                 "fornax", com.mmorpg.entity.donjon.FornaxAnims.COUNT, com.mmorpg.entity.donjon.FornaxEntity.RENDER_SCALE, 1.4F, 72,
                 com.mmorpg.entity.donjon.FornaxEntity.EMBER));
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_SEAL.get(), DungeonWeakPointRenderer::jadeSeal);
+        event.registerEntityRenderer(DungeonBossRegistry.JADEON.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(JadeonModel.LAYER), JadeonModel.animations(), com.mmorpg.entity.donjon.JadeonAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "jadeon", com.mmorpg.entity.donjon.JadeonAnims.COUNT, com.mmorpg.entity.donjon.JadeonEntity.RENDER_SCALE, 1.6F, 72,
+                com.mmorpg.entity.donjon.JadeonEntity.SPIRIT));
         event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_DOUBLE.get(), DungeonWeakPointRenderer::ysoldeDouble);
         event.registerEntityRenderer(DungeonBossRegistry.YSOLDE.get(), c -> new DungeonBossRenderer<>(c,
                 new EndCreatureModel(c.bakeLayer(YsoldeModel.LAYER), YsoldeModel.animations(), com.mmorpg.entity.donjon.YsoldeAnims.LENGTH_TICKS,
@@ -91,6 +97,8 @@ public final class DungeonBossClient {
         event.registerLayerDefinition(EnclumeRuniqueModel.LAYER, EnclumeRuniqueModel::createBodyLayer);
         event.registerLayerDefinition(YsoldeModel.LAYER, YsoldeModel::createBodyLayer);
         event.registerLayerDefinition(YsoldeDoubleModel.LAYER, YsoldeDoubleModel::createBodyLayer);
+        event.registerLayerDefinition(JadeonModel.LAYER, JadeonModel::createBodyLayer);
+        event.registerLayerDefinition(SceauJadeModel.LAYER, SceauJadeModel::createBodyLayer);
     }
 
     @SubscribeEvent

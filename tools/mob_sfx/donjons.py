@@ -1010,4 +1010,129 @@ def ysolde(rng):
     write(m, 'ambiance1', layer((0, music_box(5.0, 0, 1.0, 346182), -6), (0.8, whispers(4.0, 0, 2.0), -10)), 'ambiance')
     write(m, 'ambiance2', layer((0, ghost_wind(5.0, 0, 8.0), 0), (2.0, far_laugh(2.5, 0), -14)), 'ambiance')
 
-MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde}
+# ------------------------------------------------------------------------------------------------ briques Jadeon
+
+def gong(v=0, st=0.0, d=4.0):
+    sid, t = ((879271, 0.0), (853153, 0.0), (369428, 0.0))[v % 3]
+    return T('jad_gong', sid, t, d, st, 0.002, 1.2)                     # vrai gong de temple
+
+
+def bowl(d=3.0, st=0.0, sid=271370, t=0.0):
+    return T('jad_bowl', sid, t, d, st, 0.003, 1.0)                     # vrai bol chantant
+
+
+def chime(d=1.2, st=0.0, t=0.0, sid=398496):
+    return T('jad_chimes', sid, t, d, st, 0.002, 0.5)                   # vrais carillons a vent
+
+
+def grind(v=0, st=0.0, d=0.4):
+    sid = (743257, 743256, 743250)[v % 3]
+    return T('jad_stone', sid, 0.0, d, st, 0.003, 0.1)                  # vraie pierre qui frotte
+
+
+def stone_crack(v=0, st=0.0, d=0.8):
+    sid, t = ((866169, 0.0), (539973, 0.0))[v % 2]
+    return T('jad_crack', sid, t, d, st, 0.001, 0.3)                    # vraie pierre qui se fend
+
+
+def jade_break(v=0, st=0.0, d=1.0):
+    sid, t = ((583310, 0.0), (565642, 0.0), (148036, 0.0))[v % 3]
+    return T('jad_ceramic', sid, t, d, st, 0.001, 0.4)                  # vraie ceramique / carrelage qui eclate
+
+
+def dragon_roar(v=0, st=0.0, d=2.0):
+    sid, t = ((442964, 0.0), (85568, 0.0), (315823, 0.0))[v % 3]
+    return T('jad_dragon', sid, t, d, st, 0.01, 0.6)                    # vrai rugissement de dragon
+
+
+def rumble(v=0, st=0.0, d=2.0):
+    sid, t = ((345732, 0.0), (223539, 0.0))[v % 2]
+    return T('jad_growl', sid, t, d, st, 0.02, 0.6)                     # vrai grondement profond
+
+
+def emp_laugh(st=0.0, d=3.0):
+    return T('jad_laugh', 119459, 0.5, d, st, 0.02, 0.6)                # vrai rire d'homme
+
+
+def emp_grunt(v=0, st=0.0, d=0.8):
+    sid = (786287, 536751, 788782)[v % 3]
+    return T('jad_grunt', sid, 0.0, d, st, 0.004, 0.25)                 # vrai grognement d'effort
+
+
+def jwhoosh(v=0, st=0.0, d=0.8):
+    sid, t = ((449996, 0.0), (459941, 0.0), (389458, 0.0))[v % 3]
+    return T('jad_whoosh', sid, t, d, st, 0.005, 0.3)                   # vrai souffle
+
+
+def taiko(v=0, st=0.0, d=1.4):
+    sid, t = ((347126, 0.0), (486140, 0.0))[v % 2]
+    return T('jad_drum', sid, t, d, st, 0.001, 0.5)                     # vrai tambour taiko
+
+
+def rock(v=0, st=0.0, d=0.8):
+    sid = (843548, 385938, 319222)[v % 3]
+    return T('jad_rock', sid, 0.0, d, st, 0.001, 0.3)                   # vrai choc de pierre
+
+
+def om(d=3.0, st=0.0, t=0.5):
+    return T('jad_om', 696440, t, d, st, 0.2, 0.8)                      # vrai « aum » chante
+
+
+def bamboo(v=0, st=0.0, d=0.6):
+    sid = (386888, 191766)[v % 2]
+    return T('jad_bamboo', sid, 0.0, d, st, 0.002, 0.2)                 # vrai bambou
+
+
+def jadeon(rng):
+    m = 'jadeon'
+    # eveil (3 s, le gong de la frappe est a part) : la pierre craque et frotte, un « aum » grave monte, un bol chante
+    x = layer((0, grind(0, -2, 0.4), -4), (0.4, stone_crack(0, -2, 0.8), -4), (0.9, grind(2, -3, 0.3), -6), (0.6, swell(om(2.4, -1, 1.0), 1.2), -6),
+              (1.8, bowl(1.2, 0), -10))
+    write(m, 'eveil', x, 'charge')
+    # cri (2) : grognement d'effort, la pierre craque
+    write(m, 'cri1', layer((0, emp_grunt(0, -1, 0.7), 0), (0.02, stone_crack(0, 0, 0.5), -8)), 'voix')
+    write(m, 'cri2', layer((0, emp_grunt(2, -1, 0.9), 0), (0.02, grind(1, 0, 0.3), -8)), 'voix')
+    # rugissement (2) : grondement profond qui resonne dans le temple
+    write(m, 'rugissement1', layer((0, space(rumble(0, 0, 2.2), 'cave', -6), 0), (0.05, rock(0, -2, 0.8), -8)), 'voix')
+    write(m, 'rugissement2', layer((0, space(rumble(1, 0, 2.4), 'cave', -6), 0), (0.0, taiko(0, 0, 1.2), -8)), 'voix')
+    # rire : rire grave de l'empereur
+    write(m, 'rire', space(emp_laugh(0, 2.6), 'cave', -8), 'voix')
+    # paume (0,15 s avant le choc) : souffle, puis la paume s'abat (pierre + taiko)
+    write(m, 'paume', layer((0, jwhoosh(0, -1, 0.5), -2), (0.15, rock(1, -2, 0.8), 0), (0.15, space(rock(0, -3, 1.0), 'cave', -6), -2)), 'attaque')
+    # disques : les disques tournoient (souffle), les carillons de jade tintent
+    write(m, 'disques', layer((0, jwhoosh(1, 0, 0.9), 0), (0.1, chime(1.2, 0, 0.0), -6), (0.3, jwhoosh(2, 1, 0.6), -4)), 'attaque')
+    for v in range(3):
+        write(m, f'disque{v + 1}', layer((0, jade_break(0, (0, 2, -1)[v], 0.6), 0), (0.0, bamboo(0, v, 0.4), -6)), 'impact')
+    # dragon : le dragon de jade rugit et file
+    write(m, 'dragon', layer((0, dragon_roar(0, 0, 2.0), 0), (0.1, jwhoosh(0, -2, 0.8), -6)), 'attaque')
+    # portes : un gong voile, la pierre des portes coulisse
+    write(m, 'portes', layer((0, gong(2, 0, 2.4), -2), (0.2, grind(0, -3, 0.4), -4), (0.5, grind(1, -3, 0.4), -6)), 'attaque')
+    for v in range(3):
+        write(m, f'porte{v + 1}', layer((0, rock(v, -1, 0.8), 0), (0.0, taiko(v % 2, 0, 0.9), -6)), 'impact')
+    # sceptre (0,1 s avant le choc) : le sceptre fend l'air (bambou) et frappe le sol (taiko + pierre)
+    write(m, 'sceptre', layer((0, bamboo(1, 0, 0.5), -2), (0.1, taiko(0, -1, 1.4), 0), (0.1, rock(2, -2, 0.8), -4)), 'attaque')
+    # lotus : carillons, souffle des petales, bol chantant
+    write(m, 'lotus', layer((0, chime(1.4, 0, 1.0, 879798), -2), (0.15, jwhoosh(1, 2, 0.8), 0), (0.0, bowl(1.6, 0, 841989), -8)), 'attaque')
+    # regard : le « aum » et le bol chantant, un gong tres grave
+    write(m, 'regard', layer((0, om(3.0, 0, 3.0), 0), (0.0, bowl(3.0, 0, 271370, 0.0), -6), (0.2, gong(0, -2, 2.8), -8)), 'charge')
+    # gong : il va se retourner
+    write(m, 'gong', gong(1, 0, 3.0), 'charge')
+    # petrifie : la pierre gagne (frottement, fissure, cristal)
+    write(m, 'petrifie', layer((0, grind(2, -2, 0.3), 0), (0.1, grind(0, -1, 0.4), -2), (0.3, stone_crack(1, 0, 0.6), -2)), 'impact')
+    # fissure (3) : le sceau se fend
+    for v in range(3):
+        write(m, f'fissure{v + 1}', layer((0, stone_crack(v % 2, v * 0.5, 0.7), 0), (0.02, jade_break(1, v, 0.5), -8)), 'impact')
+    # sceau brise : le sceau eclate, gong et carillons
+    write(m, 'sceau_brise', layer((0, jade_break(2, 0, 1.6), 0), (0.0, gong(1, 2, 2.0), -8), (0.2, chime(1.2, 0, 2.0), -10)), 'impact')
+    # pas (4) : il flotte : de petits carillons tintent
+    for v in range(4):
+        write(m, f'pas{v + 1}', chime(0.45, (0, 1, -1, 2)[v], 0.3 + v * 0.7), 'pas')
+    # mort : grondement qui s'eteint, la pierre s'effrite, un dernier bol
+    x = layer((0, rumble(1, -1, 2.2), 0), (0.8, T('jad_crack', 703248, 0.0, 2.4, 0, 0.01, 0.6), -4), (1.6, bowl(2.0, 0, 271370), -6))
+    write(m, 'mort', x, 'mort')
+    # ambiance (2) : vent des cimes et cloche de temple lointaine ; carillons dans le vent
+    write(m, 'ambiance1', layer((0, ghost_wind(5.0, 0, 6.0), -2), (1.0, lp(T('jad_bell', 131348, 0.0, 4.0, 0, 0.01, 1.0), 4000), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, ghost_wind(5.0, 0, 14.0), -2), (0.5, chime(3.0, 0, 2.0, 879798), -12)), 'ambiance')
+
+
+MOBS = {'geodrax': geodrax, 'morvran': morvran, 'mycorhize': mycorhize, 'ronceraine': ronceraine, 'vesperal': vesperal, 'fornax': fornax, 'ysolde': ysolde, 'jadeon': jadeon}

@@ -23,6 +23,7 @@ import java.util.List;
 /** Tirs des boss de donjon, dessines selon leur aspect ({@link DungeonShotEntity#style()}). */
 public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, DungeonShotRenderer.State> {
     private static final Identifier GEO_SHARD = MMORPG.id("textures/entity/geodrax/eclat_tir.png");
+    private static final Identifier JAD_DISC = MMORPG.id("textures/entity/jadeon/disque_tir.png");
     private static final Identifier GAL_ANCHOR = MMORPG.id("textures/entity/morvran/ancre_tir.png"), GAL_CHAIN = MMORPG.id("textures/entity/morvran/chaine.png");
 
     public static class State extends EntityRenderState {
@@ -72,6 +73,7 @@ public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, Dunge
         if (s.style == DungeonShotEntity.GEODE_SHARD) geodeShard(s, ps, out, camera.orientation);
         else if (s.style == DungeonShotEntity.ANCHOR) anchor(s, ps, out, camera.orientation);
         else if (s.style == DungeonShotEntity.RIVET) rivet(s, ps, out, camera.orientation);
+        else if (s.style == DungeonShotEntity.JAD_DISC) jadeDisc(s, ps, out, camera.orientation);
         super.submit(s, ps, out, camera);
     }
 
@@ -97,6 +99,27 @@ public class DungeonShotRenderer extends EntityRenderer<DungeonShotEntity, Dunge
                 Vector3f a = s.trail.get(i - 1), c = s.trail.get(i);
                 float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
                 FxDraw.ribbon(b, p, cam, a, c, 0.11F * k0, 0.11F * k1, 0, 1, FxDraw.col(GeodraxEntity.PALE, 0.5F * k0), FxDraw.col(GeodraxEntity.DEEP, 0.3F * k1));
+            }
+        });
+    }
+
+    /** Disque bi de Jadeon : disque de jade a plat qui tournoie sur lui-meme (deux faces), halo vert, trainee d'or. */
+    private void jadeDisc(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float spin = s.age * 0.6F, r = 0.55F;
+        float c = Mth.cos(spin) * r, sn = Mth.sin(spin) * r;
+        out.submitCustomGeometry(ps, FxDraw.translucent(JAD_DISC), (p, b) -> {
+            FxDraw.quad(b, p, new Vector3f(-c - sn, 0, -sn + c), new Vector3f(c - sn, 0, sn + c), new Vector3f(c + sn, 0, sn - c), new Vector3f(-c + sn, 0, -sn - c),
+                    0, 0, 1, 1, 0xFFFFFFFF);
+            FxDraw.quad(b, p, new Vector3f(-c + sn, 0.01F, -sn - c), new Vector3f(c + sn, 0.01F, sn - c), new Vector3f(c - sn, 0.01F, sn + c), new Vector3f(-c - sn, 0.01F, -sn + c),
+                    0, 0, 1, 1, 0xFFFFFFFF);
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.9F, 0, FxDraw.col(com.mmorpg.entity.donjon.JadeonEntity.SPIRIT, 0.45F));
+            for (int i = 1; i < s.trail.size(); i++) {
+                Vector3f a = s.trail.get(i - 1), d = s.trail.get(i);
+                float k0 = 1.0F - (i - 1) / (float) s.trail.size(), k1 = 1.0F - i / (float) s.trail.size();
+                FxDraw.ribbon(b, p, cam, a, d, 0.22F * k0, 0.22F * k1, 0, 1, FxDraw.col(com.mmorpg.entity.donjon.JadeonEntity.GOLD, 0.55F * k0),
+                        FxDraw.col(com.mmorpg.entity.donjon.JadeonEntity.JADE, 0.3F * k1));
             }
         });
     }

@@ -72,6 +72,11 @@ public class DungeonHazardEntity extends Entity {
      *  d'ombre qui jaillit du parquet (impact), piste du bal des spectres (visuel, rayon = rayon de la ronde). */
     public static final int YSO_EVENTAIL = 46, YSO_VALSE = 47, YSO_SOUPIR = 48, YSO_LUSTRE = 49, YSO_DANSEUR = 50, YSO_RIDEAU = 51,
             YSO_BRUME = 52, YSO_OMBRE = 53, YSO_BAL = 54;
+    /** Jadeon : paume de jade (impact), dragon d'esprit (ligne), porte de lune (impact ; sure : visuel dore), anneau de jade (onde),
+     *  petales tranchants (ligne), regard de l'empereur (visuel suivi, secteur), gangue de jade (visuel, petrification), mandala de
+     *  meditation (visuel), onde du gong (visuel). */
+    public static final int JAD_PAUME = 55, JAD_DRAGON = 56, JAD_PORTE = 57, JAD_PORTE_SURE = 58, JAD_ANNEAU = 59, JAD_PETALE = 60,
+            JAD_REGARD = 61, JAD_PETRIF = 62, JAD_MANDALA = 63, JAD_GONG = 64;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

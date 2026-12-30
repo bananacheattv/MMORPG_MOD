@@ -607,4 +607,43 @@ public final class DungeonBossFx {
             level.addParticle(p(GLINT, YsoldeEntity.FROST), b.x, b.y, b.z, j(r, 0.04), 0.02, j(r, 0.04));
         }
     }
+
+    static void jadeonTick(JadeonEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // le halo se brise : eclats de jade qui tombent, lueurs d'or qui s'eteignent
+            if (t % 2 == 0) {
+                Vec3 h = m.halo(1.0F);
+                level.addParticle(p(SHARD, JadeonEntity.JADE), h.x + j(r, 0.8), h.y + j(r, 0.8), h.z + j(r, 0.8), j(r, 0.1), 0.05, j(r, 0.1));
+                level.addParticle(p(GLINT, JadeonEntity.GOLD), h.x + j(r, 0.6), h.y + j(r, 0.6), h.z + j(r, 0.6), 0, 0.03, 0);
+            }
+            return;
+        }
+        // poussiere d'or qui tombe du halo, souffle d'esprit sous le lotus qui flotte
+        if (t % 3 == 0) {
+            Vec3 h = m.halo(1.0F);
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(p(GLINT, JadeonEntity.GOLD), h.x + Math.cos(a) * 0.9, h.y + Math.sin(a) * 0.9, h.z, 0, -0.01, 0);
+        }
+        if (t % 4 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            level.addParticle(p(DUST, JadeonEntity.SPIRIT), m.getX() + Math.cos(a) * 1.1, m.getY() + 0.15, m.getZ() + Math.sin(a) * 1.1,
+                    Math.cos(a) * 0.02, 0.005, Math.sin(a) * 0.02);
+        }
+        if (m.meditating() && t % 2 == 0) {                              // les yeux d'or brulent pendant le regard
+            Vec3 e = m.eyes(1.0F);
+            level.addParticle(p(GLINT, JadeonEntity.GOLD), e.x + j(r, 0.15), e.y + j(r, 0.08), e.z + j(r, 0.15), 0, 0.01, 0);
+        }
+        int atk = m.clientAttack();
+        if (atk == JadeonAnims.DRAGON && t % 2 == 0) {
+            Vec3 s = m.scepter(1.0F);
+            level.addParticle(p(GLINT, JadeonEntity.SPIRIT), s.x + j(r, 0.2), s.y + j(r, 0.2), s.z + j(r, 0.2), 0, 0.03, 0);
+        }
+        if (atk == JadeonAnims.PAUME && t % 2 == 0) {
+            Vec3 s = m.palm(1.0F);
+            level.addParticle(p(GLINT, JadeonEntity.GOLD), s.x + j(r, 0.2), s.y + j(r, 0.2), s.z + j(r, 0.2), 0, 0.02, 0);
+        }
+    }
 }

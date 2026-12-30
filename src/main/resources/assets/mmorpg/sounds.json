@@ -7249,5 +7249,201 @@
         "name": "mmorpg:ysolde/brume"
       }
     ]
+  },
+  "jadeon.eveil": {
+    "subtitle": "subtitles.mmorpg.jadeon.eveil",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/eveil"
+      }
+    ]
+  },
+  "jadeon.cri": {
+    "subtitle": "subtitles.mmorpg.jadeon.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/cri1"
+      },
+      {
+        "name": "mmorpg:jadeon/cri2"
+      }
+    ]
+  },
+  "jadeon.rugissement": {
+    "subtitle": "subtitles.mmorpg.jadeon.rugissement",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/rugissement1"
+      },
+      {
+        "name": "mmorpg:jadeon/rugissement2"
+      }
+    ]
+  },
+  "jadeon.rire": {
+    "subtitle": "subtitles.mmorpg.jadeon.rire",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/rire"
+      }
+    ]
+  },
+  "jadeon.paume": {
+    "subtitle": "subtitles.mmorpg.jadeon.paume",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/paume"
+      }
+    ]
+  },
+  "jadeon.disques": {
+    "subtitle": "subtitles.mmorpg.jadeon.disques",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/disques"
+      }
+    ]
+  },
+  "jadeon.disque": {
+    "subtitle": "subtitles.mmorpg.jadeon.disque",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/disque1"
+      },
+      {
+        "name": "mmorpg:jadeon/disque2"
+      },
+      {
+        "name": "mmorpg:jadeon/disque3"
+      }
+    ]
+  },
+  "jadeon.dragon": {
+    "subtitle": "subtitles.mmorpg.jadeon.dragon",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/dragon"
+      }
+    ]
+  },
+  "jadeon.portes": {
+    "subtitle": "subtitles.mmorpg.jadeon.portes",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/portes"
+      }
+    ]
+  },
+  "jadeon.porte": {
+    "subtitle": "subtitles.mmorpg.jadeon.porte",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/porte1"
+      },
+      {
+        "name": "mmorpg:jadeon/porte2"
+      },
+      {
+        "name": "mmorpg:jadeon/porte3"
+      }
+    ]
+  },
+  "jadeon.sceptre": {
+    "subtitle": "subtitles.mmorpg.jadeon.sceptre",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/sceptre"
+      }
+    ]
+  },
+  "jadeon.lotus": {
+    "subtitle": "subtitles.mmorpg.jadeon.lotus",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/lotus"
+      }
+    ]
+  },
+  "jadeon.regard": {
+    "subtitle": "subtitles.mmorpg.jadeon.regard",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/regard"
+      }
+    ]
+  },
+  "jadeon.gong": {
+    "subtitle": "subtitles.mmorpg.jadeon.gong",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/gong"
+      }
+    ]
+  },
+  "jadeon.petrifie": {
+    "subtitle": "subtitles.mmorpg.jadeon.petrifie",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/petrifie"
+      }
+    ]
+  },
+  "jadeon.fissure": {
+    "subtitle": "subtitles.mmorpg.jadeon.fissure",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/fissure1"
+      },
+      {
+        "name": "mmorpg:jadeon/fissure2"
+      },
+      {
+        "name": "mmorpg:jadeon/fissure3"
+      }
+    ]
+  },
+  "jadeon.sceau_brise": {
+    "subtitle": "subtitles.mmorpg.jadeon.sceau_brise",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/sceau_brise"
+      }
+    ]
+  },
+  "jadeon.pas": {
+    "subtitle": "subtitles.mmorpg.jadeon.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/pas1"
+      },
+      {
+        "name": "mmorpg:jadeon/pas2"
+      },
+      {
+        "name": "mmorpg:jadeon/pas3"
+      },
+      {
+        "name": "mmorpg:jadeon/pas4"
+      }
+    ]
+  },
+  "jadeon.mort": {
+    "subtitle": "subtitles.mmorpg.jadeon.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/mort"
+      }
+    ]
+  },
+  "jadeon.ambiance": {
+    "subtitle": "subtitles.mmorpg.jadeon.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:jadeon/ambiance1"
+      },
+      {
+        "name": "mmorpg:jadeon/ambiance2"
+      }
+    ]
   }
 }

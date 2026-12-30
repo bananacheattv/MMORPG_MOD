@@ -199,6 +199,13 @@ QUERIES = {
     'yso_moan': ('female ghost moan', 5, 10), 'yso_gasp': ('woman gasp', 6, 3), 'yso_heels': ('high heels wooden floor', 5, 15),
     'yso_whisper': ('ghost whispers', 5, 15), 'yso_wind': ('haunted wind', 4, 20), 'yso_musicbox': ('music box', 5, 30),
     'yso_whoosh': ('ghost whoosh', 6, 4), 'yso_ballroom': ('ballroom ambience', 3, 60),
+    'jad_gong': ('gong hit', 6, 12), 'jad_bowl': ('singing bowl', 5, 15), 'jad_chimes': ('wind chimes', 5, 10),
+    'jad_stone': ('stone grinding', 6, 6), 'jad_crack': ('stone crack', 6, 4), 'jad_ceramic': ('ceramic break', 6, 4),
+    'jad_dragon': ('dragon roar', 6, 6), 'jad_growl': ('monster growl deep', 5, 5), 'jad_whoosh': ('whoosh', 6, 3),
+    'jad_drum': ('taiko drum', 5, 6), 'jad_chant': ('throat singing', 5, 15), 'jad_om': ('male chant om', 5, 12),
+    'jad_laugh': ('deep male laugh', 6, 6), 'jad_grunt': ('man grunt', 6, 3), 'jad_bell': ('temple bell', 5, 10),
+    'jad_rock': ('rock impact', 6, 4), 'jad_shatter': ('stone shatter', 5, 5), 'jad_wind': ('wind mountain', 4, 20),
+    'jad_bamboo': ('bamboo', 6, 4), 'jad_coins': ('coins drop', 5, 4),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

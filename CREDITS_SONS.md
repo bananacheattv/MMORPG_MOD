@@ -957,3 +957,33 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « High Heels on Wooden Floor » par mefrancis13 : https://freesound.org/people/mefrancis13/sounds/117608/
 - « Trúng Quạt » par SieuAmThanh : https://freesound.org/people/SieuAmThanh/sounds/547710/
 - « Wind howls tv in bg cassette South Padre Island TX April 99.flac » par TRP : https://freesound.org/people/TRP/sounds/573671/
+- « Male Laughter.wav » par Eneasz : https://freesound.org/people/Eneasz/sounds/119459/
+- « Bell at Daitokuji temple,kyoto.wav » par nahmandub : https://freesound.org/people/nahmandub/sounds/131348/
+- « tiles smashing.mp3 » par ToaTom : https://freesound.org/people/ToaTom/sounds/148036/
+- « Bamboo Whip Sound Effect » par UnderlinedDesigns : https://freesound.org/people/UnderlinedDesigns/sounds/191766/
+- « Super Deep Growl.wav » par taylorevanmcalister : https://freesound.org/people/taylorevanmcalister/sounds/223539/
+- « singing bowl strike sound » par inoshirodesign : https://freesound.org/people/inoshirodesign/sounds/271370/
+- « dragon roar mild 18.aiff » par bevibeldesign : https://freesound.org/people/bevibeldesign/sounds/315823/
+- « Deep Growl Echo 1.wav » par noahpardo : https://freesound.org/people/noahpardo/sounds/345732/
+- « Mystic Power Taiko Tiko Bass Kick Drum - Nova Sound » par NovaSoundTechnology : https://freesound.org/people/NovaSoundTechnology/sounds/347126/
+- « Small Gong_Soft Hit_RAW » par cabled_mess : https://freesound.org/people/cabled_mess/sounds/369428/
+- « Bamboo hit » par michorvath : https://freesound.org/people/michorvath/sounds/386888/
+- « Whoosh_1.wav » par lzmraul : https://freesound.org/people/lzmraul/sounds/389458/
+- « wind chimes - single 04.wav » par Anthousai : https://freesound.org/people/Anthousai/sounds/398496/
+- « Dragon Roar » par qubodup : https://freesound.org/people/qubodup/sounds/442964/
+- « Whoosh.wav » par huw2k8 : https://freesound.org/people/huw2k8/sounds/459941/
+- « taiko.wav » par Anuj_Shrestha1 : https://freesound.org/people/Anuj_Shrestha1/sounds/486140/
+- « GruntM.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536751/
+- « Flint Strike » par Za-Games : https://freesound.org/people/Za-Games/sounds/539973/
+- « Plate Break 1.wav » par jc.sg : https://freesound.org/people/jc.sg/sounds/565642/
+- « Aum in concrete pipe.wav » par itinerantmonk108 : https://freesound.org/people/itinerantmonk108/sounds/696440/
+- « Rusty Grind Sound » par qubodup : https://freesound.org/people/qubodup/sounds/743250/
+- « Short Grind Sound 2 » par qubodup : https://freesound.org/people/qubodup/sounds/743256/
+- « ManGrunting » par dvdiso : https://freesound.org/people/dvdiso/sounds/786287/
+- « VO_Grunt 2 » par _MokeyMokey : https://freesound.org/people/_MokeyMokey/sounds/788782/
+- « ROCK_IMPACT_GALETS_OUTDOORS_260128 50 » par kevinklang : https://freesound.org/people/kevinklang/sounds/843548/
+- « gong_brown_80cm_felt_mallet » par glenm8 : https://freesound.org/people/glenm8/sounds/853153/
+- « DRAGON_ROAR.wav » par JoelAudio : https://freesound.org/people/JoelAudio/sounds/85568/
+- « Gordon l Stone In Focus l Snap - B » par Stone_in_Focus_FILMish : https://freesound.org/people/Stone_in_Focus_FILMish/sounds/866169/
+- « Low Gong Hit » par Qvantor : https://freesound.org/people/Qvantor/sounds/879271/
+- « Wind Chimes » par Qvantor : https://freesound.org/people/Qvantor/sounds/879798/
