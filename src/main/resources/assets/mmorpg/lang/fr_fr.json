@@ -2263,5 +2263,19 @@
   "subtitles.mmorpg.flagellant.jaillit": "Des chaînes jaillissent du sol",
   "subtitles.mmorpg.flagellant.cri": "Le Flagellant gémit",
   "subtitles.mmorpg.flagellant.mort": "Le Flagellant s’effondre dans ses chaînes",
-  "subtitles.mmorpg.flagellant.ambiance": "Des chaînes cliquettent"
+  "subtitles.mmorpg.flagellant.ambiance": "Des chaînes cliquettent",
+  "entity.mmorpg.ossecolosse": "Ossecolosse",
+  "item.mmorpg.ossecolosse_spawn_egg": "Œuf d'apparition de Ossecolosse",
+  "subtitles.mmorpg.ossecolosse.pas": "Des os lourds frappent la dalle",
+  "subtitles.mmorpg.ossecolosse.gronde": "L’Ossecolosse gronde",
+  "subtitles.mmorpg.ossecolosse.rugit": "L’Ossecolosse rugit",
+  "subtitles.mmorpg.ossecolosse.frappe": "Les poings de cranes s’abattent",
+  "subtitles.mmorpg.ossecolosse.onde": "Une onde d’os jaillit",
+  "subtitles.mmorpg.ossecolosse.arrache": "Des os craquent et s’arrachent",
+  "subtitles.mmorpg.ossecolosse.lance": "Des os volent",
+  "subtitles.mmorpg.ossecolosse.touche": "Un os frappe",
+  "subtitles.mmorpg.ossecolosse.cage": "Une cage de côtes surgit",
+  "subtitles.mmorpg.ossecolosse.cri": "Des os s’entrechoquent",
+  "subtitles.mmorpg.ossecolosse.mort": "L’Ossecolosse s’effondre en un tas d’os",
+  "subtitles.mmorpg.ossecolosse.ambiance": "Des os cliquettent"
 }

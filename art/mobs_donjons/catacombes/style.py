@@ -388,3 +388,74 @@ CHAINE = Mat(P_FER, level=0.5, noise=0.1, scale=1.0, grad=0.2, up=0.2, rim=0.0, 
 FER_ROUILLE = Mat(P_FER, level=0.5, noise=0.2, scale=1.0, grad=0.3, up=0.25, rim=0.2, decos=[rouille])
 CORDE_C = Mat(P_CORDE, level=0.55, noise=0.2, scale=1.0, grad=0.2, up=0.2, rim=0.1, decos=[plis(1)])
 BOIS_C = Mat(P_BOIS, level=0.55, noise=0.25, scale=(1, 3), grad=0.2, up=0.2, rim=0.15)
+
+
+# ---------------------------------------------------------------------------------------------- Ossecolosse
+CRANE_MINI = ['.ooo.', 'ooooo', 'oKoKo', 'ooKoo', '.dOd.']
+
+
+def cranes(density=0.5, seed=0):
+    """Amas de cranes : petits cranes (5 x 5) poses en quinconce sur la face, orbites noires, ombre dessous ; entre eux,
+    os longs et poussiere sombre."""
+    cols = {'o': P_OS[5], 'K': P_OS[0], 'd': P_OS[2], 'O': P_OS[4]}
+
+    def d(f):
+        if f.w < 5 or f.h < 5:
+            return
+        r = f.rng
+        for y in range(f.h):                                            # fond : os enchevetres dans l'ombre
+            for x in range(f.w):
+                f.px(x, y, P_OS[1 + ((x * 3 + y * 5 + seed) % 9 == 0)])
+        for gy in range(0, f.h - 4, 4):
+            for gx in range((gy // 4) % 2 * 3 - 2, f.w - 3, 5 + r.randrange(2)):
+                if r.random() > density or gx < 0:
+                    continue
+                lit, ame = r.random() < 0.5, r.random() < 0.3
+                for j, row in enumerate(CRANE_MINI):
+                    for i, ch in enumerate(row):
+                        if ch != '.':
+                            c = cols[ch]
+                            if ch == 'o' and (j == 0 or (lit and i < 2)):
+                                c = P_OS[6]
+                            if ch == 'K' and ame and j == 2:
+                                f.px(gx + i, gy + j, P_SPECTRE[5], glow=True)
+                                continue
+                            f.px(gx + i, gy + j, c)
+                f.px(gx + 2, gy + 5, P_OS[1])
+    return d
+
+
+def cotes(f):
+    """Cage thoracique ouverte : cotes horizontales (os clair, arete du dessus plus claire) separees par des jours (texture
+    decoupee : on voit l'ame qui brule dedans), sternum devant, colonne vertebrale derriere."""
+    if f.name in ('up', 'down'):
+        return
+    cx = f.w // 2
+    for y in range(f.h):
+        gap = y % 3 == 2 and 1 < y < f.h - 1
+        for x in range(f.w):
+            spine = f.name in ('north', 'south') and abs(x - cx + 0.5) < (1.5 if f.name == 'south' else 1.0)
+            if gap and not spine:
+                f.clear(x, y)
+            elif y % 3 == 0 and not spine:
+                f.px(x, y, P_OS[6] if (x + y) % 5 else P_OS[5])
+            elif spine:
+                f.px(x, y, P_OS[3] if y % 2 else P_OS[5])
+
+
+def vertebres(f):
+    """Vertebres : anneaux d'os empiles (bourrelet clair, joint sombre)."""
+    for y in range(f.h):
+        for x in range(f.w):
+            if y % 3 == 2:
+                f.px(x, y, P_OS[1])
+            elif y % 3 == 0:
+                f.px(x, y, P_OS[6])
+
+
+TAS_CRANES = Mat(P_OS, level=0.34, noise=0.06, scale=1.5, grad=0.4, up=0.25, down=-0.4, rim=0.1, decos=[cranes(0.85)])
+POING_CRANES = Mat(P_OS, level=0.38, noise=0.06, scale=1.5, grad=0.35, up=0.25, down=-0.3, rim=0.12, decos=[cranes(0.9, 3)])
+CAGE = Mat(P_OS, level=0.55, noise=0.12, scale=1.5, grad=0.3, up=0.2, down=-0.3, rim=0.08, decos=[cotes])
+VERTEBRE = Mat(P_OS, level=0.55, noise=0.1, scale=1.0, grad=0.3, up=0.2, rim=0.1, decos=[vertebres])
+OS_LONG = Mat(P_OS, level=0.56, noise=0.1, scale=(1, 3), grad=0.45, up=0.25, rim=0.12, decos=[os_use])
+AME_COEUR = Mat(P_SPECTRE, level=0.7, noise=0.25, scale=1.5, grad=0.4, glow=True, decos=[filets_ame])

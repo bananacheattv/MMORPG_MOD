@@ -14,6 +14,8 @@ import com.mmorpg.entity.donjonmob.catacombes.GargouillardAnims;
 import com.mmorpg.entity.donjonmob.catacombes.FlagellantAnims;
 import com.mmorpg.entity.donjonmob.catacombes.FlagellantEntity;
 import com.mmorpg.entity.donjonmob.catacombes.GargouillardEntity;
+import com.mmorpg.entity.donjonmob.catacombes.OssecolosseAnims;
+import com.mmorpg.entity.donjonmob.catacombes.OssecolosseEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -30,7 +32,8 @@ public final class CatacombesMobsClient {
     private static final Identifier ONDE = tex("onde_voix"), PORTEE = tex("portee"), NEUME = tex("neume"), VISAGE = tex("visage"),
             CERCLE = tex("cercle_requiem"), JET = tex("jet_croupi"), FLAQUE = tex("flaque_croupie"), CRATERE = tex("cratere"),
             GRAVATS = tex("gravats"), GOUTTES = tex("gouttes"), MAILLONS = tex("maillons"), GRAPPIN = tex("grappin"), SANG = tex("sang"),
-            CHAINES_SOL = tex("chaines_sol"), SCEAU = tex("sceau_penitence");
+            CHAINES_SOL = tex("chaines_sol"), SCEAU = tex("sceau_penitence"), OS_VOLANTS = tex("os_volants"), COTES_SOL = tex("cotes_sol"),
+            CERCLE_OS = tex("cercle_os");
 
     private CatacombesMobsClient() {
     }
@@ -69,12 +72,23 @@ public final class CatacombesMobsClient {
         MobFxStyles.hazard(FlagellantEntity.STYLE_RAPPEL, CatacombesMobsClient::chainReel);
         MobFxStyles.hazard(FlagellantEntity.STYLE_PENITENCE, CatacombesMobsClient::penance);
         MobFxStyles.hazard(FlagellantEntity.STYLE_SANG, CatacombesMobsClient::bloodSeal);
+        event.registerEntityRenderer(CatacombesMobs.OSSECOLOSSE.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(OssecolosseModel.LAYER), OssecolosseModel.animations(), OssecolosseAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.3F),
+                "ossecolosse", OssecolosseAnims.COUNT, 1.0F, OssecolosseEntity.RENDER_SCALE));
+        MobFxStyles.hazard(OssecolosseEntity.STYLE_DALLE, CatacombesMobsClient::slabBurst);
+        MobFxStyles.hazard(OssecolosseEntity.STYLE_ONDE, CatacombesMobsClient::boneWave);
+        MobFxStyles.shot(OssecolosseEntity.STYLE_OS, CatacombesMobsClient::flyingBone);
+        MobFxStyles.hazard(OssecolosseEntity.STYLE_ECLAT, CatacombesMobsClient::boneShatter);
+        MobFxStyles.hazard(OssecolosseEntity.STYLE_CAGE, CatacombesMobsClient::ribCage);
+        MobFxStyles.hazard(OssecolosseEntity.STYLE_TAS, CatacombesMobsClient::bonePile);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ChantreModel.LAYER, ChantreModel::createBodyLayer);
         event.registerLayerDefinition(GargouillardModel.LAYER, GargouillardModel::createBodyLayer);
         event.registerLayerDefinition(FlagellantModel.LAYER, FlagellantModel::createBodyLayer);
+        event.registerLayerDefinition(OssecolosseModel.LAYER, OssecolosseModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ aides
@@ -565,5 +579,120 @@ public final class CatacombesMobsClient {
                 FxDraw.billboard(b, p, cam, (i - 0.5F) * 0.15F, 0.25F + 0.02F * t, 0, 0.12F, 0, FxDraw.col(CatacombesMobs.BRAISE, 0.8F * k));
             }
         });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Ossecolosse
+
+    /** Onde d'os : un anneau de poussiere d'os court au sol jusqu'au rayon (en delay ticks) ; des os jaillissent a son front
+     *  et retombent derriere. */
+    private static void boneWave(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), u = Mth.clamp(t / d, 0.0F, 1.0F), r = 0.6F + (s.radius - 0.6F) * u;
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, s.seed, FxDraw.col(0xE8DEC2, 0.55F * (1.0F - 0.6F * u) * fade));
+            FxDraw.ground(b, p, 0, 0.05F, 0, r * 0.85F, -s.seed, FxDraw.col(CatacombesMobs.AME, 0.25F * (1.0F - u) * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(OS_VOLANTS), (p, b) -> {
+            Random rnd = new Random(s.seed * 101L);
+            for (int i = 0; i < 22; i++) {
+                float a = (i + rnd.nextFloat()) / 22.0F * Mth.TWO_PI, born = rnd.nextFloat() * d, age = t - born;
+                if (age < 0) continue;
+                float rr = 0.6F + (s.radius - 0.6F) * Mth.clamp(born / d, 0, 1), vy = 0.17F + rnd.nextFloat() * 0.1F;
+                float y = vy * age - 0.03F * age * age;
+                if (y < -0.05F) continue;
+                frame4(b, p, cam, Mth.cos(a) * rr, Math.max(0.05F, y), Mth.sin(a) * rr, 0.16F + rnd.nextFloat() * 0.1F, rnd.nextInt(3), age * 0.5F + i,
+                        FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Os lance : os qui tournoie (image selon la graine), traine de poussiere d'os. */
+    private static void flyingBone(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        out.submitCustomGeometry(ps, FxDraw.translucent(OS_VOLANTS), (p, b) -> frame4(b, p, cam, 0, 0, 0, 0.34F, s.seed % 3, s.age * 0.6F, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (int i = 1; i < Math.min(6, s.trail.size()); i++) {
+                Vector3f q = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, q.x, q.y, q.z, 0.16F - i * 0.02F, 0, FxDraw.col(0xD8CCAA, 0.3F * (1.0F - i / 6.0F)));
+            }
+        });
+    }
+
+    /** Eclat : l'os se brise, quelques morceaux sautent, petite bouffee de poussiere. */
+    private static void boneShatter(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, 0.3F + 0.06F * t, 0, FxDraw.col(0xE0D6BC, 0.35F * Mth.clamp(1 - t / 6.0F, 0, 1))));
+        out.submitCustomGeometry(ps, FxDraw.translucent(OS_VOLANTS), (p, b) -> {
+            Random rnd = new Random(s.seed * 103L);
+            for (int i = 0; i < 4; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, sp = 0.06F + rnd.nextFloat() * 0.05F, vy = 0.08F + rnd.nextFloat() * 0.08F;
+                frame4(b, p, cam, Mth.cos(a) * sp * t, vy * t - 0.02F * t * t, Mth.sin(a) * sp * t, 0.1F, 1 + (i % 2), t * 0.7F + i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /**
+     * Ossuaire : le cercle d'os se dessine sous la cible pendant l'annonce (anneau d'ame qui se resserre), puis huit cotes
+     * geantes jaillissent en couronne et se referment au-dessus (chaque cote s'incurve vers le centre, vue de la camera),
+     * tiennent la prise puis s'effritent et replongent.
+     */
+    private static void ribCage(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), pre = Mth.clamp(t / d, 0.0F, 1.0F), after = t - d;
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CERCLE_OS), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, (s.radius + 0.5F) * (0.6F + 0.4F * FxDraw.ease(pre)), s.yaw * Mth.DEG_TO_RAD,
+                        FxDraw.colA(0xFFFFFF, (0.3F + 0.65F * pre) * fade)));
+        if (after < 0) {
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius + 0.4F, s.seed, FxDraw.col(CatacombesMobs.AME, 0.2F + 0.35F * pre));
+                FxDraw.ground(b, p, 0, 0.06F, 0, (s.radius + 0.4F) * (1.0F - 0.8F * pre), -s.seed, FxDraw.col(0xFFFFFF, 0.25F * pre));
+            });
+            return;
+        }
+        float rise = FxDraw.ease(Mth.clamp(after / 3.0F, 0.0F, 1.0F)), sink = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        Vector3f right = cam.transform(new Vector3f(1, 0, 0));
+        out.submitCustomGeometry(ps, FxDraw.translucent(COTES_SOL), (p, b) -> {
+            for (int i = 0; i < 8; i++) {
+                float a = (i + 0.5F) / 8.0F * Mth.TWO_PI + s.seed * 0.1F, x = Mth.cos(a) * s.radius, z = Mth.sin(a) * s.radius;
+                float h = 2.3F + 0.25F * (i % 3), w = 0.62F;
+                float y = -h * (1.0F - rise * sink) - 0.25F * (1.0F - sink);
+                int f = i & 1;
+                boolean onRight = x * right.x + z * right.z > 0;
+                float u0 = f * 0.5F, u1 = u0 + 0.5F;
+                upright(b, p, cam, x, y, z, w, h, onRight ? u1 : u0, onRight ? u0 : u1, FxDraw.colA(0xFFFFFF, Math.min(1.0F, sink * 1.4F)));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float k = Mth.clamp(1.0F - after / 14.0F, 0.0F, 1.0F);
+            FxDraw.billboard(b, p, cam, 0, 0.9F, 0, 1.3F, 0, FxDraw.col(CatacombesMobs.AME, 0.35F * k));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(GRAVATS), (p, b) -> {
+            Random rnd = new Random(s.seed * 107L);
+            for (int i = 0; i < 12; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r = s.radius * (0.8F + 0.4F * rnd.nextFloat()), vy = 0.14F + rnd.nextFloat() * 0.1F;
+                float y = vy * after - 0.02F * after * after;
+                if (y < 0) continue;
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.06F + rnd.nextFloat() * 0.05F, i & 3, after * 0.3F + i, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+    }
+
+    /** Mort : le corps se disloque en un tas d'os qui roulent sur le cercle d'ossuaire, l'ame s'echappe vers le haut. */
+    private static void bonePile(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(CERCLE_OS), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F, 0, s.radius * (0.5F + 0.5F * FxDraw.ease(Mth.clamp(t / 12.0F, 0, 1))), s.yaw * Mth.DEG_TO_RAD,
+                        FxDraw.colA(0xFFFFFF, 0.85F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(OS_VOLANTS), (p, b) -> {
+            Random rnd = new Random(s.seed * 109L);
+            for (int i = 0; i < 16; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, r0 = rnd.nextFloat() * 0.4F, r1 = s.radius * (0.3F + 0.6F * rnd.nextFloat()), y0 = 0.4F + rnd.nextFloat() * 1.3F;
+                float k = FxDraw.ease(Mth.clamp(t / (8.0F + 6.0F * rnd.nextFloat()), 0, 1)), r = r0 + (r1 - r0) * k;
+                float y = 0.08F + (y0 - 0.08F) * (1.0F - k);
+                frame4(b, p, cam, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.14F + rnd.nextFloat() * 0.08F, rnd.nextInt(4), a + k * 3.0F, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0.8F + 0.04F * t, 0, 0.45F, 0, FxDraw.col(CatacombesMobs.AME, 0.65F * Mth.clamp(1.0F - t / 34.0F, 0, 1))));
     }
 }

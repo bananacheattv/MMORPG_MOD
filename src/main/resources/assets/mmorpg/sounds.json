@@ -11771,5 +11771,122 @@
         "name": "mmorpg:flagellant/ambiance2"
       }
     ]
+  },
+  "ossecolosse.pas": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/pas1"
+      },
+      {
+        "name": "mmorpg:ossecolosse/pas2"
+      },
+      {
+        "name": "mmorpg:ossecolosse/pas3"
+      },
+      {
+        "name": "mmorpg:ossecolosse/pas4"
+      }
+    ]
+  },
+  "ossecolosse.gronde": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/gronde1"
+      },
+      {
+        "name": "mmorpg:ossecolosse/gronde2"
+      }
+    ]
+  },
+  "ossecolosse.rugit": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.rugit",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/rugit"
+      }
+    ]
+  },
+  "ossecolosse.frappe": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.frappe",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/frappe"
+      }
+    ]
+  },
+  "ossecolosse.onde": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.onde",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/onde"
+      }
+    ]
+  },
+  "ossecolosse.arrache": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.arrache",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/arrache"
+      }
+    ]
+  },
+  "ossecolosse.lance": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.lance",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/lance"
+      }
+    ]
+  },
+  "ossecolosse.touche": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.touche",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/touche1"
+      },
+      {
+        "name": "mmorpg:ossecolosse/touche2"
+      }
+    ]
+  },
+  "ossecolosse.cage": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.cage",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/cage"
+      }
+    ]
+  },
+  "ossecolosse.cri": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/cri1"
+      },
+      {
+        "name": "mmorpg:ossecolosse/cri2"
+      }
+    ]
+  },
+  "ossecolosse.mort": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/mort"
+      }
+    ]
+  },
+  "ossecolosse.ambiance": {
+    "subtitle": "subtitles.mmorpg.ossecolosse.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ossecolosse/ambiance1"
+      },
+      {
+        "name": "mmorpg:ossecolosse/ambiance2"
+      }
+    ]
   }
 }

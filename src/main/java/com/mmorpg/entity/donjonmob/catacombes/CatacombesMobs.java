@@ -85,6 +85,29 @@ public final class CatacombesMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_DEATH = sound("flagellant.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_FLG_AMBIENT = sound("flagellant.ambiance");
 
+    // ---------------------------------------------------------------------------------------------- Ossecolosse
+    public static final DeferredHolder<EntityType<?>, EntityType<OssecolosseEntity>> OSSECOLOSSE = mob("ossecolosse", OssecolosseEntity::new, 1.5F, 2.3F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 140)
+                    .add(Attributes.MOVEMENT_SPEED, 0.24)
+                    .add(Attributes.ARMOR, 6)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
+                    .add(Attributes.FOLLOW_RANGE, 28)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_STEP = sound("ossecolosse.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_GROWL = sound("ossecolosse.gronde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_ROAR = sound("ossecolosse.rugit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_SLAM = sound("ossecolosse.frappe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_WAVE = sound("ossecolosse.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_RIP = sound("ossecolosse.arrache");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_THROW = sound("ossecolosse.lance");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_HIT = sound("ossecolosse.touche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_CAGE = sound("ossecolosse.cage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_HURT = sound("ossecolosse.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_DEATH = sound("ossecolosse.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_OSC_AMBIENT = sound("ossecolosse.ambiance");
+
     private CatacombesMobs() {
     }
 

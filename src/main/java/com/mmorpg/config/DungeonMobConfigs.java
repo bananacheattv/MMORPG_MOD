@@ -203,5 +203,10 @@ public final class DungeonMobConfigs {
         drop(flg, "os_maudit", 0.25, 1, 2);
         drop(flg, "piece_or", 0.9, 3, 9);
         drop(flg, "pierre_amelioration", 0.1, 1, 1);
+        MobConfig osc = mob(m, "ossecolosse", "Ossecolosse", 35, Role.BRUTE, 0.25);
+        drop(osc, "os_maudit", 0.4, 1, 3);
+        drop(osc, "poussiere_ame", 0.2, 1, 1);
+        drop(osc, "piece_or", 0.9, 4, 10);
+        drop(osc, "pierre_amelioration", 0.12, 1, 1);
     }
 }

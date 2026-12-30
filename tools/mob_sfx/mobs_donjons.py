@@ -2304,8 +2304,61 @@ def flagellant(rng):
     write(m, 'ambiance2', space(layer((0, gc('groan', 754438, 0.1, 1.0, -5.0, 0.03, 0.3), 0), (0.4, lp(chains(2, 0.6, -4.0), 3500), -6)), 'cave', -6), 'ambiance')
 
 
+def bone_crunch(i=0, d=0.4, st=0.0):
+    t = (3.3, 3.7, 2.6)[i]
+    return gc('bones', 473526, t, d, st, 0.003, 0.12)                     # vrais os qui craquent et s'ecrasent
+
+
+def bone_clack(i=0, d=0.3, st=0.0):
+    t = (0.3, 0.6, 0.9)[i]
+    return gc('bones', 623701, t, d, st, 0.002, 0.1)                      # vrais os qui s'entrechoquent
+
+
+def bone_snap(st=0.0, d=0.4):
+    return gc('bone_crack', 869107, 0.0, d, st, 0.002, 0.12)              # vrai os qui casse
+
+
+def ossecolosse(rng):
+    m = 'ossecolosse'
+    # pas (4) : lourds poings et pieds d'os sur la dalle, os qui cliquettent
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(thud(-5.0 + k * 0.6, 0.5), 2400), 0), (0.03, bone_clack(k % 3, 0.25, -2.0 + k), -8)), 'pas')
+    # gronde (2) : une voix caverneuse sort de la cage
+    write(m, 'gronde1', space(layer((0, lowshelf(gargoyle(2, 0.9, -6.0), 200, 5), 0), (0.2, bone_clack(0, 0.3, -3.0), -10)), 'cave', -8), 'voix')
+    write(m, 'gronde2', space(layer((0, lowshelf(gargoyle(1, 0.9, -6.0), 200, 5), 0), (0.3, bone_clack(1, 0.3, -4.0), -10)), 'cave', -8), 'voix')
+    # rugit : le grand cri de l'ossuaire
+    write(m, 'rugit', space(layer((0, lowshelf(gargoyle(2, 1.2, -4.0), 180, 6), 0), (0.0, gc('groan', 196723, 0.6, 1.2, -5.0, 0.02, 0.4), -4),
+                                  (0.3, bone_clack(2, 0.4, -2.0), -8)), 'cave', -7), 'voix')
+    # frappe : les poings de cranes s'abattent
+    write(m, 'frappe', space(layer((0, thud(-4.0, 0.9), 0), (0.0, rock(-3.0, 0.7), -2), (0.0, bone_crunch(0, 0.45, -2.0), -2), (0.02, quake(1.0), -4)),
+                             'cave', -8), 'impact')
+    # onde : les os roulent en anneau
+    write(m, 'onde', layer((0, rubble(-1.0, 0.8), 0), (0.05, bone_clack(0, 0.3, 0.0), -3), (0.2, bone_clack(1, 0.3, 1.0), -4), (0.35, bone_clack(2, 0.3, 2.0), -5)),
+          'impact')
+    # arrache : il s'arrache des os de la cage
+    write(m, 'arrache', layer((0, bone_crunch(1, 0.4, 0.0), 0), (0.1, bone_snap(-1.0, 0.35), -2)), 'attaque')
+    # lance : les os sifflent en l'air
+    write(m, 'lance', layer((0, swipe(-2.0, 0.45), 0), (0.0, bone_clack(1, 0.3, 2.0), -6)), 'attaque')
+    # touche (2) : un os frappe et se brise
+    write(m, 'touche1', layer((0, bone_snap(0.0, 0.35), 0), (0.0, bone_clack(0, 0.25, 1.0), -4)), 'impact')
+    write(m, 'touche2', layer((0, bone_crunch(2, 0.35, 1.0), 0), (0.0, bone_clack(2, 0.25, 2.0), -4)), 'impact')
+    # cage : les cotes surgissent de la dalle et se referment
+    write(m, 'cage', space(layer((0, crack(-1.0, 0.7), -2), (0.0, bone_crunch(0, 0.45, -3.0), 0), (0.08, bone_crunch(1, 0.4, -1.0), -2),
+                                 (0.15, bone_clack(0, 0.3, -2.0), -4), (0.0, rubble(-2.0, 0.6), -8)), 'cave', -8), 'impact')
+    # cri (2) : les os s'entrechoquent sous le coup
+    write(m, 'cri1', layer((0, bone_clack(0, 0.3, -1.0), 0), (0.0, bone_crunch(2, 0.3, -2.0), -4), (0.0, lowshelf(gargoyle(0, 0.4, -4.0), 200, 4), -6)), 'voix')
+    write(m, 'cri2', layer((0, bone_clack(1, 0.3, -2.0), 0), (0.0, bone_snap(-2.0, 0.3), -5), (0.0, lowshelf(gargoyle(1, 0.4, -5.0), 200, 4), -6)), 'voix')
+    # mort : dernier grondement, il s'effondre en un tas d'os qui roulent
+    write(m, 'mort', space(layer((0, lowshelf(gargoyle(2, 1.1, -4.0), 180, 5), 0), (0.9, thud(-4.0, 0.8), -2), (0.9, bone_crunch(0, 0.45, -2.0), -2),
+                                 (1.0, rubble(-1.0, 0.9), -4), (1.0, bone_clack(0, 0.3, -1.0), -4), (1.2, bone_clack(1, 0.3, 0.0), -6),
+                                 (1.4, bone_clack(2, 0.3, 1.0), -8)), 'cave', -8), 'mort')
+    # ambiance (2) : des os cliquettent, l'ame souffle dans la cage
+    write(m, 'ambiance1', space(layer((0, bone_crunch(1, 0.4, -4.0), -2), (0.3, stone_scrape(0.6, -6.0), -6)), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(stone_scrape(0.8, -8.0), 2500), 0), (0.4, bone_crunch(2, 0.35, -3.0), -4)), 'cave', -6), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor, 'sphinxet': sphinxet, 'ushabti': ushabti, 'uraeus': uraeus, 'horakhet': horakhet, 'chantre': chantre, 'gargouillard': gargouillard, 'flagellant': flagellant, 'ossecolosse': ossecolosse}
