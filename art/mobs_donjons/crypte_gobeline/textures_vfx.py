@@ -298,6 +298,131 @@ def crocs():
     im.save(os.path.join(D, 'crocs.png'))
 
 
+# ---------------------------------------------------------------------------------------------- Chandeleur
+CIRE = [(90, 82, 54), (122, 111, 74), (160, 149, 106), (198, 187, 140), (226, 217, 173), (246, 240, 210)]
+FLAMME = [(110, 58, 12), (184, 102, 26), (232, 154, 50), (255, 200, 100), (255, 240, 180)]
+
+
+def griffes():
+    """Lacerations de la griffe (64 x 64, additif) : trois entailles courbes en diagonale, coeur blanc-jaune, bord orange,
+    effilees aux deux bouts."""
+    n = 64
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    v = np.zeros((n, n), np.float32)
+    for k, off in enumerate((-13, 0, 13)):
+        # entaille : arc de parabole le long de la diagonale haut-droite -> bas-gauche
+        u = (x - y) / np.sqrt(2) + off * 0.9            # distance perpendiculaire (decalee)
+        t = (x + y) / np.sqrt(2) / (n * 1.414)          # 0..1 le long
+        curve = 5.5 * (t - 0.5) ** 2 * 4 - 3.5
+        w = 4.4 * np.clip(np.sin(np.clip((t - 0.08) / 0.84, 0, 1) * np.pi), 0, 1) ** 0.8
+        d = np.abs(u - curve)
+        core = np.clip(1 - d / np.maximum(w, 0.01), 0, 1) ** 1.2 * (w > 0.2)
+        halo = np.clip(1 - d / np.maximum(w * 2.6, 0.01), 0, 1) ** 2 * 0.35 * (w > 0.2)
+        v = np.maximum(v, np.maximum(core, halo))
+    out = np.zeros((n, n, 4), np.float32)
+    k = np.clip(v * 4.6, 0, 4).astype(int)
+    out[..., :3] = np.array(FLAMME, np.float32)[k]
+    out[..., 3] = np.clip(v * 1.25, 0, 1) * 255
+    save_add(out, 'griffes.png')
+
+
+def flaque():
+    """Flaque de cire fondue (128 x 128, translucide) : nappe ivoire aux bords festonnes en coulures, plus chaude et
+    luisante au centre, bourrelets et bulles, quelques meches noyees."""
+    n = 128
+    r, a = polar(n)
+    nz = noise(n, 4, 61)
+    nz2 = noise(n, 12, 62, 2)
+    edge = 0.74 + 0.1 * (nz - 0.5) * 2 + 0.07 * np.sin(a * 7 + nz * 4)
+    al = np.clip((edge - r) / 0.05, 0, 1)
+    rim = np.clip(1 - np.abs(edge - 0.04 - r) / 0.05, 0, 1)
+    k = np.clip((nz2 * 2.5 + (1 - r) * 2.2 + rim * 1.5).astype(int), 0, 5)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = np.array(CIRE, np.float32)[k]
+    rnd = np.random.default_rng(63)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    for _ in range(26):                                  # bulles : anneau sombre, reflet clair
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0, 0.62) ** 0.8
+        cx, cy = 63.5 + rr * 64 * np.cos(ang), 63.5 + rr * 64 * np.sin(ang)
+        s = rnd.uniform(1.0, 2.6)
+        d = np.hypot(x - cx, y - cy)
+        out[(d < s) & (d > s - 1), :3] = CIRE[1]
+        out[d < s * 0.4, :3] = CIRE[5]
+    for _ in range(4):                                   # meches noyees
+        ang, rr = rnd.uniform(0, 2 * np.pi), rnd.uniform(0.15, 0.5)
+        cx, cy = 63.5 + rr * 64 * np.cos(ang), 63.5 + rr * 64 * np.sin(ang)
+        for t in range(6):
+            px, py = int(cx + t * np.cos(ang + 1)), int(cy + t * np.sin(ang + 1))
+            if 0 <= px < n and 0 <= py < n:
+                out[py, px, :3] = (26, 20, 16)
+    out[..., 3] = al * 245
+    save(out, 'flaque.png')
+
+
+def lueur_cire():
+    """Chaleur de la flaque (128 x 128, additif) : lueur orangee au centre qui se ramifie en veines vers les bords."""
+    n = 128
+    r, a = polar(n)
+    nz = noise(n, 10, 64, 3)
+    vein = np.clip(1 - np.abs(nz - 0.5) / 0.06, 0, 1) * np.clip(0.75 - r, 0, 1) * 1.4
+    core = np.clip(1 - r / 0.45, 0, 1) ** 1.8
+    v = np.clip(np.maximum(core, vein), 0, 1)
+    out = np.zeros((n, n, 4), np.float32)
+    k = np.clip(v * 4.4, 0, 4).astype(int)
+    out[..., :3] = np.array(FLAMME, np.float32)[k]
+    out[..., 3] = v * 255
+    save_add(out, 'lueur_cire.png')
+
+
+def flammes():
+    """Langues de feu (32 x 64 chacune, additif) : 4 images en bande (128 x 64) pour animer l'anneau d'embrasement et les
+    feux de la flaque ; base large et blanche, pointe fourchue orange qui se tord."""
+    w, h = 32, 64
+    out = np.zeros((h, w * 4, 4), np.float32)
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    for f in range(4):
+        nz = noise(64, 6, 70 + f, 3)[:h, :w]
+        t = 1 - y / (h - 1)                              # 0 en bas, 1 en haut
+        sway = np.sin(t * 5 + f * 1.6) * 3.5 * t + (nz - 0.5) * 6 * t
+        half = 12 * (1 - t) ** 0.7 * (0.75 + 0.5 * nz)
+        d = np.abs(x - 15.5 - sway) / np.maximum(half, 0.5)
+        v = np.clip(1 - d, 0, 1) ** 0.9 * np.clip(t * 6, 0, 1) * np.clip((1 - t) * 1.4 + nz * 0.5, 0, 1)
+        k = np.clip(v * 3.2 + (1 - t) * 1.6, 0, 4).astype(int)
+        out[:, f * w:(f + 1) * w, :3] = np.array(FLAMME, np.float32)[k]
+        out[:, f * w:(f + 1) * w, 3] = np.clip(v * 1.4, 0, 1) * 255
+    save_add(out, 'flammes.png')
+
+
+def fumee():
+    """Fumee de meche (64 x 64, translucide, 4 variantes en bande 256 x 64) : volute grise et filandreuse."""
+    n = 64
+    out = np.zeros((n, n * 4, 4), np.float32)
+    r, a = polar(n)
+    for v in range(4):
+        nz = noise(n, 4, 80 + v)
+        nz2 = noise(n, 10, 90 + v, 2)
+        shape = 0.6 + 0.32 * (nz - 0.5) * 2
+        al = np.clip((shape - r) / 0.3, 0, 1) ** 1.1 * (0.6 + 0.4 * nz2)
+        g = 40 + nz2 * 70
+        out[:, v * n:(v + 1) * n, 0], out[:, v * n:(v + 1) * n, 1], out[:, v * n:(v + 1) * n, 2] = g, g * 0.98, g * 0.92
+        out[:, v * n:(v + 1) * n, 3] = np.clip(al * 300, 0, 240)
+    save(out, 'fumee.png')
+
+
+def goutte_cire():
+    """Boule de cire fondue en vol (32 x 32, translucide) : goutte ivoire luisante, reflet, bord plus sombre."""
+    n = 32
+    r, a = polar(n)
+    al = np.clip((0.9 - r) / 0.1, 0, 1)
+    k = np.clip(((1 - r) * 4.2 + 0.6 * np.cos(a + 2.3) * (1 - r)).astype(int), 0, 5)
+    out = np.zeros((n, n, 4), np.float32)
+    out[..., :3] = np.array(CIRE, np.float32)[k]
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    out[np.hypot(x - 11, y - 10) < 3, :3] = (255, 252, 236)
+    out[..., 3] = al * 255
+    save(out, 'goutte_cire.png')
+
+
 def oeufs():
     mark = [(x, y, SPORE[3]) for x, y in ((6, 6), (9, 6))] + [(x, y, PIERRE[0]) for x, y in ((5, 6), (7, 6), (8, 6), (10, 6))]
     mark += [(x, y, PIERRE[5]) for x, y in ((5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4))]
@@ -306,6 +431,10 @@ def oeufs():
     mark2 = [(x, y, PEAU[2]) for x, y in ((4, 3), (5, 3), (10, 3), (11, 3), (4, 4), (11, 4))] + [(6, 6, (255, 80, 40)), (9, 6, (255, 80, 40))]
     mark2 += [(x, y, (236, 216, 137)) for x, y in ((7, 9), (8, 9), (7, 10), (8, 10))] + [(x, y, OS[5]) for x, y in ((5, 12), (6, 12), (9, 12), (10, 12))]
     oeuf('ratelier', [POIL[0], POIL[1], POIL[2], POIL[3]], [PEAU[1], PEAU[2], ROUGE[3]], mark2)
+    mark3 = [(x, y, (40, 34, 24)) for x, y in ((6, 6), (9, 6))] + [(6, 6, (155, 227, 106)), (9, 6, (155, 227, 106))]
+    mark3 += [(x, y, CIRE[5]) for x, y in ((4, 2), (8, 1), (11, 3))] + [(x, y, FLAMME[3]) for x, y in ((4, 1), (8, 0), (11, 2))]
+    mark3 += [(x, y, CIRE[2]) for x, y in ((6, 10), (6, 11), (9, 10), (9, 11), (9, 12))]
+    oeuf('chandeleur', [CIRE[1], CIRE[3], CIRE[4], CIRE[5]], [(98, 106, 67), (127, 136, 87), FLAMME[2]], mark3)
     oeuf('mousserain', [PIERRE[1], PIERRE[3], PIERRE[4], PIERRE[5]], [MOUSSE[3], MOUSSE[5], ROUGE[4]], mark)
 
 
@@ -320,5 +449,11 @@ if __name__ == '__main__':
     rats()
     trainee()
     crocs()
+    griffes()
+    flaque()
+    lueur_cire()
+    flammes()
+    fumee()
+    goutte_cire()
     oeufs()
     print('textures crypte_vfx ecrites')

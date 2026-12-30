@@ -6,6 +6,9 @@ import com.mmorpg.client.model.donjonmob.DungeonMobModel;
 import com.mmorpg.client.model.donjonmob.DungeonMobRenderer;
 import com.mmorpg.client.model.donjonmob.MobFxStyles;
 import com.mmorpg.client.model.donjonmob.MobHazardRenderer;
+import com.mmorpg.client.model.donjonmob.MobShotRenderer;
+import com.mmorpg.entity.donjonmob.crypte.ChandeleurAnims;
+import com.mmorpg.entity.donjonmob.crypte.ChandeleurEntity;
 import com.mmorpg.entity.donjonmob.crypte.CrypteMobs;
 import com.mmorpg.entity.donjonmob.crypte.MousserainAnims;
 import com.mmorpg.entity.donjonmob.crypte.MousserainEntity;
@@ -25,7 +28,9 @@ import java.util.Random;
 public final class CrypteMobsClient {
     private static final Identifier FISSURE = tex("fissure"), ONDE = tex("onde"), TAPIS = tex("tapis"), LUEUR = tex("lueur_spores"),
             NUAGE = tex("nuage"), VOILE = tex("voile"),
-            RATS = tex("rats"), TRAINEE = tex("trainee"), CROCS = tex("crocs");
+            RATS = tex("rats"), TRAINEE = tex("trainee"), CROCS = tex("crocs"),
+            GRIFFES = tex("griffes"), FLAQUE = tex("flaque"), LUEUR_CIRE = tex("lueur_cire"), FLAMMES = tex("flammes"), FUMEE = tex("fumee"),
+            GOUTTE = tex("goutte_cire");
 
     private CrypteMobsClient() {
     }
@@ -51,11 +56,21 @@ public final class CrypteMobsClient {
         MobFxStyles.hazard(RatelierEntity.STYLE_CROCS, CrypteMobsClient::bite);
         MobFxStyles.hazard(RatelierEntity.STYLE_TRAINEE, CrypteMobsClient::verminTrail);
         MobFxStyles.hazard(RatelierEntity.STYLE_HORDE, CrypteMobsClient::ratHorde);
+        event.registerEntityRenderer(CrypteMobs.CHANDELEUR.get(), c -> new DungeonMobRenderer<>(c,
+                new DungeonMobModel(c.bakeLayer(ChandeleurModel.LAYER), ChandeleurModel.animations(), ChandeleurAnims.LENGTH_TICKS,
+                        DungeonMobModel.Move.WALK, "tete", 0.35F),
+                "chandeleur", ChandeleurAnims.COUNT, 0.7F, ChandeleurEntity.RENDER_SCALE));
+        MobFxStyles.hazard(ChandeleurEntity.STYLE_GRIFFE, CrypteMobsClient::clawSlash);
+        MobFxStyles.shot(ChandeleurEntity.STYLE_JET, CrypteMobsClient::waxBlob);
+        MobFxStyles.hazard(ChandeleurEntity.STYLE_FLAQUE, CrypteMobsClient::waxPool);
+        MobFxStyles.hazard(ChandeleurEntity.STYLE_TENEBRES, CrypteMobsClient::snuffDark);
+        MobFxStyles.hazard(ChandeleurEntity.STYLE_EMBRASE, CrypteMobsClient::fireRing);
     }
 
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MousserainModel.LAYER, MousserainModel::createBodyLayer);
         event.registerLayerDefinition(RatelierModel.LAYER, RatelierModel::createBodyLayer);
+        event.registerLayerDefinition(ChandeleurModel.LAYER, ChandeleurModel::createBodyLayer);
     }
 
     // ------------------------------------------------------------------------------------------ peintres : Mousserain
@@ -278,6 +293,156 @@ public final class CrypteMobsClient {
             float head = Math.min(s.radius, Math.max(0, (t - s.delay) * speed));
             for (float d = 0.8F; d < head; d += 1.4F)
                 FxDraw.ground(b, p, dx * d, 0.02F, dz * d, 1.0F, yaw, FxDraw.colA(0x000000, 0.45F * fadeAll));
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ peintres : Chandeleur
+
+    /** Langue de feu verticale tournee vers la camera (autour de la verticale), image f de la bande de 4. */
+    private static void flame(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float rx, float rz, float x, float y, float z, float w, float h,
+                              int f, int col) {
+        float u0 = (f & 3) * 0.25F, u1 = u0 + 0.25F;
+        FxDraw.quad(b, p, new Vector3f(x - rx * w, y, z - rz * w), new Vector3f(x + rx * w, y, z + rz * w), new Vector3f(x + rx * w, y + h, z + rz * w),
+                new Vector3f(x - rx * w, y + h, z - rz * w), u0, 1, u1, 0, col);
+    }
+
+    /** Vecteur droit de la camera, a plat et norme : {x, z}. */
+    private static float[] camRight(Quaternionf cam) {
+        Vector3f r = cam.transform(new Vector3f(1, 0, 0));
+        float l = Mth.sqrt(r.x * r.x + r.z * r.z);
+        return l < 1e-3 ? new float[]{1, 0} : new float[]{r.x / l, r.z / l};
+    }
+
+    /** Griffe : trois entailles de feu apparaissent d'un trait en diagonale devant lui, s'elargissent et s'eteignent. */
+    private static void clawSlash(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 2.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F);
+        float size = s.radius * (0.75F + 0.3F * open);
+        out.submitCustomGeometry(ps, FxDraw.additive(GRIFFES), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, size, 0.15F, FxDraw.col(0xFFFFFF, fade));
+            FxDraw.billboard(b, p, cam, 0, 0, 0, size * 1.08F, 0.15F, FxDraw.col(CrypteMobs.BRAISE, 0.5F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 0, 0, size * 1.3F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.35F * fade * (1.0F - open * 0.5F))));
+    }
+
+    /** Boule de cire fondue : goutte ivoire qui tourne, halo de chaleur et filet de cire qui coule derriere. */
+    private static void waxBlob(MobShotRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float spin = s.age * 0.4F, wob = 1.0F + 0.08F * Mth.sin(s.age * 1.7F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTE), (p, b) -> FxDraw.billboard(b, p, cam, 0, 0, 0, 0.26F * wob, spin, 0xFFFFFFFF));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 0, 0, 0.55F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.45F));
+            Vector3f prev = new Vector3f();
+            int n = Math.min(s.trail.size(), 9);
+            for (int i = 0; i < n; i++) {
+                Vector3f h = s.trail.get(i);
+                float k0 = 1.0F - i / (float) n, k1 = 1.0F - (i + 1) / (float) n;
+                FxDraw.ribbon(b, p, cam, prev, h, 0.12F * k0, 0.12F * k1, 0, 1, FxDraw.col(CrypteMobs.FLAMME, 0.55F * k0), FxDraw.col(CrypteMobs.FLAMME, 0.55F * k1));
+                prev = h;
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(GOUTTE), (p, b) -> {
+            int n = Math.min(s.trail.size(), 6);
+            for (int i = 1; i < n; i += 2) {
+                Vector3f h = s.trail.get(i);
+                FxDraw.billboard(b, p, cam, h.x, h.y - i * 0.04F, h.z, 0.12F * (1.0F - i / 7.0F), spin + i, FxDraw.colA(0xFFFFFF, 0.9F));
+            }
+        });
+    }
+
+    /**
+     * Flaque de cire : la cire s'etale d'un coup (5 ticks, bourrelet qui deborde puis revient), rougeoie au centre et dans
+     * ses veines, de petites flammes y dansent ; elle fige (palit, s'eteint) avant de disparaitre.
+     */
+    private static void waxPool(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, spread = t < 5 ? FxDraw.ease(t / 5.0F) * 1.1F : t < 8 ? 1.1F - 0.033F * (t - 5) : 1.0F;
+        float fade = Mth.clamp((s.life - t) / 18.0F, 0.0F, 1.0F), r = s.radius * spread, rot = s.seed * 0.9F;
+        float heat = Mth.clamp(1.0F - t / (s.life * 0.8F), 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FLAQUE), (p, b) -> FxDraw.ground(b, p, 0, 0.03F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.96F * fade)));
+        float pulse = 0.75F + 0.25F * Mth.sin(t * 0.35F);
+        out.submitCustomGeometry(ps, FxDraw.additive(LUEUR_CIRE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.045F, 0, r, rot, FxDraw.col(0xFFFFFF, (0.3F + 0.7F * heat) * pulse * fade)));
+        float[] cr = camRight(cam);
+        Random rnd = new Random(s.seed * 29L);
+        out.submitCustomGeometry(ps, FxDraw.additive(FLAMMES), (p, b) -> {
+            for (int i = 0; i < 7; i++) {
+                float ang = rnd.nextFloat() * Mth.TWO_PI, d = (0.15F + rnd.nextFloat() * 0.6F) * r, ph = rnd.nextFloat() * 10;
+                float life = heat * (0.6F + 0.4F * Mth.sin(t * 0.5F + ph));
+                if (life <= 0.05F) continue;
+                float h = (0.35F + 0.25F * rnd.nextFloat()) * life;
+                flame(b, p, cr[0], cr[1], Mth.cos(ang) * d, 0.02F, Mth.sin(ang) * d, h * 0.3F, h, (int) (t * 0.7F + ph), FxDraw.col(0xFFFFFF, 0.9F * fade));
+            }
+        });
+    }
+
+    /**
+     * Extinction : le noir tombe autour de lui. Une nappe d'ombre s'etend au sol, des volutes de fumee noire montent des
+     * meches et tournent lentement autour de lui comme un rideau ; tout se dechire a l'embrasement.
+     */
+    private static void snuffDark(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, in = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F)), outA = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F), a = in * outA;
+        out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.02F, 0, s.radius * (0.5F + 0.5F * in), 0, FxDraw.colA(0x000000, 0.9F * a));
+            FxDraw.ground(b, p, 0, 0.025F, 0, s.radius * 0.6F, 0, FxDraw.colA(0x000000, 0.7F * a));
+        });
+        Random rnd = new Random(s.seed * 31L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(FUMEE), (p, b) -> {
+            for (int i = 0; i < 26; i++) {
+                float ang0 = rnd.nextFloat() * Mth.TWO_PI, rad = 0.6F + rnd.nextFloat() * 2.4F, sp = 0.02F + rnd.nextFloat() * 0.03F;
+                float y0 = rnd.nextFloat() * 2.6F, rise = 0.02F + rnd.nextFloat() * 0.02F, size = 0.7F + rnd.nextFloat() * 0.7F;
+                int v = rnd.nextInt(4);
+                float dl = rnd.nextFloat() * 6.0F, u = Mth.clamp((t - dl) / 6.0F, 0.0F, 1.0F);
+                if (u <= 0) continue;
+                float ang = ang0 + t * sp, rr = rad * (0.4F + 0.6F * FxDraw.ease(u));
+                float y = (y0 + t * rise) % 2.8F + 0.1F;
+                FxDraw.billboardUV(b, p, cam, Mth.cos(ang) * rr, y, Mth.sin(ang) * rr, size, ang * 2, v * 0.25F, 0, v * 0.25F + 0.25F, 1,
+                        FxDraw.colA(0x1A1814, 0.55F * a * u), FxDraw.FULL);
+            }
+        });
+    }
+
+    /**
+     * Embrasement : toutes les flammes reviennent d'un coup ; un anneau de langues de feu deferle au sol jusqu'au rayon (en
+     * {@code delay} ticks), haut a son front, puis retombe en braises et laisse un cercle roussi.
+     */
+    private static void fireRing(MobHazardRenderer.State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float u = Mth.clamp(t / d, 0.0F, 1.0F), r = s.radius * FxDraw.ease(u) + 0.5F;
+        float after = t <= d ? 0.0F : Mth.clamp((t - d) / (s.life - d), 0.0F, 1.0F);
+        float fadeEnd = 1.0F - after;
+        out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.02F, 0, r * 1.05F, 0, FxDraw.colA(0x000000, 0.6F * fadeEnd)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.03F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.85F * fadeEnd));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, 0.9F * (1.0F - after), 36, t * 0.05F, FxDraw.col(CrypteMobs.FLAMME, 0.4F * fadeEnd));
+        });
+        float flash = Mth.clamp(1.0F - t / 6.0F, 0.0F, 1.0F);
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.billboard(b, p, cam, 0, 1.9F, 0, 1.8F, 0, FxDraw.col(CrypteMobs.FLAMME, 0.9F * flash));
+            FxDraw.ground(b, p, 0, 0.06F, 0, 3.5F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.6F * flash));
+        });
+        float[] cr = camRight(cam);
+        Random rnd = new Random(s.seed * 37L);
+        out.submitCustomGeometry(ps, FxDraw.additive(FLAMMES), (p, b) -> {
+            int n = 64;
+            for (int row = 0; row < 2; row++) {
+                for (int i = 0; i < n; i++) {
+                    float ang = Mth.TWO_PI * (i + rnd.nextFloat() * 0.7F) / n, ph = rnd.nextFloat() * 8, jit = (rnd.nextFloat() - 0.5F) * 0.35F;
+                    float tall = row == 0 ? 1.2F + 0.9F * rnd.nextFloat() : 0.6F + 0.5F * rnd.nextFloat();
+                    float h = tall * (t <= d ? 0.6F + 0.4F * u : 1.0F - after) * (0.85F + 0.15F * Mth.sin(t * 0.9F + ph));
+                    if (h <= 0.05F) continue;
+                    float rr = r + jit - row * 0.55F;
+                    flame(b, p, cr[0], cr[1], Mth.cos(ang) * rr, -0.05F, Mth.sin(ang) * rr, h * 0.45F, h, (int) (t * 0.8F + ph),
+                            FxDraw.col(0xFFFFFF, (row == 0 ? 0.95F : 0.7F) * fadeEnd));
+                }
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            for (int i = 0; i < 24; i++) {                                                // braises qui montent du front
+                float ang = rnd.nextFloat() * Mth.TWO_PI, ph = rnd.nextFloat() * 20, sp = 0.05F + rnd.nextFloat() * 0.05F;
+                float y = ((t + ph) * sp) % 1.8F, rr = r - 0.2F + rnd.nextFloat() * 0.4F;
+                FxDraw.billboard(b, p, cam, Mth.cos(ang) * rr, y + 0.2F, Mth.sin(ang) * rr, 0.06F, 0, FxDraw.col(CrypteMobs.FLAMME, 0.9F * fadeEnd * (1 - y / 1.8F)));
+            }
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.15F, 0, FxDraw.col(CrypteMobs.BRAISE, 0.18F * fadeEnd));
         });
     }
 }

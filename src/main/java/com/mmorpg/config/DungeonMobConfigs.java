@@ -84,5 +84,9 @@ public final class DungeonMobConfigs {
         MobConfig rat = mob(m, "ratelier", "Ratelier", 10, Role.RAPIDE, 0.32);
         drop(rat, "os_maudit", 0.35, 1, 2);
         drop(rat, "piece_or", 0.8, 1, 5);
+
+        MobConfig cha = mob(m, "chandeleur", "Chandeleur", 10, Role.LANCEUR, 0.25);
+        drop(cha, "os_maudit", 0.3, 1, 2);
+        drop(cha, "piece_or", 0.85, 2, 6);
     }
 }

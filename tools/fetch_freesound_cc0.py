@@ -204,6 +204,14 @@ QUERIES = {
     'mdj_crypte_rat': ('rat squeak', 6, 6), 'mdj_crypte_rat_hiss': ('animal hiss', 5, 6), 'mdj_crypte_rats': ('rats', 6, 12),
     'mdj_crypte_scurry': ('scurry', 5, 8), 'mdj_crypte_claws': ('claws scratching', 5, 8), 'mdj_crypte_gnaw': ('gnawing', 5, 10),
     'mdj_crypte_sniff': ('sniffing', 5, 6), 'mdj_crypte_crunch': ('bone crunch', 5, 5),
+    # Crypte Gobeline : Chandeleur (goule de cire)
+    'mdj_crypte_snuff': ('candle blow out', 4, 6), 'mdj_crypte_blow': ('blowing out', 4, 6),
+    'mdj_crypte_ignite': ('fire ignite', 5, 6), 'mdj_crypte_fireburst': ('fire whoosh', 5, 6),
+    'mdj_crypte_sizzle': ('sizzle', 6, 6), 'mdj_crypte_crackle': ('candle burning', 8, 6),
+    'mdj_crypte_glop': ('goo splat', 4, 6), 'mdj_crypte_ghoul': ('zombie groan', 6, 6),
+    'mdj_crypte_moan': ('ghost moan', 8, 6), 'mdj_crypte_shriek': ('creature scream', 4, 6),
+    'mdj_crypte_tear': ('flesh tear', 4, 6), 'mdj_crypte_swipe': ('swish', 5, 3),
+    'mdj_crypte_fry': ('frying', 6, 8), 'mdj_crypte_hotoil': ('hot oil', 5, 8),
 }
 
 

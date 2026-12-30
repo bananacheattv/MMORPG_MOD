@@ -13,6 +13,8 @@ import static com.mmorpg.entity.donjonmob.DungeonMobRegistry.sound;
 public final class CrypteMobs {
     /** Couleurs de la crypte : mousse, spores (vif, pale), pierre, toile rouge des gobelins, cire des bougies. */
     public static final int MOUSSE = 0x57882E, SPORE = 0x9BE36A, PALE = 0xC8FF9A, PIERRE = 0x62645B, ROUGE = 0xA33A2A, CIRE = 0xE2D9AD;
+    /** Flammes des cierges : coeur, bord. */
+    public static final int FLAMME = 0xFFC864, BRAISE = 0xE89A32;
 
     // ---------------------------------------------------------------------------------------------- Mousserain
     public static final DeferredHolder<EntityType<?>, EntityType<MousserainEntity>> MOUSSERAIN = mob("mousserain", MousserainEntity::new, 1.2F, 2.4F,
@@ -60,6 +62,28 @@ public final class CrypteMobs {
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_HURT = sound("ratelier.cri");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_DEATH = sound("ratelier.mort");
     public static final DeferredHolder<SoundEvent, SoundEvent> SND_RAT_AMBIENT = sound("ratelier.ambiance");
+
+    // ---------------------------------------------------------------------------------------------- Chandeleur
+    public static final DeferredHolder<EntityType<?>, EntityType<ChandeleurEntity>> CHANDELEUR = mob("chandeleur", ChandeleurEntity::new, 1.1F, 2.1F,
+            () -> RpgMonster.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 80)
+                    .add(Attributes.MOVEMENT_SPEED, 0.24)
+                    .add(Attributes.ARMOR, 4)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
+                    .add(Attributes.FOLLOW_RANGE, 26)
+                    .add(Attributes.STEP_HEIGHT, 1.0)
+                    .build());
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_STEP = sound("chandeleur.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_CLAW = sound("chandeleur.griffe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_SCOOP = sound("chandeleur.puise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_THROW = sound("chandeleur.jet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_SIZZLE = sound("chandeleur.flaque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_SNUFF = sound("chandeleur.souffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_ROAR = sound("chandeleur.embrase");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_MOAN = sound("chandeleur.gemit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_HURT = sound("chandeleur.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_DEATH = sound("chandeleur.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_CHA_AMBIENT = sound("chandeleur.ambiance");
 
     private CrypteMobs() {
     }

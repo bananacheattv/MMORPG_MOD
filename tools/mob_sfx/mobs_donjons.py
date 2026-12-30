@@ -647,5 +647,102 @@ def ratelier(rng):
     write(m, 'ambiance1', layer((0, sniff(0.0, 1.0, -1.0), 0), (0.6, rat(4, -1.2), -8)), 'ambiance')
     write(m, 'ambiance2', layer((0, nibble(0.0, 1.2, -1.0), 0), (0.3, sniff(0.0, 0.6, -1.0, 416863), -6)), 'ambiance')
 
+
+# ------------------------------------------------------------------------------------------------ Chandeleur (goule de cire)
+def snuff(i=0, d=1.0, st=0.0):
+    sid, t = ((656818, 0.0), (242867, 0.15), (406648, 0.1))[i]
+    return T('mdj_crypte_snuff', sid, t, d, st, 0.005, 0.3)                 # vraie bougie qu'on souffle
+
+
+def fire_burst(i=0, d=1.6, st=0.0):
+    sid, t = ((260555, 0.0), (244926, 0.2), (530355, 0.0))[i]
+    return T('mdj_crypte_fireburst', sid, t, d, st, 0.004, 0.5)              # vrai feu qui s'embrase d'un coup
+
+
+def ignite(st=0.0, d=0.6):
+    return T('mdj_crypte_ignite', 398448, 0.0, d, st, 0.002, 0.25)          # vraie allumette qui prend
+
+
+def fry(i=0, t=0.6, d=1.2, st=0.0):
+    return T('mdj_crypte_fry', (620441, 460306)[i], t, d, st, 0.06, 0.35)   # vraie graisse qui frit
+
+
+def hot_oil(t=0.0, d=1.0, st=0.0):
+    return T('mdj_crypte_hotoil', 540080, t, d, st, 0.01, 0.3)              # vraie poele brulante
+
+
+def glop(i=0, t=0.0, d=0.6, st=0.0):
+    return T('mdj_crypte_glop', (221089, 433840)[i], t, d, st, 0.003, 0.2)  # vraie pate epaisse qui gicle
+
+
+def ghoul(i=0, d=1.0, st=0.0, t=None):
+    sid, t0 = ((754438, 0.1), (754441, 0.08), (594010, 0.0), (463721, 0.6))[i]
+    return T('mdj_crypte_ghoul', sid, t0 if t is None else t, d, st, 0.01, 0.3)   # vrai rale de goule
+
+
+def moan(i=0, d=2.0, st=0.0, t=0.0):
+    return T('mdj_crypte_moan', (319186, 329519, 204966)[i], t, d, st, 0.05, 0.5)  # vraie plainte d'outre-tombe
+
+
+def shriek(i=0, d=0.8, st=0.0):
+    sid, t = ((751817, 0.0), (320247, 0.15), (556273, 0.1))[i]
+    return T('mdj_crypte_shriek', sid, t, d, st, 0.005, 0.3)                # vrai hurlement
+
+
+def tear(st=0.0, d=0.5, sid=30931, t=0.0):
+    return T('mdj_crypte_tear', sid, t, d, st, 0.002, 0.15)                 # vraie chair dechiree
+
+
+def swipe(st=0.0, d=0.5):
+    return T('mdj_crypte_swipe', 886416, 0.0, d, st, 0.002, 0.2)            # vrai geste qui fend l'air
+
+
+def crackle(i=0, t=0.0, d=2.4, st=0.0):
+    return T('mdj_crypte_crackle', (469966, 437547)[i], t, d, st, 0.2, 0.6)  # vraies flammes qui crepitent
+
+
+def chandeleur(rng):
+    m = 'chandeleur'
+    # pas (4) : pied de cire qui colle et se decolle de la dalle, os qui touche la pierre dessous
+    for v in range(4):
+        x = layer((0, lp(squelch(-3.0 - v * 0.5, 0.32, (734836, 649982, 536765, 840618)[v]), 4200), 0), (0.01, lp(step(2 + v, -3.0), 2400), -9))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # griffe (2) : le bras fend l'air, la cire brulante dechire, une langue de feu
+    write(m, 'griffe1', layer((0, swipe(-1.0), 0), (0.08, tear(-1.0), -3), (0.06, fire_burst(2, 0.5, 0.0), -9)), 'attaque')
+    write(m, 'griffe2', layer((0, low_swoosh(1.0, 0.5), -1), (0.1, tear(-2.0, 0.6, 762900, 0.05), -4), (0.08, fire_burst(2, 0.5, -1.0), -10)), 'attaque')
+
+    # puise : la main s'enfonce dans la poitrine de cire, ca colle et ca grésille
+    write(m, 'puise1', layer((0, glop(0, 0.0, 0.8, -2.0), 0), (0.15, hot_oil(0.0, 0.7, -1.0), -8)), 'attaque')
+
+    # jet : le bras jette la poignee, elle part en filant et en fumant
+    write(m, 'jet1', layer((0, swoosh(-1.0, 0.7), 0), (0.02, glop(1, 0.0, 0.4, -1.0), -4), (0.05, fire_burst(2, 0.6, 1.0), -10)), 'attaque')
+
+    # flaque (2) : la cire s'ecrase et frit au sol
+    write(m, 'flaque1', layer((0, glop(1, 0.38, 0.4, -2.0), 0), (0.03, fry(0, 0.6, 1.3, 0.0), -2)), 'attaque')
+    write(m, 'flaque2', layer((0, fry(1, 1.0, 1.4, 0.0), 0), (0.0, hot_oil(1.1, 0.8, -1.0), -6)), 'attaque')
+
+    # souffle : il souffle toutes ses bougies, les meches fument
+    write(m, 'souffle1', layer((0, snuff(0, 1.1, -2.0), 0), (0.1, snuff(1, 0.6, -1.0), -3), (0.35, moan(2, 1.0, -3.0), -14)), 'attaque')
+
+    # embrase : tout se rallume d'un coup, un souffle de feu deferle, il rugit
+    write(m, 'embrase1', layer((0, fire_burst(0, 2.0, -1.0), 0), (0.0, ignite(-2.0), -4), (0.15, ghoul(2, 1.4, -2.0), -6)), 'attaque')
+
+    # gemit (2) : rale de goule, plainte qui traine
+    write(m, 'gemit1', layer((0, ghoul(0, 1.0, -2.0), 0)), 'voix')
+    write(m, 'gemit2', layer((0, moan(0, 2.0, -1.5), 0), (0.2, crackle(0, 0.8, 1.2, 0.0), -14)), 'voix')
+
+    # cri (2) : hurlement rauque, la cire craque
+    write(m, 'cri1', layer((0, shriek(0, 0.8, -2.0), 0), (0.0, glop(0, 0.4, 0.3, -2.0), -8)), 'voix')
+    write(m, 'cri2', layer((0, ghoul(1, 0.8, -1.5), 0), (0.02, tear(-3.0, 0.4), -9)), 'voix')
+
+    # mort : longue plainte qui retombe pendant qu'il fond et frit, les flammes s'eteignent
+    x = layer((0, glide(moan(1, 2.6, -1.5), 1.0, 0.85), 0), (0.6, fry(1, 1.0, 2.2, -1.0), -4), (1.6, snuff(2, 0.8, -2.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : les cierges crepitent, la cire goutte ; une plainte lointaine
+    write(m, 'ambiance1', layer((0, crackle(0, 0.0, 2.6, 0.0), 0), (0.4, drips(2.3, 2.0, 0.0), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, crackle(1, 1.6, 2.2, -1.0), 0), (0.5, moan(2, 1.6, -3.0, 0.2), -13)), 'ambiance')
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
-        'mousserain': mousserain, 'ratelier': ratelier}
+        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur}

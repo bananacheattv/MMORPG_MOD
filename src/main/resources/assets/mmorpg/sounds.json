@@ -6264,5 +6264,117 @@
         "name": "mmorpg:ratelier/ambiance2"
       }
     ]
+  },
+  "chandeleur.pas": {
+    "subtitle": "subtitles.mmorpg.chandeleur.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/pas1"
+      },
+      {
+        "name": "mmorpg:chandeleur/pas2"
+      },
+      {
+        "name": "mmorpg:chandeleur/pas3"
+      },
+      {
+        "name": "mmorpg:chandeleur/pas4"
+      }
+    ]
+  },
+  "chandeleur.griffe": {
+    "subtitle": "subtitles.mmorpg.chandeleur.griffe",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/griffe1"
+      },
+      {
+        "name": "mmorpg:chandeleur/griffe2"
+      }
+    ]
+  },
+  "chandeleur.puise": {
+    "subtitle": "subtitles.mmorpg.chandeleur.puise",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/puise"
+      }
+    ]
+  },
+  "chandeleur.jet": {
+    "subtitle": "subtitles.mmorpg.chandeleur.jet",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/jet"
+      }
+    ]
+  },
+  "chandeleur.flaque": {
+    "subtitle": "subtitles.mmorpg.chandeleur.flaque",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/flaque1"
+      },
+      {
+        "name": "mmorpg:chandeleur/flaque2"
+      }
+    ]
+  },
+  "chandeleur.souffle": {
+    "subtitle": "subtitles.mmorpg.chandeleur.souffle",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/souffle"
+      }
+    ]
+  },
+  "chandeleur.embrase": {
+    "subtitle": "subtitles.mmorpg.chandeleur.embrase",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/embrase"
+      }
+    ]
+  },
+  "chandeleur.gemit": {
+    "subtitle": "subtitles.mmorpg.chandeleur.gemit",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/gemit1"
+      },
+      {
+        "name": "mmorpg:chandeleur/gemit2"
+      }
+    ]
+  },
+  "chandeleur.cri": {
+    "subtitle": "subtitles.mmorpg.chandeleur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/cri1"
+      },
+      {
+        "name": "mmorpg:chandeleur/cri2"
+      }
+    ]
+  },
+  "chandeleur.mort": {
+    "subtitle": "subtitles.mmorpg.chandeleur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/mort"
+      }
+    ]
+  },
+  "chandeleur.ambiance": {
+    "subtitle": "subtitles.mmorpg.chandeleur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:chandeleur/ambiance1"
+      },
+      {
+        "name": "mmorpg:chandeleur/ambiance2"
+      }
+    ]
   }
 }

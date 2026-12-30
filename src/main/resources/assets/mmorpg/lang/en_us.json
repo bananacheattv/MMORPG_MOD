@@ -1681,5 +1681,18 @@
   "subtitles.mmorpg.ratelier.chaine": "A chain rattles",
   "subtitles.mmorpg.ratelier.cri": "Bonegnaw yelps",
   "subtitles.mmorpg.ratelier.mort": "Bonegnaw dies",
-  "subtitles.mmorpg.ratelier.ambiance": "Bonegnaw sniffs and gnaws"
+  "subtitles.mmorpg.ratelier.ambiance": "Bonegnaw sniffs and gnaws",
+  "entity.mmorpg.chandeleur": "Waxghoul",
+  "item.mmorpg.chandeleur_spawn_egg": "Waxghoul Spawn Egg",
+  "subtitles.mmorpg.chandeleur.pas": "Waxy footsteps squelch",
+  "subtitles.mmorpg.chandeleur.griffe": "Waxghoul slashes",
+  "subtitles.mmorpg.chandeleur.puise": "Waxghoul scoops its wax",
+  "subtitles.mmorpg.chandeleur.jet": "Molten wax is flung",
+  "subtitles.mmorpg.chandeleur.flaque": "Hot wax sizzles",
+  "subtitles.mmorpg.chandeleur.souffle": "All flames go out",
+  "subtitles.mmorpg.chandeleur.embrase": "Flames roar back",
+  "subtitles.mmorpg.chandeleur.gemit": "Waxghoul moans",
+  "subtitles.mmorpg.chandeleur.cri": "Waxghoul shrieks",
+  "subtitles.mmorpg.chandeleur.mort": "Waxghoul melts",
+  "subtitles.mmorpg.chandeleur.ambiance": "Wax crackles and drips"
 }

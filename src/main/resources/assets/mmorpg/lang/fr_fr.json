@@ -1681,5 +1681,18 @@
   "subtitles.mmorpg.ratelier.chaine": "Une chaîne cliquette",
   "subtitles.mmorpg.ratelier.cri": "Le Ratelier glapit",
   "subtitles.mmorpg.ratelier.mort": "Le Ratelier meurt",
-  "subtitles.mmorpg.ratelier.ambiance": "Le Ratelier renifle et ronge"
+  "subtitles.mmorpg.ratelier.ambiance": "Le Ratelier renifle et ronge",
+  "entity.mmorpg.chandeleur": "Chandeleur",
+  "item.mmorpg.chandeleur_spawn_egg": "Œuf d'apparition de Chandeleur",
+  "subtitles.mmorpg.chandeleur.pas": "Des pas de cire collent au sol",
+  "subtitles.mmorpg.chandeleur.griffe": "La Chandeleur lacère",
+  "subtitles.mmorpg.chandeleur.puise": "La Chandeleur puise dans sa cire",
+  "subtitles.mmorpg.chandeleur.jet": "Un jet de cire fondue",
+  "subtitles.mmorpg.chandeleur.flaque": "La cire brûlante grésille",
+  "subtitles.mmorpg.chandeleur.souffle": "Toutes les flammes s’éteignent",
+  "subtitles.mmorpg.chandeleur.embrase": "Les flammes se rallument d’un coup",
+  "subtitles.mmorpg.chandeleur.gemit": "La Chandeleur gémit",
+  "subtitles.mmorpg.chandeleur.cri": "La Chandeleur hurle",
+  "subtitles.mmorpg.chandeleur.mort": "La Chandeleur fond",
+  "subtitles.mmorpg.chandeleur.ambiance": "La cire crépite et goutte"
 }

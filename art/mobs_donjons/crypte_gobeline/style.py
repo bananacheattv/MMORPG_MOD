@@ -208,3 +208,52 @@ QUEUE = Mat(P_PEAU_RAT, level=0.5, noise=0.15, scale=1.0, grad=0.25, up=0.15, de
 DENT = Mat(P_DENT, level=0.65, noise=0.15, scale=1.0, grad=0.35, up=0.2)
 GRIFFE = Mat(P_OS, level=0.35, noise=0.1, grad=0.3)
 CUIR = Mat(P_BOIS, level=0.42, noise=0.25, scale=(1, 3), grad=0.3, up=0.15, rim=0.18, decos=[scratches(2, P_BOIS[0])])
+
+# ------------------------------------------------------------------------------------------------ Chandeleur (goule de cire)
+P_CIRE_V = pal('#2e3320', '#474d30', '#626a43', '#7f8857', '#9ea56e', '#bcc189', '#d8dbaa')        # cire verdatre des cierges gobelins
+P_MECHE = pal('#0a0807', '#1a1410', '#2b221a')
+
+
+def drips_of(P):
+    """Cire fondue : coulures qui descendent du bord haut des flancs (plus claires au bout, une goutte), dessus lisse et
+    luisant ; quelques trous sombres ou la cire s'est creusee."""
+    def drips(f):
+        r = f.rng
+        if f.name == 'up':
+            for _ in range(max(1, f.w * f.h // 10)):
+                f.px(r.randrange(f.w), r.randrange(f.h), P[-1])
+            return
+        if not f.side:
+            return
+        for x in range(f.w):
+            if r.random() < 0.45:
+                n = r.randint(1, max(2, f.h * 2 // 3))
+                for y in range(min(n, f.h)):
+                    f.px(x, y, P[-2 if y < n - 1 else -1])
+                if n < f.h and r.random() < 0.5:
+                    f.px(x, n, P[-3])
+            elif r.random() < 0.035 and f.h > 2:
+                y = r.randrange(1, f.h)
+                f.px(x, y, P_CREUX[2])
+                if y + 1 < f.h:
+                    f.px(x, y + 1, P[1])
+    return drips
+
+
+drips = drips_of(P_CIRE_V)
+
+
+def flame_core(f):
+    """Flamme de bougie : coeur blanc-jaune, bord orange, pointe claire."""
+    for y in range(f.h):
+        for x in range(f.w):
+            k = 4 if (0 < x < f.w - 1 and y > f.h // 3) or f.w <= 1 else 3 if y > 0 else 2
+            f.px(x, y, P_FLAMME[k], glow=True)
+
+
+CIRE = Mat(P_CIRE, level=0.5, noise=0.2, scale=2.0, grad=0.35, up=0.25, down=-0.35, rim=0.1, decos=[drips_of(P_CIRE)])        # cire ivoire
+CIRE_SOMBRE = Mat(P_CIRE_V, level=0.42, noise=0.22, scale=2.0, grad=0.35, up=0.2, down=-0.35, rim=0.1, decos=[drips])  # cire verdie
+CIERGE = Mat(P_CIRE_V, level=0.72, noise=0.1, scale=1.5, grad=0.35, up=0.15, rim=0.08, decos=[drips])                 # cierge gobelin
+CIERGE_IVOIRE = Mat(P_CIRE, level=0.74, noise=0.1, scale=1.5, grad=0.35, up=0.15, rim=0.08, decos=[drips_of(P_CIRE)])
+MECHE = Mat(P_MECHE, level=0.5, noise=0.1, grad=0.2)
+FLAMME = Mat(P_FLAMME, level=0.7, noise=0.1, grad=0.2, glow=True, decos=[flame_core])
