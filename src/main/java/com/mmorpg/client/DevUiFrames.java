@@ -130,7 +130,7 @@ final class DevUiFrames {
         });
         add("achievements_titres", () -> { AchievementsScreen.previewTitles(true); return new AchievementsScreen(); });
         add("skills", SkillsScreen::new);
-        add("quests", QuestLogScreen::new);
+        add("quests", () -> { ClientData.quests = sampleQuests(); return new QuestLogScreen(); });
         add("party", () -> { ClientData.party = new CompoundTag(); return new PartyScreen(); });
         add("party_groupe", () -> {
             var t = new CompoundTag();
@@ -294,6 +294,16 @@ final class DevUiFrames {
             data.putInt("bracket", 2);
             return new ArenaScreen(data);
         });
+        add("arena_file", () -> {
+            var data = new CompoundTag();
+            data.putInt("bracket", 1);
+            data.putBoolean("queued", true);
+            data.putString("queueKind", "FEU");
+            data.putInt("FEU", 7);
+            data.putInt("DUNES", 2);
+            data.putString("status", "Inscrit à l'Arène de feu : 7 / 10 joueurs, départ dès que c'est complet.");
+            return new ArenaScreen(data);
+        });
         add("guild", () -> {
             var guild = new com.mmorpg.guild.GuildStore.Guild();
             guild.name = "Les Veilleurs d’Aeloria";
@@ -338,6 +348,49 @@ final class DevUiFrames {
             var reqs = new net.minecraft.nbt.ListTag(); var r = new CompoundTag(); r.putString("id", java.util.UUID.randomUUID().toString()); r.putString("name", "Thorn"); reqs.add(r); data.put("requests", reqs);
             return new FriendsScreen(data);
         });
+    }
+
+    /** Quetes de vitrine : une de chaque categorie, objectifs a moitie faits, une a rendre. */
+    static net.minecraft.nbt.ListTag sampleQuests() {
+        var list = new net.minecraft.nbt.ListTag();
+        Object[][] qs = {
+                {"principale", "La Flamme d'Aeloria", 12, true, false, "Flammèche vous a confié une mission : rallumer les trois brasiers du Val d'Ambre avant que la brume ne recouvre le village.", new Object[][]{{"action", "Rallumer un brasier", 3, 2}, {"kill", "*", 10, 10}, {"talk", "Parler à l'Ancien Maelis", 1, 0}}, 2400L, 750L, new String[]{"mmorpg:verdite", "minecraft:golden_apple"}},
+                {"secondaire", "Des peaux pour l'hiver", 8, false, true, "Le tanneur Orvald manque de peaux pour habiller les gardes du rempart nord.", new Object[][]{{"collect", "minecraft:leather", 12, 12}}, 800L, 220L, new String[]{"minecraft:leather_chestplate"}},
+                {"reputation", "Serment des Gardiens", 20, false, false, "Prouvez votre valeur à l'Ordre des Gardiens en nettoyant les ruines de Kael-Dor.", new Object[][]{{"kill", "*", 25, 9}, {"visit", "Ruines de Kael-Dor", 1, 1}}, 3600L, 1200L, new String[]{}},
+                {"journaliere", "Contrat du jour : minerai", 5, false, false, "La guilde des mineurs paie bien pour du minerai frais.", new Object[][]{{"collect", "minecraft:iron_ore", 20, 6}}, 500L, 150L, new String[]{"minecraft:iron_pickaxe"}},
+        };
+        for (int i = 0; i < qs.length; i++) {
+            Object[] q = qs[i];
+            var t = new CompoundTag();
+            t.putString("id", "vitrine:" + i);
+            t.putString("qkind", (String) q[0]);
+            t.putString("name", (String) q[1]);
+            t.putInt("minLevel", (Integer) q[2]);
+            t.putBoolean("tracked", (Boolean) q[3]);
+            t.putBoolean("completable", (Boolean) q[4]);
+            t.putBoolean("active", true);
+            t.putString("desc", (String) q[5]);
+            t.putString("giver", i == 1 ? "Orvald le tanneur" : "");
+            var objs = new net.minecraft.nbt.ListTag();
+            for (Object[] o : (Object[][]) q[6]) {
+                var ot = new CompoundTag();
+                ot.putString("type", (String) o[0]);
+                if (o[0].equals("talk") || o[0].equals("action")) ot.putString("label", (String) o[1]); else ot.putString("target", (String) o[1]);
+                ot.putInt("count", (Integer) o[2]);
+                ot.putInt("progress", (Integer) o[3]);
+                objs.add(ot);
+            }
+            t.put("objectives", objs);
+            var rw = new CompoundTag();
+            rw.putLong("xp", (Long) q[7]);
+            rw.putLong("gold", (Long) q[8]);
+            var items = new net.minecraft.nbt.ListTag();
+            for (String it : (String[]) q[9]) { var e = new CompoundTag(); e.putString("item", it); e.putInt("count", it.contains("verdite") ? 3 : 1); items.add(e); }
+            rw.put("items", items);
+            t.put("rewards", rw);
+            list.add(t);
+        }
+        return list;
     }
 
     private static CompoundTag auctionData() {
