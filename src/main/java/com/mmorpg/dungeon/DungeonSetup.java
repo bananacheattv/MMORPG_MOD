@@ -70,7 +70,7 @@ public final class DungeonSetup {
             case "save" -> {
                 String status;
                 try {
-                    int n = DungeonTemplate.capture((ServerLevel) p.level(), new net.minecraft.core.BlockPos(slot.x, slot.y - 1, slot.z), t);
+                    int n = DungeonTemplate.capture((ServerLevel) p.level(), slot.origin(), t);
                     int stale = markStale(p.level().getServer(), t);
                     status = "Modèle enregistré (" + n + " coffres/générateurs). Appliqué aux prochains exemplaires (" + stale + " à reconstruire).";
                 } catch (Exception e) {

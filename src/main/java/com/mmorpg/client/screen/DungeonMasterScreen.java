@@ -24,6 +24,9 @@ public class DungeonMasterScreen extends MmoScreen {
     private final int playerLevel;
     private final List<CompoundTag> dungeons = new ArrayList<>();
     private String selected = "";
+    /** Premier donjon visible (molette). */
+    private int scroll;
+    private int visible = 1;
 
     public DungeonMasterScreen(CompoundTag data) {
         super("Maître des donjons");
@@ -32,7 +35,18 @@ public class DungeonMasterScreen extends MmoScreen {
         this.playerLevel = data.getIntOr("playerLevel", 1);
         ListTag list = data.getListOrEmpty("dungeons");
         for (int i = 0; i < list.size(); i++) dungeons.add(list.getCompoundOrEmpty(i));
-        if (!dungeons.isEmpty()) selected = dungeons.get(0).getStringOr("id", "");
+        // on propose d'abord le donjon le plus haut que le joueur peut tenter
+        dungeons.sort(java.util.Comparator.comparingInt(d -> d.getIntOr("level", 1)));
+        for (int i = 0; i < dungeons.size(); i++) if (i == 0 || playerLevel >= dungeons.get(i).getIntOr("level", 1)) {
+            selected = dungeons.get(i).getStringOr("id", "");
+            scroll = Math.max(0, i - 3);
+        }
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        scroll = Math.clamp(scroll - (int) Math.signum(sy), 0, Math.max(0, dungeons.size() - visible));
+        return true;
     }
 
     @Override
@@ -44,10 +58,12 @@ public class DungeonMasterScreen extends MmoScreen {
         int y0 = top + 32;
         int lw = 160;
         int rowH = 24;
-        for (int i = 0; i < dungeons.size(); i++) {
+        visible = Math.max(1, (ph - 40) / rowH);
+        scroll = Math.clamp(scroll, 0, Math.max(0, dungeons.size() - visible));
+        for (int i = scroll; i < Math.min(dungeons.size(), scroll + visible); i++) {
             CompoundTag d = dungeons.get(i);
             String id = d.getStringOr("id", "");
-            int ry = y0 + i * rowH;
+            int ry = y0 + (i - scroll) * rowH;
             int color = 0xFF000000 | d.getIntOr("color", 0xFFC868);
             Ui.frame(g, x0, ry, lw, rowH - 2, color, id.equals(selected) || hovered(x0, ry, lw, rowH - 2));
             g.text(font, font.plainSubstrByWidth(d.getStringOr("label", "?"), lw - 38), x0 + 6, ry + 4, Ui.TEXT, false);
@@ -55,6 +71,12 @@ public class DungeonMasterScreen extends MmoScreen {
             String lv = "niv. " + d.getIntOr("level", 1);
             g.text(font, lv, x0 + 6, ry + 13, ok ? Ui.GREEN : 0xFFB05050, false);
             click(x0, ry, lw, rowH - 2, () -> selected = id);
+        }
+        if (dungeons.size() > visible) {
+            int track = visible * rowH - 2, bar = Math.max(12, track * visible / dungeons.size());
+            g.fill(x0 + lw + 2, y0, x0 + lw + 5, y0 + track, Ui.BAR);
+            int by = y0 + (track - bar) * scroll / (dungeons.size() - visible);
+            g.fill(x0 + lw + 2, by, x0 + lw + 5, by + bar, 0xFF000000 | Ui.GOLD);
         }
         int dx = x0 + lw + 8;
         int dw = left + pw - 8 - dx;

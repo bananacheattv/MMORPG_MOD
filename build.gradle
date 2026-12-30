@@ -87,6 +87,7 @@ neoForge {
             if (project.hasProperty('sharedChecks')) systemProperty 'mmorpg.checkShared', 'true'
             if (project.hasProperty('securityChecks')) systemProperty 'mmorpg.checkSecurity', 'true'
             if (project.hasProperty('networkChecks')) systemProperty 'mmorpg.checkNetwork', 'true'
+            if (project.hasProperty('donjonChecks')) systemProperty 'mmorpg.checkDonjons', project.property('donjonChecks').toString() ?: 'tous'
             if (project.hasProperty('openworldPortalChecks')) systemProperty 'mmorpg.checkOpenworldPortal', 'true'
             if (project.hasProperty('tutorialChecks')) systemProperty 'mmorpg.checkTutorial', 'true'
             if (project.hasProperty('worldNpcChecks')) systemProperty 'mmorpg.checkWorldNpcs', 'true'

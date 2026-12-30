@@ -36,11 +36,15 @@ public final class ClientEvents {
         // effets de potion vanilla masques (HUD) ; les effets restent actifs
         event.replaceLayer(VanillaGuiLayers.EFFECTS, (g, delta) -> {
         });
+        // titres et message d'action vanilla : redessines dans le style des cartons du mod
+        event.replaceLayer(VanillaGuiLayers.TITLE, com.mmorpg.client.hud.ScreenTexts::title);
+        event.replaceLayer(VanillaGuiLayers.OVERLAY_MESSAGE, com.mmorpg.client.hud.ScreenTexts::overlay);
         event.replaceLayer(VanillaGuiLayers.TAB_LIST, com.mmorpg.client.hud.PlayerListHud::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, MMORPG.id("hud"), MmoHud::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, FishFightClient.LAYER, FishFightClient::render);
         event.registerAboveAll(com.mmorpg.client.MascotDialogClient.LAYER, com.mmorpg.client.MascotDialogClient::render);
         event.registerAboveAll(com.mmorpg.client.BossRevealClient.LAYER, com.mmorpg.client.BossRevealClient::render);
+        event.registerAboveAll(com.mmorpg.client.hud.BossTitleCard.LAYER, com.mmorpg.client.hud.BossTitleCard::render);
         event.registerAboveAll(com.mmorpg.client.LoadingClient.LAYER, com.mmorpg.client.LoadingClient::render);
         event.registerAboveAll(com.mmorpg.client.AreaEntryClient.LAYER, com.mmorpg.client.AreaEntryClient::render);
         event.registerAboveAll(com.mmorpg.client.cinematic.CinematicClient.LAYER, com.mmorpg.client.cinematic.CinematicClient::render);

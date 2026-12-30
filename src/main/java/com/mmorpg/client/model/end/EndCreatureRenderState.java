@@ -11,6 +11,8 @@ public class EndCreatureRenderState extends LivingEntityRenderState {
     public boolean alert;
     /** Nihilarque : derniere forme (ailes), egide levee (couche d'energie). */
     public boolean alt, shield;
+    /** Boss de donjon : pas encore d'animation d'apparition (premiers ticks apres le spawn), on ne dessine rien. */
+    public boolean hidden;
 
     public EndCreatureRenderState(int count) {
         anims = new AnimationState[count];

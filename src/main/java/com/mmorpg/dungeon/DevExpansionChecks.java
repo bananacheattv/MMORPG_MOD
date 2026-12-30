@@ -60,29 +60,16 @@ public final class DevExpansionChecks {
    // Same advertised seed for a party, a fresh seed after release, and no global reroll of a resumed expedition.
    String pool=InstanceManager.pool(com.mmorpg.world.DungeonBuilder.DungeonType.CRYPTE_GOBELINE,0),owner=UUID.randomUUID().toString();long first=DungeonVariants.preview(server,pool,owner);
    check(first==DungeonVariants.preview(server,pool,owner),"preview stable across requests");DungeonVariants.finish(server,pool,owner);check(first!=DungeonVariants.preview(server,pool,owner),"new expedition rerolls");
-   var level=server.getLevel(InstanceManager.DIM);var slot=new InstanceData.Slot(pool,9999,8000,101,10000,owner,server.getTickCount(),true);slot.variantSeed=first;InstanceData.get(server).slots.add(slot);var o=new BlockPos(slot.x,slot.y,slot.z);
+   var level=server.getLevel(InstanceManager.DIM);var slot=new InstanceData.Slot(pool,9999,20000,101,InstanceManager.Z_BASE,owner,server.getTickCount(),true);slot.variantSeed=first;InstanceData.get(server).slots.add(slot);var o=new BlockPos(slot.x,slot.y,slot.z);
    try{
-    for(int x=-35;x<=35;x++)for(int z=120;z<=165;z++)level.setBlock(o.offset(x,-1,z),Blocks.STONE.defaultBlockState(),2);
-    DungeonVariants.decorate(level,o,first);for(int z=Layout.C2.z0()+4;z<=Layout.C2.z1()-4;z++){int passage=0;for(int x=-3;x<=3;x++)if(level.isEmptyBlock(o.offset(x,0,z)))passage++;check(passage>=2,"variant passage cannot seal progression");}
+    for(int x=-35;x<=35;x++)for(int z=-30;z<=230;z++)level.setBlock(o.offset(x,-1,z),Blocks.STONE.defaultBlockState(),2);
+    var plan=Blueprint.of(InstanceManager.typeOf(pool)).meta;
     var player=net.neoforged.neoforge.common.util.FakePlayerFactory.get(level,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"RuneChecks"));RpgPlayers.get(player).playerClass=com.mmorpg.rpg.PlayerClass.MAGE;
-    for(int i=0;i<3;i++)for(int turn=0;turn<3;turn++){var at=DungeonSecrets.rune(o,i);player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),Direction.UP,at,false);DungeonSecrets.interact(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player,net.minecraft.world.InteractionHand.MAIN_HAND,at,hit));}
-    check(level.isEmptyBlock(o.offset(17,0,Layout.R2.z()))&&RpgPlayers.get(player).cosmetics.contains("aura_arcane"),"real rune clicks open secret and unlock cosmetic");
-    check(!level.isEmptyBlock(o.offset(27,0,Layout.R2.z())),"multi-class seal remains locked for solo player");
-    {java.util.function.BiConsumer<Integer,Integer> click=(rx,rz)->{var at=o.offset(rx,0,rz);player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),Direction.UP,at,false);var ev=new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player,net.minecraft.world.InteractionHand.MAIN_HAND,at,hit);DungeonPuzzles.interact(ev);DungeonRun.onClick(ev);};
-     check(!level.isEmptyBlock(o.offset(0,1,DungeonRun.DOOR_Z[0]))&&!level.isEmptyBlock(o.offset(0,1,DungeonRun.DOOR_Z[2])),"floor doors placed");
-     int[] seq=DungeonPuzzles.sequence(first);int mz=DungeonPuzzles.MEM_Z;
-     check(!level.isEmptyBlock(o.offset(5,1,mz)),"memory room sealed");
-     click.accept(2,mz-3);int wrong=(seq[0]+1)%4;click.accept(2,mz-1+wrong);for(int i=0;i<4;i++)click.accept(2,mz-1+seq[i]);
-     check(level.isEmptyBlock(o.offset(5,1,mz)),"memory sequence opens secret room");
-     int sz=DungeonPuzzles.SPH_Z;check(!level.isEmptyBlock(o.offset(5,1,sz)),"sphinx room sealed");
-     int rid=DungeonPuzzles.riddle(first);int shift=(int)Math.floorMod(first/11,4L);int goodSlot=Math.floorMod(rid-shift,4);int badSlot=(goodSlot+1)%4;
-     click.accept(2,sz-1+badSlot);check(!level.isEmptyBlock(o.offset(5,1,sz)),"wrong riddle answer refused");
-     DungeonPuzzles.debugClearCooldown();click.accept(2,sz-1+goodSlot);check(level.isEmptyBlock(o.offset(5,1,sz)),"riddle answer opens secret room");
-     player.setPos(o.getX(),o.getY(),o.getZ()+20);DungeonRun.enter(player,slot);var run=DungeonRun.find(server,slot);check(run!=null&&!run.done,"run starts on entry");
-     int dz=DungeonRun.DOOR_Z[0];click.accept(0,dz);check(!level.isEmptyBlock(o.offset(0,1,dz)),"sealed door stays shut without key");
-     run.keys|=1;click.accept(0,dz);click.accept(0,dz);check(level.isEmptyBlock(o.offset(0,1,dz))&&(run.opened&1)==1,"key opens floor door");
-     check(DungeonRun.nodeAt(Layout.R3.z())==6,"map node lookup");
-     DungeonRun.victory(level,o.offset(0,1,Layout.ARENA.z()));var board=DungeonRun.ranking(server,slot.pool);check(!board.isEmpty()&&run.done&&run.hasBonus&&level.getBlockState(BlockPos.of(run.bonusPos)).is(ModBlocks.DUNGEON_CHEST.get()),"victory records speed time and spawns no-death bonus chest");
+    for(var r:plan.runes){var at=Blueprint.at(o,r);player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),Direction.UP,at,false);DungeonSecrets.interact(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player,net.minecraft.world.InteractionHand.MAIN_HAND,at,hit));}
+    check(plan.runes.length==3&&RpgPlayers.get(player).cosmetics.contains("aura_arcane")&&!RpgPlayers.get(player).cosmetics.contains("trainee_etoiles"),"real rune clicks unlock the cosmetic of the difficulty");
+    {player.setPos(o.getX(),o.getY(),o.getZ()+20);DungeonRun.enter(player,slot);var run=DungeonRun.find(server,slot);check(run!=null&&!run.done,"run starts on entry");
+     check(DungeonRun.roomAt(slot,net.minecraft.world.phys.Vec3.atCenterOf(Blueprint.at(o,plan.spawn)))==0&&plan.rooms.get(DungeonRun.roomAt(slot,net.minecraft.world.phys.Vec3.atCenterOf(Blueprint.at(o,plan.altar)))).k.equals("boss"),"map room lookup");
+     DungeonRun.victory(level,Blueprint.at(o,plan.altar));var board=DungeonRun.ranking(server,slot.pool);check(!board.isEmpty()&&run.done&&run.hasBonus&&level.getBlockState(BlockPos.of(run.bonusPos)).is(ModBlocks.DUNGEON_CHEST.get()),"victory records speed time and spawns no-death bonus chest");
      DungeonRun.cleanup(server,slot);check(DungeonRun.find(server,slot)==null,"run cleared on reset");
     }
     var barrier=o.offset(2,0,150);level.setBlock(barrier,Blocks.AIR.defaultBlockState(),2);com.mmorpg.entity.WorldBarricades.place(level,java.util.List.of(barrier));check(level.getBlockState(barrier).is(Blocks.OAK_FENCE),"engineer obstacle exists physically");
@@ -95,7 +82,7 @@ public final class DevExpansionChecks {
     String lostLoot=SessionLoot.onDeath(looter);level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,looter.getBoundingBox().inflate(3)).forEach(net.minecraft.world.entity.Entity::discard);
     check(lostLoot.contains("minecraft:diamond*5")&&lostLoot.contains("minecraft:emerald*3")&&looter.getInventory().countItem(Items.DIAMOND)==0&&Backpacks.inventory(looter).countItem(Items.EMERALD)==0,"session loot survives neither relog nor backpack: "+lostLoot);
     check(Backpacks.inventory(looter).countItem(Items.GOLD_INGOT)==2&&!RpgPlayers.get(looter).backpacks.toString().contains("emerald"),"items carried in before entry are kept and the backpack is saved");
-    var center=o.offset(0,-1,Layout.ARENA.z());for(int x=-14;x<=14;x++)for(int z=-14;z<=14;z++)for(int y=0;y>=-4;y--)level.setBlock(center.offset(x,y,z),Blocks.DEEPSLATE_TILES.defaultBlockState(),2);
+    var center=Blueprint.at(o,plan.arena);for(int x=-14;x<=14;x++)for(int z=-14;z<=14;z++)for(int y=0;y>=-4;y--)level.setBlock(center.offset(x,y,z),Blocks.DEEPSLATE_TILES.defaultBlockState(),2);
     Class<?> pending=Arrays.stream(BossTerrain.class.getDeclaredClasses()).filter(c->c.getSimpleName().equals("Pending")).findFirst().orElseThrow();var constructor=pending.getDeclaredConstructors()[0];constructor.setAccessible(true);var change=BossTerrain.class.getDeclaredMethod("change",pending,UUID.class);change.setAccessible(true);UUID battle=UUID.randomUUID();
     change.invoke(null,constructor.newInstance(level,center,0L,2,0),battle);check(level.isEmptyBlock(center.offset(8,0,4))&&!level.isEmptyBlock(center),"boss destroys bridge while preserving safe center");
     BossTerrain.restore(server,battle.toString());check(level.getBlockState(center.offset(8,0,4)).is(Blocks.DEEPSLATE_TILES),"terrain journal restores after battle");
@@ -104,7 +91,7 @@ public final class DevExpansionChecks {
    check(com.mmorpg.quest.SpawnDiscovery.definitions().size()==5&&com.mmorpg.quest.SpawnDiscovery.definitions().values().stream().allMatch(q->q.giver.startsWith("spawn_decouverte_")),"five spawn-specific introductory quests");
    var hall=new com.mmorpg.guild.GuildStore.Guild();hall.hallIndex=1;hall.hallLevel=3;hall.banner="EMERAUDE";hall.bosses=3;var job=com.mmorpg.guild.GuildHall.build(hall);check(job.blocks.size()>20000&&job.blocks.stream().filter(c->c.state().is(Blocks.SKELETON_SKULL)).count()==2,"upgraded hall includes exactly earned trophies");
    check(com.mmorpg.entity.MobCooperation.role("druide_test")==com.mmorpg.entity.MobCooperation.Role.HEALER&&com.mmorpg.entity.MobCooperation.role("eclaireur_test")==com.mmorpg.entity.MobCooperation.Role.SCOUT&&com.mmorpg.entity.MobCooperation.role("gobelin_test")==com.mmorpg.entity.MobCooperation.Role.ENGINEER,"monster keys map to all squad roles");
-   com.mmorpg.MMORPG.LOGGER.info("[CODEX CHECKS] EXPEDITIONS PASS: stable previews/rerolls, walkable route variants, real runic puzzle/cosmetic, class seal, reversible bridge/flood, spawn quests, hall upgrades, earned trophies and session loot (relog, backpack)");
+   com.mmorpg.MMORPG.LOGGER.info("[CODEX CHECKS] EXPEDITIONS PASS: stable previews/rerolls, hidden runes and cosmetic, map rooms, speed record, reversible bridge/flood, spawn quests, hall upgrades, earned trophies and session loot (relog, backpack)");
   }finally{NetworkConfig.current=original;}
  }
 }

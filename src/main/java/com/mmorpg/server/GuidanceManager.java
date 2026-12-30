@@ -130,11 +130,10 @@ public final class GuidanceManager {
             if(z.dimension.equals(dim(p)))return new Target("quest",q.name,(inside?"Chercher les cibles dans ":"Zone de chasse · ")+z.title(),dim(p),new Vec3(c.x,inside?p.getY():c.y,c.z));
         }
         for(var type:com.mmorpg.world.DungeonBuilder.DungeonType.values()){
-            var key=com.mmorpg.registry.ModItems.get(type.bossKey);String boss=key instanceof com.mmorpg.item.SummonKeyItem k?k.bossKey():"";
-            boolean bossObjective=wanted.contains("boss")||wanted.contains(boss);boolean mobs=type.mobs.get().stream().anyMatch(t->wanted.contains(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t).toString().replace("mmorpg:","")));
+            boolean bossObjective=wanted.contains("boss")||wanted.contains(type.boss);boolean mobs=wanted.contains("*")||type.mobs.stream().anyMatch(wanted::contains);
             if(!bossObjective&&!mobs)continue;
             var slot=com.mmorpg.dungeon.InstanceManager.slotAt(p.level().getServer(),p.level(),p.getX(),p.getZ());
-            if(slot!=null&&com.mmorpg.dungeon.InstanceManager.typeOf(slot.pool)==type)return new Target("quest",q.name,bossObjective?"Rejoindre l’antre du boss":"Avancer dans le donjon",dim(p),new Vec3(slot.x+.5,slot.y+1,slot.z+(bossObjective?com.mmorpg.dungeon.Layout.ARENA.z():com.mmorpg.dungeon.Layout.R1.z())));
+            if(slot!=null&&com.mmorpg.dungeon.InstanceManager.typeOf(slot.pool)==type){var step=com.mmorpg.dungeon.DungeonRun.nextStep(p.level(),slot,p.position());return new Target("quest",q.name,step.label(),dim(p),step.pos());}
             var portal=com.mmorpg.world.AdventurePortalData.get(p.level().getServer()).all().stream().filter(a->a.dimension().equals(p.level().dimension())&&a.kind().equals("donjon")&&a.dungeon().equals(type.id)&&RpgPlayers.get(p).level>=com.mmorpg.dungeon.DungeonMaster.requiredLevel(type,a.difficulty())).min(Comparator.comparingDouble(a->p.position().distanceToSqr(Vec3.atCenterOf(a.pos()))));
             if(portal.isPresent())return new Target("quest",q.name,"Portail · "+type.label,dim(p),Vec3.atCenterOf(portal.get().pos()));
         }

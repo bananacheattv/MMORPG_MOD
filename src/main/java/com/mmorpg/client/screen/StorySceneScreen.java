@@ -1,5 +1,6 @@
 package com.mmorpg.client.screen;
 
+import com.mmorpg.client.hud.TitleCard;
 import com.mmorpg.quest.StoryBook;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -18,7 +19,7 @@ import java.util.List;
 public final class StorySceneScreen extends Screen {
     private static final float INTRO = 3.2F, PER_LINE = 4.2F, OUTRO = 2.5F, FADE = 0.9F;
     private final StoryBook.Scene scene;
-    private long start = System.nanoTime();
+    private long start = com.mmorpg.client.ShowClock.nanos();
     private float skipped;
 
     public StorySceneScreen(String id) {
@@ -27,7 +28,7 @@ public final class StorySceneScreen extends Screen {
     }
 
     private float time() {
-        return (System.nanoTime() - start) / 1e9F + skipped;
+        return (com.mmorpg.client.ShowClock.nanos() - start) / 1e9F + skipped;
     }
 
     private float total() {
@@ -87,6 +88,8 @@ public final class StorySceneScreen extends Screen {
         return out;
     }
 
+    private TitleCard card;
+
     private static int withAlpha(int rgb, float a) {
         return (Mth.clamp((int) (a * 255), 0, 255) << 24) | (rgb & 0xFFFFFF);
     }
@@ -124,12 +127,10 @@ public final class StorySceneScreen extends Screen {
         g.fill(0, 0, width, bar, withAlpha(0x000000, 1));
         g.fill(0, height - bar, width, height, withAlpha(0x000000, 1));
         // titre de chapitre
-        float titleIn = Mth.clamp((t - 0.7F) / 1.0F, 0, 1), titleOut = t < INTRO ? 1 : Mth.clamp(1 - (t - INTRO) / 1.2F * 0.55F, 0.45F, 1);
+        float titleOut = t < INTRO ? 1 : Mth.clamp(1 - (t - INTRO) / 1.2F * 0.55F, 0.45F, 1);
         int ty = height / 2 - 40 - (t < INTRO ? 0 : (int) Mth.clamp((t - INTRO) * 30, 0, 50));
-        g.centeredText(font, Component.literal(scene.chapter().toUpperCase()), width / 2, ty, withAlpha(accent, titleIn * titleOut * dark));
-        g.centeredText(font, Component.literal(scene.title()), width / 2, ty + 14, withAlpha(0xFFFFFF, titleIn * titleOut * dark));
-        int ruleW = (int) (80 * titleIn);
-        g.fill(width / 2 - ruleW, ty + 28, width / 2 + ruleW, ty + 29, withAlpha(accent, 0.8F * titleIn * dark));
+        if (card == null) card = TitleCard.of(scene.chapter(), scene.title(), "", "", TitleCard.Tone.of(accent), 1.7F).band(Math.min(width / 2F, 240F));
+        card.draw(g, width / 2F, ty + 8, width * 0.84F, t - 0.7F, titleOut * dark);
         // repliques
         int y = height / 2 - 10;
         int maxW = Math.min(width - 60, 360);

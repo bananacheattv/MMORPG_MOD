@@ -1,0 +1,107 @@
+package com.mmorpg.config;
+
+import java.util.Map;
+
+/**
+ * Configurations des mobs exclusifs des donjons (cinq par donjon) : jamais en open world (apparition naturelle coupee),
+ * niveau impose par le donjon (MobSpawner.spawnForCommand), stats selon leur role, butin des anciens materiaux de monstres
+ * (quetes de collecte).
+ */
+public final class DungeonMobConfigs {
+    /** Roles : multiplicateurs de vie, d'attaque et de defense. */
+    public enum Role {
+        BRUTE(1.35, 1.1, 1.4), RAPIDE(0.8, 1.0, 0.8), DISTANCE(0.75, 0.9, 0.7), LANCEUR(0.85, 0.95, 0.8), SPECIAL(0.9, 1.0, 1.0);
+
+        final double hp, atk, def;
+
+        Role(double hp, double atk, double def) {
+            this.hp = hp;
+            this.atk = atk;
+            this.def = def;
+        }
+    }
+
+    private DungeonMobConfigs() {
+    }
+
+    private static MobConfig mob(Map<String, MobConfig> m, String key, String name, int level, Role role, double speed) {
+        MobConfig c = new MobConfig();
+        c.displayName = name;
+        c.family = "donjon";
+        c.minLevel = level;
+        c.maxLevel = level + 5;
+        c.baseHealth = 90 * role.hp;
+        c.healthPerLevel = 18 * role.hp;
+        c.baseAttack = 8 * role.atk;
+        c.attackPerLevel = 2 * role.atk;
+        c.defensePerLevel = 1.0 * role.def;
+        c.speed = speed;
+        c.xpMultiplier = 1.4;
+        c.spawn.enabled = false;                                // exclusif aux donjons : jamais en open world
+        c.dropsVersion = DefaultMobs.DROPS_VERSION;
+        c.spawnVersion = DefaultMobs.SPAWN_VERSION;
+        c.speedVersion = DefaultMobs.SPEED_VERSION;
+        m.put(key, c);
+        return c;
+    }
+
+    private static void drop(MobConfig c, String item, double chance, int min, int max) {
+        c.drops.add(new MobConfig.Drop(item.contains(":") ? item : "mmorpg:" + item, chance, min, max));
+    }
+
+    public static void add(Map<String, MobConfig> m) {
+        // ---- Mine d'Amethyste (niveau 5)
+        MobConfig pic = mob(m, "picassier", "Picassier", 5, Role.BRUTE, 0.22);
+        drop(pic, "gemme_brute", 0.5, 1, 2);
+        drop(pic, "cristal_arcanique", 0.12, 1, 1);
+        drop(pic, "piece_or", 0.8, 2, 6);
+
+        MobConfig cri = mob(m, "cristalope", "Cristalope", 5, Role.RAPIDE, 0.3);
+        drop(cri, "gemme_brute", 0.45, 1, 2);
+        drop(cri, "cristal_arcanique", 0.1, 1, 1);
+        drop(cri, "piece_or", 0.8, 1, 5);
+
+        MobConfig dru = mob(m, "drusier", "Drusier", 5, Role.DISTANCE, 0.28);
+        drop(dru, "gemme_brute", 0.4, 1, 2);
+        drop(dru, "cristal_arcanique", 0.15, 1, 1);
+        drop(dru, "piece_or", 0.8, 1, 5);
+
+        MobConfig lan = mob(m, "lanterneux", "Lanterneux", 5, Role.SPECIAL, 0.25);
+        drop(lan, "cristal_arcanique", 0.2, 1, 1);
+        drop(lan, "piece_or", 0.8, 1, 5);
+
+        MobConfig chv = mob(m, "chauvelame", "Chauvelame", 5, Role.RAPIDE, 0.35);
+        drop(chv, "gemme_brute", 0.3, 1, 1);
+        drop(chv, "cristal_arcanique", 0.15, 1, 1);
+        drop(chv, "piece_or", 0.8, 1, 4);
+
+        // ---- Crypte Gobeline (niveau 10)
+        MobConfig mou = mob(m, "mousserain", "Mousserain", 10, Role.BRUTE, 0.2);
+        drop(mou, "fragment_ossuaire", 0.45, 1, 2);
+        drop(mou, "pierre_amelioration", 0.08, 1, 1);
+        drop(mou, "piece_or", 0.85, 2, 7);
+
+        MobConfig rat = mob(m, "ratelier", "Ratelier", 10, Role.RAPIDE, 0.32);
+        drop(rat, "os_maudit", 0.35, 1, 2);
+        drop(rat, "piece_or", 0.8, 1, 5);
+
+        MobConfig cha = mob(m, "chandeleur", "Chandeleur", 10, Role.LANCEUR, 0.25);
+        drop(cha, "os_maudit", 0.3, 1, 2);
+        drop(cha, "piece_or", 0.85, 2, 6);
+
+        MobConfig mal = mob(m, "malletier", "Malletier", 10, Role.SPECIAL, 0.2);
+        drop(mal, "piece_or", 1.0, 4, 12);
+        drop(mal, "pierre_amelioration", 0.1, 1, 1);
+
+        MobConfig fos = mob(m, "fossoyeur", "Fossoyeur", 10, Role.BRUTE, 0.2);
+        drop(fos, "os_maudit", 0.4, 1, 2);
+        drop(fos, "fragment_ossuaire", 0.3, 1, 1);
+        drop(fos, "piece_or", 0.85, 2, 6);
+
+        // Galion des Brumes (niveau 15)
+        MobConfig noy = mob(m, "noyeur", "Noyeur", 15, Role.BRUTE, 0.25);
+        drop(noy, "algues_enchevetrees", 0.4, 1, 2);
+        drop(noy, "piece_or", 0.85, 2, 7);
+        drop(noy, "pierre_amelioration", 0.06, 1, 1);
+    }
+}

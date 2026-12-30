@@ -15,20 +15,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Epreuves des donjons de boss, enregistrees a la construction : vagues de monstres (herse qui s'ouvre quand tout est mort),
- * parcours de saut (une chute ramene au depart), enigme de sequence (lutrin et quatre dalles).
+ * Epreuves des donjons, enregistrees a la construction : leur genre et leur dessin viennent du plan ({@link Blueprint}), on ne garde
+ * ici que leur place dans le monde, leur difficulte et si elles sont reussies.
  * Les coordonnees sont absolues ; les tableaux {@code box} et {@code gate} contiennent x0, y0, z0, x1, y1, z1.
  */
 public class TrialData extends SavedData {
-    public static final String WAVES = "waves";
-    public static final String JUMP = "jump";
-    public static final String SIMON = "simon";
-    public static final String ORDER = "order";
-    public static final String TARGETS = "targets";
-    /** Combat contre un gardien d'elite et son escorte (herse fermee tant qu'il vit). */
-    public static final String ELITE = "elite";
-    /** Embuscade dans un couloir : des monstres surgissent a l'arrivee du joueur ; ne bloque rien et ne compte pas dans les epreuves du donjon. */
-    public static final String AMBUSH = "ambush";
+    /** Parcours a paliers. */
+    public static final String COURSE = "course";
+    /** Embuscade : des monstres surgissent au passage ; ne bloque rien et ne compte pas dans les epreuves du donjon. */
+    public static final String AMBUSH = "embuscade";
 
     /**
      * @param box    zone de declenchement (vagues, enigme) ou zone de chute (parcours : tombe si y < y0)
@@ -135,11 +130,6 @@ public class TrialData extends SavedData {
                 return;
             }
         }
-    }
-
-    void replaceVariant(Trial t,boolean active,int diff){
-        var replacement=new Trial(t.id(),t.kind(),t.dim(),t.box(),t.gate(),t.gateBlock(),t.pos(),t.pads(),t.states(),t.level(),diff,t.mobs(),t.title(),t.hint(),!active);
-        trials.removeIf(old->old.id().equals(t.id()));trials.add(replacement);setDirty();
     }
 
     void markDone(String id) {

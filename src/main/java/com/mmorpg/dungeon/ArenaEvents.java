@@ -3,7 +3,6 @@ package com.mmorpg.dungeon;
 import com.mmorpg.network.Net;
 import com.mmorpg.network.Payloads;
 import com.mmorpg.registry.ModAttachments;
-import com.mmorpg.server.MobSpawner;
 import com.mmorpg.zone.ZoneManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -25,10 +24,7 @@ public final class ArenaEvents {
     private ArenaEvents() {
     }
 
-    private static final java.util.Set<String> KEYS_DROPPED = new java.util.HashSet<>();
-
-    static void forgetKey(String group) {
-        KEYS_DROPPED.remove(group);
+    static void forget(String group) {
         SUMMONED.remove(group);
         DWELL.remove(group);
     }
@@ -40,10 +36,7 @@ public final class ArenaEvents {
     /** Delai (ticks) entre l'entree dans l'arene et le reveil du boss : le temps de decouvrir la salle. */
     private static final int WAKE_DELAY = 70;
 
-    /**
-     * Le boss se reveille tout seul quand un joueur entre au fond de son arene (le rituel de l'autel se joue comme avant) : plus besoin
-     * de l'objet d'invocation, qui reste utilisable pour rappeler un boss apres une remise a zero.
-     */
+    /** Le boss se reveille tout seul quand un joueur entre au fond de son antre (il surgit du sol, sans autel), au niveau du donjon et de sa difficulte. */
     @net.neoforged.bus.api.SubscribeEvent
     public static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         var server = event.getServer();
@@ -55,63 +48,28 @@ public final class ArenaEvents {
                 if (zone == null || !zone.boss()) continue;
                 String group = zone.id().replace("_boss", "");
                 if (SUMMONED.contains(group)) continue;
-                double ax = zone.minX() + 23 + 0.5, az = zone.minZ() + 23 + 0.5;
-                if (Math.hypot(p.getX() - ax, p.getZ() - az) > Theme.ARENA_R - 4) continue;       // au fond de la salle, pas sur le seuil
+                var type = TrialManager.typeOf(group);
+                var trials = com.mmorpg.dungeon.TrialData.get(server).inGroup(group);
+                if (type == null || trials.isEmpty()) continue;
+                var spec = TrialManager.spec(trials.getFirst());
+                if (spec == null) continue;
+                var meta = Blueprint.of(type).meta;
+                BlockPos center = Blueprint.at(TrialManager.origin(trials.getFirst(), spec), meta.altar);
+                // au fond de la salle (pas sur le seuil) et a son etage : une crypte peut passer dessous
+                if (Math.hypot(p.getX() - center.getX() - 0.5, p.getZ() - center.getZ() - 0.5) > meta.arena[3] - 5 || p.getY() < center.getY() - 2 || p.getY() > center.getY() + 14) continue;
                 long now = level.getGameTime();
                 long since = DWELL.computeIfAbsent(group, k -> now);
                 if (now - since < WAKE_DELAY) continue;
-                for (com.mmorpg.world.DungeonBuilder.DungeonType t : com.mmorpg.world.DungeonBuilder.DungeonType.values()) {
-                    if (!group.startsWith(t.id + "_")) continue;
-                    BlockPos altar = null;
-                    for (int y = p.getBlockY() + 8; y >= p.getBlockY() - 40 && altar == null; y--) {
-                        BlockPos at = BlockPos.containing(ax, y, az);
-                        if (level.getBlockState(at).getBlock() instanceof com.mmorpg.block.AltarBlock) altar = at;
-                    }
-                    if (altar == null) {
-                        com.mmorpg.MMORPG.LOGGER.debug("[MMORPG] boss auto : autel introuvable pres de {} {}", ax, az);
-                        break;
-                    }
-                    SUMMONED.add(group);
-                    com.mmorpg.MMORPG.LOGGER.info("[MMORPG] Boss de {} : reveil automatique (autel {})", group, altar.toShortString());
-                    DWELL.remove(group);
-                    if (com.mmorpg.registry.ModItems.get(t.bossKey) instanceof com.mmorpg.item.SummonKeyItem summonKey) {          // t.bossKey = objet d'invocation, d'ou l'on tire le boss
-                        com.mmorpg.entity.boss.BossManager.summon(level, altar, summonKey.bossKey(), p);
-                    }
-                    break;
-                }
+                var slot = InstanceManager.slotAt(server, level, center.getX(), center.getZ());
+                if (slot != null && InstanceManager.isSetup(slot.pool)) continue;
+                var run = slot == null ? null : DungeonRun.find(server, slot);
+                SUMMONED.add(group);
+                DWELL.remove(group);
+                if (run != null && run.done) continue;                                    // deja vaincu avant un redemarrage
+                int level2 = type.level + (slot == null ? 0 : 5 * InstanceManager.difficultyOf(slot.pool));
+                com.mmorpg.MMORPG.LOGGER.info("[MMORPG] Boss de {} : apparition au centre de la salle ({})", group, center.toShortString());
+                com.mmorpg.entity.boss.BossManager.emerge(level, center, type.boss, level2);
             }
-        }
-    }
-
-    /**
-     * Quand la derniere epreuve d'un donjon est reussie, l'objet qui active l'autel (sceau, grimoire, braise, cristal, oeil) apparait
-     * pres de l'autel de l'antre, une seule fois par exemplaire. @param floorY hauteur du sol du donjon + 1 (position d'une epreuve)
-     */
-    public static void dropKey(ServerLevel level, String group, int floorY) {
-        for (com.mmorpg.world.DungeonBuilder.DungeonType t : com.mmorpg.world.DungeonBuilder.DungeonType.values()) {
-            if (!group.startsWith(t.id + "_")) continue;
-            String[] xz = group.substring(t.id.length() + 1).split("_");
-            BlockPos altar = new BlockPos(Integer.parseInt(xz[0]), floorY, Integer.parseInt(xz[1]) + Theme.ARENA_Z);
-            var key = com.mmorpg.registry.ModItems.get(t.bossKey);
-            if (key == null) return;                                     // aucun boss ni objet d'invocation (monstres du mod supprimes)
-            net.minecraft.world.phys.AABB around = new net.minecraft.world.phys.AABB(altar).inflate(14);
-            if (!KEYS_DROPPED.add(group)) return;
-            if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, around, e -> e.getItem().is(key)).isEmpty()) return;
-            if (!level.getEntitiesOfClass(com.mmorpg.entity.boss.RpgBoss.class, around.inflate(20)).isEmpty()) return;
-            var drop = new net.minecraft.world.entity.item.ItemEntity(level, altar.getX() + 3.5, altar.getY() + 1.5, altar.getZ() + 0.5, new net.minecraft.world.item.ItemStack(key));
-            drop.setUnlimitedLifetime();
-            drop.setGlowingTag(true);
-            drop.setDeltaMovement(0, 0.1, 0);
-            level.addFreshEntity(drop);
-            level.sendParticles(ParticleTypes.END_ROD, drop.getX(), drop.getY() + 0.5, drop.getZ(), 40, 0.4, 0.6, 0.4, 0.05);
-            level.playSound(null, altar, com.mmorpg.registry.ModSounds.CHIME.get(), SoundSource.PLAYERS, 1.2F, 1.0F);
-            for (ServerPlayer p : level.players()) {
-                if (Math.abs(p.getX() - altar.getX()) < 40 && p.getZ() > altar.getZ() - (Theme.ARENA_Z + 10) && p.getZ() < altar.getZ() + 50) {
-                    p.sendSystemMessage(net.minecraft.network.chat.Component.literal("✦ L'objet d'invocation est apparu près de l'autel de l'antre : "
-                            + key.getName(new net.minecraft.world.item.ItemStack(key)).getString() + ".").withColor(0xFFE080));
-                }
-            }
-            return;
         }
     }
 
@@ -135,13 +93,13 @@ public final class ArenaEvents {
         }
     }
 
-    /** Debut du combat (invocation) dans l'antre d'un donjon : annonce de la phase I. @return vrai si l'annonce a ete faite */
+    /** Debut du combat (apparition) dans l'antre d'un donjon : annonce de la phase I. @return vrai si l'annonce a ete faite */
     public static boolean begin(ServerLevel level, Mob boss, String displayName, int bossLevel, String summoner) {
         var zone = ZoneManager.zoneAt(level, boss.blockPosition());
         if (zone == null || !zone.boss()) return false;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(boss) < 64 * 64) {
-                Net.toPlayer(p, new Payloads.AreaEntry(displayName.toUpperCase(java.util.Locale.ROOT), "Niveau " + bossLevel + " — invoqué par " + summoner,
+                Net.toPlayer(p, new Payloads.AreaEntry(displayName.toUpperCase(java.util.Locale.ROOT), "Niveau " + bossLevel + (summoner.isEmpty() ? "" : " — invoqué par " + summoner),
                         Payloads.AreaEntry.PHASE, 0xFF5A3C, "1"));
             }
         }
@@ -166,12 +124,15 @@ public final class ArenaEvents {
         }
         level.playSound(null, boss.blockPosition(), com.mmorpg.registry.ModSounds.FANFARE.get(), SoundSource.PLAYERS, 1.6F, 1.0F);
         // retour automatique a l'entree du donjon apres quinze secondes (hors instance : le hall du donjon)
-        net.minecraft.world.phys.Vec3 hall = dungeonZone == null ? boss.position()
-                : new net.minecraft.world.phys.Vec3(dungeonZone.minX() + 33 + 0.5, boss.getY(), dungeonZone.minZ() + 2 + Theme.HALL_Z - 6 + 0.5);
+        net.minecraft.world.phys.Vec3 hall = boss.position();
+        var trials = TrialData.get(level.getServer()).inGroup(zone.id().replace("_boss", ""));
+        var spec = trials.isEmpty() ? null : TrialManager.spec(trials.getFirst());
+        if (spec != null) hall = net.minecraft.world.phys.Vec3.atBottomCenterOf(Blueprint.at(TrialManager.origin(trials.getFirst(), spec), Blueprint.of(TrialManager.typeOf(trials.getFirst().id())).meta.spawn));
+        net.minecraft.world.phys.Vec3 exit = hall;
         DungeonRun.victory(level, boss.blockPosition());
         InstanceManager.victoryExit(level, boss.getX(), boss.getZ(), hall);
         var bossPos = boss.blockPosition();
-        com.mmorpg.server.Scheduler.later(level, 60, () -> InstanceManager.spawnPasseur(level, bossPos, hall));         // apres la fanfare : sortie immediate
+        com.mmorpg.server.Scheduler.later(level, 60, () -> InstanceManager.spawnPasseur(level, bossPos, exit));         // apres la fanfare : sortie immediate
         for (int i = 0; i < 10; i++) {
             int step = i;
             com.mmorpg.server.Scheduler.later(level, 10 + i * 14, () -> {

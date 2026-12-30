@@ -5,7 +5,9 @@ Le client lance avec -Dmmorpg.sndlog=true ecrit une ligne [SNDLOG] par son joue 
 volume, hauteur, position, portee, camera. Ce script remet chaque son au bon instant avec l'attenuation lineaire de
 Minecraft (gain = volume x (1 - distance / portee)) et la hauteur (vitesse de lecture), puis encode en MP4 (H.264 + AAC).
 
-usage : python tools/mob_sfx/remix_video.py <log_client> <dossier_images> <prefixe_images> <premier_tick> <sortie.mp4>
+usage : python tools/mob_sfx/remix_video.py <log_client> <dossier_images> <prefixe_images> <premier_tick> <sortie.mp4> [images/s]
+  images/s : 20 (une image par tick, defaut) ou 20 x SUB pour une vitrine filmee au ralenti (DevDungeonMobShowcase : 40) ;
+  les trous de numerotation (rendu trop lent) sont combles par l'image precedente.
   ex.   ... run/logs/latest.log run/screenshots showcase_bourdastre_f 795 bourdastre.mp4
 """
 import glob
@@ -43,11 +45,26 @@ def sound_file(loc, vidx):
     return vidx.get(f'minecraft/sounds/{path}.ogg')
 
 
-def main(log, frames_dir, prefix, first_tick, out):
+def fill_gaps(frames_dir, prefix):
+    """Comble les numeros manquants (copie de l'image precedente) pour une suite continue."""
+    import shutil
+    nums = sorted(int(re.search(r'(\d+)\.png$', f).group(1)) for f in glob.glob(os.path.join(frames_dir, prefix + '*.png')))
+    have, filled = set(nums), 0
+    for k in range(nums[0], nums[-1]):
+        if k + 1 not in have:
+            shutil.copyfile(os.path.join(frames_dir, f'{prefix}{k:04d}.png'), os.path.join(frames_dir, f'{prefix}{k + 1:04d}.png'))
+            have.add(k + 1)
+            filled += 1
+    return filled
+
+
+def main(log, frames_dir, prefix, first_tick, out, fps=20):
     frames = sorted(glob.glob(os.path.join(frames_dir, prefix + '*.png')))
     if not frames:
         raise SystemExit('aucune image ' + prefix)
-    dur = len(frames) / 20 + 2
+    filled = fill_gaps(frames_dir, prefix)
+    frames = sorted(glob.glob(os.path.join(frames_dir, prefix + '*.png')))
+    dur = len(frames) / fps + 2
     mix = np.zeros(int(dur * SR))
     vidx = vanilla_index()
     cache, n, missing = {}, 0, set()
@@ -87,14 +104,14 @@ def main(log, frames_dir, prefix, first_tick, out):
     wav = out[:-4] + '_audio.wav'
     sf.write(wav, np.stack([mix, mix], 1).astype(np.float32), SR)
     pat = os.path.join(frames_dir, prefix + '%04d.png')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '20', '-start_number', re.search(r'(\d+)\.png$', frames[0]).group(1).lstrip('0') or '0',
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(fps), '-start_number', re.search(r'(\d+)\.png$', frames[0]).group(1).lstrip('0') or '0',
                     '-i', pat, '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-shortest', out],
                    check=True)
     os.remove(wav)
-    print(f'{out} : {len(frames)} images, {n} sons poses' + (f', introuvables : {sorted(missing)}' if missing else ''))
+    print(f'{out} : {len(frames)} images ({filled} combles), {fps} images/s, {n} sons poses' + (f', introuvables : {sorted(missing)}' if missing else ''))
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 6:
+    if len(sys.argv) not in (6, 7):
         raise SystemExit(__doc__)
-    main(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5])
+    main(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5], int(sys.argv[6]) if len(sys.argv) == 7 else 20)

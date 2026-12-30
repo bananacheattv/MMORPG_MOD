@@ -1,0 +1,329 @@
+package com.mmorpg.entity.donjon;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.entity.boss.RpgBoss;
+import com.mmorpg.registry.ModEntities;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Boss des donjons (un boss par donjon, chacun son modele, ses sons et ses effets) : entites, zones et tirs communs,
+ * points faibles, particules teintees, sons et oeufs. MMORPG appelle {@link #register(IEventBus)}.
+ */
+public final class DungeonBossRegistry {
+    public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MMORPG.MODID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MMORPG.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MMORPG.MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MMORPG.MODID);
+
+    // ---------------------------------------------------------------------------------------------- commun
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonHazardEntity>> HAZARD =
+            ENTITIES.registerEntityType("zone_boss_donjon", DungeonHazardEntity::new, MobCategory.MISC,
+                    b -> b.sized(1.0F, 0.25F).clientTrackingRange(16).updateInterval(10).fireImmune().noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonShotEntity>> SHOT =
+            ENTITIES.registerEntityType("tir_boss_donjon", DungeonShotEntity::new, MobCategory.MISC,
+                    b -> b.sized(0.45F, 0.45F).clientTrackingRange(16).updateInterval(1).noSave());
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT =
+            ENTITIES.registerEntityType("point_faible_donjon", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 2.6F).clientTrackingRange(16).fireImmune().noSave());
+    /** Cloche de brume (Morvran) : meme comportement, autre modele. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_BELL =
+            ENTITIES.registerEntityType("cloche_brume", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.3F, 2.5F).clientTrackingRange(16).fireImmune().noSave());
+    /** Bulbe a spores (Mycorhize) : meme comportement, autre modele. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_SPORE =
+            ENTITIES.registerEntityType("bulbe_spore", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.3F, 2.4F).clientTrackingRange(16).fireImmune().noSave());
+    /** Lys solaire (Ronceraine) : meme comportement, autre modele ; se referme par moments. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_LILY =
+            ENTITIES.registerEntityType("lys_solaire", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 2.7F).clientTrackingRange(16).fireImmune().noSave());
+    /** Tuyau d'orgue (Vesperal) : meme comportement, autre modele ; muet par moments (volet ferme). */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_PIPE =
+            ENTITIES.registerEntityType("tuyau_orgue", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.2F, 2.8F).clientTrackingRange(16).fireImmune().noSave());
+    /** Enclume runique (Fornax) : meme comportement, autre modele ; protegee tant que son marteau est leve. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonWeakPoint>> WEAK_POINT_ANVIL =
+            ENTITIES.registerEntityType("enclume_runique", DungeonWeakPoint::new, MobCategory.MISC,
+                    b -> b.sized(1.6F, 2.2F).clientTrackingRange(16).fireImmune().noSave());
+    /** Eclat (cristal, os, pierre...) qui saute, tournoie et rebondit ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SHARD = colored("donjon_eclat");
+    /** Lueur douce qui monte en ondulant et s'eteint, toujours lumineuse ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> GLINT = colored("donjon_lueur");
+    /** Poussiere qui s'etale et retombe ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> DUST = colored("donjon_poussiere");
+    /** Etincelle en croix qui scintille sur place ; teinte au choix. */
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SPARK = colored("donjon_etincelle");
+
+    // ---------------------------------------------------------------------------------------------- Geodrax (Mine d'Amethyste)
+    public static final DeferredHolder<EntityType<?>, EntityType<GeodraxEntity>> GEODRAX =
+            ENTITIES.registerEntityType("geodrax", GeodraxEntity::new, MobCategory.MONSTER, b -> b.sized(3.4F, 3.3F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_WAKE = sound("geodrax.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_ROAR = sound("geodrax.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_CLAWS = sound("geodrax.griffes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_TAIL = sound("geodrax.queue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_SHARDS = sound("geodrax.eclats");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_SHARD_HIT = sound("geodrax.eclat_impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_STALACTITE = sound("geodrax.stalactite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_ERUPTION = sound("geodrax.eruption");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_ROLL = sound("geodrax.roulade");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_BOUNCE = sound("geodrax.rebond");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_SONG = sound("geodrax.chant");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_PYLON = sound("geodrax.pylone");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_PYLON_BREAK = sound("geodrax.pylone_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_STEP = sound("geodrax.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_HURT = sound("geodrax.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_DEATH = sound("geodrax.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GEO_AMBIENT = sound("geodrax.ambiance");
+    public static final DeferredItem<SpawnEggItem> GEODRAX_EGG = ITEMS.registerItem("geodrax_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(GEODRAX.get())));
+
+    // ---------------------------------------------------------------------------------------------- Morvran (Galion des Brumes)
+    public static final DeferredHolder<EntityType<?>, EntityType<MorvranEntity>> MORVRAN =
+            ENTITIES.registerEntityType("morvran", MorvranEntity::new, MobCategory.MONSTER, b -> b.sized(1.9F, 4.1F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_WAKE = sound("morvran.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_ROAR = sound("morvran.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_ANCHOR = sound("morvran.ancre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_CHAIN = sound("morvran.chaine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_THROW = sound("morvran.harpon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_ANCHOR_BACK = sound("morvran.ancre_retour");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BROADSIDE = sound("morvran.bordee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_CANNON = sound("morvran.canon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BALL = sound("morvran.boulet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_SWELL = sound("morvran.lame");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_MIST = sound("morvran.brume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_HOOK = sound("morvran.crochet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BELL = sound("morvran.cloche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_BELL_BREAK = sound("morvran.cloche_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_STEP = sound("morvran.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_HURT = sound("morvran.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_DEATH = sound("morvran.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_GAL_AMBIENT = sound("morvran.ambiance");
+    public static final DeferredItem<SpawnEggItem> MORVRAN_EGG = ITEMS.registerItem("morvran_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MORVRAN.get())));
+
+    // ---------------------------------------------------------------------------------------------- Mycorhize (Grotte Mycelienne)
+    public static final DeferredHolder<EntityType<?>, EntityType<MycorhizeEntity>> MYCORHIZE =
+            ENTITIES.registerEntityType("mycorhize", MycorhizeEntity::new, MobCategory.MONSTER, b -> b.sized(2.0F, 4.2F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_WAKE = sound("mycorhize.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ROAR = sound("mycorhize.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_CLUB = sound("mycorhize.massue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_SPORES = sound("mycorhize.spores");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ROOTS = sound("mycorhize.racines");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ROOT = sound("mycorhize.racine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_PUFFS = sound("mycorhize.vesses");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_PUFF = sound("mycorhize.vesse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_PULSE = sound("mycorhize.onde");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_SINK = sound("mycorhize.enfouir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_ERUPT = sound("mycorhize.jaillit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_BLOOM = sound("mycorhize.floraison");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_BULB_BREAK = sound("mycorhize.bulbe_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_SPOREFALL = sound("mycorhize.sporee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_STEP = sound("mycorhize.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_HURT = sound("mycorhize.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_DEATH = sound("mycorhize.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_MYC_AMBIENT = sound("mycorhize.ambiance");
+    public static final DeferredItem<SpawnEggItem> MYCORHIZE_EGG = ITEMS.registerItem("mycorhize_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(MYCORHIZE.get())));
+    // ---------------------------------------------------------------------------------------------- Ronceraine (Jardins Suspendus)
+    public static final DeferredHolder<EntityType<?>, EntityType<RonceraineEntity>> RONCERAINE =
+            ENTITIES.registerEntityType("ronceraine", RonceraineEntity::new, MobCategory.MONSTER, b -> b.sized(1.9F, 4.4F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_WAKE = sound("ronceraine.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_HISS = sound("ronceraine.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_SHRIEK = sound("ronceraine.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_WHIP = sound("ronceraine.fouet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_GRASP = sound("ronceraine.etreinte");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_THORN = sound("ronceraine.ronce");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_SEEDS = sound("ronceraine.graines");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_POD = sound("ronceraine.cosse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_SWARM = sound("ronceraine.essaim");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_BUZZ = sound("ronceraine.bourdon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_PETALS = sound("ronceraine.petales");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_GRAB = sound("ronceraine.saisie");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_COMMUNION = sound("ronceraine.communion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_LILY_BREAK = sound("ronceraine.lys_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_BLOOM = sound("ronceraine.eclosion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_STEP = sound("ronceraine.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_DEATH = sound("ronceraine.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_RON_AMBIENT = sound("ronceraine.ambiance");
+    public static final DeferredItem<SpawnEggItem> RONCERAINE_EGG = ITEMS.registerItem("ronceraine_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(RONCERAINE.get())));
+    // ---------------------------------------------------------------------------------------------- Vesperal (Catacombes de la Liche)
+    public static final DeferredHolder<EntityType<?>, EntityType<VesperalEntity>> VESPERAL =
+            ENTITIES.registerEntityType("vesperal", VesperalEntity::new, MobCategory.MONSTER, b -> b.sized(1.9F, 4.2F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_WAKE = sound("vesperal.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_RASP = sound("vesperal.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_HOWL = sound("vesperal.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_CENSER = sound("vesperal.encensoir");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_CHORD = sound("vesperal.accord");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_KNELL = sound("vesperal.glas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_PILLAR = sound("vesperal.tombe");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_FUGUE = sound("vesperal.fugue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_NOTES = sound("vesperal.notes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_NOTE = sound("vesperal.note");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_DIES = sound("vesperal.dies_irae");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_REQUIEM = sound("vesperal.requiem");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_PIPE_BREAK = sound("vesperal.tuyau_brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_FINALE = sound("vesperal.final");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_STEP = sound("vesperal.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_DEATH = sound("vesperal.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_VES_AMBIENT = sound("vesperal.ambiance");
+    public static final DeferredItem<SpawnEggItem> VESPERAL_EGG = ITEMS.registerItem("vesperal_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(VESPERAL.get())));
+    // ---------------------------------------------------------------------------------------------- Fornax (Forge des Profondeurs)
+    public static final DeferredHolder<EntityType<?>, EntityType<FornaxEntity>> FORNAX =
+            ENTITIES.registerEntityType("fornax", FornaxEntity::new, MobCategory.MONSTER, b -> b.sized(2.4F, 4.4F).fireImmune().clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_WAKE = sound("fornax.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_GRIND = sound("fornax.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_ROAR = sound("fornax.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_HAMMER = sound("fornax.marteau");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_TONGS = sound("fornax.tenailles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_POUR = sound("fornax.coulee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_SPARKS = sound("fornax.etincelles");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_RIVET = sound("fornax.rivet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_BELLOWS = sound("fornax.soufflet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_ANVIL = sound("fornax.enclume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_FURNACE = sound("fornax.fournaise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_FORGE = sound("fornax.forge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_RUNE_STRIKE = sound("fornax.frappe_runique");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_ANVIL_BREAK = sound("fornax.enclume_brisee");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_STEP = sound("fornax.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_DEATH = sound("fornax.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_FOR_AMBIENT = sound("fornax.ambiance");
+    public static final DeferredItem<SpawnEggItem> FORNAX_EGG = ITEMS.registerItem("fornax_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(FORNAX.get())));
+
+    static {
+        ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
+        ModEntities.SPAWNABLE.put("morvran", MORVRAN);
+        ModEntities.SPAWNABLE.put("mycorhize", MYCORHIZE);
+        ModEntities.SPAWNABLE.put("ronceraine", RONCERAINE);
+        ModEntities.SPAWNABLE.put("vesperal", VESPERAL);
+        ModEntities.SPAWNABLE.put("fornax", FORNAX);
+    }
+
+    private DungeonBossRegistry() {
+    }
+
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(MMORPG.id(name)));
+    }
+
+    private static DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> colored(String name) {
+        return PARTICLES.register(name, () -> new ParticleType<ColorParticleOption>(false) {
+            @Override
+            public MapCodec<ColorParticleOption> codec() {
+                return ColorParticleOption.codec(this);
+            }
+
+            @Override
+            public StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
+                return ColorParticleOption.streamCodec(this);
+            }
+        });
+    }
+
+    /** Particule teintee (rgb sans alpha). */
+    public static ColorParticleOption p(DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> type, int rgb) {
+        return ColorParticleOption.create(type.get(), 0xFF000000 | rgb);
+    }
+
+    public static void register(IEventBus bus) {
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
+        PARTICLES.register(bus);
+        ITEMS.register(bus);
+        bus.addListener(DungeonBossRegistry::attributes);
+        bus.addListener(DungeonBossRegistry::creativeTab);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(GEODRAX.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1400)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.ARMOR, 10)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 9)
+                .build());
+        event.put(MORVRAN.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1600)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 10)
+                .build());
+        event.put(MYCORHIZE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1700)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.ARMOR, 9)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 11)
+                .build());
+        event.put(RONCERAINE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1800)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 12)
+                .build());
+        event.put(VESPERAL.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 1900)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)
+                .add(Attributes.ARMOR, 9)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 13)
+                .build());
+        event.put(FORNAX.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2000)
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 14)
+                .build());
+        event.put(WEAK_POINT_ANVIL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+        event.put(WEAK_POINT_PIPE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+        event.put(WEAK_POINT_LILY.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+        event.put(WEAK_POINT_SPORE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+        event.put(WEAK_POINT_BELL.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+        event.put(WEAK_POINT.get(), net.minecraft.world.entity.Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+    }
+
+    private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(GEODRAX_EGG.get());
+            event.accept(MORVRAN_EGG.get());
+            event.accept(MYCORHIZE_EGG.get());
+            event.accept(RONCERAINE_EGG.get());
+            event.accept(VESPERAL_EGG.get());
+            event.accept(FORNAX_EGG.get());
+        }
+    }
+}

@@ -1,0 +1,84 @@
+package com.mmorpg.client.model.donjon;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.client.model.end.EndCreatureModel;
+import com.mmorpg.entity.donjon.DungeonBossRegistry;
+import com.mmorpg.entity.donjon.GeodraxAnims;
+import com.mmorpg.entity.donjon.GeodraxEntity;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+
+/** Enregistrements client des boss de donjon : rendus, couches de modele, particules. */
+@EventBusSubscriber(modid = MMORPG.MODID, value = Dist.CLIENT)
+public final class DungeonBossClient {
+    private DungeonBossClient() {
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(DungeonBossRegistry.HAZARD.get(), DungeonHazardRenderer::new);
+        event.registerEntityRenderer(DungeonBossRegistry.SHOT.get(), DungeonShotRenderer::new);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT.get(), DungeonWeakPointRenderer::geode);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_BELL.get(), DungeonWeakPointRenderer::bell);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_SPORE.get(), DungeonWeakPointRenderer::spore);
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_LILY.get(), DungeonWeakPointRenderer::lily);
+        event.registerEntityRenderer(DungeonBossRegistry.GEODRAX.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(GeodraxModel.LAYER), GeodraxModel.animations(), GeodraxAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.3F),
+                "geodrax", GeodraxAnims.COUNT, GeodraxEntity.RENDER_SCALE, 2.2F, 60, GeodraxEntity.AME));
+        event.registerEntityRenderer(DungeonBossRegistry.MORVRAN.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(MorvranModel.LAYER), MorvranModel.animations(), com.mmorpg.entity.donjon.MorvranAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "morvran", com.mmorpg.entity.donjon.MorvranAnims.COUNT, com.mmorpg.entity.donjon.MorvranEntity.RENDER_SCALE, 1.3F, 68,
+                com.mmorpg.entity.donjon.MorvranEntity.GHOST));
+        event.registerEntityRenderer(DungeonBossRegistry.MYCORHIZE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(MycorhizeModel.LAYER), MycorhizeModel.animations(), com.mmorpg.entity.donjon.MycorhizeAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "mycorhize", com.mmorpg.entity.donjon.MycorhizeAnims.COUNT, com.mmorpg.entity.donjon.MycorhizeEntity.RENDER_SCALE, 1.5F, 72,
+                com.mmorpg.entity.donjon.MycorhizeEntity.GLOW));
+        event.registerEntityRenderer(DungeonBossRegistry.RONCERAINE.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(RonceraineModel.LAYER), RonceraineModel.animations(), com.mmorpg.entity.donjon.RonceraineAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "ronceraine", com.mmorpg.entity.donjon.RonceraineAnims.COUNT, com.mmorpg.entity.donjon.RonceraineEntity.RENDER_SCALE, 1.4F, 72,
+                com.mmorpg.entity.donjon.RonceraineEntity.POLLEN));
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_PIPE.get(), DungeonWeakPointRenderer::pipe);
+        event.registerEntityRenderer(DungeonBossRegistry.VESPERAL.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(VesperalModel.LAYER), VesperalModel.animations(), com.mmorpg.entity.donjon.VesperalAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "vesperal", com.mmorpg.entity.donjon.VesperalAnims.COUNT, com.mmorpg.entity.donjon.VesperalEntity.RENDER_SCALE, 1.4F, 72,
+                com.mmorpg.entity.donjon.VesperalEntity.SOUL));
+        event.registerEntityRenderer(DungeonBossRegistry.WEAK_POINT_ANVIL.get(), DungeonWeakPointRenderer::anvil);
+        event.registerEntityRenderer(DungeonBossRegistry.FORNAX.get(), c -> new DungeonBossRenderer<>(c,
+                new EndCreatureModel(c.bakeLayer(FornaxModel.LAYER), FornaxModel.animations(), com.mmorpg.entity.donjon.FornaxAnims.LENGTH_TICKS,
+                        EndCreatureModel.Move.WALK, "tete", 0.4F),
+                "fornax", com.mmorpg.entity.donjon.FornaxAnims.COUNT, com.mmorpg.entity.donjon.FornaxEntity.RENDER_SCALE, 1.4F, 72,
+                com.mmorpg.entity.donjon.FornaxEntity.EMBER));
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(GeodraxModel.LAYER, GeodraxModel::createBodyLayer);
+        event.registerLayerDefinition(PyloneGeodeModel.LAYER, PyloneGeodeModel::createBodyLayer);
+        event.registerLayerDefinition(MorvranModel.LAYER, MorvranModel::createBodyLayer);
+        event.registerLayerDefinition(ClocheBrumeModel.LAYER, ClocheBrumeModel::createBodyLayer);
+        event.registerLayerDefinition(MycorhizeModel.LAYER, MycorhizeModel::createBodyLayer);
+        event.registerLayerDefinition(BulbeSporeModel.LAYER, BulbeSporeModel::createBodyLayer);
+        event.registerLayerDefinition(RonceraineModel.LAYER, RonceraineModel::createBodyLayer);
+        event.registerLayerDefinition(LysSolaireModel.LAYER, LysSolaireModel::createBodyLayer);
+        event.registerLayerDefinition(VesperalModel.LAYER, VesperalModel::createBodyLayer);
+        event.registerLayerDefinition(TuyauOrgueModel.LAYER, TuyauOrgueModel::createBodyLayer);
+        event.registerLayerDefinition(FornaxModel.LAYER, FornaxModel::createBodyLayer);
+        event.registerLayerDefinition(EnclumeRuniqueModel.LAYER, EnclumeRuniqueModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(DungeonBossRegistry.SHARD.get(), DungeonParticles.ShardProvider::new);
+        event.registerSpriteSet(DungeonBossRegistry.GLINT.get(), DungeonParticles.GlintProvider::new);
+        event.registerSpriteSet(DungeonBossRegistry.DUST.get(), DungeonParticles.DustProvider::new);
+        event.registerSpriteSet(DungeonBossRegistry.SPARK.get(), DungeonParticles.SparkProvider::new);
+    }
+}

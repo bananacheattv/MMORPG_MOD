@@ -23,8 +23,13 @@ import competences  # noqa: E402
 import pro_acide  # noqa: E402  (3e passe niveau pro : remplace)
 import pro_desert  # noqa: E402
 import pro_gobelin  # noqa: E402
+import pro_feu  # noqa: E402
+import pro_glace  # noqa: E402
+import pro_end  # noqa: E402
+import donjons  # noqa: E402  (boss des donjons)
+import mobs_donjons  # noqa: E402  (mobs exclusifs des donjons)
 
-MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **end.MOBS, **competences.MOBS, **pro_acide.MOBS, **pro_desert.MOBS, **pro_gobelin.MOBS}
+MOBS = {**acide.MOBS, **desert.MOBS, **gobelin.MOBS, **gobelin_bis.MOBS, **feu.MOBS, **glace.MOBS, **end.MOBS, **competences.MOBS, **pro_acide.MOBS, **pro_desert.MOBS, **pro_gobelin.MOBS, **pro_feu.MOBS, **pro_glace.MOBS, **pro_end.MOBS, **donjons.MOBS, **mobs_donjons.MOBS}
 
 
 def main(names):

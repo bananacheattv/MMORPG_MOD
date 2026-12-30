@@ -18,54 +18,124 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 /** Generation de donjons thematiques et de places de ville, relies au reseau de teleportation. */
 public final class DungeonBuilder {
     private DungeonBuilder() {
     }
 
+    /** Peuple d'un donjon : ses monstres et son boss. */
+    public enum Famille {
+        GOBELINS("gobelin_chef_de_guerre", "gobelin_cogneur", "gobelin_surineur", "gobelin_archer", "gobelin_chaman", "gobelin_artificier"),
+        ACIDE("matriastre", "pallastre", "ailestre", "bourdastre", "scolastre", "veneflore"),
+        DESERT("pharaos", "chacalos", "sablarcos", "scorpios", "embaumos", "vautros"),
+        FEU("volcarion", "djinnar", "magmasaure", "corbrase", "serpyre", "molossard"),
+        GLACE("borealis", "cervigel", "yetigel", "oursigel", "hermigel", "harfangel"),
+        NEANT("nihilarque", "dracith", "necrith", "golith", "javelith", "fendith");
+
+        final String boss;
+        final List<String> mobs;
+
+        Famille(String boss, String... mobs) {
+            this.boss = boss;
+            this.mobs = List.of(mobs);
+        }
+    }
+
+    /**
+     * Les vingt donjons, par niveau. Le plan de chacun (architecture, epreuves, coffres) est dans data/mmorpg/donjons/&lt;id&gt;.dj, dessine par
+     * tools/aeloria_worlds/moxel/donjons. Nouveau donjon : l'ajouter a la fin (la place des exemplaires depend de l'ordre).
+     */
     public enum DungeonType {
-        CRYPTE_GOBELINE("crypte_gobeline", "Crypte Gobeline", 15, Blocks.MOSSY_COBBLESTONE, Blocks.COBBLESTONE, Blocks.OAK_PLANKS, Blocks.LANTERN, Blocks.OAK_LOG,
-                () -> List.of(), "",
+        MINE_AMETHYSTE("mine_amethyste", "Mine d'Améthyste", 5, Famille.GOBELINS, "gobelin_cogneur", 0xB57BFF, "Les gobelins ont creusé trop loin, là où la pierre chante", "crypte_gobeline",
                 List.of("oreille_gobelin", "ferraille_gobeline", "croc_loup")),
-        CATACOMBES("catacombes", "Catacombes de la Liche", 35, Blocks.DEEPSLATE_BRICKS, Blocks.DEEPSLATE_TILES, Blocks.CRACKED_DEEPSLATE_BRICKS, Blocks.SOUL_LANTERN, Blocks.POLISHED_DEEPSLATE,
-                () -> List.of(), "",
+        CRYPTE_GOBELINE("crypte_gobeline", "Crypte Gobeline", 10, Famille.GOBELINS, "gobelin_chaman", 0x7FBF5A, "Un tertre royal pillé, étayé et transformé en repaire", "crypte_gobeline",
+                List.of("oreille_gobelin", "ferraille_gobeline", "croc_loup")),
+        GALION_BRUMES("galion_brumes", "Galion des Brumes", 15, Famille.GOBELINS, "gobelin_artificier", 0x5FA8C8, "Un navire échoué dans une grotte marine, encore plein de poudre", "crypte_gobeline",
+                List.of("ferraille_gobeline", "croc_loup", "acier_orc")),
+        GROTTE_MYCELIENNE("grotte_mycelienne", "Grotte Mycélienne", 20, Famille.ACIDE, "bourdastre", 0x5FE0C0, "Une forêt de champignons lumineux que rien n'a jamais fauchée", "catacombes",
+                List.of("croc_loup", "poussiere_ame", "os_maudit")),
+        JARDINS_SUSPENDUS("jardins_suspendus", "Jardins Suspendus", 25, Famille.ACIDE, "veneflore", 0x8FD86A, "Des serres royales rendues aux ronces et aux essaims", "sanctuaire_glace",
+                List.of("croc_loup", "poussiere_ame", "acier_orc")),
+        TOMBEAU_SABLES("tombeau_sables", "Tombeau des Sables", 30, Famille.DESERT, "embaumos", 0xE8C060, "Un roi y pose ses questions depuis trois mille ans", "catacombes",
                 List.of("os_maudit", "poussiere_ame", "acier_orc")),
-        FORTERESSE_INFERNALE("forteresse_infernale", "Forteresse Infernale", 55, Blocks.NETHER_BRICKS, Blocks.BLACKSTONE, Blocks.MAGMA_BLOCK, Blocks.SHROOMLIGHT, Blocks.POLISHED_BLACKSTONE_BRICKS,
-                () -> List.of(), "",
+        CATACOMBES("catacombes", "Catacombes de la Liche", 35, Famille.NEANT, "necrith", 0xA070E0, "Une cathédrale sous la terre, où les morts tiennent l'orgue", "catacombes",
+                List.of("os_maudit", "poussiere_ame", "acier_orc")),
+        FORGE_NAINE("forge_naine", "Forge des Profondeurs", 40, Famille.FEU, "magmasaure", 0xFF9A40, "Les marteaux battent toujours, mais plus aucun nain ne les tient", "forteresse_infernale",
+                List.of("acier_orc", "defense_orc", "noyau_flamme")),
+        MANOIR_HANTE("manoir_hante", "Manoir des Soupirs", 45, Famille.NEANT, "javelith", 0x9A6BB0, "Les invités du dernier bal n'ont jamais quitté la salle", "catacombes",
+                List.of("poussiere_ame", "os_maudit", "cristal_arcanique")),
+        TEMPLE_JADE("temple_jade", "Temple de Jade", 50, Famille.DESERT, "vautros", 0x55C98A, "Mille marches, neuf portes et une seule réponse juste", "sanctuaire_glace",
+                List.of("defense_orc", "acier_orc", "cristal_arcanique")),
+        LABORATOIRE_ACIDE("laboratoire_acide", "Laboratoire Corrompu", 55, Famille.ACIDE, "scolastre", 0xA8E030, "L'expérience a réussi ; les alchimistes, eux, ont fondu", "citadelle_neant",
+                List.of("poussiere_ame", "cristal_arcanique", "acier_orc")),
+        FORTERESSE_INFERNALE("forteresse_infernale", "Forteresse Infernale", 60, Famille.FEU, "djinnar", 0xFF6A30, "Une citadelle de braise suspendue au-dessus de la fournaise", "forteresse_infernale",
                 List.of("noyau_flamme", "defense_orc", "acier_orc")),
-        SANCTUAIRE_GLACE("sanctuaire_glace", "Sanctuaire Glacé", 70, Blocks.PACKED_ICE, Blocks.SNOW_BLOCK, Blocks.BLUE_ICE, Blocks.SEA_LANTERN, Blocks.CALCITE,
-                () -> List.of(), "",
+        TEMPLE_ENGLOUTI("temple_englouti", "Temple Englouti", 65, Famille.GLACE, "hermigel", 0x40C0D0, "La mer garde le temple, et le temple garde la mer", "sanctuaire_glace",
+                List.of("eclat_givre", "cristal_arcanique", "poussiere_ame")),
+        BIBLIOTHEQUE_ARCANIQUE("bibliotheque_arcanique", "Bibliothèque Arcanique", 70, Famille.NEANT, "necrith", 0x7080FF, "Les livres s'y lisent entre eux et n'aiment pas les visiteurs", "citadelle_neant",
+                List.of("cristal_arcanique", "poussiere_ame", "essence_neant")),
+        COLISEE_MARBRE("colisee_marbre", "Colisée des Champions", 75, Famille.DESERT, "chacalos", 0xFFD890, "Le public est parti depuis des siècles, les jeux continuent", "forteresse_infernale",
+                List.of("defense_orc", "acier_orc", "cristal_arcanique")),
+        SANCTUAIRE_GLACE("sanctuaire_glace", "Sanctuaire Glacé", 80, Famille.GLACE, "yetigel", 0x8FD8FF, "Un palais de givre où le rayon de lune sert de clé", "sanctuaire_glace",
                 List.of("eclat_givre", "cristal_arcanique")),
-        CITADELLE_NEANT("citadelle_neant", "Citadelle du Néant", 90, Blocks.OBSIDIAN, Blocks.END_STONE_BRICKS, Blocks.PURPUR_BLOCK, Blocks.END_ROD, Blocks.CRYING_OBSIDIAN,
-                () -> List.of(), "",
+        TOUR_HORLOGE("tour_horloge", "Tour de l'Horloge", 85, Famille.FEU, "molossard", 0xE0A050, "Chaque rouage est un piège, chaque heure une porte", "forteresse_infernale",
+                List.of("noyau_flamme", "acier_orc", "cristal_arcanique")),
+        TEMPLE_TEMPETES("temple_tempetes", "Temple des Tempêtes", 90, Famille.GLACE, "harfangel", 0xB0C8FF, "Des îles de marbre tenues ensemble par la foudre", "sanctuaire_glace",
+                List.of("eclat_givre", "cristal_arcanique", "essence_neant")),
+        CITE_SILENCE("cite_silence", "Cité du Silence", 95, Famille.NEANT, "fendith", 0x30A0A0, "Personne ne parle dans la cité engloutie sous la roche", "citadelle_neant",
+                List.of("essence_neant", "cristal_arcanique", "poussiere_ame")),
+        CITADELLE_NEANT("citadelle_neant", "Citadelle du Néant", 100, Famille.NEANT, "golith", 0xC080FF, "Au bord du monde, une couronne flotte au-dessus du vide", "citadelle_neant",
                 List.of("essence_neant", "cristal_arcanique"));
 
         public final String id;
         public final String label;
         public final int level;
-        public final Block wall;
-        public final Block floor;
-        public final Block accent;
-        public final Block light;
-        public final Block pillar;
-        public final Supplier<List<EntityType<?>>> mobs;
-        public final String bossKey;
+        /** Cles des monstres, du champion et du boss. */
+        public final List<String> mobs;
+        public final String elite;
+        public final String boss;
+        public final int color;
+        public final String lore;
+        /** Piste d'ambiance (une des cinq musiques de donjon). */
+        public final String music;
         public final List<String> loot;
 
-        DungeonType(String id, String label, int level, Block wall, Block floor, Block accent, Block light, Block pillar,
-                    Supplier<List<EntityType<?>>> mobs, String bossKey, List<String> loot) {
+        /** Boss propres a un donjon (un par donjon, faits un par un). */
+        private static final class BossPropre {   // classe a part : un enum ne peut pas lire ses statiques dans son constructeur
+            static final java.util.Map<String, String> MAP = java.util.Map.of(
+                    "mine_amethyste", "geodrax",
+                    "galion_brumes", "morvran", "grotte_mycelienne", "mycorhize",
+                    "jardins_suspendus", "ronceraine", "catacombes", "vesperal",
+                    "forge_naine", "fornax");
+        }
+
+        /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils passent avant ceux de la famille. */
+        private static final class MobsPropres {
+            static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
+                    "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
+                    "crypte_gobeline", List.of("mousserain", "ratelier", "chandeleur", "malletier", "fossoyeur"),
+                    "galion_brumes", List.of("noyeur"));
+
+            static List<String> of(String id, List<String> famille) {
+                List<String> own = MAP.get(id);
+                if (own == null) return famille;
+                List<String> all = new ArrayList<>(own);
+                all.addAll(famille);
+                return List.copyOf(all);
+            }
+        }
+
+        DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, String music, List<String> loot) {
             this.id = id;
             this.label = label;
             this.level = level;
-            this.wall = wall;
-            this.floor = floor;
-            this.accent = accent;
-            this.light = light;
-            this.pillar = pillar;
-            this.mobs = mobs;
-            this.bossKey = bossKey;
+            this.mobs = MobsPropres.of(id, famille.mobs);
+            this.boss = BossPropre.MAP.getOrDefault(id, famille.boss);   // boss propre au donjon, sinon celui de la famille
+            this.elite = elite;
+            this.color = color;
+            this.lore = lore;
+            this.music = music;
             this.loot = loot;
         }
 
@@ -110,7 +180,6 @@ public final class DungeonBuilder {
         l.add(new ItemStack(t.level >= 50 ? ModItems.POTION_MANA_MAJEURE.get() : t.level >= 20 ? ModItems.POTION_MANA.get() : ModItems.POTION_MANA_MINEURE.get(), 1 + r.nextInt(2)));
         if (r.nextInt(3) == 0) l.add(new ItemStack(ModItems.PIERRE_AMELIORATION.get(), 1));
         if (boss) {
-            if (ModItems.get(t.bossKey) != null) l.add(new ItemStack(ModItems.get(t.bossKey), 1));
             l.add(new ItemStack(ModItems.PARCHEMIN_TELEPORTATION.get(), 2));
         }
         return l;
@@ -118,7 +187,7 @@ public final class DungeonBuilder {
 
     /**
      * Construit un donjon stylise a partir de {@code origin} (vers le sud, +Z) et enregistre son teleporteur d'entree.
-     * Le plan et les ambiances sont dans {@link com.mmorpg.dungeon.StyledDungeon}.
+     * Le plan vient de {@link com.mmorpg.dungeon.Blueprint}.
      * @return la position du teleporteur
      */
     public static BlockPos buildDungeon(ServerLevel level, BlockPos origin, DungeonType t) {

@@ -4,7 +4,6 @@ import com.mmorpg.MMORPG;
 import com.mmorpg.dungeon.TrialData.Trial;
 import com.mmorpg.zone.ZoneData;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,7 +42,7 @@ public final class DungeonManager {
         Set<String> groups = new HashSet<>();
         for (Trial t : data.all()) groups.add(TrialData.group(t.id()));
         for (String g : groups) {
-            if (data.inGroup(g).stream().noneMatch(Trial::done)) {
+            if (data.inGroup(g).stream().noneMatch(Trial::done) || reserved(server, g)) {
                 EMPTY_SINCE.remove(g);
                 continue;
             }
@@ -79,40 +78,48 @@ public final class DungeonManager {
         return null;
     }
 
-    /** Remet a zero toutes les epreuves d'un donjon : herses refermees, dalles eteintes, monstres de vague retires. @return le nombre d'epreuves */
-    public static int reset(MinecraftServer server, String group) {
+    /** Exemplaire encore reserve par un groupe : c'est sa liberation qui le remet a neuf, jamais l'attente. */
+    private static boolean reserved(MinecraftServer server, String group) {
+        var slot = slotOf(server, group);
+        return slot != null && !slot.owner.isEmpty();
+    }
+
+    private static InstanceData.@Nullable Slot slotOf(MinecraftServer server, String group) {
+        for (var s : InstanceData.get(server).slots) if (InstanceManager.group(s.pool, s).equals(group)) return s;
+        return null;
+    }
+
+    /** Oublie l'avancee des epreuves d'un donjon (monstres et textes retires) sans toucher a ses blocs. @return le nombre d'epreuves */
+    static int forget(MinecraftServer server, String group) {
         TrialData data = TrialData.get(server);
+        ArenaEvents.forget(group);
         int n = 0;
         for (Trial t : data.inGroup(group)) {
             ServerLevel level = server.getLevel(t.dim());
             if (level == null) continue;
-            TrialManager.discardWaveMobs(level, t);
-            TrialManager.forget(t.id());
-            ArenaEvents.forgetKey(group);
-            closeGate(level, t);
-            for (int k = 0; k * 3 + 2 < t.pads().size() && k * 2 < t.states().size(); k++) {
-                BlockPos pad = new BlockPos(t.pads().get(k * 3), t.pads().get(k * 3 + 1), t.pads().get(k * 3 + 2));
-                level.setBlock(pad, TrialManager.state(t.states().get(k * 2)), 3);
-                // la lumiere posee au-dessus d'une dalle allumee (TrialManager.light) part avec elle
-                if (level.getBlockState(pad.above()).is(net.minecraft.world.level.block.Blocks.LIGHT)) level.setBlock(pad.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-            }
+            TrialManager.forget(level, t.id());
             data.markUndone(t.id());
             n++;
         }
         return n;
     }
 
-    private static void closeGate(ServerLevel level, Trial t) {
-        if (t.gate().size() != 6 || t.gateBlock().isEmpty() || t.kind().equals(TrialData.JUMP)) return;
-        var state = TrialManager.state(t.gateBlock());
-        for (int x = t.gate().get(0); x <= t.gate().get(3); x++) {
-            for (int y = t.gate().get(1); y <= t.gate().get(4); y++) {
-                for (int z = t.gate().get(2); z <= t.gate().get(5); z++) {
-                    BlockPos p = new BlockPos(x, y, z);
-                    if (level.getBlockState(p).isAir()) level.setBlock(p, state, 2);
-                }
-            }
+    /** Remet un donjon a neuf sur place : epreuves, herses, dalles et coffres. @return le nombre d'epreuves */
+    public static int reset(MinecraftServer server, String group) {
+        var trials = TrialData.get(server).inGroup(group);
+        int n = forget(server, group);
+        if (n == 0) return 0;
+        var slot = slotOf(server, group);
+        if (slot != null) {
+            slot.ready = false;
+            if (!slot.owner.isEmpty()) InstanceManager.finishNow(server, slot);
+            InstanceData.get(server).dirty();
+            return n;
         }
-        level.sendParticles(ParticleTypes.SMOKE, (t.gate().get(0) + t.gate().get(3)) / 2.0, t.gate().get(1) + 1.5, (t.gate().get(2) + t.gate().get(5)) / 2.0, 12, 1.5, 1, 0.3, 0.01);
+        ServerLevel level = server.getLevel(trials.getFirst().dim());
+        var type = TrialManager.typeOf(group);
+        var spec = TrialManager.spec(trials.getFirst());
+        if (level != null && type != null && spec != null) StyledDungeon.build(level, TrialManager.origin(trials.getFirst(), spec), type);
+        return n;
     }
 }

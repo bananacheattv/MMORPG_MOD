@@ -1,0 +1,1059 @@
+package com.mmorpg.client.model.donjon;
+
+import com.mmorpg.MMORPG;
+import com.mmorpg.client.fx.FxDraw;
+import com.mmorpg.entity.donjon.DungeonHazardEntity;
+import com.mmorpg.entity.donjon.GeodraxEntity;
+import com.mmorpg.entity.donjon.MorvranEntity;
+import com.mmorpg.entity.donjon.MycorhizeEntity;
+import com.mmorpg.entity.donjon.RonceraineEntity;
+import com.mmorpg.entity.donjon.VesperalEntity;
+import com.mmorpg.entity.donjon.FornaxEntity;
+import org.joml.Quaternionf;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import org.joml.Vector3f;
+
+import java.util.Random;
+
+/**
+ * Zones au sol des boss de donjon, dessinees selon leur aspect ({@link DungeonHazardEntity#style()}).
+ * <ul>
+ *   <li>Stalactite (Geodrax) : cercle fissure qui tourne et clignote de plus en plus vite, ombre qui grossit ; la stalactite
+ *       tombe les 7 derniers ticks, se fiche dans le sol, puis s'y enfonce.</li>
+ *   <li>Ligne de cristaux (Geodrax) : chaque prisme jaillit a son tour (2 ticks, leger rebond), reste, puis rentre.</li>
+ *   <li>Onde de resonance (Geodrax) : anneau et rideau de lumiere qui s'etendent au ras du sol (hauteur d'un saut).</li>
+ *   <li>Fissures (Geodrax) : etoile de failles lumineuses qui s'ouvre et s'eteint lentement.</li>
+ * </ul>
+ */
+public class DungeonHazardRenderer extends EntityRenderer<DungeonHazardEntity, DungeonHazardRenderer.State> {
+    private static final Identifier GEO_CIRCLE = tex("geodrax/cercle"), GEO_STALACTITE = tex("geodrax/stalactite"),
+            GEO_SPIKE = tex("geodrax/pointe"), GEO_WAVE = tex("geodrax/onde"), GEO_CRACKS = tex("geodrax/fissures");
+    private static final Identifier GAL_BALL = tex("morvran/boulet"), GAL_TARGET = tex("morvran/cercle_canon"), GAL_FOAM = tex("morvran/ecume"),
+            GAL_POOL = tex("morvran/flaque"), GAL_SPLASH = tex("morvran/eclaboussure");
+    private static final Identifier MYC_ROOT = tex("mycorhize/racine"), MYC_PUFF = tex("mycorhize/vesse"), MYC_TARGET = tex("mycorhize/cercle_spore"),
+            MYC_CLOUD = tex("mycorhize/nuage"), MYC_PULSE = tex("mycorhize/onde"), MYC_THREADS = tex("mycorhize/filaments"),
+            MYC_EARTH = tex("mycorhize/terre");
+    private static final Identifier RON_THORN = tex("ronceraine/ronce"), RON_TARGET = tex("ronceraine/cercle_epines"), RON_POD = tex("ronceraine/cosse"),
+            RON_BRAMBLE = tex("ronceraine/roncier"), RON_PETAL = tex("ronceraine/petale"), RON_PETAL_RING = tex("ronceraine/cercle_petales"),
+            RON_BEE = tex("ronceraine/abeille"), RON_BEAM = tex("ronceraine/rayon"), RON_BLOOM = tex("ronceraine/eclosion");
+    private static final Identifier VES_CHORD = tex("vesperal/onde_accord"), VES_KNELL = tex("vesperal/cercle_glas"), VES_COLUMN = tex("vesperal/colonne_ame"),
+            VES_SMOKE = tex("vesperal/fumee"), VES_NOTE = tex("vesperal/note"), VES_FUGUE = tex("vesperal/ligne_fugue"),
+            VES_CANDLES = tex("vesperal/cercle_cierges"), VES_REQUIEM = tex("vesperal/requiem");
+    private static final Identifier FOR_CIRCLE = tex("fornax/cercle_forge"), FOR_CRACKS = tex("fornax/failles"), FOR_FLOW = tex("fornax/coulee"),
+            FOR_POOL = tex("fornax/flaque"), FOR_WAVE = tex("fornax/onde_chaleur"), FOR_ANVIL = tex("fornax/enclume");
+
+    public static class State extends EntityRenderState {
+        int kind, style, life, delay, seed;
+        float radius, age, yaw;
+    }
+
+    private static Identifier tex(String path) {
+        return MMORPG.id("textures/entity/" + path + ".png");
+    }
+
+    public DungeonHazardRenderer(EntityRendererProvider.Context c) {
+        super(c);
+    }
+
+    @Override
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public boolean shouldRender(DungeonHazardEntity entity, Frustum culler, double camX, double camY, double camZ, float partialTicks) {
+        return true;
+    }
+
+    @Override
+    public void extractRenderState(DungeonHazardEntity e, State s, float partial) {
+        super.extractRenderState(e, s, partial);
+        s.kind = e.kind();
+        s.style = e.style();
+        s.life = e.life();
+        s.delay = e.delay();
+        s.radius = e.radius();
+        s.age = e.tickCount + partial;
+        s.seed = e.getId();
+        s.yaw = e.getYRot();
+    }
+
+    @Override
+    public void submit(State s, PoseStack ps, SubmitNodeCollector out, CameraRenderState camera) {
+        switch (s.style) {
+            case DungeonHazardEntity.GEO_STALACTITE -> stalactite(s, ps, out);
+            case DungeonHazardEntity.GEO_SPIKES -> spikes(s, ps, out);
+            case DungeonHazardEntity.GEO_WAVE -> wave(s, ps, out);
+            case DungeonHazardEntity.GEO_CRACKS -> cracks(s, ps, out, GEO_CRACKS, GeodraxEntity.AME, GeodraxEntity.PALE);
+            case DungeonHazardEntity.GAL_BOULET -> cannonball(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.GAL_VAGUE -> swell(s, ps, out);
+            case DungeonHazardEntity.GAL_FLAQUE -> pool(s, ps, out);
+            case DungeonHazardEntity.GAL_BRUME -> mist(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.GAL_FRACAS -> cracks(s, ps, out, GAL_SPLASH, MorvranEntity.GHOST, MorvranEntity.PALE);
+            case DungeonHazardEntity.MYC_RACINES -> roots(s, ps, out);
+            case DungeonHazardEntity.MYC_VESSE -> puffball(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.MYC_NUAGE -> sporeCloud(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.MYC_ONDE -> pulse(s, ps, out);
+            case DungeonHazardEntity.MYC_TERTRE -> mound(s, ps, out);
+            case DungeonHazardEntity.MYC_FILAMENTS -> threads(s, ps, out);
+            case DungeonHazardEntity.RON_RONCES -> brambleRing(s, ps, out);
+            case DungeonHazardEntity.RON_COSSE -> seedPod(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.RON_RONCIER -> thicket(s, ps, out);
+            case DungeonHazardEntity.RON_ESSAIM -> swarm(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.RON_PETALES -> petalBlades(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.RON_LIANE -> vineLash(s, ps, out);
+            case DungeonHazardEntity.RON_RAYON -> sunbeam(s, ps, out);
+            case DungeonHazardEntity.RON_ECLOSION -> solarBloom(s, ps, out);
+            case DungeonHazardEntity.VES_FUMEE -> incense(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.VES_ACCORD -> chord(s, ps, out, VES_CHORD, 1.0F);
+            case DungeonHazardEntity.VES_REQUIEM -> chord(s, ps, out, VES_REQUIEM, 2.2F);
+            case DungeonHazardEntity.VES_GLAS -> knell(s, ps, out);
+            case DungeonHazardEntity.VES_FUGUE -> fugue(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.VES_NOTE -> fallingNote(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.VES_CIERGES -> candleCircle(s, ps, out);
+            case DungeonHazardEntity.VES_DIES -> diesIrae(s, ps, out);
+            case DungeonHazardEntity.FOR_FAILLE -> cracks(s, ps, out, FOR_CRACKS, FornaxEntity.EMBER, FornaxEntity.HOT);
+            case DungeonHazardEntity.FOR_COULEE -> moltenFlow(s, ps, out, camera.orientation, 0.95F, false);
+            case DungeonHazardEntity.FOR_FOURNAISE -> moltenFlow(s, ps, out, camera.orientation, 0.6F, true);
+            case DungeonHazardEntity.FOR_FLAQUE -> moltenPool(s, ps, out);
+            case DungeonHazardEntity.FOR_CHALEUR -> heatWave(s, ps, out, 1.0F);
+            case DungeonHazardEntity.FOR_FRAPPE -> heatWave(s, ps, out, 0.7F);
+            case DungeonHazardEntity.FOR_ENCLUME -> fallingAnvil(s, ps, out);
+            case DungeonHazardEntity.RON_LIEN -> vineTether(s, ps, out, camera.orientation);
+            case DungeonHazardEntity.FOR_FOYER -> furnaceMouth(s, ps, out);
+            default -> {
+            }
+        }
+        super.submit(s, ps, out, camera);
+    }
+
+    /** Deux quads croises verticaux de largeur w entre y0 et y1 (texture entiere, v = 0 en haut). */
+    private static void crossed(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float x, float z, float y0, float y1, float w,
+                                float rot, float lean, int col) {
+        for (int j = 0; j < 2; j++) {
+            float c = Mth.cos(rot + j * Mth.HALF_PI) * w, sn = Mth.sin(rot + j * Mth.HALF_PI) * w;
+            float lx = Mth.cos(rot) * lean, lz = Mth.sin(rot) * lean;
+            FxDraw.quad(b, p, new Vector3f(x - c, y0, z - sn), new Vector3f(x + c, y0, z + sn), new Vector3f(x + c + lx, y1, z + sn + lz),
+                    new Vector3f(x - c + lx, y1, z - sn + lz), 0, 0, 1, 1, col);
+        }
+    }
+
+    private void stalactite(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.4F));
+            out.submitCustomGeometry(ps, FxDraw.additive(GEO_CIRCLE), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(GeodraxEntity.AME, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.6F * warn), -t * 0.05F, FxDraw.col(GeodraxEntity.PALE, 0.3F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->                 // ombre de la stalactite qui approche
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.3F + 0.7F * warn), 0, FxDraw.colA(0x000000, 0.55F * warn)));
+        }
+        float fall = d - 7;
+        if (t < fall) return;
+        float k = Mth.clamp((t - fall) / 7.0F, 0.0F, 1.0F);
+        float y = 9.0F * (1.0F - k * k);                                                   // chute acceleree
+        float sink = t > d ? Mth.clamp((t - d - 14) / (s.life - d - 14.0F), 0.0F, 1.0F) : 0.0F;
+        float h = 2.6F, base = y - 0.7F - sink * 2.4F;
+        float rot = (s.seed % 13) * 0.4F, lean = t >= d ? 0.18F : 0.0F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(GEO_STALACTITE), (p, b) ->
+                crossed(b, p, 0, 0, base + h, base, 0.42F, rot, lean, FxDraw.colA(0xFFFFFF, sink > 0.8F ? (1 - sink) * 5 : 1.0F)));
+        if (t >= d) {
+            float flash = Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.4F, 0, FxDraw.col(GeodraxEntity.PALE, 0.8F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.additive(GEO_CRACKS), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.1F, rot, FxDraw.col(GeodraxEntity.AME, (0.5F + 0.5F * flash) * fade)));
+        }
+    }
+
+    private void spikes(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        int n = Math.max(1, (int) (s.radius / DungeonHazardEntity.LINE_STEP));
+        Random rnd = new Random(s.seed * 17L);
+        float fadeAll = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(GEO_SPIKE), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float side = (rnd.nextFloat() - 0.5F) * 0.8F, hgt = 1.2F + rnd.nextFloat() * 0.9F + Math.min(i, 8) * 0.06F;
+                float w = 0.26F + rnd.nextFloat() * 0.14F, lean = (rnd.nextFloat() - 0.5F) * 0.6F, rot = rnd.nextFloat() * Mth.PI;
+                float up = t - s.delay - i;
+                float k = up < 0 ? 0 : up < 2 ? FxDraw.ease(up / 2.0F) * 1.12F : up < 3 ? 1.12F - 0.12F * (up - 2) : 1.0F;
+                k *= Mth.clamp((s.life - 10 - t) / 10.0F + 1.0F, 0.0F, 1.0F);
+                if (k <= 0) continue;
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                float x = dx * dd - dz * side, z = dz * dd + dx * side;
+                crossed(b, p, x, z, -0.25F, hgt * k - 0.25F, w, rot, lean * k, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            int risen = Math.min(n, (int) (t - s.delay));
+            for (int i = 0; i < risen; i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                float fresh = Mth.clamp(1.0F - (t - s.delay - i) / 10.0F, 0.0F, 1.0F);
+                FxDraw.ground(b, p, dx * dd, 0.05F, dz * dd, 0.8F, 0, FxDraw.col(GeodraxEntity.AME, (0.25F + 0.5F * fresh) * fadeAll));
+            }
+            // annonce : trainee lumineuse au sol, devant la pointe qui progresse
+            float head = Mth.clamp(t - s.delay, 0, n);
+            for (int i = (int) head; i < Math.min(n, head + 4); i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                FxDraw.ground(b, p, dx * dd, 0.04F, dz * dd, 0.5F, 0, FxDraw.col(GeodraxEntity.PALE, 0.25F * (1 - (i - head) / 4.0F)));
+            }
+        });
+    }
+
+    private void wave(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        boolean hurts = s.kind == DungeonHazardEntity.WAVE;
+        float hgt = hurts ? 0.85F : 0.5F;
+        out.submitCustomGeometry(ps, FxDraw.additive(GEO_WAVE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.9F * fade));
+            FxDraw.ground(b, p, 0, 0.4F, 0, r * 0.97F, -t * 0.03F, FxDraw.col(0xFFFFFF, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.93F, hgt, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(GeodraxEntity.AME, 0.8F * fade)));
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F, 0, FxDraw.col(GeodraxEntity.PALE, 0.7F * (1 - t / 8.0F))));
+    }
+
+    private void cracks(State s, PoseStack ps, SubmitNodeCollector out, Identifier tex, int color, int flashColor) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+        float flash = Mth.clamp(1.0F - t / 10.0F, 0.0F, 1.0F);
+        float rot = (s.seed % 11) * 0.57F;
+        out.submitCustomGeometry(ps, FxDraw.additive(tex), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, s.radius * open, rot, FxDraw.col(color, (0.55F + 0.45F * flash) * fade)));
+        out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.035F, 0, s.radius * open * 0.9F, rot + 0.8F, FxDraw.colA(0x000000, 0.5F * fade)));
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.2F, 0, FxDraw.col(flashColor, 0.6F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Morvran
+
+    /** Boulet fantome : barre de navire qui tourne et clignote, ombre qui grossit ; le boulet arrive en cloche du large les
+     *  12 derniers ticks (lueur, trainee), puis eclaboussure et fissures. */
+    private void cannonball(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(GAL_TARGET), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.04F, FxDraw.col(MorvranEntity.GHOST, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.65F * warn), -t * 0.06F, FxDraw.col(MorvranEntity.PALE, 0.35F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fly = d - 12;
+            if (t >= fly) {
+                float k = Mth.clamp((t - fly) / 12.0F, 0.0F, 1.0F);
+                float rot = (s.seed % 8) * 0.785F;
+                float dx = Mth.cos(rot) * 9.0F * (1 - k), dz = Mth.sin(rot) * 9.0F * (1 - k);
+                float y = 0.4F + 10.0F * (1 - k) * (0.6F + 0.4F * (1 - k));
+                float k2 = Math.max(0.0F, k - 0.12F);
+                float px = Mth.cos(rot) * 9.0F * (1 - k2), pz = Mth.sin(rot) * 9.0F * (1 - k2), py = 0.4F + 10.0F * (1 - k2) * (0.6F + 0.4F * (1 - k2));
+                out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                    FxDraw.billboard(b, p, cam, dx, y, dz, 1.3F, 0, FxDraw.col(MorvranEntity.GHOST, 0.6F));
+                    FxDraw.ribbon(b, p, cam, new Vector3f(px, py, pz), new Vector3f(dx, y, dz), 0.05F, 0.3F, 0, 1,
+                            FxDraw.col(MorvranEntity.DEEP, 0.0F), FxDraw.col(MorvranEntity.GHOST, 0.7F));
+                });
+                out.submitCustomGeometry(ps, FxDraw.translucent(GAL_BALL), (p, b) ->
+                        FxDraw.billboard(b, p, cam, dx, y, dz, 0.55F, t * 0.3F, 0xFFFFFFFF));
+            }
+        } else {
+            float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(MorvranEntity.PALE, 0.8F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.additive(GAL_SPLASH), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.05F, 0, r * (0.7F + 0.6F * FxDraw.ease(k)), (s.seed % 9) * 0.7F,
+                            FxDraw.col(MorvranEntity.GHOST, (0.4F + 0.6F * flash) * fade)));
+            out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * 0.9F, (s.seed % 7) * 0.9F, FxDraw.colA(0x000000, 0.55F * fade)));
+            if (t < d + 6) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * (0.4F + k * 1.4F), 1.6F * flash, 20, 0, FxDraw.col(MorvranEntity.PALE, 0.6F * flash)));
+        }
+    }
+
+    /** Lame de fond : mur d'eau translucide qui s'etend au ras du pont (hauteur d'un saut), crete d'ecume, ressac derriere. */
+    private void swell(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        boolean hurts = s.kind == DungeonHazardEntity.WAVE;
+        float hgt = hurts ? 0.95F : 0.55F;
+        out.submitCustomGeometry(ps, FxDraw.additive(GAL_FOAM), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.015F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, hgt * 0.9F, 0, r * 0.985F, -t * 0.02F, FxDraw.col(0xFFFFFF, 0.55F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, hgt, Math.max(24, (int) (r * 6)), t * 0.04F, FxDraw.colA(0x2A8A90, 0.55F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt * 1.1F, Math.max(24, (int) (r * 6)), -t * 0.05F, FxDraw.col(MorvranEntity.GHOST, 0.7F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.88F, hgt * 0.55F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(MorvranEntity.PALE, 0.35F * fade));
+        });
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F, 0, FxDraw.col(MorvranEntity.PALE, 0.7F * (1 - t / 8.0F))));
+    }
+
+    /** Flaque d'eau noire : s'etale, frissonne (cercles d'ecume qui partent du centre), luit faiblement, se resorbe. */
+    private void pool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, rot = (s.seed % 13) * 0.48F;
+        boolean hurts = s.kind == DungeonHazardEntity.POOL && t >= s.delay;
+        out.submitCustomGeometry(ps, FxDraw.translucent(GAL_POOL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.92F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(GAL_FOAM), (p, b) -> {
+            for (int i = 0; i < 2; i++) {
+                float ph = ((t * 0.025F) + i * 0.5F) % 1.0F;
+                FxDraw.ground(b, p, 0, 0.045F, 0, r * (0.2F + 0.75F * ph), rot + i, FxDraw.col(MorvranEntity.GHOST, 0.3F * (1 - ph) * fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.05F, 0, FxDraw.col(MorvranEntity.DEEP, (hurts ? 0.45F + 0.15F * Mth.sin(t * 0.3F) : 0.25F) * fade)));
+    }
+
+    /** Nappe de brume : volutes grises qui roulent et montent lentement, voile au ras du sol. */
+    private void mist(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 25.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        Random rnd = new Random(s.seed * 31L);
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.1F, 0, r * 1.1F * open, t * 0.01F, FxDraw.colA(MorvranEntity.MIST, 0.35F * fade));
+            int n = 6 + (int) (r * 2);
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.012F * (rnd.nextBoolean() ? 1 : -1);
+                float rr = (0.25F + 0.75F * rnd.nextFloat()) * r * open, h = 0.5F + rnd.nextFloat() * 1.6F + t * 0.01F;
+                float size = 1.4F + rnd.nextFloat() * 1.6F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, size, a + t * 0.02F,
+                        FxDraw.colA(MorvranEntity.MIST, (0.22F + 0.12F * rnd.nextFloat()) * fade * open));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------ Mycorhize
+
+    /** Racines : souches noueuses qui crevent le sol l'une apres l'autre, motte de terre et lueur verte a leur pied. */
+    private void roots(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        int n = Math.max(1, (int) (s.radius / DungeonHazardEntity.LINE_STEP));
+        Random rnd = new Random(s.seed * 23L);
+        float fadeAll = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_ROOT), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float side = (rnd.nextFloat() - 0.5F) * 0.9F, hgt = 1.0F + rnd.nextFloat() * 0.9F + Math.min(i, 8) * 0.05F;
+                float w = 0.22F + rnd.nextFloat() * 0.12F, lean = (rnd.nextFloat() - 0.5F) * 0.9F, rot = rnd.nextFloat() * Mth.PI;
+                float up = t - s.delay - i;
+                float k = up < 0 ? 0 : up < 2 ? FxDraw.ease(up / 2.0F) * 1.15F : up < 3 ? 1.15F - 0.15F * (up - 2) : 1.0F;
+                k *= Mth.clamp((s.life - 10 - t) / 10.0F + 1.0F, 0.0F, 1.0F);
+                if (k <= 0) continue;
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                float x = dx * dd - dz * side, z = dz * dd + dx * side;
+                crossed(b, p, x, z, -0.2F, hgt * k - 0.2F, w, rot, lean * k, 0xFFFFFFFF);
+                if (rnd.nextFloat() < 0.5F) crossed(b, p, x + dz * 0.35F, z - dx * 0.35F, -0.2F, hgt * 0.55F * k - 0.2F, w * 0.7F, rot + 1.0F, -lean * k, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_EARTH), (p, b) -> {
+            int risen = Math.min(n, (int) (t - s.delay));
+            for (int i = 0; i < risen; i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                FxDraw.ground(b, p, dx * dd, 0.03F + (i % 3) * 0.002F, dz * dd, 0.75F, i * 1.3F, FxDraw.colA(0xFFFFFF, 0.9F * fadeAll));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            int risen = Math.min(n, (int) (t - s.delay));
+            for (int i = 0; i < risen; i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                float fresh = Mth.clamp(1.0F - (t - s.delay - i) / 10.0F, 0.0F, 1.0F);
+                FxDraw.ground(b, p, dx * dd, 0.05F, dz * dd, 0.8F, 0, FxDraw.col(MycorhizeEntity.GLOW, (0.2F + 0.45F * fresh) * fadeAll));
+            }
+            float head = Mth.clamp(t - s.delay, 0, n);
+            for (int i = (int) head; i < Math.min(n, head + 4); i++) {
+                float dd = (float) (1.2 + i * DungeonHazardEntity.LINE_STEP);
+                FxDraw.ground(b, p, dx * dd, 0.04F, dz * dd, 0.5F, 0, FxDraw.col(MycorhizeEntity.PALE, 0.25F * (1 - (i - head) / 4.0F)));
+            }
+        });
+    }
+
+    /** Vesse-de-loup : rond de sorciere qui tourne et clignote, ombre qui grossit ; la vesse tombe en cloche les 14 derniers
+     *  ticks en tournoyant, puis eclate (bouffee de spores, terre). */
+    private void puffball(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(MYC_TARGET), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(MycorhizeEntity.GLOW, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.6F * warn), -t * 0.05F, FxDraw.col(MycorhizeEntity.PALE, 0.3F * warn));
+            });
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fly = d - 14;
+            if (t >= fly) {
+                float k = Mth.clamp((t - fly) / 14.0F, 0.0F, 1.0F);
+                float rot = (s.seed % 8) * 0.785F;
+                float dx = Mth.cos(rot) * 6.0F * (1 - k), dz = Mth.sin(rot) * 6.0F * (1 - k);
+                float y = 0.35F + 4.0F * Mth.sin((1 - k) * Mth.PI * 0.5F + k * 0.0F) * (1 - k) * 2.2F;
+                out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) -> {
+                    for (int i = 1; i <= 3; i++) {
+                        float k2 = Math.max(0.0F, k - 0.06F * i);
+                        float px = Mth.cos(rot) * 6.0F * (1 - k2), pz = Mth.sin(rot) * 6.0F * (1 - k2);
+                        float py = 0.35F + 4.0F * Mth.sin((1 - k2) * Mth.PI * 0.5F) * (1 - k2) * 2.2F;
+                        FxDraw.billboard(b, p, cam, px, py, pz, 0.5F + i * 0.15F, t * 0.1F + i, FxDraw.colA(MycorhizeEntity.SPORE, 0.35F / i));
+                    }
+                });
+                out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                        FxDraw.billboard(b, p, cam, dx, y, dz, 1.0F, 0, FxDraw.col(MycorhizeEntity.GLOW, 0.45F)));
+                out.submitCustomGeometry(ps, FxDraw.translucent(MYC_PUFF), (p, b) ->
+                        FxDraw.billboard(b, p, cam, dx, y, dz, 0.6F, t * 0.25F, 0xFFFFFFFF));
+            }
+        } else {
+            float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(MycorhizeEntity.PALE, 0.7F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(MYC_EARTH), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * 0.8F, (s.seed % 7) * 0.9F, FxDraw.colA(0xFFFFFF, 0.85F * fade)));
+            Random rnd = new Random(s.seed * 7L);
+            out.submitCustomGeometry(ps, FxDraw.translucent(MYC_CLOUD), (p, b) -> {
+                for (int i = 0; i < 6; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * (0.2F + 0.9F * FxDraw.ease(k)) * rnd.nextFloat();
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.4F + rnd.nextFloat() * 1.2F + k * 0.6F, Mth.sin(a) * rr, 1.2F + 1.4F * k, a,
+                            FxDraw.colA(0xFFFFFF, 0.75F * (1 - k * 0.6F) * fade));
+                }
+            });
+        }
+    }
+
+    /** Nuage de spores : volutes vert-gris qui roulent et montent lentement, voile luisant au sol. */
+    private void sporeCloud(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 22.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        boolean hurts = s.kind == DungeonHazardEntity.POOL && t >= s.delay;
+        Random rnd = new Random(s.seed * 41L);
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.1F * open, 0, FxDraw.col(MycorhizeEntity.GLOW, (hurts ? 0.3F + 0.1F * Mth.sin(t * 0.3F) : 0.15F) * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_CLOUD), (p, b) -> {
+            int n = 5 + (int) (r * 2.5F);
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.01F * (rnd.nextBoolean() ? 1 : -1);
+                float rr = (0.15F + 0.8F * rnd.nextFloat()) * r * open, h = 0.4F + rnd.nextFloat() * 1.3F + Mth.sin(t * 0.05F + i) * 0.15F;
+                float size = 1.1F + rnd.nextFloat() * 1.3F;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, size * (0.7F + 0.3F * open), a + t * 0.015F,
+                        FxDraw.colA(0xFFFFFF, (0.5F + 0.25F * rnd.nextFloat()) * fade * open));
+            }
+        });
+    }
+
+    /** Onde de mycelium : crete verte qui court au ras du sol (hauteur d'un saut), filaments qui la suivent, rideau translucide. */
+    private void pulse(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        boolean hurts = s.kind == DungeonHazardEntity.WAVE;
+        float hgt = hurts ? 0.85F : 0.45F;
+        out.submitCustomGeometry(ps, FxDraw.additive(MYC_PULSE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.015F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.3F, 0, r * 0.985F, -t * 0.02F, FxDraw.col(0xFFFFFF, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.translucent(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, hgt, Math.max(24, (int) (r * 6)), t * 0.04F, FxDraw.colA(0x7A9A60, 0.45F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt * 1.05F, Math.max(24, (int) (r * 6)), -t * 0.05F, FxDraw.col(MycorhizeEntity.GLOW, 0.7F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, hgt * 0.5F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(MycorhizeEntity.HEART, 0.3F * fade));
+        });
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F, 0, FxDraw.col(MycorhizeEntity.PALE, 0.7F * (1 - t / 8.0F))));
+    }
+
+    /** Terre qui creve : motte retournee qui s'ouvre, fissures luisantes, eclair vert, puis se tasse. */
+    private void mound(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 4.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float flash = Mth.clamp(1.0F - t / 10.0F, 0.0F, 1.0F);
+        float rot = (s.seed % 11) * 0.57F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(MYC_EARTH), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.032F + (s.seed % 5) * 0.002F, 0, s.radius * open, rot, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.038F, 0, s.radius * open * 0.9F, rot + 0.8F, FxDraw.colA(0x000000, 0.45F * fade)));
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, s.radius * 1.2F, 0, FxDraw.col(MycorhizeEntity.GLOW, 0.55F * flash)));
+    }
+
+    /** Filaments luisants : le reseau de mycelium s'etend au sol depuis le centre et palpite doucement. */
+    private void threads(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 30.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 30.0F, 0.0F, 1.0F);
+        float beat = 0.75F + 0.25F * Mth.sin(t * 0.22F);
+        float rot = (s.seed % 13) * 0.48F;
+        out.submitCustomGeometry(ps, FxDraw.additive(MYC_THREADS), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.042F, 0, s.radius * open, rot, FxDraw.col(MycorhizeEntity.GLOW, 0.75F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.044F, 0, s.radius * open * 0.7F, rot + 1.9F, FxDraw.col(MycorhizeEntity.PALE, 0.35F * beat * fade));
+        });
+    }
+
+    // ---------------------------------------------------------------------------------------------- Ronceraine
+
+    /** Etreinte : cercle d'epines qui tourne et clignote ; a la frappe, une couronne de ronces jaillit tout autour (penchees vers
+     *  l'interieur), le roncier tapisse le sol, puis tout rentre. Rayon 2,2 sans annonce (VISUAL) : jaillit tout de suite. */
+    private void brambleRing(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(RON_TARGET), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(RonceraineEntity.LEAF, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.55F * warn), -t * 0.05F, FxDraw.col(RonceraineEntity.POLLEN, 0.3F * warn));
+            });
+            return;
+        }
+        float up = t - d, fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        float k = up < 3 ? FxDraw.ease(up / 3.0F) * 1.12F : up < 5 ? 1.12F - 0.06F * (up - 3) : 1.0F;
+        k *= fade;
+        float kk = k;
+        Random rnd = new Random(s.seed * 31L);
+        int n = Math.max(10, (int) (r * 6));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_BRAMBLE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.035F, 0, r * 1.05F * Math.min(1.0F, up / 3.0F + 0.3F), (s.seed % 9) * 0.7F, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float a = Mth.TWO_PI * i / n + rnd.nextFloat() * 0.3F, rr = r * (0.82F + rnd.nextFloat() * 0.25F);
+                float x = Mth.cos(a) * rr, z = Mth.sin(a) * rr;
+                float hgt = (1.4F + rnd.nextFloat() * 1.1F) * kk, w = 0.28F + rnd.nextFloat() * 0.12F;
+                // penchee vers le centre : le sommet se rapproche de l'axe
+                FxDraw.quad(b, p, new Vector3f(x - Mth.sin(a) * w, -0.1F, z + Mth.cos(a) * w), new Vector3f(x + Mth.sin(a) * w, -0.1F, z - Mth.cos(a) * w),
+                        new Vector3f(x * 0.6F + Mth.sin(a) * w * 0.3F, hgt, z * 0.6F - Mth.cos(a) * w * 0.3F),
+                        new Vector3f(x * 0.6F - Mth.sin(a) * w * 0.3F, hgt, z * 0.6F + Mth.cos(a) * w * 0.3F), 0, 0, 1, 1, 0xFFFFFFFF);
+                if (i % 2 == 0) crossed(b, p, x * 1.1F, z * 1.1F, -0.1F, hgt * 0.6F, w * 0.8F, a, -0.3F * kk, 0xFFFFFFFF);
+            }
+        });
+        float flash = Mth.clamp(1.0F - up / 8.0F, 0.0F, 1.0F);
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.4F, 0, FxDraw.col(RonceraineEntity.LEAF, 0.5F * flash)));
+    }
+
+    /** Cosse de graines : cercle d'epines dore qui clignote, ombre qui grossit ; la cosse tombe en cloche en tournoyant les 14
+     *  derniers ticks, puis eclate (eclair dore, debris de feuilles). */
+    private void seedPod(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(RON_TARGET), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F, 0, r * open, -t * 0.04F, FxDraw.col(RonceraineEntity.POLLEN, (0.4F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.5F * warn)));
+            float fly = d - 14;
+            if (t >= fly) {
+                float k = Mth.clamp((t - fly) / 14.0F, 0.0F, 1.0F);
+                float rot = (s.seed % 8) * 0.785F;
+                float dx = Mth.cos(rot) * 6.0F * (1 - k), dz = Mth.sin(rot) * 6.0F * (1 - k);
+                float y = 0.35F + 8.8F * Mth.sin((1 - k) * Mth.PI * 0.5F) * (1 - k);
+                out.submitCustomGeometry(ps, FxDraw.translucent(RON_PETAL), (p, b) -> {
+                    for (int i = 1; i <= 3; i++) {
+                        float k2 = Math.max(0.0F, k - 0.06F * i);
+                        float px = Mth.cos(rot) * 6.0F * (1 - k2), pz = Mth.sin(rot) * 6.0F * (1 - k2);
+                        float py = 0.35F + 8.8F * Mth.sin((1 - k2) * Mth.PI * 0.5F) * (1 - k2);
+                        FxDraw.billboard(b, p, cam, px, py, pz, 0.22F, t * 0.3F + i * 2, FxDraw.colA(0xFFFFFF, 0.7F / i));
+                    }
+                });
+                out.submitCustomGeometry(ps, FxDraw.translucent(RON_POD), (p, b) -> FxDraw.billboard(b, p, cam, dx, y, dz, 0.55F, t * 0.35F, 0xFFFFFFFF));
+            }
+        } else {
+            float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.5F, 0, FxDraw.col(RonceraineEntity.POLLEN, 0.75F * flash)));
+            Random rnd = new Random(s.seed * 7L);
+            out.submitCustomGeometry(ps, FxDraw.translucent(RON_POD), (p, b) -> {
+                for (int i = 0; i < 5; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * 0.9F * FxDraw.ease(k);
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, 0.3F + Mth.sin(k * Mth.PI) * 1.0F, Mth.sin(a) * rr, 0.25F * (1 - k * 0.5F), a + t * 0.3F,
+                            FxDraw.colA(0xFFFFFF, flash));
+                }
+            });
+        }
+    }
+
+    /** Roncier : enchevetrement de ronces qui s'etend au sol, quelques tiges dressees qui frissonnent, puis se resorbe. */
+    private void thicket(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 16.0F, 0.0F, 1.0F);
+        float r = s.radius * open, rot = (s.seed % 11) * 0.57F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_BRAMBLE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.033F + (s.seed % 5) * 0.002F, 0, r * 0.7F, rot + 1.7F, FxDraw.colA(0xFFFFFF, 0.8F * fade));
+        });
+        Random rnd = new Random(s.seed * 13L);
+        int n = Math.max(3, (int) (s.radius * 2.2F));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI, rr = (float) Math.sqrt(rnd.nextFloat()) * r * 0.85F;
+                float hgt = (0.5F + rnd.nextFloat() * 0.6F) * open * fade, sway = 0.12F * Mth.sin(t * 0.15F + i);
+                crossed(b, p, Mth.cos(a) * rr, Mth.sin(a) * rr, -0.05F, hgt, 0.18F, a, sway, 0xFFFFFFFF);
+            }
+        });
+    }
+
+    /** Essaim : nuee d'abeilles qui tourbillonne en boule (chacune son orbite), ombre et voile sombre au sol. */
+    private void swarm(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 12.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 14.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * 1.2F * open, 0, FxDraw.colA(0x000000, 0.45F * fade)));
+        Random rnd = new Random(s.seed * 17L);
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_BEE), (p, b) -> {
+            for (int i = 0; i < 34; i++) {
+                float sp = 0.18F + rnd.nextFloat() * 0.25F, ph = rnd.nextFloat() * Mth.TWO_PI, tilt = rnd.nextFloat() * 1.2F - 0.6F;
+                float rr = r * (0.35F + rnd.nextFloat() * 0.75F) * open, hy = 1.0F + rnd.nextFloat() * 1.2F;
+                float a = ph + t * sp * (i % 2 == 0 ? 1 : -1);
+                float x = Mth.cos(a) * rr, z = Mth.sin(a) * rr, y = hy + Mth.sin(a * 2 + tilt) * 0.4F + Mth.sin(t * 0.9F + i) * 0.06F;
+                FxDraw.billboard(b, p, cam, x, y, z, 0.13F, 0, FxDraw.colA(0xFFFFFF, fade));
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.SMOKE), (p, b) ->
+                FxDraw.billboard(b, p, cam, 0, 1.5F, 0, r * 1.1F * open, t * 0.02F, FxDraw.colA(0x2A1C08, 0.22F * fade)));
+    }
+
+    /** Petales tranchants : cercle de petales qui s'allume, petales qui tombent en spirale ; a la frappe, eclair rose et gerbe de
+     *  petales qui partent en tournoyant. */
+    private void petalBlades(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, r = s.radius;
+        Random rnd = new Random(s.seed * 5L);
+        if (t < d) {
+            float warn = Mth.clamp(t / d, 0.0F, 1.0F), open = FxDraw.ease(Mth.clamp(t / 5.0F, 0.0F, 1.0F));
+            out.submitCustomGeometry(ps, FxDraw.additive(RON_PETAL_RING), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, r * open, t * 0.08F, FxDraw.col(RonceraineEntity.ROSE, 0.4F + 0.55F * warn)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(RON_PETAL), (p, b) -> {
+                for (int i = 0; i < 5; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.2F, rr = r * 0.6F * (1 - warn * 0.5F);
+                    float y = 3.5F * (1 - warn) + 0.3F + rnd.nextFloat() * 0.6F;
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, y, Mth.sin(a) * rr, 0.2F, a + t * 0.4F, FxDraw.colA(0xFFFFFF, 0.9F));
+                }
+            });
+        } else {
+            float k = Mth.clamp((t - d) / 14.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.SLASH), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.8F + 0.6F * k), (s.seed % 6) * 1.04F, FxDraw.col(RonceraineEntity.PINK, 0.9F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.3F, 0, FxDraw.col(RonceraineEntity.ROSE, 0.6F * flash)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(RON_PETAL), (p, b) -> {
+                for (int i = 0; i < 10; i++) {
+                    float a = rnd.nextFloat() * Mth.TWO_PI, rr = r * (0.3F + 1.2F * FxDraw.ease(k)) * (0.5F + rnd.nextFloat() * 0.5F);
+                    float y = 0.3F + Mth.sin(k * Mth.PI) * (0.6F + rnd.nextFloat() * 0.8F);
+                    FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, y, Mth.sin(a) * rr, 0.22F, a + t * 0.6F, FxDraw.colA(0xFFFFFF, flash));
+                }
+            });
+        }
+    }
+
+    /** Liane de la serre : une ronce fuse au ras du sol jusqu'au bout (rayon = longueur), puis se retracte. */
+    private void vineLash(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        float ext = t < 5 ? FxDraw.ease(t / 5.0F) : t < 12 ? 1.0F : Mth.clamp(1.0F - (t - 12) / 10.0F, 0.0F, 1.0F);
+        float len = s.radius * ext;
+        int n = Math.max(1, (int) (len / 0.6F));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {
+                float d0 = 0.8F + i * 0.6F, d1 = d0 + 0.75F, y = 1.0F - 0.6F * (d0 / Math.max(1.0F, s.radius)) + 0.12F * Mth.sin(i * 1.3F + t);
+                float w = 0.16F;
+                // segment couche a l'horizontale (deux plans croises), la pointe vers le bout
+                FxDraw.quad(b, p, new Vector3f(dx * d0 - dz * w, y, dz * d0 + dx * w), new Vector3f(dx * d0 + dz * w, y, dz * d0 - dx * w),
+                        new Vector3f(dx * d1 + dz * w, y, dz * d1 - dx * w), new Vector3f(dx * d1 - dz * w, y, dz * d1 + dx * w), 0, 0, 1, 1, 0xFFFFFFFF);
+                FxDraw.quad(b, p, new Vector3f(dx * d0, y - w, dz * d0), new Vector3f(dx * d0, y + w, dz * d0),
+                        new Vector3f(dx * d1, y + w, dz * d1), new Vector3f(dx * d1, y - w, dz * d1), 0, 0, 1, 1, 0xFFFFFFFF);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, dx * len, 0.06F, dz * len, 1.0F, 0, FxDraw.col(RonceraineEntity.LEAF, 0.5F * ext)));
+    }
+
+    /** Lien de ronce : liane epineuse tendue de la main de la reine jusqu'au joueur ; elle s'affaisse quand on est pres,
+     *  se tend et rougeoit de plus en plus quand on s'eloigne (delai = tension 0..100), puis claque. */
+    private void vineTether(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, yaw = s.yaw * Mth.DEG_TO_RAD, len = Math.max(0.5F, s.radius);
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw);
+        float grow = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F);
+        float ten = Mth.clamp(s.delay / 100.0F, 0.0F, 1.0F), shake = ten > 0.5F ? (ten - 0.5F) * 0.12F : 0.0F;
+        float sag = 1.4F * (1.0F - ten) + 0.15F;
+        int n = Math.max(5, (int) (len * grow / 0.7F));
+        Vector3f[] pts = new Vector3f[n + 1];
+        for (int i = 0; i <= n; i++) {
+            float k = i / (float) n, d = 0.9F + (len * grow - 0.9F) * k;
+            float y = Mth.lerp(k, 2.2F, 1.1F) - sag * 4.0F * k * (1.0F - k) + 0.08F * Mth.sin(i * 1.7F + t * 0.3F)
+                    + shake * Mth.sin(t * 2.3F + i * 2.1F);
+            float side = 0.18F * Mth.sin(i * 0.9F + t * 0.15F) * (1.0F - ten);
+            pts[i] = new Vector3f(dx * d - dz * side, y, dz * d + dx * side);
+        }
+        int body = FxDraw.colA(0xFFFFFF, fade);
+        Vector3f look = cam.transform(new Vector3f(0, 0, -1));
+        out.submitCustomGeometry(ps, FxDraw.translucent(RON_THORN), (p, b) -> {
+            for (int i = 0; i < n; i++) {                                   // tige epineuse : bas de la texture, face camera
+                float w = 0.62F - 0.18F * i / n;
+                Vector3f side = new Vector3f(pts[i + 1]).sub(pts[i]).cross(look);
+                if (side.lengthSquared() < 1e-6F) side.set(1, 0, 0);
+                side.normalize().mul(w);
+                FxDraw.quad(b, p, new Vector3f(pts[i]).sub(side), new Vector3f(pts[i]).add(side), new Vector3f(pts[i + 1]).add(side),
+                        new Vector3f(pts[i + 1]).sub(side), 0.0F, 0.3F, 1.0F, 1.0F, body);
+            }
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            float pulse = 0.75F + 0.25F * Mth.sin(t * (0.3F + ten * 0.9F));
+            int c = FxDraw.col(ten > 0.6F ? RonceraineEntity.PINK : RonceraineEntity.ROSE, Math.min(1.0F, 0.35F + 0.75F * ten) * pulse * fade);
+            for (int i = 0; i < n; i++) FxDraw.ribbon(b, p, cam, pts[i], pts[i + 1], 0.45F, 0.45F, 0.0F, 1.0F, c, c);
+            Vector3f e = pts[n];
+            FxDraw.billboard(b, p, cam, e.x, e.y, e.z, 0.6F + 0.5F * ten, t * 0.1F, c);
+        });
+    }
+
+    /** Foyer ouvert : bouche de forge chauffee a blanc devant Fornax (la fenetre ou frapper), gerbe de lumiere et halo au sol. */
+    private void furnaceMouth(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 5.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 5.0F, 0.0F, 1.0F);
+        float beat = 0.8F + 0.2F * Mth.sin(t * 0.9F), r = s.radius * open;
+        out.submitCustomGeometry(ps, FxDraw.additive(FOR_CIRCLE), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r, t * 0.03F, FxDraw.col(FornaxEntity.HOT, 0.85F * beat * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(FornaxEntity.EMBER, 0.55F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 0.7F, 0, FxDraw.col(0xFFFFFF, 0.35F * beat * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.8F, 1.6F * open, 24, t * 0.06F, FxDraw.col(FornaxEntity.HOT, 0.45F * beat * fade)));
+    }
+
+    /** Rayon de soleil : colonne doree qui tombe du ciel sur la reine, coeur blanc qui palpite, halo au sol. */
+    private void sunbeam(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 16.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.85F + 0.15F * Mth.sin(t * 0.18F);
+        out.submitCustomGeometry(ps, FxDraw.additive(RON_BEAM), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r, 40.0F, 20, t * 0.004F, FxDraw.col(RonceraineEntity.SUN, 0.55F * beat * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.45F, 40.0F, 14, -t * 0.006F, FxDraw.col(0xFFFFFF, 0.5F * beat * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r * 2.6F, 0, FxDraw.col(RonceraineEntity.SUN, 0.5F * beat * fade));
+            FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.2F, 0, FxDraw.col(0xFFFFFF, 0.35F * beat * fade));
+        });
+    }
+
+    /** Eclosion solaire : anneau de lumiere doree qui court au ras du sol (le sauter), rideau lumineux, eclair au centre. */
+    private void solarBloom(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay);
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k);
+        out.submitCustomGeometry(ps, FxDraw.additive(RON_BLOOM), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.01F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.97F, 0.9F, Math.max(24, (int) (r * 6)), -t * 0.05F, FxDraw.col(RonceraineEntity.SUN, 0.75F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.92F, 0.45F, Math.max(24, (int) (r * 6)), t * 0.07F, FxDraw.col(RonceraineEntity.PINK, 0.3F * fade));
+        });
+        if (t < 10) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 5.0F, 0, FxDraw.col(0xFFFFFF, 0.8F * (1 - t / 10.0F))));
+    }
+
+    // ------------------------------------------------------------------------------------------ Vesperal
+
+    /** Encens : volutes violettes qui roulent au ras du sol et montent lentement ; voile au sol (nappe nocive) ou
+     *  simple brume autour de l'organiste. */
+    private void incense(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 22.0F, 0.0F, 1.0F);
+        float r = s.radius;
+        boolean pool = s.kind == DungeonHazardEntity.POOL;
+        Random rnd = new Random(s.seed * 29L);
+        if (pool) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.2F * open, 0, FxDraw.col(VesperalEntity.SOUL, (0.35F + 0.1F * Mth.sin(t * 0.25F)) * fade)));
+        out.submitCustomGeometry(ps, FxDraw.translucent(VES_SMOKE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.08F, 0, r * 1.15F * open, t * 0.008F, FxDraw.colA(0xFFFFFF, (pool ? 0.75F : 0.35F) * fade));
+            int n = pool ? 9 : 6;
+            for (int i = 0; i < n; i++) {
+                float a = rnd.nextFloat() * Mth.TWO_PI + t * 0.01F * (rnd.nextBoolean() ? 1 : -1);
+                float rr = (0.2F + 0.8F * rnd.nextFloat()) * r * open;
+                float life = 60.0F + rnd.nextFloat() * 40.0F, ph = ((t + rnd.nextFloat() * life) % life) / life;
+                float h = 0.3F + ph * (pool ? 2.2F : 3.2F), size = (0.9F + rnd.nextFloat() * 0.9F) * (0.6F + 0.7F * ph);
+                float alpha = Mth.sin(ph * Mth.PI) * (pool ? 0.6F : 0.35F) * fade * open;
+                FxDraw.billboard(b, p, cam, Mth.cos(a) * rr, h, Mth.sin(a) * rr, size, a + t * 0.015F, FxDraw.colA(0xFFFFFF, alpha));
+            }
+        });
+    }
+
+    /** Onde d'accord / requiem : cercle de portees qui s'etend au ras du sol, rideau violet ; en annonce (VISUAL) l'onde se
+     *  resserre sur l'organiste comme une inspiration. */
+    private void chord(State s, PoseStack ps, SubmitNodeCollector out, Identifier tex, float tall) {
+        float t = s.age, d = Math.max(1, s.delay);
+        boolean charge = s.kind == DungeonHazardEntity.VISUAL;
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        if (charge) k = 1.0F - k * 0.85F;
+        float fade = charge ? Mth.clamp((s.life - t) / 6.0F, 0.0F, 1.0F) * Mth.clamp(t / 6.0F, 0.0F, 1.0F)
+                : t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k), ff = fade;
+        float hgt = (charge ? 0.4F : 0.85F) * tall;
+        out.submitCustomGeometry(ps, FxDraw.additive(tex), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.9F * ff));
+            FxDraw.ground(b, p, 0, 0.35F * tall, 0, r * 0.97F, -t * 0.03F, FxDraw.col(0xFFFFFF, 0.3F * ff));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(VesperalEntity.SOUL, 0.8F * ff));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, hgt * 0.55F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(VesperalEntity.LILAC, 0.35F * ff));
+        });
+        if (!charge && t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F * tall, 0, FxDraw.col(VesperalEntity.LILAC, 0.7F * (1 - t / 8.0F))));
+    }
+
+    /** Glas : cercle de cloche qui tourne et clignote ; au coup, colonne d'ame qui jaillit de la voute jusqu'au sol puis se
+     *  dissipe, anneau de choc. */
+    private void knell(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(VES_KNELL), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, t * 0.03F, FxDraw.col(VesperalEntity.SOUL, (0.45F + 0.5F * warn) * blink));
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * open * (1.0F - 0.6F * warn), -t * 0.05F, FxDraw.col(VesperalEntity.LILAC, 0.35F * warn));
+            });
+            if (warn > 0.5F) out.submitCustomGeometry(ps, FxDraw.additive(VES_COLUMN), (p, b) ->
+                    FxDraw.cylinder(b, p, 0, 0, 0, r * 0.25F, 12.0F, 12, t * 0.02F, FxDraw.col(VesperalEntity.SOUL, 0.18F * (warn - 0.5F) * 2)));
+            return;
+        }
+        float up = t - d, fade = Mth.clamp((s.life - t) / 12.0F, 0.0F, 1.0F);
+        float k = Mth.clamp(up / 3.0F, 0.0F, 1.0F), flash = Mth.clamp(1.0F - up / 10.0F, 0.0F, 1.0F);
+        float cr = r * (0.55F + 0.25F * k) * (0.6F + 0.4F * fade);
+        out.submitCustomGeometry(ps, FxDraw.additive(VES_COLUMN), (p, b) -> {
+            float top = 12.0F, bottom = top * (1 - k);
+            FxDraw.cylinder(b, p, 0, bottom, 0, cr, top - bottom, 14, -t * 0.05F, FxDraw.col(VesperalEntity.SOUL, 0.85F * fade));
+            FxDraw.cylinder(b, p, 0, bottom, 0, cr * 0.5F, top - bottom, 10, t * 0.08F, FxDraw.col(0xFFFFFF, 0.5F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(VES_KNELL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * (1.0F + 0.5F * (1 - flash)), t * 0.03F, FxDraw.col(VesperalEntity.LILAC, 0.8F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.decal(FxDraw.CRACK), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.035F, 0, r * 0.85F, (s.seed % 7) * 0.9F, FxDraw.colA(0x000000, 0.45F * fade)));
+        if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(VesperalEntity.LILAC, 0.75F * flash)));
+    }
+
+    /** Fugue : portee lumineuse posee au sol qui s'annonce faiblement, puis une note de tete file le long de la ligne et
+     *  l'allume derriere elle. */
+    private void fugue(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        int n = Math.max(1, (int) (s.radius / DungeonHazardEntity.LINE_STEP));
+        float reach = Math.min(n, Math.max(0, (int) (s.life - d)));
+        float len = (float) (1.2 + reach * DungeonHazardEntity.LINE_STEP);
+        float head = t < d ? 0 : Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 8.0F, 0.0F, 1.0F), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        float w = 0.85F;
+        out.submitCustomGeometry(ps, FxDraw.additive(VES_FUGUE), (p, b) -> {
+            // annonce : toute la ligne, faible et qui palpite
+            float a = (0.18F + 0.25F * warn) * (0.7F + 0.3F * Mth.sin(t * 0.6F)) * fade;
+            FxDraw.quad(b, p, new Vector3f(sx * w, 0.04F, sz * w), new Vector3f(-sx * w, 0.04F, -sz * w),
+                    new Vector3f(dx * len - sx * w, 0.04F, dz * len - sz * w), new Vector3f(dx * len + sx * w, 0.04F, dz * len + sz * w),
+                    0, 0, 1, 1, FxDraw.col(VesperalEntity.SOUL, a));
+            if (head > 0) FxDraw.quad(b, p, new Vector3f(sx * w, 0.05F, sz * w), new Vector3f(-sx * w, 0.05F, -sz * w),
+                    new Vector3f(dx * head - sx * w, 0.05F, dz * head - sz * w), new Vector3f(dx * head + sx * w, 0.05F, dz * head + sz * w),
+                    0, 1 - head / len, 1, 1, FxDraw.col(0xFFFFFF, 0.95F * fade));
+        });
+        if (t >= d && head < len) {
+            float hx = dx * head, hz = dz * head;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, hx, 0.07F, hz, 1.6F, 0, FxDraw.col(VesperalEntity.LILAC, 0.8F)));
+            out.submitCustomGeometry(ps, FxDraw.additive(VES_COLUMN), (p, b) ->
+                    FxDraw.cylinder(b, p, hx, 0, hz, 0.45F, 2.4F, 10, t * 0.1F, FxDraw.col(VesperalEntity.SOUL, 0.7F)));
+            out.submitCustomGeometry(ps, FxDraw.translucent(VES_NOTE), (p, b) ->
+                    FxDraw.billboard(b, p, cam, hx, 1.3F + 0.2F * Mth.sin(t * 0.8F), hz, 0.45F, 0.2F * Mth.sin(t * 0.5F), 0xFFFFFFFF));
+        }
+    }
+
+    /** Note qui tombe : cercle de portee au sol, la note descend en se balancant et frappe a l'echeance (eclair lilas). */
+    private void fallingNote(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F);
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 5.0F, 0.0F, 1.0F));
+            out.submitCustomGeometry(ps, FxDraw.additive(VES_KNELL), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F + (s.seed % 4) * 0.002F, 0, r * open, -t * 0.05F,
+                            FxDraw.col(VesperalEntity.LILAC, (0.35F + 0.5F * warn) * (0.7F + 0.3F * Mth.sin(t * 0.9F)))));
+            float fall = d - 16;
+            if (t >= fall) {
+                float k = Mth.clamp((t - fall) / 16.0F, 0.0F, 1.0F);
+                float y = 0.6F + 9.0F * (1 - k * k), sway = 0.6F * Mth.sin(t * 0.35F + s.seed) * (1 - k);
+                out.submitCustomGeometry(ps, FxDraw.translucent(VES_NOTE), (p, b) ->
+                        FxDraw.billboard(b, p, cam, sway, y, 0, 0.55F, 0.3F * Mth.sin(t * 0.4F), 0xFFFFFFFF));
+                out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                        FxDraw.billboard(b, p, cam, sway, y, 0, 0.9F, 0, FxDraw.col(VesperalEntity.SOUL, 0.5F)));
+            }
+            return;
+        }
+        float k = Mth.clamp((t - d) / 10.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * (1.2F + k), 0, FxDraw.col(VesperalEntity.LILAC, 0.8F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RING), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * (0.6F + 1.4F * FxDraw.ease(k)), 0, FxDraw.col(VesperalEntity.SOUL, 0.8F * flash)));
+    }
+
+    /** Cercle de cierges (abri du Dies irae) : couronne de cierges dores au sol et colonne de lumiere chaude. */
+    private void candleCircle(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 10.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+        float r = s.radius * open, beat = 0.85F + 0.15F * Mth.sin(t * 0.3F);
+        out.submitCustomGeometry(ps, FxDraw.additive(VES_CANDLES), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.1F, t * 0.01F, FxDraw.col(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0, 0, r, 3.2F, 24, t * 0.02F, FxDraw.col(VesperalEntity.CANDLE, 0.55F * beat * fade));
+            FxDraw.cylinder(b, p, 0, 0, 0, r * 0.96F, 1.4F, 24, -t * 0.03F, FxDraw.col(VesperalEntity.GOLD, 0.35F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, r * 1.5F, 0, FxDraw.col(VesperalEntity.CANDLE, 0.4F * beat * fade)));
+    }
+
+    /** Dies irae : la salle s'assombrit, cercle de runes violettes qui tourne de plus en plus vite ; au jugement, eclair
+     *  d'ame sur toute la salle. */
+    private void diesIrae(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), open = FxDraw.ease(Mth.clamp(t / 16.0F, 0.0F, 1.0F));
+        if (t < d) {
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.03F, 0, r * 1.3F * open, 0, FxDraw.colA(0x000000, 0.55F * warn)));
+            float spin = t * (0.01F + 0.04F * warn);
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.RUNES), (p, b) -> {
+                FxDraw.ground(b, p, 0, 0.04F, 0, r * open, spin, FxDraw.col(VesperalEntity.SOUL, (0.3F + 0.45F * warn) * (0.8F + 0.2F * Mth.sin(t * 0.5F))));
+                FxDraw.ground(b, p, 0, 0.045F, 0, r * 0.55F * open, -spin * 1.6F, FxDraw.col(VesperalEntity.LILAC, 0.35F * warn));
+            });
+            return;
+        }
+        float k = Mth.clamp((t - d) / 12.0F, 0.0F, 1.0F), flash = 1.0F - k;
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.4F, 0, FxDraw.col(VesperalEntity.LILAC, 0.85F * flash)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                FxDraw.cylinder(b, p, 0, 0, 0, r * (0.3F + 0.7F * FxDraw.ease(k)), 4.0F * flash, 48, t * 0.05F, FxDraw.col(VesperalEntity.SOUL, 0.8F * flash)));
+    }
+
+    // ------------------------------------------------------------------------------------------ Fornax
+
+    /** Coulee de metal (ou faille de la fournaise) : la ligne s'annonce faiblement, puis le metal avance et l'allume derriere lui,
+     *  lueur et bouillonnement a la tete ; la faille est plus etroite, plus rouge, et jaillit en gerbes. */
+    private void moltenFlow(State s, PoseStack ps, SubmitNodeCollector out, Quaternionf cam, float w, boolean crack) {
+        float t = s.age, d = s.delay, yaw = s.yaw * Mth.DEG_TO_RAD;
+        float dx = -Mth.sin(yaw), dz = Mth.cos(yaw), sx = dz, sz = -dx;
+        int n = Math.max(1, (int) (s.radius / DungeonHazardEntity.LINE_STEP));
+        float reach = Math.min(n, Math.max(0, (int) (s.life - d)));
+        float len = (float) (1.2 + reach * DungeonHazardEntity.LINE_STEP);
+        float head = t < d ? 0 : Math.min(len, (float) (1.2 + (t - d) * DungeonHazardEntity.LINE_STEP));
+        float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F), warn = Mth.clamp(t / Math.max(1, d), 0.0F, 1.0F);
+        float y = 0.04F + (s.seed % 5) * 0.002F;
+        out.submitCustomGeometry(ps, FxDraw.additive(FOR_FLOW), (p, b) -> {
+            float a = (crack ? 0.25F + 0.3F * warn : 0.15F) * (0.7F + 0.3F * Mth.sin(t * 0.7F)) * fade;
+            FxDraw.quad(b, p, new Vector3f(sx * w * 0.6F, y, sz * w * 0.6F), new Vector3f(-sx * w * 0.6F, y, -sz * w * 0.6F),
+                    new Vector3f(dx * len - sx * w * 0.6F, y, dz * len - sz * w * 0.6F), new Vector3f(dx * len + sx * w * 0.6F, y, dz * len + sz * w * 0.6F),
+                    0, 0, 1, 1, FxDraw.col(crack ? 0xE0400A : FornaxEntity.EMBER, a));
+            if (head > 0) FxDraw.quad(b, p, new Vector3f(sx * w, y + 0.01F, sz * w), new Vector3f(-sx * w, y + 0.01F, -sz * w),
+                    new Vector3f(dx * head - sx * w, y + 0.01F, dz * head - sz * w), new Vector3f(dx * head + sx * w, y + 0.01F, dz * head + sz * w),
+                    0, 1 - head / len, 1, 1, FxDraw.col(0xFFFFFF, 0.95F * fade));
+        });
+        if (t >= d && head < len) {
+            float hx = dx * head, hz = dz * head;
+            out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) -> {
+                FxDraw.ground(b, p, hx, 0.07F, hz, crack ? 1.4F : 1.9F, 0, FxDraw.col(FornaxEntity.EMBER, 0.85F));
+                FxDraw.billboard(b, p, cam, hx, crack ? 0.9F : 0.5F, hz, crack ? 0.9F : 0.7F, t * 0.2F, FxDraw.col(FornaxEntity.HOT, 0.8F));
+            });
+            if (crack) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) ->
+                    FxDraw.cylinder(b, p, hx, 0, hz, 0.45F, 1.8F, 10, t * 0.1F, FxDraw.col(FornaxEntity.EMBER, 0.75F)));
+        }
+    }
+
+    /** Flaque de metal en fusion : croute craquelee qui s'etale, lueur qui palpite dans les fissures. */
+    private void moltenPool(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, open = FxDraw.ease(Mth.clamp(t / 8.0F, 0.0F, 1.0F)), fade = Mth.clamp((s.life - t) / 20.0F, 0.0F, 1.0F);
+        float r = s.radius * open, rot = (s.seed % 13) * 0.48F;
+        out.submitCustomGeometry(ps, FxDraw.translucent(FOR_POOL), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.03F + (s.seed % 5) * 0.002F, 0, r, rot, FxDraw.colA(0xFFFFFF, 0.95F * fade)));
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.05F, 0, r * 1.15F, 0, FxDraw.col(FornaxEntity.EMBER, (0.4F + 0.15F * Mth.sin(t * 0.25F + s.seed)) * fade)));
+    }
+
+    /** Onde de chaleur : anneau de braise qui court au ras du sol (a sauter), rideau orange, eclair au centre. */
+    private void heatWave(State s, PoseStack ps, SubmitNodeCollector out, float tall) {
+        float t = s.age, d = Math.max(1, s.delay);
+        boolean visual = s.kind == DungeonHazardEntity.VISUAL;
+        float k = FxDraw.ease(Mth.clamp(t / d, 0.0F, 1.0F));
+        float fade = t <= d ? 1.0F : Mth.clamp(1.0F - (t - d) / 8.0F, 0.0F, 1.0F);
+        if (fade <= 0) return;
+        float r = Math.max(0.3F, s.radius * k), hgt = (visual ? 0.5F : 0.9F) * tall;
+        out.submitCustomGeometry(ps, FxDraw.additive(FOR_WAVE), (p, b) -> {
+            FxDraw.ground(b, p, 0, 0.06F, 0, r, t * 0.02F, FxDraw.col(0xFFFFFF, 0.95F * fade));
+            FxDraw.ground(b, p, 0, 0.4F * tall, 0, r * 0.97F, -t * 0.03F, FxDraw.col(0xFFFFFF, 0.3F * fade));
+        });
+        out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.WAVE), (p, b) -> {
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.95F, hgt, Math.max(24, (int) (r * 6)), t * 0.05F, FxDraw.col(FornaxEntity.EMBER, 0.85F * fade));
+            FxDraw.cylinder(b, p, 0, 0.0F, 0, r * 0.9F, hgt * 0.5F, Math.max(24, (int) (r * 6)), -t * 0.07F, FxDraw.col(FornaxEntity.HOT, 0.35F * fade));
+        });
+        if (t < 8) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                FxDraw.ground(b, p, 0, 0.07F, 0, 3.0F * tall, 0, FxDraw.col(FornaxEntity.HOT, 0.75F * (1 - t / 8.0F))));
+    }
+
+    /** Pave texture (6 faces) centre en (x, y, z), demi-tailles hx, hy, hz, tourne de rot autour de y. */
+    private static void box(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float hx, float hy, float hz,
+                            float rot, int col) {
+        float c = Mth.cos(rot), sn = Mth.sin(rot);
+        Vector3f[] v = new Vector3f[8];
+        for (int i = 0; i < 8; i++) {
+            float lx = (i & 1) == 0 ? -hx : hx, ly = (i & 2) == 0 ? -hy : hy, lz = (i & 4) == 0 ? -hz : hz;
+            v[i] = new Vector3f(x + lx * c - lz * sn, y + ly, z + lx * sn + lz * c);
+        }
+        int[][] f = {{0, 1, 3, 2}, {5, 4, 6, 7}, {4, 0, 2, 6}, {1, 5, 7, 3}, {2, 3, 7, 6}, {4, 5, 1, 0}};
+        for (int[] q : f) FxDraw.quad(b, p, v[q[0]], v[q[1]], v[q[2]], v[q[3]], 0, 0, 1, 1, col);
+    }
+
+    /** Enclume qui tombe : cercle de forge qui tourne et clignote, ombre qui grossit ; l'enclume tombe du plafond les 8 derniers
+     *  ticks (table, taille, pied, bigorne), se fiche dans les dalles, failles de lave, puis s'enfonce. */
+    private void fallingAnvil(State s, PoseStack ps, SubmitNodeCollector out) {
+        float t = s.age, d = Math.max(1, s.delay), r = s.radius;
+        float warn = Mth.clamp(t / d, 0.0F, 1.0F), rot = (s.seed % 8) * 0.785F;
+        float y;
+        if (t < d) {
+            float open = FxDraw.ease(Mth.clamp(t / 6.0F, 0.0F, 1.0F));
+            float blink = 0.6F + 0.4F * Mth.sin(t * (0.4F + warn * 1.5F));
+            out.submitCustomGeometry(ps, FxDraw.additive(FOR_CIRCLE), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.04F + (s.seed % 4) * 0.002F, 0, r * open, t * 0.03F, FxDraw.col(FornaxEntity.EMBER, (0.45F + 0.5F * warn) * blink)));
+            out.submitCustomGeometry(ps, FxDraw.smoky(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.035F, 0, r * (0.25F + 0.6F * warn), 0, FxDraw.colA(0x000000, 0.55F * warn)));
+            float fall = d - 8;
+            if (t < fall) return;
+            float k = (t - fall) / 8.0F;
+            y = 12.0F * (1 - k * k);
+        } else {
+            float k = Mth.clamp((t - d) / 6.0F, 0.0F, 1.0F), flash = 1.0F - k;
+            float sink = Mth.clamp((t - d - 14) / 16.0F, 0.0F, 1.0F);
+            y = -0.25F - 1.6F * sink;
+            float fade = Mth.clamp((s.life - t) / 10.0F, 0.0F, 1.0F);
+            out.submitCustomGeometry(ps, FxDraw.additive(FOR_CRACKS), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.045F, 0, r * 1.2F, rot, FxDraw.col(FornaxEntity.EMBER, (0.5F + 0.5F * flash) * fade)));
+            if (flash > 0) out.submitCustomGeometry(ps, FxDraw.additive(FxDraw.GLOW), (p, b) ->
+                    FxDraw.ground(b, p, 0, 0.06F, 0, r * 1.6F, 0, FxDraw.col(FornaxEntity.HOT, 0.7F * flash)));
+        }
+        float yy = y;
+        out.submitCustomGeometry(ps, FxDraw.translucent(FOR_ANVIL), (p, b) -> {
+            box(b, p, 0, yy + 0.25F, 0, 0.55F, 0.25F, 0.4F, rot, 0xFFFFFFFF);            // pied
+            box(b, p, 0, yy + 0.65F, 0, 0.32F, 0.18F, 0.25F, rot, 0xFFFFFFFF);           // taille
+            box(b, p, 0, yy + 1.05F, 0, 0.85F, 0.22F, 0.42F, rot, 0xFFFFFFFF);           // table
+            float bx = -1.1F * Mth.cos(rot), bz = -1.1F * Mth.sin(rot);
+            box(b, p, bx, yy + 1.08F, bz, 0.3F, 0.15F, 0.22F, rot, 0xFFFFFFFF);          // bigorne
+        });
+    }
+}

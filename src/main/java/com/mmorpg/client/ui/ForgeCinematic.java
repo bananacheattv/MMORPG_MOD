@@ -291,6 +291,7 @@ public final class ForgeCinematic {
         private final List<ItemStack> ingredients;
         private final int rarity;
         private final String title;
+        private com.mmorpg.client.hud.TitleCard card;
         public int ticks;
 
         public Craft(ItemStack result, List<ItemStack> ingredients, int rarityColor, boolean several) {
@@ -483,8 +484,8 @@ public final class ForgeCinematic {
             }
             float ta = Mth.clamp((e - 3) / 6f, 0, 1);
             if (ta > 0) {
-                float sc = 2.2f + (1 - Ease.OUT_CUBIC.apply((e - 3) / 8f)) * 1.4f;
-                Ui.scaledText(g, title, cx, y + 14, sc, argb(0xFFD25A, ta), true);
+                if (card == null) card = com.mmorpg.client.hud.TitleCard.of("", title, "", "", com.mmorpg.client.hud.TitleCard.Tone.of(0xFFB83A), 2f).pace(2f).band(w * .45f);
+                card.draw(g, cx, y + 24, w * .84f, (e - 3) / 20f, 1f);
                 String name = result.getHoverName().getString() + (result.getCount() > 1 ? " ×" + result.getCount() : "");
                 Ui.scaledText(g, font.plainSubstrByWidth(name, Math.round(w / 1.3f) - 20), cx, cy + half + 12, 1.3f, argb(rarity, ta), true);
             }

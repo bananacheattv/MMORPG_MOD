@@ -17,11 +17,13 @@ public final class BossTerrain {
     private static final Map<UUID,Pending> PENDING=new HashMap<>();
     private record Pending(ServerLevel level,BlockPos center,long at,int phase,int kind){}
     private static String state(net.minecraft.world.level.block.state.BlockState s){return net.minecraft.world.level.block.state.BlockState.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,s).getOrThrow().toString();}
+    /** Centre du sol de l'antre. */
+    private static BlockPos arena(InstanceData.Slot slot){return Blueprint.at(slot.origin(),Blueprint.of(InstanceManager.typeOf(slot.pool)).meta.arena);}
     public static void phase(ServerLevel level,RpgBoss boss,int phase){
         if(phase<2)return;var slot=InstanceManager.slotAt(level.getServer(),level,boss.getX(),boss.getZ());
         boolean raid=boss instanceof com.mmorpg.competition.GuildGuardian;
         if(slot==null&&!raid)return;
-        BlockPos center=slot!=null?new BlockPos(slot.x,slot.y-1,slot.z+Layout.ARENA.z()):boss.blockPosition().atY(99);
+        BlockPos center=slot!=null?arena(slot):boss.blockPosition().atY(99);
         int kind=raid?((com.mmorpg.competition.GuildGuardian)boss).tier%3:Math.floorMod(boss.mobKey().hashCode(),3);
         PENDING.put(boss.getUUID(),new Pending(level,center,level.getGameTime()+50,phase,kind));
         for(var p:level.players())if(p.distanceToSqr(boss)<64*64)p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(new String[]{"⚠ Le pont va céder : rejoignez les plateformes !","⚠ La salle s’inonde : gagnez les îlots !","⚠ Le sol s’effondre : quittez les cercles !"}[kind]).withColor(0xFF9050));

@@ -1,0 +1,1033 @@
+# -*- coding: utf-8 -*-
+"""Mobs exclusifs des donjons (cinq par donjon), niveau « sound designer senior » : uniquement de vraies prises CC0
+(Freesound, groupes mdj_* et geo_* de tools/fetch_freesound_cc0.py), 1 a 3 couches, voix jamais baissees de plus d'un ton et
+demi. Les instants forts tombent la ou le jeu les attend (frappe des attaques : voir les classes des mobs).
+
+Mine d'Amethyste
+  Picassier (golem mineur) : vraie pioche sur la roche, vraie pierre qui se fend et tombe, vrai cristal qui tinte, vraie
+  porte de pierre qui frotte pour la voix (un golem n'a pas de gorge), un vrai ours tres bas par-dessous dans le grondement.
+
+Crypte Gobeline
+  Mousserain (gisant de pierre moussu) : voir sa recette.
+"""
+from engine import glide, layer, lowshelf, lp, hp, space, swell, write
+from fsbank import event, loudest, take
+
+
+def T(g, sid, t, d, st=0.0, a=0.005, r=None):
+    return take(g, sid, t, d, st, a, min(0.25, d / 3) if r is None else r)
+
+
+# ------------------------------------------------------------------------------------------------ briques de la mine
+
+def pick(st=0.0, d=0.6):
+    return T('mdj_mine_pickaxe', 233630, 0.0, d, st, 0.001, 0.2)            # vraie pioche dans la roche
+
+
+def pick_hit(st=0.0, d=0.35):
+    return T('mdj_mine_pick_hit', 431019, 0.0, d, st, 0.001, 0.12)          # vrai coup sec sur la pierre
+
+
+def chip(st=0.0):
+    return T('geo_crystal_hit', 760566, 0.0, 0.2, st, 0.001, 0.07)          # vraie pioche sur cristal
+
+
+def rock(st=0.0, d=0.7):
+    return T('geo_rock_impact', 385938, 0.0, d, st, 0.002, 0.2)             # vraie pierre qui frappe
+
+
+def thud(st=0.0, d=0.8):
+    return T('geo_rock_impact', 319229, 0.0, d, st, 0.002, 0.25)            # vrai caillou qui tombe sur la terre
+
+
+def stone(st=0.0, d=1.1):
+    return T('geo_debris', 105287, 0.0, d, st, 0.002, 0.35)                 # vrai caillou lache, longue resonance
+
+
+def crack(st=0.0, d=1.1, t=0.0):
+    return T('mdj_mine_rock_crack', 489904, t, d, st, 0.003, 0.3)           # vraie roche qui se fend
+
+
+def rubble(st=0.0, d=0.7, sid=232137, t=0.0):
+    return T('mdj_mine_rubble', sid, t, d, st, 0.004, 0.25)                 # vrais gravats qui roulent
+
+
+def slide(d=1.4, st=0.0, t=0.0):
+    return T('geo_rockslide', 489646, t, d, st, 0.01, 0.4)                  # vrai eboulement
+
+
+def quake(d=1.5, st=-2.0, t=1.0):
+    return lp(T('geo_cave_rumble', 524307, t, d, st, 0.02, 0.6), 1100)      # vrai seisme dans une grotte
+
+
+def glass(st=0.0, d=0.5):
+    return T('geo_glass_break', 560767, 0.0, d, st, 0.002, 0.2)             # vrai verre qui casse
+
+
+def ting(st=0.0, d=0.9):
+    return T('geo_crystal_hit', 865789, 0.0, d, st, 0.001, 0.4)             # vrai verre frappe (resonance)
+
+
+def swing(st=0.0, d=0.5):
+    return T('mdj_mine_swing', 485279, 0.0, d, st, 0.003, 0.2)              # vrai baton qui fend l'air
+
+
+def swoosh(st=0.0, d=0.9):
+    return T('mdj_mine_swing', 475135, 0.0, d, st, 0.01, 0.3)
+
+
+def door(d=1.2, st=0.0, t=1.0):
+    return T('mdj_mine_grind', 578491, t, d, st, 0.05, 0.35)                # vraie lourde porte de pierre qui frotte
+
+
+def grind(st=0.0, sid=743257):
+    return T('mdj_mine_grind', sid, 0.0, 0.4, st, 0.01, 0.12)               # vraie pierre taillee
+
+
+def bear(d=0.9, st=-1.0):
+    return loudest('geo_bear_roar', 439441, d, st, 0.02, 0.25)              # vrai ours en colere
+
+
+def step(i, st=-3.0):
+    return event('mdj_mine_stone_steps', 813622, i, 0.4, st)                # vrai pas sur la pierre
+
+
+def chain(d=0.5, st=0.0):
+    return T('mdj_mine_chain', 536737, 0.0, d, st, 0.005, 0.15)             # vraie chaine
+
+
+# ------------------------------------------------------------------------------------------------ Picassier
+
+def picassier(rng):
+    m = 'picassier'
+    # pas (4) : pied de pierre : vrai pas sur la pierre, plus bas et plus sourd, un caillou qui roule sous le poids
+    for v, st in enumerate([-3.0, -3.5, -2.5, -4.0]):
+        x = layer((0, lowshelf(lp(step(2 + v, st), 2400), 110, 6), 0), (0.0, lp(thud(-4 - v * 0.5, 0.35), 1500), -9), (0.03, lp(rubble(2, 0.25, 398698), 4000), -16))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # leve (2) : la pioche monte : le bois et le fer fendent l'air, la pierre de l'epaule frotte
+    write(m, 'leve1', layer((0, swing(-3, 0.5), 0), (0.0, grind(-2), -8)), 'attaque')
+    write(m, 'leve2', layer((0, swoosh(-2, 0.7), -2), (0.05, grind(-3, 743232), -9)), 'attaque')
+
+    # coup (2) : le fer mord la roche, la pierre se fend, un eclat de cristal saute
+    write(m, 'coup1', layer((0, pick(-2, 0.6), 0), (0.0, lowshelf(rock(-3, 0.6), 120, 5), -4), (0.02, chip(1), -12)), 'impact')
+    write(m, 'coup2', layer((0, pick_hit(-2, 0.4), 0), (0.0, lowshelf(thud(-3, 0.6), 120, 5), -3), (0.04, rubble(0, 0.5), -12)), 'impact')
+
+    # fendage : la pioche plantee de tout son poids, la roche se fend en long
+    write(m, 'fendage', layer((0, pick(-3, 0.6), 0), (0.0, lowshelf(rock(-4, 0.7), 110, 6), -2), (0.05, crack(-1, 1.2), -4),
+                              (0.1, quake(1.0, -2, 4.0), -10)), 'attaque')
+
+    # cristaux (2) : une grappe de cristaux crève le sol : la pierre cede, le cristal tinte
+    write(m, 'cristaux1', layer((0, crack(0, 0.45, 2.0), -2), (0.02, glass(2, 0.45), -6), (0.05, ting(-2, 0.8), -10)), 'detail')
+    write(m, 'cristaux2', layer((0, rock(1, 0.4), -4), (0.0, glass(4, 0.4), -6), (0.06, chip(2), -8)), 'detail')
+
+    # voute : le fer frappe la voute, la mine gronde, les premiers gravats tombent
+    write(m, 'voute', layer((0, pick_hit(-1, 0.4), 0), (0.0, quake(1.8, -2, 2.0), -2), (0.25, rubble(-1, 1.0, 336023, 0.5), -6)), 'attaque')
+
+    # rocher (3) : un rocher s'ecrase : pierre lourde, gravats, grondement court
+    write(m, 'rocher1', layer((0, lowshelf(stone(-4, 1.1), 100, 6), 0), (0.02, rubble(-1, 0.7), -6)), 'impact')
+    write(m, 'rocher2', layer((0, lowshelf(rock(-5, 0.7), 100, 6), 0), (0.01, crack(-2, 0.8, 1.0), -6), (0.03, rubble(0, 0.6, 336023, 2.0), -10)), 'impact')
+    write(m, 'rocher3', layer((0, lowshelf(thud(-5, 0.8), 100, 6), 0), (0.0, stone(-2, 0.9), -5)), 'impact')
+
+    # grondement (2) : la pierre frotte dans la gorge du golem, un ours tres bas par-dessous
+    write(m, 'grondement1', layer((0, door(1.4, -1.5, 1.5), 0), (0.1, lp(bear(1.1, -1.5), 1800), -9)), 'voix')
+    write(m, 'grondement2', layer((0, door(1.2, -1.0, 5.0), 0), (0.0, quake(1.2, -3, 9.0), -10)), 'voix')
+
+    # cri (2) : la pierre se fend, grognement bref
+    write(m, 'cri1', layer((0, crack(1, 0.5, 0.0), 0), (0.0, lp(bear(0.5, -1), 2200), -8)), 'voix')
+    write(m, 'cri2', layer((0, rock(1, 0.4), -2), (0.0, door(0.5, -0.5, 8.0), -4)), 'voix')
+
+    # mort (2,4 s) : la pierre gronde, il tombe a genoux (choc), puis s'eboule face contre terre, les cristaux se brisent
+    x = layer((0, door(1.0, -1.5, 3.0), 0), (0.45, lowshelf(rock(-5, 0.7), 100, 6), -2), (1.1, slide(1.3, -2), -2),
+              (1.15, glass(-2, 0.7), -9), (1.15, lowshelf(stone(-5, 1.0), 100, 6), -3))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : la pierre craque doucement, une chaine de la ceinture tinte, la lampe chuinte
+    write(m, 'ambiance1', layer((0, lp(door(1.2, -2, 10.0), 2200), 0), (0.5, lp(rubble(2, 0.35, 398698), 3500), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(grind(-3, 743232), 2500), -2), (0.3, lp(crack(-2, 0.7, 3.0), 2200), -6), (0.6, lp(chain(0.4, -2), 4000), -14)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Cristalope
+
+def marbles(t, d, st=0.0):
+    return T('mdj_mine_cri_marble', 707547, t, d, st, 0.004, 0.08)        # vraies billes de verre remuees dans la main
+
+
+def shell(t, d, st=0.0):
+    return T('mdj_mine_cri_shell', 846441, t, d, st, 0.003, 0.06)         # vraies coques de pistaches (craquant sec)
+
+
+def crunch(st=0.0):
+    return T('mdj_mine_cri_shell', 878762, 0.0, 0.3, st, 0.001, 0.1)      # vraie coquille qui se brise
+
+
+def eggshell(t, st=0.0, d=0.35):
+    return T('mdj_mine_cri_shell', 272224, t, d, st, 0.002, 0.1)          # vraie coquille d'oeuf qui craque
+
+
+def shards(st=0.0, d=0.9):
+    return T('mdj_mine_cri_scrape', 778593, 0.0, d, st, 0.004, 0.25)      # vrais tessons de verre remues
+
+
+def glass_slide(st=0.0, d=0.8, t=0.2):
+    return T('mdj_mine_cri_scrape', 323422, t, d, st, 0.01, 0.25)         # vrai verre qui glisse sur le verre (crissement)
+
+
+def scrape(t, d, st=0.0):
+    return T('mdj_mine_cri_scrape', 828862, t, d, st, 0.02, 0.3)          # vrai verre racle
+
+
+def quartz_tap(t, d, st=0.0):
+    return T('mdj_mine_cri_scrape', 800114, t, d, st, 0.002, 0.12)        # vrai cristal de quartz tapote
+
+
+def roll_ball(d=1.6, st=0.0, t=0.2):
+    return T('mdj_mine_cri_bowling', 682867, t, d, st, 0.06, 0.3)         # vraie boule de bowling qui roule
+
+
+def marbles_wood(t, d, st=0.0):
+    return T('mdj_mine_cri_marble', 661650, t, d, st, 0.02, 0.2)          # vraies billes de verre qui roulent sur le bois
+
+
+def shatter(sid=825803, st=0.0, d=0.9, t=0.0):
+    return T('mdj_mine_cri_shatter', sid, t, d, st, 0.001, 0.3)           # vrai verre qui eclate
+
+
+def beetle(st=0.0, d=0.5):
+    return T('mdj_mine_cri_beetle', 502211, 0.0, d, st, 0.003, 0.12)      # vrai scarabee qui stridule
+
+
+def cristalope(rng):
+    m = 'cristalope'
+    # pas (4) : quatorze pattes de quartz : un passage de billes de verre remuees (le crepitement), un craquant de coque dessous
+    for v, (t, st) in enumerate([(0.4, 0.0), (1.3, 0.5), (2.2, -0.5), (3.6, 1.0)]):
+        write(m, f'pas{v + 1}', layer((0, hp(marbles(t, 0.32, st), 900), 0), (0.02, hp(shell(0.5 + v * 0.7, 0.25, 1.0), 1500), -8)), 'pas')
+
+    # morsure (2) : les mandibules claquent : coquille qui se brise, petit craquant
+    write(m, 'morsure1', layer((0, crunch(1.0), 0), (0.0, eggshell(0.6, 2.0, 0.25), -6)), 'attaque')
+    write(m, 'morsure2', layer((0, crunch(2.0), 0), (0.03, hp(shell(2.0, 0.2, 2.0), 1200), -6)), 'attaque')
+
+    # enroule (2) : les plaques de cristal coulissent l'une sur l'autre
+    write(m, 'enroule1', layer((0, shards(-1.0, 0.8), 0), (0.1, hp(shell(3.0, 0.4, -1.0), 800), -8)), 'detail')
+    write(m, 'enroule2', layer((0, shards(-2.0, 0.7), 0), (0.0, quartz_tap(1.2, 0.3, 0.0), -9)), 'detail')
+
+    # roule : une boule lourde roule sur la pierre, les cristaux cliquettent dedans
+    write(m, 'roule', layer((0, lowshelf(roll_ball(1.6, -1.0), 140, 4), 0), (0.0, hp(marbles_wood(0.6, 1.5, 0.0), 1200), -10)), 'attaque')
+
+    # choc (2) : la boule percute : pierre, cristal qui eclate en partie
+    write(m, 'choc1', layer((0, lowshelf(rock(-2, 0.6), 120, 4), 0), (0.0, shatter(686849, 0.0, 0.7), -5), (0.02, chip(0), -9)), 'impact')
+    write(m, 'choc2', layer((0, lowshelf(thud(-2, 0.6), 120, 4), 0), (0.0, shatter(825803, -1.0, 0.8), -6)), 'impact')
+
+    # herisse : les cristaux poussent en crissant, des eclats tintent
+    write(m, 'herisse', layer((0, swell(scrape(0.3, 0.9, 0.0), 0.5), 0), (0.25, quartz_tap(2.0, 0.6, 1.0), -7), (0.5, ting(1, 0.6), -10)), 'charge')
+
+    # eclats (2) : les cristaux eclatent tout autour
+    write(m, 'eclats1', layer((0, shatter(758207, 0.0, 1.2), 0), (0.0, glass(1, 0.5), -6), (0.03, chip(2), -10)), 'impact')
+    write(m, 'eclats2', layer((0, shatter(825803, 1.0, 1.0), 0), (0.02, ting(2, 0.7), -9)), 'impact')
+
+    # cri (2) : stridulation de scarabee, crissement de verre
+    write(m, 'cri1', layer((0, beetle(0.0, 0.5), 0), (0.0, glass_slide(1.0, 0.4), -8)), 'voix')
+    write(m, 'cri2', layer((0, glass_slide(0.5, 0.5, 0.6), 0), (0.05, beetle(1.0, 0.4), -6)), 'voix')
+
+    # mort (2 s) : il bascule (plaques qui coulissent), la carapace craque, le cristal se brise, des eclats roulent
+    x = layer((0, shards(-1.5, 0.7), 0), (0.55, crunch(-1.0), -2), (0.6, shatter(349905, -1.0, 1.4, 0.3), -4), (0.9, hp(marbles_wood(2.5, 0.9, 0.0), 1000), -12))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : cliquetis de pattes, mandibules qui grattent
+    write(m, 'ambiance1', layer((0, hp(marbles(4.5, 0.6, 1.0), 1000), -2), (0.3, hp(shell(4.0, 0.3, 1.5), 1200), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, quartz_tap(0.3, 0.5, 0.0), -3), (0.4, hp(beetle(2.0, 0.3), 900), -12)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Drusier
+
+def scuttle(t, d, st=0.0):
+    return T('mdj_mine_dru_legs', 175226, t, d, st, 0.004, 0.08)          # vraies pattes qui trottinent
+
+
+def insect(st=0.0, d=0.3):
+    return T('mdj_mine_dru_spider', 760564, 0.0, d, st, 0.002, 0.1)       # vrai insecte (stridulation)
+
+
+def tinkle(t, d, st=0.0):
+    return T('mdj_mine_dru_shard', 611674, t, d, st, 0.01, 0.2)           # vrais eclats de verre qui tintent
+
+
+def glass_hit(sid=560767, st=0.0, d=0.4):
+    return T('geo_glass_break', sid, 0.0, d, st, 0.001, 0.15)             # vrai verre qui casse
+
+
+def drusier(rng):
+    m = 'drusier'
+    # pas (4) : huit pattes de pierre : fenetres d'une vraie course de pattes, plus un tic de pierre
+    for v, (t, st) in enumerate([(0.5, 1.0), (1.7, 1.5), (2.9, 0.5), (4.4, 2.0)]):
+        write(m, f'pas{v + 1}', layer((0, hp(scuttle(t, 0.3, st), 600), 0), (0.0, hp(step(1 + v, 3.0), 1200), -12)), 'pas')
+
+    # morsure (2) : stridulation breve, crochets qui claquent
+    write(m, 'morsure1', layer((0, insect(0.0, 0.3), -2), (0.06, crunch(1.5), -3)), 'attaque')
+    write(m, 'morsure2', layer((0, insect(1.0, 0.25), -2), (0.05, crunch(0.5), -4), (0.05, chip(3), -12)), 'attaque')
+
+    # ouvre : les valves de pierre glissent, la druse tinte
+    write(m, 'ouvre', layer((0, grind(1.0), 0), (0.1, tinkle(0.8, 0.6, 0.0), -6), (0.25, ting(3, 0.6), -12)), 'charge')
+
+    # tir (3) : trois eclats fendent l'air (vrai sifflement de baton, transpose vers l'aigu), un tintement de cristal
+    write(m, 'tir1', layer((0, hp(swing(4.0, 0.35), 500), 0), (0.0, chip(2), -6), (0.02, tinkle(2.0, 0.3, 2.0), -12)), 'attaque')
+    write(m, 'tir2', layer((0, hp(swoosh(5.0, 0.4), 600), -1), (0.0, chip(3), -7)), 'attaque')
+    write(m, 'tir3', layer((0, hp(swing(3.0, 0.35), 500), 0), (0.01, glass_hit(267889, 3.0, 0.25), -10)), 'attaque')
+
+    # impact (3) : un eclat se brise
+    write(m, 'impact1', layer((0, glass_hit(560767, 2.0, 0.35), 0), (0.0, chip(1), -6)), 'impact')
+    write(m, 'impact2', layer((0, glass_hit(861043, 1.0, 0.4), 0), (0.0, chip(2), -8)), 'impact')
+    write(m, 'impact3', layer((0, glass_hit(267889, 1.5, 0.35), 0), (0.01, tinkle(3.2, 0.3, 1.0), -9)), 'impact')
+
+    # crache : une boule de fils jaillit des filieres (stridulation tiree, souffle)
+    write(m, 'crache', layer((0, insect(-1.0, 0.3), -3), (0.03, hp(swoosh(1.0, 0.5), 400), -2), (0.05, tinkle(1.5, 0.4, 0.0), -10)), 'attaque')
+
+    # toile (2) : la toile se tend et tinte en retombant
+    write(m, 'toile1', layer((0, tinkle(2.4, 0.9, 0.0), 0), (0.0, shards(1.0, 0.6), -8)), 'impact')
+    write(m, 'toile2', layer((0, tinkle(3.6, 0.9, -1.0), 0), (0.05, hp(shell(1.2, 0.3, 0.0), 1500), -10)), 'impact')
+
+    # bond (2) : pattes qui poussent, reception sur la pierre
+    write(m, 'bond1', layer((0, hp(scuttle(1.2, 0.25, 0.0), 500), 0), (0.0, hp(swing(1.0, 0.4), 300), -4), (0.05, rubble(2, 0.3, 398698), -10)), 'detail')
+    write(m, 'bond2', layer((0, hp(step(3, 0.0), 300), 0), (0.0, rubble(1, 0.35, 398698), -6), (0.0, hp(scuttle(3.3, 0.2, 0.5), 600), -6)), 'detail')
+
+    # cri (2) : stridulation et crissement de verre
+    write(m, 'cri1', layer((0, insect(0.5, 0.3), 0), (0.0, glass_slide(2.0, 0.35), -8)), 'voix')
+    write(m, 'cri2', layer((0, insect(-0.5, 0.3), 0), (0.04, chip(1), -8)), 'voix')
+
+    # mort : les pattes battent, la coque craque, la druse se brise
+    x = layer((0, hp(scuttle(2.2, 0.8, -0.5), 500), 0), (0.6, crunch(-0.5), -2), (0.65, shatter(349905, 1.0, 1.2, 0.4), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : pattes qui tatent la pierre, la druse tinte
+    write(m, 'ambiance1', layer((0, hp(scuttle(5.2, 0.5, 1.0), 600), -4), (0.2, tinkle(4.0, 0.5, 1.0), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, insect(1.5, 0.25), -6), (0.15, hp(scuttle(0.1, 0.4, 0.0), 600), -6)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Lanterneux
+
+def whoosh(sid=260555, t=0.0, d=1.0, st=0.0):
+    return T('mdj_mine_lan_fire', sid, t, d, st, 0.005, min(0.3, d / 2))   # vrai souffle de feu
+
+
+def torch(sid=347447, t=0.0, d=1.0, st=0.0):
+    return T('mdj_mine_lan_flame', sid, t, d, st, 0.01, min(0.3, d / 2))   # vraie torche / chalumeau
+
+
+def whisper(sid=570851, t=0.0, d=0.6, st=0.0):
+    return T('mdj_mine_lan_whisper', sid, t, d, st, 0.02, min(0.25, d / 2))  # vrai chuchotement
+
+
+def clink(sid=837691, st=0.0, d=0.45):
+    return T('mdj_mine_lan_glass', sid, 0.0, d, st, 0.001, 0.15)           # vrai verre qui tinte
+
+
+def lanterneux(rng):
+    m = 'lanterneux'
+    # flotte (2) : la lanterne se balance : anse de fer qui grince doucement, vitre qui tinte
+    write(m, 'flotte1', layer((0, hp(chain(0.35, 2.0), 700), 0), (0.08, clink(837692, 2.0, 0.3), -10)), 'detail')
+    write(m, 'flotte2', layer((0, hp(chain(0.3, 3.0), 700), -2), (0.02, clink(135039, 1.0, 0.35), -8)), 'detail')
+
+    # charge : la flamme enfle (vrai chalumeau qui monte), les vitres vibrent, un murmure aspire
+    x = layer((0, swell(torch(347447, 1.0, 1.1, 0.0), 0.8), 0), (0.2, swell(whisper(234044, 0.85, 0.7, 1.0), 0.5), -6),
+              (0.55, clink(837690, 3.0, 0.45), -10))
+    write(m, 'charge', x, 'charge')
+
+    # eclair : la flamme jaillit d'un coup (vrai embrasement) et les vitres sonnent
+    x = layer((0, whoosh(412558, 0.35, 0.9, 1.0), 0), (0.0, clink(837691, 1.5, 0.5), -5), (0.02, torch(872960, 6.2, 0.6, 0.0), -8))
+    write(m, 'eclair', space(x, 'cave', -12), 'attaque')
+
+    # follets : trois flammes partent (allumettes / briquet), un rire chuchote
+    x = layer((0, torch(676471, 0.0, 0.16, 2.0), 0), (0.08, torch(676471, 0.0, 0.16, 3.0), -2), (0.16, torch(676471, 0.0, 0.16, 1.0), -3),
+              (0.05, whisper(832744, 0.1, 0.6, 1.5), -7))
+    write(m, 'follets', x, 'attaque')
+
+    # follet (2) : un follet s'eteint en touchant (petit souffle de feu, verre)
+    write(m, 'follet1', layer((0, whoosh(530355, 0.0, 0.5, 2.0), 0), (0.0, clink(837694, 2.0, 0.3), -10)), 'impact')
+    write(m, 'follet2', layer((0, whoosh(178886, 0.6, 0.45, 3.0), 0), (0.02, clink(837692, 4.0, 0.3), -12)), 'impact')
+
+    # souffle : vrai jet de chalumeau, souffle de feu par-dessus
+    x = layer((0, torch(668375, 0.5, 1.7, 0.0), 0), (0.0, whoosh(244926, 0.3, 1.6, 0.0), -3), (0.0, whisper(444449, 0.2, 0.5, 0.0), -9))
+    write(m, 'souffle', x, 'attaque')
+
+    # murmure (2) : la voix de la lanterne, de vrais chuchotements dans une grotte
+    write(m, 'murmure1', space(whisper(570851, 1.3, 0.75, 0.0), 'cave', -8), 'voix')
+    write(m, 'murmure2', space(whisper(832743, 0.0, 0.75, 1.0), 'cave', -8), 'voix')
+
+    # cri (2) : le verre se fele et la voix siffle
+    write(m, 'cri1', layer((0, whisper(444449, 0.2, 0.45, 2.0), 0), (0.0, clink(837690, 1.0, 0.4), -5)), 'voix')
+    write(m, 'cri2', layer((0, whisper(832744, 0.25, 0.4, 1.5), 0), (0.0, glass_hit(560767, 2.0, 0.3), -8)), 'voix')
+
+    # mort : la flamme s'etouffe (souffle qui ralentit), la lanterne tombe, la vitre se brise, dernier murmure
+    x = layer((0, glide(whoosh(260555, 0.2, 1.2, 0.0), 1.0, 0.75), 0), (0.25, whisper(234044, 2.9, 0.9, 0.0), -6),
+              (0.75, glass_hit(861043, 0.0, 0.45), -2), (0.75, hp(chain(0.4, 0.0), 400), -6))
+    write(m, 'mort', space(x, 'cave', -10), 'mort')
+
+    # ambiance (2) : la flamme ronronne doucement, la vitre tinte
+    write(m, 'ambiance1', layer((0, lp(torch(347447, 2.5, 1.2, -1.0), 2500), 0), (0.4, clink(837694, 3.0, 0.3), -14)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(whoosh(244926, 1.0, 1.0, -1.0), 2000), 0), (0.3, whisper(570851, 4.4, 0.5, 0.0), -9)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Chauvelame
+
+def wing(sid=386706, i=0, st=0.0):
+    return event('mdj_mine_chv_wings', sid, i, 0.35, st)                    # vrai battement d'ailes
+
+
+def squeak(sid=154381, t=0.0, d=0.3, st=0.0):
+    return T('mdj_mine_chv_mouse', sid, t, d, st, 0.002, min(0.1, d / 3))   # vraie souris / vrai rat qui couine
+
+
+def screech(sid=436572, t=0.0, d=0.5, st=0.0):
+    return T('mdj_mine_chv_screech', sid, t, d, st, 0.004, min(0.15, d / 3))  # vrai cri (oiseau, voix)
+
+
+def shriek(t=1.5, d=1.3, st=0.0):
+    return T('mdj_mine_chv_colony', 621004, t, d, st, 0.01, 0.3)           # vrais hurlements dans une grotte
+
+
+def glass_rub(sid=338730, t=4.5, d=1.0, st=0.0):
+    return T('mdj_mine_chv_wineglass', sid, t, d, st, 0.05, 0.3)           # vrai verre frotte (resonance)
+
+
+def knife(sid=389690, t=0.35, d=0.5, st=0.0):
+    return T('mdj_mine_chv_knife', sid, t, d, st, 0.003, min(0.2, d / 2))   # vraie lame qui fend l'air
+
+
+def chauvelame(rng):
+    m = 'chauvelame'
+    # aile (3) : battements de cuir, plus aigus qu'un oiseau (petite bete)
+    write(m, 'aile1', hp(wing(386706, 0, 2.0), 300), 'detail')
+    write(m, 'aile2', hp(wing(386706, 1, 3.0), 300), 'detail')
+    write(m, 'aile3', hp(T('mdj_mine_chv_wings', 389633, 0.1, 0.3, 2.0, 0.003, 0.1), 300), 'detail')
+
+    # piaille (2) : couinements de vrai rongeur, un brin plus aigus
+    write(m, 'piaille1', layer((0, squeak(154381, 0.0, 0.32, 1.5), 0), (0.05, screech(394638, 0.0, 0.25, 3.0), -12)), 'voix')
+    write(m, 'piaille2', layer((0, squeak(536753, 0.25, 0.4, 2.0), 0)), 'voix')
+
+    # pique : la lame d'air, les ailes repliees qui claquent
+    write(m, 'pique', layer((0, knife(389690, 0.3, 0.6, -2.0), 0), (0.0, hp(T('mdj_mine_chv_wings', 561009, 0.1, 0.5, 1.0, 0.01, 0.2), 400), -6)), 'attaque')
+
+    # morsure (2) : couinement, crocs de quartz qui claquent
+    write(m, 'morsure1', layer((0, squeak(684866, 0.0, 0.2, 1.0), -2), (0.03, crunch(2.0), 0), (0.03, chip(3), -10)), 'attaque')
+    write(m, 'morsure2', layer((0, squeak(536753, 0.45, 0.25, 2.0), -3), (0.04, eggshell(0.1, 2.0), 0)), 'attaque')
+
+    # inspire : le verre se met a chanter (vrai verre frotte qui monte), un couinement retenu
+    write(m, 'inspire', layer((0, swell(glass_rub(338730, 4.6, 0.95, 0.0), 0.7), 0), (0.5, squeak(154381, 0.0, 0.3, 0.0), -10)), 'charge')
+
+    # resonance : vrais hurlements en grotte, un cri aigu par-dessus, le verre qui vibre
+    x = layer((0, shriek(1.5, 1.3, 1.0), 0), (0.0, screech(580775, 1.0, 0.9, 2.0), -5), (0.0, glass_rub(198403, 0.9, 1.1, 1.0), -7))
+    write(m, 'resonance', space(x, 'cave', -8), 'attaque')
+
+    # lames : deux lames fendent l'air, le cristal tinte
+    write(m, 'lames', layer((0, knife(475136, 0.1, 0.35, 0.0), 0), (0.06, knife(471097, 1.8, 0.4, 2.0), -3), (0.05, tinkle(2.0, 0.4, 2.0), -10)), 'attaque')
+
+    # lame (2) : une lame se brise
+    write(m, 'lame1', layer((0, glass_hit(560767, 3.0, 0.3), 0), (0.0, chip(2), -6)), 'impact')
+    write(m, 'lame2', layer((0, glass_hit(267889, 2.0, 0.3), 0), (0.01, tinkle(3.0, 0.3, 2.0), -9)), 'impact')
+
+    # cri (2) : vrai cri d'oiseau releve, couinement
+    write(m, 'cri1', layer((0, screech(436572, 0.3, 0.4, 3.0), 0), (0.0, squeak(684866, 0.0, 0.2, 2.0), -6)), 'voix')
+    write(m, 'cri2', layer((0, screech(459458, 0.25, 0.35, 2.0), 0), (0.02, squeak(154381, 0.0, 0.25, 2.0), -8)), 'voix')
+
+    # mort : cri, ailes qui battent en vain, chute sur la pierre, les cristaux se brisent
+    x = layer((0, screech(459458, 0.2, 0.55, 1.5), 0), (0.3, hp(T('mdj_mine_chv_wings', 395242, 0.5, 0.6, 1.0, 0.02, 0.2), 300), -6),
+              (0.95, thud(2.0, 0.5), -2), (0.95, shatter(758207, 1.0, 0.6), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : hurlements lointains dans les galeries, couinements, cristaux qui tintent
+    write(m, 'ambiance1', layer((0, lp(shriek(4.4, 1.2, 1.0), 2500), 0), (0.4, tinkle(4.0, 0.5, 1.0), -10)), 'ambiance')
+    write(m, 'ambiance2', layer((0, squeak(536753, 0.6, 0.35, 1.0), 0), (0.25, squeak(154381, 0.0, 0.3, 2.5), -4), (0.5, tinkle(1.0, 0.4, 2.0), -12)), 'ambiance')
+
+
+
+# ------------------------------------------------------------------------------------------------ Crypte Gobeline : Mousserain
+#   Gisant de pierre leve par la mousse : vraie pierre lourde (pas, dalle qui tombe, couvercle de sarcophage qui frotte pour la
+#   voix), vraie lame qui fend l'air et frappe la pierre, vraie bouffee d'air et vrai aerosol pour les spores, vraie mousse
+#   mouillee qui chuinte, vraies gouttes dans une grotte pour l'ambiance.
+
+def sarco(d=1.0, st=0.0, t=0.6):
+    return T('mdj_crypte_tomb', 457529, t, d, st, 0.03, 0.3)                # vrai couvercle de sarcophage qui frotte
+
+
+def scrape(d=0.8, st=0.0, t=0.0):
+    return T('mdj_crypte_tomb', 669449, t, d, st, 0.01, 0.25)               # vraie pierre massive qui racle
+
+
+def slab(st=0.0, d=0.8):
+    return T('mdj_crypte_slab', 429402, 0.72, d, st, 0.002, 0.3)            # vraie brique lachee sur des briques
+
+
+def push(d=0.6, st=0.0, t=0.0):
+    return T('mdj_crypte_slab', 558254, t, d, st, 0.003, 0.2)               # vraie lourde pierre poussee
+
+
+def stone_hit(st=0.0, d=0.35):
+    return T('mdj_crypte_sword_stone', 431019, 0.0, d, st, 0.001, 0.12)     # vraie pierre frappee
+
+
+def metal_rock(t=0.37, d=0.4, st=0.0):
+    return T('mdj_crypte_sword_stone', 109358, t, d, st, 0.001, 0.15)       # vrai rocher qui tombe sur du metal
+
+
+def collide(st=0.0, d=0.6):
+    return T('mdj_crypte_sword_stone', 332058, 0.0, d, st, 0.001, 0.2)
+
+
+def low_swoosh(st=0.0, d=0.7):
+    return T('mdj_crypte_sword', 475135, 0.0, d, st, 0.01, 0.25)            # vraie lame lourde qui fend l'air
+
+
+def smash(st=0.0, d=0.5):
+    return T('mdj_crypte_bash', 632511, 0.0, d, st, 0.001, 0.2)             # vrai choc ecrasant
+
+
+def punch(st=0.0, d=0.6):
+    return T('mdj_crypte_bash', 266823, 0.0, d, st, 0.001, 0.2)             # vrai coup de poing
+
+
+def puff(st=0.0, d=0.7, sid=817695, t=0.0):
+    return T('mdj_crypte_puff', sid, t, d, st, 0.003, 0.25)                 # vraie bouffee d'air
+
+
+def hiss(d=0.8, st=0.0, sid=464428, t=0.0):
+    return T('mdj_crypte_spray', sid, t, d, st, 0.02, 0.3)                  # vrai aerosol qui chuinte
+
+
+def squelch(st=0.0, d=0.5, sid=734836, t=0.0):
+    return T('mdj_crypte_squelch', sid, t, d, st, 0.004, 0.18)              # vraie matiere mouillee ecrasee
+
+
+def drips(t=2.3, d=3.0, st=0.0, sid=607071):
+    return T('mdj_crypte_drip', sid, t, d, st, 0.2, 0.6)                    # vraies gouttes dans une grotte
+
+
+def mousserain(rng):
+    m = 'mousserain'
+    # pas (4) : soleret de pierre sur la dalle, sourd et lourd ; la mousse ecrasee chuinte dessous
+    for v, st in enumerate([-3.5, -4.0, -3.0, -4.5]):
+        x = layer((0, lowshelf(lp(step(2 + v, st), 2200), 110, 6), 0), (0.0, lp(thud(-4 - v * 0.5, 0.35), 1500), -8),
+                  (0.02, lp(squelch(-2 - v * 0.5, 0.3, (734836, 649982, 536765, 840618)[v]), 5000), -15))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # leve (2) : l'epee monte, la pierre de l'epaule racle
+    write(m, 'leve1', layer((0, low_swoosh(-2, 0.7), 0), (0.0, grind(-2), -9)), 'attaque')
+    write(m, 'leve2', layer((0, swoosh(-2, 0.7), -1), (0.05, scrape(0.4, -1, 0.2), -10)), 'attaque')
+
+    # taille (2) : la lame de pierre fend l'air et s'abat sur la dalle
+    write(m, 'taille1', layer((0, lowshelf(stone_hit(-3, 0.4), 120, 5), 0), (0.0, lowshelf(rock(-4, 0.6), 110, 6), -3), (0.02, crack(-1, 0.6), -9)), 'impact')
+    write(m, 'taille2', layer((0, lowshelf(smash(-3, 0.5), 120, 4), 0), (0.0, lowshelf(thud(-4, 0.6), 110, 6), -3), (0.03, rubble(-1, 0.5), -11)), 'impact')
+
+    # onde : la dalle se fend, une vague de gravats roule
+    write(m, 'onde', layer((0, crack(-2, 1.0), 0), (0.05, rubble(-2, 0.9, 336023, 0.4), -4), (0.0, quake(1.0, -2, 6.0), -9)), 'attaque')
+
+    # garde : la dalle du tombeau plantee au sol de tout son poids
+    write(m, 'garde', layer((0, lowshelf(slab(-3, 0.8), 110, 6), 0), (0.0, lowshelf(thud(-5, 0.6), 100, 6), -3), (0.0, push(0.4, -2, 0.6), -10)), 'attaque')
+
+    # bloque (3) : un coup ricoche sur la dalle (metal sur pierre, pierre frappee)
+    write(m, 'bloque1', layer((0, metal_rock(0.37, 0.45, 0.0), 0), (0.0, stone_hit(1, 0.3), -6)), 'impact')
+    write(m, 'bloque2', layer((0, collide(1, 0.5), 0), (0.0, chip(-1), -8)), 'impact')
+    write(m, 'bloque3', layer((0, metal_rock(0.88, 0.45, 1.0), 0), (0.0, stone_hit(-1, 0.3), -5)), 'impact')
+
+    # charge : la pierre racle dans sa gorge, il s'arrache du sol
+    write(m, 'charge', layer((0, sarco(0.8, -1.0, 1.4), 0), (0.0, lp(bear(0.8, -1.5), 1800), -9), (0.25, push(0.5, -2, 0.0), -6)), 'attaque')
+
+    # bouclier (2) : la dalle percute (choc ecrasant, pierre lourde)
+    write(m, 'bouclier1', layer((0, lowshelf(smash(-2, 0.5), 120, 5), 0), (0.0, lowshelf(slab(-4, 0.6), 110, 6), -4)), 'impact')
+    write(m, 'bouclier2', layer((0, lowshelf(punch(-3, 0.6), 120, 5), 0), (0.0, lowshelf(rock(-5, 0.6), 100, 6), -3)), 'impact')
+
+    # spores : les champignons crevent (bouffees d'air), le nuage chuinte, la mousse mouillee gicle
+    write(m, 'spores', layer((0, puff(-2, 0.8), 0), (0.04, puff(-3, 0.9, 442873), -3), (0.08, hiss(0.9, -2), -8), (0.0, squelch(-2, 0.4, 649982), -10)), 'attaque')
+
+    # nuage (2) : le tapis de spores gresille doucement
+    write(m, 'nuage1', layer((0, lp(hiss(1.0, -3, 267709, 0.1), 5000), 0), (0.2, lp(puff(-3, 0.4, 215850), 4000), -8)), 'detail')
+    write(m, 'nuage2', layer((0, lp(hiss(0.9, -2, 592421, 0.2), 4500), 0), (0.1, lp(squelch(-3, 0.4, 536765), 4000), -10)), 'detail')
+
+    # grondement (2) : le couvercle du sarcophage frotte dans sa gorge, un ours tres bas par-dessous
+    write(m, 'grondement1', layer((0, sarco(1.3, -1.5, 0.6), 0), (0.1, lp(bear(1.0, -1.5), 1800), -10)), 'voix')
+    write(m, 'grondement2', layer((0, door(1.2, -1.0, 3.0), 0), (0.1, sarco(1.0, -2.0, 3.6), -6)), 'voix')
+
+    # cri (2) : la pierre se fend, la mousse s'arrache
+    write(m, 'cri1', layer((0, crack(1, 0.5, 0.0), 0), (0.0, scrape(0.4, 0, 0.35), -6), (0.0, squelch(0, 0.3, 840618), -11)), 'voix')
+    write(m, 'cri2', layer((0, stone_hit(0, 0.35), -2), (0.0, sarco(0.5, -0.5, 5.0), -4)), 'voix')
+
+    # mort (2,4 s) : la pierre gronde, il tombe a genou (choc), s'appuie, puis bascule et s'eboule ; la mousse s'affaisse
+    x = layer((0, sarco(1.0, -1.5, 2.2), 0), (0.5, lowshelf(rock(-5, 0.7), 100, 6), -2), (1.5, slide(1.2, -2), -3),
+              (1.6, lowshelf(slab(-5, 0.8), 100, 6), -2), (1.7, squelch(-3, 0.5, 649982), -10))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : gouttes dans la crypte, la pierre craque, la mousse suinte
+    write(m, 'ambiance1', layer((0, lp(drips(2.3, 3.0), 6000), 0), (0.6, scrape(0.5, -1, 1.2), -9)), 'ambiance')
+    write(m, 'ambiance2', layer((0, lp(drips(0.9, 2.6, 0.0, 696438), 6000), 0), (0.3, squelch(-2, 0.4, 536765), -9), (1.2, grind(-3), -12)), 'ambiance')
+
+
+
+# ------------------------------------------------------------------------------------------------ Crypte Gobeline : Ratelier
+#   Rat des cryptes gros comme un loup : vrais rats (couinements, nid, rongement), vrai chat qui feule pour la menace (un rat
+#   de cette taille siffle), vraies griffes qui grattent, vraie bete qui detale, vrais os broyes, vraie chaine.
+
+def rat(i, st=-1.0, sid=288941, maxlen=0.4):
+    return event('mdj_crypte_rats' if sid == 143125 else 'mdj_crypte_rat', sid, i, maxlen, st)                    # vrai rat qui couine
+
+
+def babies(t=0.0, d=1.2, st=-1.0):
+    return T('mdj_crypte_rat', 841571, t, d, st, 0.01, 0.25)                # vraie portee de rats qui piaille
+
+
+def nest(t=0.3, d=2.0, st=0.0, sid=585835):
+    return T('mdj_crypte_rats', sid, t, d, st, 0.05, 0.4)                   # vrai nid de rats
+
+
+def nibble(t=0.0, d=0.8, st=0.0):
+    return T('mdj_crypte_rats', 154477, t, d, st, 0.01, 0.2)                # vrai rat qui ronge
+
+
+def feule(d=0.7, st=-1.0, sid=826834, t=0.0):
+    return T('mdj_crypte_rat_hiss', sid, t, d, st, 0.01, 0.2)               # vrai chat qui feule
+
+
+def scurry(t=2.15, d=1.0, st=0.0):
+    return T('mdj_crypte_scurry', 872940, t, d, st, 0.01, 0.25)             # vraie bete qui detale
+
+
+def claws(i, st=0.0):
+    return event('mdj_crypte_claws', 844109, i, 0.3, st)                   # vraies griffes qui grattent
+
+
+def sniff(t=0.0, d=0.8, st=0.0, sid=389803):
+    return T('mdj_crypte_sniff', sid, t, d, st, 0.005, 0.15)                # vrai reniflement
+
+
+def bone_crunch(t=0.0, d=0.4, st=0.0, sid=392883):
+    return T('mdj_crypte_crunch', sid, t, d, st, 0.001, 0.15)               # vrais os broyes
+
+
+def ratelier(rng):
+    m = 'ratelier'
+    # pas (4) : griffes qui grattent la pierre, galop leger
+    for v in range(4):
+        x = layer((0, hp(claws(v * 2 + 1, -1.0 - v * 0.3), 200), 0), (0.04, lp(claws(v * 2 + 2, -2.0), 6000), -6))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # couine (3) : vrais rats, un ton plus bas (une grosse bete)
+    write(m, 'couine1', layer((0, rat(0, -1.2), 0)), 'voix')
+    write(m, 'couine2', layer((0, rat(2, -1.0), 0), (0.12, rat(4, -1.4), -5)), 'voix')
+    write(m, 'couine3', layer((0, rat(3, -1.3, 134791, 0.5), 0)), 'voix')
+
+    # siffle (2) : feulement de chat, couinement mele
+    write(m, 'siffle1', layer((0, feule(0.7, -1.0), 0), (0.05, rat(1, -1.0), -8)), 'voix')
+    write(m, 'siffle2', layer((0, feule(0.9, -1.2, 679954, 0.0), 0), (0.1, rat(5, -1.4), -9)), 'voix')
+
+    # morsure (2) : claquement de crocs, os broye, couinement
+    write(m, 'morsure1', layer((0, bone_crunch(0.0, 0.35, -1.0), 0), (0.0, rat(6, -1.0), -6)), 'attaque')
+    write(m, 'morsure2', layer((0, bone_crunch(0.0, 0.4, -1.5, 680329), 0), (0.02, bone_crunch(0.2, 0.3, 0.0, 355052), -6)), 'attaque')
+
+    # ruee : la bete detale (griffes en rafale), couinement aigu
+    write(m, 'ruee', layer((0, scurry(2.15, 1.1, -1.0), 0), (0.0, rat(1, -0.5), -6), (0.3, claws(5, -1.0), -8)), 'attaque')
+
+    # nuee : il couine a pleine gorge, la portee repond de partout
+    write(m, 'nuee', layer((0, rat(0, -1.4, 143125, 0.7), 0), (0.15, babies(0.0, 1.3, -0.5), -4), (0.0, feule(0.5, -1.0), -10)), 'attaque')
+
+    # horde (2) : le nid entier deferle : couinements, griffes, piaillements
+    write(m, 'horde1', layer((0, nest(0.3, 2.2), 0), (0.0, babies(1.0, 1.6, 0.0), -5), (0.2, scurry(2.5, 1.0, 1.0), -6)), 'attaque')
+    write(m, 'horde2', layer((0, babies(2.2, 2.0, 0.0), 0), (0.0, nest(2.7, 1.8), -3), (0.1, scurry(2.2, 0.9, 0.0), -8)), 'attaque')
+
+    # chaine (2) : le bout de chaine du collier cliquette
+    write(m, 'chaine1', layer((0, chain(0.4, 1.0), 0)), 'detail')
+    write(m, 'chaine2', layer((0, chain(0.35, 2.0), 0)), 'detail')
+
+    # cri (2) : glapissement de douleur
+    write(m, 'cri1', layer((0, rat(5, -0.8), 0), (0.0, feule(0.3, -1.0), -10)), 'voix')
+    write(m, 'cri2', layer((0, rat(7, -0.6), 0)), 'voix')
+
+    # mort : long couinement qui retombe, griffes qui raclent, la chaine tombe
+    x = layer((0, glide(rat(2, -1.0, 143125, 0.9), 1.0, 0.85), 0), (0.5, claws(8, -2.0), -8), (0.8, chain(0.4, -2.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : il renifle, il ronge un os
+    write(m, 'ambiance1', layer((0, sniff(0.0, 1.0, -1.0), 0), (0.6, rat(4, -1.2), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, nibble(0.0, 1.2, -1.0), 0), (0.3, sniff(0.0, 0.6, -1.0, 416863), -6)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Chandeleur (goule de cire)
+def snuff(i=0, d=1.0, st=0.0):
+    sid, t = ((656818, 0.0), (242867, 0.15), (406648, 0.1))[i]
+    return T('mdj_crypte_snuff', sid, t, d, st, 0.005, 0.3)                 # vraie bougie qu'on souffle
+
+
+def fire_burst(i=0, d=1.6, st=0.0):
+    sid, t = ((260555, 0.0), (244926, 0.2), (530355, 0.0))[i]
+    return T('mdj_crypte_fireburst', sid, t, d, st, 0.004, 0.5)              # vrai feu qui s'embrase d'un coup
+
+
+def ignite(st=0.0, d=0.6):
+    return T('mdj_crypte_ignite', 398448, 0.0, d, st, 0.002, 0.25)          # vraie allumette qui prend
+
+
+def fry(i=0, t=0.6, d=1.2, st=0.0):
+    return T('mdj_crypte_fry', (620441, 460306)[i], t, d, st, 0.06, 0.35)   # vraie graisse qui frit
+
+
+def hot_oil(t=0.0, d=1.0, st=0.0):
+    return T('mdj_crypte_hotoil', 540080, t, d, st, 0.01, 0.3)              # vraie poele brulante
+
+
+def glop(i=0, t=0.0, d=0.6, st=0.0):
+    return T('mdj_crypte_glop', (221089, 433840)[i], t, d, st, 0.003, 0.2)  # vraie pate epaisse qui gicle
+
+
+def ghoul(i=0, d=1.0, st=0.0, t=None):
+    sid, t0 = ((754438, 0.1), (754441, 0.08), (594010, 0.0), (463721, 0.6))[i]
+    return T('mdj_crypte_ghoul', sid, t0 if t is None else t, d, st, 0.01, 0.3)   # vrai rale de goule
+
+
+def moan(i=0, d=2.0, st=0.0, t=0.0):
+    return T('mdj_crypte_moan', (319186, 329519, 204966)[i], t, d, st, 0.05, 0.5)  # vraie plainte d'outre-tombe
+
+
+def shriek(i=0, d=0.8, st=0.0):
+    sid, t = ((751817, 0.0), (320247, 0.15), (556273, 0.1))[i]
+    return T('mdj_crypte_shriek', sid, t, d, st, 0.005, 0.3)                # vrai hurlement
+
+
+def tear(st=0.0, d=0.5, sid=30931, t=0.0):
+    return T('mdj_crypte_tear', sid, t, d, st, 0.002, 0.15)                 # vraie chair dechiree
+
+
+def swipe(st=0.0, d=0.5):
+    return T('mdj_crypte_swipe', 886416, 0.0, d, st, 0.002, 0.2)            # vrai geste qui fend l'air
+
+
+def crackle(i=0, t=0.0, d=2.4, st=0.0):
+    return T('mdj_crypte_crackle', (469966, 437547)[i], t, d, st, 0.2, 0.6)  # vraies flammes qui crepitent
+
+
+def chandeleur(rng):
+    m = 'chandeleur'
+    # pas (4) : pied de cire qui colle et se decolle de la dalle, os qui touche la pierre dessous
+    for v in range(4):
+        x = layer((0, lp(squelch(-3.0 - v * 0.5, 0.32, (734836, 649982, 536765, 840618)[v]), 4200), 0), (0.01, lp(step(2 + v, -3.0), 2400), -9))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # griffe (2) : le bras fend l'air, la cire brulante dechire, une langue de feu
+    write(m, 'griffe1', layer((0, swipe(-1.0), 0), (0.08, tear(-1.0), -3), (0.06, fire_burst(2, 0.5, 0.0), -9)), 'attaque')
+    write(m, 'griffe2', layer((0, low_swoosh(1.0, 0.5), -1), (0.1, tear(-2.0, 0.6, 762900, 0.05), -4), (0.08, fire_burst(2, 0.5, -1.0), -10)), 'attaque')
+
+    # puise : la main s'enfonce dans la poitrine de cire, ca colle et ca grésille
+    write(m, 'puise', layer((0, glop(0, 0.0, 0.8, -2.0), 0), (0.15, hot_oil(0.0, 0.7, -1.0), -8)), 'attaque')
+
+    # jet : le bras jette la poignee, elle part en filant et en fumant
+    write(m, 'jet', layer((0, swoosh(-1.0, 0.7), 0), (0.02, glop(1, 0.0, 0.4, -1.0), -4), (0.05, fire_burst(2, 0.6, 1.0), -10)), 'attaque')
+
+    # flaque (2) : la cire s'ecrase et frit au sol
+    write(m, 'flaque1', layer((0, glop(1, 0.38, 0.4, -2.0), 0), (0.03, fry(0, 0.6, 1.3, 0.0), -2)), 'attaque')
+    write(m, 'flaque2', layer((0, fry(1, 1.0, 1.4, 0.0), 0), (0.0, hot_oil(1.1, 0.8, -1.0), -6)), 'attaque')
+
+    # souffle : il souffle toutes ses bougies, les meches fument
+    write(m, 'souffle', layer((0, snuff(0, 1.1, -2.0), 0), (0.1, snuff(1, 0.6, -1.0), -3), (0.35, moan(2, 1.0, -3.0), -14)), 'attaque')
+
+    # embrase : tout se rallume d'un coup, un souffle de feu deferle, il rugit
+    write(m, 'embrase', layer((0, fire_burst(0, 2.0, -1.0), 0), (0.0, ignite(-2.0), -4), (0.15, ghoul(2, 1.4, -2.0), -6)), 'attaque')
+
+    # gemit (2) : rale de goule, plainte qui traine
+    write(m, 'gemit1', layer((0, ghoul(0, 1.0, -2.0), 0)), 'voix')
+    write(m, 'gemit2', layer((0, moan(0, 2.0, -1.5), 0), (0.2, crackle(0, 0.8, 1.2, 0.0), -14)), 'voix')
+
+    # cri (2) : hurlement rauque, la cire craque
+    write(m, 'cri1', layer((0, shriek(0, 0.8, -2.0), 0), (0.0, glop(0, 0.4, 0.3, -2.0), -8)), 'voix')
+    write(m, 'cri2', layer((0, ghoul(1, 0.8, -1.5), 0), (0.02, tear(-3.0, 0.4), -9)), 'voix')
+
+    # mort : longue plainte qui retombe pendant qu'il fond et frit, les flammes s'eteignent
+    x = layer((0, glide(moan(1, 2.6, -1.5), 1.0, 0.85), 0), (0.6, fry(1, 1.0, 2.2, -1.0), -4), (1.6, snuff(2, 0.8, -2.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : les cierges crepitent, la cire goutte ; une plainte lointaine
+    write(m, 'ambiance1', layer((0, crackle(0, 0.0, 2.6, 0.0), 0), (0.4, drips(2.3, 2.0, 0.0), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, crackle(1, 1.6, 2.2, -1.0), 0), (0.5, moan(2, 1.6, -3.0, 0.2), -13)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Malletier (malle mimique)
+def creak(i=0, t=None, d=0.7, st=0.0):
+    sid, t0 = ((647646, 0.0), (377552, 0.02), (647648, 0.2))[i]
+    return T('mdj_crypte_creak', sid, t0 if t is None else t, d, st, 0.01, 0.2)     # vraie charniere qui grince
+
+
+def lid(i=0, d=0.5, st=0.0):
+    sid, t = ((707341, 0.55), (573650, 0.12), (647645, 0.0), (707341, 1.09))[i]
+    return T('mdj_crypte_lid', sid, t, d, st, 0.002, 0.2)                   # vrai couvercle de coffre qui claque
+
+
+def coins(i=0, t=0.0, d=0.8, st=0.0):
+    sid, t0 = ((324760, 0.0), (510735, 0.25), (233410, 0.18), (211447, 0.64))[i]
+    return T('mdj_crypte_coins', sid, t0 + t, d, st, 0.002, 0.25)           # vraies pieces qui tombent
+
+
+def coin_pour(t=0.0, d=1.6, st=0.0, sid=334969):
+    return T('mdj_crypte_coinpour', sid, t, d, st, 0.01, 0.4)               # vrai tas de pieces deverse
+
+
+def jingle(i=0, t=None, d=1.0, st=0.0):
+    sid, t0 = ((713447, 0.3), (336585, 0.05), (336580, 0.08))[i]
+    return T('mdj_crypte_jingle', sid, t0 if t is None else t, d, st, 0.02, 0.3)   # vraies pieces qui tintent
+
+
+def bones(t=0.0, d=0.3, st=0.0):
+    return T('mdj_crypte_bones', 473526, t, d, st, 0.002, 0.1)              # vrais os qui s'entrechoquent
+
+
+def slurp(i=0, d=0.5, st=0.0):
+    sid, t = ((617417, 0.0), (426324, 0.0), (326467, 0.0))[i]
+    return T('mdj_crypte_slurp', sid, t, d, st, 0.002, 0.15)                # vraie bouche qui aspire
+
+
+def whip(st=0.0, d=0.5):
+    return T('mdj_crypte_whip', 707014, 0.0, d, st, 0.002, 0.2)             # vrai fouet qui fend l'air
+
+
+def growl(i=0, t=None, d=1.0, st=0.0):
+    sid, t0 = ((262431, 0.0), (686721, 0.0), (722985, 0.0))[i]
+    return T('mdj_crypte_growl', sid, t0 if t is None else t, d, st, 0.02, 0.3)    # vrai grognement de bete
+
+
+def wood_crash(i=0, d=1.0, st=0.0):
+    sid, t = ((372877, 0.0), (343164, 0.0), (553886, 0.0))[i]
+    return T('mdj_crypte_woodcrash', sid, t, d, st, 0.002, 0.3)             # vrai bois qui s'ecrase
+
+
+def malletier(rng):
+    m = 'malletier'
+    # pas (4) : os de jambe qui tapent la dalle, les pieces tintent dans la malle
+    for v in range(4):
+        x = layer((0, hp(bones(0.05 + v * 0.37, 0.22, -1.0 - v * 0.4), 300), 0), (0.0, lp(step(2 + v, -1.0), 3500), -8), (0.02, jingle(2, 0.08 + v * 0.25, 0.25, 0.0), -16))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # grince (2) : le couvercle s'entrouvre
+    write(m, 'grince1', layer((0, creak(0, d=0.9, st=-2.0), 0)), 'detail')
+    write(m, 'grince2', layer((0, creak(2, d=1.0, st=-1.0), 0), (0.2, jingle(1, d=0.5), -14)), 'detail')
+
+    # morsure (2) : crocs qui broient, grondement
+    write(m, 'morsure1', layer((0, bone_crunch(0.0, 0.35, -2.0), 0), (0.0, growl(0, 0.05, 0.5, 0.0), -6)), 'attaque')
+    write(m, 'morsure2', layer((0, bone_crunch(0.0, 0.4, -2.5, 680329), 0), (0.0, growl(1, None, 0.5, -1.0), -6)), 'attaque')
+
+    # claque (2) : le couvercle se referme d'un coup, les pieces sautent
+    write(m, 'claque1', layer((0, lid(0, 0.5, -2.0), 0), (0.0, lowshelf(lid(1, 0.4, -3.0), 120, 5), -4), (0.04, coins(0, 0.0, 0.5, 0.0), -10)), 'attaque')
+    write(m, 'claque2', layer((0, lid(3, 0.5, -2.5), 0), (0.02, jingle(1, d=0.5), -10)), 'attaque')
+
+    # langue : fouet mouille qui part
+    write(m, 'langue', layer((0, whip(-1.0, 0.5), 0), (0.03, slurp(0, 0.4, -3.0), -3)), 'attaque')
+
+    # happe : la langue ramene sa proie en aspirant
+    write(m, 'happe', layer((0, slurp(2, 0.9, -3.0), 0), (0.0, slurp(1, 0.5, -2.0), -5)), 'attaque')
+
+    # tresor : la malle vomit son or, grondement
+    write(m, 'tresor', layer((0, coin_pour(0.0, 1.8, 0.0), 0), (0.0, growl(2, None, 1.2, -1.0), -5), (0.1, creak(1, d=0.6, st=-3.0), -8)), 'attaque')
+
+    # pieces (3) : une piece qui tombe sur la dalle
+    write(m, 'pieces1', layer((0, coins(0, 0.0, 0.7, 0.0), 0)), 'detail')
+    write(m, 'pieces2', layer((0, coins(2, 0.0, 0.6, 1.0), 0)), 'detail')
+    write(m, 'pieces3', layer((0, coins(1, 0.0, 0.8, -1.0), 0)), 'detail')
+
+    # grogne (2)
+    write(m, 'grogne1', layer((0, growl(0, None, 1.2, 0.0), 0), (0.1, creak(1, d=0.6, st=-2.0), -12)), 'voix')
+    write(m, 'grogne2', layer((0, growl(1, None, 1.0, 1.0), 0)), 'voix')
+
+    # cri (2) : glapissement, le bois craque
+    write(m, 'cri1', layer((0, growl(2, 1.5, 0.6, 3.0), 0), (0.0, creak(0, 0.3, 0.4, 0.0), -6)), 'voix')
+    write(m, 'cri2', layer((0, growl(0, 1.1, 0.5, 2.0), 0), (0.0, wood_crash(0, 0.3, 2.0), -10)), 'voix')
+
+    # mort : la malle s'effondre sur le flanc, le couvercle s'ouvre, l'or se repand
+    x = layer((0, glide(growl(1, None, 1.0, 0.0), 1.0, 0.8), 0), (0.55, wood_crash(1, 1.2, -2.0), -2), (0.7, coin_pour(0.4, 1.5, 0.0), -4))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : les pieces tintent a l'interieur, la charniere grince
+    write(m, 'ambiance1', layer((0, jingle(0, d=1.4, st=0.0), 0)), 'ambiance')
+    write(m, 'ambiance2', layer((0, creak(2, d=1.2, st=-3.0), 0), (0.5, jingle(2, d=0.6), -8)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Fossoyeur (goule a pelle)
+def dig(i=0, d=0.6, st=0.0):
+    sid, t = ((849840, 0.0), (651293, 0.0), (560957, 0.0), (213005, 0.25))[i]
+    return T('mdj_crypte_dig', sid, t, d, st, 0.003, 0.2)                   # vraie pelle qui s'enfonce dans la terre
+
+
+def dirt_throw(d=0.8, st=0.0):
+    return T('mdj_crypte_dig', 213005, 0.78, d, st, 0.003, 0.3)             # vraie pelletee de terre jetee
+
+
+def clang(i=0, d=1.2, st=0.0):
+    sid, t = ((718750, 0.0), (583271, 0.1), (845939, 0.08))[i]
+    return T('mdj_crypte_clang', sid, t, d, st, 0.001, 0.5)                 # vraie pelle qui sonne
+
+
+def shovel_scrape(t=0.0, d=0.6, st=0.0):
+    return T('mdj_crypte_shovel_scrape', 540274, t, d, st, 0.01, 0.2)       # vraie pelle qui racle la pierre
+
+
+def barefoot(i=0, st=0.0):
+    return T('mdj_crypte_barefoot', 759613, (0.08, 0.62, 1.16, 1.69)[i], 0.32, st, 0.003, 0.12)   # vrai pied nu sur la pierre
+
+
+def rumble(t=0.0, d=1.6, st=0.0, sid=431527):
+    return T('geo_cave_rumble', sid, t, d, st, 0.15, 0.5)                   # vrai grondement sourd
+
+
+def rockslide(t=0.0, d=1.2, st=0.0, sid=489646):
+    return T('geo_rockslide', sid, t, d, st, 0.002, 0.5)                    # vrais gravats qui s'effondrent
+
+
+def fossoyeur(rng):
+    m = 'fossoyeur'
+    # pas (4) : pieds nus qui trainent sur la dalle
+    for v in range(4):
+        x = layer((0, lp(barefoot(v, -2.0 - v * 0.3), 5000), 0), (0.0, lp(step(2 + v, -2.0), 2500), -10))
+        write(m, f'pas{v + 1}', x, 'pas')
+
+    # racle (2) : le fer de la pelle traine sur la pierre
+    write(m, 'racle1', layer((0, shovel_scrape(0.0, 0.6, -1.0), 0)), 'detail')
+    write(m, 'racle2', layer((0, shovel_scrape(0.5, 0.7, -2.0), 0)), 'detail')
+
+    # creuse (3) : la pelle s'enfonce
+    write(m, 'creuse1', layer((0, dig(0, 0.6, -1.0), 0)), 'attaque')
+    write(m, 'creuse2', layer((0, dig(1, 0.6, -2.0), 0), (0.0, dig(2, 0.4, -1.0), -6)), 'attaque')
+    write(m, 'creuse3', layer((0, dig(3, 0.6, -1.5), 0)), 'attaque')
+
+    # jette : la gerbe de terre part
+    write(m, 'jette', layer((0, low_swoosh(0.0, 0.5), -2), (0.05, dirt_throw(0.9, -1.0), 0), (0.25, dig(2, 0.5, 1.0), -8)), 'attaque')
+
+    # gong (2) : le plat de la pelle sonne sur la dalle
+    write(m, 'gong1', layer((0, clang(0, 1.6, -1.5), 0), (0.0, lp(thud(-4, 0.4), 1500), -5)), 'attaque')
+    write(m, 'gong2', layer((0, clang(2, 1.4, -2.0), 0), (0.0, clang(1, 0.4, -1.0), -6)), 'attaque')
+
+    # terrier : il s'enfonce, la terre s'effondre sur lui
+    write(m, 'terrier', layer((0, dig(3, 0.6, -2.5), 0), (0.15, rockslide(0.3, 1.2, -2.0), -4), (0.2, rumble(0.0, 1.2, -1.0), -6)), 'attaque')
+
+    # sous_terre : quelque chose creuse sous vos pieds
+    write(m, 'sous_terre', layer((0, rumble(0.2, 1.6, -2.0), 0), (0.2, dig(1, 0.5, -4.0), -10), (0.6, dig(0, 0.5, -4.0), -10)), 'attaque')
+
+    # jaillit : la dalle eclate, il hurle
+    write(m, 'jaillit', layer((0, rockslide(0.0, 1.4, -1.0), 0), (0.0, ghoul(2, 1.2, -2.5), -3), (0.0, lp(thud(-3, 0.5), 1800), -4)), 'attaque')
+
+    # rale (2)
+    write(m, 'rale1', layer((0, ghoul(3, 1.4, -2.0), 0)), 'voix')
+    write(m, 'rale2', layer((0, ghoul(0, 1.0, -3.0), 0), (0.3, sniff(0.0, 0.6, -2.0, 416863), -8)), 'voix')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, ghoul(1, 0.8, -2.0), 0)), 'voix')
+    write(m, 'cri2', layer((0, shriek(1, 0.7, -3.0), 0)), 'voix')
+
+    # mort : long rale, il tombe, la pelle sonne en tombant
+    x = layer((0, glide(ghoul(2, 1.8, -2.0), 1.0, 0.85), 0), (0.55, lp(thud(-4, 0.5), 1500), -4), (0.7, clang(1, 0.6, -3.0), -6), (1.1, lp(thud(-5, 0.6), 1400), -5))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : il renifle la terre ; la lanterne grince
+    write(m, 'ambiance1', layer((0, sniff(0.0, 1.2, -2.0, 446826), 0), (0.6, ghoul(0, 0.6, -4.0), -12)), 'ambiance')
+    write(m, 'ambiance2', layer((0, creak(1, d=0.8, st=3.0), 0), (0.5, creak(1, 0.3, 0.6, 4.0), -4)), 'ambiance')
+
+
+# ------------------------------------------------------------------------------------------------ Galion des Brumes
+
+def wetstep(i=0, st=0.0):
+    return T('gal_footsteps_wet', 326543, (0.02, 0.38, 0.78, 1.11)[i], 0.34, st, 0.002, 0.12)   # vrai pied mouille qui claque
+
+
+def drip(i=0, d=0.6, st=0.0):
+    sid, t = ((424845, 0.0), (506074, 0.05), (424845, 0.55))[i]
+    return T('mdj_galion_drip', sid, t, d, st, 0.002, 0.2)                  # vraies gouttes qui tombent
+
+
+def splash(i=0, d=0.8, st=0.0):
+    sid, g, t = ((442773, 'mdj_galion_bigsplash', 0.0), (469608, 'mdj_galion_bigsplash', 0.0), (676380, 'mdj_galion_bigsplash', 0.0),
+                 (867462, 'mdj_galion_splash', 0.0), (867498, 'mdj_galion_splash', 0.05))[i]
+    return T(g, sid, t, d, st, 0.002, 0.3)                                  # vraie eau qui gicle
+
+
+def surf(t=6.4, d=1.6, st=0.0):
+    return T('gal_ocean', 587098, t, d, st, 0.04, 0.6)                     # vraie vague qui deferle
+
+
+def gurgle(i=0, d=1.0, st=0.0):
+    sid, t = ((726516, 0.0), (167454, 1.0), (720820, 0.0), (167454, 3.3))[i]
+    return T('gal_gurgle', sid, t, d, st, 0.02, 0.3)                        # vrai gargouillis
+
+
+def drowned(i=0, d=1.0, st=0.0):
+    sid, t = ((754438, 0.1), (754441, 0.08), (463721, 0.6), (244320, 5.0), (244320, 2.6))[i]
+    return T('gal_zombie', sid, t, d, st, 0.01, 0.3)                        # vrai rale de noye
+
+
+def stab(d=0.5, st=0.0):
+    return T('mdj_galion_stab', 199796, 0.0, d, st, 0.001, 0.2)             # vraie lame qui perce
+
+
+def swish(i=0, d=0.5, st=0.0):
+    sid, t = ((877976, 0.0), (367182, 0.05))[i]
+    return T('gal_sword_whoosh', sid, t, d, st, 0.002, 0.2)                 # vrai fouet d'air
+
+
+def knife_throw(d=0.6, st=0.0):
+    return T('gob_knife_throw', 196562, 0.1, d, st, 0.002, 0.2)             # vrai lancer
+
+
+def rope_run(d=0.6, st=0.0):
+    return T('mdj_galion_ropetaut', 391946, 0.0, d, st, 0.01, 0.2)          # vraie corde qui file
+
+
+def rope_snatch(d=0.6, st=0.0):
+    return T('mdj_galion_ropetaut', 802697, 1.25, d, st, 0.002, 0.25)       # vraie corde qui se tend d'un coup
+
+
+def wood_hit(i=0, d=0.5, st=0.0):
+    sid, t = ((569723, 0.0), (381617, 0.08))[i]
+    return T('mdj_galion_woodhit', sid, t, d, st, 0.001, 0.2)               # vrai bois qui cogne
+
+
+def noyeur(rng):
+    m = 'noyeur'
+    # pas (4) : pieds nus gorges d'eau qui claquent sur le pont
+    for v in range(4):
+        write(m, f'pas{v + 1}', layer((0, lp(wetstep(v, -1.0 - v * 0.3), 6000), 0)), 'pas')
+
+    # goutte (2) : il ruisselle
+    write(m, 'goutte1', layer((0, drip(0, 0.6, -1.0), 0)), 'detail')
+    write(m, 'goutte2', layer((0, drip(1, 0.7, -2.0), 0)), 'detail')
+
+    # estoc (2) : le harpon fend l'air et perce, l'eau gicle de la pointe
+    write(m, 'estoc1', layer((0, swish(0, 0.45, -2.0), 0), (0.06, stab(0.45, -1.0), -2), (0.08, splash(4, 0.3, 0.0), -6)), 'attaque')
+    write(m, 'estoc2', layer((0, swish(1, 0.45, -3.0), 0), (0.05, stab(0.45, -2.5), -2), (0.07, splash(3, 0.4, 1.0), -7)), 'attaque')
+
+    # lance : le harpon part, la corde file derriere
+    write(m, 'lance', layer((0, knife_throw(0.6, -4.0), 0), (0.04, swish(1, 0.5, -5.0), -4), (0.1, rope_run(0.6, 0.0), -6)), 'attaque')
+
+    # touche : le fer se plante, l'eau gicle
+    write(m, 'touche', layer((0, stab(0.5, -3.0), 0), (0.0, splash(3, 0.6, -1.0), -3), (0.02, wood_hit(1, 0.4, -2.0), -6)), 'attaque')
+
+    # corde : la corde se tend d'un coup et ramene
+    write(m, 'corde', layer((0, rope_snatch(0.5, -1.0), 0), (0.1, rope_run(0.7, -2.0), -4)), 'attaque')
+
+    # deferlante : le harpon frappe le pont, une lame d'eau jaillit et deferle
+    write(m, 'deferlante', layer((0, wood_hit(0, 0.4, -4.0), 0), (0.02, splash(0, 1.4, -2.0), -1), (0.12, surf(6.4, 1.6, -1.0), -2)), 'attaque')
+
+    # gerbe (3) : l'eau retombe
+    write(m, 'gerbe1', layer((0, splash(0, 1.0, 0.0), 0)), 'attaque')
+    write(m, 'gerbe2', layer((0, splash(1, 1.0, -1.0), 0)), 'attaque')
+    write(m, 'gerbe3', layer((0, splash(2, 1.0, -0.5), 0)), 'attaque')
+
+    # gargouille (2) : il recrache de l'eau en grognant
+    write(m, 'gargouille1', layer((0, gurgle(0, 1.0, -1.0), 0), (0.1, drowned(0, 0.8, -1.5), -5)), 'voix')
+    write(m, 'gargouille2', layer((0, gurgle(1, 1.1, -1.0), 0), (0.2, drowned(1, 0.7, -1.0), -6)), 'voix')
+
+    # cri (2)
+    write(m, 'cri1', layer((0, drowned(1, 0.8, -1.5), 0), (0.0, gurgle(0, 0.6, 1.0), -7)), 'voix')
+    write(m, 'cri2', layer((0, drowned(2, 0.9, -1.0), 0)), 'voix')
+
+    # mort : long rale noye, il s'affale dans une gerbe d'eau
+    x = layer((0, glide(drowned(4, 1.6, -1.0), 1.0, 0.9), 0), (0.3, gurgle(3, 1.0, -1.5), -5), (1.05, splash(1, 1.0, -2.0), -2), (1.1, wood_hit(1, 0.4, -4.0), -6))
+    write(m, 'mort', x, 'mort')
+
+    # ambiance (2) : l'eau gargouille dans sa gorge ; il ruisselle et rale
+    write(m, 'ambiance1', layer((0, gurgle(2, 1.2, -1.0), 0), (0.3, drip(2, 0.6, -1.0), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, drowned(3, 1.2, -1.0), 0), (0.2, gurgle(1, 0.8, -2.0), -8)), 'ambiance')
+
+
+MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
+        'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
+        'noyeur': noyeur}

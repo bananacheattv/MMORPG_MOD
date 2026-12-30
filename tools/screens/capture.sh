@@ -19,7 +19,7 @@ for m in "${MODES[@]}"; do
   echo "== $m"
   rm -f run/screenshots/showcase_*.png
   # xdotool valide l'avertissement « paramètres expérimentaux » du monde au premier chargement (bouton Yes 485,410)
-  timeout 900 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" bash -c \
+  timeout ${CAPTURE_TIMEOUT:-900} xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" bash -c \
     "(for i in \$(seq 1 12); do sleep 15; xdotool mousemove 485 410 click 1 2>/dev/null; done; xdotool mousemove 1270 710 2>/dev/null) & \
      $G runClient -PfreshWorld -Pusername=VisualChecks -Pshowcase=$m" > /tmp/screens-client-$m.log 2>&1
   mkdir -p docs/screens/$m && cp run/screenshots/showcase_*.png docs/screens/$m/ 2>/dev/null || echo "  (aucune capture pour $m)"

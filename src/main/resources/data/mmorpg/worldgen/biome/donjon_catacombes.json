@@ -1,0 +1,60 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {},
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_light_color": "#403e5c",
+    "minecraft:visual/block_light_tint": "#c8e8ff",
+    "minecraft:visual/fog_color": "#0c0a18",
+    "minecraft:visual/fog_start_distance": 20,
+    "minecraft:visual/fog_end_distance": 130,
+    "minecraft:visual/sky_color": "#101018",
+    "minecraft:visual/water_fog_color": "#0c0a18",
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.004
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.008
+      }
+    },
+    "minecraft:visual/sun_angle": 180,
+    "minecraft:visual/moon_angle": 180,
+    "minecraft:visual/star_brightness": 0,
+    "minecraft:visual/cloud_color": "#00ffffff",
+    "minecraft:visual/sky_light_color": "#ffffff",
+    "minecraft:visual/sky_light_factor": 1
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#2a4a8a"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

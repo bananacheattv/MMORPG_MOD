@@ -4,7 +4,6 @@ import com.mmorpg.network.SharedLedger;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.*;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.Blocks;
 import java.util.*;
 
 /** The advertised expedition is shared across backends and survives reconnects. */
@@ -19,25 +18,8 @@ public final class DungeonVariants {
     public static void finish(MinecraftServer server,String pool,String owner){if(!owner.isEmpty())SharedLedger.access(server,"expedition-plans",Plans.class,Plans::new,s->s.seeds.remove(pool+"/"+owner));}
     public static boolean active(ServerLevel level){return level.dimension().equals(InstanceManager.DIM);}
     public static int modifier(long seed){return (int)Math.floorMod(seed/3,3);}
-    public static String description(long seed){return new String[]{"Renforts : +20 % de vie","Brume : ralentissements brefs","Surcharge : éclairs annoncés"}[modifier(seed)]+" · Secrets runiques";}
-    public static long seedAt(ServerLevel level,BlockPos origin){var s=InstanceManager.slotAt(level.getServer(),level,origin.getX(),origin.getZ()+12);return s==null?Math.max(1,Math.abs(origin.asLong())):s.variantSeed;}
-    public static void decorate(ServerLevel level,BlockPos origin,long seed){
-        // The gallery is cleared the same way for every expedition: no gate, pit or authored room is bypassed.
-        for(int z=Layout.C2.z0()+4;z<=Layout.C2.z1()-4;z++)for(int x=-3;x<=3;x++)for(int y=1;y<=3;y++){
-            var at=origin.offset(x,y-1,z);
-            level.setBlock(at,Blocks.AIR.defaultBlockState(),2);
-        }
-        // Ambush positions and difficulty change for every fresh expedition, including reused geometry.
-        var slot=InstanceManager.slotAt(level.getServer(),level,origin.getX(),origin.getZ()+12);if(slot==null)return;
-        var data=TrialData.get(level.getServer());String group=InstanceManager.typeOf(slot.pool).id+"_"+origin.getX()+"_"+origin.getZ();
-        int index=0;for(var trial:new ArrayList<>(data.inGroup(group)))if(trial.kind().equals(TrialData.AMBUSH)){
-            boolean enabled=Math.floorMod(seed+index++,4)!=0;
-            data.replaceVariant(trial,enabled,(int)Math.floorMod(seed+index,3));
-        }
-        DungeonSecrets.build(level,origin,seed);
-        DungeonRun.buildDoors(level,origin);
-        DungeonPuzzles.build(level,origin,seed);
-    }
+    public static String description(long seed){return new String[]{"Renforts : +20 % de vie","Brume : ralentissements brefs","Surcharge : éclairs annoncés"}[modifier(seed)]+" · Runes cachées";}
+    public static long seedAt(ServerLevel level,BlockPos origin){var s=InstanceManager.slotAt(level.getServer(),level,origin.getX(),origin.getZ());return s==null?Math.max(1,Math.abs(origin.asLong())):s.variantSeed;}
     public static void scaleMob(net.minecraft.world.entity.Mob mob,ServerLevel level){
         var slot=InstanceManager.slotAt(level.getServer(),level,mob.getX(),mob.getZ());if(slot==null||modifier(slot.variantSeed)!=0)return;
         var d=mob.getExistingDataOrNull(com.mmorpg.registry.ModAttachments.MOB);if(d!=null&&d.initialized()&&!mob.getPersistentData().getBooleanOr("variant_scaled",false)){

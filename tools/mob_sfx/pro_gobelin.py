@@ -6,9 +6,13 @@ clics disperses en rythme regulier (lus comme une boite a rythmes), des explosio
 part de vraies prises CC0 (Freesound) : comediens qui jouent des gobelins (grognements, cris, ricanements), vrais cochons et
 chimpanzes pour le grain animal, vrais couteaux lances et tranches, vrai arc, vraie glace, vrai tonnerre, vraie meche, vrais
 petards et vraies explosions. Peu de couches (2 ou 3), peu de traitement, une seule voix a la fois.
-Le chef de guerre (boss) reste dans gobelin_bis.py.
+Le chef de guerre (boss) : vraie voix de monstre (cochon infernal) doublee d'un vrai rugissement humain, vraie hache, vrai
+cor de guerre, vraies fusees sifflantes pour les bombes qui tombent, vraie course sur la terre en cotte de mailles.
 """
-from engine import env, layer, lowshelf, lp, hp, swell, write
+import numpy as np
+from scipy.ndimage import uniform_filter1d
+
+from engine import env, glide, layer, lowshelf, lp, hp, space, swell, write
 from fsbank import event, take
 from pro_desert import BFH  # noqa: F401  (meme banque de chutes / chocs)
 
@@ -255,5 +259,85 @@ def gobelin_artificier(rng):
     write(m, 'ambiance2', voice(522114, 0.9, 1.1, 1, 'gob_imp_laugh'), 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Chef de guerre (boss)
+
+def chef_voice(d=2.0, st=0.0):
+    """Voix du chef : vrai rugissement de « cochon infernal » (comedien) double d'un vrai rugissement humain en dessous."""
+    return layer((0, voice(607202, 0.0, d, st, 'gob2_ogre'), 0), (0, voice(265554, 0.0, d + 0.2, st - 1, 'gob2_war_cry'), -6))
+
+
+def axe_cut(st=-2.0):
+    return take('gob2_axe_chop', 712103, 0.0, 0.4, st, 0.001, 0.15)   # vraie hache qui mord
+
+
+def falling_whistle(sid, r=0.8, rise=18.0):
+    """Bombe qui tombe : vraie fusee sifflante (le sifflement descend tout seul), ralentie et qui GROSSIT en approchant."""
+    x = take('gob2_whistle_fall', sid, 0.1, 0.85, 0, 0.01, 0.02)
+    e = np.sqrt(uniform_filter1d(x ** 2, int(0.05 * 44100)))
+    x = x / np.maximum(e, e.max() * 0.01) * e.max()                  # niveau rendu constant...
+    x = glide(x, r, r)
+    return x * 10 ** (-rise * (1 - np.linspace(0, 1, len(x)) ** (1 / 1.5)) / 20)   # ...puis crescendo
+
+
+def gobelin_chef_de_guerre(rng):
+    m = 'gobelin_chef_de_guerre'
+    # rugissement (eveil, debut du fracas et de la charge) : le monstre et l'homme rugissent ensemble
+    write(m, 'rugissement', chef_voice(2.0), 'voix')
+
+    # hache (2) (le coup tombe a 0,6 s) : grognement d'effort, la lourde lame fend l'air
+    write(m, 'hache1', layer((0, growl(-4, 0.6), 0), (0.3, swoop(0.3, -5, 0.6), -2)), 'attaque')
+    write(m, 'hache2', layer((0, voice(342204, 0.6, 0.6, -2, 'acide_bear'), 0), (0.3, swoop(2.7, -5, 0.6), -2)), 'attaque')
+
+    # impact (2) : la hache mord l'armure (vrai tintement d'acier) ou la chair (vraie hache + terre)
+    write(m, 'impact1', layer((0, axe_cut(), 0), (0, take('desert2_sword_clash', 471095, 0.85, 0.5, -3, 0.002, 0.2), -10)), 'impact')
+    write(m, 'impact2', layer((0, axe_cut(), 0), (0, dirt(0, -3), -10)), 'impact')
+
+    # fracas : la hache fend le sol (vraie chute de dinosaure, grondement de terre, roche qui craque)
+    x = layer((0, take('acide2_heavy_impact', 457531, 2.85, 1.5, -4, 0.005, 0.3), 0),
+              (0, lp(take('acide2_earthquake', 524307, 0.9, 1.6, -4, 0.01, 0.6), 900), -3),
+              (0, take('desert_stone_crack', 703247, 0.0, 0.6, 0, 0.005, 0.2), -4))
+    write(m, 'fracas', x, 'impact')
+
+    # eruption (2) : colonne de feu qui jaillit du sol (vraie explosion de flammes, deux passages)
+    write(m, 'eruption1', take('desert3_fire_burst', 186932, 2.0, 1.0, 0, 0.003, 0.35), 'impact')
+    write(m, 'eruption2', take('desert3_fire_burst', 186932, 2.0, 1.0, 1, 0.003, 0.35), 'impact')
+
+    # charge (a 0,45 s) : course lourde sur la terre, cotte de mailles qui sonne
+    run = take('gob3_run_dirt', 637549, 1.4, 1.2, -2, 0.01, 0.3)
+    x = layer((0, run, 0), (0.1, take('gob3_chainmail', 384890, 0.0, 0.5, -2, 0.002, 0.15), -4),
+              (0.42, take('gob3_chainmail', 384901, 0.0, 0.5, -2, 0.002, 0.15), -5))
+    write(m, 'charge', x, 'attaque')
+
+    # cor (souffle a 0,9 s) : vrai cor de guerre, en plein air
+    write(m, 'cor', space(take('gob2_war_horn', 539956, 0.75, 2.4, -1, 0.05, 0.6), 'exterieur', -6), 'voix')
+
+    # bombardement : ordre hurle (vrai cri d'homme des cavernes)
+    write(m, 'bombardement', voice(884375, 0.6, 1.2, 0, 'gob3_man_roar'), 'voix')
+
+    # sifflement (2) : bombe qui tombe (vol de 1,1 s)
+    write(m, 'sifflement1', falling_whistle(186933), 'attaque')
+    write(m, 'sifflement2', falling_whistle(140726), 'attaque')
+
+    # bond : grognement d'effort, souffle du saut
+    write(m, 'bond', layer((0, voice(607202, 1.4, 0.6, 0, 'gob2_ogre'), 0), (0.25, fast(-3), -6)), 'attaque')
+
+    # atterrissage : le chef retombe de tout son poids (chute de dinosaure, corps tres lourd sur la terre, grondement)
+    x = layer((0, take('acide2_heavy_impact', 457531, 2.85, 1.3, -3, 0.005, 0.3), 0),
+              (0, take('acide2_dirt_hit', 504626, 0.0, 1.4, -2, 0.003, 0.4), -3),
+              (0, lp(take('acide2_earthquake', 524307, 0.9, 1.4, -3, 0.01, 0.6), 900), -6))
+    write(m, 'atterrissage', x, 'impact')
+
+    # cri (2), mort, ambiance
+    write(m, 'cri1', voice(607202, 1.4, 0.6, 0, 'gob2_ogre'), 'voix')
+    write(m, 'cri2', voice(265554, 1.1, 0.7, -1, 'gob2_war_cry'), 'voix')
+    # mort : dernier rugissement vaincu, le corps s'abat (a 0,9 s), la hache tombe sur la terre
+    x = layer((0, voice(607202, 0.0, 2.1, 0, 'gob2_ogre'), 0), (0.9, take('acide2_dirt_hit', 504626, 0.0, 1.4, -2, 0.003, 0.4), -4),
+              (0.98, take('gob3_metal_drop', 815415, 0.0, 1.0, -2, 0.002, 0.3), -6))
+    write(m, 'mort', x, 'mort')
+    write(m, 'ambiance1', voice(444445, 0.5, 2.0, 0, 'gob2_ogre'), 'ambiance')
+    write(m, 'ambiance2', voice(444445, 2.25, 2.0, 0, 'gob2_ogre'), 'ambiance')
+
+
 MOBS = {'gobelin_cogneur': gobelin_cogneur, 'gobelin_surineur': gobelin_surineur, 'gobelin_archer': gobelin_archer,
-        'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier}
+        'gobelin_chaman': gobelin_chaman, 'gobelin_artificier': gobelin_artificier,
+        'gobelin_chef_de_guerre': gobelin_chef_de_guerre}

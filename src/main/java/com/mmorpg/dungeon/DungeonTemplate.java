@@ -10,7 +10,6 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
@@ -33,10 +32,6 @@ import java.util.Map;
  * exemplaire construit ensuite recoit une copie du modele par-dessus la generation de base.
  */
 public final class DungeonTemplate {
-    static final int X0 = -Layout.HALF_WIDTH, X1 = Layout.HALF_WIDTH, Y0 = -11, Y1 = 36, Z0 = -4, Z1 = Layout.LENGTH + 2;
-    /** Au-dela de cette profondeur, un coffre est un coffre du tresor du boss. */
-    static final int TREASURE_FROM_Z = Theme.TREASURE_Z - 10;
-
     public record Chest(int x, int y, int z, boolean treasure) {
     }
 
@@ -46,6 +41,8 @@ public final class DungeonTemplate {
     public static final class Data {
         final BlockState[] palette;
         final int[] ids;
+        /** Coin et taille de l'emprise photographiee (celle du plan au moment de l'enregistrement). */
+        int[] min = {}, size = {};
         public final List<Chest> chests = new ArrayList<>();
         final List<Spawner> spawners = new ArrayList<>();
 
@@ -80,8 +77,14 @@ public final class DungeonTemplate {
             long stamp = Files.getLastModifiedTime(f).toMillis() * 31 + Files.size(f);
             Data cached = CACHE.get(t.id);
             if (cached != null && STAMPS.getOrDefault(t.id, -1L) == stamp) return cached;
-            Data d = read(NbtIo.readCompressed(f, net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
-            CACHE.put(t.id, d);
+            Data d = STAMPS.getOrDefault(t.id, -1L) == stamp ? null : read(NbtIo.readCompressed(f, net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
+            Blueprint bp = Blueprint.of(t);
+            if (d != null && !(java.util.Arrays.equals(d.min, new int[]{bp.x0, bp.y0, bp.z0}) && java.util.Arrays.equals(d.size, new int[]{bp.w, bp.h, bp.d}))) {
+                com.mmorpg.MMORPG.LOGGER.warn("[MMORPG] Modele de donjon {} ignore : il a ete enregistre avec un ancien plan", f);
+                d = null;
+            }
+            CACHE.remove(t.id);
+            if (d != null) CACHE.put(t.id, d);
             STAMPS.put(t.id, stamp);
             return d;
         } catch (Exception e) {
@@ -92,6 +95,7 @@ public final class DungeonTemplate {
 
     public static synchronized boolean delete(DungeonType t) {
         CACHE.remove(t.id);
+        STAMPS.remove(t.id);
         try {
             return Files.deleteIfExists(file(t));
         } catch (IOException e) {
@@ -101,20 +105,21 @@ public final class DungeonTemplate {
 
     // ------------------------------------------------------------------ enregistrement
 
-    /** Photographie l'emprise du donjon dont l'origine de construction est {@code o} (voir StyledDungeon.Job). */
+    /** Photographie l'emprise du donjon dont l'origine est {@code o} (y = 1 du plan). */
     public static synchronized int capture(ServerLevel level, BlockPos o, DungeonType t) throws IOException {
         List<BlockState> palette = new ArrayList<>();
         Map<BlockState, Integer> index = new HashMap<>();
-        int w = X1 - X0 + 1, h = Y1 - Y0 + 1, d = Z1 - Z0 + 1;
+        Blueprint bp = Blueprint.of(t);
+        int w = bp.w, h = bp.h, d = bp.d;
         int[] ids = new int[w * h * d];
         ListTag chests = new ListTag();
         ListTag spawners = new ListTag();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int n = 0;
-        for (int x = X0; x <= X1; x++) {
-            for (int y = Y0; y <= Y1; y++) {
-                for (int z = Z0; z <= Z1; z++) {
-                    p.set(o.getX() + x, o.getY() + y, o.getZ() + z);
+        for (int x = bp.x0; x < bp.x0 + w; x++) {
+            for (int y = bp.y0; y < bp.y0 + h; y++) {
+                for (int z = bp.z0; z < bp.z0 + d; z++) {
+                    p.set(o.getX() + x, o.getY() - 1 + y, o.getZ() + z);
                     BlockState s = level.getBlockState(p);
                     Integer id = index.get(s);
                     if (id == null) {
@@ -126,7 +131,7 @@ public final class DungeonTemplate {
                     if (s.is(ModBlocks.DUNGEON_CHEST.get()) || s.is(Blocks.CHEST)) {
                         CompoundTag c = new CompoundTag();
                         c.putInt("x", x); c.putInt("y", y); c.putInt("z", z);
-                        c.putBoolean("treasure", z >= TREASURE_FROM_Z);
+                        c.putBoolean("treasure", treasure(bp, x, y, z));
                         chests.add(c);
                     } else if (s.is(Blocks.SPAWNER) && level.getBlockEntity(p) instanceof SpawnerBlockEntity be) {
                         TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
@@ -144,6 +149,8 @@ public final class DungeonTemplate {
         for (BlockState s : palette) pal.add(BlockState.CODEC.encodeStart(NbtOps.INSTANCE, s).getOrThrow());
         root.put("palette", pal);
         root.putIntArray("ids", ids);
+        root.putIntArray("min", new int[]{bp.x0, bp.y0, bp.z0});
+        root.putIntArray("size", new int[]{w, h, d});
         root.put("chests", chests);
         root.put("spawners", spawners);
         Path f = file(t);
@@ -155,6 +162,11 @@ public final class DungeonTemplate {
         return chests.size() + spawners.size();
     }
 
+    private static boolean treasure(Blueprint bp, int x, int y, int z) {
+        int r = bp.roomAt(x, y, z);
+        return r >= 0 && bp.meta.rooms.get(r).k.equals("tresor");
+    }
+
     private static Data read(CompoundTag root) {
         ListTag pal = root.getListOrEmpty("palette");
         BlockState[] palette = new BlockState[pal.size()];
@@ -163,6 +175,8 @@ public final class DungeonTemplate {
             palette[i] = BlockState.CODEC.parse(NbtOps.INSTANCE, tag).result().orElse(Blocks.AIR.defaultBlockState());
         }
         Data d = new Data(palette, root.getIntArray("ids").orElse(new int[0]));
+        d.min = root.getIntArray("min").orElse(new int[0]);
+        d.size = root.getIntArray("size").orElse(new int[0]);
         for (Tag tag : root.getListOrEmpty("chests")) {
             CompoundTag c = (CompoundTag) tag;
             d.chests.add(new Chest(c.getIntOr("x", 0), c.getIntOr("y", 0), c.getIntOr("z", 0), c.getBooleanOr("treasure", false)));
@@ -176,45 +190,43 @@ public final class DungeonTemplate {
 
     // ------------------------------------------------------------------ copie dans un exemplaire
 
-    public static final int PASTE_SLICE = 10;
+    private static final int PASTE_SLICE = 4;
 
-    public static int slices() {
-        return (Z1 - Z0 + PASTE_SLICE) / PASTE_SLICE;
+    static int slices(Data d) {
+        return (d.size[0] + PASTE_SLICE - 1) / PASTE_SLICE;
     }
 
-    /** Copie une tranche (en z) du modele ; seuls les blocs differents sont poses. */
-    public static void paste(ServerLevel level, BlockPos o, Data d, int slice) {
-        int w = X1 - X0 + 1, h = Y1 - Y0 + 1, depth = Z1 - Z0 + 1;
+    /** Copie une tranche (en x) du modele ; seuls les blocs differents sont poses. */
+    static void paste(ServerLevel level, BlockPos o, Data d, int slice) {
+        int w = d.size[0], h = d.size[1], depth = d.size[2];
         if (d.ids.length != w * h * depth) return;
-        int zFrom = Z0 + slice * PASTE_SLICE, zTo = Math.min(Z1, zFrom + PASTE_SLICE - 1);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = X0; x <= X1; x++) {
-            for (int y = Y0; y <= Y1; y++) {
-                for (int z = zFrom; z <= zTo; z++) {
-                    BlockState s = d.palette[d.ids[((x - X0) * h + (y - Y0)) * depth + (z - Z0)]];
-                    p.set(o.getX() + x, o.getY() + y, o.getZ() + z);
-                    if (level.getBlockState(p) != s) level.setBlock(p, s, Block.UPDATE_CLIENTS);
+        for (int x = slice * PASTE_SLICE; x < Math.min(w, (slice + 1) * PASTE_SLICE); x++) {
+            for (int y = 0; y < h; y++) {
+                for (int z = 0; z < depth; z++) {
+                    BlockState s = d.palette[d.ids[(x * h + y) * depth + z]];
+                    p.set(o.getX() + d.min[0] + x, o.getY() - 1 + d.min[1] + y, o.getZ() + d.min[2] + z);
+                    if (level.getBlockState(p) != s) level.setBlock(p, s, StyledDungeon.FLAGS);
                 }
             }
         }
     }
 
-    /** Pose les generateurs du modele et remplit les coffres (apres la copie des blocs). */
-    public static void finish(ServerLevel level, BlockPos o, Data d, DungeonType t, int bonus) {
+    /** Regle les generateurs du modele (apres la copie des blocs). */
+    public static void finish(ServerLevel level, BlockPos o, Data d) {
         for (Spawner sp : d.spawners) {
-            BlockPos at = o.offset(sp.x, sp.y, sp.z);
+            BlockPos at = o.offset(sp.x, sp.y - 1, sp.z);
             if (level.getBlockEntity(at) instanceof SpawnerBlockEntity be) {
                 be.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), sp.tag));
                 be.setChanged();
             }
         }
-        fillChests(level, o, d, t, bonus);
     }
 
     public static void fillChests(ServerLevel level, BlockPos o, Data d, DungeonType t, int bonus) {
         var r = level.getRandom();
         for (Chest c : d.chests) {
-            BlockPos at = o.offset(c.x, c.y, c.z);
+            BlockPos at = o.offset(c.x, c.y - 1, c.z);
             DungeonLoot.fill(level, at, c.treasure ? DungeonLoot.treasure(t, r, bonus) : DungeonLoot.room(t, r), r);
         }
     }

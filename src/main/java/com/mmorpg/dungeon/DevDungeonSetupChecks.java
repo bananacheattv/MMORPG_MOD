@@ -31,25 +31,30 @@ public final class DevDungeonSetupChecks {
         check(!DungeonLoot.room(t, level.getRandom()).isEmpty() && !DungeonLoot.treasure(t, level.getRandom(), 1).isEmpty(), "random loot rolled from tables");
         boolean had = DungeonTemplate.exists(t);
         check(!had, "no template before the check");
-        BlockPos setup = new BlockPos(3000, 101, InstanceManager.Z_BASE + 40 * InstanceManager.Z_STEP);
-        BlockPos copy = new BlockPos(3400, 101, InstanceManager.Z_BASE + 40 * InstanceManager.Z_STEP);
+        BlockPos setup = new BlockPos(30000, 101, InstanceManager.Z_BASE + 40 * InstanceManager.Z_STEP);
+        BlockPos copy = new BlockPos(30400, 101, InstanceManager.Z_BASE + 40 * InstanceManager.Z_STEP);
         try {
             var job = StyledDungeon.prepareSetup(level, setup, t);
             for (int i = 0; i < job.size(); i++) job.run(i);
-            BlockPos o = setup.below();
-            BlockPos mark = o.offset(0, 2, 20), room0 = o.offset(Layout.ROOMS[0].r() - 3, 1, Layout.ROOMS[0].z() + 7), treasure = o.offset(0, 1, Theme.TREASURE_Z + 3);
+            var meta = Blueprint.of(t).meta;
+            com.google.gson.JsonArray first = null, last = null;
+            for (var e : meta.chests) {
+                if (e.getAsJsonArray().get(4).getAsInt() == 2) last = e.getAsJsonArray();
+                else if (first == null) first = e.getAsJsonArray();
+            }
+            int[] mk = {meta.spawn[0], meta.spawn[1] + 2, meta.spawn[2]};
+            BlockPos mark = Blueprint.at(setup, mk), room0 = Blueprint.at(setup, first), treasure = Blueprint.at(setup, last);
             check(chestItems(level, room0) > 0 && chestItems(level, treasure) > 0, "setup chests filled from tables");
             level.setBlockAndUpdate(mark, Blocks.GOLD_BLOCK.defaultBlockState());
             level.setBlockAndUpdate(room0, Blocks.AIR.defaultBlockState());                          // un coffre supprime dans le setup
-            int saved = DungeonTemplate.capture(level, o, t);
+            int saved = DungeonTemplate.capture(level, setup, t);
             check(DungeonTemplate.exists(t) && saved > 0, "template saved (" + saved + " chests/spawners)");
             // le modele est copie dans un exemplaire construit ensuite
             var inst = StyledDungeon.prepare(level, copy, t, 0);
             for (int i = 0; i < inst.size(); i++) inst.run(i);
-            BlockPos co = copy.below();
-            check(level.getBlockState(co.offset(0, 2, 20)).is(Blocks.GOLD_BLOCK), "edited block copied into new instance");
-            check(level.getBlockState(co.offset(Layout.ROOMS[0].r() - 3, 1, Layout.ROOMS[0].z() + 7)).isAir(), "removed chest stays removed");
-            BlockPos ctreasure = co.offset(0, 1, Theme.TREASURE_Z + 3);
+            check(level.getBlockState(Blueprint.at(copy, mk)).is(Blocks.GOLD_BLOCK), "edited block copied into new instance");
+            check(level.getBlockState(Blueprint.at(copy, first)).isAir(), "removed chest stays removed");
+            BlockPos ctreasure = Blueprint.at(copy, last);
             check(chestItems(level, ctreasure) > 0, "instance chest filled randomly");
             // butin configure : table vide de poids -> coffre du tresor sans objet aleatoire autre que la table
             var saveTable = new java.util.ArrayList<>(ConfigManager.loot().table(LootTables.dungeonTreasure(t.id)));
@@ -64,8 +69,8 @@ public final class DevDungeonSetupChecks {
             MMORPG.LOGGER.info("[CODEX CHECKS] DUNGEON_SETUP PASS: setup pool, template save/copy, removed chest, random configurable chest tables");
         } finally {
             DungeonTemplate.delete(t);
-            TrialData.get(server).removeInside(level.dimension(), 2900, InstanceManager.Z_BASE, 3600, InstanceManager.Z_BASE + 60 * InstanceManager.Z_STEP);
-            com.mmorpg.zone.ZoneData.get(server).removeOverlapping(level.dimension(), t.id + "_", 2900, InstanceManager.Z_BASE, 3600, InstanceManager.Z_BASE + 60 * InstanceManager.Z_STEP);
+            TrialData.get(server).removeInside(level.dimension(), 29000, InstanceManager.Z_BASE, 31000, InstanceManager.Z_BASE + 60 * InstanceManager.Z_STEP);
+            com.mmorpg.zone.ZoneData.get(server).removeOverlapping(level.dimension(), t.id + "_", 29000, InstanceManager.Z_BASE, 31000, InstanceManager.Z_BASE + 60 * InstanceManager.Z_STEP);
         }
     }
 }
