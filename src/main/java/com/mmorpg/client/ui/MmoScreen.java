@@ -239,6 +239,17 @@ public abstract class MmoScreen extends Screen {
         return hover;
     }
 
+    /** Bouton principal dore cliquable (style hotel des ventes). */
+    protected boolean goldButton(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, boolean enabled, int accent, Runnable action) {
+        boolean hover = Ui.goldButton(g, x, y, w, h, label, enabled, mouseX, mouseY, accent);
+        if (enabled) click(x, y, w, h, action);
+        return hover;
+    }
+
+    protected boolean goldButton(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, boolean enabled, Runnable action) {
+        return goldButton(g, x, y, w, h, label, enabled, Ui.GOLD, action);
+    }
+
     protected boolean hovered(int x, int y, int w, int h) {
         return Ui.in(mouseX, mouseY, x, y, w, h);
     }

@@ -152,79 +152,7 @@ public class AuctionScreen extends MmoScreen {
         return h >= 1 ? h + " h" : Math.max(1, ms / 60_000L) + " min";
     }
 
-    /** 54475 -> « 54 475 ». */
-    static String gold(long v) {
-        String s = Long.toString(Math.abs(v));
-        StringBuilder b = new StringBuilder();
-        for (int i = 0; i < s.length(); i++) {
-            if (i > 0 && (s.length() - i) % 3 == 0) b.append(' ');
-            b.append(s.charAt(i));
-        }
-        return (v < 0 ? "-" : "") + b;
-    }
-
     // ------------------------------------------------------------------ petites briques
-
-    private void smallItem(GuiGraphicsExtractor g, ItemStack stack, int x, int y, float size) {
-        g.pose().pushMatrix();
-        g.pose().translate(x, y);
-        g.pose().scale(size / 16f, size / 16f);
-        g.item(stack, 0, 0);
-        g.pose().popMatrix();
-    }
-
-    private void coin(GuiGraphicsExtractor g, int x, int y, float size) {
-        smallItem(g, new ItemStack(ModItems.PIECE_OR.get()), x, y, size);
-    }
-
-    /** Prix aligne a droite (piece + montant) ; renvoie la largeur occupee. */
-    private int priceTag(GuiGraphicsExtractor g, long value, int right, int y, int color) {
-        String t = gold(value);
-        int w = font.width(t);
-        g.text(font, t, right - w, y, color, true);
-        coin(g, right - w - 11, y - 1, 10);
-        return w + 12;
-    }
-
-    private void rarityBox(GuiGraphicsExtractor g, ItemStack stack, int x, int y, int box) {
-        Rarity r = AuctionFilter.rarity(stack);
-        int rgb = 0xFF000000 | r.rgb();
-        if (r.ordinal() >= Rarity.EPIQUE.ordinal()) {     // halo doux des objets epiques et plus
-            float pulse = 0.5f + 0.5f * (float) Math.sin(ShowClock.nanos() / 4.0e8);
-            Ui.rounded(g, x - 2, y - 2, box + 4, box + 4, 6, Ui.withAlpha(rgb, (int) (40 + 40 * pulse)));
-        }
-        Ui.itemBox(g, font, stack, x, y, box);
-        Ui.border(g, x, y, box, box, Ui.withAlpha(rgb, 0xD0));
-    }
-
-    /** Bouton principal dore (meme style que « Entrer dans Aeloria »). */
-    private boolean goldButton(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, boolean enabled, int accent, Runnable action) {
-        boolean hover = enabled && hovered(x, y, w, h);
-        int base = enabled ? accent : 0xFF2A2536;
-        Ui.rounded(g, x, y + 2, w, h, 6, 0x50050010);
-        Ui.rounded(g, x, y, w, h, 6, hover ? Ui.lighter(base, 0.18f) : base);
-        Ui.rounded(g, x + 2, y + 1, w - 4, h / 2 - 1, 5, enabled ? 0x30FFFFFF : 0x10FFFFFF);
-        Ui.roundedOutline(g, x, y, w, h, 6, enabled ? Ui.lighter(base, 0.45f) : 0xFF3A3448);
-        int col = enabled ? 0xFF2A1A08 : 0xFF8D829E;
-        if (accent != Ui.GOLD && enabled) col = 0xFFFFFFFF;
-        g.centeredText(font, Component.literal(label), x + w / 2, y + (h - 8) / 2, col);
-        if (enabled) click(x, y, w, h, action);
-        return hover;
-    }
-
-    private void sectionTitle(GuiGraphicsExtractor g, int x, int y, int w, String text) {
-        Ui.diamond(g, x + 3, y + 3, 2, Ui.GOLD);
-        g.text(font, text, x + 9, y, Ui.GOLD, false);
-        int tx = x + 13 + font.width(text);
-        if (tx < x + w) g.fill(tx, y + 3, x + w, y + 4, Ui.LINE);
-    }
-
-    private void miniBar(GuiGraphicsExtractor g, int x, int y, int w, float frac, int color) {
-        frac = Math.max(0, Math.min(1, frac));
-        Ui.rounded(g, x, y, w, 3, 1, 0x90100B20);
-        int fw = Math.round(w * frac);
-        if (fw > 0) Ui.rounded(g, x, y, fw, 3, 1, color);
-    }
 
     private static int timeColor(long left) {
         return left < 6 * 3_600_000L ? 0xFFFF7A5A : left < 24 * 3_600_000L ? 0xFFFFC85A : 0xFF7CE08A;
@@ -262,21 +190,21 @@ public class AuctionScreen extends MmoScreen {
             Ui.rounded(g, tx, top + 29, w, 16, 5, on ? 0xE0382550 : hov ? 0xB0302040 : 0x80201832);
             Ui.roundedOutline(g, tx, top + 29, w, 16, 5, on ? Ui.GOLD : 0x887D659D);
             if (on) g.fill(tx + 6, top + 44, tx + w - 6, top + 46, Ui.GOLD);
-            smallItem(g, icons[i], tx + 5, top + 32, 11);
+            Ui.smallItem(g, icons[i], tx + 5, top + 32, 11);
             g.text(font, label, tx + 20, top + 33, on ? Ui.GOLD_LIGHT : Ui.TEXT, false);
             click(tx, top + 29, w, 16, () -> { tab = t; sortOpen = false; });
             tx += w + 4;
         }
         // bourse
-        String wl = gold(wallet);
+        String wl = Ui.gold(wallet);
         int ww = font.width(wl) + 26, wx = left + pw - 8 - ww;
         Ui.rounded(g, wx, top + 6, ww, 17, 6, 0xC02A2112);
         Ui.roundedOutline(g, wx, top + 6, ww, 17, 6, 0x90E2B85A);
-        coin(g, wx + 4, top + 8, 13);
+        Ui.coin(g, wx + 4, top + 8, 13);
         g.text(font, wl, wx + 20, top + 11, 0xFFFFD040, true);
         // comptoir
         boolean waiting = earnings > 0 || returns > 0;
-        String claim = waiting ? "Récupérer " + gold(earnings) + " or" + (returns > 0 ? " + " + returns + " obj." : "") : "Comptoir vide";
+        String claim = waiting ? "Récupérer " + Ui.gold(earnings) + " or" + (returns > 0 ? " + " + returns + " obj." : "") : "Comptoir vide";
         int clw = font.width(claim) + 16, clx = left + pw - 8 - clw;
         if (waiting) {
             float pulse = 0.5f + 0.5f * (float) Math.sin(ShowClock.nanos() / 3.0e8);
@@ -333,7 +261,7 @@ public class AuctionScreen extends MmoScreen {
         int fit = Math.max(1, lh / ROW_H);
         scroll = Math.max(0, Math.min(scroll, Math.max(0, rows.size() - fit)));
         if (rows.isEmpty()) {
-            smallItem(g, new ItemStack(Items.COMPASS), cx + cw / 2 - 8, ly + lh / 2 - 22, 16);
+            Ui.smallItem(g, new ItemStack(Items.COMPASS), cx + cw / 2 - 8, ly + lh / 2 - 22, 16);
             g.centeredText(font, Component.literal("Aucune annonce ne correspond."), cx + cw / 2, ly + lh / 2, Ui.MUTED);
             g.centeredText(font, Component.literal("Essayez une autre catégorie."), cx + cw / 2, ly + lh / 2 + 12, 0xFF6E6486);
         }
@@ -347,8 +275,8 @@ public class AuctionScreen extends MmoScreen {
             Ui.rounded(g, rx, ry, rw, ROW_H - 2, 5, sel ? 0xE0382550 : hov ? 0xC02C1F42 : (i % 2 == 0 ? 0x70221738 : 0x50221738));
             if (sel) Ui.roundedOutline(g, rx, ry, rw, ROW_H - 2, 5, Ui.GOLD);
             g.fill(rx + 1, ry + 4, rx + 3, ry + ROW_H - 6, rgb);
-            rarityBox(g, r.stack, rx + 6, ry + 2, ROW_H - 6);
-            int nx = rx + ROW_H + 4, priceW = font.width(gold(r.price)) + 14;
+            Ui.rarityBox(g, r.stack, rx + 6, ry + 2, ROW_H - 6);
+            int nx = rx + ROW_H + 4, priceW = font.width(Ui.gold(r.price)) + 14;
             int nameW = rw - (nx - rx) - priceW - 6;
             g.text(font, Ui.fit(r.stack.getHoverName().getString(), nameW), nx, ry + 3, rgb, false);
             int lvl = AuctionFilter.level(r.stack);
@@ -363,7 +291,7 @@ public class AuctionScreen extends MmoScreen {
             int sbx = nx + Math.min(nameW, font.width(Ui.fit(sub + "  ", nameW)));
             if (sbx + 20 < nx + nameW) g.text(font, Ui.fit("par " + r.seller, nx + nameW - sbx), sbx, ry + 14, 0xFF6E6486, false);
             boolean afford = wallet >= r.price;
-            priceTag(g, r.price, rx + rw - 5, ry + 3, afford ? 0xFFFFD040 : Ui.RED);
+            Ui.priceTag(g, r.price, rx + rw - 5, ry + 3, afford ? 0xFFFFD040 : Ui.RED);
             String tl = timeLeft(r.left);
             g.text(font, tl, rx + rw - 5 - font.width(tl), ry + 14, timeColor(r.left), false);
             final long id = r.id;
@@ -428,7 +356,7 @@ public class AuctionScreen extends MmoScreen {
 
     private void renderSidebar(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         Ui.inset(g, x, y, w, h);
-        sectionTitle(g, x + 5, y + 6, w - 10, "CATÉGORIES");
+        Ui.header(g, x + 5, y + 6, w - 10, "CATÉGORIES");
         var cats = AuctionFilter.Category.values();
         int ry = y + 18;
         for (int i = 0; i < cats.length; i++) {
@@ -436,7 +364,7 @@ public class AuctionScreen extends MmoScreen {
             boolean on = filter.category() == i, hov = hovered(x + 3, ry, w - 6, 16);
             if (on || hov) Ui.rounded(g, x + 3, ry, w - 6, 16, 5, on ? 0xD0382550 : 0x902C1F42);
             if (on) g.fill(x + 3, ry + 3, x + 5, ry + 13, Ui.GOLD);
-            smallItem(g, new ItemStack(CAT_ICONS[i]), x + 8, ry + 2, 12);
+            Ui.smallItem(g, new ItemStack(CAT_ICONS[i]), x + 8, ry + 2, 12);
             String n = Integer.toString(counts[i]);
             int nw = font.width(n) + 6;
             g.text(font, Ui.fit(cats[i].label, w - 34 - nw), x + 24, ry + 4, on ? Ui.GOLD_LIGHT : Ui.TEXT, false);
@@ -447,7 +375,7 @@ public class AuctionScreen extends MmoScreen {
         }
         // rarete minimale
         ry += 6;
-        sectionTitle(g, x + 5, ry, w - 10, "RARETÉ");
+        Ui.header(g, x + 5, ry, w - 10, "RARETÉ");
         ry += 13;
         var rs = Rarity.values();
         int cell = (w - 10) / 7;
@@ -521,10 +449,10 @@ public class AuctionScreen extends MmoScreen {
         g.text(font, Ui.fit("Vendeur : " + r.seller, w - 12), x + 6, fy + 2, Ui.MUTED, false);
         String tl = "Expire dans " + timeLeft(r.left);
         g.text(font, tl, x + 6, fy + 12, timeColor(r.left), false);
-        miniBar(g, x + 6, fy + 22, w - 12, r.left / (float) Auction.DURATION_MS, timeColor(r.left));
+        Ui.miniBar(g, x + 6, fy + 22, w - 12, r.left / (float) Auction.DURATION_MS, timeColor(r.left));
         boolean afford = wallet >= r.price;
-        priceTag(g, r.price, x + w - 6, fy + 2, afford ? 0xFFFFD040 : Ui.RED);
-        String rest = afford ? "Il vous restera " + gold(wallet - r.price) : "Il manque " + gold(r.price - wallet) + " or";
+        Ui.priceTag(g, r.price, x + w - 6, fy + 2, afford ? 0xFFFFD040 : Ui.RED);
+        String rest = afford ? "Il vous restera " + Ui.gold(wallet - r.price) : "Il manque " + Ui.gold(r.price - wallet) + " or";
         g.text(font, Ui.fit(rest, w - 12), x + 6, fy + 28, afford ? 0xFF8A7FA0 : 0xFFD06A6A, false);
         boolean confirming = confirmId == r.id && ShowClock.nanos() / 1_000_000L < confirmUntil;
         String label = !afford ? "Or insuffisant" : confirming ? "Confirmer l'achat" : "Acheter";
@@ -554,7 +482,7 @@ public class AuctionScreen extends MmoScreen {
         int x0 = left + 8, cell = Math.min(26, (pw / 2 - 26) / 9), gridW = 9 * cell + 12;
         // inventaire
         Ui.inset(g, x0, y0, gridW, bottom - y0);
-        sectionTitle(g, x0 + 5, y0 + 6, gridW - 10, invPages > 1 ? "INVENTAIRE " + (inventoryPage + 1) + "/" + invPages : "INVENTAIRE");
+        Ui.header(g, x0 + 5, y0 + 6, gridW - 10, invPages > 1 ? "INVENTAIRE " + (inventoryPage + 1) + "/" + invPages : "INVENTAIRE");
         if (invPages > 1) {
             button(g, x0 + gridW - 38, y0 + 3, 15, 13, "‹", inventoryPage > 0, Ui.GOLD, () -> inventoryPage--);
             button(g, x0 + gridW - 21, y0 + 3, 15, 13, "›", inventoryPage + 1 < invPages, Ui.GOLD, () -> inventoryPage++);
@@ -569,7 +497,7 @@ public class AuctionScreen extends MmoScreen {
                 Ui.rounded(g, sx, sy, cell - 2, cell - 2, 4, 0x80120C1E);
                 Ui.roundedOutline(g, sx, sy, cell - 2, cell - 2, 4, 0xFF2A2438);
             } else {
-                rarityBox(g, stack, sx, sy, cell - 2);
+                Ui.rarityBox(g, stack, sx, sy, cell - 2);
                 click(sx, sy, cell - 2, cell - 2, () -> sellSlot = slot);
                 if (hov) g.setTooltipForNextFrame(font, stack, mouseX, mouseY);
             }
@@ -590,7 +518,7 @@ public class AuctionScreen extends MmoScreen {
         // fiche de vente
         int dx = x0 + gridW + 6, dw = left + pw - 8 - dx;
         Ui.inset(g, dx, y0, dw, bottom - y0);
-        sectionTitle(g, dx + 5, y0 + 6, dw - 10, "FICHE DE VENTE");
+        Ui.header(g, dx + 5, y0 + 6, dw - 10, "FICHE DE VENTE");
         int recapH = 96;
         boolean side = dw >= 230;      // fiche a gauche, prix et recapitulatif a droite
         int cw = side ? Math.min(180, (dw - 16) / 2) : dw - 10;
@@ -621,7 +549,7 @@ public class AuctionScreen extends MmoScreen {
         boolean focus = price.isFocused();
         Ui.rounded(g, rx, ry, rw, 18, 6, 0xC0120C1E);
         Ui.roundedOutline(g, rx, ry, rw, 18, 6, focus ? Ui.GOLD : 0xFF3B3350);
-        coin(g, rx + 4, ry + 3, 12);
+        Ui.coin(g, rx + 4, ry + 3, 12);
         price.setX(rx + 20);
         price.setY(ry + 5);
         price.setWidth(rw - 24);
@@ -641,10 +569,10 @@ public class AuctionScreen extends MmoScreen {
         long tax = p > 0 ? Math.round(p * Auction.TAX) : 0, net = p > 0 ? Math.max(1, p - tax) : 0;
         Ui.rounded(g, rx, ry, rw, 54, 6, 0x90221738);
         Ui.roundedOutline(g, rx, ry, rw, 54, 6, 0x887D659D);
-        recapLine(g, rx + 5, ry + 4, rw - 10, "Prix", gold(p), Ui.TEXT);
-        recapLine(g, rx + 5, ry + 15, rw - 10, "Taxe " + Math.round(Auction.TAX * 100) + " %", tax > 0 ? "-" + gold(tax) : "0", 0xFFD06A6A);
+        Ui.recapLine(g, rx + 5, ry + 4, rw - 10, "Prix", Ui.gold(p), Ui.TEXT);
+        Ui.recapLine(g, rx + 5, ry + 15, rw - 10, "Taxe " + Math.round(Auction.TAX * 100) + " %", tax > 0 ? "-" + Ui.gold(tax) : "0", 0xFFD06A6A);
         g.fill(rx + 5, ry + 26, rx + rw - 5, ry + 27, Ui.LINE);
-        recapLine(g, rx + 5, ry + 30, rw - 10, "Vous recevrez", gold(net), 0xFF7CE08A);
+        Ui.recapLine(g, rx + 5, ry + 30, rw - 10, "Vous recevrez", Ui.gold(net), 0xFF7CE08A);
         String slots = "Durée 48 h · " + mine.size() + "/" + maxListings;
         g.text(font, Ui.fit(slots, rw - 10), rx + 5, ry + 41, 0xFF6E6486, false);
 
@@ -657,21 +585,16 @@ public class AuctionScreen extends MmoScreen {
         });
     }
 
-    private void recapLine(GuiGraphicsExtractor g, int x, int y, int w, String label, String value, int color) {
-        g.text(font, label, x, y, Ui.MUTED, false);
-        g.text(font, value, x + w - font.width(value), y, color, false);
-    }
-
     // ------------------------------------------------------------------ mes annonces
 
     private void renderMine(GuiGraphicsExtractor g) {
         int y0 = top + 52, bottom = top + ph - 8;
         int sideW = detailW(), lx = left + 8, lw = pw - 16 - sideW - 6;
         Ui.inset(g, lx, y0, lw, bottom - y0);
-        sectionTitle(g, lx + 5, y0 + 6, lw - 10, "MES ANNONCES  " + mine.size() + " / " + maxListings);
+        Ui.header(g, lx + 5, y0 + 6, lw - 10, "MES ANNONCES  " + mine.size() + " / " + maxListings);
         int ch = 30, ly = y0 + 20, fit = Math.max(1, (bottom - ly - 4) / ch);
         if (mine.isEmpty()) {
-            smallItem(g, new ItemStack(Items.WRITABLE_BOOK), lx + lw / 2 - 8, y0 + 60, 16);
+            Ui.smallItem(g, new ItemStack(Items.WRITABLE_BOOK), lx + lw / 2 - 8, y0 + 60, 16);
             g.centeredText(font, Component.literal("Vous n'avez aucune annonce en cours."), lx + lw / 2, y0 + 82, Ui.MUTED);
             button(g, lx + lw / 2 - 50, y0 + 96, 100, 16, "Vendre un objet", true, Ui.GOLD, () -> tab = 1);
         }
@@ -683,24 +606,24 @@ public class AuctionScreen extends MmoScreen {
             boolean hov = hovered(rx, ry, rw, ch - 3);
             Ui.rounded(g, rx, ry, rw, ch - 3, 5, hov ? 0xC02C1F42 : 0x70221738);
             g.fill(rx + 1, ry + 4, rx + 3, ry + ch - 7, rgb);
-            rarityBox(g, r.stack, rx + 6, ry + 2, ch - 7);
+            Ui.rarityBox(g, r.stack, rx + 6, ry + 2, ch - 7);
             int nx = rx + ch + 2, bw = 56, nameW = rw - (nx - rx) - bw - 70;
             g.text(font, Ui.fit(r.stack.getHoverName().getString() + (r.stack.getCount() > 1 ? " ×" + r.stack.getCount() : ""), nameW), nx, ry + 4, rgb, false);
             String tl = "Reste " + timeLeft(r.left);
             g.text(font, tl, nx, ry + 15, timeColor(r.left), false);
-            miniBar(g, nx + font.width(tl) + 6, ry + 18, Math.max(10, nameW - font.width(tl) - 6), r.left / (float) Auction.DURATION_MS, timeColor(r.left));
-            priceTag(g, r.price, rx + rw - bw - 10, ry + 9, 0xFFFFD040);
+            Ui.miniBar(g, nx + font.width(tl) + 6, ry + 18, Math.max(10, nameW - font.width(tl) - 6), r.left / (float) Auction.DURATION_MS, timeColor(r.left));
+            Ui.priceTag(g, r.price, rx + rw - bw - 10, ry + 9, 0xFFFFD040);
             button(g, rx + rw - bw - 4, ry + 5, bw, 16, "Retirer", true, 0xFF9A4A3A, () -> send(Auction.ACT_CANCEL, r.id, "", 0));
             if (hov && !hovered(rx + rw - bw - 4, ry + 5, bw, 16)) g.setTooltipForNextFrame(font, r.stack, mouseX, mouseY);
         }
         // comptoir
         int sx = lx + lw + 6;
         Ui.inset(g, sx, y0, sideW, bottom - y0);
-        sectionTitle(g, sx + 5, y0 + 6, sideW - 10, "COMPTOIR");
+        Ui.header(g, sx + 5, y0 + 6, sideW - 10, "COMPTOIR");
         int cy = y0 + 24;
-        coin(g, sx + sideW / 2 - 12, cy, 24);
+        Ui.coin(g, sx + sideW / 2 - 12, cy, 24);
         cy += 30;
-        Ui.scaledText(g, gold(earnings), sx + sideW / 2f, cy, 1.4f, earnings > 0 ? 0xFFFFD040 : 0xFF6E6486, true);
+        Ui.scaledText(g, Ui.gold(earnings), sx + sideW / 2f, cy, 1.4f, earnings > 0 ? 0xFFFFD040 : 0xFF6E6486, true);
         cy += 15;
         g.centeredText(font, Component.literal("or en attente"), sx + sideW / 2, cy, Ui.MUTED);
         cy += 14;
@@ -712,9 +635,9 @@ public class AuctionScreen extends MmoScreen {
         long value = 0;
         for (Row r : mine) value += r.price;
         g.fill(sx + 6, cy - 4, sx + sideW - 6, cy - 3, Ui.LINE);
-        recapLine(g, sx + 6, cy + 2, sideW - 12, "En vente", Integer.toString(mine.size()), Ui.TEXT);
-        recapLine(g, sx + 6, cy + 13, sideW - 12, "Valeur totale", gold(value), 0xFFFFD040);
-        recapLine(g, sx + 6, cy + 24, sideW - 12, "Net après taxe", gold(value - Math.round(value * Auction.TAX)), 0xFF7CE08A);
+        Ui.recapLine(g, sx + 6, cy + 2, sideW - 12, "En vente", Integer.toString(mine.size()), Ui.TEXT);
+        Ui.recapLine(g, sx + 6, cy + 13, sideW - 12, "Valeur totale", Ui.gold(value), 0xFFFFD040);
+        Ui.recapLine(g, sx + 6, cy + 24, sideW - 12, "Net après taxe", Ui.gold(value - Math.round(value * Auction.TAX)), 0xFF7CE08A);
     }
 
     @Override

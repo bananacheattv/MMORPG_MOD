@@ -319,6 +319,21 @@ final class DevUiFrames {
         CONFIGS = new int[][]{{854, 480, 2}, {854, 480, 0}, {1280, 720, 2}, {1280, 720, 3}, {1280, 720, 4}, {1920, 1080, 2}, {1920, 1080, 4}};
     }
 
+    /** Mode « ui=nom1+nom2 » : seulement les ecrans nommes (prefixes acceptes), en 1280x720 echelle 2 et 854x480 auto, tous captures. */
+    static void onlyMode(String spec) {
+        pnjOnly = true;
+        AuctionScreen.previewNoHover = true;
+        hdvScreens();
+        pnjScreens();
+        String[] want = spec.split("\\+");
+        for (int i = NAMES.size() - 1; i >= 0; i--) {
+            boolean keep = false;
+            for (String w : want) keep |= NAMES.get(i).equals(w) || (w.endsWith("*") && NAMES.get(i).startsWith(w.substring(0, w.length() - 1)));
+            if (!keep) { NAMES.remove(i); SCREENS.remove(i); }
+        }
+        CONFIGS = new int[][]{{1280, 720, 2}, {854, 480, 0}};
+    }
+
     /** Mode hdv_ui : seulement l'hotel des ventes (onglets, fiche, tri, vente), a trois resolutions, toutes capturees. */
     static void hdvMode() {
         pnjOnly = true;
@@ -424,8 +439,17 @@ final class DevUiFrames {
         add("pnj_shop", () -> {
             var d = new CompoundTag();
             d.putString("name", "Marchande");
-            d.putString("shop", "{}");
+            d.putString("shop", new com.google.gson.Gson().toJson(com.mmorpg.config.ShopConfig.defaults()));
             return new ShopScreen(d);
+        });
+        add("pnj_shop_vente", () -> {
+            hdvStock();
+            var d = new CompoundTag();
+            d.putString("name", "Marchande");
+            d.putString("shop", new com.google.gson.Gson().toJson(com.mmorpg.config.ShopConfig.defaults()));
+            var sc = new ShopScreen(d);
+            sc.showSellTab();
+            return sc;
         });
         add("pnj_hub_guide", () -> {
             var d = new CompoundTag();
