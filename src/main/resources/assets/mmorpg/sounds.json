@@ -9294,5 +9294,140 @@
         "name": "mmorpg:morillon/ambiance2"
       }
     ]
+  },
+  "dungeon.mine_amethyste": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_mine_amethyste",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.galion_brumes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_galion_brumes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.grotte_mycelienne": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_grotte_mycelienne",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.jardins_suspendus": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_jardins_suspendus",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.tombeau_sables": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_tombeau_sables",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.forge_naine": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_forge_naine",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.manoir_hante": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_manoir_hante",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.temple_jade": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_temple_jade",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.laboratoire_acide": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_laboratoire_acide",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.temple_englouti": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_temple_englouti",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.bibliotheque_arcanique": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_bibliotheque_arcanique",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.colisee_marbre": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_colisee_marbre",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.tour_horloge": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_tour_horloge",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.temple_tempetes": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_temple_tempetes",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon.cite_silence": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "mmorpg:music/donjon_cite_silence",
+        "stream": true
+      }
+    ]
   }
 }
