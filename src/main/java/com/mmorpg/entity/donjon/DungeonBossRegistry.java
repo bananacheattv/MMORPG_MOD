@@ -310,6 +310,32 @@ public final class DungeonBossRegistry {
             ENTITIES.registerEntityType("bulle_abysse", DungeonWeakPoint::new, MobCategory.MISC,
                     b -> b.sized(1.3F, 1.3F).clientTrackingRange(24).updateInterval(1).fireImmune().noSave());
 
+    // ---------------------------------------------------------------------------------------------- Palimpseste (Bibliotheque Arcanique)
+    public static final DeferredHolder<EntityType<?>, EntityType<PalimpsesteEntity>> PALIMPSESTE =
+            ENTITIES.registerEntityType("palimpseste", PalimpsesteEntity::new, MobCategory.MONSTER, b -> b.sized(3.2F, 5.0F).clientTrackingRange(24));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_WAKE = sound("palimpseste.eveil");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_CRY = sound("palimpseste.cri");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_ROAR = sound("palimpseste.rugissement");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_WHISPER = sound("palimpseste.murmure");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_SLAM = sound("palimpseste.claque");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_PAGES = sound("palimpseste.pages");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_PAGE = sound("palimpseste.page");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_INK = sound("palimpseste.encre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_RUNES = sound("palimpseste.runes");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_RUNE = sound("palimpseste.rune");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_SHELVES = sound("palimpseste.rayonnages");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_BOOK = sound("palimpseste.livre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_STORM = sound("palimpseste.tempete");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_RIDDLE = sound("palimpseste.enigme");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_TICK = sound("palimpseste.tic");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_RIGHT = sound("palimpseste.juste");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_WRONG = sound("palimpseste.faux");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_TEAR = sound("palimpseste.brise");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_STEP = sound("palimpseste.pas");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_DEATH = sound("palimpseste.mort");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SND_PAL_AMBIENT = sound("palimpseste.ambiance");
+    public static final DeferredItem<SpawnEggItem> PALIMPSESTE_EGG = ITEMS.registerItem("palimpseste_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(PALIMPSESTE.get())));
+
     static {
         ModEntities.SPAWNABLE.put("geodrax", GEODRAX);
         ModEntities.SPAWNABLE.put("morvran", MORVRAN);
@@ -321,6 +347,7 @@ public final class DungeonBossRegistry {
         ModEntities.SPAWNABLE.put("jadeon", JADEON);
         ModEntities.SPAWNABLE.put("alchimere", ALCHIMERE);
         ModEntities.SPAWNABLE.put("thalassar", THALASSAR);
+        ModEntities.SPAWNABLE.put("palimpseste", PALIMPSESTE);
     }
 
     private DungeonBossRegistry() {
@@ -429,6 +456,13 @@ public final class DungeonBossRegistry {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, 18)
                 .build());
+        event.put(PALIMPSESTE.get(), RpgBoss.createBossAttributes()
+                .add(Attributes.MAX_HEALTH, 2700)
+                .add(Attributes.MOVEMENT_SPEED, 0.26)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 19)
+                .build());
         event.put(WEAK_POINT_BUBBLE.get(), net.minecraft.world.entity.Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -479,6 +513,7 @@ public final class DungeonBossRegistry {
             event.accept(JADEON_EGG.get());
             event.accept(ALCHIMERE_EGG.get());
             event.accept(THALASSAR_EGG.get());
+            event.accept(PALIMPSESTE_EGG.get());
         }
     }
 }

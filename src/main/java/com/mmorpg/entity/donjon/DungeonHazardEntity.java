@@ -87,6 +87,12 @@ public class DungeonHazardEntity extends Entity {
      *  bulle (visuel), bulle renvoyee qui lui eclate dessus (visuel). */
     public static final int THA_MORSURE = 79, THA_TROMBE = 80, THA_TOURBILLON = 81, THA_QUEUE = 82, THA_CORAIL = 83, THA_RAZ = 84, THA_ABYSSE = 85,
             THA_ECLAT = 86, THA_RENVOI = 87;
+    /** Aspects de Palimpseste : claque (impact, onde arcane), pages tranchantes (ligne), flaque d'encre, cercle de runes
+     *  (impact), livre qui tombe (impact), tempete de pages (onde) ; enigme : sceau au sol (symbole = lacet / 90), enonce
+     *  (le sceau a trouver, au-dessus de lui), lecture juste (colonne d'or), sceau faux (eruption d'encre), grimoire ouvert
+     *  sous lui (cercle d'apparition et de l'enigme). */
+    public static final int PAL_CLAQUE = 88, PAL_PAGES = 89, PAL_ENCRE = 90, PAL_RUNE = 91, PAL_LIVRE = 92, PAL_TEMPETE = 93, PAL_SCEAU = 94,
+            PAL_ENONCE = 95, PAL_JUSTE = 96, PAL_FAUX = 97, PAL_GRIMOIRE = 98;
     /** Instants transmis au boss : apparition, frappe (impact, pointe, passage de l'onde), pulsation d'une flaque. */
     public static final int EV_SPAWN = 0, EV_STRIKE = 1, EV_PULSE = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(DungeonHazardEntity.class, EntityDataSerializers.INT);

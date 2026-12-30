@@ -686,6 +686,46 @@ public final class DungeonBossFx {
         }
     }
 
+    static void palimpsesteTick(PalimpsesteEntity m) {
+        Level level = m.level();
+        RandomSource r = m.getRandom();
+        int t = m.tickCount;
+        if (m.deathTime > 0) {
+            // il tombe en lambeaux : pages qui s'envolent, lueurs qui s'eteignent
+            if (t % 2 == 0) {
+                Vec3 c = m.chest(1.0F);
+                level.addParticle(p(SHARD, PalimpsesteEntity.PARCH), c.x + j(r, 1.2), c.y + j(r, 1.2), c.z + j(r, 1.2), j(r, 0.2), 0.08, j(r, 0.2));
+                level.addParticle(p(GLINT, PalimpsesteEntity.ARCANE), c.x + j(r, 1.0), c.y + j(r, 1.0), c.z + j(r, 1.0), 0, 0.03, 0);
+            }
+            return;
+        }
+        // flammes bleues des chandelles, lueur de l'oeil, pages qui tournent sous lui, encre qui goutte de la gueule
+        if (t % 3 == 0) {
+            Vec3 c = m.candles(1.0F);
+            level.addParticle(p(GLINT, PalimpsesteEntity.ARCANE), c.x + j(r, 0.6), c.y + 0.1, c.z + j(r, 0.4), 0, 0.03, 0);
+        }
+        if (t % 5 == 0) {
+            Vec3 e = m.eye(1.0F);
+            level.addParticle(p(GLINT, PalimpsesteEntity.PALE), e.x + j(r, 0.2), e.y + j(r, 0.2), e.z + j(r, 0.2), 0, 0.01, 0);
+        }
+        if (t % 9 == 0) {
+            Vec3 mo = m.mouth(1.0F);
+            level.addParticle(p(DUST, 0x161A42), mo.x + j(r, 0.6), mo.y - 0.2, mo.z + j(r, 0.4), 0, -0.05, 0);
+        }
+        boolean riddle = m.inRiddle();
+        if (t % (riddle ? 1 : 3) == 0) {
+            double a = t * 0.12 + r.nextDouble() * Math.PI * 2;
+            double rr = (riddle ? 2.2 : 1.6) + r.nextDouble() * 0.6;
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.ENCHANT, m.getX() + Math.cos(a) * rr, m.getY() + 0.3 + r.nextDouble() * 1.2,
+                    m.getZ() + Math.sin(a) * rr, -Math.sin(a) * 0.3, 0.1, Math.cos(a) * 0.3);
+        }
+        int atk = m.clientAttack();
+        if ((atk == PalimpsesteAnims.RUNES || atk == PalimpsesteAnims.PAGES) && t % 2 == 0) {
+            Vec3 b = atk == PalimpsesteAnims.RUNES ? m.quill(1.0F) : m.spellbook(1.0F);
+            level.addParticle(p(GLINT, PalimpsesteEntity.ARCANE), b.x + j(r, 0.3), b.y + j(r, 0.3), b.z + j(r, 0.3), 0, 0.02, 0);
+        }
+    }
+
     static void alchimereTick(AlchimereEntity m) {
         Level level = m.level();
         RandomSource r = m.getRandom();

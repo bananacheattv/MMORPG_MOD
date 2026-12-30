@@ -1064,3 +1064,43 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Monster Growl » par SamsCollegeAccount : https://freesound.org/people/SamsCollegeAccount/sounds/722984/
 - « flashlight big chunky plastic emergency light fall on gritty concrete cellar floor and bounce and rock close nice impact.wav » par kyles : https://freesound.org/people/kyles/sounds/452622/
 - « MetalImpactAgainstRock07 » par falcospizaetus : https://freesound.org/people/falcospizaetus/sounds/489924/
+- « Splattt.mp3 » par SlykMrByches : https://freesound.org/people/SlykMrByches/sounds/55234/
+- « Four_Voices_Whispering.wav » par geoneo0 : https://freesound.org/people/geoneo0/sounds/143902/
+- « Pages Flipping.wav » par ShawnyBoy : https://freesound.org/people/ShawnyBoy/sounds/166193/
+- « MonsterGrowl.mp3 » par yatoimtop : https://freesound.org/people/yatoimtop/sounds/171178/
+- « Books Dropping » par deleted_user_3280201 : https://freesound.org/people/deleted_user_3280201/sounds/178611/
+- « Book Falling.wav » par justeluis : https://freesound.org/people/justeluis/sounds/185041/
+- « interior_ambience.wav » par 4estaciones : https://freesound.org/people/4estaciones/sounds/186451/
+- « Four_Voices_Whispering_6.wav » par geoneo0 : https://freesound.org/people/geoneo0/sounds/193812/
+- « Four_Voices_Whispering_6_wEcho.wav » par geoneo0 : https://freesound.org/people/geoneo0/sounds/193818/
+- « Chains Rattling.wav » par mffm : https://freesound.org/people/mffm/sounds/235960/
+- « Ripping Paper » par aldenroth2 : https://freesound.org/people/aldenroth2/sounds/272028/
+- « Book slamming shut 1 » par zmobie : https://freesound.org/people/zmobie/sounds/319809/
+- « OsVaDuImBookClose.wav » par The_Sean_ : https://freesound.org/people/The_Sean_/sounds/340310/
+- « Fast Paper Rip » par sgrowe : https://freesound.org/people/sgrowe/sounds/342541/
+- « BOOK FALLING.WAV » par edzie777 : https://freesound.org/people/edzie777/sounds/367064/
+- « Chains Rattling » par evantheblonde : https://freesound.org/people/evantheblonde/sounds/368995/
+- « Books are falling down » par nikviolinist97 : https://freesound.org/people/nikviolinist97/sounds/394912/
+- « Page Turn 03 » par LilMati : https://freesound.org/people/LilMati/sounds/397550/
+- « Page Turn 05 » par LilMati : https://freesound.org/people/LilMati/sounds/397552/
+- « SpitintoSinkSplat.wav » par anvil278 : https://freesound.org/people/anvil278/sounds/411034/
+- « turnPage.mp3 » par partheeban : https://freesound.org/people/partheeban/sounds/457767/
+- « PaperSlide.wav » par eyesonlegs : https://freesound.org/people/eyesonlegs/sounds/464302/
+- « Quiet Page Turn - 8 » par SpaceJoe : https://freesound.org/people/SpaceJoe/sounds/484968/
+- « Leather Stress 1 (Short) » par Crinkem : https://freesound.org/people/Crinkem/sounds/501015/
+- « clock-tick-01.flac » par pbimal : https://freesound.org/people/pbimal/sounds/534094/
+- « BookFallingFromShelf.wav » par nicholasdaryl : https://freesound.org/people/nicholasdaryl/sounds/563457/
+- « book_snap_shut.wav » par j1987 : https://freesound.org/people/j1987/sounds/573198/
+- « Paper Tearing.wav » par Flem0527 : https://freesound.org/people/Flem0527/sounds/629988/
+- « Bookfall.wav » par eZZin : https://freesound.org/people/eZZin/sounds/641760/
+- « Page flip.wav » par cameronpride : https://freesound.org/people/cameronpride/sounds/676674/
+- « Flipping Book Pages » par B.Mitchley : https://freesound.org/people/B.Mitchley/sounds/725433/
+- « paper-slide » par brokenmachinery : https://freesound.org/people/brokenmachinery/sounds/730078/
+- « FlippingPages » par SlaVaXX : https://freesound.org/people/SlaVaXX/sounds/730910/
+- « Quick Page Flipping » par lexjharold : https://freesound.org/people/lexjharold/sounds/732601/
+- « Book slamming » par LewisEmmott5 : https://freesound.org/people/LewisEmmott5/sounds/732669/
+- « blow_4 » par Dragon20C : https://freesound.org/people/Dragon20C/sounds/803296/
+- « Candle flame flickers, blown out » par DeqstersLab : https://freesound.org/people/DeqstersLab/sounds/826338/
+- « Turning a page in a book » par pierreluclandry : https://freesound.org/people/pierreluclandry/sounds/840192/
+- « Ink Quill Writing on Parchment ASMR » par brktkrgll : https://freesound.org/people/brktkrgll/sounds/856167/
+- « Various growls & roars for monster or beast enemies attacking or taking damage in CRPG game » par randbsoundbites : https://freesound.org/people/randbsoundbites/sounds/868444/

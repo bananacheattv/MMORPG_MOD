@@ -219,6 +219,12 @@ QUERIES = {
     'tha_bubble': ('bubble pop', 6, 3), 'tha_underwater': ('underwater ambience', 4, 30), 'tha_rock': ('rock crash', 6, 4),
     'tha_wave': ('big wave crash', 5, 8), 'tha_slap': ('water slap', 6, 3), 'tha_drip': ('cave water drip', 5, 15),
     'tha_gulp': ('gulp', 6, 3), 'tha_creature': ('creature growl wet', 6, 5),
+    'pal_book_slam': ('book slam shut', 6, 3), 'pal_book_drop': ('book drop floor', 6, 3), 'pal_page_flip': ('page turn', 6, 3),
+    'pal_pages': ('flipping pages', 6, 6), 'pal_paper_tear': ('paper tear rip', 6, 3), 'pal_paper_whoosh': ('paper whoosh', 6, 3),
+    'pal_whisper': ('whispering voices', 5, 15), 'pal_quill': ('quill writing', 5, 10), 'pal_ink': ('liquid splat', 6, 3),
+    'pal_books_fall': ('books falling', 6, 6), 'pal_shelf': ('bookshelf wood creak', 6, 6), 'pal_chain': ('chains rattle', 6, 5),
+    'pal_candle': ('candle blow', 6, 4), 'pal_tick': ('clock tick', 6, 6), 'pal_growl': ('monster growl', 6, 5),
+    'pal_library': ('library ambience', 4, 30), 'pal_wind': ('wind gust', 6, 6), 'pal_leather': ('leather creak', 6, 4),
     # mobs exclusifs de la Mine d'Amethyste (Picassier, Cristalope, Drusier, Lanterneux, Chauvelame)
     'mdj_mine_pickaxe': ('pickaxe stone', 8, 8), 'mdj_mine_pick_hit': ('pickaxe hit rock', 6, 8), 'mdj_mine_mining': ('mining rock', 6, 15),
     'mdj_mine_stone_steps': ('stone footsteps', 6, 15), 'mdj_mine_rubble': ('rubble falling', 6, 12), 'mdj_mine_rock_crack': ('rock crack', 6, 8),

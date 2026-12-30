@@ -54,6 +54,8 @@ THEMES = {
                       orn='alambic', portrait=('boss_donjons', 'alchimere', 330, 4, 3.4, (0.5, 0.2, 0.62)), sky='#142008'),
     'thalassar': dict(rim=('#020a12', '#164358', '#8c6a1e', '#e8c060'), gem='#52e2ee', plate='#02080e', bar=('#05404a', '#1ab4c4', '#a8fcff'),
                       orn='abysse', portrait=('boss_donjons', 'thalassar', 25, 6, 3.0, (0.6, 0.22, 0.7)), sky='#04141f'),
+    'palimpseste': dict(rim=('#0a0614', '#2c1a4e', '#8c6a1e', '#e8c060'), gem='#7080ff', plate='#06040e', bar=('#1c1a5a', '#5a64e8', '#c8d2ff'),
+                        orn='grimoire', portrait=('boss_donjons', 'palimpseste', 20, 4, 2.6, (0.5, 0.2, 0.62)), sky='#0a0818'),
     'vesperal': dict(rim=('#0e0a12', '#3a2c44', '#8a6a2a', '#f4d890'), gem='#b480ff', plate='#0a0810', bar=('#2e0e52', '#8a48d0', '#e6ccff'),
                      orn='orgue', portrait=('boss_donjons', 'vesperal', 340, 4, 3.0, (0.45, 0.2, 0.6)), sky='#1a1028'),
     'gobelin_chef_de_guerre': dict(rim=('#1a1610', '#4c4232', '#8c7a58', '#d8c79a'), gem='#90d040', plate='#0e0f0a',
@@ -337,6 +339,45 @@ def ornament(im, th, rim, gem, rnd):
         for (cx, cy, rr) in ((-10, 14, 4), (6, 20, 3), (12, 8, 2), (-4, 24, 2)):
             d.ellipse([S(bx + cx - rr), S(by + cy - rr), S(bx + cx + rr), S(by + cy + rr)], outline=ac_l, width=S(1))
         d.arc([S(bx - 22), S(by - 20), S(bx + 10), S(by + 14)], 200, 260, fill=hexc('#c0e0d8'), width=S(2))
+    elif o == 'grimoire':
+        # rayonnage de dos de livres sur le bord haut (cuirs violet, bleu, sang, nerfs d'or), chaine qui pend sous la plaque
+        # avec un cadenas d'or, grimoire ouvert au bout avec l'oeil arcanique et la plume
+        au, au_d, au_l = hexc('#d8a838'), hexc('#4a3008'), hexc('#fff0b4')
+        cuirs = [hexc(c) for c in ('#5a2a7a', '#22346a', '#7a2a26', '#3e1a5a', '#2c4a82', '#8a3a30')]
+        x, k = 112, 0
+        while x < 508:                                                 # dos de livres serres
+            w = (7, 9, 6, 8, 10, 7, 9)[k % 7]
+            h = (8, 10, 7, 9, 8, 11, 9)[k % 7]
+            c = cuirs[k % len(cuirs)]
+            d.rectangle([S(x), S(10 - h), S(x + w - 1), S(10)], fill=c, outline=hexc('#08040e'))
+            d.line([(S(x + 1), S(10 - h + 2)), (S(x + w - 2), S(10 - h + 2))], fill=au, width=S(1))
+            d.line([(S(x + 1), S(8)), (S(x + w - 2), S(8))], fill=au_d, width=S(1))
+            x += w + 1
+            k += 1
+        d.rectangle([S(110), S(9), S(514), S(12)], fill=hexc('#3a2410'), outline=hexc('#140a04'))
+        for x0 in range(150, 500, 120):                                # chaines qui pendent avec cadenas
+            for j in range(2):
+                yy = 100 + j * 3.0
+                d.ellipse([S(x0 - 1.6), S(yy), S(x0 + 1.6), S(yy + 3.2)], outline=hexc('#8a8e98'), width=S(1))
+            d.arc([S(x0 - 2.5), S(105), S(x0 + 2.5), S(110)], 180, 360, fill=au_d, width=S(1))
+            d.rectangle([S(x0 - 3.5), S(107.5), S(x0 + 3.5), S(113)], fill=au, outline=au_d)
+            d.point([(S(x0), S(110))], fill=au_d)
+        bx, by = 566, 58                                               # grimoire ouvert
+        d.polygon([(S(bx - 32), S(by - 4)), (S(bx), S(by + 2)), (S(bx), S(by + 26)), (S(bx - 32), S(by + 18))], fill=hexc('#5a2a7a'), outline=hexc('#140a1e'))
+        d.polygon([(S(bx + 32), S(by - 4)), (S(bx), S(by + 2)), (S(bx), S(by + 26)), (S(bx + 32), S(by + 18))], fill=hexc('#5a2a7a'), outline=hexc('#140a1e'))
+        d.polygon([(S(bx - 29), S(by - 7)), (S(bx), S(by - 1)), (S(bx), S(by + 22)), (S(bx - 29), S(by + 14))], fill=hexc('#e8dec2'), outline=hexc('#8a7a58'))
+        d.polygon([(S(bx + 29), S(by - 7)), (S(bx), S(by - 1)), (S(bx), S(by + 22)), (S(bx + 29), S(by + 14))], fill=hexc('#e8dec2'), outline=hexc('#8a7a58'))
+        for j in range(5):                                             # lignes de texte
+            yl = by - 2 + j * 4
+            d.line([(S(bx - 25), S(yl - 3)), (S(bx - 4), S(yl + 1))], fill=hexc('#3a3450'), width=S(1))
+            d.line([(S(bx + 4), S(yl + 1)), (S(bx + 25), S(yl - 3))], fill=hexc('#3a3450'), width=S(1))
+        d.ellipse([S(bx - 15), S(by - 40), S(bx + 15), S(by - 16)], fill=au, outline=au_d, width=S(2))   # oeil arcanique serti
+        d.ellipse([S(bx - 11), S(by - 36), S(bx + 11), S(by - 20)], fill=hexc('#2a2c96'))
+        d.ellipse([S(bx - 7), S(by - 33), S(bx + 7), S(by - 23)], fill=gem)
+        d.ellipse([S(bx - 2.5), S(by - 31), S(bx + 2.5), S(by - 25)], fill=hexc('#04040c'))
+        d.ellipse([S(bx - 5), S(by - 32), S(bx - 2), S(by - 29)], fill=hexc('#e4ecff'))
+        d.line([(S(bx + 14), S(by + 30)), (S(bx + 40), S(by - 22))], fill=hexc('#d8d0c0'), width=S(2))   # plume
+        d.polygon([(S(bx + 40), S(by - 22)), (S(bx + 30), S(by - 8)), (S(bx + 26), S(by - 12)), (S(bx + 37), S(by - 26))], fill=hexc('#eee8f4'), outline=hexc('#8a8498'))
     elif o == 'abysse':
         # frise d'or du temple englouti en vagues le long du bord haut (perles de nacre), algues qui pendent sous la plaque
         # semees de points luminescents, branche de corail et coquille d'or au bout

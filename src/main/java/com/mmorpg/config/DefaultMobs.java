@@ -234,6 +234,14 @@ public final class DefaultMobs {
         drop(leviathan, "pierre_amelioration", 1.0, 3, 7);
         leviathan.abilities.put("leashRadius", 18.0);
         m.put("thalassar", leviathan);
+        // Palimpseste, le Grimoire Devoreur : boss de la Bibliotheque Arcanique (enigme : se tenir sur le sceau qu'il montre)
+        MobConfig grimoire = boss(70, 4400, 510, 31, 6.0, 3.9, 0.26, 1.0);
+        grimoire.displayName = "Palimpseste, le Grimoire Dévoreur";
+        drop(grimoire, "cristal_arcanique", 0.95, 1, 2);
+        drop(grimoire, "piece_or", 1.0, 64, 118);
+        drop(grimoire, "pierre_amelioration", 1.0, 3, 8);
+        grimoire.abilities.put("leashRadius", 18.0);
+        m.put("palimpseste", grimoire);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
         return m;
     }
