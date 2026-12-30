@@ -55,10 +55,29 @@ public final class DevDonjonChecks {
         server.halt(false);
     }
 
+    /** Chaque monstre du donjon a une vraie vie RPG : un coup lui retire bien plus qu'un point. */
+    private static void monsters(ServerLevel level, DungeonType t, net.minecraft.server.level.ServerPlayer p) {
+        List<String> keys = new ArrayList<>(t.mobs);
+        keys.add(t.elite);
+        for (String key : keys) {
+            var e = com.mmorpg.server.MobSpawner.spawnForCommand(level, key, new net.minecraft.core.BlockPos(0, 200, 0), t.level);
+            check(e instanceof net.minecraft.world.entity.LivingEntity, "apparition de " + key);
+            var mob = (net.minecraft.world.entity.LivingEntity) e;
+            var data = mob.getExistingDataOrNull(com.mmorpg.registry.ModAttachments.MOB);
+            check(data != null && data.initialized() && data.level == t.level, "donnees RPG de " + key);
+            float before = data.hp;
+            com.mmorpg.combat.RpgCombat.dealDamage(p, mob, 100, false, false);
+            float lost = before - mob.getData(com.mmorpg.registry.ModAttachments.MOB).hp;
+            check(lost > 10 && data.maxHp > 100, "degats sur " + key + " : " + lost + " / " + data.maxHp);
+            mob.discard();
+        }
+    }
+
     private static void dungeon(ServerLevel level, DungeonType t) {
         var server = level.getServer();
         Blueprint bp = Blueprint.of(t);
         var p = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Donjons"));
+        monsters(level, t, p);
         for (int diff = 0; diff < 3; diff++) {
             String pool = InstanceManager.pool(t, diff);
             long t0 = System.nanoTime();
