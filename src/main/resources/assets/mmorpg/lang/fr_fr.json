@@ -2131,5 +2131,19 @@
   "subtitles.mmorpg.fontainier.raz": "Une vague deferle",
   "subtitles.mmorpg.fontainier.cri": "Le marbre se fend",
   "subtitles.mmorpg.fontainier.mort": "Le Fontainier s'effondre",
-  "subtitles.mmorpg.fontainier.ambiance": "Une fontaine murmure"
+  "subtitles.mmorpg.fontainier.ambiance": "Une fontaine murmure",
+  "entity.mmorpg.scarabor": "Scarabor",
+  "item.mmorpg.scarabor_spawn_egg": "Œuf d'apparition de Scarabor",
+  "subtitles.mmorpg.scarabor.pas": "Des pattes griffent le sable",
+  "subtitles.mmorpg.scarabor.cliquette": "Le Scarabor cliquette",
+  "subtitles.mmorpg.scarabor.pelle": "Le chaperon fouille le sable",
+  "subtitles.mmorpg.scarabor.projette": "Le Scarabor projette sa proie",
+  "subtitles.mmorpg.scarabor.ratisse": "Le Scarabor ratisse le sable",
+  "subtitles.mmorpg.scarabor.roule": "Une boule de sable roule",
+  "subtitles.mmorpg.scarabor.eclate": "La boule de sable eclate",
+  "subtitles.mmorpg.scarabor.elytres": "Les elytres s'ouvrent",
+  "subtitles.mmorpg.scarabor.tempete": "Une tempete de sable",
+  "subtitles.mmorpg.scarabor.cri": "La carapace crisse",
+  "subtitles.mmorpg.scarabor.mort": "Le Scarabor se retourne",
+  "subtitles.mmorpg.scarabor.ambiance": "Un cliquetis dans le sable"
 }

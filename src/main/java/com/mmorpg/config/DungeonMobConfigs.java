@@ -167,5 +167,11 @@ public final class DungeonMobConfigs {
         MobConfig fnt = mob(m, "fontainier", "Fontainier", 25, Role.BRUTE, 0.15);
         drop(fnt, "piece_or", 0.95, 4, 11);
         drop(fnt, "pierre_amelioration", 0.12, 1, 1);
+
+        // ---- Tombeau des Sables (niveau 30)
+        MobConfig scb = mob(m, "scarabor", "Scarabor", 30, Role.BRUTE, 0.3);
+        drop(scb, "scarabee_or", 0.3, 1, 1);
+        drop(scb, "piece_or", 0.9, 3, 9);
+        drop(scb, "pierre_amelioration", 0.09, 1, 1);
     }
 }

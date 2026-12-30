@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+"""Style des mobs du Tombeau des Sables : necropole d'un roi oublie sous les dunes. Or bruni des sarcophages, lapis-lazuli
+profond incruste, faience turquoise, cornaline rouge, gres ocre des colonnes, argile cuite des serviteurs, lin jauni des
+bandelettes, noir de bitume. Lueurs : or solaire (yeux, disques) et turquoise (faience, hieroglyphes)."""
+import entity_kit as ek
+from entity_kit import pal, Mat, cracks
+
+P_OR = pal('#2e1c04', '#5a3808', '#8c5a10', '#bf8418', '#e2aa2c', '#f6cc58', '#fff0a8')        # or bruni
+P_LAPIS = pal('#060a24', '#0c1640', '#14245e', '#1e367e', '#2c4ea0', '#4a70c4', '#7c9ae0')      # lapis-lazuli
+P_FAIENCE = pal('#06302c', '#0c5048', '#16766a', '#26a08c', '#48c8b0', '#8ae8d4', '#d0fff4')    # faience turquoise
+P_CORNALINE = pal('#2a0604', '#520e08', '#7e1a0e', '#ac2c16', '#d4482a', '#f07a4e', '#ffb490')
+P_GRES = pal('#3a2614', '#5c3e22', '#7e5a34', '#a07a4a', '#c09a64', '#dcbc84', '#f2dcaa')       # gres ocre
+P_ARGILE = pal('#2c1408', '#4a2210', '#6c3418', '#8e4a22', '#ae6430', '#c88048', '#e0a26a')     # argile cuite
+P_LIN = pal('#3a3222', '#5c5038', '#807252', '#a49470', '#c4b490', '#ded0ae', '#f2e8cc')         # lin jauni
+P_BITUME = pal('#050404', '#0e0c0a', '#1a1612', '#28221c', '#3a3228')
+P_SABLE = pal('#6c5030', '#8e6c42', '#ae8a56', '#cca86e', '#e4c68a', '#f6e2ae')
+P_SOLEIL = pal('#6e3a04', '#b06a0a', '#e8a018', '#ffcc3c', '#ffe88a', '#fffbe0')
+
+C = {'k': P_BITUME[1], 'K': (2, 2, 2), 'S': P_SOLEIL[5], 's': P_SOLEIL[4], 'o': P_SOLEIL[3], 't': P_FAIENCE[5], 'T': P_FAIENCE[6], 'r': P_CORNALINE[5]}
+GLOW = 'SsotT'
+
+
+def poli_or(f):
+    """Or bruni : reflets clairs en biais, aretes usees plus claires, petites rayures sombres."""
+    r = f.rng
+    for _ in range(max(1, (f.w + f.h) // 5)):
+        x, y = r.randrange(f.w), r.randrange(f.h)
+        for k in range(r.randrange(2, 5)):
+            f.px(x + k, y - k, P_OR[6] if k == 0 else P_OR[5])
+    for _ in range(max(0, f.w * f.h // 50)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_OR[2])
+
+
+def incrustes(stripes=2, dots=True):
+    """Incrustations : bandes de lapis serties d'or (filet clair), points de faience turquoise qui luisent."""
+    def d(f):
+        r = f.rng
+        if f.name == 'down':
+            return
+        if f.name == 'up':
+            n = stripes
+            for k in range(n):
+                x = (k + 1) * f.w // (n + 1)
+                for y in range(1, f.h - 1):
+                    f.px(x, y, P_LAPIS[3 + (y % 3 == 0)])
+                    f.px(x - 1, y, P_OR[6])
+                    f.px(x + 1, y, P_OR[1])
+            if dots:
+                for y in range(2, f.h - 2, 4):
+                    f.px(f.w // 2, y, P_FAIENCE[5], glow=True)
+        elif f.h >= 3:
+            y = f.h // 2
+            for x in range(f.w):
+                f.px(x, y, P_LAPIS[3] if (x // 2) % 2 else P_LAPIS[4])
+                f.px(x, y - 1, P_OR[6])
+                if dots and x % 4 == 2:
+                    f.px(x, y, P_FAIENCE[5], glow=True)
+    return d
+
+
+def hieroglyphes(color=None, glow=True):
+    """Colonne de petits signes graves (ibis, oeil, ankh, vagues) sur les faces laterales."""
+    signs = [((1, 0), (0, 1), (1, 1), (2, 1), (1, 2)),                 # ankh
+             ((0, 0), (1, 0), (2, 0), (1, 1), (0, 2), (2, 2)),         # oeil stylise
+             ((0, 0), (1, 1), (2, 0), (0, 2), (2, 2)),                 # vagues
+             ((0, 0), (0, 1), (1, 1), (2, 1), (2, 2))]                 # ibis
+    def d(f):
+        if not f.side or f.w < 4 or f.h < 4:
+            return
+        r = f.rng
+        c = color or P_FAIENCE[4]
+        for y0 in range(1, f.h - 3, 4):
+            for x0 in range(1, f.w - 3, 4):
+                if r.random() < 0.55:
+                    for dx, dy in r.choice(signs):
+                        f.px(x0 + dx, y0 + dy, c, glow=glow)
+    return d
+
+
+def chitine_reflets(f):
+    """Chitine noire bleutee : reflets lapis sur le dessus, joints sombres."""
+    r = f.rng
+    for _ in range(max(1, f.w * f.h // 18)):
+        f.px(r.randrange(f.w), r.randrange(f.h), P_LAPIS[r.choice((2, 3))])
+
+
+def grains(n=0.06):
+    def d(f):
+        r = f.rng
+        for _ in range(int(f.w * f.h * n)):
+            f.px(r.randrange(f.w), r.randrange(f.h), P_SABLE[r.choice((0, 1, 4))])
+    return d
+
+
+# ------------------------------------------------------------------------------------------------ Scarabor
+# Scarabee sacre geant, carapace d'or bruni incrustee de lapis comme un pectoral royal ; dessous de chitine noire,
+# pattes dentees noires et or, yeux de cornaline qui luisent, chaperon en eventail dentele qui fouille le sable.
+OR = Mat(P_OR, level=0.6, noise=0.15, scale=2, grad=0.35, up=0.25, down=-0.35, rim=0.22, decos=[poli_or])
+ELYTRE = Mat(P_OR, level=0.62, noise=0.12, scale=2, grad=0.35, up=0.22, down=-0.4, rim=0.25, decos=[poli_or, incrustes(2, True)])
+PRONOTUM = Mat(P_OR, level=0.56, noise=0.15, scale=2, grad=0.3, up=0.2, down=-0.4, rim=0.25, decos=[poli_or, incrustes(1, True)])
+CHITINE = Mat(P_BITUME, level=0.5, noise=0.2, scale=1, grad=0.2, up=0.2, rim=0.15, decos=[chitine_reflets])
+PATTE = Mat(P_BITUME, level=0.55, noise=0.2, scale=1, grad=0.25, up=0.2, rim=0.2)
+LAPIS = Mat(P_LAPIS, level=0.55, noise=0.2, scale=1, grad=0.2, up=0.2, rim=0.15)
+CORNALINE = Mat(P_CORNALINE, level=0.75, noise=0.1, glow=True)
+AILE = Mat(pal('#3a2a10', '#6a5228', '#9a8250', '#c8b484', '#e8dcb8'), level=0.6, noise=0.08, scale=1, grad=0.0, up=0.0, down=0.0,
+           )

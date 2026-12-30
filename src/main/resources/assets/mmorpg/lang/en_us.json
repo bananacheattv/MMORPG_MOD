@@ -2131,5 +2131,19 @@
   "subtitles.mmorpg.fontainier.raz": "A wave crashes",
   "subtitles.mmorpg.fontainier.cri": "Marble cracks",
   "subtitles.mmorpg.fontainier.mort": "The Fountain Colossus collapses",
-  "subtitles.mmorpg.fontainier.ambiance": "A fountain murmurs"
+  "subtitles.mmorpg.fontainier.ambiance": "A fountain murmurs",
+  "entity.mmorpg.scarabor": "Scarabor",
+  "item.mmorpg.scarabor_spawn_egg": "Scarabor Spawn Egg",
+  "subtitles.mmorpg.scarabor.pas": "Legs scratch the sand",
+  "subtitles.mmorpg.scarabor.cliquette": "The Scarabor clicks",
+  "subtitles.mmorpg.scarabor.pelle": "The shovel head digs",
+  "subtitles.mmorpg.scarabor.projette": "The Scarabor tosses its prey",
+  "subtitles.mmorpg.scarabor.ratisse": "The Scarabor rakes sand",
+  "subtitles.mmorpg.scarabor.roule": "A sand ball rolls",
+  "subtitles.mmorpg.scarabor.eclate": "The sand ball bursts",
+  "subtitles.mmorpg.scarabor.elytres": "Elytra open",
+  "subtitles.mmorpg.scarabor.tempete": "A sandstorm",
+  "subtitles.mmorpg.scarabor.cri": "The carapace grinds",
+  "subtitles.mmorpg.scarabor.mort": "The Scarabor flips over",
+  "subtitles.mmorpg.scarabor.ambiance": "A clicking in the sand"
 }

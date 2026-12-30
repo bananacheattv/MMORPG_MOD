@@ -1961,8 +1961,48 @@ def fontainier(rng):
     write(m, 'ambiance2', layer((0, gj('fountain', 790041, 3.9, 1.4, -1.0, 0.2, 0.5), 0), (0.3, drip(1, 0.6, 0.0), -8)), 'ambiance')
 
 
+# ================================================================================================ Tombeau des Sables
+
+def gt(grp, sid, t=0.0, d=0.6, st=0.0, a=0.005, r=0.15):
+    return T('mdj_tombeau_' + grp, sid, t, d, st, a, r)                    # vraie prise du tombeau (groupe court)
+
+
+def scarabor(rng):
+    m = 'scarabor'
+    # pas (4) : pattes qui griffent le sable
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, fork_dig(0.48 + 0.02 * k, 0.22, 3.0 + k * 0.6), 0), (0.0, squish_step(0.02, 0.2, 6.0 + k), -8)), 'pas')
+    # cliquette (2) : mecanique de chitine, petits clics secs
+    write(m, 'cliquette1', layer((0, gt('shell', 732981, 0.0, 0.5, 2.0, 0.002, 0.15), 0), (0.1, gt('beetle', 467700, 0.7, 0.3, 4.0, 0.005, 0.1), -6)), 'voix')
+    write(m, 'cliquette2', layer((0, gt('shell', 434519, 0.0, 0.45, 3.0, 0.002, 0.15), 0)), 'voix')
+    # pelle : le chaperon racle le sable ; projette : coup de carapace + gerbe de sable
+    write(m, 'pelle', layer((0, fork_dig(0.48, 0.45, -1.0), 0), (0.05, gt('sand', 362024, 3.5, 0.3, 0.0, 0.005, 0.1), -4)), 'attaque')
+    write(m, 'projette', layer((0, gt('beetle', 467700, 3.9, 0.4, 0.0, 0.002, 0.15), 0), (0.0, rubble(2.0, 0.6), -3), (0.02, fork_dig(0.48, 0.4, 1.0), -4)), 'impact')
+    # ratisse : quatre coups de rateau dans le sable
+    write(m, 'ratisse', layer(*[(0.13 * k, fork_dig(0.48 + 0.03 * k, 0.25, 1.0 * k), 0 if k == 0 else -2)
+                                for k in range(4)]), 'attaque')
+    # roule : la boule de sable roule (pierre qui roule sur le sable)
+    write(m, 'roule', layer((0, gt('roll', 398516, 1.4, 1.2, 0.0, 0.05, 0.4), 0), (0.0, rockslide(0.0, 1.0, 2.0), -8)), 'attaque')
+    # eclate (2) : la boule eclate en gerbe de sable
+    write(m, 'eclate1', layer((0, gt('pour', 536803, 0.0, 0.7, 0.0, 0.002, 0.3), 0), (0.0, rubble(2.0, 0.6), -2), (0.0, dirt_hit(0.27, 0.4, 0.0), -4)), 'impact')
+    write(m, 'eclate2', layer((0, gt('pour', 536803, 0.0, 0.7, -2.0, 0.002, 0.3), 0), (0.0, rubble(0.0, 0.7), -2)), 'impact')
+    # elytres : la carapace s'ouvre (craquement sec) et les ailes partent
+    write(m, 'elytres', layer((0, gt('beetle', 467700, 3.9, 0.35, 1.0, 0.002, 0.15), 0), (0.1, gj('buzz', 846433, 1.4, 0.5, 4.0, 0.05, 0.2), -5)), 'attaque')
+    # tempete : vrombissement d'ailes + rafale de sable
+    write(m, 'tempete', layer((0, gust_wind(0, 0.0, 1.3, 0.0), 0), (0.0, gj('buzz', 642010, 2.1, 1.0, 1.0, 0.08, 0.3), -5), (0.1, gt('pour', 467301, 1.3, 1.0, 0.0, 0.1, 0.3), -6)), 'attaque')
+    # cri (2) : la carapace crisse sous le coup
+    write(m, 'cri1', layer((0, gt('beetle', 467700, 0.2, 0.35, 2.0, 0.002, 0.12), 0), (0.0, gt('shell', 732981, 0.0, 0.3, 4.0, 0.002, 0.1), -6)), 'voix')
+    write(m, 'cri2', layer((0, gt('beetle', 467700, 3.9, 0.35, 3.0, 0.002, 0.12), 0)), 'voix')
+    # mort : se retourne (carapace qui heurte le sol), pattes qui grattent puis plus rien
+    write(m, 'mort', layer((0, gt('beetle', 467700, 3.9, 0.5, -3.0, 0.002, 0.2), 0), (0.25, body_fall(0.0, 0.6, 2.0), -3),
+                           (0.6, gt('dig', 515087, 1.3, 0.6, 3.0, 0.02, 0.3), -8)), 'mort')
+    # ambiance (2) : cliquetis et sable qui glisse
+    write(m, 'ambiance1', layer((0, gt('shell', 732981, 0.0, 0.8, 1.0, 0.05, 0.3), 0), (0.3, gt('sand', 362024, 1.3, 0.4, 4.0, 0.02, 0.2), -8)), 'ambiance')
+    write(m, 'ambiance2', layer((0, gt('beetle', 467700, 0.7, 0.8, 1.0, 0.05, 0.3), 0)), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
         'sporgeon': sporgeon, 'truffard': truffard, 'sporelin': sporelin, 'filandre': filandre, 'morillon': morillon,
-        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier}
+        'topiaire': topiaire, 'ronceline': ronceline, 'libellame': libellame, 'mantaflore': mantaflore, 'fontainier': fontainier, 'scarabor': scarabor}

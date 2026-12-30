@@ -205,6 +205,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « coins - in cloth 09.wav » par Anthousai : https://freesound.org/people/Anthousai/sounds/336580/
 - « coins - in paper bowl 05.wav » par Anthousai : https://freesound.org/people/Anthousai/sounds/336585/
 - « wind chimes - single 04.wav » par Anthousai : https://freesound.org/people/Anthousai/sounds/398496/
+- « toy car - rolling hot wheels over uneven surface - left to right 01.wav » par Anthousai : https://freesound.org/people/Anthousai/sounds/398516/
 - « Vulture » par AntumDeluge : https://freesound.org/people/AntumDeluge/sounds/188041/
 - « taiko.wav » par Anuj_Shrestha1 : https://freesound.org/people/Anuj_Shrestha1/sounds/486140/
 - « SpitintoSinkSplat.wav » par anvil278 : https://freesound.org/people/anvil278/sounds/411034/
@@ -422,6 +423,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Rat.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536753/
 - « Squish.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536765/
 - « Thud.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536766/
+- « Stone.ogg » par egomassive : https://freesound.org/people/egomassive/sounds/536803/
 - « Boiling pot » par eguaus : https://freesound.org/people/eguaus/sounds/379829/
 - « Tesla Tower Zap - Electric Zap Short - Game SFX » par el_boss : https://freesound.org/people/el_boss/sounds/853286/
 - « Rustling leaves.wav » par Elandre01 : https://freesound.org/people/Elandre01/sounds/594400/
@@ -753,6 +755,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Boiling Pot of Water » par monsterthing : https://freesound.org/people/monsterthing/sounds/456382/
 - « Woman Exasperated Sigh, Breathe Out » par monsterthing : https://freesound.org/people/monsterthing/sounds/663651/
 - « The Rustle of a Bush » par Montacue : https://freesound.org/people/Montacue/sounds/178615/
+- « Crunchy cookie eating.wav » par Morgan169 : https://freesound.org/people/Morgan169/sounds/362024/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
@@ -775,6 +778,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wet Splat 2.mp3 » par nebulasnails : https://freesound.org/people/nebulasnails/sounds/495117/
 - « Wet Splat 1.mp3 » par nebulasnails : https://freesound.org/people/nebulasnails/sounds/495118/
 - « Rock Smash » par NeoSpica : https://freesound.org/people/NeoSpica/sounds/512243/
+- « Rhoda Crunch » par neverheardof.me : https://freesound.org/people/neverheardof.me/sounds/434519/
 - « finger-snap-stereo-10.wav » par newagesoup : https://freesound.org/people/newagesoup/sounds/364730/
 - « hit-tap-strike-cardboard-box-13-times.wav » par newagesoup : https://freesound.org/people/newagesoup/sounds/364932/
 - « BookFallingFromShelf.wav » par nicholasdaryl : https://freesound.org/people/nicholasdaryl/sounds/563457/
@@ -1115,6 +1119,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Rats.mp3 » par Sycoraxi : https://freesound.org/people/Sycoraxi/sounds/134791/
 - « Scream Of A Woman » par synth2 : https://freesound.org/people/synth2/sounds/721498/
 - « Strong Melee Swing » par SypherZent : https://freesound.org/people/SypherZent/sounds/420670/
+- « Digging20200426-125956_01.wav » par szegvari : https://freesound.org/people/szegvari/sounds/515087/
 - « Laugh Creaures Laughter Fantasy Mastered 200614_0003_01.wav » par szegvari : https://freesound.org/people/szegvari/sounds/522114/
 - « Angry Creature » par szegvari : https://freesound.org/people/szegvari/sounds/546400/
 - « Roar.m4a » par tahirahg1991 : https://freesound.org/people/tahirahg1991/sounds/420466/
@@ -1127,6 +1132,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « human roar 1 » par th3romeo : https://freesound.org/people/th3romeo/sounds/528839/
 - « Reindeer Sound Mating Male Park Japan » par thabigm : https://freesound.org/people/thabigm/sounds/758377/
 - « Wooden Chest Lid latches Close_01.wav » par The_Frisbee_of_Peace : https://freesound.org/people/The_Frisbee_of_Peace/sounds/573650/
+- « 21-PIG-NUT-CRUNCH » par The_Sample_Workshop : https://freesound.org/people/The_Sample_Workshop/sounds/732981/
 - « OsVaDuImBookClose.wav » par The_Sean_ : https://freesound.org/people/The_Sean_/sounds/340310/
 - « Bubble Pop » par TheBuilder15 : https://freesound.org/people/TheBuilder15/sounds/411462/
 - « Wheeze 5.mp3 » par TheJaguar55 : https://freesound.org/people/TheJaguar55/sounds/610950/

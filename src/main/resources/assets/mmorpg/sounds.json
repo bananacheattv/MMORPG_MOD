@@ -10456,5 +10456,122 @@
         "name": "mmorpg:fontainier/ambiance2"
       }
     ]
+  },
+  "scarabor.pas": {
+    "subtitle": "subtitles.mmorpg.scarabor.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/pas1"
+      },
+      {
+        "name": "mmorpg:scarabor/pas2"
+      },
+      {
+        "name": "mmorpg:scarabor/pas3"
+      },
+      {
+        "name": "mmorpg:scarabor/pas4"
+      }
+    ]
+  },
+  "scarabor.cliquette": {
+    "subtitle": "subtitles.mmorpg.scarabor.cliquette",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/cliquette1"
+      },
+      {
+        "name": "mmorpg:scarabor/cliquette2"
+      }
+    ]
+  },
+  "scarabor.pelle": {
+    "subtitle": "subtitles.mmorpg.scarabor.pelle",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/pelle"
+      }
+    ]
+  },
+  "scarabor.projette": {
+    "subtitle": "subtitles.mmorpg.scarabor.projette",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/projette"
+      }
+    ]
+  },
+  "scarabor.ratisse": {
+    "subtitle": "subtitles.mmorpg.scarabor.ratisse",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/ratisse"
+      }
+    ]
+  },
+  "scarabor.roule": {
+    "subtitle": "subtitles.mmorpg.scarabor.roule",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/roule"
+      }
+    ]
+  },
+  "scarabor.eclate": {
+    "subtitle": "subtitles.mmorpg.scarabor.eclate",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/eclate1"
+      },
+      {
+        "name": "mmorpg:scarabor/eclate2"
+      }
+    ]
+  },
+  "scarabor.elytres": {
+    "subtitle": "subtitles.mmorpg.scarabor.elytres",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/elytres"
+      }
+    ]
+  },
+  "scarabor.tempete": {
+    "subtitle": "subtitles.mmorpg.scarabor.tempete",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/tempete"
+      }
+    ]
+  },
+  "scarabor.cri": {
+    "subtitle": "subtitles.mmorpg.scarabor.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/cri1"
+      },
+      {
+        "name": "mmorpg:scarabor/cri2"
+      }
+    ]
+  },
+  "scarabor.mort": {
+    "subtitle": "subtitles.mmorpg.scarabor.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/mort"
+      }
+    ]
+  },
+  "scarabor.ambiance": {
+    "subtitle": "subtitles.mmorpg.scarabor.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:scarabor/ambiance1"
+      },
+      {
+        "name": "mmorpg:scarabor/ambiance2"
+      }
+    ]
   }
 }
