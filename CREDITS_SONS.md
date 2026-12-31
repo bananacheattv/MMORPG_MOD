@@ -1311,3 +1311,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « put shovel under boulder.wav » par zepurple : https://freesound.org/people/zepurple/sounds/540274/
 - « Heavy metal door slowly creaking with mechnical humming in background (Take 2) » par ZireaeltheSwallow : https://freesound.org/people/ZireaeltheSwallow/sounds/882559/
 - « Book slamming shut 1 » par zmobie : https://freesound.org/people/zmobie/sounds/319809/
+
+## Voix des personnages
+
+Voix de synthèse générées en local avec Qwen3-TTS (licence Apache 2.0), voix inventées à partir de descriptions (aucune personne imitée). Outil : `tools/voix/voix.py`.
