@@ -3245,6 +3245,75 @@ def glasonneur(rng):
                  [sk('bell', 511681, 0.0, 2.5, -3.0), sk('chain', 873305, 0.0, 1.5, -5.0)])
 
 
+def hk(grp, sid, t=0.0, d=0.6, st=0.0):
+    return T('mdj_horloge_' + grp, sid, t, d, st, 0.003, 0.12)              # prises de la Tour de l'Horloge
+
+
+def rouagier(rng):
+    m = 'rouagier'
+    write(m, 'dents', two(hk('slam', 850040, 0.0, 0.9, -3.0), hk('clank', 345080, 0.0, 0.8, -4.0), 0.03, -3), 'attaque')
+    write(m, 'roulade', two(hk('gear', 275802, 0.3, 1.2, -4.0), hk('whoosh', 877978, 0.0, 1.0, -5.0), 0.05, -4), 'attaque')
+    write(m, 'engrenages', two(hk('whoosh', 886840, 0.0, 0.5, -1.0), hk('clank', 741355, 0.0, 0.9, 0.0), 0.08, -3), 'attaque')
+    write(m, 'eclat', hk('clank', 171246, 0.0, 0.6, -2.0), 'impact')
+    sanct_commun(m, [two(hk('step', 802575, 0.0, 0.35, -5.0 - k), hk('clank', 361210, 0.0, 0.3, -5.0 + k), 0.02, -6) for k in range(3)],
+                 [hk('gear', 275802, 1.6, 0.9, -6.0), hk('gear', 275802, 3.2, 0.9, -4.0)],
+                 [hk('ting', 337875, 0.0, 0.5, -5.0), hk('clank', 362506, 0.0, 0.4, -6.0)],
+                 layer((0, hk('collapse', 703248, 0.0, 1.8, -3.0), 0), (0.3, hk('gear', 275802, 4.0, 1.4, -8.0), -3), (0.8, hk('ting', 406492, 0.0, 1.0, -6.0), -5)),
+                 [hk('creak', 590171, 0.0, 1.6, -5.0), hk('gear', 275802, 2.4, 1.2, -9.0)])
+
+
+def pendulier(rng):
+    m = 'pendulier'
+    write(m, 'balance', two(hk('whoosh', 886840, 0.0, 0.8, -4.0), hk('sword', 625658, 0.0, 0.5, -4.0), 0.1), 'attaque')
+    write(m, 'pendule', two(hk('sword', 441666, 0.0, 1.0, -3.0), hk('slam', 693582, 0.0, 1.0, -2.0), 0.15, -4), 'attaque')
+    write(m, 'minuit', space(layer((0, hk('bell', 424821, 0.0, 3.0, -5.0), 0), (0.0, hk('slam', 703247, 0.0, 1.2, -5.0), -4), (0.5, hk('chime', 196569, 0.0, 2.0, -5.0), -5)), 'cave', -7), 'impact')
+    write(m, 'eclat', hk('ting', 278173, 0.0, 0.7, -3.0), 'impact')
+    sanct_commun(m, [two(hk('step', 812363, 0.0, 0.35, -4.0 - k), hk('tick', 42139, 0.5 + k, 0.2, -5.0), 0.02, -5) for k in range(3)],
+                 [hk('tick', 429112, 0.0, 1.1, -5.0), hk('creak', 618084, 0.0, 1.2, -4.0)],
+                 [hk('creak', 618083, 0.0, 0.55, -2.0), hk('break', 536777, 0.0, 0.6, -2.0)],
+                 layer((0, hk('break', 788380, 0.0, 1.6, -4.0), 0), (0.3, hk('bell', 511681, 0.0, 2.2, -8.0), -4), (0.9, hk('collapse', 530209, 0.0, 1.2, -3.0), -3)),
+                 [hk('tick', 412751, 0.0, 2.0, -4.0), hk('tick', 704582, 1.0, 2.0, -6.0)])
+
+
+def coucoulame(rng):
+    m = 'coucoulame'
+    write(m, 'plumes', two(hk('whoosh', 683101, 0.0, 0.5, 3.0), hk('sword', 868049, 0.0, 0.3, 2.0), 0.05), 'attaque')
+    write(m, 'pique', two(hk('cuckoo', 478670, 0.0, 0.7, 2.0), hk('whoosh', 877978, 0.0, 0.9, 0.0), 0.15, -3), 'attaque')
+    write(m, 'coucou', space(layer((0, hk('cuckoo', 265577, 0.0, 2.0, -2.0), 0), (0.0, hk('spring', 882274, 0.0, 1.2, -2.0), -6)), 'cave', -7), 'impact')
+    write(m, 'eclat', hk('sword', 442903, 0.0, 0.3, 4.0), 'impact')
+    sanct_commun(m, [two(hk('flap', f, 0.0, 0.35, 2.0), hk('ting', 801734, 0.0, 0.2, 5.0), 0.01, -12) for f in (240469, 405552, 414671)],
+                 [hk('cuckoo', 265577, 0.0, 0.9, 3.0), hk('cuckoo', 371784, 0.0, 1.0, 4.0)],
+                 [hk('cuckoo', 478670, 0.0, 0.45, 7.0), hk('cuckoo', 265577, 0.0, 0.45, 8.0)],
+                 layer((0, hk('cuckoo', 371784, 0.0, 1.8, -6.0), 0), (0.6, hk('spring', 882274, 0.0, 1.2, -4.0), -3), (1.0, hk('clank', 734264, 0.0, 0.6, 2.0), -4)),
+                 [hk('wind', 445966, 0.0, 0.75, 3.0), hk('wind', 83873, 0.0, 1.5, 4.0)])
+
+
+def remontoir(rng):
+    m = 'remontoir'
+    write(m, 'baionnette', two(hk('whoosh', 19307, 0.0, 0.5, 0.0), hk('sword', 574821, 0.0, 0.7, -1.0), 0.08), 'attaque')
+    write(m, 'salve', space(layer((0, hk('musket', 234869, 0.0, 1.6, -1.0), 0), (0.0, hk('musket', 347647, 0.0, 1.2, -4.0), -5)), 'cave', -8), 'impact')
+    write(m, 'ressort', two(hk('spring', 882274, 0.0, 1.0, -3.0), hk('whoosh', 877978, 0.0, 0.8, -2.0), 0.15, -4), 'attaque')
+    write(m, 'eclat', two(hk('slam', 693581, 0.0, 0.8, -1.0), hk('clank', 429235, 0.0, 0.3, 0.0), 0.0, -3), 'impact')
+    sanct_commun(m, [two(hk('step', 504020, 0.1 * k, 0.3, -1.0), hk('clank', 429235, 0.0, 0.25, 2.0 + k), 0.02, -9) for k in range(3)],
+                 [hk('wind', 184842, 0.0, 1.2, 0.0), hk('wind', 344222, 0.5, 1.2, -1.0)],
+                 [hk('clank', 362506, 0.0, 0.4, 3.0), hk('clank', 734264, 0.0, 0.4, 2.0)],
+                 layer((0, hk('wind', 651867, 0.0, 1.6, -7.0), 0), (0.9, hk('collapse', 452670, 0.0, 1.6, 2.0), -2), (1.1, hk('spring', 882274, 0.0, 1.0, -6.0), -5)),
+                 [hk('wind', 346185, 0.0, 1.6, -2.0), hk('tick', 511967, 0.0, 1.4, 2.0)])
+
+
+def chronophage(rng):
+    m = 'chronophage'
+    write(m, 'aiguilles', two(hk('magic', 442774, 0.0, 1.0, 0.0), hk('whoosh', 683101, 0.0, 0.5, 2.0), 0.05, -3), 'attaque')
+    write(m, 'sablier', space(two(hk('sand', 536803, 0.0, 2.0, -3.0), hk('magic', 876167, 0.0, 1.2, -5.0), 0.1, -4), 'cave', -8), 'impact')
+    write(m, 'arret', space(layer((0, hk('magic', 241809, 0.0, 2.4, -7.0), 0), (0.0, hk('chime', 879803, 0.0, 3.0, -7.0), -3), (0.0, hk('tick', 42139, 0.0, 1.0, -3.0), -5)), 'cave', -6), 'impact')
+    write(m, 'eclat', hk('ting', 405665, 0.0, 0.7, 2.0), 'impact')
+    sanct_commun(m, [sk('veil', 877979, 0.1 * k, 0.35, -4.0 - k) for k in range(3)],
+                 [hk('whisper', 234044, 0.0, 1.4, -4.0), hk('whisper', 489897, 0.5, 1.4, -5.0)],
+                 [hk('growl', 77637, 0.0, 0.6, -2.0), hk('growl', 483796, 0.0, 0.6, -3.0)],
+                 layer((0, hk('whisper', 570851, 0.0, 2.0, -7.0), 0), (0.4, hk('growl', 315775, 0.0, 1.6, -7.0), -3), (1.0, hk('chime', 724058, 0.0, 1.8, -9.0), -4)),
+                 [hk('tick', 704582, 3.0, 2.2, -10.0), hk('whisper', 489897, 2.0, 2.0, -6.0)])
+
+
 def retiaire(rng):
     m = 'retiaire'
     for k, s in enumerate(('464699', '693590', '854621')):
@@ -3336,4 +3405,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'murenoir': murenoir, 'tritonide': tritonide, 'medusel': medusel, 'nautilame': nautilame, 'abyssin': abyssin,
         'grimoirin': grimoirin, 'encrelin': encrelin, 'relieur': relieur, 'plumacier': plumacier, 'astrolabe': astrolabe,
         'givrelame': givrelame, 'aurorine': aurorine, 'vitrailline': vitrailline, 'cryolithe': cryolithe, 'glasonneur': glasonneur,
+        'rouagier': rouagier, 'pendulier': pendulier, 'coucoulame': coucoulame, 'remontoir': remontoir, 'chronophage': chronophage,
         'retiaire': retiaire, 'myrmillon': myrmillon, 'fauvarene': fauvarene, 'sagittaure': sagittaure, 'aquilin': aquilin}

@@ -368,6 +368,22 @@ public final class DungeonMobConfigs {
         MobConfig bm4 = mob(m, "astrolabe", "Astrolabe", 70, Role.DISTANCE, 0.23);
         drop(bm4, "piece_or", 0.9, 10, 20);
         drop(bm4, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Tour de l'Horloge (niveau 85)
+        MobConfig th0 = mob(m, "rouagier", "Rouagier", 85, Role.BRUTE, 0.25);
+        drop(th0, "piece_or", 0.9, 13, 26);
+        drop(th0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig th1 = mob(m, "pendulier", "Pendulier", 85, Role.BRUTE, 0.23);
+        drop(th1, "piece_or", 0.9, 13, 26);
+        drop(th1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig th2 = mob(m, "coucoulame", "Coucoulame", 85, Role.RAPIDE, 0.25);
+        drop(th2, "piece_or", 0.9, 13, 26);
+        drop(th2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig th3 = mob(m, "remontoir", "Remontoir", 85, Role.DISTANCE, 0.24);
+        drop(th3, "piece_or", 0.9, 13, 26);
+        drop(th3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig th4 = mob(m, "chronophage", "Chronophage", 85, Role.LANCEUR, 0.23);
+        drop(th4, "piece_or", 0.9, 13, 26);
+        drop(th4, "pierre_amelioration", 0.12, 1, 1);
         // ---- Sanctuaire Glace (niveau 80)
         MobConfig sg0 = mob(m, "givrelame", "Givrelame", 80, Role.BRUTE, 0.25);
         drop(sg0, "piece_or", 0.9, 12, 24);

@@ -33,6 +33,7 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.biblio.BiblioMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.colisee.ColiseeMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.sanctuaire.SanctuaireMobsClient.renderers(event);
+        com.mmorpg.client.model.donjonmob.horloge.HorlogeMobsClient.renderers(event);
     }
 
     @SubscribeEvent
@@ -53,5 +54,6 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.biblio.BiblioMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.colisee.ColiseeMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.sanctuaire.SanctuaireMobsClient.layers(event);
+        com.mmorpg.client.model.donjonmob.horloge.HorlogeMobsClient.layers(event);
     }
 }
