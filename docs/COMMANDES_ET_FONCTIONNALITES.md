@@ -135,6 +135,8 @@ Disponibles pour tous. Les commandes marquées *(OP)* sont détaillées en §3.
 | `hub` | Construit le hub |
 | `cinematique [joueur]` | Rejoue la cinématique |
 | `essai fin [joueur]` | Termine un essai de classe |
+| `essai zone [rayon]` / `essai zone supprimer` | Définit ici la zone d'essai des classes (arrivée + rayon, 16 par défaut) |
+| `essai pnj` / `essai pnj supprimer` | Pose / retire le Gardien de l'épreuve (essayer, choisir) |
 | `donjon construire <type> [normal\|heroique\|mythique]` | Construit un donjon |
 | `donjon reinitialiser` | Remet à zéro le donjon où l'on se trouve |
 | `donjon prechauffer <type> <1-20>` | Pré-génère des instances |

@@ -89,9 +89,10 @@ public final class ClassTrial {
         if (!com.mmorpg.config.ConfigManager.general().hubTrialZone) return "La zone d'essai est désactivée sur ce serveur.";
         if (!cls.isPlayable()) return "Classe inconnue.";
         if (java.util.Arrays.stream(LEVELS).noneMatch(l -> l == level)) return "Niveau d'essai inconnu.";
+        TrialZone zone = TrialZone.get(p.level().getServer());
         HubData hub = HubData.get(p.level().getServer());
-        ServerLevel hubLevel = hub.level(p.level().getServer());
-        if (!hub.exists() || hubLevel == null) return "Le hub n'a pas été construit (/mmorpg hub).";
+        ServerLevel hubLevel = zone.defined() ? zone.level(p.level().getServer()) : hub.level(p.level().getServer());
+        if (hubLevel == null) return "La zone d'essai n'est pas définie (/mmorpg essai zone).";
         if (p.isSpectator()) return "Impossible en mode spectateur.";
         if (CinematicManager.isLocked(p)) return "Patientez, la cinématique est en cours.";
         if (com.mmorpg.economy.TradeManager.active(p)) return "Terminez d'abord votre échange en cours.";
@@ -112,10 +113,9 @@ public final class ClassTrial {
         hd.trialLevel = level;
         hd.triedMask |= 1 << cls.ordinal();
         if (fresh) hd.trialStartTick = p.level().getGameTime();
-        net.minecraft.core.BlockPos home = hub.originAt(p.getX());
-        if (fresh || !HubLayout.roomBounds(home).contains(p.position())) {
-            Vec3 at = HubLayout.center(home, HubLayout.TRIAL_SPAWN);
-            p.teleportTo(hubLevel, at.x, at.y, at.z, Set.of(), 180F, 0F, true);
+        if (fresh || !inZone(p)) {
+            Vec3 at = arrival(p);
+            p.teleportTo(hubLevel, at.x, at.y, at.z, Set.of(), arrivalYaw(p), 0F, true);
             hubLevel.sendParticles(ParticleTypes.PORTAL, at.x, at.y + 1, at.z, 40, 0.4, 0.8, 0.4, 0.2);
             hubLevel.playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7F, 1.3F);
         }
@@ -125,6 +125,25 @@ public final class ClassTrial {
         sendState(p);
         p.sendOverlayMessage(Component.literal("Essai : " + cls.label + " niveau " + level + " — rien n'est conservé.").withColor(cls.color & 0xFFFFFF));
         return null;
+    }
+
+    /** Zone posee a la main si elle existe, sinon la salle d'epreuve du hub genere. */
+    private static boolean inZone(ServerPlayer p) {
+        var server = p.level().getServer();
+        TrialZone zone = TrialZone.get(server);
+        if (zone.defined()) return zone.contains(p.level(), p.position());
+        HubData hub = HubData.get(server);
+        return hub.exists() && p.level() == hub.level(server) && HubLayout.roomBounds(hub.originAt(p.getX())).contains(p.position());
+    }
+
+    private static Vec3 arrival(ServerPlayer p) {
+        TrialZone zone = TrialZone.get(p.level().getServer());
+        return zone.defined() ? zone.arrival() : HubLayout.center(HubData.get(p.level().getServer()).originAt(p.getX()), HubLayout.TRIAL_SPAWN);
+    }
+
+    private static float arrivalYaw(ServerPlayer p) {
+        TrialZone zone = TrialZone.get(p.level().getServer());
+        return zone.defined() ? zone.yaw() : 180F;
     }
 
     /** Sauvegarde du personnage avant l'essai. */
@@ -311,8 +330,7 @@ public final class ClassTrial {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 7) return;
         HubPlayerData hd = data(p);
         if (!hd.inTrial) return;
-        HubData hub = HubData.get(p.level().getServer());
-        if (!hub.exists() || p.level() != hub.level(p.level().getServer()) || !HubLayout.roomBounds(hub.originAt(p.getX())).contains(p.position())
+        if (!inZone(p)
                 || p.gameMode.getGameModeForPlayer() == GameType.SPECTATOR) {
             end(p, false, "Essai terminé : personnage restauré.");
         }
@@ -329,13 +347,14 @@ public final class ClassTrial {
 
     /** Appele quand un coup serait mortel : le joueur est soigne et replace au depart de la salle. */
     public static void revive(ServerPlayer p) {
-        HubData hub = HubData.get(p.level().getServer());
-        ServerLevel level = hub.level(p.level().getServer());
+        var server = p.level().getServer();
+        TrialZone zone = TrialZone.get(server);
+        ServerLevel level = zone.defined() ? zone.level(server) : HubData.get(server).level(server);
         p.setHealth(p.getMaxHealth());
         RpgPlayers.fullRestore(p);
-        if (hub.exists() && level != null) {
-            Vec3 at = HubLayout.center(hub.originAt(p.getX()), HubLayout.TRIAL_SPAWN);
-            p.teleportTo(level, at.x, at.y, at.z, Set.of(), 180F, 0F, true);
+        if (level != null) {
+            Vec3 at = arrival(p);
+            p.teleportTo(level, at.x, at.y, at.z, Set.of(), arrivalYaw(p), 0F, true);
         }
         p.sendOverlayMessage(Component.literal("Vaincu ! L'essai continue, sans aucune perte.").withColor(0xFFC060));
     }
