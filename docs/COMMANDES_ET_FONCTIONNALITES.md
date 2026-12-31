@@ -320,7 +320,7 @@ Cadre commun (`MmoScreen`), onglets du menu **M** (activables par interrupteur) 
 | Objet | Usage |
 |---|---|
 | Outil d'aménagement (`outil_spawn`) | Éditer le Spawn |
-| Outil PNJ (`outil_pnj`) | Maj+clic droit = sélectionner, clic droit sol = déplacer ; dialogue, rotation |
+| Outil PNJ (`outil_pnj`) | Maj+clic droit = sélectionner, clic droit sol = déplacer ; dialogue, rotation ; clic gauche deux fois sur un PNJ = le supprimer (`/amenagement purgepnj recreer` le remet) |
 | Outil porte-armure (`outil_armure`) | Poses, position, skin/modèle 3D |
 | Sceptre des quêtes (`sceptre_quetes`) | Atelier de quêtes / fiche PNJ (page Aspect : aperçu 3D du skin, aussi au survol dans la liste) |
 | Baguette de zone (`baguette_zone`) | Coins A/B d'une zone |

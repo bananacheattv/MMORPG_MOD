@@ -21,6 +21,11 @@ public final class DevMerchantChecks {
         long gold=RpgPlayers.get(p).gold;
         try {
             check(com.mmorpg.item.NpcEditorItem.edit(p,npc),"operator tool opens nearby merchant");
+            {var victim=com.mmorpg.registry.ModEntities.NPC.get().create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);victim.snapTo(npc.getX(),npc.getY(),npc.getZ(),0,0);level.addFreshEntity(victim);var copy=victim.getUUID();
+            check(!com.mmorpg.item.NpcEditorItem.delete(p,victim)&&victim.isAlive(),"first left click only asks confirmation");
+            check(com.mmorpg.item.NpcEditorItem.delete(p,victim)&&victim.isRemoved(),"second left click deletes NPC");
+            var again=com.mmorpg.registry.ModEntities.NPC.get().create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);again.setUUID(copy);again.snapTo(npc.getX(),npc.getY(),npc.getZ(),0,0);check(!level.addFreshEntity(again),"deleted NPC does not come back");
+            com.mmorpg.world.NpcDirectory.get(level.getServer()).record(again);check(com.mmorpg.world.NpcDirectory.get(level.getServer()).entry(copy.toString())==null,"deleted NPC stays out of directory");}
             var obstruction=new BlockPos(81,101,80);var previous=level.getBlockState(obstruction);
             level.setBlockAndUpdate(obstruction,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
             try{check(!com.mmorpg.item.NpcEditorItem.edit(p,npc),"editor tool refuses NPC behind solid block");}finally{level.setBlockAndUpdate(obstruction,previous);}

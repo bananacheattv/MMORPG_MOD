@@ -17,6 +17,16 @@ import java.util.*;
 public final class NpcPurge {
     private static Path file(MinecraftServer s){return s.getWorldPath(LevelResource.ROOT).resolve("mmorpg_pnj_purges.txt");}
     private static Set<String> ids(MinecraftServer s){try{var f=file(s);return Files.exists(f)?new HashSet<>(Files.readAllLines(f)):Set.of();}catch(IOException e){return Set.of();}}
+    private static Path removed(MinecraftServer s){return s.getWorldPath(LevelResource.ROOT).resolve("mmorpg_pnj_supprimes.txt");}
+    private static Set<String> removedIds(MinecraftServer s){try{var f=removed(s);return Files.exists(f)?new HashSet<>(Files.readAllLines(f)):new HashSet<>();}catch(IOException e){return new HashSet<>();}}
+    /** Vrai si ce PNJ a ete supprime avec l'outil : il ne doit plus revenir. */
+    public static boolean deleted(MinecraftServer s,String id){return removedIds(s).contains(id);}
+    /** Supprime un seul PNJ (outil PNJ) et memorise son identifiant. */
+    public static void delete(MinecraftServer s,NpcEntity npc){
+        String id=npc.getUUID().toString();var known=removedIds(s);known.add(id);
+        try{Files.write(removed(s),known);}catch(IOException e){MMORPG.LOGGER.error("NPC delete save",e);}
+        npc.discard();com.mmorpg.world.NpcDirectory.get(s).remove(id);
+    }
     /** Vrai tant qu'une purge est active : les PNJ automatiques du spawn ne sont pas recrees. */
     public static boolean active(MinecraftServer s){return Files.exists(file(s));}
 
@@ -34,11 +44,11 @@ public final class NpcPurge {
         return Math.max(count,known.size());
     }
     /** Leve l'interdiction : les PNJ automatiques reapparaissent a la prochaine connexion. */
-    public static void allow(MinecraftServer s){try{Files.deleteIfExists(file(s));}catch(IOException e){MMORPG.LOGGER.error("NPC purge clear",e);}}
+    public static void allow(MinecraftServer s){try{Files.deleteIfExists(file(s));Files.deleteIfExists(removed(s));}catch(IOException e){MMORPG.LOGGER.error("NPC purge clear",e);}}
 
     /** Un PNJ d'une zone non chargee au moment de la purge est supprime des qu'il se recharge. */
     @SubscribeEvent public static void joined(EntityJoinLevelEvent e){
-        if(e.getEntity() instanceof NpcEntity npc&&e.getLevel() instanceof ServerLevel l&&!e.getLevel().isClientSide()&&ids(l.getServer()).contains(npc.getUUID().toString())){
+        if(e.getEntity() instanceof NpcEntity npc&&e.getLevel() instanceof ServerLevel l&&!e.getLevel().isClientSide()&&(ids(l.getServer()).contains(npc.getUUID().toString())||deleted(l.getServer(),npc.getUUID().toString()))){
             e.setCanceled(true);com.mmorpg.world.NpcDirectory.get(l.getServer()).remove(npc.getUUID().toString());
         }
     }
