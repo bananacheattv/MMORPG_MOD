@@ -50,7 +50,7 @@ final class CinematicMusic extends AbstractTickableSoundInstance {
                 return;
             }
         }
-        this.volume = Math.max(0.0001F, v);
+        this.volume = Math.max(0.0001F, v * com.mmorpg.client.VoiceClient.musicFactor());
     }
 
     @Override

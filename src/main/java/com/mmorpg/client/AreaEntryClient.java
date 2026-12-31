@@ -49,6 +49,7 @@ public final class AreaEntryClient {
         startNanos = com.mmorpg.client.ShowClock.nanos();
         card = prepare();
         active = true;
+        if (style == Payloads.AreaEntry.DUNGEON) VoiceClient.narrate(p.title() + " — " + lore);
     }
 
     public static boolean active() {

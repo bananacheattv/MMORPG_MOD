@@ -123,7 +123,7 @@ public final class DungeonMusicClient {
                     return;
                 }
             }
-            this.volume = Math.max(0.0001F, v * 0.85F * ClientConfig.ambientMusic());
+            this.volume = Math.max(0.0001F, v * 0.85F * ClientConfig.ambientMusic() * VoiceClient.musicFactor());
         }
 
         @Override

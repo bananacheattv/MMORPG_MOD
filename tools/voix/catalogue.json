@@ -1,0 +1,987 @@
+[
+  {
+    "who": "Flammèche",
+    "text": "Bienvenue sur Aeloria ! Deviens un héros de niveau 100 : quêtes, donjons, guildes et arènes t'attendent. Ouvre le Wiki pour découvrir chaque activité.",
+    "key": "a59fe07179bc"
+  },
+  {
+    "who": "Flammèche",
+    "text": "Tu connais déjà les premières étapes ! Consulte le Wiki pour découvrir les activités, puis suis tes quêtes. Donjons, guildes et arènes t'attendent sur le chemin du niveau 100.",
+    "key": "c768459c46e1"
+  },
+  {
+    "who": "Flammèche",
+    "text": "Je retourne au Seuil... On se reverra, promis !",
+    "key": "b3b779bbe269"
+  },
+  {
+    "who": "Flammèche",
+    "text": "Regarde-moi ! Un vrai dragon de Braise, comme toi tu es devenu une légende !",
+    "key": "671479dabc9e"
+  },
+  {
+    "who": "Flammèche",
+    "text": "Tu as senti ça ? Ton Éveil m'a fait grandir aussi !",
+    "key": "6b623ccf8110"
+  },
+  {
+    "who": "Sélène · Archiviste",
+    "text": "Bienvenue à la Citadelle ! Je suis Sélène, l'archiviste. Ici commence ta route vers le niveau 100. Tu progresseras avec les quêtes, les boss, la forge et tes compagnons.",
+    "key": "3b67fd343cb3"
+  },
+  {
+    "who": "Sélène · Archiviste",
+    "text": "Les quatre Maîtres de classe t'attendent dans leurs pavillons : Guerrier, Mage, Archer et Paladin. Essaie leurs compétences avant de confirmer ton choix. Tu recevras un équipement de niveau 1.",
+    "key": "7d5c6681ea4e"
+  },
+  {
+    "who": "Kaël · Éclaireur",
+    "text": "Je suis Kaël. Une classe choisie, traverse le portail du spawn pour rejoindre les ateliers et les marchands. Dans les mines, cherche les minerais. Dans les plaines, chasse et récolte. Les donjons abritent les boss.",
+    "key": "1d1246f30afe"
+  },
+  {
+    "who": "Kaël · Éclaireur",
+    "text": "Les portails physiques donnent accès aux mines, plaines et donjons. En groupe, seul le meneur lance le départ. Les membres prêts le suivent ; à la sortie, consulte ton résumé de gains.",
+    "key": "bee3fb56737a"
+  },
+  {
+    "who": "Borin · Maître artisan",
+    "text": "Borin, maître artisan. Les boss et les quêtes donnent les parchemins des équipements que tu veux fabriquer. Apprends le parchemin correspondant, réunis les matériaux, puis utilise la forge arcanique.",
+    "key": "944a08e170c5"
+  },
+  {
+    "who": "Borin · Maître artisan",
+    "text": "Dans Amélioration, applique les runes d'Abondance, Prospection, Célérité et Ténacité. Chaque rune possède cinq rangs. Les prix et les effets sont visibles avant de dépenser ton or.",
+    "key": "36b37d8a4941"
+  },
+  {
+    "who": "Élyra · Gardienne des guildes",
+    "text": "Je suis Élyra. Une guilde réunit des membres, une banque d'or et une progression commune jusqu'au niveau 10. Chaque passage demande de l'XP, un gardien d'Yggdrasil vaincu et 10 000 or de guilde.",
+    "key": "136c6e2ff06d"
+  },
+  {
+    "who": "Élyra · Gardienne des guildes",
+    "text": "Les buffs profitent à tous les membres : 1 000 or par buff pendant une heure. Un gardien vaincu peut être rejoué après six heures. Les groupes servent aux expéditions. Je gère la fondation des guildes et les invitations ; tout le reste se fait dans le hall de ta guilde.",
+    "key": "a7bd6c7bed4c"
+  },
+  {
+    "who": "Néria · Capitaine",
+    "text": "Capitaine Néria. L'arène de feu accueille deux équipes de cinq ; les dunes, deux équipes de trois. Tu affrontes des héros de ta tranche de vingt niveaux. L'inscription te laisse sur place jusqu'au groupe complet.",
+    "key": "ebeb9914639d"
+  },
+  {
+    "who": "Néria · Capitaine",
+    "text": "Une fois le groupe complet, confirme l'invitation. Frappe le cristal mobile pour le prendre aux couleurs de ton équipe. Le cristal rapporte un point toutes les deux secondes, une élimination dix. La première équipe à 500 points gagne.",
+    "key": "770648980dd7"
+  },
+  {
+    "who": "Maître Guerrier",
+    "text": "Maître des armes lourdes, le Guerrier frappe fort et encaisse bien. Sa Force alimente des attaques dévastatrices, ses cris galvanisent ses alliés et sa rage le rend presque inarrêtable.",
+    "key": "f72db7ce7224"
+  },
+  {
+    "who": "Maître Mage",
+    "text": "Le Mage manie le feu, la glace et la foudre. Fragile mais redoutable, son Intelligence nourrit des sorts de zone capables d'anéantir des groupes entiers d'ennemis.",
+    "key": "10ca1556b909"
+  },
+  {
+    "who": "Maître Archer",
+    "text": "Rapide et précis, l'Archer élimine ses cibles avant qu'elles ne l'atteignent. Son Agilité augmente ses coups critiques et son esquive, ses flèches pleuvent sur le champ de bataille.",
+    "key": "ce64279bdddb"
+  },
+  {
+    "who": "Maître Paladin",
+    "text": "Bouclier vivant du groupe, le Paladin attire l'attention des monstres et résiste aux pires assauts. Sa Vitalité colossale et ses auras sacrées protègent ses compagnons.",
+    "key": "8153afbfd122"
+  },
+  {
+    "who": "Maëlys · Accueil d’Aeloria",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Orin · Artisan de la cité",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Lysandre · Intendante",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Érian · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Capitaine Vaël",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Brenn · Garde-chasse",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Sora · Veilleuse des tombes",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Ashe · Chasseur de braises",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Orion · Veilleur du Néant",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Thorgal · Maître forgeron",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maître des classes",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Sélène",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Kaël",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Borin",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Élyra",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Néria",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maëlys",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Orin",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Lysandre",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Érian",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Thorgal",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Brenn",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Orion",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Sora",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Ashe",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maître Guerrier",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maître Mage",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maître Archer",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maître Paladin",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Isaure · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Jeanne · Artisan",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Gwenaëlle · Artisan",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Lucien · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Nestor · Champion",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Thibault · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Maëlle · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Nestor · Artisan",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Tiphaine · Artisan",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Nicodème · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Prosper · Champion",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Silvain · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Nestor · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Tobias · Artisan",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Gareth · Artisan",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Urbain · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Maëlle · Champion",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Lazare · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Océane · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Iseult · Artisan",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Yseult · Artisan",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Fabrice · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Corvin · Champion",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Gareth · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Anselme · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Anselme · Artisan",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maëlle · Artisan",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Mirelle · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Vladimir · Champion",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Romane · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Vladimir · Collecteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Wilfrid · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Morgane · Érudit",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Pacôme · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Quentin · Messager",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Thibault · Enquêteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Éloi · Traqueur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Gaspard · Érudit",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Brunehilde · Arbitre",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Hugolin · Maître d’épreuve",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Ignace · Maître d’épreuve",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Klervi · Maître d’épreuve",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Gaspard · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Tanguy · Messager",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maëlle · Traqueur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Valène · Érudit",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Dagmar · Enquêteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Wilfrid · Arbitre",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Osric · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Valène · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Aldric · Érudit",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Jeanne · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Wilfrid · Enquêteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Viviane · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Odile · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Osric · Traqueur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Jolan · Maître d’épreuve",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Maëlle · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Dorian · Messager",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Sévrin · Traqueur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Quentin · Érudit",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Gareth · Enquêteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Quentin · Arbitre",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Nicodème · Collecteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Kerrian · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Kélia · Érudit",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Romane · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Mirelle · Enquêteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Eustache · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Iseult · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Xanthe · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Nolwenn · Érudit",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Silvain · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Elwen · Enquêteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Sévrin · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Aldric · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Ophélie · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Philémon · Érudit",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Nestor · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Ivo · Enquêteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Damien · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Ignace · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Perrin · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Damien · Érudit",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Célestin · Collecteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Faustine · Enquêteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Célestin · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Tobias · Collecteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Hadrien · Éclaireur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Odile · Érudit",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Tiphaine · Collecteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Zélie · Traqueur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Viviane · Enquêteur",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Dorian · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Sigrun · Éclaireur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Maëlle · Érudit",
+    "text": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais.",
+    "key": "00620eb25723"
+  },
+  {
+    "who": "Dagmar · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Gareth · Traqueur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Urbain · Enquêteur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Yvain · Collecteur",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Edmée · Éclaireur",
+    "text": "Bonne route, voyageur. Et garde un œil derrière toi.",
+    "key": "75170aa59461"
+  },
+  {
+    "who": "Béatrice · Érudit",
+    "text": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !",
+    "key": "c6296d202f3d"
+  },
+  {
+    "who": "Narrateur",
+    "text": "AELORIA — Le hub des héros",
+    "key": "d06346af77f8"
+  },
+  {
+    "who": "Narrateur",
+    "text": "LE GUERRIER — Force et Férocité — la lame avant tout",
+    "key": "5a8fef9bd10b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "L'ARCHER — Agilité et Dextérité — jamais là où l'on frappe",
+    "key": "d2cf7ab0e7b2"
+  },
+  {
+    "who": "Narrateur",
+    "text": "LE PALADIN — Vitalité et Endurance — le rempart du groupe",
+    "key": "ae1416743ba2"
+  },
+  {
+    "who": "Narrateur",
+    "text": "LE MAGE — Intelligence et Esprit — l'arcane obéit",
+    "key": "23806fdf5a92"
+  },
+  {
+    "who": "Narrateur",
+    "text": "À VOUS DE JOUER — Parlez aux Maîtres de classe : essayez, puis choisissez votre voie",
+    "key": "0bf34008cd84"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Mine d'Améthyste — Les gobelins ont creusé trop loin, là où la pierre chante",
+    "key": "cbb2b7ca008d"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Crypte Gobeline — Un tertre royal pillé, étayé et transformé en repaire",
+    "key": "ac2de934680d"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Galion des Brumes — Un navire échoué dans une grotte marine, encore plein de poudre",
+    "key": "5c1a3014bda0"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Grotte Mycélienne — Une forêt de champignons lumineux que rien n'a jamais fauchée",
+    "key": "4691ab4f3561"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Jardins Suspendus — Des serres royales rendues aux ronces et aux essaims",
+    "key": "229cc84d742c"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Tombeau des Sables — Un roi y pose ses questions depuis trois mille ans",
+    "key": "7a8707d584f5"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Catacombes de la Liche — Une cathédrale sous la terre, où les morts tiennent l'orgue",
+    "key": "e2c1b6dd3a4e"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Forge des Profondeurs — Les marteaux battent toujours, mais plus aucun nain ne les tient",
+    "key": "e8adfdaf7212"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Manoir des Soupirs — Les invités du dernier bal n'ont jamais quitté la salle",
+    "key": "c3e47073511d"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Temple de Jade — Mille marches, neuf portes et une seule réponse juste",
+    "key": "1b69b42c20ae"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Laboratoire Corrompu — L'expérience a réussi ; les alchimistes, eux, ont fondu",
+    "key": "6db0fae09a46"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Forteresse Infernale — Une citadelle de braise suspendue au-dessus de la fournaise",
+    "key": "3597d104d0da"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Temple Englouti — La mer garde le temple, et le temple garde la mer",
+    "key": "e55ae8cc7eef"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Bibliothèque Arcanique — Les livres s'y lisent entre eux et n'aiment pas les visiteurs",
+    "key": "7de394b87194"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Colisée des Champions — Le public est parti depuis des siècles, les jeux continuent",
+    "key": "37f36cdd1e16"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Sanctuaire Glacé — Un palais de givre où le rayon de lune sert de clé",
+    "key": "8459de89ed68"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Tour de l'Horloge — Chaque rouage est un piège, chaque heure une porte",
+    "key": "fdc873aee89a"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Temple des Tempêtes — Des îles de marbre tenues ensemble par la foudre",
+    "key": "e932de7daff3"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Cité du Silence — Personne ne parle dans la cité engloutie sous la roche",
+    "key": "920ae4cc7398"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Citadelle du Néant — Au bord du monde, une couronne flotte au-dessus du vide",
+    "key": "41fbc968730b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Matriastre, la Mère-Couvée",
+    "key": "b752cb957db2"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Gorbag, Chef de guerre gobelin",
+    "key": "fb86cd6adaa9"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Pharaos, le Roi des Sables",
+    "key": "9e0166edf382"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Volcarion, le Cœur du Volcan",
+    "key": "7a5ecb0c4f66"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Boréalis, le Mammouth des Glaces",
+    "key": "09de782d690b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Nihilarque, l'Archonte du Néant",
+    "key": "4442ce489d54"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Géodrax, le Cœur de la Géode",
+    "key": "ce1b07831d77"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Morvran, le Capitaine Noyé",
+    "key": "bd5bbaff4336"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Mycorhize, le Cœur du Mycélium",
+    "key": "0af1485f7ab1"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Ronceraine, la Reine des Ronces",
+    "key": "d300d1803d0a"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Vespéral, l'Organiste des Morts",
+    "key": "7608cadc29b6"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Fornax, le Colosse des Profondeurs",
+    "key": "099a8bc8ed69"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Ysolde, la Comtesse des Soupirs",
+    "key": "961d27646812"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Jadéon, l'Empereur de Jade",
+    "key": "5064f2ae1325"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Alchimère, l'Expérience Réussie",
+    "key": "f4c2c464760b"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Thalassar, le Léviathan Englouti",
+    "key": "7c1030796596"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Palimpseste, le Grimoire Dévoreur",
+    "key": "79b77969c320"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Invictus, le Champion Éternel",
+    "key": "0b2f9c043ee8"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Le Grand Cadran",
+    "key": "cb50ccd46778"
+  },
+  {
+    "who": "Narrateur",
+    "text": "L'Œil du Cyclone",
+    "key": "ee39632e6cf9"
+  },
+  {
+    "who": "Narrateur",
+    "text": "Le Cœur du Silence",
+    "key": "13b103e80ac0"
+  }
+]

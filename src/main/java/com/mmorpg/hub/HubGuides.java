@@ -12,7 +12,7 @@ import java.util.*;
 @net.neoforged.fml.common.EventBusSubscriber(modid=com.mmorpg.MMORPG.MODID)
 public final class HubGuides {
     public static final String[] MODELS={"selene","kael","borin","elyra","neria"};
-    public static final String[] NAMES={"Sélène · Archiviste","Kaël · Éclaireur","Borin · Maître artisan","Élyra · Gardienne des guildes","Néria · Capitaine"};
+    public static final String[] NAMES=HubGuideLines.NAMES;
     public static final int[][] SPOTS={{-2,0,42},{-10,0,10},{8,0,24},{27,0,0},{-27,0,0}};
     public static UUID id(int copy,int guide){return UUID.nameUUIDFromBytes(("aeloria:hub-guide:"+copy+":"+guide).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
     public static void install(ServerLevel level,BlockPos origin,int copy){

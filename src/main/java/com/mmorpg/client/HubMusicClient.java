@@ -128,7 +128,7 @@ public final class HubMusicClient {
                     return;
                 }
             }
-            this.volume = Math.max(0.0001F, v * 0.9F * ClientConfig.ambientMusic());
+            this.volume = Math.max(0.0001F, v * 0.9F * ClientConfig.ambientMusic() * VoiceClient.musicFactor());
         }
 
         @Override

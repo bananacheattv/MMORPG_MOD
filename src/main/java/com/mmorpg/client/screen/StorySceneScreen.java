@@ -1,5 +1,6 @@
 package com.mmorpg.client.screen;
 
+import com.mmorpg.client.VoiceClient;
 import com.mmorpg.client.hud.TitleCard;
 import com.mmorpg.quest.StoryBook;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,14 +18,22 @@ import java.util.List;
  * une. Espace / clic : replique suivante ; Echap : passer. Le jeu ne s'arrete pas (multijoueur) : la scene se ferme seule.
  */
 public final class StorySceneScreen extends Screen {
-    private static final float INTRO = 3.2F, PER_LINE = 4.2F, OUTRO = 2.5F, FADE = 0.9F;
+    private static final float INTRO = 3.2F, PER_LINE = 4.2F, OUTRO = 2.5F, FADE = 0.9F, PAUSE = 0.8F;
     private final StoryBook.Scene scene;
     private long start = com.mmorpg.client.ShowClock.nanos();
     private float skipped;
+    /** Debut de chaque replique (secondes) ; la derniere case est la fin de la derniere replique. */
+    private final float[] starts;
+    private int spoken = -1;
 
     public StorySceneScreen(String id) {
         super(Component.literal("Histoire"));
         this.scene = StoryBook.get(id);
+        int n = scene == null ? 0 : scene.lines().size();
+        starts = new float[n + 1];
+        starts[0] = INTRO;
+        // une replique reste au moins PER_LINE, et le temps d'etre dite en entier
+        for (int i = 0; i < n; i++) starts[i + 1] = starts[i] + Math.max(PER_LINE, VoiceClient.duration(VoiceClient.NARRATOR, scene.lines().get(i)) / 1000F + PAUSE);
     }
 
     private float time() {
@@ -32,7 +41,7 @@ public final class StorySceneScreen extends Screen {
     }
 
     private float total() {
-        return scene == null ? 0 : INTRO + PER_LINE * scene.lines().size() + OUTRO;
+        return scene == null ? 0 : starts[starts.length - 1] + OUTRO;
     }
 
     @Override
@@ -52,9 +61,11 @@ public final class StorySceneScreen extends Screen {
             return;
         }
         float t = time();
-        float next = INTRO + PER_LINE * (float) Math.ceil(Math.max(0, t - INTRO) / PER_LINE + 0.001F);
-        if (t < INTRO) next = INTRO;
-        if (next >= total() - OUTRO) next = total() - OUTRO + 0.01F;
+        float next = total() - OUTRO + 0.01F;
+        for (int i = 0; i < starts.length - 1; i++) if (starts[i] > t) {
+            next = starts[i];
+            break;
+        }
         if (next > t) skipped += next - t;
     }
 
@@ -86,6 +97,12 @@ public final class StorySceneScreen extends Screen {
         }
         if (!cur.isEmpty()) out.add(cur.toString());
         return out;
+    }
+
+    @Override
+    public void removed() {
+        VoiceClient.stop();
+        super.removed();
     }
 
     private TitleCard card;
@@ -135,11 +152,15 @@ public final class StorySceneScreen extends Screen {
         int y = height / 2 - 10;
         int maxW = Math.min(width - 60, 360);
         for (int i = 0; i < scene.lines().size(); i++) {
-            float lt = t - (INTRO + PER_LINE * i);
+            float lt = t - starts[i];
             if (lt < 0) break;
+            if (spoken < i && t < starts[i + 1]) {
+                spoken = i;
+                VoiceClient.narrate(scene.lines().get(i));
+            }
             float la = Mth.clamp(lt / 1.1F, 0, 1);
             boolean last = i == scene.lines().size() - 1;
-            float dim = last || lt < PER_LINE ? 1 : 0.55F;
+            float dim = last || t < starts[i + 1] ? 1 : 0.55F;
             for (String row : wrap(scene.lines().get(i), maxW)) {
                 g.centeredText(font, Component.literal(row), width / 2, y, withAlpha(0xF3E9D2, la * dim * dark));
                 y += 11;
