@@ -53,7 +53,7 @@ public final class DevQuestNpcShowcase {
         if (tick == 160) scmd(mc, "fill -24 199 -20 24 199 24 minecraft:smooth_stone");
         if (tick == 260) {
             scmd(mc, "kill @e[type=mmorpg:pnj]");
-            scmd(mc, "mmorpg pnj perso selene");
+            scmd(mc, "mmorpg pnj perso " + com.mmorpg.entity.NpcEntity.QUEST_IDS[Integer.getInteger("mmorpg.pnj", 0)]);
         }
         if (tick == 340) { scmd(mc, "gamemode creative VisualChecks"); scmd(mc, "tp VisualChecks 0.5 200 -2.4 0 8"); }
         if (tick > 340 && tick < 440 && mc.gui.screen() != null) mc.gui.setScreen(null);
@@ -62,7 +62,7 @@ public final class DevQuestNpcShowcase {
         if (tick == 830) mc.gui.setScreen(new DevQuestNpcGallery(Integer.getInteger("mmorpg.pnj", 0)));
         if (tick == 900) DevShowcase.shot(mc, "pnj_persos_gros_plan");
         // Parole : une image tous les deux ticks, à l'instant exact de la réplique.
-        if (tick == 920) NpcTalk.speak("Sélène", 600_000);
+        if (tick == 920) NpcTalk.speak(com.mmorpg.entity.NpcEntity.QUEST_NAMES[Integer.getInteger("mmorpg.pnj", 0)], 600_000);
         if (tick >= 930 && tick < 1026 && tick % 2 == 0) {
             int n = (tick - 930) / 2;
             NpcTalk.debugTime = .2F + n / 12F;
