@@ -34,11 +34,69 @@ def rbox(m, cx, cy, z0, z1, hw, y0, y1, mat, ang, pivot=None):
     m.box(G, (cx - hw, y0, z0), (cx + hw, y1, z1), mat, (0, 0, ang), pivot or (cx, cy, 0))
 
 
-def ring(m, r, w, z0, z1, mat, n=16, cy=CY):
-    seg = 2 * r * math.tan(math.pi / n) / 2 + w * .32
+def disc(m, c, r, t0, t1, mat, axis='y', step=2.0):
+    """Disque pixelise : bandes jointives, jamais superposees (les boites tournees se recouvraient et scintillaient en jeu)."""
+    n = max(3, int(round(2 * r / step))) | 1
+    st = 2 * r / n
+    rows = []
     for i in range(n):
-        a = 360 * i / n
-        m.box(G, (-seg, cy + r - w, z0), (seg, cy + r, z1), mat, (0, 0, a), (0, cy, 0))
+        q = -r + (i + .5) * st
+        w = max(st / 2, round(math.sqrt(max(0, r * r - q * q)) / (st / 2)) * st / 2)
+        if rows and abs(rows[-1][2] - w) < 1e-6: rows[-1][1] = q + st / 2
+        else: rows.append([q - st / 2, q + st / 2, w])
+    for q0, q1, w in rows:
+        if axis == 'y': B(m, (c[0] - w, t0, c[1] + q0), (c[0] + w, t1, c[1] + q1), mat)
+        else: B(m, (c[0] - w, c[1] + q0, t0), (c[0] + w, c[1] + q1, t1), mat)
+
+
+CONTRAST = {'metal': .16, 'gold': .2, 'wood': .26, 'leather': .2, 'cloth_plain': .12, 'crystal': .26, 'glowc': .12, 'feather': .14, 'bone': .08, 'dark': .1}
+
+
+def paint(mat, P, N, seed, top):
+    """Aplats de pixels a 5 tons, sans hachures : variation douce + lumiere par face + leger degrade vertical."""
+    kind = mat[0]
+    s = (.03, .3, .3) if kind == 'wood' else (.11, .11, .11)
+    v = .65 * L.vnoise(P, s, seed) + .35 * L.vnoise(P, tuple(k * 3 for k in s), seed + 5)
+    v = np.round(np.clip((v - .2) / .6, 0, 1) * 4) / 4 - .5
+    img = L.rgb(mat[1]) * (1 + CONTRAST[kind] * v)[..., None]
+    if kind == 'glowc': return img
+    light = np.array([-.35, .8, -.6]); light /= np.linalg.norm(light)
+    lam = .5 + .5 * float(np.clip(N @ light, -1, 1))
+    return img * (.66 + .46 * lam) * (.88 + .12 * np.clip(P[..., 1] / top, 0, 1))[..., None]
+
+
+def build(m, density=1.0, size=512):
+    """Atlas : 1 pixel par unite (grain Minecraft), bord de chaque face etale de 1 px pour eviter les lisieres transparentes."""
+    top = max(b['to'][1] for b in m.boxes); rects = []
+    for b in m.boxes:
+        d = [b['to'][i] - b['from'][i] for i in range(3)]; k = 2.0 if b is m.text_box else density
+        for f, (fw, fh) in {'north': (d[0], d[1]), 'south': (d[0], d[1]), 'east': (d[2], d[1]), 'west': (d[2], d[1]), 'up': (d[0], d[2]), 'down': (d[0], d[2])}.items():
+            rects.append((b, f, max(1, round(fw * k)), max(1, round(fh * k))))
+    rects.sort(key=lambda r: -r[3])
+    while True:
+        x = y = row = 0; out = []
+        for b, f, w, h in rects:
+            if x + w + 2 > size: x, y, row = 0, y + row, 0
+            if y + h + 2 > size: out = None; break
+            out.append((b, f, x + 1, y + 1, w, h)); x += w + 2; row = max(row, h + 2)
+        if out: break
+        size *= 2
+    A = np.zeros((size, size, 4), np.uint8); A[..., 3] = 255
+    for b, f, x, y, w, h in out:
+        P, N = L.face_points(b, f, w, h)
+        img = np.clip(paint(b['mat'], P, N, m.seed, top), 0, 255).astype(np.uint8)
+        A[y - 1:y + h + 1, x - 1:x + w + 1, :3] = np.pad(img, ((1, 1), (1, 1), (0, 0)), 'edge')
+        b.setdefault('uv', {})[f] = [x, y, x + w, y + h]
+    L.ATLAS = size
+    return Image.fromarray(A, 'RGBA')
+
+
+def view(m, tex, yaw, pitch, size):
+    k = 5; big = tex.resize((tex.width * k, tex.height * k), Image.NEAREST); old = [b['uv'] for b in m.boxes]
+    for b in m.boxes: b['uv'] = {f: [v * k for v in uv] for f, uv in b['uv'].items()}
+    im = ImageOps.mirror(L.render(m, big, yaw, pitch, size))
+    for b, o in zip(m.boxes, old): b['uv'] = o
+    return im
 
 
 def plaque(m, accent):
@@ -66,25 +124,21 @@ def plaque(m, accent):
 
 def guerrier():
     m = new('deco_embleme_guerrier', 101); plaque(m, RUBY)
-    for r, z0, z1, mat in ((21, 5, 7, WOOD2), (18, 4, 7.6, ('banner_flat', '#8e1a22')),):   # bouclier rond
-        for a in (0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5):
-            k = r * math.tan(math.radians(11.25))
-            m.box(G, (-r, CY - k, z0 + a * .0008), (r, CY + k, z1 - a * .0008), mat if mat[0] != 'banner_flat' else ('cloth_plain', mat[1]), (0, 0, a), (0, CY, 0))
-    ring(m, 22.5, 3.4, 3.4, 8, GOLD)
+    disc(m, (0, CY), 20, 6.4, 8, WOOD2, 'z'); disc(m, (0, CY), 23, 4, 6.4, GOLD, 'z'); disc(m, (0, CY), 19, 3, 4, ('cloth_plain', '#a3202a'), 'z')
     for i in range(8):
         a = math.radians(i * 45 + 22.5)
-        Bc(m, math.cos(a) * 20.8, 3.2, CY + math.sin(a) * 20.8 - 1.1, CY + math.sin(a) * 20.8 + 1.1, 1.1, .9, GOLD2)
+        Bc(m, math.cos(a) * 21, 3.4, CY + math.sin(a) * 21 - 1.1, CY + math.sin(a) * 21 + 1.1, 1.1, .9, GOLD2)
     for z, s in ((-3.2, 1), (.6, -1)):                   # deux epees croisees
         ang = s * -42
         o = (0, CY - 2, z)
         def bx(hw, y0, y1, hz, mat, dx=0):
             m.box(G, (dx - hw, CY + y0, z - hz), (dx + hw, CY + y1, z + hz), mat, (0, 0, ang), o)
         bx(3.3, -14, 26, .7, STEEL)
-        bx(1.0, -14, 29, 1.25, STEEL2)                   # arete
+        bx(1.0, -14, 27, 1.25, STEEL2)                   # arete
         for q in (-1, 1):
             bx(.45, -14, 26, .4, STEEL2, q * 3.5)        # tranchants
         for i, w in enumerate((2.8, 2.2, 1.6, 1.0, .5)):
-            bx(w, 26 + i * 1.7, 27.9 + i * 1.7, .7 - i * .06, STEEL)
+            bx(w, 26 + i * 1.7, 27.7 + i * 1.7, .7, STEEL)
         bx(9, -18, -14, 1.9, GOLD)                       # garde
         for q in (-1, 1):
             bx(1.6, -17, -11, 2.2, GOLD2, q * 9.4)
@@ -101,7 +155,7 @@ def guerrier():
 
 def archer():
     m = new('deco_embleme_archer', 102); plaque(m, EMER)
-    tilt = -38
+    tilt = 142                                           # fleche vers le haut a droite, vue de face
     def R(x, y):
         a = math.radians(tilt)
         return (x * math.cos(a) - y * math.sin(a), CY + x * math.sin(a) + y * math.cos(a))
@@ -131,7 +185,7 @@ def archer():
         seg((13.2, y - .8), (13.2, y + .8), 3.6, 3.3, GOLD)
     seg((-15, 0), (32, 0), .95, .95, ('wood', '#c79a5e'), -3.2)                            # fleche
     for i, w in enumerate((3.8, 3.0, 2.2, 1.4, .6)):
-        seg((31 + i * 1.8, 0), (32.8 + i * 1.8, 0), w, .8, STEEL2 if i % 2 else STEEL, -3.2, .1)
+        seg((31 + i * 1.8, 0), (32.8 + i * 1.8, 0), w, .8, STEEL2, -3.2, 0)
     seg((29.5, 0), (31, 0), 1.7, 1.7, GOLD, -3.2)
     for s in (1, -1):
         for i in range(4):
@@ -144,26 +198,16 @@ def mage():
     m = new('deco_embleme_mage', 103); plaque(m, AMET)
     BL, BL2, PU = ('cloth_plain', '#2c46c0'), ('cloth_plain', '#22348e'), ('cloth_plain', '#5a2fb0')
     y = 43
-    def disc(cx, cz, y0, y1, r, mat, tx=0, tz=0):
-        k = r * math.tan(math.radians(11.25))
-        for i, a in enumerate((0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5)):
-            m.box(G, (cx - r, y0 + i * .012, cz - k), (cx + r, y1 - i * .012, cz + k), mat, (tx, a, tz), (cx, y0, cz))
-    disc(0, 0, y, y + 1.6, 27, BL2)                      # bord large
-    disc(0, 0, y + 1.2, y + 2.8, 25.4, BL)
-    ringy = 26.4
-    for i in range(16):                                  # lisere dore + bord releve
-        a = 360 * i / 16
-        m.box(G, (-5.6, y + .4 + .3 * math.cos(math.radians(a * 2)), -ringy - 1.2), (5.6, y + 3 + 1.1 * math.cos(math.radians(a * 2)), -ringy + .6), GOLD, (0, a, 0), (0, y, 0))
-    disc(0, 0, y + 2.6, y + 8.2, 15.6, PU)               # ruban
-    disc(0, 0, y + 2.8, y + 4, 16.1, GOLD); disc(0, 0, y + 7.2, y + 8.4, 16.1, GOLD)
+    disc(m, (0, 0), 26, y, y + .8, BL2); disc(m, (0, 0), 27.6, y + .8, y + 2.4, GOLD); disc(m, (0, 0), 26, y + 2.4, y + 3.2, BL)
+    disc(m, (0, 0), 16.4, y + 3.2, y + 4.4, GOLD); disc(m, (0, 0), 15.4, y + 4.4, y + 7.4, PU); disc(m, (0, 0), 16.4, y + 7.4, y + 8.6, GOLD)
     prof = []
     n = 15
     for i in range(n):
         t = i / (n - 1)
-        prof.append((13.8 * (1 - t) ** .92 + 1.2, 11.5 * max(0, t - .45) ** 1.6 * 3.0, y + 8 + 43 * t * (1 - .13 * t)))
+        prof.append((13.8 * (1 - t) ** .92 + 1.2, 11.5 * max(0, t - .45) ** 1.6 * 3.0, y + 8.6 + 43 * t * (1 - .13 * t)))
     for i in range(n - 1):
         r, cx, y0 = prof[i]; y1 = prof[i + 1][2]
-        disc(cx, 0, y0, y1 + .5, r, BL if i % 3 else BL2, 0, 0)
+        disc(m, (cx, 0), r, y0, y1, BL, 'y', 1.7)
     tx, ty = prof[-1][1], prof[-1][2]
     for i, (dx, dy, r) in enumerate(((3, .6, 1.9), (5.4, -1.4, 1.6), (6.6, -4, 1.3))):   # pointe retombante
         m.box(G, (tx + dx - r - .6, ty + dy - r, -r), (tx + dx + r + .6, ty + dy + r, r), BL, (0, 0, -20 - 25 * i), (tx + dx, ty + dy, 0))
@@ -196,7 +240,7 @@ def paladin():
     for i in range(n):                                   # trois couches : or, acier blanc, champ bleu
         y0, y1 = -26 + 47 * i / n, -26 + 47 * (i + 1) / n
         c = (y0 + y1) / 2; w = half(c)
-        B(m, (-w - 2.2, cy + y0 - .4, -1.5), (w + 2.2, cy + y1 + .1, 3), GOLD)
+        B(m, (-w - 2.2, cy + y0, -1.5), (w + 2.2, cy + y1, 3), GOLD)
         if c > -23: B(m, (-w + .2, cy + y0, -3), (w - .2, cy + y1, 0), WHITE)
         if -20 < c < 17.5: B(m, (-w + 3.4, cy + y0, -3.8), (w - 3.4, cy + y1, -1), BLUE)
     for x, y in ((-17.8, 19), (17.8, 19), (-18.6, 2), (18.6, 2), (-13, -18), (13, -18)):
@@ -217,8 +261,8 @@ def paladin():
                 ang = 18 + k * 13 - row * 2
                 bx, by = s * (17 + k * .5), cy + 12 - k * 1.9
                 L_ = ln * (1 - k * .075)
-                m.box(G, (bx - wd, by, z - .55 + k * .04), (bx + wd, by + L_, z + .55 + k * .04), mat, (0, 0, -s * ang), (bx, by, 0))
-                m.box(G, (bx - wd * .6, by + L_ - .2, z - .5 + k * .04), (bx + wd * .6, by + L_ + 2.2, z + .5 + k * .04), mat, (0, 0, -s * ang), (bx, by, 0))
+                m.box(G, (bx - wd, by, z - .55 + k * .14), (bx + wd, by + L_, z + .55 + k * .14), mat, (0, 0, -s * ang), (bx, by, 0))
+                m.box(G, (bx - wd * .6, by + L_ - .2, z - .5 + k * .14), (bx + wd * .6, by + L_ + 2.2, z + .5 + k * .14), mat, (0, 0, -s * ang), (bx, by, 0))
         Bc(m, s * 18.4, 1.6, cy + 5, cy + 14.6, 2.6, 3, GOLD)
     return m
 
@@ -264,14 +308,14 @@ def main():
         for b in m.boxes:                                # mise a l'echelle, base conservee au sol
             for k in ('from', 'to', 'origin'):
                 b[k] = [round(v * SCALE, 4) for v in b[k]]
-        tex, _ = m.build([], density=2.2)
+        tex = build(m)
         engrave(m, tex, fr)
         data = L.to_bbmodel(m, tex, [])
         runtime, png = L.bbmodel_to_runtime(data)
         (ROOT / 'bbmodels' / f'{key}.bbmodel').write_text(json.dumps(data, separators=(',', ':')), encoding='utf-8')
         (RES / f'bbmodels/props/{key}.json').write_text(json.dumps(runtime, separators=(',', ':')), encoding='utf-8')
         (RES / f'textures/imported/props/{key}.png').write_bytes(png)
-        ImageOps.mirror(L.render(m, tex, -20, -14, 256)).resize((64, 64), Image.LANCZOS).save(RES / f'textures/item/{key}.png')
+        view(m, tex, -20, -14, 256).resize((64, 64), Image.LANCZOS).save(RES / f'textures/item/{key}.png')
         (RES / f'models/item/{key}.json').write_text(json.dumps({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mmorpg:item/{key}'}}, indent=2), encoding='utf-8')
         (RES / f'items/{key}.json').write_text(json.dumps({'model': {'type': 'minecraft:model', 'model': f'mmorpg:item/{key}'}}, indent=2), encoding='utf-8')
         (RES / f'blockstates/{key}.json').write_text(json.dumps({'variants': {f'facing={d}': {'model': 'mmorpg:block/coffre_donjon'} for d in ('north', 'east', 'south', 'west')}}, separators=(',', ':')), encoding='utf-8')
@@ -279,10 +323,10 @@ def main():
         (ROOT / f'src/main/resources/data/mmorpg/loot_table/blocks/{key}.json').write_text(json.dumps(loot, separators=(',', ':')), encoding='utf-8')
         langs[f'block.mmorpg.{key}'] = (f'Emblème de classe : {fr}', f'Class Emblem: {en}')
         lo = np.min([b['from'] for b in m.boxes], 0); hi = np.max([b['to'] for b in m.boxes], 0)
-        print(key, len(m.boxes), 'cubes', 'densite', round(m.density, 2), 'emprise blocs', np.round((hi - lo) / 16, 1))
+        print(key, len(m.boxes), 'cubes', 'atlas', tex.width, 'emprise blocs', np.round((hi - lo) / 16, 1))
         if prev:
             prev.mkdir(parents=True, exist_ok=True)
-            ImageOps.mirror(L.render(m, tex, -20, -10, 760)).save(prev / f'{key}.png')
+            view(m, tex, -20, -10, 760).save(prev / f'{key}.png')
     D.lang_update(langs)
 
 
