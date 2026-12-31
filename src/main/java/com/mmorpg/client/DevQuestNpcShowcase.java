@@ -18,6 +18,18 @@ public final class DevQuestNpcShowcase {
                 "execute in minecraft:overworld positioned 0.5 200 0.5 run " + c));
     }
 
+    private static void cursor(Minecraft mc, double x, double y) {
+        try {
+            for (var value : new String[][]{{"xpos", Double.toString(x)}, {"ypos", Double.toString(y)}}) {
+                var f = net.minecraft.client.MouseHandler.class.getDeclaredField(value[0]);
+                f.setAccessible(true);
+                f.setDouble(mc.mouseHandler, Double.parseDouble(value[1]));
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     public static void tick(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
         tick++;
@@ -68,6 +80,19 @@ public final class DevQuestNpcShowcase {
             NpcTalk.debugTime = .2F + n / 12F;
             if (n > 0) DevShowcase.shot(mc, "pnj_persos_parle_" + String.format(java.util.Locale.ROOT, "%02d", n));
         }
-        if (tick == 1040) DevShowcase.stop(mc);
+        // Regard vers le curseur dans la conversation d'un guide (interface réduite : échelle 3).
+        if (tick == 1040) {
+            mc.options.guiScale().set(3);
+            mc.resizeGui();
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putInt("guide", 0);
+            mc.gui.setScreen(new com.mmorpg.client.screen.HubGuideScreen(data));
+        }
+        // Curseur : sur le visage, puis loin à droite.
+        if (tick > 1040 && tick < 1080) cursor(mc, 215, 300);
+        if (tick == 1078) DevShowcase.shot(mc, "pnj_persos_regard_face");
+        if (tick >= 1080 && tick < 1120) cursor(mc, 1100, 300);
+        if (tick == 1118) DevShowcase.shot(mc, "pnj_persos_regard_droite");
+        if (tick == 1130) DevShowcase.stop(mc);
     }
 }
