@@ -2355,5 +2355,9 @@
   "block.mmorpg.deco_enseigne_etable": "Sign: Horse",
   "block.mmorpg.deco_enseigne_banque": "Sign: Gold Coins",
   "block.mmorpg.deco_enseigne_poste": "Sign: Winged Letter",
-  "block.mmorpg.deco_enseigne_auberge": "Sign: Tankard"
+  "block.mmorpg.deco_enseigne_auberge": "Sign: Tankard",
+  "block.mmorpg.deco_embleme_guerrier": "Class Emblem: Warrior",
+  "block.mmorpg.deco_embleme_archer": "Class Emblem: Archer",
+  "block.mmorpg.deco_embleme_mage": "Class Emblem: Mage",
+  "block.mmorpg.deco_embleme_paladin": "Class Emblem: Paladin"
 }
