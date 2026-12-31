@@ -13,6 +13,6 @@ refait une voix. Programme fermé : les PNJ restent muets pour les nouveaux text
 La voix suit le nom du PNJ (les 20 personnages), sinon son apparence. Les fichiers sont dans `config/mmorpg/voix` du serveur.
 
 Machine différente du serveur : `voix_serveur.bat --adresse 0.0.0.0 --cle UN_MOT_DE_PASSE`, puis dans `config/mmorpg/general.json` du
-serveur : `"voiceServer": "http://IP_DE_LA_MACHINE:8765"`, `"voiceKey": "UN_MOT_DE_PASSE"`. Machine peu puissante : `--modele 0.6B`.
+serveur : `"voiceServer": "http://IP_DE_LA_MACHINE:8765"`, `"voiceKey": "UN_MOT_DE_PASSE"`.
 
 Modèle : Qwen3-TTS (Apache 2.0), gratuit, tout reste sur la machine.
