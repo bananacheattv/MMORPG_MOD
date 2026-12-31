@@ -74,7 +74,8 @@ def modele(nom=CREATION):
     import torch
     from qwen_tts import Qwen3TTSModel
     torch.set_num_threads(os.cpu_count())
-    return Qwen3TTSModel.from_pretrained(str(MODELES / nom), device_map="cpu", dtype=torch.float32 if nom == CREATION else torch.bfloat16,
+    # float32 : en bfloat16, un processeur qui ne le calcule pas lui-meme est 20 fois plus lent
+    return Qwen3TTSModel.from_pretrained(str(MODELES / nom), device_map="cpu", dtype=torch.float32,
                                          attn_implementation="sdpa")
 
 
