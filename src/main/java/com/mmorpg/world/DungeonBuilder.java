@@ -125,13 +125,14 @@ public final class DungeonBuilder {
                     "grotte_mycelienne", List.of("sporgeon", "truffard", "sporelin", "filandre", "morillon"),
                     "jardins_suspendus", List.of("topiaire", "ronceline", "libellame", "mantaflore", "fontainier"),
                     "tombeau_sables", List.of("scarabor", "sphinxet", "ushabti", "uraeus", "horakhet"),
-                    "catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier"));
+                    "catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier"),
+                    "forge_naine", List.of("enclumier", "soufflet", "rivetier", "fondeur", "runegarde"));
 
             /** Champion de chaque donjon qui a ses mobs : son plus gros. */
             static final java.util.Map<String, String> ELITE = java.util.Map.of(
                     "mine_amethyste", "picassier", "crypte_gobeline", "fossoyeur", "galion_brumes", "crabesque",
                     "grotte_mycelienne", "truffard", "jardins_suspendus", "fontainier", "tombeau_sables", "horakhet",
-                    "catacombes", "ossecolosse");
+                    "catacombes", "ossecolosse", "forge_naine", "enclumier");
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {

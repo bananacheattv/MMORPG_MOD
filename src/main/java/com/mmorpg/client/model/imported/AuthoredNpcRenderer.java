@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
 
 /** Appearance never changes the NPC's quest, shop or travel role. Existing four skin IDs remain stable. */
 public final class AuthoredNpcRenderer extends MobRenderer<NpcEntity,AuthoredNpcRenderer.State,EntityModel<? super AuthoredNpcRenderer.State>> {
-    public static final class State extends HumanoidRenderState { public int skin;public boolean sitting; }
+    public static final class State extends HumanoidRenderState { public int skin;public boolean sitting;public float talk,talkWeight; }
     private final HumanoidModel<State> legacy;
     private final ImportedModel[] authored=new ImportedModel[NpcEntity.AUTHORED_MODELS.length];
     public AuthoredNpcRenderer(EntityRendererProvider.Context context) {
@@ -21,7 +21,7 @@ public final class AuthoredNpcRenderer extends MobRenderer<NpcEntity,AuthoredNpc
     }
     @Override public boolean shouldRender(NpcEntity e,net.minecraft.client.renderer.culling.Frustum frustum,double camX,double camY,double camZ,float partial){return com.mmorpg.client.PerfClient.withinNpcDistance(e,camX,camY,camZ)&&super.shouldRender(e,frustum,camX,camY,camZ,partial);}
     @Override public State createRenderState(){return new State();}
-    @Override public void extractRenderState(NpcEntity entity,State state,float partial){super.extractRenderState(entity,state,partial);state.skin=Math.clamp(entity.skin(),0,NpcEntity.SKINS-1);state.sitting=entity.poseStyle()==1;state.isPassenger=state.sitting;faceViewer(entity,state);}
+    @Override public void extractRenderState(NpcEntity entity,State state,float partial){super.extractRenderState(entity,state,partial);state.skin=Math.clamp(entity.skin(),0,NpcEntity.SKINS-1);state.sitting=entity.poseStyle()==1;state.isPassenger=state.sitting;faceViewer(entity,state);String who=entity.displayName();state.talk=com.mmorpg.client.NpcTalk.time(who);state.talkWeight=com.mmorpg.client.NpcTalk.weight(who);}
     private static final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<float[]> FACING=new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
     /** Le PNJ se tourne (corps puis tete) vers le joueur local proche : calcul purement client, donc propre a chaque joueur. */
     private static void faceViewer(NpcEntity e,State state){

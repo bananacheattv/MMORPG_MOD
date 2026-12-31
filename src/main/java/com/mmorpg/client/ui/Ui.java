@@ -26,7 +26,7 @@ public final class Ui {
 
     public static void entityFollowsMouse(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int size, float yOffset, float mx, float my,
                                           net.minecraft.world.entity.LivingEntity e) {
-        net.minecraft.client.gui.screens.inventory.InventoryScreen.extractEntityInInventoryFollowsMouse(g, sx(x0), sx(y0), sx(x1), sx(y1), Math.round(size * renderScale), yOffset, mx, my, e);
+        net.minecraft.client.gui.screens.inventory.InventoryScreen.extractEntityInInventoryFollowsMouse(g, sx(x0), sx(y0), sx(x1), sx(y1), Math.round(size * renderScale), yOffset, mx * renderScale, my * renderScale, e);   // le curseur suit la même échelle que le cadre
     }
 
     public static void entityFollowsAngle(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int size, float yOffset, float ax, float ay,
