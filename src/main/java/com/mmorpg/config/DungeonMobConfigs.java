@@ -336,5 +336,21 @@ public final class DungeonMobConfigs {
         MobConfig tbr = mob(m, "taurebrase", "Taurebrase", 60, Role.BRUTE, 0.27);
         drop(tbr, "piece_or", 0.9, 8, 17);
         drop(tbr, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Temple Englouti (niveau 65)
+        MobConfig mrn = mob(m, "murenoir", "Murénoir", 65, Role.RAPIDE, 0.34);
+        drop(mrn, "piece_or", 0.9, 9, 18);
+        drop(mrn, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig trd = mob(m, "tritonide", "Tritonide", 65, Role.LANCEUR, 0.27);
+        drop(trd, "piece_or", 0.9, 9, 18);
+        drop(trd, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig mds = mob(m, "medusel", "Médusel", 65, Role.DISTANCE, 0.25);
+        drop(mds, "piece_or", 0.9, 9, 18);
+        drop(mds, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig ntl = mob(m, "nautilame", "Nautilame", 65, Role.BRUTE, 0.25);
+        drop(ntl, "piece_or", 0.9, 9, 18);
+        drop(ntl, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig aby = mob(m, "abyssin", "Abyssin", 65, Role.BRUTE, 0.22);
+        drop(aby, "piece_or", 0.9, 9, 18);
+        drop(aby, "pierre_amelioration", 0.12, 1, 1);
     }
 }

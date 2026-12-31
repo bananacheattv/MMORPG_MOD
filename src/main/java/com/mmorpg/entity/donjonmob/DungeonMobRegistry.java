@@ -70,6 +70,7 @@ public final class DungeonMobRegistry {
         com.mmorpg.entity.donjonmob.jade.JadeMobs.init();
         com.mmorpg.entity.donjonmob.labo.LaboMobs.init();
         com.mmorpg.entity.donjonmob.forteresse.ForteresseMobs.init();
+        com.mmorpg.entity.donjonmob.englouti.EngloutiMobs.init();
         ENTITIES.register(bus);
         SOUNDS.register(bus);
         ITEMS.register(bus);

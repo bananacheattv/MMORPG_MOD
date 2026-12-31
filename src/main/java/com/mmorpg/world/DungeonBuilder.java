@@ -130,7 +130,8 @@ public final class DungeonBuilder {
                     java.util.Map.entry("forge_naine", List.of("enclumier", "soufflet", "rivetier", "fondeur", "runegarde")),
                     java.util.Map.entry("temple_jade", List.of("lionjade", "vulpenne", "carpelong", "jademoine", "lampion")),
                     java.util.Map.entry("laboratoire_acide", List.of("homoncule", "cuvard", "alambique", "chimerat", "gelatide")),
-                    java.util.Map.entry("forteresse_infernale", List.of("diablotin", "geolier", "balistar", "cendrier", "taurebrase")));
+                    java.util.Map.entry("forteresse_infernale", List.of("diablotin", "geolier", "balistar", "cendrier", "taurebrase")),
+                    java.util.Map.entry("temple_englouti", List.of("murenoir", "tritonide", "medusel", "nautilame", "abyssin")));
 
             /** Champion de chaque donjon qui a ses mobs : son plus gros. */
             static final java.util.Map<String, String> ELITE = java.util.Map.ofEntries(
@@ -138,7 +139,8 @@ public final class DungeonBuilder {
                     java.util.Map.entry("grotte_mycelienne", "truffard"), java.util.Map.entry("jardins_suspendus", "fontainier"), java.util.Map.entry("tombeau_sables", "horakhet"),
                     java.util.Map.entry("catacombes", "ossecolosse"), java.util.Map.entry("forge_naine", "enclumier"), java.util.Map.entry("manoir_hante", "heaumevide"),
                     java.util.Map.entry("temple_jade", "lionjade"), java.util.Map.entry("laboratoire_acide", "cuvard"),
-                    java.util.Map.entry("forteresse_infernale", "taurebrase"));
+                    java.util.Map.entry("forteresse_infernale", "taurebrase"),
+                    java.util.Map.entry("temple_englouti", "abyssin"));
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {

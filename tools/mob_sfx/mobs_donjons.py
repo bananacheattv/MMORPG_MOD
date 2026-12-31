@@ -2962,6 +2962,90 @@ def taurebrase(rng):
 
 
 
+# ------------------------------------------------------------------------------------------------ Temple Englouti
+
+def murenoir(rng):
+    m = 'murenoir'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, lslime(442772, 0.0, 0.3, -2.0 + k), 0), (0.0, wetstep(k, -3.0), -5)), 'pas')
+    write(m, 'siffle1', space(lsteam(881270, 0.1, 0.8, -1.0), 'cave', -8), 'voix')
+    write(m, 'siffle2', space(lsteam(398077, 0.3, 0.7, 1.0), 'cave', -8), 'voix')
+    write(m, 'morsure', layer((0, lbeast(108927, 0.2, 0.35, -1.0), -4), (0.02, snap(0, -3.0), 0), (0.03, splash(3, 0.4, 2.0), -7)), 'attaque')
+    write(m, 'ruee', layer((0, splash(0, 1.0, -1.0), 0), (0.0, lwhoosh(-3.0, 0.5), -5), (0.05, lbeast(108927, 0.7, 0.5, -1.0), -6)), 'attaque')
+    write(m, 'decharge', space(layer((0, dj.flame(), -8), (0.0, lacid(1.1, 7.0), 0), (0.0, dj.taiko(0, -3.0, 0.9), -3)), 'cave', -8), 'impact')
+    write(m, 'cri1', lbeast(108927, 0.2, 0.5, -1.5), 'voix')
+    write(m, 'cri2', lbeast(620083, 0.2, 0.45, 1.5), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(108927, 0.7, 1.2, -1.5), 0), (0.5, jflop(), -2), (1.1, splash(1, 0.9, -2.0), -5)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(gurgle(0, 1.3, -1.0), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(bubbling(0, 1.0, -1.0), 'cave', -6), 'ambiance')
+
+
+def tritonide(rng):
+    m = 'tritonide'
+    for k in range(3):
+        write(m, f'pas{k + 1}', wetstep(k, -2.0), 'pas')
+    write(m, 'gronde1', space(layer((0, lbeast(345734, 0.1, 0.9, 1.0), 0), (0.0, gurgle(1, 0.9, 0.0), -6)), 'cave', -9), 'voix')
+    write(m, 'gronde2', space(layer((0, lbeast(435149, 0.3, 0.9, 1.0), 0), (0.0, gurgle(2, 0.9, 0.0), -6)), 'cave', -9), 'voix')
+    write(m, 'estoc', layer((0, lwhoosh(2.0, 0.35), 0), (0.08, lmetal(734264, 1.0, 0.3), -7)), 'attaque')
+    write(m, 'harpon', layer((0, splash(3, 0.6, 1.0), 0), (0.0, lwhoosh(0.0, 0.5), -3)), 'attaque')
+    write(m, 'maree', space(layer((0, surf(6.4, 1.6, -1.0), 0), (0.0, splash(0, 1.1, -3.0), -3), (0.0, dj.taiko(0, -4.0, 1.0), -5)), 'cave', -8), 'impact')
+    write(m, 'eclat', space(splash(4, 0.8, 0.0), 'cave', -9), 'impact')
+    write(m, 'cri1', lbeast(345734, 0.3, 0.6, 1.5), 'voix')
+    write(m, 'cri2', lbeast(620083, 0.2, 0.55, -1.0), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(435149, 0.2, 1.8, 0.5), 0), (0.3, gurgle(3, 1.2, -2.0), -5), (1.1, splash(1, 0.9, -3.0), -4), (1.15, lmetal(402384, -2.0, 0.8), -8)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(gurgle(1, 1.4, -2.0), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(lp(lbeast(345734, 0.0, 1.5, 0.0), 1800), 'cave', -5), 'ambiance')
+
+
+def medusel(rng):
+    m = 'medusel'
+    write(m, 'pas', drip(0, 0.4, 0.0), 'pas')
+    write(m, 'chant1', space(dj.om(1.3, 1.5, 1.0), 'cave', -5), 'voix')
+    write(m, 'chant2', space(dj.om(1.3, 0.5, 1.0), 'cave', -5), 'voix')
+    write(m, 'fouet', layer((0, dj.whip(-2.0, 0.4), 0), (0.05, lslime(442772, 0.0, 0.3, 3.0), -5)), 'attaque')
+    write(m, 'bulles', layer((0, bubbling(1, 1.0, 2.0), 0), (0.0, lwhoosh(3.0, 0.4), -8)), 'attaque')
+    write(m, 'eclat', pop(0, 0.0), 'impact')
+    write(m, 'foudre', space(layer((0, dj.stone_crack(0, 4.0, 0.7), 0), (0.0, lacid(1.0, 9.0), -3), (0.0, dj.taiko(0, -5.0, 1.3), -2)), 'cave', -7), 'impact')
+    write(m, 'cri1', layer((0, lslime(442772, 0.0, 0.45, 4.0), 0), (0.0, dj.om(0.6, 3.0, 0.5), -6)), 'voix')
+    write(m, 'cri2', layer((0, lsplat(495118, 3.0, 0.4), 0), (0.0, dj.om(0.6, 4.0, 0.5), -6)), 'voix')
+    write(m, 'mort', space(layer((0, dj.om(1.8, -1.5, 1.0), 0), (0.4, lslime(442772, 0.0, 0.9, -5.0), -3), (1.1, lsplat(495118, -4.0, 1.0), -3), (1.2, bubbling(2, 0.9, -2.0), -7)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(bubbling(0, 1.4, 1.0), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lp(dj.om(1.8, 1.0, 0.6), 2500), 'cave', -5), 'ambiance')
+
+
+def nautilame(rng):
+    m = 'nautilame'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, crab_legs(k, -4.0), 0), (0.0, wetstep(k, -5.0), -8)), 'pas')
+    write(m, 'claque1', layer((0, snap(0, -4.0), 0), (0.12, snap(1, -5.0), -4)), 'voix')
+    write(m, 'claque2', layer((0, snap(1, -3.0), 0), (0.1, shell_crack(0, 0.35, -2.0), -8)), 'voix')
+    write(m, 'lames', layer((0, lwhoosh(1.0, 0.3), 0), (0.05, lmetal(734264, 4.0, 0.3), -5)), 'attaque')
+    write(m, 'roulade', space(layer((0, barrel_smash(0.9, -2.0), -6), (0.0, dj.taiko(0, -3.0, 0.5), -2), (0.2, dj.taiko(0, -2.0, 0.5), -3), (0.4, dj.taiko(0, -3.0, 0.5), -3), (0.0, lmetal(429235, -7.0, 0.9), -6)), 'cave', -8), 'attaque')
+    write(m, 'encre', layer((0, splash(2, 1.0, -4.0), 0), (0.0, lsteam(398077, 0.2, 0.9, -5.0), -5), (0.1, bubbling(1, 0.8, -3.0), -6)), 'attaque')
+    write(m, 'cri1', shell_crack(1, 0.5, -3.0), 'voix')
+    write(m, 'cri2', layer((0, snap(0, -6.0), 0), (0.0, lbeast(620083, 0.2, 0.45, -2.0), -6)), 'voix')
+    write(m, 'mort', space(layer((0, shell_crack(0, 0.8, -5.0), 0), (0.5, barrel_smash(1.0, -3.0), -3), (1.1, shell_crack(1, 0.8, -6.0), -3), (1.2, splash(1, 0.9, -2.0), -7)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(lp(dj.om(1.8, -1.5, 0.6), 1500), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, crab_legs(1, -6.0), 0), (0.4, crab_legs(2, -7.0), -3), (0.7, drip(1, 0.6, -2.0), -4)), 'cave', -6), 'ambiance')
+
+
+def abyssin(rng):
+    m = 'abyssin'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, dj.taiko(0, -5.0 + k, 0.4), 0), (0.0, wetstep(k, -7.0), -4)), 'pas')
+    write(m, 'gronde1', space(layer((0, lbeast(435149, 0.3, 1.4, -1.5), 0), (0.0, gurgle(1, 1.2, -4.0), -7)), 'cave', -8), 'voix')
+    write(m, 'gronde2', space(layer((0, lbeast(345734, 0.1, 1.4, -1.5), 0), (0.0, gurgle(2, 1.2, -4.0), -7)), 'cave', -8), 'voix')
+    write(m, 'gueule', space(layer((0, dj.taiko(0, -4.0, 1.0), 0), (0.0, snap(0, -9.0), -2), (0.02, splash(0, 0.9, -3.0), -5)), 'cave', -8), 'impact')
+    write(m, 'leurre', space(layer((0, dj.om(1.0, 2.0, 1.0), -3), (0.0, dj.flame(), -5), (0.0, lmetal(734264, 6.0, 0.6), -4)), 'cave', -6), 'impact')
+    write(m, 'aspire', space(layer((0, surf(6.4, 2.0, -5.0), 0), (0.0, lsteam(398077, 0.2, 1.8, -8.0), -4), (0.2, gurgle(3, 1.6, -5.0), -5)), 'cave', -9), 'attaque')
+    write(m, 'recrache', space(layer((0, splash(0, 1.2, -4.0), 0), (0.0, lbeast(435149, 0.2, 1.2, -1.5), -4), (0.0, dj.taiko(0, -6.0, 1.2), -3)), 'cave', -8), 'impact')
+    write(m, 'cri1', lbeast(620083, 0.2, 0.7, -1.5), 'voix')
+    write(m, 'cri2', lbeast(345734, 0.3, 0.7, -1.5), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(435149, 0.2, 2.4, -1.5), 0), (0.8, gurgle(0, 1.6, -5.0), -5), (1.4, dj.taiko(0, -7.0, 1.4), -2), (1.45, splash(1, 1.1, -4.0), -5)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lp(lbeast(345734, 0.0, 1.8, -1.5), 1200), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(lp(gurgle(1, 1.8, -6.0), 2000), 'cave', -5), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -2974,4 +3058,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'valseur': valseur, 'lustrelle': lustrelle, 'majordome': majordome, 'cadrevif': cadrevif, 'heaumevide': heaumevide,
         'lionjade': lionjade, 'vulpenne': vulpenne, 'carpelong': carpelong, 'jademoine': jademoine, 'lampion': lampion,
         'homoncule': homoncule, 'cuvard': cuvard, 'alambique': alambique, 'chimerat': chimerat, 'gelatide': gelatide,
-        'diablotin': diablotin, 'geolier': geolier, 'balistar': balistar, 'cendrier': cendrier, 'taurebrase': taurebrase}
+        'diablotin': diablotin, 'geolier': geolier, 'balistar': balistar, 'cendrier': cendrier, 'taurebrase': taurebrase,
+        'murenoir': murenoir, 'tritonide': tritonide, 'medusel': medusel, 'nautilame': nautilame, 'abyssin': abyssin}
