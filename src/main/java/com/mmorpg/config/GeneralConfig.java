@@ -44,6 +44,10 @@ public class GeneralConfig {
     public boolean hubTrialZone = true;
     /** Hub d'entree : pas de casse ni de pose de blocs, pas de PvP et pas de monstres hostiles dans son volume. */
     public boolean hubProtection = true;
+    /** Voix automatique des textes ecrits en jeu : adresse du programme de voix (tools/voix/voix_serveur) ; vide = desactivee. */
+    public String voiceServer = "http://127.0.0.1:8765";
+    /** Cle du programme de voix, seulement s'il tourne sur une autre machine (--cle). */
+    public String voiceKey = "";
     /** Ouvre automatiquement l'ecran de choix de classe a la premiere connexion. */
     public boolean openClassSelectionOnJoin = true;
 }

@@ -83,6 +83,22 @@ public final class RpgCommands {
 
         d.register(Commands.literal("mmorpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("voix").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(c -> {
+                            var src = c.getSource();
+                            java.util.concurrent.CompletableFuture.supplyAsync(com.mmorpg.voice.AutoVoice::status)
+                                    .thenAccept(t -> src.getServer().execute(() -> src.sendSuccess(() -> ok(t), false)));
+                            return 1;
+                        })
+                        .then(Commands.literal("refaire").then(Commands.argument("pnj", StringArgumentType.greedyString())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(com.mmorpg.voice.AutoVoice.speakers(c.getSource().getServer()), b))
+                                .executes(c -> {
+                                    var author = c.getSource().getPlayer();
+                                    int n = com.mmorpg.voice.AutoVoice.redo(c.getSource().getServer(), StringArgumentType.getString(c, "pnj"), author == null ? null : author.getUUID());
+                                    if (n == 0) c.getSource().sendFailure(Component.literal("Aucun texte écrit pour ce PNJ (ou voix déjà en préparation)."));
+                                    else c.getSource().sendSuccess(() -> ok(n + " voix à refaire."), false);
+                                    return n;
+                                }))))
                 .then(Commands.literal("editeurquetes").executes(c -> {QuestEditor.open(c.getSource().getPlayerOrException());return 1;}))
                 .then(Commands.literal("donjonsetup")
                         .then(Commands.literal("menu").executes(c -> {com.mmorpg.dungeon.DungeonSetup.openMenu(c.getSource().getPlayerOrException());return 1;}))

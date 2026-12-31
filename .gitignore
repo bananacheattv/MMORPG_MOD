@@ -47,3 +47,5 @@ __pycache__/
 tools/_sfx_cache/
 docs/screens/**/*.png
 tools/aeloria_worlds/.cache_moxel/
+tools/voix/env/
+tools/voix/modeles/

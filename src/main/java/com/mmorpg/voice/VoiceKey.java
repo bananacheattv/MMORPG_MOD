@@ -40,6 +40,11 @@ public final class VoiceKey {
         return hash(spoken(text));
     }
 
+    /** Empreinte d'un texte ecrit en jeu : la voix et tous les paragraphes. */
+    public static String full(String voice, String text) {
+        return hash("jeu|" + voice + "|" + SPACES.matcher(COLOR.matcher(text).replaceAll("").replace('’', '\'')).replaceAll(" ").strip());
+    }
+
     /** Empreintes a essayer : le texte exact, puis le meme texte sans le contenu des guillemets (« nom de quete »). */
     public static List<String> candidates(String text) {
         String s = spoken(text), masked = QUOTED.matcher(s).replaceAll("«»");
