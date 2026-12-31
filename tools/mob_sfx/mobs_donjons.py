@@ -3148,6 +3148,97 @@ def astrolabe(rng):
     write(m, 'ambiance2', space(bk('shimmer', 844398, 0.0, 1.8, -4.0), 'cave', -5), 'ambiance')
 
 
+def ck(grp, sid, t=0.0, d=0.6, st=0.0):
+    return T('mdj_colisee_' + grp, sid, t, d, st, 0.003, 0.12)                # prises du Colisee
+
+
+def two(a, b, at=0.0, gain=-5):
+    return layer((0, a, 0), (at, b, gain))
+
+
+def voix_colisee(m, a, b, mort, amb1, amb2):
+    write(m, 'voix1', space(a, 'cave', -9), 'voix')
+    write(m, 'voix2', space(b, 'cave', -9), 'voix')
+    write(m, 'mort', space(mort, 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(amb1, 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(amb2, 'cave', -6), 'ambiance')
+
+
+def retiaire(rng):
+    m = 'retiaire'
+    for k, s in enumerate(('464699', '693590', '854621')):
+        write(m, f'pas{k + 1}', ck('sand', int(s), 0.0, 0.3, 0.0), 'pas')
+    write(m, 'estoc', two(ck('whoosh', 683101, 0.0, 0.4, 2.0), ck('sword', 441666, 0.0, 0.5, -2.0), 0.08), 'attaque')
+    write(m, 'filet', two(ck('whoosh', 877978, 0.0, 0.9, -3.0), ck('chain', 593458, 0.0, 0.8, 2.0), 0.1, -7), 'attaque')
+    write(m, 'moulinet', two(ck('whoosh', 886840, 0.0, 0.8, -3.0), ck('sword', 625658, 0.0, 0.6, -3.0), 0.15), 'attaque')
+    write(m, 'eclat', two(ck('chain', 874471, 0.0, 0.8, 0.0), ck('thud', 447922, 0.0, 0.5, 2.0), 0.0), 'impact')
+    write(m, 'cri1', ck('yell', 187359, 0.0, 0.8, -1.0), 'voix')
+    write(m, 'cri2', ck('yell', 800874, 0.0, 0.8, 0.0), 'voix')
+    voix_colisee(m, ck('grunt', 670857, 0.0, 0.8, -1.0), ck('yell', 800875, 0.0, 0.7, -3.0),
+                 two(ck('death', 243382, 0.0, 1.6, -1.0), ck('thud', 502553, 0.0, 0.8, -2.0), 0.9, -3),
+                 ck('chain', 536737, 0.0, 1.5, -3.0), ck('chain', 829013, 0.0, 1.5, -2.0))
+
+
+def myrmillon(rng):
+    m = 'myrmillon'
+    for k in range(3):
+        write(m, f'pas{k + 1}', two(ck('thud', 673424, 0.0, 0.35, -3.0 - k), ck('armor', 616492, 0.1 + 0.4 * k, 0.35, -2.0), 0.02, -6), 'pas')
+    write(m, 'taille', two(ck('whoosh', 886840, 0.0, 0.5, -1.0), ck('sword', 574820, 0.0, 0.6, -4.0), 0.08), 'attaque')
+    write(m, 'ruee', two(ck('armor', 616492, 0.0, 1.0, -4.0), ck('whoosh', 877978, 0.0, 1.0, -5.0), 0.0, -3), 'attaque')
+    write(m, 'fracas', space(layer((0, ck('slam', 703248, 0.0, 1.2, -5.0), 0), (0.0, dj.taiko(0, -5.0, 1.2), -2), (0.03, ck('shield', 337875, 0.0, 1.0, -4.0), -4)), 'cave', -8), 'impact')
+    write(m, 'eclat', ck('shield', 636103, 0.0, 0.7, -1.0), 'impact')
+    write(m, 'cri1', ck('yell', 800876, 0.0, 0.7, -4.0), 'voix')
+    write(m, 'cri2', two(ck('shield', 370203, 0.0, 0.5, -3.0), ck('yell', 187359, 0.0, 0.6, -5.0), 0.02, -2), 'voix')
+    voix_colisee(m, ck('grunt', 670857, 0.0, 0.9, -5.0), ck('yell', 800874, 0.0, 0.8, -6.0),
+                 layer((0, ck('death', 396801, 0.0, 1.6, -5.0), 0), (0.9, ck('slam', 850040, 0.0, 0.9, -5.0), -3), (1.2, ck('shield', 653750, 0.0, 1.0, -6.0), -5)),
+                 ck('armor', 616492, 0.0, 1.4, -6.0), ck('chain', 873305, 0.0, 1.5, -7.0))
+
+
+def fauvarene(rng):
+    m = 'fauvarene'
+    for k, s in enumerate((464699, 693590, 854621)):
+        write(m, f'pas{k + 1}', lp(ck('sand', s, 0.0, 0.25, -5.0), 2500), 'pas')
+    write(m, 'griffes', two(ck('whoosh', 683101, 0.0, 0.4, -1.0), ck('growl', 63668, 0.0, 0.6, 1.0), 0.0, -4), 'attaque')
+    write(m, 'bond', two(ck('growl', 536761, 0.0, 0.8, 0.0), ck('whoosh', 877978, 0.0, 0.8, -3.0), 0.1, -5), 'attaque')
+    write(m, 'rugissement', space(ck('lion', 757589, 0.0, 2.2, -1.0), 'cave', -6), 'impact')
+    write(m, 'eclat', two(ck('thud', 504626, 0.0, 0.7, -3.0), ck('sand', 693590, 0.0, 0.5, -4.0), 0.02), 'impact')
+    write(m, 'cri1', ck('growl', 699928, 0.0, 0.7, 3.0), 'voix')
+    write(m, 'cri2', ck('growl', 270383, 0.0, 0.7, 2.0), 'voix')
+    voix_colisee(m, ck('growl', 676477, 0.0, 1.2, -1.0), ck('growl', 516829, 0.0, 1.2, -2.0),
+                 two(ck('lion', 567803, 0.0, 1.8, -4.0), ck('thud', 346695, 0.0, 0.8, -4.0), 1.1, -4),
+                 lp(ck('lion', 420466, 0.0, 1.8, -3.0), 1800), lp(ck('growl', 63668, 0.0, 1.8, -5.0), 1500))
+
+
+def sagittaure(rng):
+    m = 'sagittaure'
+    for k in range(3):
+        write(m, f'pas{k + 1}', two(ck('thud', 673424, 0.0, 0.2, 5.0 + k), ck('sand', 854621, 0.0, 0.25, -2.0), 0.02, -6), 'pas')
+    write(m, 'fleche', two(ck('bow', 443817, 0.0, 0.7, 0.0), ck('whoosh', 683101, 0.0, 0.4, 4.0), 0.08, -8), 'attaque')
+    write(m, 'pluie', layer((0, ck('bow', 443818, 0.0, 0.7, -2.0), 0), (0.12, ck('bow', 410751, 0.0, 0.7, 0.0), -2), (0.24, ck('bow', 474121, 0.0, 0.7, -1.0), -3), (0.35, ck('whoosh', 877978, 0.0, 0.9, 5.0), -7)), 'attaque')
+    write(m, 'ruade', two(ck('slam', 693581, 0.0, 0.7, -2.0), ck('neigh', 521246, 0.0, 0.8, 0.0), 0.0, -4), 'impact')
+    write(m, 'eclat', ck('arrow', 464839, 0.0, 0.5, 0.0), 'impact')
+    write(m, 'cri1', ck('neigh', 269571, 0.0, 0.8, -1.0), 'voix')
+    write(m, 'cri2', ck('neigh', 448090, 0.0, 0.8, -2.0), 'voix')
+    voix_colisee(m, ck('snort', 397236, 0.0, 0.9, -2.0), ck('snort', 475483, 0.0, 0.9, -3.0),
+                 two(ck('neigh', 826753, 0.0, 1.8, -4.0), ck('thud', 447922, 0.0, 0.9, -5.0), 1.2, -3),
+                 ck('snort', 529463, 0.0, 1.4, -2.0), lp(ck('neigh', 868304, 0.0, 1.6, -2.0), 2000))
+
+
+def aquilin(rng):
+    m = 'aquilin'
+    for k, s in enumerate((244982, 330967, 409647)):
+        write(m, f'pas{k + 1}', ck('wing', s, 0.0, 0.45, -3.0), 'pas')
+    write(m, 'serres', two(ck('eagle', 697363, 0.0, 0.9, 0.0), ck('whoosh', 886840, 0.0, 0.8, 0.0), 0.1, -4), 'attaque')
+    write(m, 'plumes', two(ck('wing', 414671, 0.0, 0.8, -1.0), ck('arrow', 205938, 0.0, 0.5, 3.0), 0.15, -7), 'attaque')
+    write(m, 'tempete', space(layer((0, ck('wind', 379471, 0.0, 2.2, -2.0), 0), (0.0, ck('wing', 561009, 0.0, 1.0, -5.0), -4), (0.5, ck('wing', 619091, 0.0, 1.0, -5.0), -4)), 'cave', -8), 'impact')
+    write(m, 'eclat', ck('arrow', 259563, 0.0, 0.35, 5.0), 'impact')
+    write(m, 'cri1', ck('eagle', 697363, 0.0, 0.6, 3.0), 'voix')
+    write(m, 'cri2', ck('eagle', 697363, 0.2, 0.6, 1.0), 'voix')
+    voix_colisee(m, ck('eagle', 697363, 0.0, 1.2, -1.0), ck('eagle', 697363, 0.0, 1.0, -3.0),
+                 two(ck('eagle', 697363, 0.0, 1.6, -6.0), ck('thud', 502553, 0.0, 0.8, 0.0), 1.0, -4),
+                 lp(ck('eagle', 697363, 0.0, 1.5, 0.0), 2500), ck('wind', 688085, 0.0, 1.8, 0.0))
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -3162,4 +3253,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'homoncule': homoncule, 'cuvard': cuvard, 'alambique': alambique, 'chimerat': chimerat, 'gelatide': gelatide,
         'diablotin': diablotin, 'geolier': geolier, 'balistar': balistar, 'cendrier': cendrier, 'taurebrase': taurebrase,
         'murenoir': murenoir, 'tritonide': tritonide, 'medusel': medusel, 'nautilame': nautilame, 'abyssin': abyssin,
-        'grimoirin': grimoirin, 'encrelin': encrelin, 'relieur': relieur, 'plumacier': plumacier, 'astrolabe': astrolabe}
+        'grimoirin': grimoirin, 'encrelin': encrelin, 'relieur': relieur, 'plumacier': plumacier, 'astrolabe': astrolabe,
+        'retiaire': retiaire, 'myrmillon': myrmillon, 'fauvarene': fauvarene, 'sagittaure': sagittaure, 'aquilin': aquilin}

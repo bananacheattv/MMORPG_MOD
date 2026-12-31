@@ -368,5 +368,21 @@ public final class DungeonMobConfigs {
         MobConfig bm4 = mob(m, "astrolabe", "Astrolabe", 70, Role.DISTANCE, 0.23);
         drop(bm4, "piece_or", 0.9, 10, 20);
         drop(bm4, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Colisee des Champions (niveau 75)
+        MobConfig cm0 = mob(m, "retiaire", "Rétiaire", 75, Role.LANCEUR, 0.29);
+        drop(cm0, "piece_or", 0.9, 11, 22);
+        drop(cm0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cm1 = mob(m, "myrmillon", "Myrmillon", 75, Role.BRUTE, 0.22);
+        drop(cm1, "piece_or", 0.9, 11, 22);
+        drop(cm1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cm2 = mob(m, "fauvarene", "Fauvarène", 75, Role.RAPIDE, 0.33);
+        drop(cm2, "piece_or", 0.9, 11, 22);
+        drop(cm2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cm3 = mob(m, "sagittaure", "Sagittaure", 75, Role.DISTANCE, 0.3);
+        drop(cm3, "piece_or", 0.9, 11, 22);
+        drop(cm3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cm4 = mob(m, "aquilin", "Aquilin", 75, Role.DISTANCE, 0.25);
+        drop(cm4, "piece_or", 0.9, 11, 22);
+        drop(cm4, "pierre_amelioration", 0.12, 1, 1);
     }
 }
