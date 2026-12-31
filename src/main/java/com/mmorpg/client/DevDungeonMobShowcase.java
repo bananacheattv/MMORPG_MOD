@@ -75,6 +75,7 @@ public final class DevDungeonMobShowcase {
             });
         }
         if (tick == 12 && mc.gui.screen() instanceof com.mmorpg.client.screen.CharacterSelectScreen) mc.gui.setScreen(null);
+        if (tick <= START && mc.gui.screen() instanceof com.mmorpg.client.screen.ClassSelectScreen) mc.gui.setScreen(null);
         mc.gui.toastManager().clear();
         if (tick >= 20 && tick <= 800 && tick % 10 == 0) com.mmorpg.client.cinematic.CinematicClient.skip();
         String dim = tick > 600 ? mc.level.dimension().identifier().toString() : "";

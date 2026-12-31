@@ -341,6 +341,11 @@ QUERIES = {
     # Catacombes : Chantre, Gargouillard, Flagellant, Ossecolosse, Encensier
     'mdj_cata_choir': ('ghost choir', 6, 20), 'mdj_cata_gregorian': ('gregorian chant', 5, 30), 'mdj_cata_aah': ('choir aah', 6, 15),
     'mdj_cata_soprano': ('soprano singing', 5, 15), 'mdj_cata_page': ('page turn', 6, 3), 'mdj_cata_book': ('book slam shut', 5, 3),
+    # Manoir des Soupirs
+    'mdj_manoir_waltz': ('music box waltz', 4, 30), 'mdj_manoir_handbell': ('hand bell ring', 4, 10), 'mdj_manoir_crystal': ('chandelier crystal tinkle', 5, 10),
+    'mdj_manoir_cloth': ('dress fabric rustle', 4, 8), 'mdj_manoir_armor': ('plate armor movement', 5, 8), 'mdj_manoir_sword': ('sword swing metal', 4, 5),
+    'mdj_manoir_wood': ('old wood creak', 5, 8), 'mdj_manoir_paint': ('wet paint splat', 4, 5), 'mdj_manoir_tray': ('metal tray drop', 4, 6),
+    'mdj_manoir_sigh': ('ghost sigh', 5, 6), 'mdj_manoir_cough': ('old man cough clear throat', 4, 5), 'mdj_manoir_heels': ('dress shoes footstep wood', 4, 10),
     'mdj_cata_wail': ('ghost wail', 6, 8), 'mdj_cata_whisper': ('ghost whisper', 5, 8), 'mdj_cata_bell': ('church bell', 5, 15),
     'mdj_cata_stone_grind': ('stone grinding', 6, 6), 'mdj_cata_stone_wings': ('wings flapping', 5, 4), 'mdj_cata_gargoyle': ('monster growl', 6, 6),
     'mdj_cata_chains': ('chains rattle', 6, 6), 'mdj_cata_whip': ('whip crack', 6, 3), 'mdj_cata_bones': ('bones rattle', 6, 5),

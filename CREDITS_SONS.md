@@ -164,6 +164,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Shovel.wav » par abstraktgeneriert : https://freesound.org/people/abstraktgeneriert/sounds/213005/
 - « Drop Coin.wav » par abstraktgeneriert : https://freesound.org/people/abstraktgeneriert/sounds/233410/
 - « Pickaxe #2.wav » par abstraktgeneriert : https://freesound.org/people/abstraktgeneriert/sounds/233630/
+- « simple ding.mp3 » par achinverma : https://freesound.org/people/achinverma/sounds/332518/
 - « Rocks.wav » par adamgryu : https://freesound.org/people/adamgryu/sounds/336023/
 - « sagrada familia cathedral mass gloria.wav » par addiofbaddi : https://freesound.org/people/addiofbaddi/sounds/241686/
 - « sagrada familia cathedral mass gloria.wav » par addiofbaddi : https://freesound.org/people/addiofbaddi/sounds/241686/
@@ -337,6 +338,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Hippopotamus Sounds » par cmp1 : https://freesound.org/people/cmp1/sounds/759858/
 - « Hippopotamus Sounds » par cmp1 : https://freesound.org/people/cmp1/sounds/759858/
 - « Hippopotamus Sounds » par cmp1 : https://freesound.org/people/cmp1/sounds/759858/
+- « Hit Swing Sword Small 3 » par CogFireStudios : https://freesound.org/people/CogFireStudios/sounds/547041/
 - « Woman Scream » par ColtoBene : https://freesound.org/people/ColtoBene/sounds/670315/
 - « Pezuñas, un movimiento (f) » par compoargentino : https://freesound.org/people/compoargentino/sounds/708542/
 - « sh sound effect (voice shh) » par connerdrake98 : https://freesound.org/people/connerdrake98/sounds/701175/
@@ -564,6 +566,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Monster rumble.wav » par hgsbsn : https://freesound.org/people/hgsbsn/sounds/431527/
 - « 49-Suspiro.wav » par HidroLion : https://freesound.org/people/HidroLion/sounds/491813/
 - « fire-whoosh.wav » par hnhnh : https://freesound.org/people/hnhnh/sounds/244926/
+- « Ghost Kid sigh, less verb » par HorrorAudio : https://freesound.org/people/HorrorAudio/sounds/507451/
 - « Closing Thump » par HOrvi64 : https://freesound.org/people/HOrvi64/sounds/832267/
 - « Coin dropped on table 5 » par HoseNoseSounds : https://freesound.org/people/HoseNoseSounds/sounds/510735/
 - « Whoosh.wav » par huw2k8 : https://freesound.org/people/huw2k8/sounds/459941/
@@ -648,6 +651,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Whoosh away » par jriches1 : https://freesound.org/people/jriches1/sounds/817959/
 - « sizzling peppers.m4a » par jtassoni : https://freesound.org/people/jtassoni/sounds/563213/
 - « sound 15.wav » par juanjose1407 : https://freesound.org/people/juanjose1407/sounds/559380/
+- « Weapon, Sword, Metal sword, Swing, fast, impact » par julianmateo_ : https://freesound.org/people/julianmateo_/sounds/522701/
 - « Fireball, Woosh, Pass, fast » par julianmateo_ : https://freesound.org/people/julianmateo_/sounds/522705/
 - « JM_IMPACT_01a - Snow on cement.wav » par Julien_Matthey : https://freesound.org/people/Julien_Matthey/sounds/167076/
 - « JM_FX_Fireball 02.wav » par Julien_Matthey : https://freesound.org/people/Julien_Matthey/sounds/346917/
@@ -675,6 +679,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Sandy Footsteps on Gravel.mp3 » par kmmediafactory : https://freesound.org/people/kmmediafactory/sounds/580286/
 - « gurgle then slurp.wav » par Kneedless : https://freesound.org/people/Kneedless/sounds/167454/
 - « bones.mp3 » par Kneeling : https://freesound.org/people/Kneeling/sounds/473526/
+- « creak3.ogg » par Kneeling : https://freesound.org/people/Kneeling/sounds/642953/
 - « spark2.ogg » par Kneeling : https://freesound.org/people/Kneeling/sounds/643861/
 - « Bush Cut.wav » par Kreastricon62 : https://freesound.org/people/Kreastricon62/sounds/327894/
 - « Shell breaking » par Kreul0 : https://freesound.org/people/Kreul0/sounds/878762/
@@ -782,6 +787,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Boiling Pot of Water » par monsterthing : https://freesound.org/people/monsterthing/sounds/456382/
 - « Woman Exasperated Sigh, Breathe Out » par monsterthing : https://freesound.org/people/monsterthing/sounds/663651/
 - « The Rustle of a Bush » par Montacue : https://freesound.org/people/Montacue/sounds/178615/
+- « WoodType_1_Footstep_MensDressShoe_.wav » par monte32 : https://freesound.org/people/monte32/sounds/405115/
 - « Crunchy cookie eating.wav » par Morgan169 : https://freesound.org/people/Morgan169/sounds/362024/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
 - « Distant Explosion » par Mr_KeybOred : https://freesound.org/people/Mr_KeybOred/sounds/372086/
@@ -1056,6 +1062,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « FUSE.wav » par Seidolon : https://freesound.org/people/Seidolon/sounds/372186/
 - « squeak.wav » par semccab : https://freesound.org/people/semccab/sounds/154381/
 - « BubblePopping » par Sess8it : https://freesound.org/people/Sess8it/sounds/762781/
+- « wood creaks » par seth-m : https://freesound.org/people/seth-m/sounds/269722/
 - « crows (in cherry tree) » par Setuniman : https://freesound.org/people/Setuniman/sounds/528871/
 - « Ratchet (ratchet1.wav) » par sgossner : https://freesound.org/people/sgossner/sounds/375708/
 - « Fast Paper Rip » par sgrowe : https://freesound.org/people/sgrowe/sounds/342541/
@@ -1185,6 +1192,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « Wooden Chest Lid latches Close_01.wav » par The_Frisbee_of_Peace : https://freesound.org/people/The_Frisbee_of_Peace/sounds/573650/
 - « 21-PIG-NUT-CRUNCH » par The_Sample_Workshop : https://freesound.org/people/The_Sample_Workshop/sounds/732981/
 - « OsVaDuImBookClose.wav » par The_Sean_ : https://freesound.org/people/The_Sean_/sounds/340310/
+- « Wooden floor creak » par TheBuilder15 : https://freesound.org/people/TheBuilder15/sounds/367053/
 - « Bubble Pop » par TheBuilder15 : https://freesound.org/people/TheBuilder15/sounds/411462/
 - « Wheeze 5.mp3 » par TheJaguar55 : https://freesound.org/people/TheJaguar55/sounds/610950/
 - « Insects - Madagascar Hissing Cockroach, Several Hisses » par TheKingOfGeeks360 : https://freesound.org/people/TheKingOfGeeks360/sounds/811205/
@@ -1197,6 +1205,7 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « woman sigh » par threadzz : https://freesound.org/people/threadzz/sounds/384992/
 - « SFX_HOT_BALL_LAVA_SHORT » par tiagusilva37 : https://freesound.org/people/tiagusilva37/sounds/737659/
 - « Ice cracking » par timbreknight : https://freesound.org/people/timbreknight/sounds/342546/
+- « Spirit-Breath1.aif » par timgormly : https://freesound.org/people/timgormly/sounds/152721/
 - « CreepyMoan.wav » par titsher : https://freesound.org/people/titsher/sounds/204962/
 - « Scary_Breath.wav » par titsher : https://freesound.org/people/titsher/sounds/204963/
 - « scary_moan2.wav » par titsher : https://freesound.org/people/titsher/sounds/204965/
@@ -1222,6 +1231,8 @@ Licence Creative Commons 0 (domaine public), verifiee sur chaque resultat de rec
 - « 180526 Bee buzzing away, isolated event, TORONTO.flac » par TRP : https://freesound.org/people/TRP/sounds/570986/
 - « Wind howls tv in bg cassette South Padre Island TX April 99.flac » par TRP : https://freesound.org/people/TRP/sounds/573671/
 - « 220531 Fly buzzing in window, short, R-07 » par TRP : https://freesound.org/people/TRP/sounds/717567/
+- « Creaking Door #2 » par True_Killian : https://freesound.org/people/True_Killian/sounds/845753/
+- « Creaking Door #3 » par True_Killian : https://freesound.org/people/True_Killian/sounds/845754/
 - « Light Wing Flap » par TurboFool : https://freesound.org/people/TurboFool/sounds/561009/
 - « Arrow Impact » par Twisted_Euphoria : https://freesound.org/people/Twisted_Euphoria/sounds/205938/
 - « Glass Bottle Clink » par twohoursago : https://freesound.org/people/twohoursago/sounds/135039/
