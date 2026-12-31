@@ -279,7 +279,8 @@ public final class HubManager {
             p.sendOverlayMessage(Component.literal("Essayez d'abord cette classe avant de la choisir.").withColor(0xFF8080));
             return;
         }
-        if (ClassTrial.active(p)) ClassTrial.end(p, false, null);
+        boolean manual = TrialZone.get(p.level().getServer()).defined();   // hub pose a la main : retour a la position d'avant l'essai
+        if (ClassTrial.active(p)) ClassTrial.end(p, manual, null);
         if (RpgPlayers.get(p).playerClass.isPlayable()) {
             p.sendOverlayMessage(Component.literal("Vous avez déjà une classe.").withColor(0xFF8080));
             return;
@@ -287,7 +288,7 @@ public final class HubManager {
         hd.cinematicSeen = true;
         HubData hub = HubData.get(p.level().getServer());
         ServerLevel level = hub.level(p.level().getServer());
-        if (hub.exists() && level != null) {
+        if (!manual && hub.exists() && level != null) {
             Vec3 at = HubLayout.center(hub.originAt(p.getX()), new int[]{HubLayout.CLASS_MASTER[0], 0, HubLayout.CLASS_MASTER[2] + 4});
             p.teleportTo(level, at.x, at.y, at.z, Set.of(), 0F, 0F, true);
         }
