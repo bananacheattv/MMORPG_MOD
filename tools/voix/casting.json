@@ -1,0 +1,275 @@
+{
+ "flammeche": {
+  "personnages": [
+   "Flammèche"
+  ],
+  "voix": "A friendly little creature sidekick: young, gentle, bright but soft voice, natural pitch, calm joyful energy. Native French speaker from France, perfectly clear standard French. Very clean, smooth, pure voice with no rasp, no breathiness and no distortion. Studio-quality recording, no music.",
+  "essai": "Regarde bien ! J'ai réussi à cracher une petite flamme. Elle est minuscule, mais c'est la mienne. Allez, viens avec moi, on a plein de choses à découvrir !"
+ },
+ "narrateur": {
+  "personnages": [
+   "Narrateur",
+   "Aeloria"
+  ],
+  "voix": "An old storyteller, male, about sixty-five. Very deep, warm, gravelly voice, slow and solemn, almost whispering near the microphone, long dramatic pauses, epic fantasy trailer gravitas. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
+  "essai": "On raconte qu'autrefois... les géants marchaient parmi nous. Puis vint la Brisure. Et le monde, en une nuit, se tut."
+ },
+ "ysmeralde": {
+  "personnages": [
+   "Ysméralde"
+  ],
+  "voix": "A wise ancient giantess, female, about sixty. Low, velvety, resonant voice, calm and maternal with a touch of wonder and urgency. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
+  "essai": "Approche, petit. N'aie pas peur. Le Seuil t'a choisi, et le Seuil ne se trompe jamais."
+ },
+ "selene": {
+  "personnages": [
+   "Sélène"
+  ],
+  "voix": "A female archivist, about forty. Clear, gentle, composed mezzo voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Bonjour, et bienvenue aux archives. Chaque livre ici raconte une vie. Prenez le temps de les lire."
+ },
+ "kael": {
+  "personnages": [
+   "Kaël"
+  ],
+  "voix": "A young man, about twenty-five, a friendly scout. Light, relaxed tenor voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Salut. Tu as vu l'état du sentier ? Suis-moi, je connais un raccourci. Enfin, je crois."
+ },
+ "borin": {
+  "personnages": [
+   "Borin"
+  ],
+  "voix": "A stocky dwarf master craftsman, male, about fifty-five. Rough, booming bass-baritone, grumpy but good-hearted, chewing his words, hearty. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
+  "essai": "Quoi, encore un bricoleur du dimanche ? Bah ! Montre-moi tes mains. Hmm... Bon. On va peut-être en tirer quelque chose !"
+ },
+ "elyra": {
+  "personnages": [
+   "Élyra"
+  ],
+  "voix": "A woman, about thirty-five, a guild leader. Warm, calm alto voice, reassuring. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Seul, on va vite. Ensemble, on va loin. Voilà ce que je dis à tous ceux qui poussent cette porte."
+ },
+ "neria": {
+  "personnages": [
+   "Néria"
+  ],
+  "voix": "A tough female arena captain, about thirty. Firm, husky, energetic voice, short sharp delivery, challenging and proud. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
+  "essai": "Debout ! Dans l'arène, personne ne s'excuse. Tu tombes, tu te relèves, et tu frappes plus fort. Compris ?"
+ },
+ "maelys": {
+  "personnages": [
+   "Maëlys"
+  ],
+  "voix": "A young woman welcoming travellers, about twenty-two. Fresh, friendly, smiling voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Bonjour ! Vous arrivez au bon moment, le marché vient d'ouvrir. Faites comme chez vous."
+ },
+ "orin": {
+  "personnages": [
+   "Orin"
+  ],
+  "voix": "A craftsman, male, about fifty. Warm, calm baritone, good-natured. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Prends ton temps, petit. Un bon outil, ça se choisit avec la main, pas avec les yeux."
+ },
+ "lysandre": {
+  "personnages": [
+   "Lysandre"
+  ],
+  "voix": "A female steward, about forty-five. Poised, precise, polite and slightly dry voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Les comptes sont à jour et les clés sont rangées. Dites-moi simplement ce qu'il vous faut."
+ },
+ "erian": {
+  "personnages": [
+   "Érian"
+  ],
+  "voix": "A male ranger, about thirty-five. Calm, low, soft-spoken but fully voiced. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Les traces sont fraîches. Elles partent vers la rivière. On a encore un peu de temps."
+ },
+ "vael": {
+  "personnages": [
+   "Capitaine Vaël"
+  ],
+  "voix": "A veteran male army captain, about fifty. Powerful, commanding baritone, barked military delivery, stern with hidden kindness. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
+  "essai": "Soldats, en ligne ! Je ne veux voir qu'une seule tête ! Bien. Respirez. Tout va bien se passer."
+ },
+ "thorgal": {
+  "personnages": [
+   "Thorgal"
+  ],
+  "voix": "An old blacksmith, male, about sixty. Deep, warm, round bass voice, slow and calm. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Le métal ne ment jamais. Si tu le chauffes trop, il te le dit. Il suffit de l'écouter."
+ },
+ "maitre": {
+  "personnages": [
+   "Maître des classes"
+  ],
+  "voix": "An old male master, about seventy. Calm, wise, measured, warm voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Choisir sa voie demande du temps. Observe, écoute, puis décide avec ton propre cœur."
+ },
+ "maitre_guerrier": {
+  "personnages": [
+   "Maître Guerrier"
+  ],
+  "voix": "A male warrior instructor, about forty. Strong, deep, confident and direct voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "La force ne suffit pas. Il faut tenir sa garde, rester calme, et frapper au bon moment."
+ },
+ "maitre_mage": {
+  "personnages": [
+   "Maître Mage"
+  ],
+  "voix": "A mysterious female archmage, about fifty. Silky, low, hypnotic voice, slow, amused, enigmatic, almost whispered. Native French speaker from France, no foreign accent. Studio-quality fantasy video game dubbing, clean dry recording, no music.",
+  "essai": "Tu sens ce picotement au bout de tes doigts ? Ce n'est pas le froid. C'est la magie... qui te reconnaît."
+ },
+ "maitre_archer": {
+  "personnages": [
+   "Maître Archer"
+  ],
+  "voix": "A female archer instructor, about twenty-eight. Clear, light, lively voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Respire, vise, puis relâche la corde. Le reste viendra avec l'entraînement."
+ },
+ "maitre_paladin": {
+  "personnages": [
+   "Maître Paladin"
+  ],
+  "voix": "A male paladin, about forty-five. Warm, noble, reassuring baritone. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Protéger les autres, c'est notre devoir. Tant que je serai là, personne ne restera seul."
+ },
+ "h1": {
+  "personnages": [
+   "Aldric",
+   "Damien",
+   "Gareth",
+   "Ignace",
+   "Lazare",
+   "Osric",
+   "Prosper",
+   "Tanguy",
+   "Vladimir"
+  ],
+  "voix": "A young man, about twenty, a villager. Warm, slightly shy tenor voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Bonjour. Je suis arrivé ici la semaine dernière. La ville est plus grande que je pensais."
+ },
+ "h2": {
+  "personnages": [
+   "Anselme",
+   "Dorian",
+   "Gaspard",
+   "Ivo",
+   "Lucien",
+   "Pacôme",
+   "Quentin",
+   "Thibault",
+   "Wilfrid"
+  ],
+  "voix": "A man, about forty-five, a villager. Round, friendly baritone voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Belle journée, pas vrai ? Si tu cherches la forge, c'est juste après la fontaine."
+ },
+ "h3": {
+  "personnages": [
+   "Corvin",
+   "Eustache",
+   "Hadrien",
+   "Jolan",
+   "Nestor",
+   "Perrin",
+   "Silvain",
+   "Tobias",
+   "Yvain"
+  ],
+  "voix": "An old man, about seventy, a villager. Soft, calm, kind voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "J'en ai vu passer, des voyageurs. Assieds-toi un instant, la route peut attendre."
+ },
+ "h4": {
+  "personnages": [
+   "Célestin",
+   "Fabrice",
+   "Hugolin",
+   "Kerrian",
+   "Nicodème",
+   "Philémon",
+   "Sévrin",
+   "Urbain",
+   "Éloi"
+  ],
+  "voix": "A man, about thirty-five, a traveller. Low, sober, natural voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "La route du nord est calme ces jours-ci. Profites-en, ça ne dure jamais très longtemps."
+ },
+ "f1": {
+  "personnages": [
+   "Brunehilde",
+   "Elwen",
+   "Iseult",
+   "Maëlle",
+   "Océane",
+   "Sigrun",
+   "Xanthe"
+  ],
+  "voix": "A young woman, about nineteen, a villager. Bright, natural voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Bonjour ! Tu viens d'arriver ? Je peux te montrer le marché, si tu veux."
+ },
+ "f2": {
+  "personnages": [
+   "Béatrice",
+   "Faustine",
+   "Jeanne",
+   "Mirelle",
+   "Odile",
+   "Tiphaine",
+   "Yseult"
+  ],
+  "voix": "A woman, about forty, a villager. Warm, frank, natural voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Entre donc, la soupe est encore chaude. On discutera quand tu auras mangé un peu."
+ },
+ "f3": {
+  "personnages": [
+   "Dagmar",
+   "Gwenaëlle",
+   "Klervi",
+   "Morgane",
+   "Ophélie",
+   "Valène",
+   "Zélie"
+  ],
+  "voix": "An old woman, about seventy, a villager. Soft, tender, calm voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Approche, mon enfant. Mes yeux ne sont plus très bons, mais j'ai encore bonne mémoire."
+ },
+ "f4": {
+  "personnages": [
+   "Edmée",
+   "Isaure",
+   "Kélia",
+   "Nolwenn",
+   "Romane",
+   "Viviane"
+  ],
+  "voix": "A woman, about thirty, a traveller. Clear, low, calm voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Je ne vais pas te mentir, c'est dangereux. Mais à deux, nous avons une bonne chance."
+ },
+ "brenn": {
+  "personnages": [
+   "Brenn"
+  ],
+  "voix": "A male gamekeeper, about forty. Medium-deep, friendly, unhurried voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Doucement. Tu vois ces traces ? Un sanglier, un gros. Reste derrière moi, et pas de bruit."
+ },
+ "orion": {
+  "personnages": [
+   "Orion"
+  ],
+  "voix": "A man, about thirty-five, a watcher. Soft, serious, calm baritone. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "J'ai longtemps regardé le Néant. Il n'y a rien à y chercher. Reste du bon côté du monde."
+ },
+ "sora": {
+  "personnages": [
+   "Sora"
+  ],
+  "voix": "A young woman, about twenty-five. Gentle, quiet, light and kind voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "Ils dorment tranquillement. Laisse une bougie, dis un mot gentil, et ils te laisseront passer."
+ },
+ "ashe": {
+  "personnages": [
+   "Ashe"
+  ],
+  "voix": "A man, about thirty, an ember hunter. Lively, confident mid-range voice. Ordinary, natural speaking voice with understated, restrained acting; no exaggeration, no caricature. Very clean, smooth, pure voice with no rasp, no hoarseness, no breathiness, no whisper, no shouting and no distortion. Native French speaker from France, perfectly clear standard French at a relaxed pace. Studio-quality recording, no music.",
+  "essai": "La braise, ça se cherche à la tombée du jour. Tu peux venir avec moi, si tu veux."
+ }
+}

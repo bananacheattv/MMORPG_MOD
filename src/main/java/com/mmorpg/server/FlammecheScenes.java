@@ -300,6 +300,7 @@ public final class FlammecheScenes {
 
     /** Replique pendant une scene : dans le chat (la bulle de dialogue cacherait l'animation). */
     private static void line(ServerPlayer p, String speaker, String text) {
+        com.mmorpg.network.Net.toPlayer(p, new com.mmorpg.network.Payloads.Notify(com.mmorpg.network.Payloads.Notify.VOICE, text, speaker, 0));
         p.sendSystemMessage(Component.literal(speaker + " : ").withColor(0xFFB050).append(Component.literal(text).withColor(0xFFF0D8)));
     }
 

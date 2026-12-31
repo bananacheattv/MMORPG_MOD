@@ -70,16 +70,12 @@ public final class DevQuestNpcShowcase {
         if (tick == 340) { scmd(mc, "gamemode creative VisualChecks"); scmd(mc, "tp VisualChecks 0.5 200 -2.4 0 8"); }
         if (tick > 340 && tick < 440 && mc.gui.screen() != null) mc.gui.setScreen(null);
         if (tick == 440) DevShowcase.shot(mc, "pnj_persos_en_jeu");
-        // Gros plan sous quatre angles du personnage choisi (-Dmmorpg.pnj, Sélène par défaut).
-        if (tick == 830) mc.gui.setScreen(new DevQuestNpcGallery(Integer.getInteger("mmorpg.pnj", 0)));
-        if (tick == 900) DevShowcase.shot(mc, "pnj_persos_gros_plan");
-        // Parole : une image tous les deux ticks, à l'instant exact de la réplique.
-        if (tick == 920) NpcTalk.speak(com.mmorpg.entity.NpcEntity.QUEST_NAMES[Integer.getInteger("mmorpg.pnj", 0)], 600_000);
-        if (tick >= 930 && tick < 1026 && tick % 2 == 0) {
-            int n = (tick - 930) / 2;
-            NpcTalk.debugTime = .2F + n / 12F;
-            if (n > 0) DevShowcase.shot(mc, "pnj_persos_parle_" + String.format(java.util.Locale.ROOT, "%02d", n));
+        // Planches des dix-huit personnages, six par image.
+        for (int n = 0; n < 3; n++) {
+            if (tick == 450 + n * 60) mc.gui.setScreen(new DevQuestNpcGallery(2 + n * 6));
+            if (tick == 500 + n * 60) DevShowcase.shot(mc, "pnj_persos_lot" + (n + 1));
         }
+        if (tick == 700) mc.gui.setScreen(null);
         // Regard vers le curseur dans la conversation d'un guide (interface réduite : échelle 3).
         if (tick == 1040) {
             mc.options.guiScale().set(3);

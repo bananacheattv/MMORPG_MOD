@@ -284,6 +284,7 @@ public final class CinematicClient {
         phase = Phase.OFF;
         camera = null;
         SHOTS.clear();
+        titleShown = null;
         if (was && notify) ClientNet.send(new Payloads.HubAction(Payloads.HubAction.CINEMATIC_END, 0, 0));
     }
 
@@ -300,6 +301,7 @@ public final class CinematicClient {
             phase = Phase.SKIPPING;
             phaseStart = System.nanoTime();
             stopMusic(14);
+            com.mmorpg.client.VoiceClient.stop();
         }
     }
 
@@ -737,6 +739,7 @@ public final class CinematicClient {
         if (a <= 0.01F) return;
         if (t != titleShown) {
             titleShown = t;
+            com.mmorpg.client.VoiceClient.narrate(t.text + " — " + t.sub);
             titleCard = com.mmorpg.client.hud.TitleCard.of("", t.text, t.sub, "", com.mmorpg.client.hud.TitleCard.Tone.of(t.color & 0xFFFFFF), 2.4F);
         }
         titleCard.drawLeft(g, w * 0.08F, h - Math.round(h * BARS) - 58, w * 0.8F, (local - t.from) * s.duration, a);

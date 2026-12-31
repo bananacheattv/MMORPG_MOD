@@ -26,6 +26,8 @@ public final class BossTitleCard {
     private static final Set<UUID> SHOWN = new HashSet<>();
     private static long startNanos;
     private static boolean active;
+    private static boolean spoken = true;
+    private static String full = "";
     private static String name = "", epithet = "", sub = "";
     private static BossBarStyles.Style style = BossBarStyles.DEFAULT;
 
@@ -42,6 +44,8 @@ public final class BossTitleCard {
         style = BossBarStyles.of(key);
         startNanos = com.mmorpg.client.ShowClock.nanos();
         active = true;
+        spoken = false;
+        full = fullName;
     }
 
     public static boolean active() {
@@ -52,6 +56,10 @@ public final class BossTitleCard {
         if (!active) return;
         float t = (com.mmorpg.client.ShowClock.nanos() - startNanos) / 1.0E9F - DELAY;
         if (t < 0) return;
+        if (!spoken) {
+            spoken = true;
+            com.mmorpg.client.VoiceClient.narrate(full);
+        }
         if (t > LIFE) {
             active = false;
             return;
