@@ -2632,6 +2632,117 @@ def heaumevide(rng):
     write(m, 'ambiance2', space(layer((0, lp(deep_chant(1, 1.8, -8), 900), 0), (0.6, dj.struck(1, -8, 1.0), -14)), 'cave', -2), 'ambiance')
 
 
+
+# ------------------------------------------------------------------------------------------------ Temple de Jade
+
+def jfox(sid, t=0.0, d=0.6, st=0.0):
+    return T('mdj_jade_fox', sid, t, d, st, 0.005, 0.15)                    # vrai renard
+
+
+def jfish(sid=507094, d=1.0, st=0.0, t=0.0):
+    return T('mdj_jade_fish', sid, t, d, st, 0.005, 0.3)                    # vrai poisson qui eclabousse
+
+
+def jflop(sid=570208, t=0.0, d=0.5, st=0.0):
+    return T('mdj_jade_flop', sid, t, d, st, 0.003, 0.15)                   # vrai poisson hors de l'eau
+
+
+def jpaper(sid=353125, t=0.0, d=0.6, st=0.0):
+    return T('mdj_jade_paper', sid, t, d, st, 0.003, 0.15)                  # vrai papier
+
+
+def lionjade(rng):
+    m = 'lionjade'
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(dj.rock(k % 3, -5.0 + k * 0.4, 0.35), 2200), -2), (0.02, dj.grind(k, -4.0, 0.2), -12)), 'pas')
+    write(m, 'gronde1', space(layer((0, dj.lion(1.1, -1.5), 0), (0.0, lp(dj.grind(0, -5.0, 0.4), 1800), -10)), 'cave', -9), 'voix')
+    write(m, 'gronde2', space(dj.growl(1.2, -1.0), 'cave', -9), 'voix')
+    write(m, 'morsure', layer((0, dj.grunt(0.45, -1.0), 0), (0.0, dj.jade_break(0, -3.0, 0.4), -5), (0.02, dj.rock(1, -1.0, 0.4), -6)), 'attaque')
+    write(m, 'rugit', space(layer((0, dj.lion(1.9, -1.0), 0), (0.0, dj.gong(1, -4.0, 2.2), -9), (0.1, dj.rumble(0, -2.0, 1.6), -7)), 'cave', -7), 'attaque')
+    write(m, 'bond', layer((0, dj.jwhoosh(0, -3.0, 0.7), 0), (0.0, dj.grunt(0.5, -1.5), -4)), 'attaque')
+    write(m, 'choc', space(layer((0, dj.rock(0, -4.0, 1.0), 0), (0.0, dj.taiko(0, -3.0, 1.2), -3), (0.04, dj.stone_crack(0, -2.0, 0.8), -5)), 'cave', -8), 'impact')
+    write(m, 'cri1', layer((0, dj.stone_crack(1, 0.0, 0.5), 0), (0.0, dj.grunt(0.45, 0.0), -5)), 'voix')
+    write(m, 'cri2', layer((0, dj.stone_crack(0, 1.0, 0.5), 0), (0.0, dj.grunt(0.45, -1.0), -5)), 'voix')
+    write(m, 'mort', space(layer((0, dj.lion(1.4, -1.5), -2), (0.9, dj.jade_break(1, -3.0, 1.2), 0), (1.0, dj.rock(2, -4.0, 1.0), -3), (1.25, dj.jade_break(2, -1.0, 0.9), -5)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lp(dj.lion(1.6, -1.5), 1100), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lp(layer((0, dj.grind(2, -5.0, 0.4), 0), (0.3, dj.growl(1.0, -1.5), -4)), 1600), 'cave', -5), 'ambiance')
+
+
+def vulpenne(rng):
+    m = 'vulpenne'
+    for k in range(4):
+        write(m, f'pas{k + 1}', lp(dj.bamboo(k, 2.0 + k, 0.12), 2600), 'pas')
+    write(m, 'glapit1', jfox(173208, 0.0, 0.8), 'voix')
+    write(m, 'glapit2', space(jfox(445658, 0.4, 0.8), 'cave', -10), 'voix')
+    write(m, 'griffes', layer((0, dj.jwhoosh(2, 4.0, 0.35), 0), (0.25, dj.jwhoosh(1, 5.0, 0.3), -1), (0.0, jfox(445658, 1.6, 0.35, 1.0), -8)), 'attaque')
+    write(m, 'feux', space(layer((0, dj.flame(), 0), (0.1, dj.chime(1.2, 3.0), -7), (0.7, dj.jwhoosh(0, 2.0, 0.5), -3)), 'cave', -9), 'attaque')
+    write(m, 'brule1', layer((0, dj.flame(), 0), (0.0, dj.chime(0.4, 5.0), -10))[:22050], 'impact')
+    write(m, 'brule2', layer((0, dj.flame(), 0), (0.0, dj.chime(0.4, 7.0), -10))[:19000], 'impact')
+    write(m, 'mirage', space(layer((0, dj.jwhoosh(1, 1.0, 0.7), 0), (0.0, dj.chime(1.0, -2.0), -6), (0.4, jfox(445654, 0.5, 0.5, 1.5), -6)), 'cave', -7), 'attaque')
+    write(m, 'cri1', jfox(445654, 2.0, 0.45, 1.0), 'voix')
+    write(m, 'cri2', jfox(445659, 1.0, 0.45, 1.5), 'voix')
+    write(m, 'mort', space(layer((0, jfox(445658, 3.0, 1.2, -1.0), 0), (0.8, dj.chime(1.4, -3.0), -5), (0.9, dj.jwhoosh(0, -2.0, 0.8), -7)), 'cave', -5), 'mort')
+    write(m, 'ambiance1', space(lp(jfox(445659, 0.2, 1.4, -0.5), 3500), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(lp(jfox(173208, 0.0, 1.0, -1.5), 2500), 'cave', -3), 'ambiance')
+
+
+def carpelong(rng):
+    m = 'carpelong'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, lp(jflop(846432, 0.2 + k * 0.7, 0.25, 1.0), 3500), 0), (0.0, dj.bubbles(0.25, 3.0, 0.5 + k), -10)), 'pas')
+    write(m, 'bulle1', space(dj.bubbles(0.9, -3.0, 0.5), 'cave', -10), 'voix')
+    write(m, 'bulle2', space(dj.bubbles(0.8, -5.0, 1.5), 'cave', -10), 'voix')
+    write(m, 'jet', layer((0, jfish(591348, 1.0, -1.0), 0), (0.0, dj.jwhoosh(2, 0.0, 0.5), -5)), 'attaque')
+    write(m, 'eclabousse1', jfish(507094, 0.9), 'impact')
+    write(m, 'eclabousse2', jfish(445913, 0.8, -1.0), 'impact')
+    write(m, 'queue', layer((0, dj.jwhoosh(0, -2.0, 0.7), 0), (0.2, jflop(570208, 0.3, 0.6, -3.0), -2), (0.25, jfish(507093, 0.9, -2.0), -5)), 'attaque')
+    write(m, 'torrent', space(layer((0, dj.bubbles(1.4, -4.0, 0.5), 0), (0.5, jfish(679400, 1.2, -4.0), -2), (0.0, dj.rumble(1, 0.0, 1.4), -10)), 'cave', -9), 'attaque')
+    write(m, 'geyser', layer((0, jfish(507093, 0.8, -3.0), 0), (0.0, dj.jwhoosh(1, -1.0, 0.5), -6)), 'impact')
+    write(m, 'cri1', jflop(570208, 1.0, 0.45, 1.0), 'voix')
+    write(m, 'cri2', jflop(679389, 1.0, 0.45, 0.0), 'voix')
+    write(m, 'mort', space(layer((0, jfish(507093, 1.2, -4.0), 0), (0.7, jflop(679389, 0.4, 1.5, -1.0), -3), (1.3, dj.bubbles(0.8, -6.0, 2.0), -8)), 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(lp(jfish(679400, 1.6, -2.0), 3000), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(dj.bubbles(1.6, -4.0, 2.0), 'cave', -5), 'ambiance')
+
+
+def jademoine(rng):
+    m = 'jademoine'
+    for k in range(4):
+        write(m, f'pas{k + 1}', lp(dj.bamboo(k, -6.0 + k * 0.5, 0.18), 1800), 'pas')
+    write(m, 'mantra1', space(dj.om(1.6, 0.0, 0.5), 'cave', -6), 'voix')
+    write(m, 'mantra2', space(dj.om(1.3, 1.0, 2.0), 'cave', -6), 'voix')
+    write(m, 'paume', layer((0, dj.jwhoosh(0, 0.0, 0.5), 0), (0.0, dj.emp_grunt(1, 0.0, 0.5), -3), (0.1, dj.taiko(1, 0.0, 0.8), -4)), 'attaque')
+    write(m, 'chapelet', space(layer((0, dj.bamboo(0, 3.0, 0.4), 0), (0.08, dj.bamboo(1, 5.0, 0.4), -3), (0.0, dj.jwhoosh(1, 2.0, 0.7), -5), (0.0, dj.chime(1.0, 0.0), -9)), 'cave', -9), 'attaque')
+    write(m, 'perle1', layer((0, dj.jade_break(0, 4.0, 0.35), 0), (0.0, dj.bamboo(0, 2.0, 0.3), -5)), 'impact')
+    write(m, 'perle2', layer((0, dj.jade_break(1, 3.0, 0.35), 0), (0.0, dj.bamboo(1, 3.0, 0.3), -5)), 'impact')
+    write(m, 'gong', space(layer((0, dj.gong(0, -1.0, 2.6), 0), (0.0, dj.om(1.4, -1.0, 0.5), -7)), 'cave', -7), 'attaque')
+    write(m, 'sceau', space(layer((0, dj.taiko(0, -1.0, 0.9), 0), (0.0, dj.jade_break(2, -2.0, 0.8), -4), (0.0, dj.rock(1, -2.0, 0.6), -6)), 'cave', -9), 'impact')
+    write(m, 'cri1', dj.emp_grunt(0, 0.0, 0.6), 'voix')
+    write(m, 'cri2', dj.emp_grunt(2, 0.0, 0.6), 'voix')
+    write(m, 'mort', space(layer((0, dj.om(1.8, -1.0, 1.0), 0), (0.9, dj.grind(0, -3.0, 0.4), -5), (1.2, dj.stone_crack(0, -2.0, 0.8), -5), (1.3, dj.bowl(2.0, -2.0), -6)), 'cave', -5), 'mort')
+    write(m, 'ambiance1', space(dj.bowl(2.6, 0.0), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lp(dj.om(2.2, -1.0, 0.5), 2000), 'cave', -4), 'ambiance')
+
+
+def lampion(rng):
+    m = 'lampion'
+    for k in range(3):
+        write(m, f'pas{k + 1}', jpaper(181774, 0.3 + k * 1.1, 0.3, 1.0), 'pas')
+    write(m, 'rire1', space(layer((0, dj.emp_laugh(1.5, 1.0), 0), (0.0, jpaper(353125, 0.0, 0.5), -8)), 'cave', -8), 'voix')
+    write(m, 'rire2', space(layer((0, dj.emp_laugh(1.0, 0.8), 0), (0.0, dj.bamboo(1, 4.0, 0.2), -8)), 'cave', -8), 'voix')
+    write(m, 'flamme', layer((0, dj.flame(), 0), (0.0, dj.jwhoosh(2, -1.0, 0.6), -4)), 'attaque')
+    write(m, 'brule1', layer((0, dj.flame(), 0), (0.0, jpaper(398898, 0.2, 0.3), -8))[:24000], 'impact')
+    write(m, 'brule2', layer((0, dj.flame(), 0), (0.0, jpaper(693592, 0.2, 0.3), -8))[:21000], 'impact')
+    write(m, 'pluie', space(layer((0, dj.jwhoosh(1, -2.0, 0.9), 0), (0.2, dj.flame(), -3), (0.3, jpaper(507941, 0.5, 0.7), -7)), 'cave', -9), 'attaque')
+    write(m, 'gonfle', layer((0, swell(jpaper(181774, 0.5, 1.2, -3.0), 1.0), 0), (0.3, swell(dj.hiss(0.9, 0.0), 0.9), -7)), 'attaque')
+    write(m, 'eclat', space(layer((0, dj.flame(), 0), (0.0, dj.taiko(0, -2.0, 1.0), -3), (0.0, dj.jwhoosh(0, -4.0, 0.9), -3)), 'cave', -8), 'impact')
+    write(m, 'cri1', jpaper(398898, 0.0, 0.5, 1.0), 'voix')
+    write(m, 'cri2', jpaper(693592, 0.0, 0.5, 0.0), 'voix')
+    write(m, 'mort', space(layer((0, jpaper(398898, 0.3, 1.0, -2.0), 0), (0.4, dj.flame(), -2), (1.0, jpaper(507941, 1.5, 1.2, -4.0), -5), (1.1, dj.bamboo(0, -3.0, 0.4), -8)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(lp(dj.flame(), 3000), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, jpaper(181774, 2.0, 1.4, -1.0), 0), (0.6, lp(dj.flame(), 2500), -6)), 'cave', -5), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -2641,4 +2752,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'soufflet': soufflet,
         'rivetier': rivetier,
         'fondeur': fondeur, 'runegarde': runegarde,
-        'valseur': valseur, 'lustrelle': lustrelle, 'majordome': majordome, 'cadrevif': cadrevif, 'heaumevide': heaumevide}
+        'valseur': valseur, 'lustrelle': lustrelle, 'majordome': majordome, 'cadrevif': cadrevif, 'heaumevide': heaumevide,
+        'lionjade': lionjade, 'vulpenne': vulpenne, 'carpelong': carpelong, 'jademoine': jademoine, 'lampion': lampion}

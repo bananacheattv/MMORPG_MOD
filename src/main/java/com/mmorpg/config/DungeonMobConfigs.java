@@ -286,5 +286,22 @@ public final class DungeonMobConfigs {
         drop(hmv, "poussiere_ame", 0.3, 1, 2);
         drop(hmv, "piece_or", 0.9, 5, 13);
         drop(hmv, "pierre_amelioration", 0.13, 1, 1);
+
+        // ---- Temple de Jade (niveau 50)
+        MobConfig lnj = mob(m, "lionjade", "Lionjade", 50, Role.BRUTE, 0.24);
+        drop(lnj, "piece_or", 0.9, 6, 14);
+        drop(lnj, "pierre_amelioration", 0.13, 1, 1);
+        MobConfig vlp = mob(m, "vulpenne", "Vulpenne", 50, Role.RAPIDE, 0.34);
+        drop(vlp, "piece_or", 0.9, 6, 14);
+        drop(vlp, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig crp = mob(m, "carpelong", "Carpelong", 50, Role.DISTANCE, 0.28);
+        drop(crp, "piece_or", 0.9, 6, 14);
+        drop(crp, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig jdm = mob(m, "jademoine", "Jademoine", 50, Role.LANCEUR, 0.26);
+        drop(jdm, "piece_or", 0.9, 6, 14);
+        drop(jdm, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig lmp = mob(m, "lampion", "Lampion", 50, Role.DISTANCE, 0.27);
+        drop(lmp, "piece_or", 0.9, 6, 14);
+        drop(lmp, "pierre_amelioration", 0.11, 1, 1);
     }
 }

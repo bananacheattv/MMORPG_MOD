@@ -118,22 +118,24 @@ public final class DungeonBuilder {
 
         /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils remplacent ceux de la famille. */
         private static final class MobsPropres {
-            static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
-                    "manoir_hante", List.of("valseur", "lustrelle", "majordome", "cadrevif", "heaumevide"),
-                    "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
-                    "crypte_gobeline", List.of("mousserain", "ratelier", "chandeleur", "malletier", "fossoyeur"),
-                    "galion_brumes", List.of("noyeur", "crabesque", "mortier", "goelande", "brumelin"),
-                    "grotte_mycelienne", List.of("sporgeon", "truffard", "sporelin", "filandre", "morillon"),
-                    "jardins_suspendus", List.of("topiaire", "ronceline", "libellame", "mantaflore", "fontainier"),
-                    "tombeau_sables", List.of("scarabor", "sphinxet", "ushabti", "uraeus", "horakhet"),
-                    "catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier"),
-                    "forge_naine", List.of("enclumier", "soufflet", "rivetier", "fondeur", "runegarde"));
+            static final java.util.Map<String, List<String>> MAP = java.util.Map.ofEntries(
+                    java.util.Map.entry("manoir_hante", List.of("valseur", "lustrelle", "majordome", "cadrevif", "heaumevide")),
+                    java.util.Map.entry("mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame")),
+                    java.util.Map.entry("crypte_gobeline", List.of("mousserain", "ratelier", "chandeleur", "malletier", "fossoyeur")),
+                    java.util.Map.entry("galion_brumes", List.of("noyeur", "crabesque", "mortier", "goelande", "brumelin")),
+                    java.util.Map.entry("grotte_mycelienne", List.of("sporgeon", "truffard", "sporelin", "filandre", "morillon")),
+                    java.util.Map.entry("jardins_suspendus", List.of("topiaire", "ronceline", "libellame", "mantaflore", "fontainier")),
+                    java.util.Map.entry("tombeau_sables", List.of("scarabor", "sphinxet", "ushabti", "uraeus", "horakhet")),
+                    java.util.Map.entry("catacombes", List.of("chantre", "gargouillard", "flagellant", "ossecolosse", "encensier")),
+                    java.util.Map.entry("forge_naine", List.of("enclumier", "soufflet", "rivetier", "fondeur", "runegarde")),
+                    java.util.Map.entry("temple_jade", List.of("lionjade", "vulpenne", "carpelong", "jademoine", "lampion")));
 
             /** Champion de chaque donjon qui a ses mobs : son plus gros. */
-            static final java.util.Map<String, String> ELITE = java.util.Map.of(
-                    "mine_amethyste", "picassier", "crypte_gobeline", "fossoyeur", "galion_brumes", "crabesque",
-                    "grotte_mycelienne", "truffard", "jardins_suspendus", "fontainier", "tombeau_sables", "horakhet",
-                    "catacombes", "ossecolosse", "forge_naine", "enclumier", "manoir_hante", "heaumevide");
+            static final java.util.Map<String, String> ELITE = java.util.Map.ofEntries(
+                    java.util.Map.entry("mine_amethyste", "picassier"), java.util.Map.entry("crypte_gobeline", "fossoyeur"), java.util.Map.entry("galion_brumes", "crabesque"),
+                    java.util.Map.entry("grotte_mycelienne", "truffard"), java.util.Map.entry("jardins_suspendus", "fontainier"), java.util.Map.entry("tombeau_sables", "horakhet"),
+                    java.util.Map.entry("catacombes", "ossecolosse"), java.util.Map.entry("forge_naine", "enclumier"), java.util.Map.entry("manoir_hante", "heaumevide"),
+                    java.util.Map.entry("temple_jade", "lionjade"));
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {

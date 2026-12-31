@@ -199,6 +199,8 @@ QUERIES = {
     'yso_moan': ('female ghost moan', 5, 10), 'yso_gasp': ('woman gasp', 6, 3), 'yso_heels': ('high heels wooden floor', 5, 15),
     'yso_whisper': ('ghost whispers', 5, 15), 'yso_wind': ('haunted wind', 4, 20), 'yso_musicbox': ('music box', 5, 30),
     'yso_whoosh': ('ghost whoosh', 6, 4), 'yso_ballroom': ('ballroom ambience', 3, 60),
+    'mdj_jade_fox': ('fox', 8, 8), 'mdj_jade_paper': ('paper rustle', 5, 6), 'mdj_jade_fish': ('fish splash water', 5, 6),
+    'mdj_jade_fire': ('fire ignite whoosh', 5, 6), 'mdj_jade_flop': ('fish flopping', 5, 8),
     'jad_gong': ('gong hit', 6, 12), 'jad_bowl': ('singing bowl', 5, 15), 'jad_chimes': ('wind chimes', 5, 10),
     'jad_stone': ('stone grinding', 6, 6), 'jad_crack': ('stone crack', 6, 4), 'jad_ceramic': ('ceramic break', 6, 4),
     'jad_dragon': ('dragon roar', 6, 6), 'jad_growl': ('monster growl deep', 5, 5), 'jad_whoosh': ('whoosh', 6, 3),
