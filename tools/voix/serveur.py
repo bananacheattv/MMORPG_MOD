@@ -13,7 +13,7 @@ from pathlib import Path
 
 import voix as V
 
-DEPOTS = {"0.6B": "Qwen/Qwen3-TTS-12Hz-0.6B-Base", "1.7B": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"}
+DEPOT = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
 OREILLE = "Systran/faster-whisper-small"
 MORCEAU, PAUSE = 220, 0.28          # caracteres par morceau, silence entre deux morceaux (s)
 TEXTE_MAX = 4000
@@ -55,18 +55,11 @@ def morceaux(texte):
 
 
 class Studio:
-    def __init__(self, taille, prises):
-        nom = telecharger(DEPOTS[taille])
+    def __init__(self, prises):
+        telecharger(DEPOT)
         telecharger(OREILLE)
         print("Chargement des modeles...", flush=True)
-        self.m, self.o, self.prises, self.invites, self.verrou = V.modele(nom), V.Oreille(), prises, {}, threading.Lock()
-
-    def invite(self, v):
-        if v not in self.invites:
-            import soundfile as sf
-            a, sr = sf.read(V.REFS / f"{v}.flac")
-            self.invites[v] = self.m.create_voice_clone_prompt(ref_audio=(a, sr), ref_text=V.CASTING[v]["essai"])
-        return self.invites[v]
+        self.m, self.o, self.prises, self.verrou = V.modele(), V.Oreille(), prises, threading.Lock()
 
     def dire(self, v, texte, graine):
         """Octets OGG, ou None si une partie du texte n'est jamais dite correctement."""
@@ -76,8 +69,8 @@ class Studio:
             for m in morceaux(texte):
                 best = (0, None)
                 for p in range(self.prises):
-                    torch.manual_seed(7 + p + 100 * graine)
-                    w, sr = self.m.generate_voice_clone(text=[m], language=["French"], voice_clone_prompt=self.invite(v))
+                    torch.manual_seed(V.CASTING[v]["graine"] + p + 100 * graine)
+                    w, sr = self.m.generate_voice_design(text=m, language="French", instruct=V.CASTING[v]["voix"])
                     n, lu = self.o.note(w[0], sr, m)
                     if len(w[0]) / sr > 3 + len(m) / 7:            # le modele s'est emballe
                         n *= 0.6
@@ -150,13 +143,12 @@ if __name__ == "__main__":
     a.add_argument("--adresse", default="127.0.0.1")
     a.add_argument("--port", type=int, default=8765)
     a.add_argument("--cle", default=os.environ.get("VOIX_CLE", ""), help="obligatoire si --adresse n'est pas 127.0.0.1")
-    a.add_argument("--modele", choices=list(DEPOTS), default="1.7B")
     a.add_argument("--prises", type=int, default=3)
     o = a.parse_args()
     if o.adresse not in ("127.0.0.1", "localhost") and not o.cle:
         sys.exit("Une cle (--cle) est obligatoire quand le programme est ouvert au reseau.")
     V.MODELES.mkdir(parents=True, exist_ok=True)
-    s = ThreadingHTTPServer((o.adresse, o.port), servir(Studio(o.modele, o.prises), o.cle))
+    s = ThreadingHTTPServer((o.adresse, o.port), servir(Studio(o.prises), o.cle))
     print(f"PRET : voix sur http://{o.adresse}:{o.port} (laisser cette fenetre ouverte)", flush=True)
     try:
         s.serve_forever()
