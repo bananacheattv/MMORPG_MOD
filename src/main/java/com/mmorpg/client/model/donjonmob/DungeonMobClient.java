@@ -30,6 +30,7 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.labo.LaboMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.forteresse.ForteresseMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.englouti.EngloutiMobsClient.renderers(event);
+        com.mmorpg.client.model.donjonmob.biblio.BiblioMobsClient.renderers(event);
     }
 
     @SubscribeEvent
@@ -47,5 +48,6 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.labo.LaboMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.forteresse.ForteresseMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.englouti.EngloutiMobsClient.layers(event);
+        com.mmorpg.client.model.donjonmob.biblio.BiblioMobsClient.layers(event);
     }
 }

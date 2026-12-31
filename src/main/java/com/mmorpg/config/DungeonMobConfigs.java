@@ -352,5 +352,21 @@ public final class DungeonMobConfigs {
         MobConfig aby = mob(m, "abyssin", "Abyssin", 65, Role.BRUTE, 0.22);
         drop(aby, "piece_or", 0.9, 9, 18);
         drop(aby, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Bibliotheque Arcanique (niveau 70)
+        MobConfig bm0 = mob(m, "grimoirin", "Grimoirin", 70, Role.DISTANCE, 0.26);
+        drop(bm0, "piece_or", 0.9, 10, 20);
+        drop(bm0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig bm1 = mob(m, "encrelin", "Encrelin", 70, Role.LANCEUR, 0.26);
+        drop(bm1, "piece_or", 0.9, 10, 20);
+        drop(bm1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig bm2 = mob(m, "relieur", "Relieur", 70, Role.BRUTE, 0.22);
+        drop(bm2, "piece_or", 0.9, 10, 20);
+        drop(bm2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig bm3 = mob(m, "plumacier", "Plumacier", 70, Role.RAPIDE, 0.34);
+        drop(bm3, "piece_or", 0.9, 10, 20);
+        drop(bm3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig bm4 = mob(m, "astrolabe", "Astrolabe", 70, Role.DISTANCE, 0.23);
+        drop(bm4, "piece_or", 0.9, 10, 20);
+        drop(bm4, "pierre_amelioration", 0.12, 1, 1);
     }
 }

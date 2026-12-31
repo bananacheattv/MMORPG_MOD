@@ -3046,6 +3046,108 @@ def abyssin(rng):
     write(m, 'ambiance2', space(lp(gurgle(1, 1.8, -6.0), 2000), 'cave', -5), 'ambiance')
 
 
+def bk(grp, sid, t=0.0, d=0.6, st=0.0):
+    return T('mdj_biblio_' + grp, sid, t, d, st, 0.003, 0.15)                # prises de la Bibliotheque Arcanique
+
+
+def flip(i=0, st=0.0, d=0.35):
+    return bk('pageflip', (397549, 215743, 484968, 119128)[i % 4], 0.0, d, st)
+
+
+def slam(st=0.0, d=0.45, i=0):
+    return bk('bookclose', (319809, 732669, 573198)[i], 0.0, d, st)
+
+
+def murmure(i, st=0.0, d=0.8):
+    return bk('whisper', (832742, 832743, 832744)[i], 0.0, d, st)
+
+
+def commun_biblio(m, grave):
+    write(m, 'ambiance1', space(bk('paper', 390863, 0.5, 1.6, grave), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, flip(3, grave - 2.0, 0.6), 0), (0.5, flip(1, grave, 0.4), -4)), 'cave', -6), 'ambiance')
+
+
+def grimoirin(rng):
+    m = 'grimoirin'
+    for k in range(3):
+        write(m, f'pas{k + 1}', flip(k, 1.0 - k, 0.25), 'pas')
+    write(m, 'voix1', space(layer((0, murmure(0, -2.0), 0), (0.0, flip(1, -3.0), -8)), 'cave', -7), 'voix')
+    write(m, 'voix2', space(murmure(1, -3.0), 'cave', -7), 'voix')
+    write(m, 'claque', layer((0, slam(-2.0, 0.5, 0), 0), (0.0, bk('wood', 381609, 0.0, 0.5, 2.0), -7)), 'attaque')
+    write(m, 'pages', layer((0, bk('pages', 484912, 0.0, 1.0, 1.0), 0), (0.0, bk('whoosh', 877978, 0.0, 0.8, 2.0), -6)), 'attaque')
+    write(m, 'sort', space(layer((0, bk('magic', 442774, 0.0, 1.4, -2.0), 0), (0.0, murmure(2, -5.0), -5)), 'cave', -7), 'impact')
+    write(m, 'eclat', layer((0, flip(2, 3.0, 0.3), 0), (0.0, bk('chime', 880771, 0.0, 0.5, 4.0), -9)), 'impact')
+    write(m, 'cri1', layer((0, bk('tear', 366909, 0.2, 0.5, 2.0), 0), (0.0, murmure(0, 4.0, 0.4), -4)), 'voix')
+    write(m, 'cri2', layer((0, slam(3.0, 0.3, 1), -3), (0.0, murmure(1, 5.0, 0.4), 0)), 'voix')
+    write(m, 'mort', space(layer((0, bk('tear', 620181, 0.3, 1.2, -2.0), 0), (0.4, bk('pages', 630003, 0.0, 1.2, -1.0), -3), (1.2, bk('bookdrop', 836521, 0.0, 0.8, -2.0), -2)), 'cave', -7), 'mort')
+    commun_biblio(m, 0.0)
+
+
+def encrelin(rng):
+    m = 'encrelin'
+    for k in range(3):
+        write(m, f'pas{k + 1}', bk('splat', (495117, 515621, 719131)[k], 0.0, 0.3, -3.0), 'pas')
+    write(m, 'voix1', space(layer((0, bk('gurgle', 720820, 0.2, 1.0, -2.0), 0), (0.0, murmure(0, -7.0), -8)), 'cave', -8), 'voix')
+    write(m, 'voix2', space(bk('gurgle', 726516, 0.1, 1.0, -4.0), 'cave', -8), 'voix')
+    write(m, 'gifle', layer((0, bk('whoosh', 886840, 0.0, 0.5, -3.0), -3), (0.08, bk('splat', 495118, 0.0, 0.6, -2.0), 0)), 'attaque')
+    write(m, 'crachat', layer((0, bk('gurgle', 720820, 0.8, 0.5, 3.0), -3), (0.15, bk('splat', 515621, 0.0, 0.4, 2.0), 0)), 'attaque')
+    write(m, 'deferlante', space(layer((0, bk('gurgle', 720820, 0.0, 1.5, -8.0), 0), (0.0, bk('splat', 495118, 0.0, 0.7, -6.0), -2), (0.1, bk('gurgle', 726516, 0.0, 1.2, -5.0), -5)), 'cave', -8), 'impact')
+    write(m, 'eclat', layer((0, bk('splat', 719131, 0.0, 0.55, -4.0), 0), (0.05, bk('splat', 683100, 0.0, 0.9, -3.0), -8)), 'impact')
+    write(m, 'cri1', layer((0, bk('splat', 495117, 0.0, 0.4, 3.0), 0), (0.0, bk('gurgle', 720820, 1.2, 0.5, 4.0), -4)), 'voix')
+    write(m, 'cri2', bk('splat', 683100, 0.0, 0.6, 1.0), 'voix')
+    write(m, 'mort', space(layer((0, bk('gurgle', 726516, 0.0, 1.5, -6.0), 0), (0.5, bk('splat', 495118, 0.0, 0.9, -7.0), -2), (1.1, bk('splat', 683100, 0.0, 1.0, -6.0), -6)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(bk('gurgle', 720820, 0.0, 1.6, -5.0), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(bk('splat', 683100, 0.0, 1.2, -5.0), 'cave', -6), 'ambiance')
+
+
+def relieur(rng):
+    m = 'relieur'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, bk('wood', (693581, 743678, 693582)[k], 0.0, 0.5, -5.0), 0), (0.0, flip(k, -6.0, 0.3), -9)), 'pas')
+    write(m, 'voix1', space(layer((0, bk('creak', 506665, 0.0, 1.0, -7.0), 0), (0.0, murmure(2, -9.0, 1.2), -5)), 'cave', -8), 'voix')
+    write(m, 'voix2', space(layer((0, bk('creak', 778462, 0.0, 1.1, -9.0), 0), (0.0, murmure(0, -10.0, 1.0), -6)), 'cave', -8), 'voix')
+    write(m, 'ecrasement', space(layer((0, dj.taiko(0, -5.0, 1.2), 0), (0.0, bk('wood', 529396, 0.0, 1.0, -4.0), -1), (0.03, slam(-9.0, 0.8, 0), -3), (0.1, bk('bookdrop', 178611, 0.0, 1.0, -3.0), -6)), 'cave', -8), 'impact')
+    write(m, 'lancer', layer((0, bk('whoosh', 877978, 0.0, 0.9, -4.0), 0), (0.0, bk('pages', 630003, 0.3, 0.7, -2.0), -7)), 'attaque')
+    write(m, 'rayonnage', space(layer((0, bk('bookdrop', 178611, 0.0, 1.3, -4.0), 0), (0.0, bk('creak', 647646, 0.0, 1.1, -8.0), -4), (0.25, slam(-6.0, 0.6, 1), -3), (0.6, bk('wood', 693581, 0.0, 0.8, -7.0), -3), (0.95, slam(-7.0, 0.6, 0), -4)), 'cave', -8), 'impact')
+    write(m, 'eclat', layer((0, bk('bookdrop', 351374, 0.0, 0.8, -2.0), 0), (0.0, bk('pages', 484912, 0.3, 0.8, 0.0), -5)), 'impact')
+    write(m, 'cri1', space(bk('creak', 506665, 0.0, 0.6, -3.0), 'cave', -9), 'voix')
+    write(m, 'cri2', layer((0, slam(-8.0, 0.5, 2), 0), (0.0, bk('creak', 778462, 0.0, 0.5, -5.0), -4)), 'voix')
+    write(m, 'mort', space(layer((0, bk('creak', 647646, 0.0, 1.2, -10.0), 0), (0.7, bk('bookdrop', 178611, 0.0, 1.3, -6.0), -1), (1.3, bk('bookdrop', 836521, 0.0, 1.0, -6.0), -2), (1.4, dj.taiko(0, -7.0, 1.4), -3), (1.7, bk('pages', 630003, 0.0, 1.0, -4.0), -8)), 'cave', -6), 'mort')
+    commun_biblio(m, -6.0)
+
+
+def plumacier(rng):
+    m = 'plumacier'
+    for k in range(3):
+        write(m, f'pas{k + 1}', bk('quill', 856167, 0.3 + 1.7 * k, 0.22, 2.0), 'pas')
+    write(m, 'voix1', space(layer((0, bk('quill', 856167, 1.0, 0.8, 4.0), 0), (0.0, murmure(1, 6.0, 0.6), -5)), 'cave', -8), 'voix')
+    write(m, 'voix2', space(murmure(2, 7.0, 0.6), 'cave', -8), 'voix')
+    write(m, 'estoc', layer((0, bk('whoosh', 683101, 0.0, 0.4, 5.0), 0), (0.12, bk('metalring' if False else 'bell', 515643, 0.0, 0.35, 3.0), -8)), 'attaque')
+    write(m, 'rature', layer((0, bk('quill', 856167, 2.0, 1.0, -3.0), 0), (0.0, bk('whoosh', 886840, 0.0, 0.9, 2.0), -3)), 'attaque')
+    write(m, 'calligraphie', space(layer((0, bk('whoosh', 877978, 0.0, 1.0, 4.0), 0), (0.0, bk('pages', 484912, 0.0, 0.9, 5.0), -5), (0.05, bk('shimmer', 877981, 0.0, 1.0, 2.0), -9)), 'cave', -9), 'attaque')
+    write(m, 'eclat', bk('wood', 536736, 0.0, 0.3, 7.0), 'impact')
+    write(m, 'cri1', layer((0, bk('quill', 856167, 3.0, 0.45, 8.0), 0), (0.0, flip(2, 6.0, 0.3), -5)), 'voix')
+    write(m, 'cri2', bk('tear', 366909, 0.5, 0.45, 6.0), 'voix')
+    write(m, 'mort', space(layer((0, bk('tear', 464113, 0.3, 0.9, 3.0), 0), (0.5, bk('quill', 856167, 4.0, 0.9, -6.0), -3), (1.15, bk('bell', 452379, 0.0, 0.9, -3.0), -9), (1.2, flip(3, 1.0, 0.5), -2)), 'cave', -7), 'mort')
+    commun_biblio(m, 4.0)
+
+
+def astrolabe(rng):
+    m = 'astrolabe'
+    write(m, 'pas', bk('gears', 275802, 0.2, 0.3, -3.0), 'pas')
+    write(m, 'voix1', space(layer((0, bk('gears', 275802, 0.5, 1.0, -7.0), 0), (0.0, bk('chime', 161316, 0.0, 1.2, -5.0), -5)), 'cave', -7), 'voix')
+    write(m, 'voix2', space(bk('bell', 553214, 0.0, 1.3, -7.0), 'cave', -7), 'voix')
+    write(m, 'orbite', space(layer((0, bk('whoosh', 877978, 0.0, 1.0, -2.0), 0), (0.25, bk('whoosh', 886840, 0.0, 0.9, -4.0), -2), (0.0, bk('bell', 452379, 0.0, 1.0, -8.0), -6)), 'cave', -8), 'impact')
+    write(m, 'comete', layer((0, bk('shimmer', 877981, 0.0, 1.1, 0.0), 0), (0.0, bk('magic', 876167, 0.0, 0.9, 0.0), -3)), 'attaque')
+    write(m, 'alignement', space(layer((0, dj.taiko(0, -5.0, 1.0), -3), (0.0, bk('chime', 880771, 0.0, 1.2, -3.0), 0), (0.0, bk('wood', 381609, 0.0, 0.8, -6.0), -6)), 'cave', -7), 'impact')
+    write(m, 'eclat', bk('chime', 879801, 0.0, 0.8, 5.0), 'impact')
+    write(m, 'cri1', layer((0, bk('bell', 452379, 0.0, 0.7, -2.0), 0), (0.0, bk('gears', 275802, 1.5, 0.4, 4.0), -5)), 'voix')
+    write(m, 'cri2', bk('bell', 553214, 0.0, 0.7, -3.0), 'voix')
+    write(m, 'mort', space(layer((0, bk('chime', 879801, 0.0, 1.8, -7.0), 0), (0.3, bk('gears', 275802, 2.0, 1.2, -9.0), -3), (1.35, bk('bookdrop', 351374, 0.0, 0.8, -1.0), -5), (1.4, bk('bell', 553214, 0.0, 1.4, -10.0), -5)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(bk('gears', 275802, 0.0, 1.8, -5.0), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(bk('shimmer', 844398, 0.0, 1.8, -4.0), 'cave', -5), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -3059,4 +3161,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'lionjade': lionjade, 'vulpenne': vulpenne, 'carpelong': carpelong, 'jademoine': jademoine, 'lampion': lampion,
         'homoncule': homoncule, 'cuvard': cuvard, 'alambique': alambique, 'chimerat': chimerat, 'gelatide': gelatide,
         'diablotin': diablotin, 'geolier': geolier, 'balistar': balistar, 'cendrier': cendrier, 'taurebrase': taurebrase,
-        'murenoir': murenoir, 'tritonide': tritonide, 'medusel': medusel, 'nautilame': nautilame, 'abyssin': abyssin}
+        'murenoir': murenoir, 'tritonide': tritonide, 'medusel': medusel, 'nautilame': nautilame, 'abyssin': abyssin,
+        'grimoirin': grimoirin, 'encrelin': encrelin, 'relieur': relieur, 'plumacier': plumacier, 'astrolabe': astrolabe}
