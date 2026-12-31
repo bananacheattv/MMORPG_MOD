@@ -3318,6 +3318,75 @@ def tp(grp, sid, d=0.6, st=0.0):
     return loudest('mdj_tempetes_' + grp, sid, d, st, 0.004, min(0.2, d / 3), 0.0)    # prises du Temple des Tempetes
 
 
+def cs(grp, sid, d=0.6, st=0.0):
+    return loudest('mdj_silence_' + grp, sid, d, st, 0.004, min(0.2, d / 3), 0.0)    # prises de la Cite du Silence
+
+
+def ecouteur(rng):
+    m = 'ecouteur'
+    write(m, 'frappe', two(cs('thud', 215162, 1.0, -3), cs('rock', 390771, 1.0, -2), 0, -5), 'attaque')
+    write(m, 'echo', space(two(cs('boom', 339437, 1.6, 0), cs('shriek', 427412, 1.0, -6), 0.05, -7), 'cave', -8), 'attaque')
+    write(m, 'secousse', space(two(cs('boom', 449696, 2.0, -3), cs('rubble', 232137, 1.6, -1), 0.05, -5), 'cave', -7), 'impact')
+    write(m, 'eclat', cs('boom', 539968, 0.6, 4), 'impact')
+    sanct_commun(m, [two(cs('thud', 342535, 0.3, -4), cs('heartbeat', 384662, 0.3, 0), 0, -9), two(cs('thud', 443844, 0.3, -4), cs('heartbeat', 384662, 0.3, 0), 0, -9), two(cs('thud', 443845, 0.3, -4), cs('heartbeat', 384662, 0.3, 0), 0, -9)],
+                 [cs('growl', 171178, 1.4, -3), cs('growl', 235177, 1.4, -4)],
+                 [cs('shriek', 442564, 0.6, -4), cs('growl', 262431, 0.6, 0)],
+                 layer((0, cs('growl', 389617, 2.0, -5), 0), (0.5, cs('rubble', 389618, 1.6, -2), -5), (1.1, cs('thud', 641040, 1.0, -5), -2)),
+                 [cs('heartbeat', 410378, 2.0, -2), cs('heartbeat', 524936, 2.0, -3)])
+
+
+def chuchoteur(rng):
+    m = 'chuchoteur'
+    write(m, 'murmures', space(two(cs('whisper', 120675, 1.2, 0), cs('whoosh', 369011, 0.6, -3), 0.1, -9), 'cave', -8), 'attaque')
+    write(m, 'plainte', space(two(cs('wail', 585678, 2.2, 0), cs('whisper', 255805, 1.6, -3), 0, -5), 'cave', -6), 'attaque')
+    write(m, 'suaire', space(two(cs('breath', 152721, 2.0, -3), cs('wail', 639426, 1.6, -6), 0.1, -8), 'cave', -8), 'impact')
+    write(m, 'eclat', two(cs('soul', 484991, 0.6, 4), cs('breath', 204966, 0.4, 2), 0, -5), 'impact')
+    sanct_commun(m, [cs('cloth', 443466, 0.35, -3), cs('cloth', 494797, 0.35, -3), cs('cloth', 496188, 0.35, -3)],
+                 [cs('whisper', 362333, 1.6, -2), cs('whisper', 369913, 1.6, -4)],
+                 [cs('wail', 639426, 0.7, 2), cs('wail', 718952, 0.7, 1)],
+                 layer((0, cs('wail', 718952, 2.0, -4), 0), (0.6, cs('whisper', 438989, 1.4, -5), -4), (1.2, cs('breath', 368615, 1.0, -5), -5)),
+                 [cs('whisper', 444449, 2.2, -4), cs('breath', 427693, 2.0, -4)])
+
+
+def ameporteur(rng):
+    m = 'ameporteur'
+    write(m, 'balancier', two(cs('whoosh', 403973, 0.7, -3), cs('chain', 344585, 0.9, 0), 0.05, -5), 'attaque')
+    write(m, 'ames', space(two(cs('soul', 484991, 1.2, 0), cs('whisper', 620041, 1.0, 1), 0.1, -8), 'cave', -8), 'attaque')
+    write(m, 'veillee', space(two(cs('soul', 484992, 2.2, -4), cs('wail', 585678, 2.0, -3), 0.1, -8), 'cave', -6), 'impact')
+    write(m, 'eclat', two(cs('soul', 484992, 0.7, 3), cs('glass', 199906, 0.4, 3), 0, -10), 'impact')
+    sanct_commun(m, [two(cs('thud', 653370, 0.25, 0), cs('chain', 536737, 0.25, 2), 0.02, -10), two(cs('thud', 878235, 0.25, 0), cs('chain', 536737, 0.25, 2), 0.02, -10), two(cs('thud', 879272, 0.25, 0), cs('chain', 536737, 0.25, 2), 0.02, -10)],
+                 [cs('breath', 473525, 1.4, -4), cs('breath', 626085, 1.4, -5)],
+                 [cs('growl', 559953, 0.6, 3), cs('growl', 559957, 0.6, 2)],
+                 layer((0, cs('glass', 321143, 1.4, 0), 0), (0.15, cs('soul', 484991, 1.8, -5), -3), (0.6, cs('chain', 593458, 1.2, -3), -5), (1.1, cs('thud', 215162, 0.9, -2), -3)),
+                 [cs('chain', 829013, 1.6, -4), cs('chain', 873305, 1.6, -5)])
+
+
+def tisselaine(rng):
+    m = 'tisselaine'
+    write(m, 'morsure', two(cs('chitter', 417299, 0.5, 0), cs('spider', 250519, 0.6, -1), 0.05, -4), 'attaque')
+    write(m, 'pelotes', two(cs('whoosh', 405553, 0.6, 2), cs('rope', 330250, 0.6, 3), 0, -6), 'attaque')
+    write(m, 'toile', two(cs('rope', 391946, 1.4, -2), cs('cloth', 802490, 0.8, -4), 0.1, -4), 'impact')
+    write(m, 'eclat', cs('cloth', 877979, 0.45, 3), 'impact')
+    sanct_commun(m, [two(cs('spider', 255694, 0.2, 3), cs('cloth', 494797, 0.2, 5), 0, -6), two(cs('spider', 403966, 0.2, 3), cs('cloth', 496188, 0.2, 5), 0, -6), two(cs('spider', 408572, 0.2, 3), cs('cloth', 802490, 0.2, 5), 0, -6)],
+                 [cs('spider', 672710, 1.0, 0), cs('chitter', 800277, 1.0, -2)],
+                 [cs('squeak', 288941, 0.5, 3), cs('squeak', 344037, 0.5, 2)],
+                 layer((0, cs('squeak', 442564, 1.2, -1), 0), (0.4, cs('rope', 472287, 1.4, -2), -4), (1.0, cs('cloth', 443466, 0.8, -3), -4)),
+                 [cs('spider', 672712, 1.6, -1), cs('rope', 676988, 1.4, 2)])
+
+
+def taciturne(rng):
+    m = 'taciturne'
+    write(m, 'taille', two(cs('sword', 441666, 0.8, -3), cs('whoosh', 449996, 0.7, -4), 0, -5), 'attaque')
+    write(m, 'estoc', two(cs('whoosh', 459941, 0.9, -5), cs('clang', 56251, 0.8, -4), 0.25, -6), 'attaque')
+    write(m, 'baillon', space(two(cs('boom', 630030, 2.4, -5), cs('clang', 56252, 1.8, -7), 0, -6), 'cave', -6), 'impact')
+    write(m, 'eclat', two(cs('sword', 442903, 0.6, -2), cs('clang', 56253, 0.5, 0), 0, -5), 'impact')
+    sanct_commun(m, [two(cs('thud', 342535, 0.25, -2), cs('clang', 125404, 0.2, -2), 0.02, -14), two(cs('thud', 641040, 0.25, -2), cs('clang', 125404, 0.2, -2), 0.02, -14), two(cs('thud', 878235, 0.25, -2), cs('clang', 125404, 0.2, -2), 0.02, -14)],
+                 [cs('clang', 416921, 0.9, -8), cs('chain', 874471, 1.0, -5)],
+                 [cs('clang', 488954, 0.5, -3), cs('clang', 801734, 0.5, -4)],
+                 layer((0, cs('clang', 842171, 1.6, -5), 0), (0.45, cs('clang', 56251, 1.0, -7), -3), (0.9, cs('thud', 443844, 1.0, -4), -1), (1.1, cs('chain', 344585, 1.0, -4), -6)),
+                 [cs('breath', 204966, 2.0, -7), cs('chain', 593458, 1.6, -7)])
+
+
 def foudrelin(rng):
     m = 'foudrelin'
     write(m, 'griffes', two(tp('whoosh', 650564, 0.4, 4.0), tp('zap', 536741, 0.5, 2.0), 0.08, -3), 'attaque')
@@ -3476,4 +3545,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'givrelame': givrelame, 'aurorine': aurorine, 'vitrailline': vitrailline, 'cryolithe': cryolithe, 'glasonneur': glasonneur,
         'rouagier': rouagier, 'pendulier': pendulier, 'coucoulame': coucoulame, 'remontoir': remontoir, 'chronophage': chronophage,
         'foudrelin': foudrelin, 'cumulon': cumulon, 'tonnerrolithe': tonnerrolithe, 'griffoudre': griffoudre, 'tempestaire': tempestaire,
+        'ecouteur': ecouteur, 'chuchoteur': chuchoteur, 'ameporteur': ameporteur, 'tisselaine': tisselaine, 'taciturne': taciturne,
         'retiaire': retiaire, 'myrmillon': myrmillon, 'fauvarene': fauvarene, 'sagittaure': sagittaure, 'aquilin': aquilin}

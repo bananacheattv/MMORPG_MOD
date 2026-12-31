@@ -384,6 +384,22 @@ public final class DungeonMobConfigs {
         MobConfig tt4 = mob(m, "tempestaire", "Tempestaire", 90, Role.LANCEUR, 0.23);
         drop(tt4, "piece_or", 0.9, 14, 28);
         drop(tt4, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Cite du Silence (niveau 95)
+        MobConfig cs0 = mob(m, "ecouteur", "Écouteur", 95, Role.BRUTE, 0.23);
+        drop(cs0, "piece_or", 0.9, 15, 30);
+        drop(cs0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cs1 = mob(m, "chuchoteur", "Chuchoteur", 95, Role.DISTANCE, 0.26);
+        drop(cs1, "piece_or", 0.9, 15, 30);
+        drop(cs1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cs2 = mob(m, "ameporteur", "Âmeporteur", 95, Role.LANCEUR, 0.23);
+        drop(cs2, "piece_or", 0.9, 15, 30);
+        drop(cs2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cs3 = mob(m, "tisselaine", "Tisselaine", 95, Role.RAPIDE, 0.31);
+        drop(cs3, "piece_or", 0.9, 15, 30);
+        drop(cs3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cs4 = mob(m, "taciturne", "Taciturne", 95, Role.BRUTE, 0.25);
+        drop(cs4, "piece_or", 0.9, 15, 30);
+        drop(cs4, "pierre_amelioration", 0.12, 1, 1);
         // ---- Tour de l'Horloge (niveau 85)
         MobConfig th0 = mob(m, "rouagier", "Rouagier", 85, Role.BRUTE, 0.25);
         drop(th0, "piece_or", 0.9, 13, 26);

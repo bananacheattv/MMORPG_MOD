@@ -136,7 +136,8 @@ public final class DungeonBuilder {
                     java.util.Map.entry("colisee_marbre", List.of("retiaire", "myrmillon", "fauvarene", "sagittaure", "aquilin")),
                     java.util.Map.entry("sanctuaire_glace", List.of("givrelame", "aurorine", "vitrailline", "cryolithe", "glasonneur")),
                     java.util.Map.entry("tour_horloge", List.of("rouagier", "pendulier", "coucoulame", "remontoir", "chronophage")),
-                    java.util.Map.entry("temple_tempetes", List.of("foudrelin", "cumulon", "tonnerrolithe", "griffoudre", "tempestaire")));
+                    java.util.Map.entry("temple_tempetes", List.of("foudrelin", "cumulon", "tonnerrolithe", "griffoudre", "tempestaire")),
+                    java.util.Map.entry("cite_silence", List.of("ecouteur", "chuchoteur", "ameporteur", "tisselaine", "taciturne")));
 
             /** Champion de chaque donjon qui a ses mobs : son plus gros. */
             static final java.util.Map<String, String> ELITE = java.util.Map.ofEntries(
@@ -149,7 +150,8 @@ public final class DungeonBuilder {
                     java.util.Map.entry("bibliotheque_arcanique", "relieur"),
                     java.util.Map.entry("colisee_marbre", "myrmillon"),
                     java.util.Map.entry("sanctuaire_glace", "glasonneur"),
-                    java.util.Map.entry("tour_horloge", "pendulier"), java.util.Map.entry("temple_tempetes", "tonnerrolithe"));
+                    java.util.Map.entry("tour_horloge", "pendulier"), java.util.Map.entry("temple_tempetes", "tonnerrolithe"),
+                    java.util.Map.entry("cite_silence", "ecouteur"));
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {

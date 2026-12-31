@@ -35,6 +35,7 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.sanctuaire.SanctuaireMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.horloge.HorlogeMobsClient.renderers(event);
         com.mmorpg.client.model.donjonmob.tempetes.TempetesMobsClient.renderers(event);
+        com.mmorpg.client.model.donjonmob.silence.SilenceMobsClient.renderers(event);
     }
 
     @SubscribeEvent
@@ -57,5 +58,6 @@ public final class DungeonMobClient {
         com.mmorpg.client.model.donjonmob.sanctuaire.SanctuaireMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.horloge.HorlogeMobsClient.layers(event);
         com.mmorpg.client.model.donjonmob.tempetes.TempetesMobsClient.layers(event);
+        com.mmorpg.client.model.donjonmob.silence.SilenceMobsClient.layers(event);
     }
 }

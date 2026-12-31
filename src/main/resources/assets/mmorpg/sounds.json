@@ -16919,5 +16919,440 @@
         "name": "mmorpg:tempestaire/ambiance2"
       }
     ]
+  },
+  "ecouteur.pas": {
+    "subtitle": "subtitles.mmorpg.ecouteur.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/pas1"
+      },
+      {
+        "name": "mmorpg:ecouteur/pas2"
+      },
+      {
+        "name": "mmorpg:ecouteur/pas3"
+      }
+    ]
+  },
+  "ecouteur.voix": {
+    "subtitle": "subtitles.mmorpg.ecouteur.voix",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/voix1"
+      },
+      {
+        "name": "mmorpg:ecouteur/voix2"
+      }
+    ]
+  },
+  "ecouteur.frappe": {
+    "subtitle": "subtitles.mmorpg.ecouteur.frappe",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/frappe"
+      }
+    ]
+  },
+  "ecouteur.echo": {
+    "subtitle": "subtitles.mmorpg.ecouteur.echo",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/echo"
+      }
+    ]
+  },
+  "ecouteur.secousse": {
+    "subtitle": "subtitles.mmorpg.ecouteur.secousse",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/secousse"
+      }
+    ]
+  },
+  "ecouteur.eclat": {
+    "subtitle": "subtitles.mmorpg.ecouteur.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/eclat"
+      }
+    ]
+  },
+  "ecouteur.cri": {
+    "subtitle": "subtitles.mmorpg.ecouteur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/cri1"
+      },
+      {
+        "name": "mmorpg:ecouteur/cri2"
+      }
+    ]
+  },
+  "ecouteur.mort": {
+    "subtitle": "subtitles.mmorpg.ecouteur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/mort"
+      }
+    ]
+  },
+  "ecouteur.ambiance": {
+    "subtitle": "subtitles.mmorpg.ecouteur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ecouteur/ambiance1"
+      },
+      {
+        "name": "mmorpg:ecouteur/ambiance2"
+      }
+    ]
+  },
+  "chuchoteur.pas": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/pas1"
+      },
+      {
+        "name": "mmorpg:chuchoteur/pas2"
+      },
+      {
+        "name": "mmorpg:chuchoteur/pas3"
+      }
+    ]
+  },
+  "chuchoteur.voix": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.voix",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/voix1"
+      },
+      {
+        "name": "mmorpg:chuchoteur/voix2"
+      }
+    ]
+  },
+  "chuchoteur.murmures": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.murmures",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/murmures"
+      }
+    ]
+  },
+  "chuchoteur.plainte": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.plainte",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/plainte"
+      }
+    ]
+  },
+  "chuchoteur.suaire": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.suaire",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/suaire"
+      }
+    ]
+  },
+  "chuchoteur.eclat": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/eclat"
+      }
+    ]
+  },
+  "chuchoteur.cri": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/cri1"
+      },
+      {
+        "name": "mmorpg:chuchoteur/cri2"
+      }
+    ]
+  },
+  "chuchoteur.mort": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/mort"
+      }
+    ]
+  },
+  "chuchoteur.ambiance": {
+    "subtitle": "subtitles.mmorpg.chuchoteur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:chuchoteur/ambiance1"
+      },
+      {
+        "name": "mmorpg:chuchoteur/ambiance2"
+      }
+    ]
+  },
+  "ameporteur.pas": {
+    "subtitle": "subtitles.mmorpg.ameporteur.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/pas1"
+      },
+      {
+        "name": "mmorpg:ameporteur/pas2"
+      },
+      {
+        "name": "mmorpg:ameporteur/pas3"
+      }
+    ]
+  },
+  "ameporteur.voix": {
+    "subtitle": "subtitles.mmorpg.ameporteur.voix",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/voix1"
+      },
+      {
+        "name": "mmorpg:ameporteur/voix2"
+      }
+    ]
+  },
+  "ameporteur.balancier": {
+    "subtitle": "subtitles.mmorpg.ameporteur.balancier",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/balancier"
+      }
+    ]
+  },
+  "ameporteur.ames": {
+    "subtitle": "subtitles.mmorpg.ameporteur.ames",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/ames"
+      }
+    ]
+  },
+  "ameporteur.veillee": {
+    "subtitle": "subtitles.mmorpg.ameporteur.veillee",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/veillee"
+      }
+    ]
+  },
+  "ameporteur.eclat": {
+    "subtitle": "subtitles.mmorpg.ameporteur.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/eclat"
+      }
+    ]
+  },
+  "ameporteur.cri": {
+    "subtitle": "subtitles.mmorpg.ameporteur.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/cri1"
+      },
+      {
+        "name": "mmorpg:ameporteur/cri2"
+      }
+    ]
+  },
+  "ameporteur.mort": {
+    "subtitle": "subtitles.mmorpg.ameporteur.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/mort"
+      }
+    ]
+  },
+  "ameporteur.ambiance": {
+    "subtitle": "subtitles.mmorpg.ameporteur.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:ameporteur/ambiance1"
+      },
+      {
+        "name": "mmorpg:ameporteur/ambiance2"
+      }
+    ]
+  },
+  "tisselaine.pas": {
+    "subtitle": "subtitles.mmorpg.tisselaine.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/pas1"
+      },
+      {
+        "name": "mmorpg:tisselaine/pas2"
+      },
+      {
+        "name": "mmorpg:tisselaine/pas3"
+      }
+    ]
+  },
+  "tisselaine.voix": {
+    "subtitle": "subtitles.mmorpg.tisselaine.voix",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/voix1"
+      },
+      {
+        "name": "mmorpg:tisselaine/voix2"
+      }
+    ]
+  },
+  "tisselaine.morsure": {
+    "subtitle": "subtitles.mmorpg.tisselaine.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/morsure"
+      }
+    ]
+  },
+  "tisselaine.pelotes": {
+    "subtitle": "subtitles.mmorpg.tisselaine.pelotes",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/pelotes"
+      }
+    ]
+  },
+  "tisselaine.toile": {
+    "subtitle": "subtitles.mmorpg.tisselaine.toile",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/toile"
+      }
+    ]
+  },
+  "tisselaine.eclat": {
+    "subtitle": "subtitles.mmorpg.tisselaine.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/eclat"
+      }
+    ]
+  },
+  "tisselaine.cri": {
+    "subtitle": "subtitles.mmorpg.tisselaine.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/cri1"
+      },
+      {
+        "name": "mmorpg:tisselaine/cri2"
+      }
+    ]
+  },
+  "tisselaine.mort": {
+    "subtitle": "subtitles.mmorpg.tisselaine.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/mort"
+      }
+    ]
+  },
+  "tisselaine.ambiance": {
+    "subtitle": "subtitles.mmorpg.tisselaine.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:tisselaine/ambiance1"
+      },
+      {
+        "name": "mmorpg:tisselaine/ambiance2"
+      }
+    ]
+  },
+  "taciturne.pas": {
+    "subtitle": "subtitles.mmorpg.taciturne.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/pas1"
+      },
+      {
+        "name": "mmorpg:taciturne/pas2"
+      },
+      {
+        "name": "mmorpg:taciturne/pas3"
+      }
+    ]
+  },
+  "taciturne.voix": {
+    "subtitle": "subtitles.mmorpg.taciturne.voix",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/voix1"
+      },
+      {
+        "name": "mmorpg:taciturne/voix2"
+      }
+    ]
+  },
+  "taciturne.taille": {
+    "subtitle": "subtitles.mmorpg.taciturne.taille",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/taille"
+      }
+    ]
+  },
+  "taciturne.estoc": {
+    "subtitle": "subtitles.mmorpg.taciturne.estoc",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/estoc"
+      }
+    ]
+  },
+  "taciturne.baillon": {
+    "subtitle": "subtitles.mmorpg.taciturne.baillon",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/baillon"
+      }
+    ]
+  },
+  "taciturne.eclat": {
+    "subtitle": "subtitles.mmorpg.taciturne.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/eclat"
+      }
+    ]
+  },
+  "taciturne.cri": {
+    "subtitle": "subtitles.mmorpg.taciturne.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/cri1"
+      },
+      {
+        "name": "mmorpg:taciturne/cri2"
+      }
+    ]
+  },
+  "taciturne.mort": {
+    "subtitle": "subtitles.mmorpg.taciturne.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/mort"
+      }
+    ]
+  },
+  "taciturne.ambiance": {
+    "subtitle": "subtitles.mmorpg.taciturne.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:taciturne/ambiance1"
+      },
+      {
+        "name": "mmorpg:taciturne/ambiance2"
+      }
+    ]
   }
 }
