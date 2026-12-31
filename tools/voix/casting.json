@@ -4,7 +4,8 @@
    "Flammèche"
   ],
   "voix": "A friendly little dragon sidekick in an animated movie: young, gentle, bright but soft voice, calm joyful energy. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Tu connais déjà les premières étapes ! Consulte le Wiki pour découvrir les activités, puis suis tes quêtes. Donjons, guildes et arènes t'attendent sur le chemin du niveau 100."
  },
  "narrateur": {
   "personnages": [
@@ -12,119 +13,136 @@
    "Aeloria"
   ],
   "voix": "A storyteller opening a fantasy movie, male, about sixty. Deep, warm voice. A believable, sober performance: calm and intriguing, natural intonation, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3002
+  "graine": 3002,
+  "essai": "Tombeau des Sables. Un roi y pose ses questions depuis trois mille ans"
  },
  "selene": {
   "personnages": [
    "Sélène"
   ],
   "voix": "A female archivist, about forty. Clear, gentle, composed mezzo voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Bienvenue à la Citadelle ! Je suis Sélène, l'archiviste. Ici commence ta route vers le niveau 100. Tu progresseras avec les quêtes, les boss, la forge et tes compagnons."
  },
  "kael": {
   "personnages": [
    "Kaël"
   ],
   "voix": "A young man, about twenty-five, a friendly scout. Light, relaxed tenor voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je suis Kaël. Une classe choisie, traverse le portail du spawn pour rejoindre les ateliers et les marchands. Dans les mines, cherche les minerais. Dans les plaines, chasse et récolte. Les donjons abritent les boss."
  },
  "borin": {
   "personnages": [
    "Borin"
   ],
   "voix": "A stocky dwarf master craftsman in an animated movie, male, about fifty. Deep, warm voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Borin, maître artisan. Les boss et les quêtes donnent les parchemins des équipements que tu veux fabriquer. Apprends le parchemin correspondant, réunis les matériaux, puis utilise la forge arcanique."
  },
  "elyra": {
   "personnages": [
    "Élyra"
   ],
   "voix": "A woman, about thirty-five, a guild leader. Warm, calm alto voice, reassuring. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je suis Élyra. Une guilde réunit des membres, une banque d'or, et une progression commune jusqu'au niveau dix. Chaque passage demande de l'expérience, un gardien d'Yggdrasil vaincu, et dix mille pièces d'or de guilde."
  },
  "neria": {
   "personnages": [
    "Néria"
   ],
   "voix": "An arena captain in an animated movie, female, about thirty. Confident voice. A believable, sober performance: determined and engaged, natural intonation, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Une fois le groupe complet, confirme l'invitation. Frappe le cristal mobile pour le prendre aux couleurs de ton équipe. Le cristal rapporte un point toutes les deux secondes, une élimination dix. La première équipe à 500 points gagne."
  },
  "maelys": {
   "personnages": [
    "Maëlys"
   ],
   "voix": "A young woman welcoming travellers, about twenty-two. Fresh, friendly, smiling voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "orin": {
   "personnages": [
    "Orin"
   ],
   "voix": "A craftsman, male, about fifty. Warm, calm baritone, good-natured. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "lysandre": {
   "personnages": [
    "Lysandre"
   ],
   "voix": "A female steward, about forty-five. Poised, precise, polite and slightly dry voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "erian": {
   "personnages": [
    "Érian"
   ],
   "voix": "A male ranger, about thirty-five. Calm, low, soft-spoken but fully voiced. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "vael": {
   "personnages": [
    "Capitaine Vaël"
   ],
   "voix": "A veteran army captain, male, about fifty. Firm, deep, authoritative baritone. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "thorgal": {
   "personnages": [
    "Thorgal"
   ],
   "voix": "An old blacksmith, male, about sixty. Deep, warm, round bass voice, slow and calm. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "maitre": {
   "personnages": [
    "Maître des classes"
   ],
   "voix": "An old male master, about seventy. Calm, wise, measured, warm voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "maitre_guerrier": {
   "personnages": [
    "Maître Guerrier"
   ],
   "voix": "A male warrior instructor, about forty. Strong, deep, confident and direct voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Tu veux frapper fort ? Alors tu es au bon endroit ! De l'acier bien lourd, un cri de guerre, et une rage que rien n'arrête. Voilà ce que c'est, un Guerrier !"
  },
  "maitre_mage": {
   "personnages": [
    "Maître Mage"
   ],
   "voix": "An archmage, female, about fifty. Low, smooth, calm and mysterious voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Le feu, la glace, la foudre... Tout cela dort déjà en toi. On dit le Mage fragile. Ceux qui le disent n'ont jamais eu le temps de le répéter."
  },
  "maitre_archer": {
   "personnages": [
    "Maître Archer"
   ],
   "voix": "A female archer instructor, about twenty-eight. Clear, light, lively voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Un bon Archer, tu ne le vois pas. Tu entends juste la corde. Rapide, précis, et déjà loin. Alors, ça te tente ?"
  },
  "maitre_paladin": {
   "personnages": [
    "Maître Paladin"
   ],
   "voix": "A male paladin, about forty-five. Warm, noble, reassuring baritone. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Quand les autres reculent, le Paladin avance. Il prend les coups, pour que ses compagnons n'aient pas à le faire. Es-tu prêt à porter ce bouclier ?"
  },
  "h1": {
   "personnages": [
@@ -139,7 +157,8 @@
    "Vladimir"
   ],
   "voix": "A young man, about twenty, a villager. Warm, slightly shy tenor voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Tout est calme aujourd'hui. Profites-en, ça ne dure jamais."
  },
  "h2": {
   "personnages": [
@@ -154,7 +173,8 @@
    "Wilfrid"
   ],
   "voix": "A man, about forty-five, a villager. Round, friendly baritone voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Bonne route, voyageur. Et garde un œil derrière toi."
  },
  "h3": {
   "personnages": [
@@ -169,7 +189,8 @@
    "Yvain"
   ],
   "voix": "An old man, about seventy, a villager. Soft, calm, kind voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "h4": {
   "personnages": [
@@ -184,7 +205,8 @@
    "Éloi"
   ],
   "voix": "A man, about thirty-five, a traveller. Low, sober, natural voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "f1": {
   "personnages": [
@@ -197,7 +219,8 @@
    "Xanthe"
   ],
   "voix": "A young woman, about nineteen, a villager. Bright, natural voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Bonne route, voyageur. Et garde un œil derrière toi."
  },
  "f2": {
   "personnages": [
@@ -210,7 +233,8 @@
    "Yseult"
   ],
   "voix": "A woman, about forty, a villager. Warm, frank, natural voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Bonne route, voyageur. Et garde un œil derrière toi."
  },
  "f3": {
   "personnages": [
@@ -223,7 +247,8 @@
    "Zélie"
   ],
   "voix": "An old woman, about seventy, a villager. Soft, tender, calm voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "f4": {
   "personnages": [
@@ -235,34 +260,39 @@
    "Viviane"
   ],
   "voix": "A woman, about thirty, a traveller. Clear, low, calm voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Bonne route, voyageur. Et garde un œil derrière toi."
  },
  "brenn": {
   "personnages": [
    "Brenn"
   ],
   "voix": "A male gamekeeper, about forty. Medium-deep, friendly, unhurried voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "orion": {
   "personnages": [
    "Orion"
   ],
   "voix": "A man, about thirty-five, a watcher. Soft, serious, calm baritone. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "sora": {
   "personnages": [
    "Sora"
   ],
   "voix": "A young woman, about twenty-five. Gentle, quiet, light and kind voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  },
  "ashe": {
   "personnages": [
    "Ashe"
   ],
   "voix": "A man, about thirty, an ember hunter. Lively, confident mid-range voice. A believable, sober performance: natural, relaxed intonation with a touch of warmth, restrained acting, not theatrical. Clean voice, no rasp, no distortion. Native French speaker from France. Studio recording, no music.",
-  "graine": 3000
+  "graine": 3000,
+  "essai": "Je n'ai rien de plus à te confier pour l'instant. Reviens me voir plus tard !"
  }
 }
