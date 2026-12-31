@@ -69,6 +69,13 @@ public final class MascotDialogClient {
             if (distance < best) { best = distance; portrait = n; }
         }
     }
+    /** La voix du texte affiche vient d'arriver du serveur : le dialogue dure autant qu'elle. */
+    static boolean voiced(int line, int millis) {
+        if (closed || text.hashCode() != line || !visible()) return false;
+        until = Math.max(until, System.currentTimeMillis() + millis + 2500L);
+        return true;
+    }
+    static String speaker() { return speaker; }
     public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.gui.hud.isHidden()) return;

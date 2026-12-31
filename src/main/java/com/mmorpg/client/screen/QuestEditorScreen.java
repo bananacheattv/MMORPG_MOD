@@ -30,6 +30,7 @@ public final class QuestEditorScreen extends MmoScreen {
     private boolean editingNpc,success=true,saving;
     private String expected="",npcDialogue="";
     private boolean editingDialogue,editingLook;
+    private final NpcPreview preview=new NpcPreview();
     private final List<Label> fieldLabels=new ArrayList<>();
     private record Label(String text,int x,int y) {}
     public QuestEditorScreen(CompoundTag data) {super("Atelier de quêtes");draft.name="Nouvelle quête";draft.objectives.add(new QuestDef.Objective());receive(data);}
@@ -217,16 +218,18 @@ public final class QuestEditorScreen extends MmoScreen {
         button(g,rx+rw-49,top+25,49,19,"Aspect",true,editingLook?Ui.GOLD:Ui.MUTED,()->{editingLook=true;editingDialogue=false;rebuild();});
         if(editingDialogue||!editingLook)return;
         int h=ph<270?20:24;
-        button(g,rx,fy,rw/2-3,18,"Apparence : "+com.mmorpg.entity.NpcEntity.APPEARANCES[npcSkin]+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(int i=0;i<com.mmorpg.entity.NpcEntity.SKINS;i++)c.add(new Choice(Integer.toString(i),com.mmorpg.entity.NpcEntity.APPEARANCES[i]));choose("Apparence",c,v->npcSkin=Integer.parseInt(v));});
-        button(g,rx+rw/2+3,fy,rw/2-3,18,com.mmorpg.entity.NpcEntity.Role.byId(npcRole).label+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(var r:com.mmorpg.entity.NpcEntity.Role.values())c.add(new Choice(Integer.toString(r.ordinal()),r.label));choose("Rôle",c,v->npcRole=Integer.parseInt(v));});
-        button(g,rx,fy+h,rw/2-3,18,"Taille : x"+npcScale+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(float f:com.mmorpg.entity.NpcEntity.SCALES)c.add(new Choice(Float.toString(f),"x"+f));choose("Taille",c,v->npcScale=Float.parseFloat(v));});
-        button(g,rx+rw/2+3,fy+h,rw/2-3,18,"Pose : "+com.mmorpg.entity.NpcEntity.POSES[Math.floorMod(npcPose,com.mmorpg.entity.NpcEntity.POSES.length)]+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(int i=0;i<com.mmorpg.entity.NpcEntity.POSES.length;i++)c.add(new Choice(Integer.toString(i),com.mmorpg.entity.NpcEntity.POSES[i]));choose("Pose",c,v->npcPose=Integer.parseInt(v));});
+        button(g,rx,fy,rw/2-3,18,"Skin : "+com.mmorpg.entity.NpcEntity.APPEARANCES[npcSkin]+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(int i=0;i<com.mmorpg.entity.NpcEntity.SKINS;i++)c.add(new Choice(Integer.toString(i),com.mmorpg.entity.NpcEntity.APPEARANCES[i]));var chooser=new EditorChoiceScreen(this,"Apparence",c,v->npcSkin=Integer.parseInt(v));chooser.previewSkins(npcSkin,npcPose);minecraft.gui.setScreen(chooser);});
+        button(g,rx,fy+h,rw/2-3,18,com.mmorpg.entity.NpcEntity.Role.byId(npcRole).label+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(var r:com.mmorpg.entity.NpcEntity.Role.values())c.add(new Choice(Integer.toString(r.ordinal()),r.label));choose("Rôle",c,v->npcRole=Integer.parseInt(v));});
+        button(g,rx,fy+2*h,rw/2-3,18,"Taille : x"+npcScale+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(float f:com.mmorpg.entity.NpcEntity.SCALES)c.add(new Choice(Float.toString(f),"x"+f));choose("Taille",c,v->npcScale=Float.parseFloat(v));});
+        button(g,rx,fy+3*h,rw/2-3,18,"Pose : "+com.mmorpg.entity.NpcEntity.POSES[Math.floorMod(npcPose,com.mmorpg.entity.NpcEntity.POSES.length)]+" ▾",true,Ui.GOLD,()->{var c=new ArrayList<Choice>();for(int i=0;i<com.mmorpg.entity.NpcEntity.POSES.length;i++)c.add(new Choice(Integer.toString(i),com.mmorpg.entity.NpcEntity.POSES[i]));choose("Pose",c,v->npcPose=Integer.parseInt(v));});
+        int px=rx+rw/2+3,pw2=rw/2-3,ph2=top+ph-44-fy;
+        preview.render(g,px,fy,pw2,ph2,npcSkin,npcPose,spinZone("skin",px,fy,pw2,ph2));
         if(!npcId.isEmpty()){
-            button(g,rx,fy+2*h,rw/2-3,18,"Placer ici",true,Ui.GOLD,()->npcAction("move_npc"));
-            button(g,rx+rw/2+3,fy+2*h,rw/2-3,18,"Tourner de 90°",true,Ui.GOLD,()->npcAction("rotate_npc"));
+            button(g,rx,fy+4*h,rw/4-3,18,"Placer ici",true,Ui.GOLD,()->npcAction("move_npc"));
+            button(g,rx+rw/4,fy+4*h,rw/4-3,18,"Tourner 90°",true,Ui.GOLD,()->npcAction("rotate_npc"));
             npcs.stream().filter(n->npcId.equals(n.getStringOr("id",""))).findFirst().ifPresent(n->{
                 var pos=net.minecraft.core.BlockPos.of(n.getLongOr("pos",0));
-                g.text(font,"Position : "+pos.getX()+", "+pos.getY()+", "+pos.getZ(),rx,fy+2*h+22,Ui.MUTED,false);
+                g.text(font,"Position : "+pos.getX()+", "+pos.getY()+", "+pos.getZ(),rx,fy+5*h,Ui.MUTED,false);
             });
         }
     }

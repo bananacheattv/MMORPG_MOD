@@ -48,6 +48,7 @@ public final class MascotGuide {
     /** Bulle de dialogue d'un PNJ de quetes (titre = nom du PNJ) affichee a l'ecran du joueur. */
     public static void say(ServerPlayer p, String speaker, String text) {
         Net.toPlayer(p, new Payloads.Notify(Payloads.Notify.MASCOT, text, speaker, 0xFFE0302A));
+        com.mmorpg.voice.AutoVoice.speak(p, speaker, text);
     }
 
     /** Anciens joueurs : tutoriel considere comme termine (aucune quete de depart ni equipement redonnes). */

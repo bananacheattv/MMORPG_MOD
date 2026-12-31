@@ -22,6 +22,14 @@ CASTING = json.loads((ICI / "casting.json").read_text("utf-8"))
 QUI = {p: v for v, c in CASTING.items() for p in c["personnages"]}
 
 
+def ffmpeg():
+    import shutil
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def voix(qui):
     return QUI.get(qui) or QUI.get(qui.split(" ·")[0])
 
@@ -71,7 +79,7 @@ def ecrire(wav, sr, sortie):
     with tempfile.TemporaryDirectory() as d:
         sf.write(f"{d}/a.wav", wav, sr)
         coupe = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.04"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{d}/a.wav", "-af",
+        subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", f"{d}/a.wav", "-af",
                         f"highpass=f=60,{coupe},areverse,{coupe.replace('0.04', '0.12')},areverse,loudnorm=I=-17:TP=-1.5:LRA=11",
                         "-ac", "1", "-ar", "24000", "-c:a", "libvorbis", "-q:a", "5", str(sortie)], check=True)
 

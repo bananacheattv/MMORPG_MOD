@@ -120,6 +120,19 @@ public final class Payloads {
         }
     }
 
+    /** Voix fabriquee par le serveur pour le texte affiche (empreinte « line ») ; zero morceau : deja recue, a rejouer. */
+    public record VoiceData(String key, int line, int part, int parts, byte[] data) implements CustomPacketPayload {
+        public static final Type<VoiceData> TYPE = new Type<>(MMORPG.id("voice_data"));
+        public static final StreamCodec<ByteBuf, VoiceData> CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, VoiceData::key, ByteBufCodecs.INT, VoiceData::line, ByteBufCodecs.VAR_INT, VoiceData::part,
+                ByteBufCodecs.VAR_INT, VoiceData::parts, ByteBufCodecs.BYTE_ARRAY, VoiceData::data, VoiceData::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Animation d'entree dans une zone (style 0) ou une salle de boss (style 1). */
     public record AreaEntry(String title, String subtitle, int style, int color, String lore) implements CustomPacketPayload {
         /** Styles : 0 zone, 1 salle de boss, 2 vague, 3 phase de boss, 4 victoire, 5 entree de donjon. */

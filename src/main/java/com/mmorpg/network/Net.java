@@ -28,6 +28,7 @@ public final class Net {
         r.playToClient(Payloads.CombatText.TYPE, Payloads.CombatText.CODEC);
         r.playToClient(Payloads.CastAnimation.TYPE, Payloads.CastAnimation.CODEC);
         r.playToClient(Payloads.Notify.TYPE, Payloads.Notify.CODEC);
+        r.playToClient(Payloads.VoiceData.TYPE, Payloads.VoiceData.CODEC);
         r.playToClient(Payloads.AreaEntry.TYPE, Payloads.AreaEntry.CODEC);
         r.playToClient(Payloads.BossReveal.TYPE, Payloads.BossReveal.CODEC);
         r.playToClient(Payloads.Loading.TYPE, Payloads.Loading.CODEC);

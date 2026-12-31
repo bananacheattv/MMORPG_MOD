@@ -126,6 +126,8 @@ Disponibles pour tous. Les commandes marquées *(OP)* sont détaillées en §3.
 | `pnj quetes <nom>` · `pnj marchand <nom>` | PNJ (`@0`…`@3` avant le nom = apparence) |
 | `pnj quetes_groupe <groupe> <0-30> <nom>` | PNJ d'un groupe de quêtes |
 | `pnj perso <id>` · `pnj perso tous` | un des 20 personnages de quête (selene, kael, borin, elyra, neria, maelys, orin, lysandre, erian, vael, thorgal, brenn, orion, sora, ashe, maitre_classes, master_guerrier, master_mage, master_archer, master_paladin), ou les 20 alignés |
+| `voix` | État des voix automatiques (programme en marche, prêtes, en attente, ratées) |
+| `voix refaire <pnj>` | Refait toutes les voix écrites en jeu pour ce PNJ |
 | `pnj maitre_classes` | Maître des classes |
 | `pnj supprimer` | Supprime les PNJ dans 4 blocs |
 | `ville <nom>` | Construit une place de ville |
@@ -318,7 +320,7 @@ Cadre commun (`MmoScreen`), onglets du menu **M** (activables par interrupteur) 
 | Outil d'aménagement (`outil_spawn`) | Éditer le Spawn |
 | Outil PNJ (`outil_pnj`) | Maj+clic droit = sélectionner, clic droit sol = déplacer ; dialogue, rotation |
 | Outil porte-armure (`outil_armure`) | Poses, position, skin/modèle 3D |
-| Sceptre des quêtes (`sceptre_quetes`) | Atelier de quêtes / fiche PNJ |
+| Sceptre des quêtes (`sceptre_quetes`) | Atelier de quêtes / fiche PNJ (page Aspect : aperçu 3D du skin, aussi au survol dans la liste) |
 | Baguette de zone (`baguette_zone`) | Coins A/B d'une zone |
 | Outil portail (`outil_portail`) | Clic droit dans le vide : choisir la destination (hub, spawn, mines, plaines, donjon + type/difficulté) ; clic droit sur un bloc : il devient un portail |
 | Téléporteur (`teleporteur`) | Arche de téléportation configurable |

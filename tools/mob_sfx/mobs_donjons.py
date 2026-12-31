@@ -2490,6 +2490,148 @@ def runegarde(rng):
     write(m, 'ambiance2', space(layer((0, lp(choir_ah(2, 1.8, -8.0), 1500), -3), (0.5, lp(chains(2, 0.6, -2.0), 3000), -10)), 'cave', -4), 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Manoir des Soupirs
+
+def mw(sid=269722, t=0.6, d=0.8, st=0.0):
+    return T('mdj_manoir_wood', sid, t, d, st, 0.01, 0.25)                  # vrai bois qui craque
+
+
+def ding(st=0.0, d=1.2):
+    return T('mdj_manoir_handbell', 332518, 0.0, d, st, 0.001, 0.5)         # vrai tintement de sonnette
+
+
+def handbell(d=1.6, st=0.0, t=0.1):
+    return T('mdj_manoir_handbell', 396551, t, d, st, 0.003, 0.3)           # vraie cloche a main
+
+
+def chime(st=0.0, d=1.2):
+    return T('mdj_manoir_crystal', 611674, 0.2, d, st, 0.005, 0.4)          # vrai verre qui tinte
+
+
+def sigh(st=0.0, d=1.2):
+    return T('mdj_manoir_sigh', 152721, 0.2, d, st, 0.05, 0.4)              # vrai souffle d'esprit
+
+
+def moan(st=0.0, d=1.0):
+    return T('mdj_manoir_sigh', 507451, 0.0, d, st, 0.03, 0.3)              # vrai soupir fantome
+
+
+def blade(i=0, st=0.0, d=0.7):
+    return T('mdj_manoir_sword', (840716, 840717, 547041, 522701)[i % 4], 0.0, d, st, 0.002, 0.2)   # vraie epee
+
+
+def heel(t=0.0, d=0.3, st=0.0):
+    return T('mdj_manoir_heels', 405115, t, d, st, 0.002, 0.1)              # vrai soulier sur parquet
+
+
+def waltz(notes, st=0.0):
+    """Air de valse « boite a musique » : la vraie sonnette accordee note par note (instant, demi-tons)."""
+    return layer(*[(t, ding(n + st, 0.8), 0 if k % 3 == 0 else -5) for k, (t, n) in enumerate(notes)])
+
+
+AIR = ((0.0, -5), (0.3, 0), (0.55, 3), (0.8, -7), (1.1, 2), (1.35, 5), (1.6, -5))
+
+
+def valseur(rng):
+    m = 'valseur'
+    for k in range(4):
+        write(m, f'pas{k + 1}', layer((0, lp(swipe(-7.0 + k, 0.35), 2500), -3), (0.05, lp(heel(k * 0.4, 0.25, -2), 3000), -8)), 'pas')
+    write(m, 'soupir1', space(sigh(-1, 1.2), 'cave', -6), 'voix')
+    write(m, 'soupir2', space(moan(-3, 1.0), 'cave', -6), 'voix')
+    write(m, 'tourne', space(layer((0, waltz(((0, 0), (0.12, 4), (0.24, 7), (0.36, 12), (0.48, 7), (0.6, 4)), 2), -6), (0.0, swipe(-3, 0.5), 0),
+                                   (0.35, swipe(-1, 0.5), -2), (0.7, swipe(1, 0.5), -3)), 'cave', -7), 'attaque')
+    write(m, 'salut', space(layer((0, waltz(((0, -5), (0.25, -1), (0.5, 2))), -4), (0.0, sigh(2, 1.0), -4)), 'cave', -6), 'attaque')
+    write(m, 'ronde', space(layer((0, deep_whoosh(0.9, 3.0), 0), (0.0, chime(-4, 1.1), -5), (0.0, female_choir(0, 1.0, 0), -8)), 'cave', -6), 'impact')
+    write(m, 'elan', space(layer((0, deep_whoosh(0.8, 5.0), 0), (0.0, swipe(-5, 0.6), -3), (0.0, sigh(5, 0.7), -8)), 'cave', -8), 'attaque')
+    write(m, 'touche', layer((0, punch(-3, 0.4), -3), (0.0, chime(3, 0.6), -5)), 'impact')
+    write(m, 'cri1', space(moan(2, 0.6), 'cave', -7), 'voix')
+    write(m, 'cri2', space(moan(4, 0.5), 'cave', -7), 'voix')
+    write(m, 'mort', space(layer((0, waltz(((0, 3), (0.45, 0), (1.0, -5), (1.7, -12))), -4), (0.2, sigh(-5, 2.0), -2)), 'cave', -4), 'mort')
+    write(m, 'ambiance1', space(lp(waltz(AIR, -2), 4000), 'cave', -2), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, sigh(-4, 2.0), -2), (0.5, lp(waltz(AIR[:4], -7), 2500), -8)), 'cave', -3), 'ambiance')
+
+
+def lustrelle(rng):
+    m = 'lustrelle'
+    for k in range(3):
+        write(m, f'vol{k + 1}', space(layer((0, chime(k * 2.0 - 1, 0.8), 0)), 'cave', -8), 'pas')
+    write(m, 'rire1', space(layer((0, female_choir(1, 0.3, 9), -3), (0.22, female_choir(1, 0.25, 7), -4), (0.42, female_choir(1, 0.3, 4), -5), (0.0, chime(6, 0.8), -6)), 'cave', -5), 'voix')
+    write(m, 'rire2', space(layer((0, female_choir(2, 0.25, 8), -3), (0.2, female_choir(2, 0.35, 5), -4), (0.0, chime(3, 0.8), -6)), 'cave', -5), 'voix')
+    write(m, 'secoue', layer((0, chime(2, 0.7), 0), (0.15, chime(5, 0.6), -2), (0.3, chime(0, 0.7), -2), (0.0, chains(0, 0.6, 3), -7)), 'attaque')
+    write(m, 'volee', space(layer((0, swipe(5.0, 0.4), 0), (0.0, glass_hit(560767, 6, 0.4), -6), (0.05, ding(9, 0.6), -8)), 'cave', -9), 'attaque')
+    write(m, 'eclat1', layer((0, glass_hit(560767, 4, 0.4), 0), (0.0, ding(12, 0.4), -10)), 'impact')
+    write(m, 'eclat2', layer((0, glass_hit(560767, 7, 0.35), 0), (0.0, chime(8, 0.4), -8)), 'impact')
+    write(m, 'monte', space(layer((0, chains(1, 1.1, -3), 0), (0.0, mw(845753, 1.0, 1.0, 2), -6), (0.4, chime(-3, 0.7), -7)), 'cave', -8), 'attaque')
+    write(m, 'fracas', space(layer((0, glass_hit(560767, -3, 1.0), 0), (0.0, dj.crash(2, 1.4), -2), (0.0, thud(-4, 0.9), -1), (0.05, chime(-5, 1.4), -4),
+                                   (0.15, chains(0, 0.8, -2), -8)), 'cave', -7), 'impact')
+    write(m, 'lueur', space(layer((0, dj.flame(1, 3, 1.0), -2), (0.0, ding(0, 1.5), -4), (0.0, ding(7, 1.5), -6), (0.0, chime(-7, 1.2), -3), (0.0, deep_whoosh(0.8, 4.0), -3)), 'cave', -5), 'impact')
+    write(m, 'cri1', layer((0, chime(9, 0.5), 0), (0.0, female_choir(0, 0.4, 10), -6)), 'voix')
+    write(m, 'cri2', layer((0, chime(6, 0.5), 0), (0.0, glass_hit(560767, 9, 0.2), -6)), 'voix')
+    write(m, 'mort', space(layer((0, female_choir(1, 1.0, -2), -5), (0.0, chime(4, 1.0), -4), (0.5, glass_hit(560767, -2, 1.0), 0), (0.55, dj.crash(4, 1.2), -5),
+                                 (0.7, chime(-8, 2.0), -4)), 'cave', -5), 'mort')
+    write(m, 'ambiance1', space(layer((0, chime(-5, 2.0), 0), (0.8, ding(4, 1.0), -12)), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, chime(-9, 2.0), 0), (0.3, mw(367053, 0.3, 1.0, 3), -12)), 'cave', -4), 'ambiance')
+
+
+def majordome(rng):
+    m = 'majordome'
+    for k in range(4):
+        write(m, f'pas{k + 1}', space(heel(k * 0.55, 0.3, -1 + k * 0.4), 'cave', -12), 'pas')
+    write(m, 'hum1', space(lp(deep_chant(0, 0.5, 2), 2500), 'cave', -8), 'voix')
+    write(m, 'hum2', space(layer((0, lp(deep_chant(1, 0.3, 4), 2500), 0), (0.3, lp(deep_chant(1, 0.35, 2), 2500), -2)), 'cave', -8), 'voix')
+    write(m, 'arme', layer((0, T('for_drop', 693582, 0.0, 0.4, 4, 0.001, 0.15), -5), (0.05, swipe(-3, 0.5), 0)), 'attaque')
+    write(m, 'lance', space(layer((0, swipe(2.0, 0.5), 0), (0.0, ding(-5, 0.8), -9)), 'cave', -9), 'attaque')
+    write(m, 'fracas', space(layer((0, T('for_clang', 614062, 0.0, 0.8, 3, 0.001, 0.3), 0), (0.02, T('for_drop', 693582, 0.0, 0.6, 1, 0.001, 0.2), -4)), 'cave', -9), 'impact')
+    write(m, 'cloche', space(layer((0, handbell(1.0, 0), 0), (0.0, ding(2, 1.0), -5)), 'cave', -6), 'impact')
+    write(m, 'revers', space(layer((0, swipe(-2.0, 0.5), 0), (0.0, dj.flame(2, 4, 0.5), -7), (0.05, punch(-1, 0.3), -8)), 'cave', -9), 'attaque')
+    write(m, 'cri1', layer((0, glass_hit(560767, 1, 0.3), -5), (0.0, lp(deep_chant(0, 0.4, 5), 3000), 0)), 'voix')
+    write(m, 'cri2', layer((0, mw(367053, 0.5, 0.4, 7), -2), (0.0, lp(deep_chant(1, 0.4, 3), 3000), 0)), 'voix')
+    write(m, 'mort', space(layer((0, lp(deep_chant(0, 1.4, -2), 2500), 0), (0.9, T('for_clang', 614062, 0.0, 0.8, 1, 0.001, 0.3), -3), (1.1, handbell(1.4, -2, 1.6), -2),
+                                 (1.2, thud(-3, 0.6), -5)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lp(layer((0, ding(0, 0.8), 0), (0.35, ding(0, 0.8), -4)), 3500), 'cave', -1), 'ambiance')
+    write(m, 'ambiance2', space(lp(deep_chant(2, 1.6, -3), 1500), 'cave', -2), 'ambiance')
+
+
+def cadrevif(rng):
+    m = 'cadrevif'
+    for k, sid in enumerate((269722, 845753, 367053, 642953)):
+        write(m, f'pas{k + 1}', layer((0, lp(thud(-2 + k * 0.4, 0.3), 2500), 0), (0.0, mw(sid, 0.5, 0.3, 0), -5)), 'pas')
+    write(m, 'craque1', space(mw(269722, 1.6, 1.1, -3), 'cave', -8), 'voix')
+    write(m, 'craque2', space(mw(845754, 1.2, 1.0, -2), 'cave', -8), 'voix')
+    write(m, 'ouvre', space(layer((0, mw(642953, 0.3, 0.8, -4), -2), (0.1, sigh(-3, 0.8), 0)), 'cave', -6), 'attaque')
+    write(m, 'regard', space(layer((0, deep_whoosh(1.0, 4.0), -2), (0.0, female_choir(0, 1.0, -3), 0), (0.0, chime(-9, 1.0), -6)), 'cave', -6), 'impact')
+    write(m, 'plonge', layer((0, mw(845753, 2.0, 0.8, 3), -2), (0.0, puff(-4, 0.6), -4), (0.2, swipe(-5, 0.5), -3)), 'attaque')
+    write(m, 'mains', space(layer((0, mw(269722, 2.4, 0.9, -5), 0), (0.0, splat(495117, 0.0, 0.5, -4), -4), (0.25, splat(495117, 0.0, 0.5, 0), -6), (0.0, moan(-6, 0.9), -7)), 'cave', -7), 'impact')
+    write(m, 'crache', layer((0, puff(1.0, 0.5), 0), (0.0, splat(495117, 0.0, 0.4, 3), -4)), 'attaque')
+    write(m, 'splatch', layer((0, splat(495117, 0.0, 0.6, -2), 0), (0.0, thud(-2, 0.3), -9)), 'impact')
+    write(m, 'cri1', layer((0, mw(367053, 1.0, 0.5, 2), 0), (0.0, moan(-2, 0.5), -5)), 'voix')
+    write(m, 'cri2', layer((0, mw(269722, 3.2, 0.5, 4), 0), (0.0, moan(0, 0.4), -5)), 'voix')
+    write(m, 'mort', space(layer((0, moan(-7, 1.4), -3), (0.1, mw(845754, 2.0, 1.2, -4), 0), (1.1, dj.crash(-2, 1.3), -3), (1.15, thud(-4, 0.8), -1),
+                                 (1.3, glass_hit(560767, -1, 0.8), -10)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lp(layer((0, moan(-8, 1.2), 0), (0.7, moan(-5, 0.9), -6)), 2500), 'cave', -2), 'ambiance')
+    write(m, 'ambiance2', space(mw(642953, 0.2, 1.8, -6), 'cave', -5), 'ambiance')
+
+
+def heaumevide(rng):
+    m = 'heaumevide'
+    for k in range(4):
+        write(m, f'pas{k + 1}', space(layer((0, lp(dj.struck(k, -4.0 + k * 0.5, 0.35), 3500), -3), (0, thud(-4.0 + k * 0.4, 0.4), 0)), 'cave', -12), 'pas')
+    write(m, 'echo1', space(lp(deep_chant(0, 0.9, -5), 1800), 'cave', 0), 'voix')
+    write(m, 'echo2', space(layer((0, lp(moan(-9, 1.0), 2000), 0), (0.0, dj.struck(2, -7, 1.0), -12)), 'cave', 0), 'voix')
+    write(m, 'leve', layer((0, blade(3, -3, 0.9), -3), (0.0, T('for_creak', 882559, 1.0, 0.6, 3, 0.02, 0.2), -7), (0.2, dj.struck(1, -1, 0.4), -8)), 'attaque')
+    write(m, 'taille', space(layer((0, blade(0, -5, 0.9), 0), (0.0, deep_whoosh(0.8, -1.0), -2), (0.05, blade(2, -4, 0.9), -4)), 'cave', -8), 'attaque')
+    write(m, 'plante', space(layer((0, T('for_clang', 614062, 0.0, 1.0, -2, 0.001, 0.4), 0), (0.0, rock(-3, 0.7), -2), (0.0, thud(-5, 0.9), -1)), 'cave', -7), 'impact')
+    write(m, 'lames', layer((0, blade(1, 2, 0.5), 0), (0.0, chime(5, 0.4), -8), (0.0, rock(2, 0.3), -9)), 'impact')
+    write(m, 'jette', space(layer((0, deep_whoosh(0.8, 3.0), 0), (0.0, dj.struck(0, 0, 0.6), -5), (0.1, lp(moan(-3, 0.7), 3000), -6)), 'cave', -8), 'attaque')
+    write(m, 'morsure', layer((0, T('for_clang', 614062, 0.0, 0.6, 2, 0.001, 0.2), 0), (0.0, dj.struck(1, 2, 0.4), -4)), 'impact')
+    write(m, 'cri1', space(layer((0, dj.struck(2, -4, 0.6), 0), (0.0, lp(moan(-7, 0.5), 2000), -6)), 'cave', -8), 'voix')
+    write(m, 'cri2', space(layer((0, dj.struck(3, -5, 0.6), 0), (0.0, punch(-4, 0.4), -6)), 'cave', -8), 'voix')
+    write(m, 'mort', space(layer((0, lp(moan(-10, 1.4), 2500), -2), (0.6, dj.crash(-3, 1.6), 0), (0.9, T('for_drop', 693582, 0.0, 0.6, -3, 0.001, 0.2), -3),
+                                 (1.2, dj.struck(0, -3, 0.7), -4), (1.5, T('for_drop', 693582, 0.0, 0.5, 2, 0.001, 0.2), -7)), 'cave', -5), 'mort')
+    write(m, 'ambiance1', space(mw(845754, 0.3, 1.8, -7), 'cave', -4), 'ambiance')
+    write(m, 'ambiance2', space(layer((0, lp(deep_chant(1, 1.8, -8), 900), 0), (0.6, dj.struck(1, -8, 1.0), -14)), 'cave', -2), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -2498,4 +2640,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'enclumier': enclumier,
         'soufflet': soufflet,
         'rivetier': rivetier,
-        'fondeur': fondeur, 'runegarde': runegarde}
+        'fondeur': fondeur, 'runegarde': runegarde,
+        'valseur': valseur, 'lustrelle': lustrelle, 'majordome': majordome, 'cadrevif': cadrevif, 'heaumevide': heaumevide}

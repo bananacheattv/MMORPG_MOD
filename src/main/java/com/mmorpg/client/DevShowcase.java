@@ -150,7 +150,7 @@ public final class DevShowcase {
         if(MODE.equals("donjons")){DevDonjonShowcase.tick(mc);return;}
         if(MODE.equals("portails")){DevPortalShowcase.tick(mc);return;}
         if(MODE.equals("textes")){DevTextShowcase.tick(mc);return;}
-        if(MODE.equals("voix")){DevVoiceShowcase.tick(mc);return;}
+        if(MODE.equals("voix_auto")){DevAutoVoiceShowcase.tick(mc);return;}if(MODE.equals("voix")){DevVoiceShowcase.tick(mc);return;}
         if(MODE.equals("pvp_polish")){DevPvpVisual.tick(mc);return;}
         if(MODE.equals("trade")){DevTradeVisual.tick(mc);return;}
         if(MODE.equals("chat_canaux")){DevChatVisual.tick(mc);return;}

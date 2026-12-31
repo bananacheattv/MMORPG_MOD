@@ -264,5 +264,27 @@ public final class DungeonMobConfigs {
         MobConfig rgd = mob(m, "runegarde", "Runegarde", 40, Role.LANCEUR, 0.25);
         drop(rgd, "piece_or", 0.9, 5, 12);
         drop(rgd, "pierre_amelioration", 0.13, 1, 1);
+
+        // ---- Manoir des Soupirs (niveau 45)
+        MobConfig vsr = mob(m, "valseur", "Valseurs", 45, Role.RAPIDE, 0.31);
+        drop(vsr, "poussiere_ame", 0.3, 1, 2);
+        drop(vsr, "piece_or", 0.9, 5, 12);
+        drop(vsr, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig lst = mob(m, "lustrelle", "Lustrelle", 45, Role.DISTANCE, 0.28);
+        drop(lst, "poussiere_ame", 0.3, 1, 2);
+        drop(lst, "piece_or", 0.9, 5, 12);
+        drop(lst, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig mjd = mob(m, "majordome", "Majordome", 45, Role.LANCEUR, 0.27);
+        drop(mjd, "poussiere_ame", 0.3, 1, 2);
+        drop(mjd, "piece_or", 0.9, 5, 12);
+        drop(mjd, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig cdv = mob(m, "cadrevif", "Cadrevif", 45, Role.LANCEUR, 0.23);
+        drop(cdv, "poussiere_ame", 0.3, 1, 2);
+        drop(cdv, "piece_or", 0.9, 5, 13);
+        drop(cdv, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig hmv = mob(m, "heaumevide", "Heaumevide", 45, Role.BRUTE, 0.24);
+        drop(hmv, "poussiere_ame", 0.3, 1, 2);
+        drop(hmv, "piece_or", 0.9, 5, 13);
+        drop(hmv, "pierre_amelioration", 0.13, 1, 1);
     }
 }

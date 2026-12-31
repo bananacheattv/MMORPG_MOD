@@ -87,6 +87,7 @@ public final class QuestEditor {
             var response=snapshot(p);response.putString("status",status);response.putBoolean("success",true);
             response.putString("npcSelected",selectedNpc);response.putString("saved",data.getStringOr("id",""));
             Net.toPlayer(p,new S2COpenScreen(S2COpenScreen.QUEST_EDITOR,response));
+            if(data.getStringOr("action","").startsWith("save_")) com.mmorpg.voice.AutoVoice.saved(p);
         } catch(Exception e) {
             var response=new CompoundTag();response.putString("status",e instanceof IllegalArgumentException?e.getMessage():"Enregistrement impossible. Consultez le journal serveur.");
             response.putBoolean("success",false);Net.toPlayer(p,new S2COpenScreen(S2COpenScreen.QUEST_EDITOR,response));

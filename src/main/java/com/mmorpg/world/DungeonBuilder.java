@@ -119,6 +119,7 @@ public final class DungeonBuilder {
         /** Mobs exclusifs de chaque donjon (cinq par donjon, faits un par un, jamais en open world) : ils remplacent ceux de la famille. */
         private static final class MobsPropres {
             static final java.util.Map<String, List<String>> MAP = java.util.Map.of(
+                    "manoir_hante", List.of("valseur", "lustrelle", "majordome", "cadrevif", "heaumevide"),
                     "mine_amethyste", List.of("picassier", "cristalope", "drusier", "lanterneux", "chauvelame"),
                     "crypte_gobeline", List.of("mousserain", "ratelier", "chandeleur", "malletier", "fossoyeur"),
                     "galion_brumes", List.of("noyeur", "crabesque", "mortier", "goelande", "brumelin"),
@@ -132,7 +133,7 @@ public final class DungeonBuilder {
             static final java.util.Map<String, String> ELITE = java.util.Map.of(
                     "mine_amethyste", "picassier", "crypte_gobeline", "fossoyeur", "galion_brumes", "crabesque",
                     "grotte_mycelienne", "truffard", "jardins_suspendus", "fontainier", "tombeau_sables", "horakhet",
-                    "catacombes", "ossecolosse", "forge_naine", "enclumier");
+                    "catacombes", "ossecolosse", "forge_naine", "enclumier", "manoir_hante", "heaumevide");
         }
 
         DungeonType(String id, String label, int level, Famille famille, String elite, int color, String lore, List<String> loot) {
