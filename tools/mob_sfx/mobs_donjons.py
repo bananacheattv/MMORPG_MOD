@@ -3314,6 +3314,75 @@ def chronophage(rng):
                  [hk('tick', 704582, 3.0, 2.2, -10.0), hk('whisper', 489897, 2.0, 2.0, -6.0)])
 
 
+def tp(grp, sid, d=0.6, st=0.0):
+    return loudest('mdj_tempetes_' + grp, sid, d, st, 0.004, min(0.2, d / 3), 0.0)    # prises du Temple des Tempetes
+
+
+def foudrelin(rng):
+    m = 'foudrelin'
+    write(m, 'griffes', two(tp('whoosh', 650564, 0.4, 4.0), tp('zap', 536741, 0.5, 2.0), 0.08, -3), 'attaque')
+    write(m, 'eclairs', two(tp('zap', 512471, 0.7, 0.0), tp('spark', 94132, 0.6, 2.0), 0.05, -4), 'attaque')
+    write(m, 'bond', two(tp('puff', 714257, 0.6, 2.0), tp('zap', 881280, 0.7, 3.0), 0.0, -5), 'attaque')
+    write(m, 'eclat', tp('spark', 643860, 0.35, 3.0), 'impact')
+    sanct_commun(m, [two(tp('step', 390764, 0.18, 6.0 + k), tp('spark', 189630, 0.15, 4.0), 0.0, -10) for k in range(3)],
+                 [tp('imp', 205751, 0.9, 2.0), tp('imp', 202096, 0.9, 2.0)],
+                 [tp('squeal', 288941, 0.4, -1.0), tp('squeal', 442564, 0.45, 5.0)],
+                 layer((0, tp('squeal', 442564, 1.0, 2.0), 0), (0.45, tp('zap', 160421, 0.9, -2.0), -3), (0.9, tp('puff', 532234, 0.6, 0.0), -4)),
+                 [tp('buzz', 582631, 1.2, 2.0), tp('spark', 51269, 1.0, 1.0)])
+
+
+def cumulon(rng):
+    m = 'cumulon'
+    write(m, 'pluie', two(tp('rain', 788147, 2.2, 0.0), tp('thunder', 778374, 2.0, 0.0), 0.0, -6), 'attaque')
+    write(m, 'foudre', space(two(tp('crack', 840628, 1.6, 0.0), tp('thunder', 436794, 1.8, -1.0), 0.02, -4), 'cave', -8), 'impact')
+    write(m, 'rafale', two(tp('wind', 688085, 1.4, 0.0), tp('wind', 555246, 1.4, -2.0), 0.1, -4), 'attaque')
+    write(m, 'eclat', tp('thunder', 683420, 0.9, 2.0), 'impact')
+    sanct_commun(m, [tp('wind', f, 0.45, 3.0) for f in (146932, 738085, 726319)],
+                 [tp('thunder', 744722, 1.4, 1.0), tp('thunder', 696550, 1.3, 1.0)],
+                 [tp('buzz', 582631, 0.5, -1.0), two(tp('zap', 661677, 0.5, -1.0), tp('puff', 817695, 0.4, -3.0), 0.0, -4)],
+                 layer((0, tp('thunder', 795412, 2.2, -1.0), 0), (0.3, tp('wind', 536776, 1.8, 0.0), -4), (0.9, tp('rain', 683249, 1.2, 0.0), -6)),
+                 [tp('thunder', 511348, 2.2, -1.0), tp('wind', 379472, 2.0, -1.0)])
+
+
+def tonnerrolithe(rng):
+    m = 'tonnerrolithe'
+    write(m, 'poing', two(tp('stone', 513694, 1.0, -1.0), tp('metal', 244983, 0.9, -1.0), 0.0, -6), 'attaque')
+    write(m, 'paratonnerre', space(two(tp('metal', 405665, 1.6, -1.0), tp('buzz', 641335, 1.4, 1.0), 0.1, -4), 'cave', -8), 'attaque')
+    write(m, 'decharge', space(layer((0, tp('crack', 840628, 1.8, -1.0), 0), (0.0, tp('zap', 853286, 1.4, -1.0), -3), (0.05, tp('stone', 569510, 1.2, -1.0), -5)), 'cave', -7), 'impact')
+    write(m, 'eclat', two(tp('zap', 265247, 0.6, -1.0), tp('thunder', 683420, 0.8, 0.0), 0.0, -4), 'impact')
+    sanct_commun(m, [two(tp('stone', s, 0.35, -1.0), tp('metal', 369137, 0.3, -1.0), 0.02, -12) for s in (476117, 390771, 843547)],
+                 [tp('rock', 389618, 1.2, -1.0), tp('rock', 232137, 1.2, -1.0)],
+                 [tp('stone', 711657, 0.6, 1.0), tp('rock', 567251, 0.6, 1.0)],
+                 layer((0, tp('rock', 426318, 2.2, -1.0), 0), (0.2, tp('zap', 160421, 1.0, -1.0), -6), (0.9, tp('stone', 513694, 1.0, -1.0), -2)),
+                 [tp('buzz', 789762, 1.8, 0.0), tp('buzz', 877444, 1.8, -1.0)])
+
+
+def griffoudre(rng):
+    m = 'griffoudre'
+    write(m, 'plumes', two(tp('whoosh', 733905, 0.5, 2.0), tp('zap', 536741, 0.4, 1.0), 0.05, -6), 'attaque')
+    write(m, 'serres', two(tp('eagle', 697363, 1.1, 0.0), tp('whoosh', 459941, 0.9, -1.0), 0.2, -3), 'attaque')
+    write(m, 'tornade', space(two(tp('wind', 381853, 2.0, -1.0), tp('flap', 596541, 1.4, -1.0), 0.0, -3), 'cave', -8), 'impact')
+    write(m, 'eclat', tp('zap', 512471, 0.35, 3.0), 'impact')
+    sanct_commun(m, [tp('flap', f, 0.4, -1.0) for f in (389633, 389634, 386706)],
+                 [tp('eagle', 697363, 0.9, 1.0), tp('eagle', 697363, 0.8, -1.5)],
+                 [tp('squeal', 442564, 0.5, -1.5), tp('eagle', 697363, 0.45, 2.0)],
+                 layer((0, tp('eagle', 697363, 1.8, -1.5), 0), (0.6, tp('flap', 395242, 1.2, -1.0), -3), (1.1, tp('stone', 569510, 0.8, -1.0), -6)),
+                 [tp('eagle', 697363, 1.4, -0.5), tp('flap', 719107, 1.2, -1.0)])
+
+
+def tempestaire(rng):
+    m = 'tempestaire'
+    write(m, 'orbes', two(tp('magic', 455206, 1.0, 0.0), tp('spark', 398274, 0.7, 1.0), 0.05, -5), 'attaque')
+    write(m, 'colonnes', space(two(tp('magic', 659597, 1.4, -1.0), tp('thunder', 436794, 1.2, 0.0), 0.35, -4), 'cave', -8), 'impact')
+    write(m, 'tempete', space(layer((0, tp('thunder', 795412, 2.6, 0.0), 0), (0.0, tp('wind', 688085, 2.0, -1.0), -3), (0.0, tp('chant', 319253, 1.8, 0.0), -5)), 'cave', -6), 'impact')
+    write(m, 'eclat', two(tp('zap', 661677, 0.6, 1.0), tp('magic', 455207, 0.5, 2.0), 0.0, -5), 'impact')
+    sanct_commun(m, [tp('cloth', c, 0.35, -1.0) for c in (494797, 496188, 877979)],
+                 [tp('chant', 319253, 1.6, 0.0), tp('chant', 319254, 1.5, -1.5)],
+                 [tp('grunt', 464677, 0.5, 0.0), tp('grunt', 464678, 0.5, 0.0)],
+                 layer((0, tp('grunt', 795468, 1.0, -1.0), 0), (0.4, tp('thunder', 778374, 2.0, -1.0), -5), (1.0, tp('metal', 689549, 0.9, -1.0), -6)),
+                 [tp('chant', 319253, 2.4, -1.5), tp('wind', 379472, 2.0, 0.0)])
+
+
 def retiaire(rng):
     m = 'retiaire'
     for k, s in enumerate(('464699', '693590', '854621')):
@@ -3406,4 +3475,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'grimoirin': grimoirin, 'encrelin': encrelin, 'relieur': relieur, 'plumacier': plumacier, 'astrolabe': astrolabe,
         'givrelame': givrelame, 'aurorine': aurorine, 'vitrailline': vitrailline, 'cryolithe': cryolithe, 'glasonneur': glasonneur,
         'rouagier': rouagier, 'pendulier': pendulier, 'coucoulame': coucoulame, 'remontoir': remontoir, 'chronophage': chronophage,
+        'foudrelin': foudrelin, 'cumulon': cumulon, 'tonnerrolithe': tonnerrolithe, 'griffoudre': griffoudre, 'tempestaire': tempestaire,
         'retiaire': retiaire, 'myrmillon': myrmillon, 'fauvarene': fauvarene, 'sagittaure': sagittaure, 'aquilin': aquilin}

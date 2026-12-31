@@ -368,6 +368,22 @@ public final class DungeonMobConfigs {
         MobConfig bm4 = mob(m, "astrolabe", "Astrolabe", 70, Role.DISTANCE, 0.23);
         drop(bm4, "piece_or", 0.9, 10, 20);
         drop(bm4, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Temple des Tempetes (niveau 90)
+        MobConfig tt0 = mob(m, "foudrelin", "Foudrelin", 90, Role.RAPIDE, 0.34);
+        drop(tt0, "piece_or", 0.9, 14, 28);
+        drop(tt0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig tt1 = mob(m, "cumulon", "Cumulon", 90, Role.LANCEUR, 0.25);
+        drop(tt1, "piece_or", 0.9, 14, 28);
+        drop(tt1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig tt2 = mob(m, "tonnerrolithe", "Tonnerrolithe", 90, Role.BRUTE, 0.21);
+        drop(tt2, "piece_or", 0.9, 14, 28);
+        drop(tt2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig tt3 = mob(m, "griffoudre", "Griffoudre", 90, Role.RAPIDE, 0.27);
+        drop(tt3, "piece_or", 0.9, 14, 28);
+        drop(tt3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig tt4 = mob(m, "tempestaire", "Tempestaire", 90, Role.LANCEUR, 0.23);
+        drop(tt4, "piece_or", 0.9, 14, 28);
+        drop(tt4, "pierre_amelioration", 0.12, 1, 1);
         // ---- Tour de l'Horloge (niveau 85)
         MobConfig th0 = mob(m, "rouagier", "Rouagier", 85, Role.BRUTE, 0.25);
         drop(th0, "piece_or", 0.9, 13, 26);

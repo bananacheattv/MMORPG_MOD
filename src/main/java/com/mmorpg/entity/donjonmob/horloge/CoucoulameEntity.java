@@ -58,6 +58,7 @@ public class CoucoulameEntity extends FlyingDungeonMob {
     @Override
     protected void flight(ServerLevel level) {
         for (int i = 0; i < cooldown.length; i++) if (cooldown[i] > 0) cooldown[i]--;
+        if (dashTicks > 0) dashTicks--;
         LivingEntity t = getTarget();
         if (busy()) return;
         if (t == null || !t.isAlive() || isNoAi()) {
