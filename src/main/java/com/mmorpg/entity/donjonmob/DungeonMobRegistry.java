@@ -77,6 +77,7 @@ public final class DungeonMobRegistry {
         com.mmorpg.entity.donjonmob.horloge.HorlogeMobs.init();
         com.mmorpg.entity.donjonmob.tempetes.TempetesMobs.init();
         com.mmorpg.entity.donjonmob.silence.SilenceMobs.init();
+        com.mmorpg.entity.donjonmob.citadelle.CitadelleMobs.init();
         ENTITIES.register(bus);
         SOUNDS.register(bus);
         ITEMS.register(bus);

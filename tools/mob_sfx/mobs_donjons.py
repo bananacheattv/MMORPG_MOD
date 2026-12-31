@@ -3318,6 +3318,75 @@ def tp(grp, sid, d=0.6, st=0.0):
     return loudest('mdj_tempetes_' + grp, sid, d, st, 0.004, min(0.2, d / 3), 0.0)    # prises du Temple des Tempetes
 
 
+def cn(grp, sid, d=0.6, st=0.0):
+    return loudest('mdj_citadelle_' + grp, sid, d, st, 0.004, min(0.2, d / 3), 0.0)    # prises de la Citadelle du Neant
+
+
+def purpurgarde(rng):
+    m = 'purpurgarde'
+    write(m, 'poing', two(cn('stone', 513694, 1.0, -3), cn('boom', 630030, 1.4, -3), 0, -5), 'attaque')
+    write(m, 'piliers', space(two(cn('rubble', 426318, 2.0, -2), cn('crystal', 728699, 1.2, -7), 0.1, -6), 'cave', -8), 'attaque')
+    write(m, 'rempart', space(two(cn('boom', 449696, 2.0, -4), cn('rubble', 567250, 1.8, -3), 0.05, -5), 'cave', -7), 'impact')
+    write(m, 'eclat', cn('stone', 703248, 0.6, 3), 'impact')
+    sanct_commun(m, [two(cn('thud', 342535, 0.3, -5), cn('grind', 743256, 0.3, -3), 0, -9), two(cn('thud', 653370, 0.3, -5), cn('grind', 743250, 0.3, -3), 0, -9), two(cn('thud', 879272, 0.3, -5), cn('grind', 743236, 0.3, -3), 0, -9)],
+                 [cn('growl', 389617, 1.4, -6), cn('growl', 559957, 1.2, -7)],
+                 [two(cn('crack', 422623, 0.7, -5), cn('stone', 513694, 0.6, 2), 0, -5), two(cn('crack', 669457, 0.7, -6), cn('grind', 743246, 0.4, -4), 0, -5)],
+                 layer((0, cn('rubble', 567249, 2.2, -3), 0), (0.2, cn('growl', 171178, 1.6, -8), -5), (1.1, cn('stone', 703247, 1.2, -4), -2)),
+                 [cn('void', 442825, 1.2, -9), cn('boom', 856174, 2.4, -2)])
+
+
+def chorusier(rng):
+    m = 'chorusier'
+    write(m, 'fruits', two(cn('whoosh', 715784, 0.7, -3), cn('wood', 506665, 0.8, 2), 0, -6), 'attaque')
+    write(m, 'racines', space(two(cn('wood', 456814, 1.8, -4), cn('rubble', 389618, 1.2, -2), 0.1, -6), 'cave', -8), 'attaque')
+    write(m, 'floraison', space(two(cn('portal', 714261, 1.8, -4), cn('slime', 433840, 0.9, -2), 0, -5), 'cave', -8), 'impact')
+    write(m, 'eclat', two(cn('slime', 447929, 0.5, 2), cn('crack', 875588, 0.4, 4), 0, -6), 'impact')
+    sanct_commun(m, [two(cn('wood', 618083, 0.25, 3), cn('thud', 443844, 0.2, 2), 0, -8), two(cn('wood', 572645, 0.25, 4), cn('thud', 443845, 0.2, 2), 0, -8), two(cn('wood', 618082, 0.25, 5), cn('thud', 215162, 0.2, 2), 0, -8)],
+                 [cn('wood', 618085, 1.4, -5), cn('wood', 618084, 1.4, -6)],
+                 [cn('crack', 853277, 0.6, 0), cn('crack', 403646, 0.6, -2)],
+                 layer((0, cn('crack', 669457, 1.6, -3), 0), (0.3, cn('wood', 590171, 1.8, -5), -4), (1.0, cn('slime', 447930, 0.8, -4), -4)),
+                 [cn('wood', 590171, 2.2, -8), cn('wood', 456814, 2.0, -7)])
+
+
+def abymite(rng):
+    m = 'abymite'
+    write(m, 'dard', two(cn('buzz', 398487, 1.0, 2), cn('cloth', 877979, 0.9, 0), 0.1, -6), 'attaque')
+    write(m, 'essaim', two(cn('buzz', 390733, 0.9, -2), cn('crystal', 614833, 1.0, 3), 0.1, -8), 'attaque')
+    write(m, 'abime', space(two(cn('portal', 877983, 2.2, -5), cn('boom', 856174, 2.0, -2), 0, -5), 'cave', -6), 'impact')
+    write(m, 'eclat', cn('crystal', 879786, 0.45, 4), 'impact')
+    sanct_commun(m, [cn('buzz', 466795, 0.3, 3), cn('buzz', 352075, 0.3, 4), cn('buzz', 872856, 0.3, 2)],
+                 [cn('chitter', 417299, 1.2, -3), cn('chitter', 800277, 1.2, 2)],
+                 [cn('hiss', 874259, 0.6, 5), cn('screech', 580775, 0.6, 3)],
+                 layer((0, cn('screech', 580775, 1.4, -2), 0), (0.3, cn('buzz', 466795, 1.6, -6), -4), (1.1, cn('shatter', 560767, 0.6, 2), -5)),
+                 [cn('buzz', 872856, 2.4, -5), cn('buzz', 466795, 2.2, -4)])
+
+
+def oracline(rng):
+    m = 'oracline'
+    write(m, 'orbes', two(cn('whoosh', 876167, 1.0, 0), cn('crystal', 614832, 1.0, -2), 0, -6), 'attaque')
+    write(m, 'presage', space(two(cn('bell', 131348, 2.8, -4), cn('void', 880765, 2.0, -3), 0, -6), 'cave', -6), 'attaque')
+    write(m, 'regard', space(two(cn('void', 455207, 1.6, -3), cn('portal', 735062, 1.0, -2), 0.1, -5), 'cave', -8), 'attaque')
+    write(m, 'eclat', two(cn('bell', 148849, 0.8, 3), cn('whoosh', 715784, 0.4, 3), 0, -7), 'impact')
+    sanct_commun(m, [cn('cloth', 443466, 0.35, -4), cn('cloth', 494797, 0.3, -3), cn('cloth', 496188, 0.35, -4)],
+                 [two(cn('void', 659597, 1.4, -6), cn('crystal', 562196, 1.2, -5), 0, -7), two(cn('void', 659595, 1.3, -6), cn('crystal', 735168, 1.2, -6), 0, -7)],
+                 [cn('screech', 542007, 0.7, 3), cn('screech', 413826, 0.6, 4)],
+                 layer((0, cn('void', 657542, 2.2, -3), 0), (0.4, cn('shatter', 199906, 1.4, -2), -5), (1.0, cn('bell', 337048, 1.6, -7), -5)),
+                 [cn('bell', 368821, 2.4, -8), cn('bell', 271627, 2.4, -9)])
+
+
+def vidaraigne(rng):
+    m = 'vidaraigne'
+    write(m, 'morsure', two(cn('spider', 672710, 0.5, -3), cn('crack', 164472, 0.4, 2), 0.05, -5), 'attaque')
+    write(m, 'fil', two(cn('slime', 445109, 0.4, 3), cn('whoosh', 422730, 0.9, 2), 0, -6), 'attaque')
+    write(m, 'faille', space(two(cn('portal', 747183, 1.8, -5), cn('boom', 539968, 1.6, -3), 0.3, -4), 'cave', -7), 'impact')
+    write(m, 'eclat', cn('slime', 445117, 0.45, -2), 'impact')
+    sanct_commun(m, [cn('spider', 408572, 0.2, -2), cn('spider', 403966, 0.2, -2), cn('spider', 408572, 0.2, 1)],
+                 [cn('spider', 737273, 1.2, -5), cn('spider', 785379, 1.2, -4)],
+                 [cn('spider', 255694, 0.6, -5), cn('spider', 672712, 0.6, -4)],
+                 layer((0, cn('spider', 737273, 1.8, -7), 0), (0.5, cn('void', 523204, 1.3, -6), -5), (1.1, cn('thud', 342535, 0.9, -4), -3)),
+                 [cn('spider', 250519, 2.2, -6), cn('spider', 785379, 1.6, -7)])
+
+
 def cs(grp, sid, d=0.6, st=0.0):
     return loudest('mdj_silence_' + grp, sid, d, st, 0.004, min(0.2, d / 3), 0.0)    # prises de la Cite du Silence
 
@@ -3546,4 +3615,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'rouagier': rouagier, 'pendulier': pendulier, 'coucoulame': coucoulame, 'remontoir': remontoir, 'chronophage': chronophage,
         'foudrelin': foudrelin, 'cumulon': cumulon, 'tonnerrolithe': tonnerrolithe, 'griffoudre': griffoudre, 'tempestaire': tempestaire,
         'ecouteur': ecouteur, 'chuchoteur': chuchoteur, 'ameporteur': ameporteur, 'tisselaine': tisselaine, 'taciturne': taciturne,
+        'purpurgarde': purpurgarde, 'chorusier': chorusier, 'abymite': abymite, 'oracline': oracline, 'vidaraigne': vidaraigne,
         'retiaire': retiaire, 'myrmillon': myrmillon, 'fauvarene': fauvarene, 'sagittaure': sagittaure, 'aquilin': aquilin}

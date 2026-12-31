@@ -384,6 +384,22 @@ public final class DungeonMobConfigs {
         MobConfig tt4 = mob(m, "tempestaire", "Tempestaire", 90, Role.LANCEUR, 0.23);
         drop(tt4, "piece_or", 0.9, 14, 28);
         drop(tt4, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Citadelle du Neant (niveau 100)
+        MobConfig cn0 = mob(m, "purpurgarde", "Purpurgarde", 100, Role.BRUTE, 0.23);
+        drop(cn0, "piece_or", 0.9, 16, 32);
+        drop(cn0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cn1 = mob(m, "chorusier", "Chorusier", 100, Role.LANCEUR, 0.25);
+        drop(cn1, "piece_or", 0.9, 16, 32);
+        drop(cn1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cn2 = mob(m, "abymite", "Abymite", 100, Role.DISTANCE, 0.3);
+        drop(cn2, "piece_or", 0.9, 16, 32);
+        drop(cn2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cn3 = mob(m, "oracline", "Oracline", 100, Role.LANCEUR, 0.23);
+        drop(cn3, "piece_or", 0.9, 16, 32);
+        drop(cn3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cn4 = mob(m, "vidaraigne", "Vidaraigne", 100, Role.RAPIDE, 0.32);
+        drop(cn4, "piece_or", 0.9, 16, 32);
+        drop(cn4, "pierre_amelioration", 0.12, 1, 1);
         // ---- Cite du Silence (niveau 95)
         MobConfig cs0 = mob(m, "ecouteur", "Écouteur", 95, Role.BRUTE, 0.23);
         drop(cs0, "piece_or", 0.9, 15, 30);
