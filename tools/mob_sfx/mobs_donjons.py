@@ -3164,6 +3164,87 @@ def voix_colisee(m, a, b, mort, amb1, amb2):
     write(m, 'ambiance2', space(amb2, 'cave', -6), 'ambiance')
 
 
+def sk(grp, sid, t=0.0, d=0.6, st=0.0):
+    return T('mdj_sanctuaire_' + grp, sid, t, d, st, 0.003, 0.12)             # prises du Sanctuaire
+
+
+def sanct_commun(m, pas, voix, cri, mort, amb):
+    for k, x in enumerate(pas):
+        write(m, f'pas{k + 1}', x, 'pas')
+    for k, x in enumerate(voix):
+        write(m, f'voix{k + 1}', space(x, 'cave', -8), 'voix')
+    for k, x in enumerate(cri):
+        write(m, f'cri{k + 1}', x, 'voix')
+    write(m, 'mort', space(mort, 'cave', -8), 'mort')
+    for k, x in enumerate(amb):
+        write(m, f'ambiance{k + 1}', space(x, 'cave', -6), 'ambiance')
+
+
+def givrelame(rng):
+    m = 'givrelame'
+    write(m, 'taille', two(sk('whoosh', 886840, 0.0, 0.5, -2.0), sk('sword', 625658, 0.0, 0.6, -2.0), 0.08), 'attaque')
+    write(m, 'percee', two(sk('armor', 616492, 0.0, 1.0, -3.0), sk('whoosh', 877978, 0.0, 1.0, -4.0), 0.0, -3), 'attaque')
+    write(m, 'crocs', space(layer((0, sk('ice_break', 719973, 0.0, 1.2, -3.0), 0), (0.0, dj.taiko(0, -5.0, 1.0), -4), (0.15, sk('ice_crack', 624169, 0.0, 1.0, -2.0), -4)), 'cave', -8), 'impact')
+    write(m, 'eclat', sk('ice_break', 764657, 0.0, 0.7, 0.0), 'impact')
+    sanct_commun(m, [two(sk('ice_step', s, 0.0, 0.35, -3.0), sk('armor', 616492, 0.1 + 0.4 * k, 0.3, -1.0), 0.02, -6) for k, s in enumerate((263905, 263918, 263919))],
+                 [sk('grunt', 670857, 0.0, 0.8, -4.0), sk('grunt', 670857, 0.1, 0.7, -6.0)],
+                 [sk('grunt', 670857, 0.0, 0.5, -2.0), two(sk('ice_break', 422633, 0.0, 0.4, 2.0), sk('grunt', 670857, 0.0, 0.5, -5.0), 0.0, -2)],
+                 layer((0, sk('grunt', 670857, 0.0, 1.0, -7.0), 0), (0.5, sk('ice_break', 668786, 0.0, 1.4, -4.0), -2), (0.9, sk('armor', 616492, 0.0, 1.0, -5.0), -4)),
+                 [sk('ice_crack', 262635, 0.0, 1.5, -3.0), sk('ice_crack', 559253, 0.0, 1.5, -2.0)])
+
+
+def aurorine(rng):
+    m = 'aurorine'
+    write(m, 'lueurs', two(sk('spell', 241809, 0.0, 0.9, 2.0), sk('chime', 376748, 0.0, 0.8, 3.0), 0.05), 'attaque')
+    write(m, 'colonne', space(two(sk('spell', 563540, 0.0, 1.4, -2.0), sk('chime', 878614, 0.0, 1.4, -3.0), 0.3), 'cave', -7), 'impact')
+    write(m, 'voile', space(two(sk('wind', 379471, 0.0, 1.6, 2.0), sk('chime', 879801, 0.0, 1.4, 0.0), 0.2), 'cave', -7), 'impact')
+    write(m, 'eclat', sk('chime', 351408, 0.0, 0.6, 4.0), 'impact')
+    sanct_commun(m, [sk('veil', 877979, 0.1 * k, 0.3, 3.0 + k) for k in range(3)],
+                 [sk('voice', 170380, 0.0, 1.2, 2.0), sk('voice', 241470, 0.0, 1.2, 2.0)],
+                 [sk('voice', 336401, 0.0, 0.6, 5.0), sk('voice', 536839, 0.0, 0.6, 5.0)],
+                 two(sk('voice', 242659, 0.0, 1.8, -2.0), sk('chime', 880771, 0.0, 1.6, -5.0), 0.2, -3),
+                 [sk('chime', 817466, 0.0, 1.8, -1.0), sk('voice', 592950, 0.0, 2.0, 1.0)])
+
+
+def vitrailline(rng):
+    m = 'vitrailline'
+    write(m, 'eclats', two(sk('whoosh', 683101, 0.0, 0.5, 2.0), sk('glass_chink', 560297, 0.0, 0.6, 0.0), 0.04), 'attaque')
+    write(m, 'rosace', space(two(sk('glass_break', 221528, 0.0, 1.3, -3.0), sk('spell', 786291, 0.0, 1.0, -3.0), 0.0), 'cave', -7), 'impact')
+    write(m, 'tournoi', two(sk('whoosh', 886840, 0.0, 0.9, -1.0), sk('glass_chink', 573157, 0.0, 0.9, -3.0), 0.12), 'attaque')
+    write(m, 'eclat', sk('glass_break', 174750, 0.0, 0.6, 2.0), 'impact')
+    sanct_commun(m, [sk('glass_chink', s, 0.0, 0.3, -2.0) for s in (104815, 560298, 842180)],
+                 [sk('glass_sing', 448939, 0.0, 1.0, -2.0), sk('glass_sing', 548211, 0.0, 1.0, -3.0)],
+                 [sk('glass_break', 554570, 0.0, 0.5, 3.0), sk('glass_break', 336425, 0.0, 0.5, 2.0)],
+                 layer((0, sk('glass_break', 686849, 0.0, 1.6, -4.0), 0), (0.3, sk('glass_break', 825803, 0.0, 1.2, -1.0), -3), (0.6, sk('glass_break', 758207, 0.0, 1.0, 0.0), -5)),
+                 [sk('glass_sing', 448939, 0.3, 1.8, -5.0), sk('glass_chink', 868468, 0.0, 1.2, -5.0)])
+
+
+def cryolithe(rng):
+    m = 'cryolithe'
+    write(m, 'crocs', two(sk('spider', 269111, 0.0, 0.6, 2.0), sk('ice_break', 764657, 0.0, 0.4, 3.0), 0.12, -4), 'attaque')
+    write(m, 'jet', two(sk('spit', 147017, 0.0, 0.6, -2.0), sk('freeze', 683180, 0.0, 0.9, 0.0), 0.08, -3), 'attaque')
+    write(m, 'bond', two(sk('spider', 320345, 0.0, 0.8, 0.0), sk('whoosh', 877978, 0.0, 0.8, -2.0), 0.1, -4), 'attaque')
+    write(m, 'eclat', two(sk('freeze', 752234, 0.0, 0.8, 0.0), sk('ice_break', 422633, 0.0, 0.6, -2.0), 0.0, -3), 'impact')
+    sanct_commun(m, [sk('ice_crack', 665084, 0.15 * k, 0.16, 5.0 + k) for k in range(3)],
+                 [sk('spider', 673425, 0.0, 0.9, -1.0), sk('spider', 719670, 0.0, 0.9, 0.0)],
+                 [sk('spider', 760827, 0.0, 0.5, 5.0), sk('spider', 874259, 0.0, 0.5, 4.0)],
+                 two(sk('spider', 320345, 0.0, 1.5, -5.0), sk('ice_break', 668786, 0.0, 1.0, -2.0), 0.7, -5),
+                 [sk('ice_crack', 624169, 0.0, 1.4, 4.0), sk('spider', 269111, 0.0, 1.2, -4.0)])
+
+
+def glasonneur(rng):
+    m = 'glasonneur'
+    write(m, 'battant', two(sk('bell_hit', 337875, 0.0, 1.0, -7.0), sk('thud', 447922, 0.0, 0.6, -3.0), 0.0, -4), 'impact')
+    write(m, 'glas', space(sk('bell', 424821, 0.0, 3.0, -4.0), 'cave', -6), 'impact')
+    write(m, 'carillon', space(layer((0, sk('handbell', 332518, 0.0, 1.6, -3.0), 0), (0.25, sk('handbell', 396551, 0.0, 1.5, -5.0), -2), (0.5, sk('bell_hit', 406346, 0.0, 1.2, -2.0), -4)), 'cave', -7), 'impact')
+    write(m, 'eclat', sk('ice_break', 719973, 0.0, 0.7, 2.0), 'impact')
+    sanct_commun(m, [two(sk('thud', 673424, 0.0, 0.4, -4.0 - k), sk('chain', 593458, 0.1 + 0.3 * k, 0.4, -4.0), 0.02, -7) for k in range(3)],
+                 [sk('groan', 508582, 0.0, 1.2, -4.0), sk('groan', 508582, 0.4, 1.0, -6.0)],
+                 [sk('groan', 508582, 0.0, 0.5, -1.0), sk('grunt', 670857, 0.0, 0.6, -7.0)],
+                 layer((0, sk('groan', 508582, 0.0, 1.5, -7.0), 0), (0.8, sk('bell_hit', 549897, 0.0, 2.0, -9.0), -2), (0.8, sk('thud', 502553, 0.0, 0.8, -4.0), -3)),
+                 [sk('bell', 511681, 0.0, 2.5, -3.0), sk('chain', 873305, 0.0, 1.5, -5.0)])
+
+
 def retiaire(rng):
     m = 'retiaire'
     for k, s in enumerate(('464699', '693590', '854621')):
@@ -3254,4 +3335,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'diablotin': diablotin, 'geolier': geolier, 'balistar': balistar, 'cendrier': cendrier, 'taurebrase': taurebrase,
         'murenoir': murenoir, 'tritonide': tritonide, 'medusel': medusel, 'nautilame': nautilame, 'abyssin': abyssin,
         'grimoirin': grimoirin, 'encrelin': encrelin, 'relieur': relieur, 'plumacier': plumacier, 'astrolabe': astrolabe,
+        'givrelame': givrelame, 'aurorine': aurorine, 'vitrailline': vitrailline, 'cryolithe': cryolithe, 'glasonneur': glasonneur,
         'retiaire': retiaire, 'myrmillon': myrmillon, 'fauvarene': fauvarene, 'sagittaure': sagittaure, 'aquilin': aquilin}

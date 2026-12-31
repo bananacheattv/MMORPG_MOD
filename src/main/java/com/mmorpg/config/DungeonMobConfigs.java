@@ -368,6 +368,22 @@ public final class DungeonMobConfigs {
         MobConfig bm4 = mob(m, "astrolabe", "Astrolabe", 70, Role.DISTANCE, 0.23);
         drop(bm4, "piece_or", 0.9, 10, 20);
         drop(bm4, "pierre_amelioration", 0.12, 1, 1);
+        // ---- Sanctuaire Glace (niveau 80)
+        MobConfig sg0 = mob(m, "givrelame", "Givrelame", 80, Role.BRUTE, 0.25);
+        drop(sg0, "piece_or", 0.9, 12, 24);
+        drop(sg0, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig sg1 = mob(m, "aurorine", "Aurorine", 80, Role.DISTANCE, 0.25);
+        drop(sg1, "piece_or", 0.9, 12, 24);
+        drop(sg1, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig sg2 = mob(m, "vitrailline", "Vitrailline", 80, Role.LANCEUR, 0.24);
+        drop(sg2, "piece_or", 0.9, 12, 24);
+        drop(sg2, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig sg3 = mob(m, "cryolithe", "Cryolithe", 80, Role.RAPIDE, 0.32);
+        drop(sg3, "piece_or", 0.9, 12, 24);
+        drop(sg3, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig sg4 = mob(m, "glasonneur", "Glasonneur", 80, Role.BRUTE, 0.21);
+        drop(sg4, "piece_or", 0.9, 12, 24);
+        drop(sg4, "pierre_amelioration", 0.12, 1, 1);
         // ---- Colisee des Champions (niveau 75)
         MobConfig cm0 = mob(m, "retiaire", "Rétiaire", 75, Role.LANCEUR, 0.29);
         drop(cm0, "piece_or", 0.9, 11, 22);
