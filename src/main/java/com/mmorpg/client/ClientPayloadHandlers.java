@@ -43,6 +43,7 @@ public final class ClientPayloadHandlers {
             else if (payload.kind() == Payloads.Notify.VOICE) com.mmorpg.client.VoiceClient.say(payload.subtitle(), payload.title());
             else HudEffects.addBanner(payload);
         });
+        event.register(Payloads.VoiceData.TYPE, (payload, context) -> com.mmorpg.client.VoiceClient.receive(payload));
         event.register(Payloads.AreaEntry.TYPE, (payload, context) -> com.mmorpg.client.AreaEntryClient.start(payload));
         event.register(Payloads.BossReveal.TYPE, (payload, context) -> com.mmorpg.client.BossRevealClient.start(payload));
         event.register(Payloads.Loading.TYPE, (payload, context) -> com.mmorpg.client.LoadingClient.handle(payload));

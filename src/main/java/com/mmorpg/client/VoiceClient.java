@@ -3,11 +3,15 @@ package com.mmorpg.client;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.mmorpg.MMORPG;
+import com.mmorpg.network.Payloads;
 import com.mmorpg.voice.VoiceKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.AudioStream;
+import net.minecraft.client.sounds.JOrbisAudioStream;
+import net.minecraft.client.sounds.SoundBufferLibrary;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.Identifier;
@@ -22,11 +26,15 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Voix des personnages (assets/mmorpg/voix/index.json, fichiers sounds/voix/&lt;voix&gt;/&lt;empreinte&gt;.ogg, produits par tools/voix).
@@ -43,6 +51,8 @@ public final class VoiceClient {
     private static Map<String, String> cast;
     private static Map<String, Integer> lines;
     private static Line current;
+    private static final Map<String, byte[]> received = new HashMap<>();
+    private static final ByteArrayOutputStream incoming = new ByteArrayOutputStream();
     private static float duck = 1F;
 
     private VoiceClient() {
@@ -99,6 +109,34 @@ public final class VoiceClient {
         return lines.get(id);
     }
 
+    /** Voix fabriquee par le serveur (texte ecrit en jeu) : gardee jusqu'a la deconnexion, dite si son texte est encore affiche. */
+    public static void receive(Payloads.VoiceData p) {
+        if (p.parts() > 0) {
+            if (p.part() == 0) incoming.reset();
+            incoming.writeBytes(p.data());
+            if (p.part() + 1 < p.parts()) return;
+            received.put(p.key(), incoming.toByteArray());
+            incoming.reset();
+        }
+        byte[] ogg = received.get(p.key());
+        if (ogg == null) return;
+        int ms = oggMillis(ogg);
+        if (!MascotDialogClient.voiced(p.line(), ms)) return;
+        stop();
+        current = new Line(p.key(), ogg);
+        Minecraft.getInstance().getSoundManager().play(current);
+        NpcTalk.speak(MascotDialogClient.speaker(), ms);
+    }
+
+    /** Duree d'un OGG Vorbis : position de la derniere page / frequence (en-tete d'identification). */
+    private static int oggMillis(byte[] b) {
+        var le = java.nio.ByteBuffer.wrap(b).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        int rate = b.length > 44 ? le.getInt(40) : 0;
+        for (int i = b.length - 27; rate > 0 && i >= 0; i--)
+            if (b[i] == 'O' && b[i + 1] == 'g' && b[i + 2] == 'g' && b[i + 3] == 'S') return (int) (le.getLong(i + 6) * 1000 / rate);
+        return 0;
+    }
+
     public static int narrate(String text) {
         return say(NARRATOR, text);
     }
@@ -128,6 +166,7 @@ public final class VoiceClient {
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        received.clear();
         stop();
     }
 
@@ -137,9 +176,17 @@ public final class VoiceClient {
         int age;
         private int out = -1;
 
+        /** Fichier recu du serveur, sinon null (fichier du mod). */
+        private final byte[] ogg;
+
         Line(String id) {
+            this(id, null);
+        }
+
+        Line(String id, byte[] ogg) {
             super(SoundEvent.createVariableRangeEvent(MMORPG.id("voix/" + id)), SoundSource.VOICE, RandomSource.create());
             this.id = id;
+            this.ogg = ogg;
             this.relative = true;
             this.attenuation = SoundInstance.Attenuation.NONE;
         }
@@ -153,6 +200,16 @@ public final class VoiceClient {
             this.soundEvent = new WeighedSoundEvents(file, null);
             this.soundEvent.addSound(sound);
             return soundEvent;
+        }
+
+        @Override
+        public CompletableFuture<AudioStream> getStream(SoundBufferLibrary library, Sound sound, boolean looping) {
+            if (ogg == null) return super.getStream(library, sound, looping);
+            try {
+                return CompletableFuture.completedFuture(new JOrbisAudioStream(new ByteArrayInputStream(ogg)));
+            } catch (IOException e) {
+                return CompletableFuture.failedFuture(e);
+            }
         }
 
         void fadeOut() {
