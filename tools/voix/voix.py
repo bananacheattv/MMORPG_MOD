@@ -62,7 +62,10 @@ class Oreille:
         a = torchaudio.functional.resample(torch.tensor(wav, dtype=torch.float32), sr, 16000).numpy()
         segs, _ = self.m.transcribe(a, language="fr", beam_size=2, condition_on_previous_text=False)
         lu = " ".join(s.text for s in segs)
-        return difflib.SequenceMatcher(None, simple(texte).replace(" ", ""), simple(lu).replace(" ", "")).ratio(), lu
+        note = difflib.SequenceMatcher(None, simple(texte).replace(" ", ""), simple(lu).replace(" ", "")).ratio()
+        if dict(self.m.detect_language(a)[2]).get("fr", 0) < 0.75:    # prise dite en anglais ou avec un fort accent
+            note *= 0.6
+        return note, lu
 
 
 def modele():
