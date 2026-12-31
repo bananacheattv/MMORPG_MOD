@@ -100,7 +100,7 @@ public final class HubProtection {
             event.setCanceled(true);
             return;
         }
-        boolean legacy = e instanceof com.mmorpg.entity.hub.ClassMasterEntity
+        boolean legacy = (e instanceof com.mmorpg.entity.hub.ClassMasterEntity && !e.entityTags().contains(TrialZone.TAG))
                 || (e instanceof com.mmorpg.entity.NpcEntity n && "maitre_classes".equals(n.group()))
                 || (e instanceof net.minecraft.world.entity.Display.TextDisplay && e.entityTags().contains(HubBuilder.TAG))
                 || (e instanceof com.mmorpg.entity.dummy.TrainingDummyEntity && HubBuilder.isDummySlot(hub.originAt(e.getX()), e.getX(), e.getZ()));

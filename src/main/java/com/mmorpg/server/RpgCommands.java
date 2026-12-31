@@ -296,7 +296,28 @@ public final class RpgCommands {
                         .then(Commands.argument("joueur", EntityArgument.player()).executes(c -> playCinematic(EntityArgument.getPlayer(c, "joueur"), c))))
                 .then(Commands.literal("essai").then(Commands.literal("fin")
                         .executes(c -> endTrial(c.getSource().getPlayerOrException(), c))
-                        .then(Commands.argument("joueur", EntityArgument.player()).executes(c -> endTrial(EntityArgument.getPlayer(c, "joueur"), c)))))
+                        .then(Commands.argument("joueur", EntityArgument.player()).executes(c -> endTrial(EntityArgument.getPlayer(c, "joueur"), c))))
+                        .then(Commands.literal("zone")
+                                .executes(c -> setTrialZone(c, 16))
+                                .then(Commands.literal("supprimer").executes(c -> {
+                                    com.mmorpg.hub.TrialZone.get(c.getSource().getServer()).clear();
+                                    c.getSource().sendSuccess(() -> ok("Zone d'essai supprimée."), true);
+                                    return 1;
+                                }))
+                                .then(Commands.argument("rayon", com.mojang.brigadier.arguments.IntegerArgumentType.integer(4, 64))
+                                        .executes(c -> setTrialZone(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "rayon")))))
+                        .then(Commands.literal("pnj")
+                                .executes(c -> {
+                                    var src = c.getSource();
+                                    if (!com.mmorpg.hub.TrialZone.spawnMaster(src.getLevel(), src.getPosition(), src.getRotation().y + 180)) return 0;
+                                    src.sendSuccess(() -> ok("Gardien de l'épreuve posé."), true);
+                                    return 1;
+                                })
+                                .then(Commands.literal("supprimer").executes(c -> {
+                                    int n = com.mmorpg.hub.TrialZone.removeMasters(c.getSource().getLevel(), c.getSource().getPosition());
+                                    c.getSource().sendSuccess(() -> ok(n + " Gardien(s) supprimé(s)."), true);
+                                    return n;
+                                }))))
                 .then(Commands.literal("mannequin")
                         .then(Commands.literal("supprimer").executes(c -> {
                             var list = c.getSource().getLevel().getEntitiesOfClass(com.mmorpg.entity.dummy.TrainingDummyEntity.class,
@@ -591,6 +612,13 @@ public final class RpgCommands {
             return 0;
         }
         c.getSource().sendSuccess(() -> ok("Cinématique lancée pour " + target.getGameProfile().name()), true);
+        return 1;
+    }
+
+    private static int setTrialZone(CommandContext<CommandSourceStack> c, int radius) {
+        var src = c.getSource();
+        com.mmorpg.hub.TrialZone.get(src.getServer()).set(src.getLevel().dimension(), BlockPos.containing(src.getPosition()), src.getRotation().y, radius);
+        src.sendSuccess(() -> ok("Zone d'essai définie ici (rayon " + radius + "). Posez ensuite le PNJ : /mmorpg essai pnj"), true);
         return 1;
     }
 

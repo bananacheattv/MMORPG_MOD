@@ -135,6 +135,8 @@ Disponibles pour tous. Les commandes marquées *(OP)* sont détaillées en §3.
 | `hub` | Construit le hub |
 | `cinematique [joueur]` | Rejoue la cinématique |
 | `essai fin [joueur]` | Termine un essai de classe |
+| `essai zone [rayon]` / `essai zone supprimer` | Définit ici la zone d'essai des classes (arrivée + rayon, 16 par défaut) |
+| `essai pnj` / `essai pnj supprimer` | Pose / retire le Gardien de l'épreuve (essayer, choisir) |
 | `donjon construire <type> [normal\|heroique\|mythique]` | Construit un donjon |
 | `donjon reinitialiser` | Remet à zéro le donjon où l'on se trouve |
 | `donjon prechauffer <type> <1-20>` | Pré-génère des instances |
@@ -318,7 +320,7 @@ Cadre commun (`MmoScreen`), onglets du menu **M** (activables par interrupteur) 
 | Objet | Usage |
 |---|---|
 | Outil d'aménagement (`outil_spawn`) | Éditer le Spawn |
-| Outil PNJ (`outil_pnj`) | Maj+clic droit = sélectionner, clic droit sol = déplacer ; dialogue, rotation |
+| Outil PNJ (`outil_pnj`) | Maj+clic droit = sélectionner, clic droit sol = déplacer ; dialogue, rotation ; clic gauche deux fois sur un PNJ = le supprimer (`/amenagement purgepnj recreer` le remet) |
 | Outil porte-armure (`outil_armure`) | Poses, position, skin/modèle 3D |
 | Sceptre des quêtes (`sceptre_quetes`) | Atelier de quêtes / fiche PNJ (page Aspect : aperçu 3D du skin, aussi au survol dans la liste) |
 | Baguette de zone (`baguette_zone`) | Coins A/B d'une zone |

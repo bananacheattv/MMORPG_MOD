@@ -4,7 +4,7 @@
 
 Cette page s’adresse aux OP. Le grade affiché dans le chat n’accorde pas le statut opérateur.
 
-`/amenagement outilpnj` donne l’outil de PNJ. Au spawn : Maj + clic droit sélectionne un guide, puis clic droit sur un sol solide le déplace. L’éditeur permet aussi de tourner le PNJ, de modifier son dialogue et ses informations. Les quêtes et dialogues des guides doivent rester affectés au bon PNJ.
+`/amenagement outilpnj` donne l’outil de PNJ. Au spawn : Maj + clic droit sélectionne un guide, puis clic droit sur un sol solide le déplace. Deux clics gauches sur un PNJ le suppriment définitivement (`/amenagement purgepnj recreer` le remet). L’éditeur permet aussi de tourner le PNJ, de modifier son dialogue et ses informations. Les quêtes et dialogues des guides doivent rester affectés au bon PNJ.
 
 `/amenagement outilarmure` donne l’outil de porte-armure. Le panneau Skin / 3D permet de choisir un modèle ou de saisir un pseudo Minecraft pour son skin. Les joueurs ordinaires ne peuvent ni prendre l’équipement des stands ni retirer ou tourner les objets des cadres au spawn.
 
