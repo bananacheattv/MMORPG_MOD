@@ -2877,6 +2877,91 @@ def gelatide(rng):
     write(m, 'ambiance2', space(lbub(521392, 4.0, 1.6, -4.0), 'cave', -6), 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Forteresse Infernale
+
+def diablotin(rng):
+    m = 'diablotin'
+    for k in range(3):
+        write(m, f'pas{k + 1}', hp(lstep(k, 6.0, 0.15), 600), 'pas')
+    write(m, 'rire1', space(dj.emp_laugh(1.5, 1.0), 'cave', -8), 'voix')
+    write(m, 'rire2', space(dj.emp_laugh(1.0, 0.8), 'cave', -8), 'voix')
+    write(m, 'estoc', layer((0, lwhoosh(3.0, 0.3), 0), (0.08, lmetal(734264, 3.0, 0.25), -7)), 'attaque')
+    write(m, 'boule', layer((0, dj.flame(), 0), (0.0, lwhoosh(-1.0, 0.45), -4)), 'attaque')
+    write(m, 'eclat', space(layer((0, dj.flame(), 0), (0.0, dj.taiko(0, 0.0, 0.7), -4)), 'cave', -9), 'impact')
+    write(m, 'bond', layer((0, lwhoosh(0.0, 0.45), 0), (0.0, lbeast(108927, 0.2, 0.4, 7.0), -5)), 'attaque')
+    write(m, 'cri1', lbeast(108927, 0.7, 0.45, 7.0), 'voix')
+    write(m, 'cri2', lbeast(108927, 0.2, 0.45, 8.0), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(715405, 0.3, 1.0, 8.0), 0), (0.6, dj.flame(), -3)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(lbeast(108927, 0.0, 1.2, 6.0), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(dj.emp_laugh(2.0, 0.8), 'cave', -5), 'ambiance')
+
+
+def geolier(rng):
+    m = 'geolier'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, lstep(k, -6.0, 0.4), 0), (0.0, lp(lmetal(402384, -4.0, 0.5), 2500), -7)), 'pas')
+    write(m, 'gronde1', space(lbeast(435149, 0.3, 1.2, -1.5), 'cave', -9), 'voix')
+    write(m, 'gronde2', space(lbeast(345734, 0.1, 1.2, -1.5), 'cave', -9), 'voix')
+    write(m, 'boulet', space(layer((0, lp(lmetal(429235, -10.0, 0.6), 2500), 0), (0.0, dj.taiko(0, -4.0, 1.0), -3), (0.02, dj.chain(-4.0, 0.7), -6)), 'cave', -8), 'impact')
+    write(m, 'chaine', layer((0, dj.chain(0.0, 0.8), 0), (0.0, lwhoosh(-2.0, 0.6), -5)), 'attaque')
+    write(m, 'accroche', layer((0, lmetal(734264, -3.0, 0.3), 0), (0.02, dj.chain(2.0, 0.5), -5)), 'impact')
+    write(m, 'cage', space(layer((0, lmetal(402384, -5.0, 1.0), 0), (0.0, dj.flame(), -4), (0.05, dj.chain(-3.0, 0.9), -5)), 'cave', -7), 'impact')
+    write(m, 'cri1', lbeast(620083, 0.2, 0.6, -4.0), 'voix')
+    write(m, 'cri2', lbeast(435149, 1.4, 0.6, -1.0), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(435149, 0.2, 2.0, -2.0), 0), (1.0, dj.chain(-5.0, 1.2), -3), (1.3, dj.taiko(0, -6.0, 1.0), -3), (1.4, lmetal(402384, -6.0, 1.0), -6)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(dj.chain(3.0, 1.4), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(lp(lbeast(345734, 0.0, 1.6, -1.5), 1600), 'cave', -5), 'ambiance')
+
+
+def balistar(rng):
+    m = 'balistar'
+    for k in range(3):
+        write(m, f'pas{k + 1}', lmetal((171246, 362506, 429235)[k], -4.0, 0.3), 'pas')
+    write(m, 'treuil', layer((0, dj.creak(0.9, 0.0), 0), (0.3, dj.chain(5.0, 0.5), -9)), 'attaque')
+    write(m, 'tire', space(layer((0, dj.whip(-5.0, 0.4), 0), (0.0, lmetal(429235, -3.0, 0.4), -5), (0.03, lwhoosh(1.0, 0.45), -4)), 'cave', -10), 'attaque')
+    write(m, 'impact', space(layer((0, dj.taiko(0, 1.0, 0.6), 0), (0.0, dj.flame(), -3)), 'cave', -9), 'impact')
+    write(m, 'ruade', layer((0, lmetal(402384, -2.0, 0.6), 0), (0.0, dj.creak(0.6, -3.0), -4)), 'attaque')
+    write(m, 'cri1', dj.creak(0.5, 3.0), 'voix')
+    write(m, 'cri2', layer((0, dj.creak(0.5, -2.0), 0), (0.0, lmetal(734264, -4.0, 0.3), -6)), 'voix')
+    write(m, 'mort', space(layer((0, dj.creak(1.4, -4.0), 0), (0.6, lmetal(402384, -5.0, 1.4), -2), (1.0, dj.taiko(0, -4.0, 0.9), -5), (1.1, dj.chain(-3.0, 0.8), -7)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(dj.creak(1.4, -1.0), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(lp(lbeast(345734, 0.3, 1.4, 0.0), 1800), 'cave', -6), 'ambiance')
+
+
+def cendrier(rng):
+    m = 'cendrier'
+    for k in range(3):
+        write(m, f'pas{k + 1}', jpaper(181774, 0.3 + k * 1.1, 0.35, -3.0), 'pas')
+    write(m, 'incante1', space(dj.om(1.2, -1.0, 1.0), 'cave', -6), 'voix')
+    write(m, 'incante2', space(dj.om(1.2, 1.0, 1.0), 'cave', -6), 'voix')
+    write(m, 'souffle', layer((0, lsteam(398077, 0.2, 1.3, -4.0), 0), (0.0, dj.flame(), -3)), 'attaque')
+    write(m, 'pluie', space(layer((0, lwhoosh(-3.0, 0.9), 0), (0.2, dj.flame(), -3)), 'cave', -9), 'attaque')
+    write(m, 'eclat', layer((0, dj.flame(), 0), (0.0, dj.taiko(0, 2.0, 0.5), -6))[:28000], 'impact')
+    write(m, 'embrase', space(layer((0, dj.flame(), 0), (0.0, dj.taiko(0, -3.0, 1.0), -3), (0.0, lwhoosh(-4.0, 0.9), -3)), 'cave', -8), 'impact')
+    write(m, 'cri1', hp(lsteam(881270, 0.1, 0.5, 2.0), 500), 'voix')
+    write(m, 'cri2', hp(lsteam(398077, 0.3, 0.5, 4.0), 500), 'voix')
+    write(m, 'mort', space(layer((0, lsteam(881270, 0.1, 1.6, -3.0), 0), (0.3, dj.om(1.6, -1.5, 1.0), -4), (0.8, dj.flame(), -3)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(lp(dj.flame(), 3000), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lp(dj.om(1.8, -1.0, 0.6), 2000), 'cave', -5), 'ambiance')
+
+
+def taurebrase(rng):
+    m = 'taurebrase'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, dj.taiko(0, -3.0 + k, 0.35), 0), (0.0, lstep(k, -7.0, 0.4), -5)), 'pas')
+    write(m, 'souffle1', layer((0, lsteam(398077, 0.2, 0.6, -5.0), 0), (0.0, lbeast(435149, 0.3, 0.6, -1.5), -6)), 'voix')
+    write(m, 'souffle2', layer((0, lsteam(881270, 0.1, 0.6, -4.0), 0), (0.0, lbeast(345734, 0.1, 0.6, -1.5), -6)), 'voix')
+    write(m, 'cornes', layer((0, lwhoosh(-3.0, 0.45), 0), (0.08, dj.taiko(0, -2.0, 0.7), -3), (0.08, lsplat(495117, -5.0, 0.5), -7)), 'attaque')
+    write(m, 'charge', space(layer((0, lbeast(435149, 0.2, 1.4, -1.5), 0), (0.0, dj.flame(), -4), (0.2, dj.taiko(0, -3.0, 0.5), -5), (0.45, dj.taiko(0, -2.0, 0.5), -5), (0.7, dj.taiko(0, -3.0, 0.5), -5)), 'cave', -8), 'attaque')
+    write(m, 'pietine', space(layer((0, dj.taiko(0, -6.0, 1.4), 0), (0.0, dj.flame(), -3), (0.05, dj.stone_crack(0, -3.0, 0.9), -4)), 'cave', -7), 'impact')
+    write(m, 'cri1', lbeast(620083, 0.2, 0.7, -1.5), 'voix')
+    write(m, 'cri2', lbeast(345734, 0.3, 0.7, -1.5), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(435149, 0.2, 2.2, -1.5), 0), (1.2, dj.taiko(0, -6.0, 1.3), -2), (1.3, dj.flame(), -6)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lp(lbeast(345734, 0.0, 1.7, -1.5), 1500), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lsteam(398077, 0.2, 1.2, -6.0), 'cave', -6), 'ambiance')
+
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -2888,4 +2973,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'fondeur': fondeur, 'runegarde': runegarde,
         'valseur': valseur, 'lustrelle': lustrelle, 'majordome': majordome, 'cadrevif': cadrevif, 'heaumevide': heaumevide,
         'lionjade': lionjade, 'vulpenne': vulpenne, 'carpelong': carpelong, 'jademoine': jademoine, 'lampion': lampion,
-        'homoncule': homoncule, 'cuvard': cuvard, 'alambique': alambique, 'chimerat': chimerat, 'gelatide': gelatide}
+        'homoncule': homoncule, 'cuvard': cuvard, 'alambique': alambique, 'chimerat': chimerat, 'gelatide': gelatide,
+        'diablotin': diablotin, 'geolier': geolier, 'balistar': balistar, 'cendrier': cendrier, 'taurebrase': taurebrase}

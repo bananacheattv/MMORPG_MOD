@@ -320,5 +320,21 @@ public final class DungeonMobConfigs {
         MobConfig glt = mob(m, "gelatide", "Gélatide", 55, Role.DISTANCE, 0.23);
         drop(glt, "piece_or", 0.9, 7, 15);
         drop(glt, "pierre_amelioration", 0.11, 1, 1);
+        // ---- Forteresse Infernale (niveau 60)
+        MobConfig dbt = mob(m, "diablotin", "Diablotin", 60, Role.RAPIDE, 0.36);
+        drop(dbt, "piece_or", 0.9, 8, 17);
+        drop(dbt, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig gel = mob(m, "geolier", "Geôlier", 60, Role.BRUTE, 0.23);
+        drop(gel, "piece_or", 0.9, 8, 17);
+        drop(gel, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig bls = mob(m, "balistar", "Balistar", 60, Role.LANCEUR, 0.22);
+        drop(bls, "piece_or", 0.9, 8, 17);
+        drop(bls, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig cdr = mob(m, "cendrier", "Cendrier", 60, Role.DISTANCE, 0.25);
+        drop(cdr, "piece_or", 0.9, 8, 17);
+        drop(cdr, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig tbr = mob(m, "taurebrase", "Taurebrase", 60, Role.BRUTE, 0.27);
+        drop(tbr, "piece_or", 0.9, 8, 17);
+        drop(tbr, "pierre_amelioration", 0.12, 1, 1);
     }
 }
