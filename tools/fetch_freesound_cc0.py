@@ -354,6 +354,10 @@ QUERIES = {
     'mdj_cata_bone_crack': ('bone crack', 6, 3), 'mdj_cata_censer': ('censer swing', 5, 8), 'mdj_cata_incense': ('incense burning', 4, 10),
     'mdj_cata_groan': ('zombie groan', 6, 5), 'mdj_cata_inhale': ('deep inhale', 5, 3), 'mdj_cata_soprano2': ('female choir', 5, 30), 'mdj_cata_monk': ('monk chant', 5, 20),
     'mdj_grotte_rustle': ('dry grass rustle', 5, 6), 'mdj_grotte_splat': ('splat wet', 5, 3), 'mdj_grotte_swish': ('stick swish', 5, 3),
+    'mdj_labo_slime': ('slime squish', 6, 5), 'mdj_labo_splat': ('splat wet', 6, 3), 'mdj_labo_gurgle': ('gurgle', 6, 6),
+    'mdj_labo_bubble': ('bubbling liquid', 5, 15), 'mdj_labo_sizzle': ('acid sizzle', 5, 10), 'mdj_labo_glass': ('glass break', 6, 4),
+    'mdj_labo_clink': ('glass bottle clink', 6, 3), 'mdj_labo_rat': ('rat squeak', 6, 5), 'mdj_labo_creature': ('creature groan', 6, 5),
+    'mdj_labo_steam': ('steam hiss', 6, 6), 'mdj_labo_metal': ('metal clank', 6, 3), 'mdj_labo_wet_step': ('wet footstep', 6, 3),
 }
 
 

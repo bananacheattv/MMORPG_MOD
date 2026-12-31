@@ -68,6 +68,7 @@ public final class DungeonMobRegistry {
         com.mmorpg.entity.donjonmob.forge.ForgeMobs.init();
         com.mmorpg.entity.donjonmob.manoir.ManoirMobs.init();
         com.mmorpg.entity.donjonmob.jade.JadeMobs.init();
+        com.mmorpg.entity.donjonmob.labo.LaboMobs.init();
         ENTITIES.register(bus);
         SOUNDS.register(bus);
         ITEMS.register(bus);

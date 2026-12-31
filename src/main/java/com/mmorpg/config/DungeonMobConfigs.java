@@ -303,5 +303,22 @@ public final class DungeonMobConfigs {
         MobConfig lmp = mob(m, "lampion", "Lampion", 50, Role.DISTANCE, 0.27);
         drop(lmp, "piece_or", 0.9, 6, 14);
         drop(lmp, "pierre_amelioration", 0.11, 1, 1);
+
+        // ---- Laboratoire Corrompu (niveau 55)
+        MobConfig hmc = mob(m, "homoncule", "Homoncule", 55, Role.RAPIDE, 0.36);
+        drop(hmc, "piece_or", 0.9, 7, 15);
+        drop(hmc, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig cvd = mob(m, "cuvard", "Cuvard", 55, Role.BRUTE, 0.22);
+        drop(cvd, "piece_or", 0.9, 7, 15);
+        drop(cvd, "pierre_amelioration", 0.13, 1, 1);
+        MobConfig alb = mob(m, "alambique", "Alambique", 55, Role.LANCEUR, 0.25);
+        drop(alb, "piece_or", 0.9, 7, 15);
+        drop(alb, "pierre_amelioration", 0.12, 1, 1);
+        MobConfig chm = mob(m, "chimerat", "Chimérat", 55, Role.RAPIDE, 0.33);
+        drop(chm, "piece_or", 0.9, 7, 15);
+        drop(chm, "pierre_amelioration", 0.11, 1, 1);
+        MobConfig glt = mob(m, "gelatide", "Gélatide", 55, Role.DISTANCE, 0.23);
+        drop(glt, "piece_or", 0.9, 7, 15);
+        drop(glt, "pierre_amelioration", 0.11, 1, 1);
     }
 }

@@ -13483,5 +13483,437 @@
         "name": "mmorpg:lampion/ambiance2"
       }
     ]
+  },
+  "homoncule.pas": {
+    "subtitle": "subtitles.mmorpg.homoncule.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/pas1"
+      },
+      {
+        "name": "mmorpg:homoncule/pas2"
+      },
+      {
+        "name": "mmorpg:homoncule/pas3"
+      }
+    ]
+  },
+  "homoncule.griffes": {
+    "subtitle": "subtitles.mmorpg.homoncule.griffes",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/griffes"
+      }
+    ]
+  },
+  "homoncule.bond": {
+    "subtitle": "subtitles.mmorpg.homoncule.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/bond"
+      }
+    ]
+  },
+  "homoncule.choc": {
+    "subtitle": "subtitles.mmorpg.homoncule.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/choc"
+      }
+    ]
+  },
+  "homoncule.cri_aigu": {
+    "subtitle": "subtitles.mmorpg.homoncule.cri_aigu",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/cri_aigu"
+      }
+    ]
+  },
+  "homoncule.cri": {
+    "subtitle": "subtitles.mmorpg.homoncule.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/cri1"
+      },
+      {
+        "name": "mmorpg:homoncule/cri2"
+      }
+    ]
+  },
+  "homoncule.mort": {
+    "subtitle": "subtitles.mmorpg.homoncule.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/mort"
+      }
+    ]
+  },
+  "homoncule.ambiance": {
+    "subtitle": "subtitles.mmorpg.homoncule.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:homoncule/ambiance1"
+      },
+      {
+        "name": "mmorpg:homoncule/ambiance2"
+      }
+    ]
+  },
+  "cuvard.pas": {
+    "subtitle": "subtitles.mmorpg.cuvard.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/pas1"
+      },
+      {
+        "name": "mmorpg:cuvard/pas2"
+      },
+      {
+        "name": "mmorpg:cuvard/pas3"
+      }
+    ]
+  },
+  "cuvard.cri": {
+    "subtitle": "subtitles.mmorpg.cuvard.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/cri1"
+      },
+      {
+        "name": "mmorpg:cuvard/cri2"
+      }
+    ]
+  },
+  "cuvard.mort": {
+    "subtitle": "subtitles.mmorpg.cuvard.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/mort"
+      }
+    ]
+  },
+  "cuvard.ambiance": {
+    "subtitle": "subtitles.mmorpg.cuvard.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/ambiance1"
+      },
+      {
+        "name": "mmorpg:cuvard/ambiance2"
+      }
+    ]
+  },
+  "cuvard.gronde": {
+    "subtitle": "subtitles.mmorpg.cuvard.gronde",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/gronde1"
+      },
+      {
+        "name": "mmorpg:cuvard/gronde2"
+      }
+    ]
+  },
+  "cuvard.ecrase": {
+    "subtitle": "subtitles.mmorpg.cuvard.ecrase",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/ecrase"
+      }
+    ]
+  },
+  "cuvard.vomi": {
+    "subtitle": "subtitles.mmorpg.cuvard.vomi",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/vomi"
+      }
+    ]
+  },
+  "cuvard.flaque": {
+    "subtitle": "subtitles.mmorpg.cuvard.flaque",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/flaque"
+      }
+    ]
+  },
+  "cuvard.cuve": {
+    "subtitle": "subtitles.mmorpg.cuvard.cuve",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/cuve"
+      }
+    ]
+  },
+  "cuvard.eclat": {
+    "subtitle": "subtitles.mmorpg.cuvard.eclat",
+    "sounds": [
+      {
+        "name": "mmorpg:cuvard/eclat"
+      }
+    ]
+  },
+  "alambique.pas": {
+    "subtitle": "subtitles.mmorpg.alambique.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/pas1"
+      },
+      {
+        "name": "mmorpg:alambique/pas2"
+      },
+      {
+        "name": "mmorpg:alambique/pas3"
+      }
+    ]
+  },
+  "alambique.cri": {
+    "subtitle": "subtitles.mmorpg.alambique.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/cri1"
+      },
+      {
+        "name": "mmorpg:alambique/cri2"
+      }
+    ]
+  },
+  "alambique.mort": {
+    "subtitle": "subtitles.mmorpg.alambique.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/mort"
+      }
+    ]
+  },
+  "alambique.ambiance": {
+    "subtitle": "subtitles.mmorpg.alambique.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/ambiance1"
+      },
+      {
+        "name": "mmorpg:alambique/ambiance2"
+      }
+    ]
+  },
+  "alambique.lance": {
+    "subtitle": "subtitles.mmorpg.alambique.lance",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/lance"
+      }
+    ]
+  },
+  "alambique.brise": {
+    "subtitle": "subtitles.mmorpg.alambique.brise",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/brise1"
+      },
+      {
+        "name": "mmorpg:alambique/brise2"
+      }
+    ]
+  },
+  "alambique.vapeur": {
+    "subtitle": "subtitles.mmorpg.alambique.vapeur",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/vapeur"
+      }
+    ]
+  },
+  "alambique.distille": {
+    "subtitle": "subtitles.mmorpg.alambique.distille",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/distille"
+      }
+    ]
+  },
+  "alambique.soin": {
+    "subtitle": "subtitles.mmorpg.alambique.soin",
+    "sounds": [
+      {
+        "name": "mmorpg:alambique/soin"
+      }
+    ]
+  },
+  "chimerat.pas": {
+    "subtitle": "subtitles.mmorpg.chimerat.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/pas1"
+      },
+      {
+        "name": "mmorpg:chimerat/pas2"
+      },
+      {
+        "name": "mmorpg:chimerat/pas3"
+      }
+    ]
+  },
+  "chimerat.cri": {
+    "subtitle": "subtitles.mmorpg.chimerat.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/cri1"
+      },
+      {
+        "name": "mmorpg:chimerat/cri2"
+      }
+    ]
+  },
+  "chimerat.mort": {
+    "subtitle": "subtitles.mmorpg.chimerat.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/mort"
+      }
+    ]
+  },
+  "chimerat.ambiance": {
+    "subtitle": "subtitles.mmorpg.chimerat.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/ambiance1"
+      },
+      {
+        "name": "mmorpg:chimerat/ambiance2"
+      }
+    ]
+  },
+  "chimerat.couine": {
+    "subtitle": "subtitles.mmorpg.chimerat.couine",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/couine1"
+      },
+      {
+        "name": "mmorpg:chimerat/couine2"
+      }
+    ]
+  },
+  "chimerat.morsure": {
+    "subtitle": "subtitles.mmorpg.chimerat.morsure",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/morsure"
+      }
+    ]
+  },
+  "chimerat.dard": {
+    "subtitle": "subtitles.mmorpg.chimerat.dard",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/dard"
+      }
+    ]
+  },
+  "chimerat.pique": {
+    "subtitle": "subtitles.mmorpg.chimerat.pique",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/pique"
+      }
+    ]
+  },
+  "chimerat.charge": {
+    "subtitle": "subtitles.mmorpg.chimerat.charge",
+    "sounds": [
+      {
+        "name": "mmorpg:chimerat/charge"
+      }
+    ]
+  },
+  "gelatide.pas": {
+    "subtitle": "subtitles.mmorpg.gelatide.pas",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/pas1"
+      },
+      {
+        "name": "mmorpg:gelatide/pas2"
+      },
+      {
+        "name": "mmorpg:gelatide/pas3"
+      }
+    ]
+  },
+  "gelatide.cri": {
+    "subtitle": "subtitles.mmorpg.gelatide.cri",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/cri1"
+      },
+      {
+        "name": "mmorpg:gelatide/cri2"
+      }
+    ]
+  },
+  "gelatide.mort": {
+    "subtitle": "subtitles.mmorpg.gelatide.mort",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/mort"
+      }
+    ]
+  },
+  "gelatide.ambiance": {
+    "subtitle": "subtitles.mmorpg.gelatide.ambiance",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/ambiance1"
+      },
+      {
+        "name": "mmorpg:gelatide/ambiance2"
+      }
+    ]
+  },
+  "gelatide.bond": {
+    "subtitle": "subtitles.mmorpg.gelatide.bond",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/bond"
+      }
+    ]
+  },
+  "gelatide.choc": {
+    "subtitle": "subtitles.mmorpg.gelatide.choc",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/choc"
+      }
+    ]
+  },
+  "gelatide.crache": {
+    "subtitle": "subtitles.mmorpg.gelatide.crache",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/crache"
+      }
+    ]
+  },
+  "gelatide.colle": {
+    "subtitle": "subtitles.mmorpg.gelatide.colle",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/colle1"
+      },
+      {
+        "name": "mmorpg:gelatide/colle2"
+      }
+    ]
+  },
+  "gelatide.divise": {
+    "subtitle": "subtitles.mmorpg.gelatide.divise",
+    "sounds": [
+      {
+        "name": "mmorpg:gelatide/divise"
+      }
+    ]
   }
 }

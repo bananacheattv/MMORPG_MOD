@@ -2743,6 +2743,140 @@ def lampion(rng):
     write(m, 'ambiance2', space(layer((0, jpaper(181774, 2.0, 1.4, -1.0), 0), (0.6, lp(dj.flame(), 2500), -6)), 'cave', -5), 'ambiance')
 
 
+# ------------------------------------------------------------------------------------------------ Laboratoire Corrompu
+
+def lslime(sid=442772, t=0.0, d=0.5, st=0.0):
+    return T('mdj_labo_slime', sid, t, d, st, 0.003, 0.15)                  # vraie gelee ecrasee
+
+
+def lsplat(sid=495118, st=0.0, d=0.6):
+    return T('mdj_labo_splat', sid, 0.0, d, st, 0.002, 0.2)                 # vraie eclaboussure
+
+
+def lbub(sid=875132, t=0.3, d=1.2, st=0.0):
+    return T('mdj_labo_bubble', sid, t, d, st, 0.02, 0.35)                  # vraies bulles
+
+
+def lacid(d=1.2, st=0.0):
+    return T('mdj_labo_sizzle', 202094, 0.1, d, st, 0.02, 0.4)              # vrai acide qui bout
+
+
+def lglass(sid=861044, st=0.0, d=0.8):
+    return T('mdj_labo_glass', sid, 0.0, d, st, 0.001, 0.25)                # vrai verre brise
+
+
+def lclink(sid=828849, st=0.0, d=0.5):
+    return T('mdj_labo_clink', sid, 0.0, d, st, 0.002, 0.2)                 # vraie fiole qui tinte
+
+
+def lrat(sid=288941, t=0.0, d=0.7, st=0.0):
+    return T('mdj_labo_rat', sid, t, d, st, 0.005, 0.2)                     # vrai rat
+
+
+def lbeast(sid=345734, t=0.0, d=1.2, st=0.0):
+    return T('mdj_labo_creature', sid, t, d, st, 0.01, 0.35)                # vraie voix gutturale
+
+
+def lsteam(sid=398077, t=0.2, d=1.2, st=0.0):
+    return T('mdj_labo_steam', sid, t, d, st, 0.02, 0.4)                    # vraie vapeur
+
+
+def lmetal(sid=171246, st=0.0, d=0.5):
+    return T('mdj_labo_metal', sid, 0.0, d, st, 0.001, 0.2)                 # vrai metal
+
+
+def lstep(i=0, st=0.0, d=0.35):
+    return T('mdj_labo_wet_step', 703678, 0.1 + i * 0.6, d, st, 0.003, 0.12)  # vrai pas mouille
+
+
+def lwhoosh(st=0.0, d=0.45):
+    return lsteam(569451, 1.0, d, st + 3.0)                             # souffle bref (vapeur montee)
+
+
+def homoncule(rng):
+    m = 'homoncule'
+    for k in range(3):
+        write(m, f'pas{k + 1}', hp(lstep(k, 3.0, 0.2), 250), 'pas')
+    write(m, 'griffes', layer((0, lwhoosh(4.0, 0.25), 0), (0.08, lsplat(515621, 3.0, 0.3), -6)), 'attaque')
+    write(m, 'bond', layer((0, lbeast(108927, 0.1, 0.5, 6.0), 0), (0.05, lwhoosh(2.0, 0.4), -5)), 'attaque')
+    write(m, 'choc', layer((0, lsplat(719131, 0.0, 0.5), 0), (0.0, lslime(433840, 0.0, 0.5), -4)), 'impact')
+    write(m, 'cri_aigu', space(layer((0, lbeast(715405, 0.3, 1.0, 7.0), 0), (0.0, lrat(536753, 0.0, 0.9, -2.0), -5)), 'cave', -7), 'attaque')
+    write(m, 'cri1', lbeast(108927, 0.2, 0.45, 5.0), 'voix')
+    write(m, 'cri2', lbeast(108927, 0.7, 0.45, 6.0), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(715405, 0.8, 1.2, 3.0), 0), (0.7, lsplat(495118, -1.0, 0.7), -3), (0.8, lglass(560768, 3.0, 0.6), -8)), 'cave', -8), 'mort')
+    write(m, 'ambiance1', space(lbeast(108927, 0.0, 1.2, 3.0), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lp(lbeast(715405, 1.2, 1.2, 4.0), 3500), 'cave', -5), 'ambiance')
+
+
+def cuvard(rng):
+    m = 'cuvard'
+    for k in range(3):
+        write(m, f'pas{k + 1}', layer((0, lstep(k, -6.0, 0.4), 0), (0.0, lp(lmetal(402384, -6.0, 0.5), 1500), -10)), 'pas')
+    write(m, 'gronde1', space(lbeast(435149, 0.3, 1.3, -1.5), 'cave', -9), 'voix')
+    write(m, 'gronde2', space(lbeast(345734, 0.1, 1.3, -1.5), 'cave', -9), 'voix')
+    write(m, 'ecrase', space(layer((0, lp(lmetal(429235, -10.0, 0.6), 2000), 0), (0.0, lsplat(495117, -5.0, 0.7), -2), (0.02, lslime(495116, 0.0, 0.8, -4.0), -5)), 'cave', -8), 'impact')
+    write(m, 'vomi', layer((0, T('mdj_labo_gurgle', 720820, 0.3, 1.0, -1.5, 0.01, 0.3), 0), (0.2, lsplat(495118, -3.0, 0.9), -2), (0.1, lacid(1.1, -2.0), -6)), 'attaque')
+    write(m, 'flaque', lacid(1.4, 0.0), 'impact')
+    write(m, 'cuve', layer((0, swell(lbub(539823, 0.5, 1.2, -3.0), 1.0), 0), (0.2, lbeast(345734, 0.3, 1.0, -1.0), -5)), 'attaque')
+    write(m, 'eclat', space(layer((0, lglass(199906, -4.0, 1.5), 0), (0.0, lsplat(495117, -4.0, 0.8), -2), (0.05, lacid(1.2, -3.0), -6)), 'cave', -7), 'impact')
+    write(m, 'cri1', lbeast(620083, 0.2, 0.6, -4.0), 'voix')
+    write(m, 'cri2', lbeast(435149, 1.4, 0.6, -1.0), 'voix')
+    write(m, 'mort', space(layer((0, lbeast(435149, 0.2, 2.0, -2.0), 0), (1.0, lglass(212698, -4.0, 1.3), -3), (1.4, lsplat(495117, -6.0, 1.0), -2), (1.5, lacid(1.4, -3.0), -8)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lp(lbeast(345734, 0.0, 1.8, -1.5), 1400), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lbub(521392, 2.0, 2.0, -5.0), 'cave', -6), 'ambiance')
+
+
+def alambique(rng):
+    m = 'alambique'
+    for k in range(3):
+        write(m, f'pas{k + 1}', lmetal((171246, 362506, 429235)[k], -2.0, 0.3), 'pas')
+    write(m, 'lance', layer((0, lwhoosh(3.0, 0.4), 0), (0.0, lclink(789460, 2.0, 0.4), -6)), 'attaque')
+    write(m, 'brise1', layer((0, lglass(560767, 1.0, 0.6), 0), (0.02, lacid(0.8, 1.0), -7)), 'impact')
+    write(m, 'brise2', layer((0, lglass(861044, 0.0, 0.7), 0), (0.02, lacid(0.8, 2.0), -7)), 'impact')
+    write(m, 'vapeur', layer((0, lsteam(398077, 0.2, 1.4), 0), (0.0, lmetal(362506, 0.0, 0.3), -6)), 'attaque')
+    write(m, 'distille', space(layer((0, swell(lbub(875132, 0.2, 1.3, 1.0), 1.0), 0), (0.2, swell(lsteam(569451, 0.8, 1.1, 0.0), 0.9), -8)), 'cave', -9), 'attaque')
+    write(m, 'soin', space(layer((0, lbub(533147, 0.2, 1.2, 4.0), 0), (0.0, lclink(828850, 7.0, 0.8), -7), (0.25, lclink(828852, 10.0, 0.7), -10)), 'cave', -7), 'attaque')
+    write(m, 'cri1', layer((0, lclink(135039, -2.0, 0.6), 0), (0.0, lmetal(734264, 0.0, 0.3), -5)), 'voix')
+    write(m, 'cri2', layer((0, lclink(828849, -3.0, 0.6), 0), (0.0, lmetal(361210, 0.0, 0.3), -5)), 'voix')
+    write(m, 'mort', space(layer((0, lmetal(402384, -3.0, 1.6), 0), (0.5, lglass(199906, -1.0, 1.4), -2), (0.6, lsteam(881270, 0.1, 1.6, -3.0), -5), (1.1, lmetal(171246, -5.0, 0.6), -4)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(T('mdj_labo_gurgle', 726516, 0.0, 1.4, 0.0, 0.02, 0.3), 'cave', -7), 'ambiance')
+    write(m, 'ambiance2', space(lbub(844241, 0.0, 1.0, -2.0), 'cave', -7), 'ambiance')
+
+
+def chimerat(rng):
+    m = 'chimerat'
+    for k in range(3):
+        write(m, f'pas{k + 1}', hp(lstep(k + 1, 5.0, 0.15), 500), 'pas')
+    write(m, 'couine1', lrat(288941, 0.0, 0.8, -3.0), 'voix')
+    write(m, 'couine2', space(lrat(536753, 0.1, 0.8, -4.0), 'cave', -9), 'voix')
+    write(m, 'morsure', layer((0, lbeast(620083, 0.3, 0.45, 2.0), 0), (0.1, lsplat(515621, 0.0, 0.35), -4), (0.12, lmetal(734264, 4.0, 0.2), -12)), 'attaque')
+    write(m, 'dard', layer((0, lwhoosh(6.0, 0.3), 0), (0.0, lrat(445958, 0.0, 0.35, -5.0), -6)), 'attaque')
+    write(m, 'pique', layer((0, lsplat(515621, 4.0, 0.3), 0), (0.02, lacid(0.5, 4.0), -7)), 'impact')
+    write(m, 'charge', layer((0, lrat(536753, 0.0, 0.9, -5.0), 0), (0.0, lwhoosh(-2.0, 0.8), -4)), 'attaque')
+    write(m, 'cri1', lrat(288941, 0.6, 0.45, -1.0), 'voix')
+    write(m, 'cri2', lrat(288941, 0.3, 0.45, -5.0), 'voix')
+    write(m, 'mort', space(layer((0, lrat(288941, 0.0, 1.3, -7.0), 0), (0.7, lsplat(134710, -3.0, 0.6), -5)), 'cave', -6), 'mort')
+    write(m, 'ambiance1', space(lrat(536753, 0.0, 1.0, -2.0), 'cave', -5), 'ambiance')
+    write(m, 'ambiance2', space(lp(lbeast(620083, 0.1, 1.2, 1.0), 3000), 'cave', -5), 'ambiance')
+
+
+def gelatide(rng):
+    m = 'gelatide'
+    for k in range(3):
+        write(m, f'pas{k + 1}', lslime((442772, 433840, 495116)[k], 0.0, 0.4, -2.0), 'pas')
+    write(m, 'bond', layer((0, lslime(811858, 0.2, 0.7, -2.0), 0), (0.0, lwhoosh(-3.0, 0.5), -7)), 'attaque')
+    write(m, 'choc', space(layer((0, lsplat(495117, -4.0, 0.9), 0), (0.0, lslime(811858, 0.0, 0.9, -5.0), -3)), 'cave', -9), 'impact')
+    write(m, 'crache', layer((0, lsplat(515621, -2.0, 0.5), 0), (0.0, lbub(533147, 1.0, 0.5, -3.0), -5)), 'attaque')
+    write(m, 'colle1', lsplat(495118, 0.0, 0.6), 'impact')
+    write(m, 'colle2', lsplat(719131, -1.0, 0.6), 'impact')
+    write(m, 'divise', space(layer((0, lslime(495116, 0.0, 1.1, -4.0), 0), (0.3, T('mdj_labo_splat', 683100, 0.0, 0.9, -2.0, 0.005, 0.3), -2), (0.8, lsplat(495117, -2.0, 0.7), -3)), 'cave', -9), 'attaque')
+    write(m, 'cri1', lslime(442772, 0.0, 0.45, 3.0), 'voix')
+    write(m, 'cri2', lslime(433840, 0.2, 0.45, 2.0), 'voix')
+    write(m, 'mort', space(layer((0, lslime(495116, 0.0, 1.2, -6.0), 0), (0.5, lsplat(495117, -7.0, 1.2), -1), (0.9, lacid(1.4, -4.0), -9)), 'cave', -7), 'mort')
+    write(m, 'ambiance1', space(T('mdj_labo_gurgle', 720820, 1.2, 1.4, -3.0, 0.02, 0.3), 'cave', -6), 'ambiance')
+    write(m, 'ambiance2', space(lbub(521392, 4.0, 1.6, -4.0), 'cave', -6), 'ambiance')
+
+
 MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'lanterneux': lanterneux, 'chauvelame': chauvelame,
         'mousserain': mousserain, 'ratelier': ratelier, 'chandeleur': chandeleur, 'malletier': malletier, 'fossoyeur': fossoyeur,
         'noyeur': noyeur, 'crabesque': crabesque, 'mortier': mortier, 'goelande': goelande, 'brumelin': brumelin,
@@ -2753,4 +2887,5 @@ MOBS = {'picassier': picassier, 'cristalope': cristalope, 'drusier': drusier, 'l
         'rivetier': rivetier,
         'fondeur': fondeur, 'runegarde': runegarde,
         'valseur': valseur, 'lustrelle': lustrelle, 'majordome': majordome, 'cadrevif': cadrevif, 'heaumevide': heaumevide,
-        'lionjade': lionjade, 'vulpenne': vulpenne, 'carpelong': carpelong, 'jademoine': jademoine, 'lampion': lampion}
+        'lionjade': lionjade, 'vulpenne': vulpenne, 'carpelong': carpelong, 'jademoine': jademoine, 'lampion': lampion,
+        'homoncule': homoncule, 'cuvard': cuvard, 'alambique': alambique, 'chimerat': chimerat, 'gelatide': gelatide}
