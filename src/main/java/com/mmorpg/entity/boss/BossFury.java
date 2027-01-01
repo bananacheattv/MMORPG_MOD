@@ -2,6 +2,7 @@ package com.mmorpg.entity.boss;
 
 import com.mmorpg.combat.RpgCombat;
 import com.mmorpg.combat.ThreatGoal;
+import com.mmorpg.dungeon.InstanceManager;
 import com.mmorpg.registry.ModAttachments;
 import com.mmorpg.rpg.MobData;
 import com.mmorpg.server.MobSpawner;
@@ -124,7 +125,14 @@ public final class BossFury {
 
     // ------------------------------------------------------------------------------------------ renforts
 
-    private static List<String> addKeys(RpgBoss boss) {
+    /** Dans un donjon, un boss n'appelle que les monstres de ce donjon ; ailleurs, ceux de sa famille. */
+    public static List<String> addKeys(RpgBoss boss, ServerLevel level) {
+        var slot = InstanceManager.slotAt(level.getServer(), level, boss.getX(), boss.getZ());
+        if (slot != null) {
+            var type = InstanceManager.typeOf(slot.pool);
+            // les boss propres a un donjon n'ont pas de renforts : seuls les boss de famille en ont
+            if (ADDS.containsKey(boss.mobKey())) return type.mobs;
+        }
         List<String> k = ADDS.get(boss.mobKey());
         return k != null ? k : GUARDIAN_ADDS;
     }
@@ -135,7 +143,7 @@ public final class BossFury {
         s.adds.removeIf(id -> !(level.getEntity(id) instanceof Mob m) || !m.isAlive());
         count = Math.min(count, maxAlive - s.adds.size());
         if (count <= 0) return;
-        List<String> keys = addKeys(boss);
+        List<String> keys = addKeys(boss, level);
         if (keys.isEmpty()) return;
         var rnd = level.getRandom();
         int lvl = Math.max(1, data.level - 15);
