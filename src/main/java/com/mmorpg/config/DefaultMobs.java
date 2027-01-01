@@ -8,7 +8,7 @@ import java.util.Map;
 /** Valeurs par defaut des monstres et boss (ecrites dans mobs.json au premier lancement). */
 public final class DefaultMobs {
     /** A augmenter quand de nouveaux objets sont ajoutes au butin par defaut : ils sont fusionnes dans les mobs.json existants. */
-    public static final int DROPS_VERSION = 3;
+    public static final int DROPS_VERSION = 4;
     /** A augmenter quand les biomes/poids d'apparition par defaut changent : ils remplacent ceux des mobs.json existants (monstres importes). */
     public static final int SPAWN_VERSION = 1;
     /** Version des vitesses par defaut (v1 : mobs plus lents que le sprint du joueur). */
@@ -23,23 +23,6 @@ public final class DefaultMobs {
             "hyene_cendree", "djinn_braises", "tortue_volcanique", "mite_astrale", "rodeur_vide", "oeil_chaos", "chevalier_fracture",
             "devoreur_etoiles", "fernling", "champion_gobelin", "voyageur_squelette", "sentinelle_hibou", "minotaure", "morghul",
             "gardien_citadelle", "seigneur_squelette");
-
-    /**
-     * Materiaux de butin que laissaient les monstres supprimes (quetes de collecte, recettes) : a attribuer aux prochains monstres
-     * dans mobs.json (champ drops), sinon ces quetes ne peuvent pas etre terminees.
-     */
-    public static final java.util.Set<String> MONSTER_MATERIALS = java.util.Set.of(
-            "oreille_gobelin", "ferraille_gobeline", "soie_araignee", "croc_loup", "fourrure_sombre", "griffe_loup", "os_maudit", "poussiere_ame",
-            "fragment_ossuaire", "crane_maudit", "defense_orc", "acier_orc", "sang_orc", "noyau_flamme", "cendre_ardente", "eclat_givre",
-            "voile_spectral", "cristal_arcanique", "gemme_brute", "essence_neant", "plaque_neant", "couronne_roi_gobelin", "phylactere_liche",
-            "coeur_infernal", "coeur_glace_eternelle", "ichor_cryptes", "glande_venin", "insigne_bandit", "mousse_vivante", "defense_ronce",
-            "plume_sylvestre", "chapeau_luisant", "noeud_racine", "peau_crapaud", "perle_acide", "lanterne_luciole", "roseau_enchante", "croc_hydre",
-            "phalange_osselet", "patte_araignee", "ecusson_funeraire", "maillon_spectral", "joyau_cryptes", "queue_renard", "elytre_polaire",
-            "plume_harpie", "noyau_glace", "ecaille_boreale", "dard_scorpion", "scarabee_or", "crin_cendre", "fumee_djinn", "carapace_volcanique",
-            "poudre_astrale", "griffe_vide", "pupille_chaos", "plaque_fracturee", "coeur_etoile", "ecorce_ancienne", "seve_lumineuse",
-            "coeur_racine", "mucus_acide", "venin_marais", "ecaille_hydre", "relique_funeraire", "couronne_cryptes", "fourrure_polaire",
-            "carapace_givree", "croc_wyrm", "carapace_cuivre", "bandelette_ancienne", "braise_djinn", "eclat_astral", "poussiere_etoile",
-            "eclat_fracture");
 
     private DefaultMobs() {
     }
@@ -276,6 +259,7 @@ public final class DefaultMobs {
         silence.abilities.put("leashRadius", 22.0);
         m.put("silence", silence);
         DungeonMobConfigs.add(m);                               // mobs exclusifs des donjons
+        MobMaterials.apply(m);                                  // materiaux d'artisanat de chaque monstre
         return m;
     }
 }

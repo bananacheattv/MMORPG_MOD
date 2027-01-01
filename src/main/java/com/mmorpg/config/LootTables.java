@@ -32,6 +32,8 @@ public class LootTables {
     public Map<String, List<Entry>> tables = new LinkedHashMap<>();
     /** Lots de montures deja reportes dans la table des sceaux d'un fichier existant (1 = lot du 04/12/2026). */
     public int lotMontures = 0;
+    /** Materiaux de donjon deja ajoutes aux tables existantes (voir sanitize). */
+    public int lotDonjons = 0;
     private static final List<String> LOT_MONTURES_1 = List.of("mmorpg:sceau_dragon_braise", "mmorpg:sceau_bicephale_givre", "mmorpg:sceau_griffon_crepuscule", "mmorpg:sceau_destrier_caparacon", "mmorpg:sceau_coureur_nuees");
 
     public static class Entry {
@@ -70,7 +72,8 @@ public class LootTables {
         List<String> order = new ArrayList<>(ALL);
         order.addAll(dungeonTables());
         for (String id : tables.keySet()) if (!order.contains(id)) order.add(id);
-        StringBuilder sb = new StringBuilder("{\n  \"_doc\": ").append(q.toJson(DOC)).append(",\n  \"tables\": {\n");
+        StringBuilder sb = new StringBuilder("{\n  \"_doc\": ").append(q.toJson(DOC))
+                .append(",\n  \"lotMontures\": ").append(lotMontures).append(",\n  \"lotDonjons\": ").append(lotDonjons).append(",\n  \"tables\": {\n");
         boolean firstTable = true;
         for (String id : order) {
             List<Entry> list = tables.get(id);
@@ -204,6 +207,19 @@ public class LootTables {
             if (seals != null) for (Entry x : d.tables.get(SCEAU))
                 if (LOT_MONTURES_1.contains(x.item) && seals.stream().noneMatch(y -> y != null && x.item.equals(y.item))) seals.add(new Entry(x.item, x.min, x.max, x.weight));
             lotMontures = 1;
+        }
+        // materiaux des donjons apres la refonte des monstres : ajoutes une seule fois aux coffres deja enregistres
+        if (lotDonjons < 1) {
+            for (var dt : com.mmorpg.world.DungeonBuilder.DungeonType.values()) {
+                for (String id : List.of(dungeonRooms(dt.id), dungeonTreasure(dt.id))) {
+                    List<Entry> list = tables.get(id);
+                    if (list == null) continue;
+                    for (Entry x : d.tables.get(id))
+                        if (dt.loot.contains(x.item.replace("mmorpg:", "")) && list.stream().noneMatch(y -> y != null && x.item.equals(y.item)))
+                            list.add(new Entry(x.item, x.min, x.max, x.weight));
+                }
+            }
+            lotDonjons = 1;
         }
         // un seul Oeuf mystere / Sceau mystere dans les caisses : les oeufs et sceaux individuels y sont regroupes
         for (Map.Entry<String, List<Entry>> t : tables.entrySet()) {

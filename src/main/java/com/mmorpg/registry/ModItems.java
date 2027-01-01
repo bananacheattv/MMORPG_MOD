@@ -128,7 +128,7 @@ public final class ModItems {
     public static final DeferredItem<RpgMaterialItem> PHYLACTERE_LICHE = material("phylactere_liche", Rarity.EPIQUE, "Le réceptacle de l'âme de la Liche Ancienne.");
     public static final DeferredItem<RpgMaterialItem> COEUR_INFERNAL = material("coeur_infernal", Rarity.EPIQUE, "Le cœur ardent du Seigneur Démon Ignis.");
     public static final DeferredItem<RpgMaterialItem> COEUR_GLACE_ETERNELLE = material("coeur_glace_eternelle", Rarity.LEGENDAIRE, "Le cœur gelé du Titan de Glace.");
-    public static final DeferredItem<RpgMaterialItem> FRAGMENT_DIVIN = material("fragment_divin", Rarity.MYTHIQUE, "Un éclat de divinité arraché à l'Avatar du Néant.");
+    public static final DeferredItem<RpgMaterialItem> FRAGMENT_DIVIN = material("fragment_divin", Rarity.MYTHIQUE, "Un éclat de divinité, caché dans les trésors des donjons de haut niveau et certaines caisses.");
     // materiaux generiques
     public static final DeferredItem<RpgMaterialItem> PIERRE_AMELIORATION = material("pierre_amelioration", Rarity.PEU_COMMUN, "Permet d'améliorer un équipement de +1 à +8 à la Forge Arcanique.");
     public static final DeferredItem<RpgMaterialItem> PIERRE_AMELIORATION_SUP = material("pierre_amelioration_sup", Rarity.EPIQUE, "Permet d'améliorer un équipement de +9 à +20 à la Forge Arcanique.");
@@ -416,10 +416,18 @@ public final class ModItems {
     }
 
     private static DeferredItem<RpgMaterialItem> material(String id, Rarity rarity, String lore) {
-        DeferredItem<RpgMaterialItem> item = ITEMS.registerItem(id, p -> new RpgMaterialItem(p, rarity, "Matériau", lore));
+        DeferredItem<RpgMaterialItem> item = ITEMS.registerItem(id, p -> new RpgMaterialItem(p, rarity, "Matériau", lootLore(id, lore)));
         MATERIALS.add(item);
         BY_ID.put(id, item);
         return item;
+    }
+
+    /** Un materiau de monstre annonce qui le laisse (d'apres le butin par defaut) ; les autres gardent leur description. */
+    private static String lootLore(String id, String lore) {
+        if (id.startsWith("pierre_") || id.equals("cuir_renforce")) return lore;
+        List<String> from = com.mmorpg.config.MobMaterials.sources(id);
+        if (from.isEmpty()) return lore;
+        return "Butin : " + String.join(", ", from.subList(0, Math.min(3, from.size()))) + (from.size() > 3 ? "…" : ".");
     }
 
     private static DeferredItem<SummonKeyItem> summon(String id, Rarity rarity, String boss, String bossName, int level) {

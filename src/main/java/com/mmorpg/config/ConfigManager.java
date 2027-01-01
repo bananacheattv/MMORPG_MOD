@@ -86,6 +86,8 @@ public final class ConfigManager {
     public static synchronized void saveLootTable(String id, java.util.List<LootTables.Entry> entries) throws java.io.IOException {
         LootTables updated = new LootTables();
         updated.tables.putAll(loot.tables);
+        updated.lotMontures = loot.lotMontures;                                  // migrations deja faites : ne pas re-completer une table editee
+        updated.lotDonjons = loot.lotDonjons;
         updated.tables.put(id, new java.util.ArrayList<>(entries));
         updated.sanitize();
         Files.createDirectories(dir());
