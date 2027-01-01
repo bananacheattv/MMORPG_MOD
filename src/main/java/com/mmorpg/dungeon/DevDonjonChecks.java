@@ -73,6 +73,17 @@ public final class DevDonjonChecks {
         }
     }
 
+    /** Les renforts du boss, dans le donjon, sont des monstres de ce donjon. */
+    private static void reinforcements(ServerLevel level, DungeonType t, InstanceData.Slot slot) {
+        var o = slot.origin();
+        var e = com.mmorpg.server.MobSpawner.spawnForCommand(level, t.boss, o.offset(0, 100, 20), t.level);
+        check(e instanceof com.mmorpg.entity.boss.RpgBoss, "apparition du boss " + t.boss);
+        var keys = com.mmorpg.entity.boss.BossFury.addKeys((com.mmorpg.entity.boss.RpgBoss) e, level);
+        check(t.mobs.containsAll(keys), "renforts etrangers pour " + t.boss + " : " + keys);
+        MMORPG.LOGGER.info("[DONJONS] {} : boss {}, renforts {}", t.id, t.boss, keys);
+        e.discard();
+    }
+
     private static void dungeon(ServerLevel level, DungeonType t) {
         var server = level.getServer();
         Blueprint bp = Blueprint.of(t);
@@ -88,6 +99,7 @@ public final class DevDonjonChecks {
             var trials = TrialData.get(server).inGroup(group);
             check(trials.size() == bp.meta.trials.size(), "epreuves enregistrees " + trials.size() + " sur " + bp.meta.trials.size() + ", groupe " + group + ", connues : " + TrialData.get(server).all().stream().map(TrialData.Trial::id).toList());
             int same = compare(level, slot, bp);
+            if (diff == 0) reinforcements(level, t, slot);
             if (diff == 0) MMORPG.LOGGER.info("[DONJONS] {} construit en {} ms, {} blocs differents du plan (raccords), {} epreuves, {} salles", t.id, built, same, trials.size(), bp.meta.rooms.size());
             for (var e : bp.meta.chests) {
                 check(level.getBlockEntity(Blueprint.at(slot.origin(), e.getAsJsonArray())) instanceof ChestBlockEntity c && !c.isEmpty(), "coffre vide en " + e);
