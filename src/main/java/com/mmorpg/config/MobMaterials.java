@@ -95,6 +95,32 @@ public final class MobMaterials {
             "coeur_glace_eternelle", 0.5, "thalassar cyclone silence",
     };
 
+    /** materiau:monstre dont il porte le nom (voir tools/gen_loot_icons.py) ; les autres portent le nom d'une famille. */
+    static final String FLAGSHIP =
+            "ecorce_ancienne:gobelin_cogneur defense_orc:gobelin_cogneur poussiere_ame:gobelin_chaman sang_orc:gobelin_artificier " +
+            "couronne_roi_gobelin:gobelin_chef_de_guerre acier_orc:picassier gemme_brute:cristalope croc_loup:chauvelame " +
+            "griffe_loup:drusier lanterne_luciole:lanterneux cristal_arcanique:geodrax mousse_vivante:mousserain " +
+            "noyau_flamme:chandeleur ecusson_funeraire:fossoyeur phalange_osselet:ratelier fragment_ossuaire:mousserain " +
+            "carapace_cuivre:crabesque roseau_enchante:noyeur insigne_bandit:mortier fumee_djinn:brumelin plume_sylvestre:goelande " +
+            "peau_crapaud:sporgeon croc_hydre:sporgeon chapeau_luisant:sporelin venin_marais:morillon soie_araignee:filandre " +
+            "patte_araignee:filandre griffe_vide:filandre fourrure_sombre:truffard mucus_acide:pallastre glande_venin:veneflore " +
+            "perle_acide:matriastre noeud_racine:topiaire defense_ronce:ronceline seve_lumineuse:mantaflore elytre_polaire:libellame " +
+            "coeur_racine:ronceraine os_maudit:chacalos dard_scorpion:scorpios crane_maudit:ossecolosse bandelette_ancienne:embaumos " +
+            "relique_funeraire:ushabti scarabee_or:scarabor ichor_cryptes:chantre voile_spectral:valseur maillon_spectral:flagellant " +
+            "joyau_cryptes:gargouillard couronne_cryptes:vesperal phylactere_liche:necrith queue_renard:vulpenne " +
+            "plume_harpie:horakhet braise_djinn:djinnar carapace_volcanique:magmasaure cendre_ardente:cendrier " +
+            "coeur_infernal:volcarion crin_cendre:sagittaure croc_wyrm:murenoir ecaille_hydre:abyssin eclat_givre:cervigel " +
+            "noyau_glace:yetigel fourrure_polaire:hermigel carapace_givree:oursigel coeur_glace_eternelle:glasonneur " +
+            "ecaille_boreale:vitrailline poussiere_etoile:grimoirin eclat_astral:astrolabe poudre_astrale:chronophage " +
+            "essence_neant:dracith plaque_neant:golith eclat_fracture:javelith coeur_etoile:nihilarque plaque_fracturee:purpurgarde " +
+            "pupille_chaos:oracline ";
+
+    /** Monstre eponyme d'un materiau, ou null. */
+    static String flagship(String material) {
+        for (String pair : FLAGSHIP.trim().split(" ")) if (pair.startsWith(material + ":")) return pair.substring(material.length() + 1);
+        return null;
+    }
+
     /** Ajoute les materiaux aux fiches de monstres (sans doublon). */
     static void apply(Map<String, MobConfig> mobs) {
         for (int i = 0; i < TABLE.length; i += 3) {
@@ -110,15 +136,22 @@ public final class MobMaterials {
 
     private static Map<String, List<String>> sources;
 
-    /** Noms des monstres qui laissent ce materiau, par niveau croissant (liste vide s'il ne vient d'aucun monstre). */
+    /** Noms des monstres qui laissent ce materiau : son eponyme d'abord, puis par niveau croissant (vide s'il ne vient d'aucun monstre). */
     public static synchronized List<String> sources(String material) {
         if (sources == null) {
+            Map<String, MobConfig> mobs = DefaultMobs.create();
             Map<String, List<MobConfig>> by = new LinkedHashMap<>();
-            for (MobConfig c : DefaultMobs.create().values()) {
+            for (MobConfig c : mobs.values()) {
                 for (MobConfig.Drop d : c.drops) by.computeIfAbsent(d.item, k -> new ArrayList<>()).add(c);
             }
             sources = new LinkedHashMap<>();
-            by.forEach((item, list) -> sources.put(item, list.stream().sorted(java.util.Comparator.comparingInt(c -> c.minLevel)).map(c -> c.displayName).toList()));
+            by.forEach((item, list) -> {
+                String key = flagship(item.replace("mmorpg:", ""));
+                MobConfig first = key == null ? null : mobs.get(key);
+                if (first != null && !list.contains(first)) throw new IllegalStateException(key + " ne laisse pas " + item);
+                sources.put(item, list.stream().sorted(java.util.Comparator.<MobConfig>comparingInt(c -> c == first ? 0 : 1).thenComparingInt(c -> c.minLevel))
+                        .map(c -> c.displayName).toList());
+            });
         }
         return sources.getOrDefault("mmorpg:" + material, List.of());
     }

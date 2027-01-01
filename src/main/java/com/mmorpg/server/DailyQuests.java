@@ -115,9 +115,9 @@ public final class DailyQuests {
                 else { desc = "Vainquez " + Math.max(1, f / 2) + " boss."; q.objectives.add(kill("boss", Math.max(1, f / 2))); }
             }
             case 2 -> { name = "Verdite pour la forge"; desc = "Rapportez " + 8 * f + " lingots de verdite."; q.objectives.add(collect("mmorpg:lingot_verdite", 8 * f)); }
-            case 3 -> { name = "Ferraille de gobelins"; desc = "Rapportez " + 16 * f + " ferrailles gobelines."; q.objectives.add(collect("mmorpg:ferraille_gobeline", 16 * f)); }
+            case 3 -> { name = "Ferraille de gobelin"; desc = "Rapportez " + 16 * f + " ferrailles de gobelin."; q.objectives.add(collect("mmorpg:ferraille_gobeline", 16 * f)); }
             case 4 -> { name = "Lingots d'argentite"; desc = "Rapportez " + 4 * f + " lingots d'argentite."; q.objectives.add(collect("mmorpg:lingot_argentite", 4 * f)); }
-            case 5 -> { name = "Patrouille"; desc = "Éliminez " + 10 * f + " monstres et rapportez " + 8 * f + " ferrailles gobelines."; q.objectives.add(kill("*", 10 * f)); q.objectives.add(collect("mmorpg:ferraille_gobeline", 8 * f)); }
+            case 5 -> { name = "Patrouille"; desc = "Éliminez " + 10 * f + " monstres et rapportez " + 8 * f + " ferrailles de gobelin."; q.objectives.add(kill("*", 10 * f)); q.objectives.add(collect("mmorpg:ferraille_gobeline", 8 * f)); }
             case 6 -> { name = "Grande purge"; desc = "Éliminez " + 25 * f + " monstres."; q.objectives.add(kill("*", 25 * f)); }
             default -> { name = "Quartier de roche"; desc = "Rapportez " + 12 * f + " lingots de verdite pour les remparts."; q.objectives.add(collect("mmorpg:lingot_verdite", 12 * f)); }
         }

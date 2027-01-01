@@ -883,6 +883,9 @@ def main():
     # montures 3D (modeles voxel + textures + animations)
     import gen_mounts
     gen_mounts.main()
+    # noms et icones des butins de monstres (passent en dernier)
+    import gen_loot_icons
+    gen_loot_icons.build()
 
 
 if __name__ == '__main__':

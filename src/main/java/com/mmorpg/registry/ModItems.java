@@ -91,7 +91,7 @@ public final class ModItems {
             CONSUMABLES.add(item); BY_ID.put(id, item);
         }
     }
-    public static final DeferredItem<RpgMaterialItem> FIOLE_RUNIQUE = material("fiole_runique", Rarity.COMMUN, "Récipient alchimique façonné à partir de Verdite et de poussière d'âme.");
+    public static final DeferredItem<RpgMaterialItem> FIOLE_RUNIQUE = material("fiole_runique", Rarity.COMMUN, "Récipient alchimique façonné à partir de Verdite et de Poussière de Chaman Gobelin.");
     static {for(int i=0;i<com.mmorpg.mine.ToolRunes.IDS.length;i++)material(com.mmorpg.mine.ToolRunes.IDS[i],Rarity.RARE,com.mmorpg.mine.ToolRunes.EFFECTS[i]+". À sertir dans un outil à la forge, cinq rangs maximum.");}
     public static final Map<PetType, DeferredItem<PetEggItem>> PET_EGGS = new EnumMap<>(PetType.class);
     /** Mannequins d'entrainement (objets de placement), par variante. */
@@ -169,8 +169,8 @@ public final class ModItems {
     public static final DeferredItem<RpgConsumableItem> CONFITURE_AMBREE = potion("confiture_ambree", Rarity.RARE, RpgConsumableItem.Kind.HEAL, 1800, "Rend 1800 PV.");
     public static final DeferredItem<RpgConsumableItem> ELIXIR_GIVRE = potion("elixir_givre", Rarity.EPIQUE, RpgConsumableItem.Kind.MANA, 1300, "Rend 1300 points de mana.");
     public static final DeferredItem<RpgConsumableItem> NECTAR_NEANT = potion("nectar_neant", Rarity.LEGENDAIRE, RpgConsumableItem.Kind.HEAL, 4000, "Rend 4000 PV.");
-    public static final DeferredItem<RpgMaterialItem> TISSU_ENCHANTE = material("tissu_enchante", Rarity.RARE, "Étoffe tissée de poussière d'âme.");
-    public static final DeferredItem<RpgMaterialItem> CUIR_RENFORCE = material("cuir_renforce", Rarity.PEU_COMMUN, "Cuir renforcé de fourrure sombre.");
+    public static final DeferredItem<RpgMaterialItem> TISSU_ENCHANTE = material("tissu_enchante", Rarity.RARE, "Étoffe tissée de Poussière de Chaman Gobelin.");
+    public static final DeferredItem<RpgMaterialItem> CUIR_RENFORCE = material("cuir_renforce", Rarity.PEU_COMMUN, "Cuir renforcé de Toison de Truffard.");
     // ---- materiaux de butin supplementaires (monstres, zones des monstres importes) et intermediaires de la Forge
     public static final DeferredItem<RpgMaterialItem> SOIE_ARAIGNEE = material("soie_araignee", Rarity.COMMUN, "Soie résistante filée par les araignées.");
     public static final DeferredItem<RpgMaterialItem> GRIFFE_LOUP = material("griffe_loup", Rarity.COMMUN, "Griffe acérée des Loups Sombres.");
