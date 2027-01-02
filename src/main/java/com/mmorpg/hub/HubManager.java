@@ -279,7 +279,7 @@ public final class HubManager {
             p.sendOverlayMessage(Component.literal("Essayez d'abord cette classe avant de la choisir.").withColor(0xFF8080));
             return;
         }
-        boolean manual = TrialZone.get(p.level().getServer()).defined();   // hub pose a la main : retour a la position d'avant l'essai
+        boolean manual = TrialZone.get(p.level().getServer()).spot(cls) != null;   // hub pose a la main : retour a la position d'avant l'essai
         if (ClassTrial.active(p)) ClassTrial.end(p, manual, null);
         if (RpgPlayers.get(p).playerClass.isPlayable()) {
             p.sendOverlayMessage(Component.literal("Vous avez déjà une classe.").withColor(0xFF8080));

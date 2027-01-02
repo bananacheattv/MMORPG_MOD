@@ -3420,43 +3420,45 @@ public final class DevShowcase {
             cmd(mc, "execute in mmorpg:hub run fill 980 100 980 1020 100 1020 minecraft:stone_bricks");
             cmd(mc, "execute in mmorpg:hub run tp " + me + " 1000 101 1000 180 0");
         }
-        if (tick == 90) cmd(mc, "execute as " + me + " at @s run mmorpg essai zone 12");
-        if (tick == 95) cmd(mc, "execute as " + me + " at @s positioned ~ ~ ~-4 rotated 180 0 run mmorpg essai pnj");
-        if (tick == 100) {
-            cmd(mc, "execute as " + me + " at @s positioned ~3 ~ ~-4 run mmorpg mannequin standard");
-            cmd(mc, "execute in mmorpg:hub run tp " + me + " 1000 101 1018 180 0");
+        // deux classes, chacune sa zone (guerrier a l'ouest, mage a l'est) et son Maitre
+        if (tick == 90) {
+            cmd(mc, "execute in mmorpg:hub run fill 1040 100 980 1080 100 1020 minecraft:deepslate_tiles");
+            cmd(mc, "execute in mmorpg:hub positioned 1000 101 1000 rotated 180 0 run mmorpg essai zone guerrier 12");
+            cmd(mc, "execute in mmorpg:hub positioned 1060 101 1000 rotated 180 0 run mmorpg essai zone mage 12");
+            cmd(mc, "execute in mmorpg:hub positioned 1000 101 996 rotated 180 0 run mmorpg essai pnj guerrier");
+            cmd(mc, "execute in mmorpg:hub positioned 1060 101 996 rotated 180 0 run mmorpg essai pnj mage");
+            cmd(mc, "execute in mmorpg:hub run tp " + me + " 1000 101 1001 180 5");
             cmd(mc, "gamemode survival " + me);
         }
         if (tick == 160) {
-            cmd(mc, "execute in mmorpg:hub run tp " + me + " 1000 101 1001 180 5");
-        }
-        if (tick == 200) {
-            var g = master(mc, 4);
-            MMORPG.LOGGER.info("[MMORPG] ZONE : gardien present={} avant={}", g != null, hubState(mc, me));
+            var g = master(mc, 0);
+            MMORPG.LOGGER.info("[MMORPG] ZONE : maitre guerrier present={} avant={}", g != null, hubState(mc, me));
             if (g != null) com.mmorpg.hub.HubManager.interact(sp(mc, me), g);
         }
-        if (tick == 230) {
+        if (tick == 190) {
             MMORPG.LOGGER.info("[MMORPG] ZONE dialogue : ecran={}", screenName(mc));
             shot(mc, "essaizone_1_dialogue");
         }
-        if (tick == 235) {
+        if (tick == 195) {
             mc.gui.setScreen(null);
             ClientNet.send(new Payloads.HubAction(Payloads.HubAction.TRY, PlayerClass.GUERRIER.ordinal(), 50));
         }
-        if (tick == 300) {
-            MMORPG.LOGGER.info("[MMORPG] ZONE pendant essai : {}", hubState(mc, me));
-            shot(mc, "essaizone_2_essai");
+        if (tick == 260) {
+            MMORPG.LOGGER.info("[MMORPG] ZONE essai guerrier (x=1000) : x={} {}", sp(mc, me).getX(), hubState(mc, me));
+            shot(mc, "essaizone_2_guerrier");
+            ClientNet.send(new Payloads.HubAction(Payloads.HubAction.TRY, PlayerClass.MAGE.ordinal(), 25));
         }
-        if (tick == 310) cmd(mc, "execute in mmorpg:hub run tp " + me + " 1000 101 1019 180 0");
-        if (tick == 360) MMORPG.LOGGER.info("[MMORPG] ZONE sorti (essai=false attendu) : {}", hubState(mc, me));
-        if (tick == 370) cmd(mc, "execute in mmorpg:hub run tp " + me + " 1000 101 1001 180 0");
-        if (tick == 390) ClientNet.send(new Payloads.HubAction(Payloads.HubAction.TRY, PlayerClass.MAGE.ordinal(), 25));
-        if (tick == 430) ClientNet.send(new Payloads.HubAction(Payloads.HubAction.QUIT, 0, 0));
-        if (tick == 470) {
-            MMORPG.LOGGER.info("[MMORPG] ZONE quitte (essai=false, Mage 20 attendu) : {}", hubState(mc, me));
-            shot(mc, "essaizone_3_fin");
+        if (tick == 340) {
+            var g = master(mc, 1);
+            MMORPG.LOGGER.info("[MMORPG] ZONE essai mage (x=1060) : maitre mage={} x={} {}", g != null, sp(mc, me).getX(), hubState(mc, me));
+            shot(mc, "essaizone_3_mage");
         }
-        if (tick == 500) mc.stop();
+        if (tick == 350) cmd(mc, "execute in mmorpg:hub run tp " + me + " 1060 101 1019 180 0");
+        if (tick == 400) {
+            MMORPG.LOGGER.info("[MMORPG] ZONE sorti (essai=false, Mage 20 attendu) : {}", hubState(mc, me));
+            shot(mc, "essaizone_4_fin");
+        }
+        if (tick == 430) mc.stop();
     }
 
     private static void hubPhase(Minecraft mc, String me) {
