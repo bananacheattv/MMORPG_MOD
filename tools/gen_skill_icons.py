@@ -139,6 +139,21 @@ def mask(glyph):
         for k in (0, 1):
             d.line([(84 + k * 14, 30), (96 + k * 14, 40)], fill=255, width=5)
             d.line([(84 + k * 14, 98), (96 + k * 14, 88)], fill=255, width=5)
+    elif glyph == 'chimera':
+        # Tete de bete de face : crinieres, cornes recourbees, crocs.
+        d.polygon([(30, 40), (10, 8), (24, 14), (48, 34)], fill=255)
+        d.polygon([(98, 40), (118, 8), (104, 14), (80, 34)], fill=255)
+        d.polygon([(64, 24), (94, 36), (114, 60), (96, 64), (108, 86), (86, 86), (80, 108),
+                   (64, 118), (48, 108), (42, 86), (20, 86), (32, 64), (14, 60), (34, 36)], fill=255)
+        d.polygon([(38, 54), (58, 64), (42, 70)], fill=0)
+        d.polygon([(90, 54), (70, 64), (86, 70)], fill=0)
+        d.polygon([(56, 82), (72, 82), (64, 92)], fill=0)
+        d.line([(46, 100), (64, 92), (82, 100)], fill=0, width=5)
+    elif glyph == 'dodge':
+        # Dash arriere : silhouette en chevrons vers la gauche avec images remanentes.
+        for x, w in ((18, 22), (56, 15), (88, 9)):
+            d.polygon([(x, 64), (x + 30, 24), (x + 30 + w * .7, 24), (x + w * .9, 64),
+                       (x + 30 + w * .7, 104), (x + 30, 104)], fill=255)
     elif glyph == 'dash':
         _arrow(d, 40, 64, 112, 64, 12, 22)
         for k, y in enumerate((34, 64, 94)):

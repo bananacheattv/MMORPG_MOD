@@ -692,6 +692,8 @@ SKILLS = [
     ('meditation', 'mage', 'star', '#ffffff', '#ffe080'),
     ('tir_entravant', 'archer', 'pierce', '#ffffff', '#ffe080'),
     ('tir_venimeux', 'archer', 'arrow', '#9fe65f', '#59b875'),
+    ('chimere', 'archer', 'chimera', '#e8ffd0', '#60d060'),
+    ('esquive', 'archer', 'dodge', '#d8fff0', '#60e0b0'),
     ('tir_de_recul', 'archer', 'back', '#ffffff', '#ffe080'),
     ('pas_leger', 'archer', 'boot', '#b9efb0', '#70c879'),
     ('crochet_du_gardien', 'tank', 'hook', '#cad8ec', '#88bbff'),
@@ -790,7 +792,7 @@ def gui_icons():
         'frappe_fragilisante': 'break', 'execution': 'strike', 'impact_vampirique': 'heal',
         'second_souffle': 'heal', 'lance_de_givre': 'slow', 'souffle_draconique': 'fire',
         'implosion': 'pull', 'meditation': 'mana', 'tir_entravant': 'slow',
-        'tir_venimeux': 'poison', 'tir_de_recul': 'push', 'pas_leger': 'speed',
+        'tir_venimeux': 'poison', 'tir_de_recul': 'push', 'pas_leger': 'speed', 'esquive': 'speed',
         'crochet_du_gardien': 'pull', 'jugement': 'strike', 'garde_partagee': 'guard',
         'souffle_du_gardien': 'heal',
     }
