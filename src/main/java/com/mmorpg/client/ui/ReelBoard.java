@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Tableau de lots des caisses et Lucky Blocks : trois colonnes (communs, rares, legendaires, triees par chance),
- * trois cases visibles par colonne, fleches laterales, lignes de balayage. « Tous les lots » affiche la grille complete.
+ * trois cases visibles par colonne, fleches laterales. « Tous les lots » affiche la grille complete.
  */
 public final class ReelBoard {
     public static final int[] COLORS = {0xFF4FA3FF, 0xFFFFD040, 0xFFB66CFF};
@@ -161,10 +161,7 @@ public final class ReelBoard {
                 if (over) hovered = lot(e);
             }
         }
-        // lignes de balayage + fleches
-        int ly2 = cy0 + pitch + cs / 2;
-        g.fill(sx - 20, ly2, sx + total + 20, ly2 + 1, 0x60FFFFFF);
-        g.fill(sx - 20, cy0 + cs / 2 + 0, sx + total + 20, cy0 + cs / 2 + 1, 0x30FFFFFF);
+        // fleches
         int ay = cy0 + pitch + cs / 2;
         int lx = sx - 30, rx = sx + total + 14;
         boolean overL = Ui.in(mx, my, lx - 4, ay - 14, 26, 28), overR = Ui.in(mx, my, rx - 4, ay - 14, 26, 28);
