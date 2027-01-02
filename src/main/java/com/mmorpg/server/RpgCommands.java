@@ -297,27 +297,8 @@ public final class RpgCommands {
                 .then(Commands.literal("essai").then(Commands.literal("fin")
                         .executes(c -> endTrial(c.getSource().getPlayerOrException(), c))
                         .then(Commands.argument("joueur", EntityArgument.player()).executes(c -> endTrial(EntityArgument.getPlayer(c, "joueur"), c))))
-                        .then(Commands.literal("zone")
-                                .executes(c -> setTrialZone(c, 16))
-                                .then(Commands.literal("supprimer").executes(c -> {
-                                    com.mmorpg.hub.TrialZone.get(c.getSource().getServer()).clear();
-                                    c.getSource().sendSuccess(() -> ok("Zone d'essai supprimée."), true);
-                                    return 1;
-                                }))
-                                .then(Commands.argument("rayon", com.mojang.brigadier.arguments.IntegerArgumentType.integer(4, 64))
-                                        .executes(c -> setTrialZone(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "rayon")))))
-                        .then(Commands.literal("pnj")
-                                .executes(c -> {
-                                    var src = c.getSource();
-                                    if (!com.mmorpg.hub.TrialZone.spawnMaster(src.getLevel(), src.getPosition(), src.getRotation().y + 180)) return 0;
-                                    src.sendSuccess(() -> ok("Gardien de l'épreuve posé."), true);
-                                    return 1;
-                                })
-                                .then(Commands.literal("supprimer").executes(c -> {
-                                    int n = com.mmorpg.hub.TrialZone.removeMasters(c.getSource().getLevel(), c.getSource().getPosition());
-                                    c.getSource().sendSuccess(() -> ok(n + " Gardien(s) supprimé(s)."), true);
-                                    return n;
-                                }))))
+                        .then(trialZoneCommands())
+                        .then(trialNpcCommands()))
                 .then(Commands.literal("mannequin")
                         .then(Commands.literal("supprimer").executes(c -> {
                             var list = c.getSource().getLevel().getEntitiesOfClass(com.mmorpg.entity.dummy.TrainingDummyEntity.class,
@@ -615,10 +596,56 @@ public final class RpgCommands {
         return 1;
     }
 
-    private static int setTrialZone(CommandContext<CommandSourceStack> c, int radius) {
+    private static final PlayerClass[] TRIAL_CLASSES = {PlayerClass.GUERRIER, PlayerClass.MAGE, PlayerClass.ARCHER, PlayerClass.TANK};   // ordre des Maitres
+
+    private static String trialWord(PlayerClass cls) {
+        return cls == PlayerClass.TANK ? "paladin" : cls.id();
+    }
+
+    /** /mmorpg essai zone <classe> [rayon | supprimer] : une zone par classe. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> trialZoneCommands() {
+        var zone = Commands.literal("zone").then(Commands.literal("supprimer").executes(c -> {
+            com.mmorpg.hub.TrialZone.get(c.getSource().getServer()).clearAll();
+            c.getSource().sendSuccess(() -> ok("Toutes les zones d'essai supprimées."), true);
+            return 1;
+        }));
+        for (PlayerClass cls : TRIAL_CLASSES) {
+            zone.then(Commands.literal(trialWord(cls))
+                    .executes(c -> setTrialZone(c, cls, 16))
+                    .then(Commands.literal("supprimer").executes(c -> {
+                        com.mmorpg.hub.TrialZone.get(c.getSource().getServer()).clear(cls);
+                        c.getSource().sendSuccess(() -> ok("Zone d'essai " + cls.label + " supprimée."), true);
+                        return 1;
+                    }))
+                    .then(Commands.argument("rayon", IntegerArgumentType.integer(4, 64))
+                            .executes(c -> setTrialZone(c, cls, IntegerArgumentType.getInteger(c, "rayon")))));
+        }
+        return zone;
+    }
+
+    /** /mmorpg essai pnj <classe> : le Maitre de cette classe seulement. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> trialNpcCommands() {
+        var pnj = Commands.literal("pnj").then(Commands.literal("supprimer").executes(c -> {
+            int n = com.mmorpg.hub.TrialZone.removeMasters(c.getSource().getLevel(), c.getSource().getPosition());
+            c.getSource().sendSuccess(() -> ok(n + " PNJ d'essai supprimé(s)."), true);
+            return n;
+        }));
+        for (int i = 0; i < TRIAL_CLASSES.length; i++) {
+            int kind = i;
+            pnj.then(Commands.literal(trialWord(TRIAL_CLASSES[i])).executes(c -> {
+                var src = c.getSource();
+                if (!com.mmorpg.hub.TrialZone.spawnMaster(src.getLevel(), src.getPosition(), src.getRotation().y + 180, kind)) return 0;
+                src.sendSuccess(() -> ok(com.mmorpg.entity.hub.ClassMasterEntity.NAMES[kind] + " posé."), true);
+                return 1;
+            }));
+        }
+        return pnj;
+    }
+
+    private static int setTrialZone(CommandContext<CommandSourceStack> c, PlayerClass cls, int radius) {
         var src = c.getSource();
-        com.mmorpg.hub.TrialZone.get(src.getServer()).set(src.getLevel().dimension(), BlockPos.containing(src.getPosition()), src.getRotation().y, radius);
-        src.sendSuccess(() -> ok("Zone d'essai définie ici (rayon " + radius + "). Posez ensuite le PNJ : /mmorpg essai pnj"), true);
+        com.mmorpg.hub.TrialZone.get(src.getServer()).set(cls, src.getLevel().dimension(), BlockPos.containing(src.getPosition()), src.getRotation().y, radius);
+        src.sendSuccess(() -> ok("Zone d'essai " + cls.label + " définie ici (rayon " + radius + "). PNJ : /mmorpg essai pnj " + trialWord(cls)), true);
         return 1;
     }
 
